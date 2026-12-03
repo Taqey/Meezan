@@ -4,6 +4,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
   BarChart3,
   CheckSquare,
   ChevronLeft,
@@ -25,7 +28,10 @@ import {
   EMPTY_STOCK_FILTERS,
   filterStocks,
   hasActiveStockFilters,
+  sortStocks,
+  type SortDir,
   type StockFilterState,
+  type StockSortField,
   type SwsStockMetrics,
 } from '@/lib/stock-valuation';
 
@@ -104,6 +110,7 @@ export default function MarketsPage() {
   const [loading, setLoading] = useState(false);
 
   const [funds, setFunds] = useState<FundRow[]>([]);
+  const [allFunds, setAllFunds] = useState<FundRow[]>([]);
   const [stocks, setStocks] = useState<StockRow[]>([]);
   const [allStocks, setAllStocks] = useState<StockRow[]>([]);
   const [indices, setIndices] = useState<IndexRow[]>([]);
@@ -115,8 +122,27 @@ export default function MarketsPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [stockFilters, setStockFilters] = useState<StockFilterState>(EMPTY_STOCK_FILTERS);
 
+  const [fundSort, setFundSort] = useState<{ field: 'name' | 'price' | 'return1Y'; dir: SortDir }>({
+    field: 'return1Y',
+    dir: 'desc',
+  });
+  const [stockSort, setStockSort] = useState<{ field: StockSortField | null; dir: SortDir }>({
+    field: null,
+    dir: 'desc',
+  });
+  const [indexSort, setIndexSort] = useState<{
+    field: 'name' | 'code' | 'value' | 'changePct' | 'count' | null;
+    dir: SortDir;
+  }>({ field: null, dir: 'desc' });
+  const [sectorSort, setSectorSort] = useState<{
+    field: 'name' | 'count' | 'compliance';
+    dir: SortDir;
+  }>({ field: 'count', dir: 'desc' });
+
   const filtersActive = hasActiveStockFilters(stockFilters);
   const activeFilterCount = countActiveStockFilters(stockFilters);
+  const customFundSortActive = fundSort.field !== 'return1Y' || fundSort.dir !== 'desc';
+  const customStockSortActive = filtersActive || stockSort.field !== null;
 
   useEffect(() => {
     try {
@@ -150,21 +176,33 @@ export default function MarketsPage() {
       setLoading(true);
       try {
         if (tab === 'funds') {
-          const qs = new URLSearchParams({
-            page: String(page),
-            pageSize: '20',
-            sortBy,
-            sortDir: 'desc',
-          });
-          if (search.trim()) qs.set('search', search.trim());
-          if (shariahOnly) qs.set('isIslamic', 'true');
-          const res = await apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`);
-          if (active) {
-            setFunds(res.items || []);
-            setTotalCount(res.totalCount || 0);
+          if (customFundSortActive) {
+            if (allFunds.length === 0) {
+              const pages = await Promise.all([
+                apiFetch<{ items: FundRow[] }>('/api/funds?page=1&pageSize=100').catch(() => ({ items: [] })),
+                apiFetch<{ items: FundRow[] }>('/api/funds?page=2&pageSize=100').catch(() => ({ items: [] })),
+              ]);
+              if (active) {
+                setAllFunds([...(pages[0].items || []), ...(pages[1].items || [])]);
+              }
+            }
+          } else {
+            const qs = new URLSearchParams({
+              page: String(page),
+              pageSize: '20',
+              sortBy,
+              sortDir: 'desc',
+            });
+            if (search.trim()) qs.set('search', search.trim());
+            if (shariahOnly) qs.set('isIslamic', 'true');
+            const res = await apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`);
+            if (active) {
+              setFunds(res.items || []);
+              setTotalCount(res.totalCount || 0);
+            }
           }
         } else if (tab === 'stocks') {
-          if (filtersActive) {
+          if (customStockSortActive) {
             if (allStocks.length === 0) {
               const pages = await Promise.all([
                 apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
@@ -229,20 +267,119 @@ export default function MarketsPage() {
     return () => {
       active = false;
     };
-  }, [tab, search, shariahOnly, sortBy, page, filtersActive, allStocks.length]);
+  }, [tab, search, shariahOnly, sortBy, page, customFundSortActive, customStockSortActive, allFunds.length, allStocks.length]);
+
+  const filteredAndSortedFunds = useMemo(() => {
+    if (!customFundSortActive) return [];
+    const q = search.trim().toLowerCase();
+    const filtered = allFunds.filter((f) => {
+      if (shariahOnly && !f.isIslamic) return false;
+      if (q) {
+        const hay = `${f.displayName || ''} ${f.nameAr || ''} ${f.nameEn || ''} ${f.assetManagerName || ''} ${f.assetManagerNameAr || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const mult = fundSort.dir === 'asc' ? 1 : -1;
+    return [...filtered].sort((a, b) => {
+      if (fundSort.field === 'name') {
+        return (a.displayName || a.nameAr).localeCompare(b.displayName || b.nameAr, 'ar') * mult;
+      }
+      const ma = matchStartaFund(a, startaFunds);
+      const mb = matchStartaFund(b, startaFunds);
+      const va =
+        fundSort.field === 'price'
+          ? ma?.latestNav != null && ma.latestNav > 0
+            ? ma.latestNav
+            : a.currentPrice != null && a.currentPrice > 0
+            ? a.currentPrice
+            : null
+          : ma?.return1Y ?? a.return1Y ?? null;
+      const vb =
+        fundSort.field === 'price'
+          ? mb?.latestNav != null && mb.latestNav > 0
+            ? mb.latestNav
+            : b.currentPrice != null && b.currentPrice > 0
+            ? b.currentPrice
+            : null
+          : mb?.return1Y ?? b.return1Y ?? null;
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return (va - vb) * mult;
+    });
+  }, [customFundSortActive, allFunds, search, shariahOnly, fundSort, startaFunds]);
+
+  const displayedFunds = useMemo(() => {
+    if (!customFundSortActive) return funds;
+    const start = (page - 1) * 20;
+    return filteredAndSortedFunds.slice(start, start + 20);
+  }, [customFundSortActive, funds, filteredAndSortedFunds, page]);
 
   const filteredAllStocks = useMemo(() => {
-    if (!filtersActive) return [];
-    return filterStocks(allStocks, swsMap, stockFilters, search, shariahOnly);
-  }, [filtersActive, allStocks, swsMap, stockFilters, search, shariahOnly]);
+    if (!customStockSortActive) return [];
+    const filtered = filterStocks(allStocks, swsMap, stockFilters, search, shariahOnly);
+    return stockSort.field ? sortStocks(filtered, swsMap, stockSort.field, stockSort.dir) : filtered;
+  }, [customStockSortActive, allStocks, swsMap, stockFilters, search, shariahOnly, stockSort]);
 
   const displayedStocks = useMemo(() => {
-    if (!filtersActive) return stocks;
+    if (!customStockSortActive) return stocks;
     const start = (page - 1) * 20;
     return filteredAllStocks.slice(start, start + 20);
-  }, [filtersActive, stocks, filteredAllStocks, page]);
+  }, [customStockSortActive, stocks, filteredAllStocks, page]);
 
-  const effectiveTotalCount = tab === 'stocks' && filtersActive ? filteredAllStocks.length : totalCount;
+  const sortedIndices = useMemo(() => {
+    if (!indexSort.field) return indices;
+    const mult = indexSort.dir === 'asc' ? 1 : -1;
+    const f = indexSort.field;
+    return [...indices].sort((a, b) => {
+      if (f === 'name') return (a.nameAr || '').localeCompare(b.nameAr || '', 'ar') * mult;
+      if (f === 'code') return a.code.localeCompare(b.code) * mult;
+      const va =
+        f === 'value'
+          ? a.lastValue ?? null
+          : f === 'changePct'
+          ? a.changePct ?? null
+          : a.constituentsCount ?? a.constituentCount ?? a.stockCount ?? null;
+      const vb =
+        f === 'value'
+          ? b.lastValue ?? null
+          : f === 'changePct'
+          ? b.changePct ?? null
+          : b.constituentsCount ?? b.constituentCount ?? b.stockCount ?? null;
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return (va - vb) * mult;
+    });
+  }, [indices, indexSort]);
+
+  const sortedSectors = useMemo(() => {
+    const mult = sectorSort.dir === 'asc' ? 1 : -1;
+    const f = sectorSort.field;
+    return [...sectors].sort((a, b) => {
+      if (f === 'name') return (a.nameAr || '').localeCompare(b.nameAr || '', 'ar') * mult;
+      const va =
+        f === 'count'
+          ? a.stocksCount ?? a.stockCount ?? null
+          : a.complianceRatePct ?? a.shariahCompliancePct ?? null;
+      const vb =
+        f === 'count'
+          ? b.stocksCount ?? b.stockCount ?? null
+          : b.complianceRatePct ?? b.shariahCompliancePct ?? null;
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return (va - vb) * mult;
+    });
+  }, [sectors, sectorSort]);
+
+  const effectiveTotalCount =
+    tab === 'stocks' && customStockSortActive
+      ? filteredAllStocks.length
+      : tab === 'funds' && customFundSortActive
+      ? filteredAndSortedFunds.length
+      : totalCount;
 
   const stockSectorOptions = useMemo(() => {
     const src = allStocks.length > 0 ? allStocks : stocks;
@@ -353,35 +490,101 @@ export default function MarketsPage() {
             </button>
           )}
 
+          {tab === 'funds' && (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[12.5px]">
+              <span className="text-[var(--ink-muted)] font-bold">ترتيب:</span>
+              <select
+                value={fundSort.field}
+                onChange={(e) => {
+                  setFundSort((p) => ({ ...p, field: e.target.value as 'name' | 'price' | 'return1Y' }));
+                  setPage(1);
+                }}
+                className="bg-transparent font-bold text-[var(--ink)] outline-none cursor-pointer"
+              >
+                <option value="return1Y">العائد السنوي</option>
+                <option value="price">سعر الوثيقة</option>
+                <option value="name">الاسم</option>
+              </select>
+              <button
+                type="button"
+                onClick={() => {
+                  setFundSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }));
+                  setPage(1);
+                }}
+                className="p-1 rounded-lg hover:bg-[var(--surface-subtle)] cursor-pointer text-[var(--accent)]"
+                title={fundSort.dir === 'desc' ? 'تنازلي' : 'تصاعدي'}
+              >
+                {fundSort.dir === 'desc' ? <ArrowDown className="w-3.5 h-3.5" /> : <ArrowUp className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+          )}
+
           {tab === 'stocks' && (
-            <button
-              type="button"
-              onClick={() => {
-                setShowFilters((v) => !v);
-                if (allStocks.length === 0) {
-                  Promise.all([
-                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
-                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
-                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
-                  ]).then((pages) => {
-                    setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
-                  });
-                }
-              }}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold cursor-pointer ${
-                showFilters || filtersActive
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)]'
-              }`}
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-              <span>فلاتر متقدمة</span>
-              {activeFilterCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[11px] num-ltr">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
+            <>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[12.5px]">
+                <span className="text-[var(--ink-muted)] font-bold">ترتيب:</span>
+                <select
+                  value={stockSort.field ?? ''}
+                  onChange={(e) => {
+                    const v = e.target.value as StockSortField | '';
+                    setStockSort((p) => ({ ...p, field: v ? v : null }));
+                    setPage(1);
+                  }}
+                  className="bg-transparent font-bold text-[var(--ink)] outline-none cursor-pointer"
+                >
+                  <option value="">الافتراضي</option>
+                  <option value="fairValue">القيمة العادلة</option>
+                  <option value="price">السعر</option>
+                  <option value="pe">P/E</option>
+                  <option value="peg">PEG</option>
+                  <option value="earningsGrowth">نمو الأرباح %</option>
+                  <option value="sector">القطاع</option>
+                  <option value="name">الاسم</option>
+                </select>
+                {stockSort.field && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStockSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }));
+                      setPage(1);
+                    }}
+                    className="p-1 rounded-lg hover:bg-[var(--surface-subtle)] cursor-pointer text-[var(--accent)]"
+                    title={stockSort.dir === 'desc' ? 'تنازلي' : 'تصاعدي'}
+                  >
+                    {stockSort.dir === 'desc' ? <ArrowDown className="w-3.5 h-3.5" /> : <ArrowUp className="w-3.5 h-3.5" />}
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowFilters((v) => !v);
+                  if (allStocks.length === 0) {
+                    Promise.all([
+                      apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
+                      apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
+                      apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
+                    ]).then((pages) => {
+                      setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
+                    });
+                  }
+                }}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold cursor-pointer ${
+                  showFilters || filtersActive
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                <span>فلاتر متقدمة</span>
+                {activeFilterCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[11px] num-ltr">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -607,16 +810,41 @@ export default function MarketsPage() {
             <thead>
               <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
                 <th className="py-3 px-4 text-start">مقارنة</th>
-                <th className="py-3 px-4 text-start">الصندوق ومدير الأصول</th>
+                <SortableTh
+                  label="الصندوق ومدير الأصول"
+                  active={fundSort.field === 'name'}
+                  dir={fundSort.dir}
+                  onClick={() => {
+                    setFundSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }));
+                    setPage(1);
+                  }}
+                />
                 <th className="py-3 px-4 text-start hidden sm:table-cell">النوع</th>
                 <th className="py-3 px-4 text-start">الشرعية</th>
-                <th className="py-3 px-4 text-start hidden md:table-cell">سعر الوثيقة</th>
-                <th className="py-3 px-4 text-start">العائد السنوي</th>
+                <SortableTh
+                  label="سعر الوثيقة"
+                  active={fundSort.field === 'price'}
+                  dir={fundSort.dir}
+                  className="hidden md:table-cell"
+                  onClick={() => {
+                    setFundSort((p) => ({ field: 'price', dir: p.field === 'price' && p.dir === 'desc' ? 'asc' : 'desc' }));
+                    setPage(1);
+                  }}
+                />
+                <SortableTh
+                  label="العائد السنوي"
+                  active={fundSort.field === 'return1Y'}
+                  dir={fundSort.dir}
+                  onClick={() => {
+                    setFundSort((p) => ({ field: 'return1Y', dir: p.field === 'return1Y' && p.dir === 'desc' ? 'asc' : 'desc' }));
+                    setPage(1);
+                  }}
+                />
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
             <tbody>
-              {funds.map((f) => {
+              {displayedFunds.map((f) => {
                 const selected = compareIds.some((x) => x.id === f.id);
                 const matched = matchStartaFund(f, startaFunds);
                 const effPrice =
@@ -692,11 +920,44 @@ export default function MarketsPage() {
           <table className="w-full border-collapse text-[13.5px]">
             <thead>
               <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
-                <th className="py-3 px-4 text-start">السهم</th>
-                <th className="py-3 px-4 text-start hidden sm:table-cell">القطاع</th>
+                <SortableTh
+                  label="السهم"
+                  active={stockSort.field === 'name'}
+                  dir={stockSort.dir}
+                  onClick={() => {
+                    setStockSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }));
+                    setPage(1);
+                  }}
+                />
+                <SortableTh
+                  label="القطاع"
+                  active={stockSort.field === 'sector'}
+                  dir={stockSort.dir}
+                  className="hidden sm:table-cell"
+                  onClick={() => {
+                    setStockSort((p) => ({ field: 'sector', dir: p.field === 'sector' && p.dir === 'asc' ? 'desc' : 'asc' }));
+                    setPage(1);
+                  }}
+                />
                 <th className="py-3 px-4 text-start">الشرعية</th>
-                <th className="py-3 px-4 text-start">السعر</th>
-                <th className="py-3 px-4 text-start">القيمة العادلة</th>
+                <SortableTh
+                  label="السعر"
+                  active={stockSort.field === 'price'}
+                  dir={stockSort.dir}
+                  onClick={() => {
+                    setStockSort((p) => ({ field: 'price', dir: p.field === 'price' && p.dir === 'desc' ? 'asc' : 'desc' }));
+                    setPage(1);
+                  }}
+                />
+                <SortableTh
+                  label="القيمة العادلة"
+                  active={stockSort.field === 'fairValue'}
+                  dir={stockSort.dir}
+                  onClick={() => {
+                    setStockSort((p) => ({ field: 'fairValue', dir: p.field === 'fairValue' && p.dir === 'desc' ? 'asc' : 'desc' }));
+                    setPage(1);
+                  }}
+                />
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
@@ -768,16 +1029,41 @@ export default function MarketsPage() {
           <table className="w-full border-collapse text-[13.5px]">
             <thead>
               <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
-                <th className="py-3 px-4 text-start">المؤشر</th>
-                <th className="py-3 px-4 text-start">الرمز</th>
-                <th className="py-3 px-4 text-start">القيمة</th>
-                <th className="py-3 px-4 text-start">التغير %</th>
-                <th className="py-3 px-4 text-start">عدد الأسهم</th>
+                <SortableTh
+                  label="المؤشر"
+                  active={indexSort.field === 'name'}
+                  dir={indexSort.dir}
+                  onClick={() => setIndexSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }))}
+                />
+                <SortableTh
+                  label="الرمز"
+                  active={indexSort.field === 'code'}
+                  dir={indexSort.dir}
+                  onClick={() => setIndexSort((p) => ({ field: 'code', dir: p.field === 'code' && p.dir === 'asc' ? 'desc' : 'asc' }))}
+                />
+                <SortableTh
+                  label="القيمة"
+                  active={indexSort.field === 'value'}
+                  dir={indexSort.dir}
+                  onClick={() => setIndexSort((p) => ({ field: 'value', dir: p.field === 'value' && p.dir === 'desc' ? 'asc' : 'desc' }))}
+                />
+                <SortableTh
+                  label="التغير %"
+                  active={indexSort.field === 'changePct'}
+                  dir={indexSort.dir}
+                  onClick={() => setIndexSort((p) => ({ field: 'changePct', dir: p.field === 'changePct' && p.dir === 'desc' ? 'asc' : 'desc' }))}
+                />
+                <SortableTh
+                  label="عدد الأسهم"
+                  active={indexSort.field === 'count'}
+                  dir={indexSort.dir}
+                  onClick={() => setIndexSort((p) => ({ field: 'count', dir: p.field === 'count' && p.dir === 'desc' ? 'asc' : 'desc' }))}
+                />
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
             <tbody>
-              {indices.map((i) => (
+              {sortedIndices.map((i) => (
                 <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
                   <td className="py-3 px-4 text-start font-bold">{i.nameAr}</td>
                   <td className="py-3 px-4 text-start font-extrabold text-[var(--accent)]">
@@ -807,13 +1093,28 @@ export default function MarketsPage() {
           <table className="w-full border-collapse text-[13.5px]">
             <thead>
               <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
-                <th className="py-3 px-4 text-start">القطاع</th>
-                <th className="py-3 px-4 text-start">عدد الأسهم</th>
-                <th className="py-3 px-4 text-start">نسبة التوافق</th>
+                <SortableTh
+                  label="القطاع"
+                  active={sectorSort.field === 'name'}
+                  dir={sectorSort.dir}
+                  onClick={() => setSectorSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }))}
+                />
+                <SortableTh
+                  label="عدد الأسهم"
+                  active={sectorSort.field === 'count'}
+                  dir={sectorSort.dir}
+                  onClick={() => setSectorSort((p) => ({ field: 'count', dir: p.field === 'count' && p.dir === 'desc' ? 'asc' : 'desc' }))}
+                />
+                <SortableTh
+                  label="نسبة التوافق"
+                  active={sectorSort.field === 'compliance'}
+                  dir={sectorSort.dir}
+                  onClick={() => setSectorSort((p) => ({ field: 'compliance', dir: p.field === 'compliance' && p.dir === 'desc' ? 'asc' : 'desc' }))}
+                />
               </tr>
             </thead>
             <tbody>
-              {sectors.map((sec) => {
+              {sortedSectors.map((sec) => {
                 const count = sec.stocksCount ?? sec.stockCount;
                 const compliance = sec.complianceRatePct ?? sec.shariahCompliancePct;
                 return (
@@ -860,5 +1161,42 @@ export default function MarketsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+function SortableTh({
+  label,
+  active,
+  dir,
+  onClick,
+  className = '',
+}: {
+  label: string;
+  active: boolean;
+  dir: SortDir;
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <th className={`py-3 px-4 text-start ${className}`}>
+      <button
+        type="button"
+        onClick={onClick}
+        className={`inline-flex items-center gap-1 font-bold cursor-pointer bg-transparent border-0 p-0 text-inherit hover:text-[var(--ink)] ${
+          active ? 'text-[var(--accent)]' : ''
+        }`}
+      >
+        <span>{label}</span>
+        {active ? (
+          dir === 'asc' ? (
+            <ArrowUp className="w-3.5 h-3.5" />
+          ) : (
+            <ArrowDown className="w-3.5 h-3.5" />
+          )
+        ) : (
+          <ArrowUpDown className="w-3 h-3 opacity-45" />
+        )}
+      </button>
+    </th>
   );
 }

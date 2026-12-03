@@ -197,3 +197,62 @@ export function filterStocks<T extends StockValuationInput>(
     return true;
   });
 }
+
+export type SortDir = 'asc' | 'desc';
+export type StockSortField =
+  | 'name'
+  | 'sector'
+  | 'price'
+  | 'fairValue'
+  | 'pe'
+  | 'peg'
+  | 'earningsGrowth';
+
+export function sortStocks<T extends StockValuationInput>(
+  stocks: T[],
+  swsMap: Record<string, SwsStockMetrics>,
+  field: StockSortField,
+  dir: SortDir
+): T[] {
+  const mult = dir === 'asc' ? 1 : -1;
+  return [...stocks].sort((a, b) => {
+    if (field === 'name') {
+      const na = a.nameAr || a.nameEn || a.ticker;
+      const nb = b.nameAr || b.nameEn || b.ticker;
+      return na.localeCompare(nb, 'ar') * mult;
+    }
+    if (field === 'sector') {
+      const sa = a.sectorNameAr || 'عام';
+      const sb = b.sectorNameAr || 'عام';
+      return sa.localeCompare(sb, 'ar') * mult;
+    }
+
+    const va = computeStockValuation(a, swsMap[a.ticker.toUpperCase()]);
+    const vb = computeStockValuation(b, swsMap[b.ticker.toUpperCase()]);
+    const numA =
+      field === 'price'
+        ? va.price
+        : field === 'fairValue'
+        ? va.listFairValue.value
+        : field === 'pe'
+        ? va.pe
+        : field === 'peg'
+        ? va.peg
+        : va.earningsGrowthPct;
+    const numB =
+      field === 'price'
+        ? vb.price
+        : field === 'fairValue'
+        ? vb.listFairValue.value
+        : field === 'pe'
+        ? vb.pe
+        : field === 'peg'
+        ? vb.peg
+        : vb.earningsGrowthPct;
+
+    if (numA == null && numB == null) return 0;
+    if (numA == null) return 1;
+    if (numB == null) return -1;
+    return (numA - numB) * mult;
+  });
+}

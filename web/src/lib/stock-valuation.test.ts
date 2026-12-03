@@ -3,6 +3,7 @@ import {
   computeStockValuation,
   EMPTY_STOCK_FILTERS,
   filterStocks,
+  sortStocks,
   type StockValuationInput,
   type SwsStockMetrics,
 } from './stock-valuation';
@@ -58,5 +59,23 @@ describe('Stock Valuation & Screener Filters', () => {
       true
     );
     expect(res.map((s) => s.ticker)).toEqual(['PHDC']);
+  });
+
+  it('sorts stocks by numeric valuation metrics with nulls always at the bottom', () => {
+    const stocks: StockValuationInput[] = [
+      { ticker: 'NONE', closingPrice: 10 },
+      { ticker: 'CLHO', closingPrice: 14.21, peRatio: 42.61 },
+      { ticker: 'PHDC', closingPrice: 11.36, peRatio: 7.95 },
+    ];
+    const swsMap: Record<string, SwsStockMetrics> = {
+      PHDC: { price: 11.36, peRatio: 7.95, earningsGrowthPct: 54.7, pegRatio: 0.145 },
+      CLHO: { price: 14.21, peRatio: 42.61, earningsGrowthPct: 35.4, pegRatio: 1.204 },
+    };
+
+    const byPegAsc = sortStocks(stocks, swsMap, 'peg', 'asc');
+    expect(byPegAsc.map((s) => s.ticker)).toEqual(['PHDC', 'CLHO', 'NONE']);
+
+    const byFvDesc = sortStocks(stocks, swsMap, 'fairValue', 'desc');
+    expect(byFvDesc.map((s) => s.ticker)).toEqual(['PHDC', 'CLHO', 'NONE']);
   });
 });
