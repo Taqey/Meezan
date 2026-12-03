@@ -1,0 +1,332 @@
+<div class="ag-landing">
+  <!-- ==================== SCREEN 1: HERO + LIVE APP SIMULATOR ==================== -->
+  <section class="ag-hero">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="ag-wrap hero-layout">
+      <div class="hero-copy">
+        <div class="hero-eyebrow" data-hero-item>
+          <lucide-icon [img]="ScaleIcon" size="15"></lucide-icon>
+          <span>المساعد الاقتصادي الشخصي للسوق المصري</span>
+        </div>
+
+        <h1 class="hero-h1" data-hero-item>
+          قراراتك المالية في مصر...
+          <span>بميزان واضح، مش تخمين</span>
+        </h1>
+
+        <p class="hero-lead" data-hero-item>
+          نظّم دخلك وطوارئك، قارن الكاش بالتقسيط وشراء الشقة بالإيجار، واحصل على توزيع استثماري دقيق بأفضل الصناديق الشرعية المصرية — بدون تعقيد أو ترشيح عشوائي للأسهم.
+        </p>
+
+        <div class="hero-cta-row" data-hero-item>
+          <a routerLink="/assistant" class="ag-btn ag-btn-primary">
+            <span>ابدأ خطتك المالية الآن</span>
+            <lucide-icon [img]="ArrowLeftIcon" size="17"></lucide-icon>
+          </a>
+          <a routerLink="/markets" class="ag-btn ag-btn-ghost">
+            <span>تصفح بوابة الأسواق</span>
+            <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+          </a>
+        </div>
+
+        <div class="hero-metrics" data-hero-item>
+          <div>
+            <strong class="mz-ltr">{{ overview.totalFunds }}</strong>
+            <span>صندوق استثماري</span>
+          </div>
+          <i class="sep"></i>
+          <div>
+            <strong class="mz-ltr">{{ overview.totalStocks }}</strong>
+            <span>سهم بالبورصة</span>
+          </div>
+          <i class="sep"></i>
+          <div>
+            <strong class="mz-ltr">{{ overview.totalIndices }}</strong>
+            <span>مؤشرات رسمية</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live App-Frame -->
+      <div class="hero-frame" data-hero-item>
+        <div class="app-frame">
+          <div class="frame-top">
+            <div>
+              <span class="frame-tag">محاكي ميزان التفاعلي</span>
+              <h2>اختبر توزيع فائضك الشهري فوراً</h2>
+            </div>
+            <div class="profile-pills" role="group" aria-label="مستوى المخاطرة">
+              <button type="button" [class.active]="profile === 'conservative'" (click)="setProfile('conservative')">متحفظ</button>
+              <button type="button" [class.active]="profile === 'balanced'" (click)="setProfile('balanced')">متوازن</button>
+              <button type="button" [class.active]="profile === 'growth'" (click)="setProfile('growth')">نمو</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>الفائض الشهري المتاح للاستثمار</span>
+              <strong class="mz-ltr">{{ surplus | number:'1.0-0' }} EGP</strong>
+            </div>
+            <input
+              type="range"
+              min="5000"
+              max="100000"
+              step="1000"
+              [(ngModel)]="surplus"
+              aria-label="الفائض الشهري بالجنيه المصري"
+              class="ag-range" />
+          </div>
+
+          <!-- 60fps Allocation Number-Line -->
+          <div class="nl-wrap">
+            <div class="nl-track">
+              <span
+                *ngFor="let b of buckets"
+                class="nl-part"
+                [ngClass]="b.colorClass"
+                [style.width.%]="b.pct">
+              </span>
+            </div>
+            <div class="nl-scale mz-ltr">
+              <span>0%</span>
+              <span>50%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="bucket-list">
+            <div class="bucket-item" *ngFor="let b of buckets">
+              <div class="bi-name">
+                <i class="bi-dot" [ngClass]="b.colorClass"></i>
+                <span>{{ b.label }}</span>
+                <small class="mz-ltr">{{ b.pct }}%</small>
+              </div>
+              <strong class="bi-val mz-ltr">{{ b.amount | number:'1.0-0' }} EGP</strong>
+            </div>
+          </div>
+
+          <a routerLink="/assistant" class="frame-cta">
+            <span>انتقل للخطة الكاملة بأرقامك الحقيقية وأفضل الصناديق</span>
+            <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: INFLATION REALITY CONTRAST ==================== -->
+  <section class="ag-section ag-band" data-reveal>
+    <div class="ag-wrap contrast-grid">
+      <div class="contrast-copy">
+        <span class="ag-kicker">واقع السوق المصري</span>
+        <h2>الفلوس الراكنة بتخسر قيمتها... والخطة الواضحة بتحمي مستقبلك</h2>
+        <p>
+          بناءً على الفائض اللي اخترته فوق (<strong class="mz-ltr">{{ surplus | number:'1.0-0' }} EGP</strong> شهرياً)، شوف الفرق التقديري خلال 5 سنوات بين ترك المدخرات كاش بدون استثمار، وبين توزيعها بذكاء في أوعية متنوعة تواجه التضخم.
+        </p>
+        <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }" class="ag-btn ag-btn-ghost">
+          <span>احسب تأثير التضخم على مدخراتك</span>
+          <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+        </a>
+      </div>
+
+      <div class="contrast-card">
+        <div class="cc-row">
+          <div class="cc-head">
+            <span>قيمة محفظة ميزان المتنوعة (بعد 5 سنوات)</span>
+            <strong class="mz-ltr good">{{ plannedPortfolio5Y | number:'1.0-0' }} EGP</strong>
+          </div>
+          <div class="cc-bar-bg">
+            <div class="cc-bar-fill good" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="cc-row">
+          <div class="cc-head">
+            <span>القوة الشرائية للكاش الراكد بدون عائد</span>
+            <strong class="mz-ltr bad">{{ idleCash5Y | number:'1.0-0' }} EGP</strong>
+          </div>
+          <div class="cc-bar-bg">
+            <div class="cc-bar-fill bad" [style.width.%]="(idleCash5Y / plannedPortfolio5Y) * 100"></div>
+          </div>
+        </div>
+
+        <p class="cc-note">* أرقام تقديرية تعليمية لتوضيح أثر التضخم والعائد المركب على المدى المتوسط.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: 3 EGYPTIAN DECISIONS BENTO ==================== -->
+  <section class="ag-section" data-reveal>
+    <div class="ag-wrap">
+      <div class="ag-head">
+        <span class="ag-kicker">حاسبات القرار اليومي</span>
+        <h2>أهم 3 قرارات مالية بتواجهك في مصر</h2>
+        <p>قبل ما تمضي شيك تقسيط أو تحجز شقة أو تجمد فلوسك، اختبر الأرقام الحقيقية هنا.</p>
+      </div>
+
+      <div class="bento-3">
+        <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }" class="bento-card">
+          <div class="bento-top">
+            <span class="bento-icon"><lucide-icon [img]="CalculatorIcon" size="21"></lucide-icon></span>
+            <span class="mz-pill good">فرصة بديلة</span>
+          </div>
+          <h3>كاش vs تقسيط vs مرابحة</h3>
+          <p>تحسبلك تكلفة القسط الفعلية مقارنة بعائد استثمار نفس المبلغ في صندوق نقدي أو متوازن.</p>
+          <div class="bento-preview">
+            <span>مثال: كاش 100 ألف vs تقسيط 0%</span>
+            <strong class="mz-ltr">+18,400 EGP وفر</strong>
+          </div>
+          <span class="bento-go">افتح الحاسبة <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }" class="bento-card">
+          <div class="bento-top">
+            <span class="bento-icon"><lucide-icon [img]="BuildingIcon" size="21"></lucide-icon></span>
+            <span class="mz-pill gold">قرار عقاري</span>
+          </div>
+          <h3>شراء شقة vs إيجار + استثمار</h3>
+          <p>مقارنة واضحة بين المقدم والأقساط مقابل الإيجار واستثمار فارق السيولة على 5–15 سنة.</p>
+          <div class="bento-preview">
+            <span>نقطة التعادل التقديرية</span>
+            <strong class="mz-ltr">8.5 سنوات</strong>
+          </div>
+          <span class="bento-go">قارن الآن <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }" class="bento-card">
+          <div class="bento-top">
+            <span class="bento-icon"><lucide-icon [img]="FlameIcon" size="21"></lucide-icon></span>
+            <span class="mz-pill warn">حماية السيولة</span>
+          </div>
+          <h3>حاسبة الغلا والتضخم</h3>
+          <p>اعرف المبلغ اللي هتحتاجه مستقبلاً عشان تحافظ على نفس مستواك المعيشي الحالي.</p>
+          <div class="bento-preview">
+            <span>تضخم مرجعي</span>
+            <strong class="mz-ltr">24% سنوياً</strong>
+          </div>
+          <span class="bento-go">اختبر مدخراتك <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: ANIMATED FLOW ARCHITECTURE ==================== -->
+  <section class="ag-section ag-band" data-reveal>
+    <div class="ag-wrap">
+      <div class="ag-head">
+        <span class="ag-kicker">محرك التخصيص الذكي</span>
+        <h2>إزاي ميزان بيحوّل وضعك لخطة تنفيذية؟</h2>
+      </div>
+
+      <div class="pulse-flow">
+        <div class="flow-node">
+          <span class="fn-step">01</span>
+          <h3>بياناتك والتزاماتك</h3>
+          <p>الدخل، الأقساط، وصندوق الطوارئ.</p>
+        </div>
+        <div class="flow-line"><i class="pulse-dot"></i></div>
+        <div class="flow-node">
+          <span class="fn-step">02</span>
+          <h3>بناء شخصيتك المالية</h3>
+          <p>تقييم المخاطر والأفق الزمني والالتزام الشرعي.</p>
+        </div>
+        <div class="flow-line"><i class="pulse-dot delay-1"></i></div>
+        <div class="flow-node">
+          <span class="fn-step">03</span>
+          <h3>خط الأرقام والنسب</h3>
+          <p>توزيع دقيق بالجنيه على كل وعاء استثماري.</p>
+        </div>
+        <div class="flow-line"><i class="pulse-dot delay-2"></i></div>
+        <div class="flow-node highlight">
+          <span class="fn-step">04</span>
+          <h3>ترشيح بدون تشتيت</h3>
+          <p>أفضل صندوق لكل فئة للمبتدئ — والفئات فقط للمحترف بدون ترشيح أسهم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: LIVE EGYPTIAN MARKET LEDGER ==================== -->
+  <section class="ag-section" data-reveal>
+    <div class="ag-wrap">
+      <div class="ledger-head">
+        <div>
+          <span class="ag-kicker">نبض السوق المصري مباشرة</span>
+          <h2>المؤشرات وأعلى الصناديق أداءً</h2>
+        </div>
+        <a routerLink="/markets" class="ag-btn ag-btn-ghost">
+          <span>فتح بوابة الأسواق الكاملة</span>
+          <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+        </a>
+      </div>
+
+      <!-- Indices Strip -->
+      <div class="indices-strip" *ngIf="overview.indices.length">
+        <a [routerLink]="['/indices', idx.code]" class="idx-chip" *ngFor="let idx of overview.indices.slice(0, 5)">
+          <span class="idx-code mz-ltr">{{ idx.code }}</span>
+          <strong class="idx-val mz-ltr" *ngIf="idx.lastValue != null">{{ idx.lastValue | number:'1.0-2' }}</strong>
+          <span class="idx-chg mz-ltr" [class.up]="idx.changePct >= 0" [class.down]="idx.changePct < 0" *ngIf="idx.changePct != null">
+            {{ idx.changePct >= 0 ? '+' : '' }}{{ idx.changePct | number:'1.2-2' }}%
+          </span>
+        </a>
+      </div>
+
+      <!-- Clean Financial Table -->
+      <div class="ledger-table-wrap" *ngIf="overview.topFunds.length">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>الصندوق ومدير الأصول</th>
+              <th>التصنيف</th>
+              <th>الشرعية</th>
+              <th>سعر الوثيقة</th>
+              <th>العائد السنوي</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let f of overview.topFunds">
+              <td>
+                <a [routerLink]="['/funds', f.slug]" class="fund-link">
+                  <strong>{{ f.nameAr }}</strong>
+                  <small>{{ f.managerNameAr }}</small>
+                </a>
+              </td>
+              <td><span class="mz-pill neutral">{{ f.category }}</span></td>
+              <td>
+                <span class="mz-pill" [class.good]="f.shariahCompliant" [class.neutral]="!f.shariahCompliant">
+                  {{ f.shariahCompliant ? 'متوافق شرعياً' : 'تقليدي' }}
+                </span>
+              </td>
+              <td class="mz-ltr">{{ f.nav != null ? (f.nav | number:'1.2-2') : '—' }}</td>
+              <td class="mz-ltr ret-cell" [class.good]="(f.return1Y ?? 0) >= 0">
+                {{ f.return1Y != null ? ((f.return1Y >= 0 ? '+' : '') + (f.return1Y | number:'1.2-2') + '%') : '—' }}
+              </td>
+              <td>
+                <a [routerLink]="['/funds', f.slug]" class="row-go" aria-label="تفاصيل الصندوق">
+                  <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 6: CLOSING STATEMENT ==================== -->
+  <section class="ag-closing" data-reveal>
+    <div class="ag-wrap">
+      <div class="closing-box">
+        <div>
+          <span class="closing-kicker">جاهز للبدء؟</span>
+          <h2>رتّب ميزانيتك، اختبر قراراتك، واستثمر بثقة في أقل من دقيقتين</h2>
+        </div>
+        <a routerLink="/assistant" class="ag-btn ag-btn-primary closing-cta">
+          <span>ابدأ المساعد الاقتصادي الآن</span>
+          <lucide-icon [img]="ArrowLeftIcon" size="18"></lucide-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

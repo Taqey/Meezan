@@ -1,0 +1,110 @@
+<section class="ag-wrap tools-page">
+  <header class="tools-head">
+    <span class="tools-kicker">أدوات المستثمر والشرعية</span>
+    <h1>مساحة العمل الشرعية والمتابعة</h1>
+    <p>احسب مبلغ التطهير بدقة، راجع الضوابط الشرعية المعتمدة، وتابع قائمة أسهمك المفضلة في مكان واحد.</p>
+
+    <div class="tools-tabs" role="tablist">
+      <button type="button" [class.active]="tab === 'purification'" (click)="tab = 'purification'">
+        <lucide-icon [img]="CalcIcon" size="16"></lucide-icon>
+        <span>حاسبة التطهير</span>
+      </button>
+      <button type="button" [class.active]="tab === 'shariah'" (click)="tab = 'shariah'">
+        <lucide-icon [img]="ShieldIcon" size="16"></lucide-icon>
+        <span>المعايير الشرعية</span>
+      </button>
+      <button type="button" [class.active]="tab === 'favorites'" (click)="tab = 'favorites'">
+        <lucide-icon [img]="HeartIcon" size="16"></lucide-icon>
+        <span>المفضلة ({{ favoriteSymbols.length }})</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TAB 1: PURIFICATION -->
+  <div class="tools-grid" *ngIf="tab === 'purification'">
+    <div class="tools-card">
+      <h2>بيانات التوزيع أو الربح</h2>
+      <div class="field">
+        <label for="shares">عدد الأسهم / الوثائق</label>
+        <input id="shares" type="number" min="0" [(ngModel)]="sharesCount" class="mz-ltr" />
+      </div>
+      <div class="field">
+        <label for="div">قيمة التوزيع أو الربح للسهم (ج.م)</label>
+        <input id="div" type="number" min="0" step="0.1" [(ngModel)]="dividendPerShare" class="mz-ltr" />
+      </div>
+      <div class="field">
+        <label for="ratio">نسبة الإيراد غير المتوافق (%)</label>
+        <input id="ratio" type="number" min="0" max="100" step="0.1" [(ngModel)]="impureRatioPct" class="mz-ltr" />
+      </div>
+    </div>
+
+    <div class="tools-card result-card">
+      <span class="tools-kicker">نتيجة التطهير</span>
+      <div class="res-big mz-ltr">{{ purificationAmount | number:'1.2-2' }} EGP</div>
+      <p>المبلغ الواجب إخراجه بنية التطهير من إجمالي التوزيعات.</p>
+
+      <div class="res-rows">
+        <div class="res-row">
+          <span>إجمالي التوزيع</span>
+          <strong class="mz-ltr">{{ totalDividend | number:'1.2-2' }} EGP</strong>
+        </div>
+        <div class="res-row">
+          <span>الصافي الطيب لك</span>
+          <strong class="mz-ltr good">{{ netHalalDividend | number:'1.2-2' }} EGP</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SHARIAH STANDARDS -->
+  <div class="standards-grid" *ngIf="tab === 'shariah'">
+    <div class="tools-card">
+      <span class="mz-pill good">النشاط الأساسي</span>
+      <h3>نقاء النشاط التجاري</h3>
+      <p>يُشترط ألا يكون النشاط الأساسي للشركة محرماً (مثل البنوك الربوية، التأمين التجاري، الخمور، أو القمار).</p>
+    </div>
+    <div class="tools-card">
+      <span class="mz-pill gold">حد الديون الربوية</span>
+      <h3>أقل من 30% من القيمة السوقية</h3>
+      <p>ألا تتجاوز القروض والتمويلات ذات الفائدة 30% من إجمالي القيمة السوقية أو الأصول وفق المعيار الشرعي المعتمد.</p>
+    </div>
+    <div class="tools-card">
+      <span class="mz-pill gold">الإيداعات والسندات الربوية</span>
+      <h3>أقل من 30% من الأصول</h3>
+      <p>ألا تتجاوز الأرصدة النقدية المودعة بفوائد ربوية والأوراق المالية الربوية 30%.</p>
+    </div>
+    <div class="tools-card">
+      <span class="mz-pill warn">حد الإيراد المختلط</span>
+      <h3>أقل من 5% من إجمالي الإيراد</h3>
+      <p>إذا وجد إيراد ثانوي غير متوافق لا يتجاوز 5%، يتم تطهير نسبته من الأرباح الموزعة عبر حاسبة التطهير.</p>
+    </div>
+  </div>
+
+  <!-- TAB 3: FAVORITES -->
+  <div class="tools-card" *ngIf="tab === 'favorites'">
+    <h2>قائمة الأسهم المفضلة</h2>
+    <div class="fav-list" *ngIf="favoriteSymbols.length; else noFavs">
+      <div class="fav-row" *ngFor="let sym of favoriteSymbols">
+        <a [routerLink]="['/stocks', sym]" class="fav-link">
+          <strong class="mz-ltr">{{ sym }}</strong>
+          <span>عرض تفاصيل السهم والقيمة العادلة</span>
+        </a>
+        <div class="fav-actions">
+          <a [routerLink]="['/stocks', sym]" class="ag-btn ag-btn-ghost btn-sm">
+            <span>فتح</span>
+            <lucide-icon [img]="ChevronLeftIcon" size="14"></lucide-icon>
+          </a>
+          <button type="button" class="del-btn" (click)="removeFavorite(sym)" aria-label="حذف من المفضلة">
+            <lucide-icon [img]="TrashIcon" size="15"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+    <ng-template #noFavs>
+      <div class="empty-favs">
+        <p>لم تقم بإضافة أي أسهم للمفضلة بعد.</p>
+        <a routerLink="/stocks" class="ag-btn ag-btn-primary">تصفح الأسهم الآن</a>
+      </div>
+    </ng-template>
+  </div>
+</section>
