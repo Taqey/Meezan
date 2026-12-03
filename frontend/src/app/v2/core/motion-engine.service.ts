@@ -17,62 +17,108 @@ export class MotionEngineService {
     gsap.killTweensOf(el);
     gsap.fromTo(
       el,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out', force3D: true, clearProps: 'transform,opacity' }
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', force3D: true, clearProps: 'transform,opacity' }
     );
   }
 
   /**
-   * Staggered hero entrance for [data-hero-item] elements.
+   * Tasteskill 2.5.1 Hero Word-Mask Entrance:
+   * H1 lines rise out of overflow masks (700ms, 80ms stagger), followed by lead/CTAs/cockpit.
+   * Runs once on load; content remains readable at rest under reduced motion.
    */
-  heroChoreography(container: HTMLElement | null): void {
+  heroWordMaskEntrance(container: HTMLElement | null): void {
     if (!container || this.reduced) return;
-    const items = container.querySelectorAll('[data-hero-item]');
-    if (!items.length) return;
-    gsap.killTweensOf(items);
-    gsap.fromTo(
-      items,
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.52, stagger: 0.07, ease: 'power3.out', force3D: true, clearProps: 'transform,opacity' }
-    );
+
+    const lines = container.querySelectorAll('.h1-mask-line');
+    if (lines.length) {
+      gsap.killTweensOf(lines);
+      gsap.fromTo(
+        lines,
+        { yPercent: 108 },
+        {
+          yPercent: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          force3D: true,
+          clearProps: 'transform'
+        }
+      );
+    }
+
+    const followItems = container.querySelectorAll('[data-hero-item]');
+    if (followItems.length) {
+      gsap.killTweensOf(followItems);
+      gsap.fromTo(
+        followItems,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.52,
+          delay: 0.14,
+          stagger: 0.06,
+          ease: 'power3.out',
+          force3D: true,
+          clearProps: 'transform,opacity'
+        }
+      );
+    }
   }
 
   /**
-   * Lightweight IntersectionObserver reveals for [data-reveal] blocks — zero scroll-jacking.
+   * The Dealt Moment (Orvante-inspired):
+   * Native 60fps scroll-lit manifesto — illuminates words progressively as user scrolls,
+   * throttled via requestAnimationFrame with zero scroll-jacking.
    */
-  observeReveals(container: HTMLElement | null): () => void {
-    if (!container || this.reduced || typeof IntersectionObserver === 'undefined') {
+  initScrollLitManifesto(section: HTMLElement | null): () => void {
+    if (!section) return () => {};
+    const words = Array.from(section.querySelectorAll<HTMLElement>('.manifesto-word'));
+    if (!words.length) return () => {};
+
+    if (this.reduced || typeof window === 'undefined') {
+      words.forEach((w) => w.classList.add('lit'));
       return () => {};
     }
-    const nodes = Array.from(container.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if (!nodes.length) return () => {};
 
-    nodes.forEach((n) => {
-      n.style.opacity = '0';
-      n.style.transform = 'translate3d(0, 18px, 0)';
-    });
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      // Progress from 0 when section top hits 82% vh to 1 when section bottom reaches 35% vh
+      const start = vh * 0.82;
+      const end = vh * 0.35;
+      const span = Math.max(1, rect.height + (start - end));
+      const raw = (start - rect.top) / span;
+      const progress = Math.max(0, Math.min(1, raw));
+      const litCount = Math.round(progress * words.length);
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target as HTMLElement;
-          gsap.to(el, {
-            opacity: 1,
-            y: 0,
-            duration: 0.48,
-            ease: 'power2.out',
-            force3D: true,
-            clearProps: 'transform,opacity'
-          });
-          io.unobserve(el);
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
+      for (let i = 0; i < words.length; i++) {
+        if (i < litCount) {
+          words[i].classList.add('lit');
+        } else {
+          words[i].classList.remove('lit');
+        }
+      }
+    };
 
-    nodes.forEach((n) => io.observe(n));
-    return () => io.disconnect();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }
 
   staggerRows(container: HTMLElement | null, selector = '[data-row-item]'): void {
@@ -83,7 +129,7 @@ export class MotionEngineService {
     gsap.fromTo(
       rows,
       { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.34, stagger: 0.03, ease: 'power2.out', force3D: true, clearProps: 'transform,opacity' }
+      { opacity: 1, y: 0, duration: 0.3, stagger: 0.025, ease: 'power2.out', force3D: true, clearProps: 'transform,opacity' }
     );
   }
 }

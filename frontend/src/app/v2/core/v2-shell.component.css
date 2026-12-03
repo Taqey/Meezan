@@ -43,18 +43,38 @@
   font-weight: 600;
   color: var(--ink-secondary);
   text-decoration: none;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 150ms var(--m-ease), background-color 150ms var(--m-ease);
 }
 
-.v2-nav a:hover {
-  color: var(--ink);
-  background: var(--surface-subtle);
+.v2-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 4px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 150ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v2-nav a:hover {
+    color: var(--ink);
+  }
+  .v2-nav a:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .v2-nav a.active {
   color: var(--accent);
   background: var(--accent-soft);
   font-weight: 700;
+}
+
+.v2-nav a.active::after {
+  transform: scaleX(1);
 }
 
 .v2-badge {

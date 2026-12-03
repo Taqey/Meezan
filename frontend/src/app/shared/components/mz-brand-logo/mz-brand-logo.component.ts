@@ -57,7 +57,7 @@ import { CommonModule } from '@angular/common';
       color: var(--ink);
     }
     .mz-brand-text small {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--accent);
       margin-top: 2px;
