@@ -424,3 +424,58 @@ export function pickSectorChampions(
 
   return champions;
 }
+
+/**
+ * Builds a valid 100%-allocated result when sector-champion selection yields a single asset
+ * (e.g., all chosen stocks belong to the same sector).
+ */
+export function buildSingleChampionResult(
+  champion: PriceSeries,
+  indexSeries: PriceSeries | null,
+  annualRfPct: number,
+  model: 'SIM' | 'CCM'
+): OptimizationResult {
+  const rf = annualRfPct / 100;
+  const seriesToAlign = model === 'SIM' && indexSeries ? [champion, indexSeries] : [champion];
+  const { dates, annualFactor, returnsBySeries } = alignSeriesReturns(seriesToAlign);
+  if (dates.length < 3) {
+    throw new Error('عدد الجلسات المشتركة أقل من 3 جلسات.');
+  }
+
+  const r = returnsBySeries[0];
+  const annRet = mean(r) * annualFactor;
+  const annVol = Math.sqrt(Math.max(1e-9, covariance(r, r) * annualFactor));
+  const sharpe = (annRet - rf) / annVol;
+
+  let beta: number | null = null;
+  if (model === 'SIM' && returnsBySeries.length > 1) {
+    const rIdx = returnsBySeries[1];
+    const varIdx = Math.max(1e-9, covariance(rIdx, rIdx));
+    beta = Math.round((covariance(r, rIdx) / varIdx) * 100) / 100;
+  }
+
+  const annualReturnPct = Math.round(annRet * 10000) / 100;
+  const annualVolatilityPct = Math.round(annVol * 10000) / 100;
+  const sharpeRounded = Math.round(sharpe * 100) / 100;
+
+  return {
+    model,
+    observations: dates.length,
+    annualFactor,
+    portfolioReturnPct: annualReturnPct,
+    portfolioVolatilityPct: annualVolatilityPct,
+    portfolioSharpe: sharpeRounded,
+    cutOffCStar: 0,
+    assets: [
+      {
+        name: champion.name,
+        sector: champion.sector,
+        weightPct: 100,
+        annualReturnPct,
+        annualVolatilityPct,
+        beta,
+        sharpe: sharpeRounded,
+      },
+    ],
+  };
+}

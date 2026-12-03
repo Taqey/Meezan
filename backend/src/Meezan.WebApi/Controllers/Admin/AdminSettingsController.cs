@@ -19,7 +19,9 @@ public class AdminSettingsController : ControllerBase
         ["ASSISTANT_DTI_ORANGE"] = "50",
         ["ASSISTANT_RET_FI"] = "21.0",
         ["ASSISTANT_RET_INDEX"] = "30.0",
-        ["ASSISTANT_RET_GOLD"] = "15.0"
+        ["ASSISTANT_RET_GOLD"] = "15.0",
+        ["PUBLIC_RISK_FREE_RATE_NET"] = "20.0",
+        ["PUBLIC_RISK_FREE_RATE_GROSS"] = "25.0"
     };
 
     private readonly ApplicationDbContext _context;

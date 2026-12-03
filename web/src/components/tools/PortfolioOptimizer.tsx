@@ -14,6 +14,7 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import {
+  buildSingleChampionResult,
   optimizeConstantCorrelationModel,
   optimizeSingleIndexModel,
   parsePriceSeriesFromRows,
@@ -21,6 +22,9 @@ import {
   type OptimizationResult,
   type PriceSeries,
 } from '@/lib/portfolio-optimizer';
+import { apiFetch } from '@/lib/api';
+
+const RF_STORAGE_KEY = 'meezan_rf_settings';
 
 const COLORS = ['#10b981', '#38bdf8', '#d4a14a', '#8b5cf6', '#f43f5e', '#14b8a6', '#f97316'];
 const QUICK_PORTFOLIO_TICKERS = ['COMI', 'ADIB', 'TMGH', 'ABUK', 'SWDY', 'ETEL', 'EFID', 'CLHO', 'ALCN', 'HRHO'];
@@ -69,11 +73,34 @@ export function PortfolioOptimizer() {
   const [activeSector, setActiveSector] = useState('الكل');
   const [showCustomUpload, setShowCustomUpload] = useState(false);
 
-  const [rfPct, setRfPct] = useState(25);
+  const [rfNetPct, setRfNetPct] = useState(20);
+  const [rfGrossPct, setRfGrossPct] = useState(25);
   const [budgetEgp, setBudgetEgp] = useState(100000);
   const [result, setResult] = useState<OptimizationResult | null>(null);
+  const [infoNote, setInfoNote] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const cached = localStorage.getItem(RF_STORAGE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as { net?: number; gross?: number };
+        if (typeof parsed.net === 'number' && parsed.net > 0) setRfNetPct(parsed.net);
+        if (typeof parsed.gross === 'number' && parsed.gross > 0) setRfGrossPct(parsed.gross);
+      }
+    } catch {
+      // ignore
+    }
+    apiFetch<Record<string, string>>('/api/settings/public')
+      .then((s) => {
+        const net = Number(s?.PUBLIC_RISK_FREE_RATE_NET);
+        const gross = Number(s?.PUBLIC_RISK_FREE_RATE_GROSS);
+        if (Number.isFinite(net) && net > 0) setRfNetPct(net);
+        if (Number.isFinite(gross) && gross > 0) setRfGrossPct(gross);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -206,16 +233,24 @@ export function PortfolioOptimizer() {
 
   const computeWithModel = (targetModel: 'SIM' | 'CCM') => {
     setError('');
+    setInfoNote('');
     try {
-      const pool = mode === 'sectors' ? pickSectorChampions(activePool, rfPct) : activePool;
+      const pool = mode === 'sectors' ? pickSectorChampions(activePool, rfNetPct) : activePool;
+      if (mode === 'sectors' && pool.length === 1) {
+        setResult(buildSingleChampionResult(pool[0], indexSeries, rfNetPct, targetModel));
+        setInfoNote(
+          'كل الأسهم المحددة تنتمي لقطاع واحد، لذا تم اختيار السهم الأقوى في هذا القطاع (وزن 100%). لتوزيع الأوزان بين عدة أسهم، أضف أسهماً من قطاع آخر أو اختر وضع "أفضل أسهم للمحفظة".'
+        );
+        return;
+      }
       if (targetModel === 'SIM') {
         if (!indexSeries) {
           setError('بيانات مؤشر EGX 100 غير جاهزة بعد.');
           return;
         }
-        setResult(optimizeSingleIndexModel(pool, indexSeries, rfPct));
+        setResult(optimizeSingleIndexModel(pool, indexSeries, rfNetPct));
       } else {
-        setResult(optimizeConstantCorrelationModel(pool, rfPct));
+        setResult(optimizeConstantCorrelationModel(pool, rfNetPct));
       }
     } catch (err) {
       setResult(null);
@@ -472,15 +507,30 @@ export function PortfolioOptimizer() {
 
         {/* Parameters */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-          <div>
-            <label className="block text-[12.5px] font-bold mb-1">العائد الخالي من المخاطر (% سنوياً — مثل أذون الخزانة)</label>
-            <input type="number" step="0.5" value={rfPct} onChange={(e) => setRfPct(Number(e.target.value || 0))} className="num-ltr w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold" />
+          <div className="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-center">
+            <span className="text-[12px] text-[var(--ink-muted)] font-bold">
+              العائد الخالي من المخاطر (مُدار من الإدارة — أذون الخزانة)
+            </span>
+            <div className="flex flex-wrap items-center gap-2 mt-1">
+              <strong className="num-ltr text-[15px] font-extrabold text-[var(--accent)]">
+                {rfNetPct}% صافي بعد الضريبة
+              </strong>
+              <span className="text-[var(--ink-muted)] text-[12px] num-ltr">
+                ({rfGrossPct}% قبل الضريبة)
+              </span>
+            </div>
           </div>
           <div>
             <label className="block text-[12.5px] font-bold mb-1">إجمالي مبلغ المحفظة (ج.م)</label>
             <input type="number" min={0} step={1000} value={budgetEgp} onChange={(e) => setBudgetEgp(Number(e.target.value || 0))} className="num-ltr w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold" />
           </div>
         </div>
+
+        {infoNote && (
+          <div className="mb-4 px-4 py-3 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] text-[13px] font-bold">
+            {infoNote}
+          </div>
+        )}
 
         {error && (
           <div className="mb-4 px-4 py-3 rounded-xl bg-[var(--bad-soft)] text-[var(--bad)] text-[13.5px] font-bold">

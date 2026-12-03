@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildSingleChampionResult,
   optimizeConstantCorrelationModel,
   optimizeSingleIndexModel,
   parsePriceSeriesFromRows,
@@ -77,5 +78,18 @@ describe('Quantitative Portfolio Optimizer (TDD)', () => {
     expect(champs).toHaveLength(2);
     expect(champs.some((c) => c.name === 'COMI')).toBe(true);
     expect(champs.some((c) => c.name === 'TMGH')).toBe(true);
+  });
+
+  it('builds a valid 100% single-champion result when only one sector is selected', () => {
+    const resSim = buildSingleChampionResult(sA, idx, 20, 'SIM');
+    expect(resSim.model).toBe('SIM');
+    expect(resSim.assets).toHaveLength(1);
+    expect(resSim.assets[0].weightPct).toBe(100);
+    expect(resSim.assets[0].beta).not.toBeNull();
+
+    const resCcm = buildSingleChampionResult(sA, null, 20, 'CCM');
+    expect(resCcm.model).toBe('CCM');
+    expect(resCcm.assets[0].weightPct).toBe(100);
+    expect(resCcm.assets[0].beta).toBeNull();
   });
 });

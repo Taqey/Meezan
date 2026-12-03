@@ -73,6 +73,8 @@ export default function AdminPage() {
   // Settings Editor
   const [settings, setSettings] = useState<SystemSettingItem[]>([]);
   const [newSetting, setNewSetting] = useState({ key: '', value: '', category: 'assistant', descriptionAr: '' });
+  const [rfNet, setRfNet] = useState('20.0');
+  const [rfGross, setRfGross] = useState('25.0');
 
   // Learn Editor
   const [learnRows, setLearnRows] = useState<LearnRow[]>([]);
@@ -91,7 +93,13 @@ export default function AdminPage() {
     if (!isAdmin) return;
     if (tab === 'settings') {
       apiFetch<SystemSettingItem[]>('/api/admin/settings', { auth: true })
-        .then(setSettings)
+        .then((rows) => {
+          setSettings(rows);
+          const net = rows.find((r) => r.key === 'PUBLIC_RISK_FREE_RATE_NET')?.value;
+          const gross = rows.find((r) => r.key === 'PUBLIC_RISK_FREE_RATE_GROSS')?.value;
+          if (net) setRfNet(net);
+          if (gross) setRfGross(gross);
+        })
         .catch(() => {});
     } else if (tab === 'learn') {
       apiFetch<LearnRow[]>('/api/admin/learn', { auth: true })
@@ -234,6 +242,40 @@ export default function AdminPage() {
       setStatusMsg('تم حفظ الثابت وتحديثه في النظام.');
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'تعذر حفظ الثابت.');
+    }
+  };
+
+  const saveRiskFreeRates = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatusMsg('');
+    try {
+      await apiFetch('/api/admin/settings', {
+        method: 'PUT',
+        auth: true,
+        body: JSON.stringify({
+          key: 'PUBLIC_RISK_FREE_RATE_NET',
+          value: rfNet,
+          description: 'العائد الخالي من المخاطر صافي بعد الضريبة (أذون الخزانة)',
+        }),
+      });
+      await apiFetch('/api/admin/settings', {
+        method: 'PUT',
+        auth: true,
+        body: JSON.stringify({
+          key: 'PUBLIC_RISK_FREE_RATE_GROSS',
+          value: rfGross,
+          description: 'العائد الخالي من المخاطر قبل الضريبة (أذون الخزانة)',
+        }),
+      });
+      localStorage.setItem(
+        'meezan_rf_settings',
+        JSON.stringify({ net: Number(rfNet) || 20, gross: Number(rfGross) || 25 })
+      );
+      const list = await apiFetch<SystemSettingItem[]>('/api/admin/settings', { auth: true });
+      setSettings(list);
+      setStatusMsg(`تم تحديث العائد الخالي من المخاطر (${rfNet}% صافي · ${rfGross}% قبل الضريبة) بنجاح.`);
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'تعذر حفظ العائد الخالي من المخاطر.');
     }
   };
 
@@ -454,20 +496,56 @@ export default function AdminPage() {
         )}
 
         {tab === 'settings' && (
-          <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-            <h1 className="text-xl font-extrabold mb-4">ثوابت المساعد الاقتصادي والنظام</h1>
-            <form onSubmit={saveSetting} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-              <input required value={newSetting.key} onChange={(e) => setNewSetting({ ...newSetting, key: e.target.value })} placeholder="المفتاح (ASSISTANT_INFLATION_RATE)" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <input required value={newSetting.value} onChange={(e) => setNewSetting({ ...newSetting, value: e.target.value })} placeholder="القيمة" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <button type="submit" className="py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">حفظ / تحديث</button>
-            </form>
-            <div className="flex flex-col gap-2">
-              {settings.map((s) => (
-                <div key={s.key} className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex justify-between text-[13.5px]">
-                  <strong className="num-ltr">{s.key}</strong>
-                  <span className="num-ltr font-extrabold text-[var(--accent)]">{s.value}</span>
+          <div className="flex flex-col gap-6">
+            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
+              <h1 className="text-xl font-extrabold mb-1">العائد الخالي من المخاطر (أذون الخزانة — محسن المحفظة)</h1>
+              <p className="text-[13px] text-[var(--ink-muted)] mb-4">
+                يُقرأ تلقائياً في أداة تكوين المحفظة (SIM / CCM) دون أن يدخله المستخدم.
+              </p>
+              <form onSubmit={saveRiskFreeRates} className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label className="block text-[12px] font-bold mb-1">العائد الصافي بعد الضريبة (%)</label>
+                  <input
+                    required
+                    type="number"
+                    step="0.1"
+                    value={rfNet}
+                    onChange={(e) => setRfNet(e.target.value)}
+                    className="num-ltr w-full px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold"
+                  />
                 </div>
-              ))}
+                <div>
+                  <label className="block text-[12px] font-bold mb-1">العائد الإجمالي قبل الضريبة (%)</label>
+                  <input
+                    required
+                    type="number"
+                    step="0.1"
+                    value={rfGross}
+                    onChange={(e) => setRfGross(e.target.value)}
+                    className="num-ltr w-full px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold"
+                  />
+                </div>
+                <button type="submit" className="py-2.5 px-4 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">
+                  حفظ العائد المرجعي
+                </button>
+              </form>
+            </div>
+
+            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
+              <h2 className="text-lg font-extrabold mb-4">ثوابت المساعد الاقتصادي والنظام</h2>
+              <form onSubmit={saveSetting} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <input required value={newSetting.key} onChange={(e) => setNewSetting({ ...newSetting, key: e.target.value })} placeholder="المفتاح (ASSISTANT_INFLATION_RATE)" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
+                <input required value={newSetting.value} onChange={(e) => setNewSetting({ ...newSetting, value: e.target.value })} placeholder="القيمة" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
+                <button type="submit" className="py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">حفظ / تحديث</button>
+              </form>
+              <div className="flex flex-col gap-2">
+                {settings.map((s) => (
+                  <div key={s.key} className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex justify-between text-[13.5px]">
+                    <strong className="num-ltr">{s.key}</strong>
+                    <span className="num-ltr font-extrabold text-[var(--accent)]">{s.value}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
