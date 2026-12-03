@@ -12,6 +12,7 @@ import {
 } from '@/components/learn/TechnicalVisuals';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import { SCHOLARS_DEBT_MAX, SHARIAH_STANDARDS } from '@/lib/shariah-data';
 
 const LEARN_KEY = 'meezan_completed_lessons';
 
@@ -160,16 +161,97 @@ export default function LearnPage() {
             ))}
           </ul>
 
+          {/* Detailed Sections */}
+          {current.sections && current.sections.length > 0 && (
+            <div className="mb-6 pt-5 border-t border-[var(--border)] flex flex-col gap-5">
+              {current.sections.map((sec, idx) => (
+                <section key={idx} className="flex flex-col gap-2">
+                  <h3 className="text-[16px] font-extrabold text-[var(--ink)] m-0">{sec.heading}</h3>
+                  <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed m-0">{sec.body}</p>
+                  {sec.example && (
+                    <div className="p-3.5 rounded-xl bg-[var(--accent-soft)] text-[13.5px] text-[var(--ink)] leading-relaxed border border-[var(--accent)]/25">
+                      {sec.example}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+          )}
+
           {/* Visual Diagrams */}
           {current.visualKey === 'candlestick_atlas' && <CandlestickAtlas />}
-          {current.visualKey === 'support_resistance' && (
-            <>
-              <SupportResistanceDiagram />
-              <PriceChannelDiagram />
-              <IndicatorsGallery />
-            </>
+          {current.visualKey === 'support_resistance' && <SupportResistanceDiagram />}
+          {current.visualKey === 'price_channel' && <PriceChannelDiagram />}
+          {current.visualKey === 'moving_averages' && (
+            <div className="my-5 pt-5 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                <span className="num-ltr text-[12px] font-extrabold text-[var(--accent)]">SMA 50 / 200</span>
+                <strong className="block text-[14.5px] mt-1 mb-1">المتوسط المتحرك البسيط</strong>
+                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
+                  يعطي وزناً متساوياً لجميع الجلسات. يحدد الاتجاه العام وتقاطع 50 مع 200 (Golden / Death Cross).
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                <span className="num-ltr text-[12px] font-extrabold text-[var(--good)]">EMA 9 / 20</span>
+                <strong className="block text-[14.5px] mt-1 mb-1">المتوسط المتحرك الأسي</strong>
+                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
+                  يركز على أحدث الأسعار فيستجيب أسرع لتغيرات السعر، مثالي لتحديد نقاط الدخول والارتداد السريع.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                <span className="num-ltr text-[12px] font-extrabold text-[var(--gold)]">VWAP</span>
+                <strong className="block text-[14.5px] mt-1 mb-1">متوسط السعر المرجح بالحجم</strong>
+                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
+                  يكشف متوسط تكلفة السيولة المؤسسية؛ بقاء السعر فوقه إشارة قوة شرائية حقيقية.
+                </p>
+              </div>
+            </div>
           )}
           {current.visualKey === 'indicators' && <IndicatorsGallery />}
+          {current.visualKey === 'shariah_table' && (
+            <div className="my-5 pt-5 border-t border-[var(--border)]">
+              <h3 className="text-[15.5px] font-extrabold m-0 mb-3">
+                جدول مقارنة المعايير الشرعية الخمسة المعتمد في ميزان
+              </h3>
+              <div className="overflow-x-auto rounded-2xl border border-[var(--border)]">
+                <table className="w-full border-collapse text-[12.5px]">
+                  <thead>
+                    <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[var(--ink-muted)]">
+                      <th className="py-2.5 px-3 text-start">المعيار</th>
+                      <th className="py-2.5 px-3 text-center">إيرادات محرمة</th>
+                      <th className="py-2.5 px-3 text-center">قروض ربوية</th>
+                      <th className="py-2.5 px-3 text-center">استثمارات محرمة</th>
+                      <th className="py-2.5 px-3 text-center">سيولة نقدية</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SHARIAH_STANDARDS.map((s) => (
+                      <tr key={s.id} className="border-b border-[var(--border)]">
+                        <td className="py-2.5 px-3 font-bold">
+                          {s.nameAr}
+                          <span className="block text-[11px] text-[var(--ink-muted)]">{s.nameEn}</span>
+                        </td>
+                        <td className="py-2.5 px-3 text-center num-ltr font-bold text-[var(--accent)]">≤ {s.prohibitedRevenueMax}%</td>
+                        <td className="py-2.5 px-3 text-center num-ltr font-bold text-[var(--accent)]">≤ {s.debtMax}%</td>
+                        <td className="py-2.5 px-3 text-center num-ltr font-bold text-[var(--accent)]">≤ {s.prohibitedInvestmentsMax}%</td>
+                        <td className="py-2.5 px-3 text-center num-ltr font-bold text-[var(--accent)]">≤ {s.cashMax}%</td>
+                      </tr>
+                    ))}
+                    <tr className="bg-[var(--bg)]/60">
+                      <td className="py-2.5 px-3 font-bold">
+                        فتاوى علماء أفراد
+                        <span className="block text-[11px] text-[var(--ink-muted)]">غير معتمد مؤسسياً</span>
+                      </td>
+                      <td className="py-2.5 px-3 text-center text-[var(--ink-muted)]">—</td>
+                      <td className="py-2.5 px-3 text-center num-ltr font-bold text-[var(--gold)]">≤ {SCHOLARS_DEBT_MAX}%</td>
+                      <td className="py-2.5 px-3 text-center text-[var(--ink-muted)]">—</td>
+                      <td className="py-2.5 px-3 text-center text-[var(--ink-muted)]">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* Mini-Quiz (flat divider, zero nested cards) */}
           <div className="mt-7 pt-6 border-t border-[var(--border)]">
