@@ -188,6 +188,15 @@ function tokenizeSignificant(norm: string, isAr: boolean): string[] {
   return norm
     .split(' ')
     .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !stop.has(t))
+    .map((t) => {
+      if (!isAr) return t;
+      let normalized = t.startsWith('لل') && t.length >= 4 ? `ال${t.slice(2)}` : t;
+      if (normalized.startsWith('ال') && normalized.length >= 4) {
+        normalized = normalized.slice(2);
+      }
+      return normalized;
+    })
     .filter((t) => t.length >= 2 && !stop.has(t));
 }
 

@@ -85,26 +85,40 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
     [fund, slug, startaFunds]
   );
 
+  const effectivePriceHistory = useMemo(() => {
+    const base = Array.isArray(fund?.priceHistory) ? [...fund.priceHistory] : [];
+    if (startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate) {
+      const maxDate = base.reduce((max, p) => {
+        const d = p.date ? p.date.slice(0, 10) : '';
+        return d > max ? d : max;
+      }, '');
+      if (!maxDate || startaMatch.lastNavDate > maxDate) {
+        base.push({ date: startaMatch.lastNavDate, price: startaMatch.latestNav });
+      }
+    }
+    return base;
+  }, [fund?.priceHistory, startaMatch]);
+
   const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr), [fund?.descriptionAr]);
 
   const chartData = useMemo(
-    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], range),
-    [fund?.priceHistory, range]
+    () => filterPriceHistoryByRange(effectivePriceHistory, range),
+    [effectivePriceHistory, range]
   );
 
   const computed1Y = useMemo(
-    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '1Y').periodReturnPct,
-    [fund?.priceHistory]
+    () => filterPriceHistoryByRange(effectivePriceHistory, '1Y').periodReturnPct,
+    [effectivePriceHistory]
   );
 
   const computed3M = useMemo(
-    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '3M').periodReturnPct,
-    [fund?.priceHistory]
+    () => filterPriceHistoryByRange(effectivePriceHistory, '3M').periodReturnPct,
+    [effectivePriceHistory]
   );
 
   const computed6M = useMemo(
-    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '6M').periodReturnPct,
-    [fund?.priceHistory]
+    () => filterPriceHistoryByRange(effectivePriceHistory, '6M').periodReturnPct,
+    [effectivePriceHistory]
   );
 
   const svgGeometry = useMemo(() => {
@@ -145,9 +159,11 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   const managerName = fund.assetManagerName || fund.assetManagerNameAr || startaMatch?.managerAr;
   const effectiveLogo = fund.logoUrl || startaMatch?.logoUrl || null;
   const effectivePrice =
-    fund.currentPrice != null && fund.currentPrice > 0
+    startaMatch?.latestNav != null && startaMatch.latestNav > 0
+      ? startaMatch.latestNav
+      : fund.currentPrice != null && fund.currentPrice > 0
       ? fund.currentPrice
-      : startaMatch?.latestNav ?? null;
+      : null;
   const effectiveCurrency = fund.currency || startaMatch?.currency || 'ج.م';
   const annualReturn = startaMatch?.return1Y ?? computed1Y ?? fund.return1Y;
   const ret3M = startaMatch?.return3M ?? computed3M ?? fund.return3M;
@@ -164,7 +180,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       : range === '5Y'
       ? startaMatch?.return5Y ?? null
       : null;
-  const displayRangeReturn = chartData.periodReturnPct ?? startaRangeReturn;
+  const displayRangeReturn = startaRangeReturn ?? chartData.periodReturnPct;
   const totalAllocWeight = parsedDesc.allocations.reduce((acc, a) => acc + Math.max(5, a.maxPct), 0) || 1;
 
   return (
@@ -237,7 +253,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <MetricBox
-            label={startaMatch?.lastNavDate && !(fund.currentPrice != null && fund.currentPrice > 0) ? `سعر الوثيقة (${startaMatch.lastNavDate})` : 'سعر الوثيقة'}
+            label={startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate ? `سعر الوثيقة (${startaMatch.lastNavDate})` : 'سعر الوثيقة'}
             val={effectivePrice != null ? `${effectivePrice.toFixed(2)} ${effectiveCurrency}` : '—'}
           />
           <MetricBox label="عائد 3 أشهر" val={ret3M != null ? `${ret3M >= 0 ? '+' : ''}${ret3M.toFixed(2)}%` : '—'} />

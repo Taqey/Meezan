@@ -26,6 +26,7 @@ interface FundRow {
   slug: string;
   nameAr: string;
   displayName?: string;
+  nameEn?: string;
   assetManagerName?: string;
   assetManagerNameAr?: string;
   typeNameAr?: string;
@@ -322,7 +323,7 @@ export default function MarketsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {compareIds.map((cf) => {
               const matched = matchStartaFund(cf, startaFunds);
-              const effRet = cf.return1Y ?? matched?.return1Y ?? null;
+              const effRet = matched?.return1Y ?? cf.return1Y ?? null;
               return (
                 <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
                   <strong className="block text-[14px] mb-2">{cf.nameAr}</strong>
@@ -371,10 +372,12 @@ export default function MarketsPage() {
                 const selected = compareIds.some((x) => x.id === f.id);
                 const matched = matchStartaFund(f, startaFunds);
                 const effPrice =
-                  f.currentPrice != null && f.currentPrice > 0
+                  matched?.latestNav != null && matched.latestNav > 0
+                    ? matched.latestNav
+                    : f.currentPrice != null && f.currentPrice > 0
                     ? f.currentPrice
-                    : matched?.latestNav ?? null;
-                const effReturn1Y = f.return1Y ?? matched?.return1Y ?? null;
+                    : null;
+                const effReturn1Y = matched?.return1Y ?? f.return1Y ?? null;
                 const effLogo = f.logoUrl || matched?.logoUrl || null;
                 return (
                   <tr key={f.id} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
