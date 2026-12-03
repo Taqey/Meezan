@@ -54,6 +54,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   const { slug } = use(params);
   const [fund, setFund] = useState<FundDetail | null>(null);
   const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
+  const [startaHistory, setStartaHistory] = useState<Record<string, Array<[string, number]>>>({});
   const [loading, setLoading] = useState(true);
   const [range, setRange] = useState<FundRangeKey>('1Y');
 
@@ -75,6 +76,12 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         if (active && Array.isArray(d?.funds)) setStartaFunds(d.funds);
       })
       .catch(() => {});
+    fetch('/data/starta-fund-history.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { history?: Record<string, Array<[string, number]>> } | null) => {
+        if (active && d?.history) setStartaHistory(d.history);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -86,18 +93,28 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   );
 
   const effectivePriceHistory = useMemo(() => {
-    const base = Array.isArray(fund?.priceHistory) ? [...fund.priceHistory] : [];
-    if (startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate) {
-      const maxDate = base.reduce((max, p) => {
-        const d = p.date ? p.date.slice(0, 10) : '';
-        return d > max ? d : max;
-      }, '');
-      if (!maxDate || startaMatch.lastNavDate > maxDate) {
-        base.push({ date: startaMatch.lastNavDate, price: startaMatch.latestNav });
+    const byDate = new Map<string, number>();
+    for (const p of fund?.priceHistory ?? []) {
+      const dt = p.date ? p.date.slice(0, 10) : '';
+      if (dt && typeof p.price === 'number' && p.price > 0) {
+        byDate.set(dt, p.price);
       }
     }
-    return base;
-  }, [fund?.priceHistory, startaMatch]);
+    const histSeries = startaMatch?.slug ? startaHistory[startaMatch.slug] : undefined;
+    if (Array.isArray(histSeries)) {
+      for (const [dt, nav] of histSeries) {
+        if (dt && typeof nav === 'number' && nav > 0) {
+          byDate.set(dt.slice(0, 10), nav);
+        }
+      }
+    }
+    if (startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate) {
+      byDate.set(startaMatch.lastNavDate.slice(0, 10), startaMatch.latestNav);
+    }
+    return Array.from(byDate.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, price]) => ({ date, price }));
+  }, [fund?.priceHistory, startaMatch, startaHistory]);
 
   const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr), [fund?.descriptionAr]);
 
