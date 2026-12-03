@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import {
+  optimizeConstantCorrelationModel,
+  optimizeSingleIndexModel,
+  parsePriceSeriesFromRows,
+  pickSectorChampions,
+} from './portfolio-optimizer';
+
+function buildSeries(name: string, sector: string, prices: number[]) {
+  const rows = prices.map((p, i) => ({
+    Date: `2025-01-${String(i + 1).padStart(2, '0')}`,
+    Close: p,
+  }));
+  return parsePriceSeriesFromRows(name, rows, sector);
+}
+
+describe('Quantitative Portfolio Optimizer (TDD)', () => {
+  const idx = buildSeries('EGX30', 'Index', [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]);
+  const sA = buildSeries('COMI', 'بنوك', [100, 103, 105, 108, 110, 113, 116, 119, 122, 125, 129]);
+  const sB = buildSeries('TMGH', 'عقارات', [100, 101.5, 102.5, 104, 105.5, 107, 108.5, 110, 111.5, 113, 115]);
+  const sC = buildSeries('SWDY', 'صناعة', [100, 99, 100.5, 99.5, 101, 100, 101.5, 101, 102, 101.5, 102]);
+
+  it('parses Arabic and English column headers accurately', () => {
+    const parsed = parsePriceSeriesFromRows('TEST', [
+      { التاريخ: '2025-01-02', الإغلاق: '105.5' },
+      { التاريخ: '2025-01-01', الإغلاق: '100' },
+    ]);
+    expect(parsed.points).toHaveLength(2);
+    expect(parsed.points[0]).toEqual({ date: '2025-01-01', close: 100 });
+    expect(parsed.points[1]).toEqual({ date: '2025-01-02', close: 105.5 });
+  });
+
+  it('computes SIM weights summing to 100% with zero short-selling', () => {
+    const res = optimizeSingleIndexModel([sA, sB, sC], idx, 25);
+    const totalWeight = res.assets.reduce((a, x) => a + x.weightPct, 0);
+    expect(totalWeight).toBeCloseTo(100, 0);
+    expect(res.assets.every((a) => a.weightPct >= 0)).toBe(true);
+    expect(res.model).toBe('SIM');
+  });
+
+  it('computes CCM weights summing to 100% with zero short-selling', () => {
+    const res = optimizeConstantCorrelationModel([sA, sB, sC], 25);
+    const totalWeight = res.assets.reduce((a, x) => a + x.weightPct, 0);
+    expect(totalWeight).toBeCloseTo(100, 0);
+    expect(res.assets.every((a) => a.weightPct >= 0)).toBe(true);
+    expect(res.model).toBe('CCM');
+  });
+
+  it('picks the strongest Sharpe champion per sector', () => {
+    const weakBank = buildSeries('WEAK_BANK', 'بنوك', [100, 99, 98, 99, 98, 97, 98, 97, 96, 97, 96]);
+    const champs = pickSectorChampions([sA, weakBank, sB], 25);
+    expect(champs).toHaveLength(2);
+    expect(champs.some((c) => c.name === 'COMI')).toBe(true);
+    expect(champs.some((c) => c.name === 'TMGH')).toBe(true);
+  });
+});

@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Calculator, ChevronLeft, Heart, ShieldCheck, Trash2 } from 'lucide-react';
+import { Calculator, ChevronLeft, Heart, PieChart, ShieldCheck, Trash2 } from 'lucide-react';
 import { computePurification } from '@/lib/finance-engine';
+import { PortfolioOptimizer } from '@/components/tools/PortfolioOptimizer';
 
-type ToolsTab = 'purification' | 'shariah' | 'favorites';
+type ToolsTab = 'purification' | 'optimizer' | 'shariah' | 'favorites';
 const FAV_KEY = 'meezan_fav_symbols';
 
 export default function ToolsPage() {
@@ -46,6 +47,7 @@ export default function ToolsPage() {
         {(
           [
             { id: 'purification', label: 'حاسبة التطهير', icon: Calculator },
+            { id: 'optimizer', label: 'تكوين المحفظة (SIM / CCM)', icon: PieChart },
             { id: 'shariah', label: 'المعايير الشرعية', icon: ShieldCheck },
             { id: 'favorites', label: `المفضلة (${favs.length})`, icon: Heart },
           ] as const
@@ -111,6 +113,8 @@ export default function ToolsPage() {
           </div>
         </div>
       )}
+
+      {tab === 'optimizer' && <PortfolioOptimizer />}
 
       {tab === 'shariah' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
