@@ -2,27 +2,115 @@
 
 import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ShieldCheck,
+  XCircle,
+} from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+
+interface FairValueMethodItem {
+  methodName?: string;
+  name?: string;
+  value?: number | null;
+  fairValue?: number | null;
+  isExcluded?: boolean;
+}
+
+interface ShariahOpinionItem {
+  id?: number;
+  sourceKey?: number;
+  sourceKeyName?: string;
+  status?: string | null;
+  percentage?: number | null;
+  note?: string | null;
+}
+
+interface ShariahMetricsData {
+  zakat?: number | null;
+  spHaramEarningPercentage?: number | null;
+  haramEarningsPercentage?: number | null;
+  aaoifiHaramEarningPerShare?: number | null;
+  loansPercentage?: number | null;
+  interestBearingDebtRatio?: number | null;
+  fairValueValuation?: number | null;
+  bookValue?: number | null;
+  coreActivityCompliant?: boolean | null;
+  isCompliantActivity?: boolean | null;
+  isCompliantAaoifi?: boolean | null;
+  isCompliantSp?: boolean | null;
+}
 
 interface StockMarketData {
   ticker: string;
   nameAr?: string;
   nameEn?: string;
+  sectorNameAr?: string;
   closingPrice?: number | null;
+  high?: number | null;
+  low?: number | null;
+  eps?: number | null;
+  bookValue?: number | null;
   fairValue?: number | null;
+  fairValueMethods?: FairValueMethodItem[] | null;
   peRatio?: number | null;
   pbRatio?: number | null;
   pegRatio?: number | null;
   earningsGrowthRate?: number | null;
   shariahStatus?: string;
+  shariahPct?: number | null;
+  shariahOpinions?: ShariahOpinionItem[] | null;
+  shariahMetrics?: ShariahMetricsData | null;
 }
 
 interface SupportResistance {
+  pivot?: number | null;
+  pivotPoint?: number | null;
   support1?: number | null;
   support2?: number | null;
   resistance1?: number | null;
   resistance2?: number | null;
+  s1?: number | null;
+  s2?: number | null;
+  r1?: number | null;
+  r2?: number | null;
+  isCalculatedFallback?: boolean;
+}
+
+const SOURCE_LABELS_AR: Record<string, string> = {
+  HalalBourse: 'بورصة حلال',
+  Musaffa: 'مصفّى',
+  Kashif: 'كاشف',
+  FaisalBank: 'بنك فيصل الإسلامي',
+  EGX33: 'مؤشر EGX 33',
+  AlRajhi: 'الراجحي المالية',
+  Yaqeen: 'يقين',
+};
+
+function statusLabelAr(status?: string | null): { text: string; tone: 'good' | 'bad' | 'warn' | 'muted' } {
+  const s = (status || '').toLowerCase().replace(/[-_ ]/g, '');
+  if (s === 'compliant' || s === 'halal') return { text: 'متوافق', tone: 'good' };
+  if (s === 'noncompliant' || s === 'haram') return { text: 'غير متوافق', tone: 'bad' };
+  if (s === 'doubtful' || s === 'mixed') return { text: 'مختلط / مراجعة', tone: 'warn' };
+  return { text: 'غير متاح', tone: 'muted' };
+}
+
+function computeClassicPivot(high: number, low: number, close: number): SupportResistance {
+  const pivot = (high + low + close) / 3;
+  const r1 = 2 * pivot - low;
+  const s1 = 2 * pivot - high;
+  const r2 = pivot + (high - low);
+  const s2 = pivot - (high - low);
+  return {
+    pivot,
+    support1: Math.max(0.01, s1),
+    support2: Math.max(0.01, s2),
+    resistance1: r1,
+    resistance2: r2,
+    isCalculatedFallback: true,
+  };
 }
 
 export default function StockDetailPage({ params }: { params: Promise<{ ticker: string }> }) {
@@ -30,6 +118,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const [data, setData] = useState<StockMarketData | null>(null);
   const [sr, setSr] = useState<SupportResistance | null>(null);
   const [loading, setLoading] = useState(true);
+  const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -39,9 +128,54 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
           apiFetch<StockMarketData>(`/api/stocks/${encodeURIComponent(ticker)}/market-data`).catch(() => null),
           apiFetch<SupportResistance>(`/api/stocks/${encodeURIComponent(ticker)}/support-resistance`).catch(() => null),
         ]);
-        if (active) {
-          setData(md);
-          setSr(srRes);
+        if (!active) return;
+        setData(md);
+
+        const normSr: SupportResistance | null = srRes
+          ? {
+              pivot: srRes.pivot ?? srRes.pivotPoint ?? null,
+              support1: srRes.support1 ?? srRes.s1 ?? null,
+              support2: srRes.support2 ?? srRes.s2 ?? null,
+              resistance1: srRes.resistance1 ?? srRes.r1 ?? null,
+              resistance2: srRes.resistance2 ?? srRes.r2 ?? null,
+            }
+          : null;
+
+        const hasApiSr =
+          normSr &&
+          (normSr.support1 != null ||
+            normSr.support2 != null ||
+            normSr.resistance1 != null ||
+            normSr.resistance2 != null);
+
+        if (hasApiSr) {
+          setSr(normSr);
+        } else if (md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low) {
+          setSr(computeClassicPivot(md.high, md.low, md.closingPrice));
+        } else {
+          // Fallback to last 20 sessions from built-in EGX history
+          try {
+            const histRes = await fetch('/data/egx-history.json');
+            if (histRes.ok) {
+              const hist = (await histRes.json()) as {
+                stocks: Array<{ ticker: string; pairs: Array<[number, number]> }>;
+              };
+              const match = hist.stocks.find(
+                (s) => s.ticker.toUpperCase() === ticker.toUpperCase()
+              );
+              if (match && match.pairs.length >= 3) {
+                const recent = match.pairs.slice(-20).map((p) => p[1]);
+                const high = Math.max(...recent);
+                const low = Math.min(...recent);
+                const close = md?.closingPrice ?? recent[recent.length - 1];
+                if (active && high > low) {
+                  setSr(computeClassicPivot(high, low, close));
+                }
+              }
+            }
+          } catch {
+            // ignore
+          }
         }
       } finally {
         if (active) setLoading(false);
@@ -65,18 +199,82 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     );
   }
 
+  // Compute Graham Number: sqrt(22.5 * EPS * BVPS)
+  const effectiveEps =
+    data.eps ??
+    (data.closingPrice != null && data.peRatio != null && data.peRatio > 0
+      ? data.closingPrice / data.peRatio
+      : null);
+  const effectiveBvps =
+    data.bookValue ??
+    (data.closingPrice != null && data.pbRatio != null && data.pbRatio > 0
+      ? data.closingPrice / data.pbRatio
+      : null);
+
+  const grahamNumber =
+    effectiveEps != null && effectiveBvps != null && effectiveEps > 0 && effectiveBvps > 0
+      ? Math.sqrt(22.5 * effectiveEps * effectiveBvps)
+      : null;
+
+  const effectiveFairValue =
+    data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? grahamNumber;
+
   const isCompliant = (data.shariahStatus || '').toLowerCase() === 'compliant';
-  const undervalued = data.fairValue != null && data.closingPrice != null && data.fairValue > data.closingPrice;
+  const undervalued =
+    effectiveFairValue != null && data.closingPrice != null && effectiveFairValue > data.closingPrice;
   const reasonablePeg = data.pegRatio != null && data.pegRatio > 0 && data.pegRatio <= 1.5;
-  const nearSupport = sr?.support1 != null && data.closingPrice != null && data.closingPrice <= sr.support1 * 1.05;
+  const nearSupport =
+    sr?.support1 != null && data.closingPrice != null && data.closingPrice <= sr.support1 * 1.05;
 
   const checklist = [
-    { label: 'التوافق الشرعي', ok: isCompliant, detail: isCompliant ? 'متوافق شرعياً' : 'غير متوافق أو قيد المراجعة' },
-    { label: 'القيمة العادلة مقابل السعر', ok: undervalued, detail: undervalued ? 'أقل من القيمة العادلة المقدرة' : 'قريب أو أعلى من القيمة العادلة' },
-    { label: 'مؤشر النمو PEG Ratio', ok: reasonablePeg, detail: data.pegRatio != null ? `PEG = ${data.pegRatio.toFixed(2)}` : 'غير متوفر بعد' },
-    { label: 'القرب من الدعم الفني', ok: nearSupport, detail: sr?.support1 != null ? `أقرب دعم: ${sr.support1.toFixed(2)}` : 'غير محدد' },
-    { label: 'اكتمال مضاعفات التقييم', ok: data.peRatio != null && data.pbRatio != null, detail: 'P/E و P/B متاحان' },
+    {
+      key: 'shariah' as const,
+      expandable: true,
+      label: 'التوافق الشرعي',
+      ok: isCompliant,
+      detail: isCompliant ? 'متوافق شرعياً (اضغط للتفاصيل)' : 'غير متوافق أو قيد المراجعة (اضغط للتفاصيل)',
+    },
+    {
+      key: 'fairValue' as const,
+      expandable: true,
+      label: 'القيمة العادلة مقابل السعر',
+      ok: undervalued,
+      detail:
+        effectiveFairValue != null
+          ? `${effectiveFairValue.toFixed(2)} ج.م — ${undervalued ? 'أقل من العادلة' : 'أعلى من العادلة'} (اضغط للتفاصيل)`
+          : 'اضغط لعرض التقييم',
+    },
+    {
+      key: 'peg' as const,
+      expandable: false,
+      label: 'مؤشر النمو PEG Ratio',
+      ok: reasonablePeg,
+      detail: data.pegRatio != null ? `PEG = ${data.pegRatio.toFixed(2)}` : 'غير متوفر بعد',
+    },
+    {
+      key: 'support' as const,
+      expandable: false,
+      label: 'القرب من الدعم الفني',
+      ok: nearSupport,
+      detail: sr?.support1 != null ? `أقرب دعم: ${sr.support1.toFixed(2)}` : 'غير محدد',
+    },
+    {
+      key: 'multiples' as const,
+      expandable: false,
+      label: 'اكتمال مضاعفات التقييم',
+      ok: data.peRatio != null && data.pbRatio != null,
+      detail: data.peRatio != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
+    },
   ];
+
+  const togglePanel = (key: 'shariah' | 'fairValue') => {
+    setExpandedPanel((prev) => (prev === key ? null : key));
+  };
+
+  const opinions = (data.shariahOpinions || []).filter((o) => o.sourceKeyName);
+  const metrics = data.shariahMetrics;
+  const haramRevenuePct = metrics?.spHaramEarningPercentage ?? metrics?.haramEarningsPercentage;
+  const debtRatioPct = metrics?.loansPercentage ?? metrics?.interestBearingDebtRatio;
 
   return (
     <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
@@ -100,7 +298,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <Box label="القيمة العادلة" val={data.fairValue != null ? data.fairValue.toFixed(2) : '—'} />
+          <Box label="القيمة العادلة (جراهام)" val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'} />
           <Box label="P/E" val={data.peRatio != null ? data.peRatio.toFixed(2) : '—'} />
           <Box label="P/B" val={data.pbRatio != null ? data.pbRatio.toFixed(2) : '—'} />
           <Box label="PEG Ratio" val={data.pegRatio != null ? data.pegRatio.toFixed(2) : '—'} />
@@ -108,34 +306,224 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         </div>
       </div>
 
-      {/* Support & Resistance + 5-Point Pre-Buy Checklist */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Support & Resistance + Expandable 5-Point Pre-Buy Checklist */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-          <h2 className="text-lg font-extrabold mb-4">مستويات الدعم والمقاومة</h2>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <h2 className="text-lg font-extrabold m-0">مستويات الدعم والمقاومة</h2>
+            {sr?.isCalculatedFallback && (
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                محسوبة فنياً (20 جلسة)
+              </span>
+            )}
+          </div>
           <div className="grid grid-cols-2 gap-3">
             <Box label="الدعم الأول (S1)" val={sr?.support1 != null ? sr.support1.toFixed(2) : '—'} />
             <Box label="الدعم الثاني (S2)" val={sr?.support2 != null ? sr.support2.toFixed(2) : '—'} />
             <Box label="المقاومة الأولى (R1)" val={sr?.resistance1 != null ? sr.resistance1.toFixed(2) : '—'} />
             <Box label="المقاومة الثانية (R2)" val={sr?.resistance2 != null ? sr.resistance2.toFixed(2) : '—'} />
           </div>
+          {sr?.pivot != null && (
+            <div className="mt-3 p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex justify-between items-center text-[13px]">
+              <span className="text-[var(--ink-muted)] font-bold">نقطة الارتكاز (Pivot)</span>
+              <strong className="num-ltr font-extrabold">{sr.pivot.toFixed(2)}</strong>
+            </div>
+          )}
         </div>
 
         <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
           <h2 className="text-lg font-extrabold mb-4">قائمة الفحص قبل الشراء (Pre-Buy Checklist)</h2>
           <div className="flex flex-col gap-2.5">
-            {checklist.map((item) => (
-              <div key={item.label} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-                <div className="flex items-center gap-2">
-                  {item.ok ? (
-                    <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
+            {checklist.map((item) => {
+              const isOpen =
+                (item.key === 'shariah' && expandedPanel === 'shariah') ||
+                (item.key === 'fairValue' && expandedPanel === 'fairValue');
+
+              return (
+                <div key={item.key} className="rounded-xl bg-[var(--bg)] border border-[var(--border)] overflow-hidden">
+                  {item.expandable ? (
+                    <button
+                      type="button"
+                      onClick={() => togglePanel(item.key as 'shariah' | 'fairValue')}
+                      className="w-full flex items-center justify-between gap-3 p-3 text-start cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        {item.ok ? (
+                          <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-[var(--ink-muted)] flex-shrink-0" />
+                        )}
+                        <strong className="text-[13.5px]">{item.label}</strong>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-[11.5px] text-[var(--ink-muted)] hidden sm:inline">{item.detail}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[var(--ink-muted)] transition-transform ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </div>
+                    </button>
                   ) : (
-                    <XCircle className="w-4 h-4 text-[var(--ink-muted)] flex-shrink-0" />
+                    <div className="flex items-center justify-between gap-3 p-3">
+                      <div className="flex items-center gap-2">
+                        {item.ok ? (
+                          <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-[var(--ink-muted)] flex-shrink-0" />
+                        )}
+                        <strong className="text-[13.5px]">{item.label}</strong>
+                      </div>
+                      <span className="text-[12px] text-[var(--ink-muted)]">{item.detail}</span>
+                    </div>
                   )}
-                  <strong className="text-[13.5px]">{item.label}</strong>
+
+                  {/* Expandable Graham & Fair Value Panel */}
+                  {item.key === 'fairValue' && isOpen && (
+                    <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/60 flex flex-col gap-3 text-[13px]">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-[var(--ink-secondary)]">رقم جراهام (Graham Number)</span>
+                        <strong className="num-ltr text-[15px] font-extrabold text-[var(--accent)]">
+                          {grahamNumber != null ? `${grahamNumber.toFixed(2)} EGP` : 'غير متاح'}
+                        </strong>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-[12px]">
+                        <div className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                          <span className="text-[var(--ink-muted)]">ربحية السهم (EPS)</span>
+                          <strong className="num-ltr">{effectiveEps != null ? effectiveEps.toFixed(2) : '—'}</strong>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                          <span className="text-[var(--ink-muted)]">القيمة الدفترية (BVPS)</span>
+                          <strong className="num-ltr">{effectiveBvps != null ? effectiveBvps.toFixed(2) : '—'}</strong>
+                        </div>
+                      </div>
+                      <div className="text-[11.5px] text-[var(--ink-muted)] num-ltr">
+                        المعادلة: √(22.5 × EPS × BVPS)
+                      </div>
+                      {metrics?.fairValueValuation != null && (
+                        <div className="flex justify-between pt-2 border-t border-[var(--border)] text-[12.5px]">
+                          <span className="text-[var(--ink-muted)]">تقييم القيمة العادلة المرجعي</span>
+                          <strong className="num-ltr">{metrics.fairValueValuation.toFixed(2)} EGP</strong>
+                        </div>
+                      )}
+                      {data.fairValueMethods && data.fairValueMethods.length > 0 && (
+                        <div className="pt-2 border-t border-[var(--border)] flex flex-col gap-1.5">
+                          {data.fairValueMethods.map((m, idx) => (
+                            <div key={idx} className="flex justify-between text-[12px]">
+                              <span className={m.isExcluded ? 'line-through text-[var(--ink-muted)]' : ''}>
+                                {m.methodName || m.name}
+                              </span>
+                              <strong className="num-ltr">
+                                {(m.value ?? m.fairValue) != null ? `${(m.value ?? m.fairValue)!.toFixed(2)} EGP` : '—'}
+                              </strong>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Expandable Shariah Details Panel (Opinions + Quantitative Ratios) */}
+                  {item.key === 'shariah' && isOpen && (
+                    <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/60 flex flex-col gap-3.5 text-[12.5px]">
+                      {opinions.length > 0 && (
+                        <div>
+                          <div className="flex items-center gap-1.5 font-extrabold mb-2 text-[var(--ink)]">
+                            <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
+                            <span>آراء الجهات الشرعية</span>
+                          </div>
+                          <div className="flex flex-col gap-1.5">
+                            {opinions.map((op, i) => {
+                              const st = statusLabelAr(op.status);
+                              const srcName = SOURCE_LABELS_AR[op.sourceKeyName || ''] || op.sourceKeyName;
+                              const badgeCls =
+                                st.tone === 'good'
+                                  ? 'bg-[var(--good-soft)] text-[var(--good)]'
+                                  : st.tone === 'bad'
+                                    ? 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                                    : st.tone === 'warn'
+                                      ? 'bg-[var(--gold)]/15 text-[var(--gold)]'
+                                      : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]';
+
+                              return (
+                                <div key={op.id ?? i} className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <strong className="text-[12.5px]">{srcName}</strong>
+                                    <div className="flex items-center gap-1.5">
+                                      {op.percentage != null && (
+                                        <span className="num-ltr text-[11px] font-bold text-[var(--ink-muted)]">
+                                          {op.percentage}%
+                                        </span>
+                                      )}
+                                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`}>
+                                        {st.text}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  {op.note && (
+                                    <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{op.note}</p>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {metrics && (
+                        <div>
+                          <strong className="block mb-2 text-[var(--ink)]">النسب والمؤشرات الشرعية الكمية</strong>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                              <span className="text-[var(--ink-muted)]">الإيرادات المحرمة</span>
+                              <strong className="num-ltr">
+                                {haramRevenuePct != null ? `${haramRevenuePct.toFixed(2)}%` : '—'}
+                              </strong>
+                            </div>
+                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                              <span className="text-[var(--ink-muted)]">الديون الربوية</span>
+                              <strong className="num-ltr">
+                                {debtRatioPct != null ? `${debtRatioPct.toFixed(2)}%` : '—'}
+                              </strong>
+                            </div>
+                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                              <span className="text-[var(--ink-muted)]">تطهير السهم (AAOIFI)</span>
+                              <strong className="num-ltr">
+                                {metrics.aaoifiHaramEarningPerShare != null
+                                  ? `${metrics.aaoifiHaramEarningPerShare.toFixed(4)}`
+                                  : '—'}
+                              </strong>
+                            </div>
+                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                              <span className="text-[var(--ink-muted)]">زكاة السهم</span>
+                              <strong className="num-ltr">
+                                {metrics.zakat != null ? `${metrics.zakat.toFixed(4)}` : '—'}
+                              </strong>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {metrics.isCompliantAaoifi != null && (
+                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${metrics.isCompliantAaoifi ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
+                                AAOIFI: {metrics.isCompliantAaoifi ? 'متوافق' : 'غير متوافق'}
+                              </span>
+                            )}
+                            {metrics.isCompliantSp != null && (
+                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${metrics.isCompliantSp ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
+                                S&P: {metrics.isCompliantSp ? 'متوافق' : 'غير متوافق'}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      <Link href="/tools" className="text-[12px] font-bold text-[var(--accent)] no-underline hover:underline">
+                        فتح حاسبة التطهير وجدول المعايير الشرعية ←
+                      </Link>
+                    </div>
+                  )}
                 </div>
-                <span className="text-[12px] text-[var(--ink-muted)]">{item.detail}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
