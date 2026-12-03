@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -13,11 +13,21 @@ import {
   PieChart,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   TrendingUp,
   X,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { matchStartaFund, type StartaFundSnapshot } from '@/lib/fund-description';
+import {
+  computeStockValuation,
+  countActiveStockFilters,
+  EMPTY_STOCK_FILTERS,
+  filterStocks,
+  hasActiveStockFilters,
+  type StockFilterState,
+  type SwsStockMetrics,
+} from '@/lib/stock-valuation';
 
 type MarketTab = 'funds' | 'stocks' | 'indices' | 'sectors';
 
@@ -49,6 +59,8 @@ interface StockRow {
   lastPrice?: number | null;
   changePct?: number | null;
   fairValue?: number | null;
+  peRatio?: number | null;
+  pbRatio?: number | null;
   shariahStatus?: string;
 }
 
@@ -93,12 +105,18 @@ export default function MarketsPage() {
 
   const [funds, setFunds] = useState<FundRow[]>([]);
   const [stocks, setStocks] = useState<StockRow[]>([]);
+  const [allStocks, setAllStocks] = useState<StockRow[]>([]);
   const [indices, setIndices] = useState<IndexRow[]>([]);
   const [sectors, setSectors] = useState<SectorRow[]>([]);
   const [compareIds, setCompareIds] = useState<FundRow[]>([]);
   const [favs, setFavs] = useState<string[]>([]);
-  const [fallbackPrices, setFallbackPrices] = useState<Record<string, number>>({});
+  const [swsMap, setSwsMap] = useState<Record<string, SwsStockMetrics>>({});
   const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
+  const [stockFilters, setStockFilters] = useState<StockFilterState>(EMPTY_STOCK_FILTERS);
+
+  const filtersActive = hasActiveStockFilters(stockFilters);
+  const activeFilterCount = countActiveStockFilters(stockFilters);
 
   useEffect(() => {
     try {
@@ -109,13 +127,13 @@ export default function MarketsPage() {
     }
     fetch('/data/egx-growth-peg.json')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { stocks?: Record<string, { price?: number | null }> } | null) => {
+      .then((d: { stocks?: Record<string, SwsStockMetrics> } | null) => {
         if (!d?.stocks) return;
-        const map: Record<string, number> = {};
+        const map: Record<string, SwsStockMetrics> = {};
         for (const [k, v] of Object.entries(d.stocks)) {
-          if (typeof v?.price === 'number' && v.price > 0) map[k.toUpperCase()] = v.price;
+          map[k.toUpperCase()] = v;
         }
-        setFallbackPrices(map);
+        setSwsMap(map);
       })
       .catch(() => {});
     fetch('/data/starta-funds.json')
@@ -146,14 +164,27 @@ export default function MarketsPage() {
             setTotalCount(res.totalCount || 0);
           }
         } else if (tab === 'stocks') {
-          const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
-          if (search.trim()) qs.set('search', search.trim());
-          if (shariahOnly) qs.set('shariahStatus', 'Compliant');
-          if (sortBy) qs.set('sortBy', sortBy);
-          const res = await apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`);
-          if (active) {
-            setStocks(res.items || []);
-            setTotalCount(res.totalCount || 0);
+          if (filtersActive) {
+            if (allStocks.length === 0) {
+              const pages = await Promise.all([
+                apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
+                apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
+                apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
+              ]);
+              if (active) {
+                setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
+              }
+            }
+          } else {
+            const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
+            if (search.trim()) qs.set('search', search.trim());
+            if (shariahOnly) qs.set('shariahStatus', 'Compliant');
+            if (sortBy) qs.set('sortBy', sortBy);
+            const res = await apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`);
+            if (active) {
+              setStocks(res.items || []);
+              setTotalCount(res.totalCount || 0);
+            }
           }
         } else if (tab === 'indices') {
           const [list, snapshots] = await Promise.all([
@@ -198,7 +229,27 @@ export default function MarketsPage() {
     return () => {
       active = false;
     };
-  }, [tab, search, shariahOnly, sortBy, page]);
+  }, [tab, search, shariahOnly, sortBy, page, filtersActive, allStocks.length]);
+
+  const filteredAllStocks = useMemo(() => {
+    if (!filtersActive) return [];
+    return filterStocks(allStocks, swsMap, stockFilters, search, shariahOnly);
+  }, [filtersActive, allStocks, swsMap, stockFilters, search, shariahOnly]);
+
+  const displayedStocks = useMemo(() => {
+    if (!filtersActive) return stocks;
+    const start = (page - 1) * 20;
+    return filteredAllStocks.slice(start, start + 20);
+  }, [filtersActive, stocks, filteredAllStocks, page]);
+
+  const effectiveTotalCount = tab === 'stocks' && filtersActive ? filteredAllStocks.length : totalCount;
+
+  const stockSectorOptions = useMemo(() => {
+    const src = allStocks.length > 0 ? allStocks : stocks;
+    const set = new Set<string>();
+    for (const s of src) set.add(s.sectorNameAr || 'عام');
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'ar'));
+  }, [allStocks, stocks]);
 
   const toggleFav = (ticker: string) => {
     setFavs((prev) => {
@@ -216,7 +267,7 @@ export default function MarketsPage() {
     });
   };
 
-  const totalPages = Math.max(1, Math.ceil(totalCount / 20));
+  const totalPages = Math.max(1, Math.ceil(effectiveTotalCount / 20));
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
@@ -301,8 +352,205 @@ export default function MarketsPage() {
               <span>متوافق شرعياً فقط</span>
             </button>
           )}
+
+          {tab === 'stocks' && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowFilters((v) => !v);
+                if (allStocks.length === 0) {
+                  Promise.all([
+                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
+                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
+                    apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
+                  ]).then((pages) => {
+                    setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
+                  });
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold cursor-pointer ${
+                showFilters || filtersActive
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)]'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              <span>فلاتر متقدمة</span>
+              {activeFilterCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[11px] num-ltr">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Advanced Stock Screener Panel */}
+      {tab === 'stocks' && showFilters && (
+        <div className="mb-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong className="text-[13.5px]">فلاتر سريعة:</strong>
+              <button
+                type="button"
+                onClick={() => {
+                  setStockFilters({ ...EMPTY_STOCK_FILTERS, maxPe: '10', maxPb: '1.5' });
+                  setPage(1);
+                }}
+                className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                أسهم قيمة (P/E ≤ 10, P/B ≤ 1.5)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStockFilters({ ...EMPTY_STOCK_FILTERS, maxPeg: '1' });
+                  setPage(1);
+                }}
+                className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                نمو بسعر عادل (PEG ≤ 1)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStockFilters({ ...EMPTY_STOCK_FILTERS, minEarningsGrowth: '20' });
+                  setPage(1);
+                }}
+                className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                نمو قوي (أرباح ≥ 20%)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStockFilters({ ...EMPTY_STOCK_FILTERS, undervaluedOnly: true });
+                  setPage(1);
+                }}
+                className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                أقل من القيمة العادلة
+              </button>
+            </div>
+            {filtersActive && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStockFilters(EMPTY_STOCK_FILTERS);
+                  setPage(1);
+                }}
+                className="text-[12.5px] font-bold text-[var(--bad)] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>إعادة ضبط</span>
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>أقصى P/E</span>
+              <input
+                type="number"
+                step="0.5"
+                placeholder="مثال: 12"
+                value={stockFilters.maxPe}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, maxPe: e.target.value }));
+                  setPage(1);
+                }}
+                className="num-ltr px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>أقصى P/B</span>
+              <input
+                type="number"
+                step="0.1"
+                placeholder="مثال: 1.5"
+                value={stockFilters.maxPb}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, maxPb: e.target.value }));
+                  setPage(1);
+                }}
+                className="num-ltr px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>أقصى PEG</span>
+              <input
+                type="number"
+                step="0.1"
+                placeholder="مثال: 1"
+                value={stockFilters.maxPeg}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, maxPeg: e.target.value }));
+                  setPage(1);
+                }}
+                className="num-ltr px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>أدنى نمو أرباح %</span>
+              <input
+                type="number"
+                step="1"
+                placeholder="مثال: 15"
+                value={stockFilters.minEarningsGrowth}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, minEarningsGrowth: e.target.value }));
+                  setPage(1);
+                }}
+                className="num-ltr px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>أدنى نمو إيرادات %</span>
+              <input
+                type="number"
+                step="1"
+                placeholder="مثال: 10"
+                value={stockFilters.minRevenueGrowth}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, minRevenueGrowth: e.target.value }));
+                  setPage(1);
+                }}
+                className="num-ltr px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] font-bold">
+              <span>القطاع</span>
+              <select
+                value={stockFilters.sector}
+                onChange={(e) => {
+                  setStockFilters((p) => ({ ...p, sector: e.target.value }));
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)] text-[13px] outline-none"
+              >
+                <option value="">كل القطاعات</option>
+                {stockSectorOptions.map((sec) => (
+                  <option key={sec} value={sec}>{sec}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label className="mt-3 inline-flex items-center gap-2 text-[13px] font-bold cursor-pointer">
+            <input
+              type="checkbox"
+              checked={stockFilters.undervaluedOnly}
+              onChange={(e) => {
+                setStockFilters((p) => ({ ...p, undervaluedOnly: e.target.checked }));
+                setPage(1);
+              }}
+              className="accent-[var(--accent)] w-4 h-4"
+            />
+            <span>أقل من القيمة العادلة فقط (السهم يتداول بخصم عن قيمته العادلة)</span>
+          </label>
+        </div>
+      )}
 
       {/* Fund Comparator Bar */}
       {compareIds.length > 0 && (
@@ -349,7 +597,7 @@ export default function MarketsPage() {
       )}
 
       <div className="text-[12.5px] text-[var(--ink-muted)] mb-3">
-        {loading ? 'جاري التحميل...' : `عرض ${totalCount.toLocaleString('en-US')} نتيجة`}
+        {loading ? 'جاري التحميل...' : `عرض ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`}
       </div>
 
       {/* TABLES */}
@@ -453,9 +701,12 @@ export default function MarketsPage() {
               </tr>
             </thead>
             <tbody>
-              {stocks.map((s) => {
-                const rawPrice = s.closingPrice ?? s.closePrice ?? s.lastPrice;
-                const price = rawPrice != null && rawPrice > 0 ? rawPrice : (fallbackPrices[s.ticker.toUpperCase()] ?? null);
+              {displayedStocks.map((s) => {
+                const val = computeStockValuation(s, swsMap[s.ticker.toUpperCase()]);
+                const price = val.price;
+                const fv = val.listFairValue.value;
+                const fvSource = val.listFairValue.source;
+                const isUndervalued = fv != null && price != null && fv > price;
                 const normShariah = (s.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
                 const compliant = normShariah === 'compliant';
                 const nonCompliant = normShariah === 'noncompliant' || normShariah === 'haram';
@@ -478,7 +729,20 @@ export default function MarketsPage() {
                       <span className="num-ltr">{price != null ? price.toFixed(2) : '—'}</span>
                     </td>
                     <td className="py-3 px-4 text-start">
-                      <span className="num-ltr">{s.fairValue != null ? s.fairValue.toFixed(2) : '—'}</span>
+                      {fv != null ? (
+                        <div className="inline-flex items-center gap-1.5">
+                          <span className={`num-ltr font-extrabold ${isUndervalued ? 'text-[var(--good)]' : ''}`}>
+                            {fv.toFixed(2)}
+                          </span>
+                          {fvSource && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--surface-subtle)] text-[var(--ink-muted)]">
+                              {fvSource}
+                            </span>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="num-ltr">—</span>
+                      )}
                     </td>
                     <td className="py-3 px-4 text-end flex items-center justify-end gap-1">
                       <button

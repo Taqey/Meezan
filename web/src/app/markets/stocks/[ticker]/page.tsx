@@ -262,13 +262,22 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       ? effectiveEps * effectiveGrowth
       : null;
 
-  const computedBlend =
-    grahamNumber != null && pegFairValue != null
-      ? (grahamNumber + pegFairValue) / 2
-      : grahamNumber ?? pegFairValue;
+  const effectiveGraham =
+    grahamNumber ?? data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? null;
 
   const effectiveFairValue =
-    data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? computedBlend;
+    effectiveGraham != null && pegFairValue != null
+      ? (effectiveGraham + pegFairValue) / 2
+      : pegFairValue ?? effectiveGraham;
+
+  const fairValueSourceLabel =
+    effectiveGraham != null && pegFairValue != null
+      ? 'متوسط جراهام + PEG'
+      : pegFairValue != null
+      ? 'وفق PEG'
+      : effectiveGraham != null
+      ? 'وفق جراهام'
+      : null;
 
   const normalizedShariah = (data.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
   const isCompliant = normalizedShariah === 'compliant';
@@ -307,7 +316,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       isBad: false,
       detail:
         effectiveFairValue != null
-          ? `${effectiveFairValue.toFixed(2)} ج.م — ${undervalued ? 'أقل من العادلة' : 'أعلى من العادلة'} (اضغط للتفاصيل)`
+          ? `${effectiveFairValue.toFixed(2)} ج.م (${fairValueSourceLabel}) — ${undervalued ? 'أقل من العادلة' : 'أعلى من العادلة'}`
           : 'اضغط لعرض التقييم',
     },
     {
@@ -369,7 +378,11 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <Box label="القيمة العادلة" val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'} />
+          <Box
+            label="القيمة العادلة"
+            val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'}
+            sub={fairValueSourceLabel}
+          />
           <Box label="P/E" val={effectivePe != null ? effectivePe.toFixed(2) : '—'} />
           <Box label="P/B" val={data.pbRatio != null ? data.pbRatio.toFixed(2) : '—'} />
           <Box label="PEG Ratio" val={effectivePeg != null ? effectivePeg.toFixed(2) : '—'} />
@@ -648,11 +661,12 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   );
 }
 
-function Box({ label, val }: { label: string; val: string }) {
+function Box({ label, val, sub }: { label: string; val: string; sub?: string | null }) {
   return (
     <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
       <span className="block text-[11.5px] text-[var(--ink-muted)] mb-0.5">{label}</span>
-      <strong className="num-ltr text-[17px] font-extrabold">{val}</strong>
+      <strong className="num-ltr text-[17px] font-extrabold block">{val}</strong>
+      {sub && <span className="block text-[11px] font-bold text-[var(--accent)] mt-0.5">{sub}</span>}
     </div>
   );
 }

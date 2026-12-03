@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import {
+  computeStockValuation,
+  EMPTY_STOCK_FILTERS,
+  filterStocks,
+  type StockValuationInput,
+  type SwsStockMetrics,
+} from './stock-valuation';
+
+describe('Stock Valuation & Screener Filters', () => {
+  it('prefers PEG Fair Value over Graham Fair Value when both exist, and falls back to Graham', () => {
+    const phdc: StockValuationInput = {
+      ticker: 'PHDC',
+      closingPrice: 11.36,
+      peRatio: 7.95,
+      pbRatio: 1.4,
+    };
+    const swsPhdc: SwsStockMetrics = {
+      price: 11.36,
+      peRatio: 7.95,
+      earningsGrowthPct: 54.7,
+      pegRatio: 0.145,
+    };
+    const v1 = computeStockValuation(phdc, swsPhdc);
+    expect(v1.listFairValue.source).toBe('PEG');
+    expect(v1.listFairValue.value).toBeCloseTo(11.36 / 0.145, 1);
+
+    const grahamOnly: StockValuationInput = {
+      ticker: 'TEST',
+      closingPrice: 20,
+      peRatio: 10,
+      pbRatio: 1.0,
+    };
+    const v2 = computeStockValuation(grahamOnly, null);
+    expect(v2.listFairValue.source).toBe('جراهام');
+    expect(v2.listFairValue.value).toBeCloseTo(20 * Math.sqrt(22.5 / 10), 2);
+
+    const empty: StockValuationInput = { ticker: 'NONE', closingPrice: 10 };
+    expect(computeStockValuation(empty, null).listFairValue.value).toBeNull();
+  });
+
+  it('filters stocks by PE, PB, PEG, earnings growth, and undervaluedOnly', () => {
+    const stocks: StockValuationInput[] = [
+      { ticker: 'PHDC', nameAr: 'بالم هيلز', sectorNameAr: 'عقارات', closingPrice: 11.36, peRatio: 7.95, pbRatio: 1.2, shariahStatus: 'Compliant' },
+      { ticker: 'CLHO', nameAr: 'كليوباترا', sectorNameAr: 'رعاية صحية', closingPrice: 14.21, peRatio: 42.61, pbRatio: 4.5, shariahStatus: 'Compliant' },
+      { ticker: 'BANK', nameAr: 'بنك', sectorNameAr: 'بنوك', closingPrice: 50, peRatio: 5, pbRatio: 1.1, shariahStatus: 'NonCompliant' },
+    ];
+    const swsMap: Record<string, SwsStockMetrics> = {
+      PHDC: { price: 11.36, peRatio: 7.95, earningsGrowthPct: 54.7, revenueGrowthPct: 42.2, pegRatio: 0.145 },
+      CLHO: { price: 14.21, peRatio: 42.61, earningsGrowthPct: 35.4, revenueGrowthPct: 19.1, pegRatio: 1.204 },
+    };
+
+    const res = filterStocks(
+      stocks,
+      swsMap,
+      { ...EMPTY_STOCK_FILTERS, maxPe: '15', maxPb: '2', maxPeg: '1', minEarningsGrowth: '20', undervaluedOnly: true },
+      '',
+      true
+    );
+    expect(res.map((s) => s.ticker)).toEqual(['PHDC']);
+  });
+});
