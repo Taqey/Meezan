@@ -22,8 +22,10 @@ import {
 const COLORS = ['#10b981', '#38bdf8', '#d4a14a', '#8b5cf6', '#f43f5e', '#14b8a6', '#f97316'];
 
 async function readFileToSeries(file: File, sector?: string): Promise<PriceSeries> {
-  const buf = await file.arrayBuffer();
-  const wb = XLSX.read(buf, { type: 'array' });
+  const isCsv = file.name.toLowerCase().endsWith('.csv');
+  const wb = isCsv
+    ? XLSX.read(await file.text(), { type: 'string', raw: true })
+    : XLSX.read(await file.arrayBuffer(), { type: 'array' });
   const sheet = wb.Sheets[wb.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
   const baseName = file.name.replace(/\.(csv|xlsx|xls)$/i, '');
@@ -46,9 +48,18 @@ export function PortfolioOptimizer() {
     setError('');
     try {
       const parsed: PriceSeries[] = [];
+      let skipped = 0;
       for (const f of Array.from(files)) {
         const s = await readFileToSeries(f, 'عام');
         if (s.points.length >= 3) parsed.push(s);
+        else skipped++;
+      }
+      if (parsed.length === 0 && skipped > 0) {
+        setError('تعذر قراءة بيانات الأسهم: تأكد أن الملفات تحتوي على 3 جلسات صالحة على الأقل.');
+        return;
+      }
+      if (skipped > 0) {
+        setError(`تم تخطي ${skipped} ملف لاحتوائه على أقل من 3 جلسات صالحة.`);
       }
       setStocks((prev) => {
         const names = new Set(prev.map((x) => x.name));

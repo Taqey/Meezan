@@ -30,6 +30,14 @@ export interface OptimizationResult {
   assets: OptimizedAssetRow[];
 }
 
+function cleanText(raw: unknown): string {
+  if (raw == null) return '';
+  return String(raw)
+    .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .trim();
+}
+
 function normalizeDateKey(raw: unknown): string | null {
   if (raw == null) return null;
   if (raw instanceof Date && !isNaN(raw.getTime())) {
@@ -40,7 +48,7 @@ function normalizeDateKey(raw: unknown): string | null {
     const utc = new Date(Math.round((raw - 25569) * 86400 * 1000));
     return isNaN(utc.getTime()) ? null : utc.toISOString().slice(0, 10);
   }
-  const s = String(raw).trim();
+  const s = cleanText(raw);
   if (!s) return null;
   const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (isoMatch) {
@@ -57,7 +65,7 @@ function normalizeDateKey(raw: unknown): string | null {
 function parseNumeric(raw: unknown): number | null {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null;
   if (raw == null) return null;
-  const cleaned = String(raw).replace(/,/g, '').trim();
+  const cleaned = cleanText(raw).replace(/[,\s]/g, '');
   if (!cleaned) return null;
   const n = Number(cleaned);
   return Number.isFinite(n) ? n : null;
@@ -72,13 +80,17 @@ export function parsePriceSeriesFromRows(
 
   const keys = Object.keys(rows[0]);
   const dateKey =
-    keys.find((k) => /^(date|تاريخ|التاريخ|time|day)$/i.test(k.trim())) ??
-    keys.find((k) => /date|تاريخ/i.test(k)) ??
+    keys.find((k) => /^(date|تاريخ|التاريخ|time|day)$/i.test(cleanText(k))) ??
+    keys.find((k) => /date|تاريخ/i.test(cleanText(k))) ??
     keys[0];
 
   const closeKey =
-    keys.find((k) => /^(close|adj close|adj_close|price|سعر|الإغلاق|الاغلاق|السعر)$/i.test(k.trim())) ??
-    keys.find((k) => /close|price|إغلاق|اغلاق|سعر/i.test(k)) ??
+    keys.find((k) =>
+      /^(close|adj close|adj_close|price|اخر سعر|آخر سعر|سعر الإغلاق|سعر الاغلاق|الإغلاق|الاغلاق|السعر|سعر)$/i.test(
+        cleanText(k)
+      )
+    ) ??
+    keys.find((k) => /close|price|اخر سعر|آخر سعر|إغلاق|اغلاق|سعر/i.test(cleanText(k))) ??
     keys[Math.min(1, keys.length - 1)];
 
   const dedup = new Map<string, number>();
