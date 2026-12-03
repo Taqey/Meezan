@@ -7,7 +7,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 
 [ApiController]
 [Route("api/admin/sector-daily")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class AdminSectorDailyController : ControllerBase
 {
     private readonly ISectorDailyService _sectorDailyService;

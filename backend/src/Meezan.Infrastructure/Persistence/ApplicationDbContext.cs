@@ -1,14 +1,22 @@
 ﻿using Meezan.Domain.Entities;
+using Meezan.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Index = Meezan.Domain.Entities.Index;
 
 namespace Meezan.Infrastructure.Persistence;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
     }
+
+    // Identity & User Workspace
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<UserFinancialProfile> UserFinancialProfiles => Set<UserFinancialProfile>();
+    public DbSet<UserPortfolioHolding> UserPortfolioHoldings => Set<UserPortfolioHolding>();
+    public DbSet<LearningLesson> LearningLessons => Set<LearningLesson>();
 
     public DbSet<Index> Indices => Set<Index>();
     public DbSet<Sector> Sectors => Set<Sector>();
@@ -63,6 +71,42 @@ public class ApplicationDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        modelBuilder.Entity<RefreshToken>(e =>
+        {
+            e.HasIndex(x => x.TokenHash).IsUnique();
+            e.HasIndex(x => x.UserId);
+            e.Property(x => x.TokenHash).HasMaxLength(128).IsRequired();
+            e.Property(x => x.UserId).HasMaxLength(450).IsRequired();
+        });
+
+        modelBuilder.Entity<UserFinancialProfile>(e =>
+        {
+            e.HasIndex(x => x.UserId).IsUnique();
+            e.Property(x => x.UserId).HasMaxLength(450).IsRequired();
+        });
+
+        modelBuilder.Entity<UserPortfolioHolding>(e =>
+        {
+            e.HasIndex(x => x.UserId);
+            e.Property(x => x.UserId).HasMaxLength(450).IsRequired();
+            e.Property(x => x.Bucket).HasMaxLength(32).IsRequired();
+            e.Property(x => x.AssetName).HasMaxLength(200).IsRequired();
+            e.Property(x => x.CurrentValueEgp).HasPrecision(18, 2);
+        });
+
+        modelBuilder.Entity<LearningLesson>(e =>
+        {
+            e.HasIndex(x => x.Slug).IsUnique();
+            e.HasIndex(x => new { x.TrackOrder, x.LessonOrder });
+            e.Property(x => x.Slug).HasMaxLength(120).IsRequired();
+            e.Property(x => x.TrackKey).HasMaxLength(60).IsRequired();
+        });
+
+        modelBuilder.Entity<StockMarketData>(e =>
+        {
+            e.Property(x => x.PegRatio).HasPrecision(18, 4);
+        });
         modelBuilder.Entity<FundTypeDefinition>().HasData(
             new[]
             {

@@ -43,7 +43,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Meezan.WebApi.Controllers.Admin;
 
 [ApiController]
-[Authorize]
+[Authorize(Roles = "Admin")]
 [Route("api/admin/funds")]
 public class AdminFundsController : ControllerBase
 {

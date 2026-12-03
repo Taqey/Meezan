@@ -49,7 +49,7 @@ public class AdminSettingsController : ControllerBase
     }
 
     [HttpGet("api/admin/settings")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(List<SystemSetting>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
@@ -63,7 +63,7 @@ public class AdminSettingsController : ControllerBase
     public sealed record UpsertSettingRequest(string Key, string Value, string? Description);
 
     [HttpPut("api/admin/settings")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(SystemSetting), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Upsert([FromBody] UpsertSettingRequest request, CancellationToken ct)
@@ -103,7 +103,7 @@ public class AdminSettingsController : ControllerBase
     }
 
     [HttpDelete("api/admin/settings/{key}")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(string key, CancellationToken ct)

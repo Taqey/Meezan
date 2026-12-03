@@ -9,7 +9,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 
 [ApiController]
 [Route("api/admin/shariah")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class AdminShariahOpinionsController : ControllerBase
 {
     private readonly ApplicationDbContext _context;

@@ -12,7 +12,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 
 [ApiController]
 [Route("api/admin/market-data")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class AdminMarketDataController : ControllerBase
 {
     private readonly ApplicationDbContext _context;

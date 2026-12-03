@@ -27,7 +27,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 /// operator-editable AR/EN labels, ordering and visibility.
 /// </summary>
 [ApiController]
-[Authorize]
+[Authorize(Roles = "Admin")]
 [Route("api/admin/funds/types")]
 public class AdminFundTypesController : ControllerBase
 {
