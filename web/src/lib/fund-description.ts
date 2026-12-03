@@ -139,3 +139,112 @@ export function filterPriceHistoryByRange(
   const ret = ((points[points.length - 1].price - points[0].price) / points[0].price) * 100;
   return { points, periodReturnPct: Math.round(ret * 100) / 100 };
 }
+
+export interface StartaFundSnapshot {
+  slug: string;
+  nameAr: string;
+  altNameAr?: string;
+  nameEn?: string;
+  managerAr?: string;
+  managerEn?: string;
+  latestNav: number | null;
+  currency?: string;
+  lastNavDate?: string | null;
+  return3M?: number | null;
+  returnYtd?: number | null;
+  return1Y?: number | null;
+  return3Y?: number | null;
+  return5Y?: number | null;
+  logoUrl?: string | null;
+}
+
+const AR_STOP_WORDS = new Set(['صندوق', 'استثمار', 'الاستثمار', 'في', 'من', 'ال', 'و', 'ذو', 'ذات']);
+const EN_STOP_WORDS = new Set(['fund', 'investment', 'egypt', 'the', 'of', 'for', 'and']);
+
+function normalizeAr(s?: string | null): string {
+  if (!s) return '';
+  return s
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function normalizeEn(s?: string | null): string {
+  if (!s) return '';
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function tokenizeSignificant(norm: string, isAr: boolean): string[] {
+  const stop = isAr ? AR_STOP_WORDS : EN_STOP_WORDS;
+  return norm
+    .split(' ')
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !stop.has(t));
+}
+
+export function matchStartaFund(
+  fund: { slug?: string; nameAr?: string; displayName?: string; nameEn?: string },
+  list: StartaFundSnapshot[]
+): StartaFundSnapshot | null {
+  if (!list || list.length === 0) return null;
+
+  const targetSlug = (fund.slug || '').trim().toLowerCase();
+  if (targetSlug) {
+    const bySlug = list.find(
+      (s) => s.slug.toLowerCase() === targetSlug || s.slug.toLowerCase().endsWith(`-${targetSlug}`)
+    );
+    if (bySlug) return bySlug;
+  }
+
+  const targetArNames = [normalizeAr(fund.displayName), normalizeAr(fund.nameAr)].filter(Boolean);
+  const targetEn = normalizeEn(fund.nameEn);
+
+  for (const s of list) {
+    const candAr = [normalizeAr(s.nameAr), normalizeAr(s.altNameAr)].filter(Boolean);
+    if (targetArNames.some((t) => candAr.includes(t))) return s;
+    if (targetEn && normalizeEn(s.nameEn) === targetEn) return s;
+  }
+
+  const targetArTokens = new Set(targetArNames.flatMap((t) => tokenizeSignificant(t, true)));
+  const targetEnTokens = new Set(tokenizeSignificant(targetEn, false));
+
+  let best: { item: StartaFundSnapshot; score: number } | null = null;
+  for (const s of list) {
+    const candArTokens = new Set(
+      [normalizeAr(s.nameAr), normalizeAr(s.altNameAr)]
+        .filter(Boolean)
+        .flatMap((t) => tokenizeSignificant(t, true))
+    );
+    if (targetArTokens.size >= 2 && candArTokens.size >= 2) {
+      let inter = 0;
+      for (const t of targetArTokens) if (candArTokens.has(t)) inter++;
+      const union = targetArTokens.size + candArTokens.size - inter;
+      const jaccard = union > 0 ? inter / union : 0;
+      if (inter >= 2 && jaccard >= 0.5 && (!best || jaccard > best.score)) {
+        best = { item: s, score: jaccard };
+      }
+    }
+
+    const candEnTokens = new Set(tokenizeSignificant(normalizeEn(s.nameEn), false));
+    if (targetEnTokens.size >= 2 && candEnTokens.size >= 2) {
+      let inter = 0;
+      for (const t of targetEnTokens) if (candEnTokens.has(t)) inter++;
+      const union = targetEnTokens.size + candEnTokens.size - inter;
+      const jaccard = union > 0 ? inter / union : 0;
+      if (inter >= 2 && jaccard >= 0.5 && (!best || jaccard > best.score)) {
+        best = { item: s, score: jaccard };
+      }
+    }
+  }
+
+  return best?.item ?? null;
+}

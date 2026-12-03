@@ -6,9 +6,11 @@ import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import {
   filterPriceHistoryByRange,
+  matchStartaFund,
   parseFundDescription,
   type FundPricePoint,
   type FundRangeKey,
+  type StartaFundSnapshot,
 } from '@/lib/fund-description';
 
 interface FundDetail {
@@ -51,6 +53,7 @@ const RANGES: Array<{ key: FundRangeKey; label: string }> = [
 export default function FundDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const [fund, setFund] = useState<FundDetail | null>(null);
+  const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
   const [loading, setLoading] = useState(true);
   const [range, setRange] = useState<FundRangeKey>('1Y');
 
@@ -66,10 +69,21 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         if (active) setLoading(false);
       }
     })();
+    fetch('/data/starta-funds.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { funds?: StartaFundSnapshot[] } | null) => {
+        if (active && Array.isArray(d?.funds)) setStartaFunds(d.funds);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, [slug]);
+
+  const startaMatch = useMemo(
+    () => (fund ? matchStartaFund({ slug, nameAr: fund.nameAr, displayName: fund.displayName, nameEn: fund.nameEn }, startaFunds) : null),
+    [fund, slug, startaFunds]
+  );
 
   const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr), [fund?.descriptionAr]);
 
@@ -128,10 +142,29 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   }
 
   const displayTitle = fund.displayName || fund.nameAr;
-  const managerName = fund.assetManagerName || fund.assetManagerNameAr;
-  const annualReturn = computed1Y ?? fund.return1Y;
-  const ret3M = computed3M ?? fund.return3M;
+  const managerName = fund.assetManagerName || fund.assetManagerNameAr || startaMatch?.managerAr;
+  const effectiveLogo = fund.logoUrl || startaMatch?.logoUrl || null;
+  const effectivePrice =
+    fund.currentPrice != null && fund.currentPrice > 0
+      ? fund.currentPrice
+      : startaMatch?.latestNav ?? null;
+  const effectiveCurrency = fund.currency || startaMatch?.currency || 'ج.م';
+  const annualReturn = startaMatch?.return1Y ?? computed1Y ?? fund.return1Y;
+  const ret3M = startaMatch?.return3M ?? computed3M ?? fund.return3M;
   const ret6M = computed6M ?? fund.return6M;
+  const startaRangeReturn: number | null =
+    range === '3M'
+      ? startaMatch?.return3M ?? null
+      : range === 'YTD'
+      ? startaMatch?.returnYtd ?? null
+      : range === '1Y'
+      ? startaMatch?.return1Y ?? null
+      : range === '3Y'
+      ? startaMatch?.return3Y ?? null
+      : range === '5Y'
+      ? startaMatch?.return5Y ?? null
+      : null;
+  const displayRangeReturn = chartData.periodReturnPct ?? startaRangeReturn;
   const totalAllocWeight = parsedDesc.allocations.reduce((acc, a) => acc + Math.max(5, a.maxPct), 0) || 1;
 
   return (
@@ -145,9 +178,9 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div className="flex items-start gap-4">
-            {fund.logoUrl ? (
+            {effectiveLogo ? (
               <img
-                src={fund.logoUrl}
+                src={effectiveLogo}
                 alt={displayTitle}
                 className="w-14 h-14 rounded-2xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
               />
@@ -203,7 +236,10 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <MetricBox label="سعر الوثيقة" val={fund.currentPrice != null ? `${fund.currentPrice.toFixed(2)} ${fund.currency || 'ج.م'}` : '—'} />
+          <MetricBox
+            label={startaMatch?.lastNavDate && !(fund.currentPrice != null && fund.currentPrice > 0) ? `سعر الوثيقة (${startaMatch.lastNavDate})` : 'سعر الوثيقة'}
+            val={effectivePrice != null ? `${effectivePrice.toFixed(2)} ${effectiveCurrency}` : '—'}
+          />
           <MetricBox label="عائد 3 أشهر" val={ret3M != null ? `${ret3M >= 0 ? '+' : ''}${ret3M.toFixed(2)}%` : '—'} />
           <MetricBox label="عائد 6 أشهر" val={ret6M != null ? `${ret6M >= 0 ? '+' : ''}${ret6M.toFixed(2)}%` : '—'} />
           <MetricBox label="المصاريف الإدارية" val={fund.managementFee != null ? `${fund.managementFee}%` : '—'} />
@@ -215,11 +251,11 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
             <h2 className="text-lg font-extrabold m-0">أداء سعر الوثيقة (NAV)</h2>
-            {chartData.periodReturnPct != null && (
+            {displayRangeReturn != null && (
               <span className="text-[13px] text-[var(--ink-muted)]">
                 عائد الفترة المختارة:{' '}
-                <strong className={`num-ltr ${chartData.periodReturnPct >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
-                  {chartData.periodReturnPct >= 0 ? '+' : ''}{chartData.periodReturnPct.toFixed(2)}%
+                <strong className={`num-ltr ${displayRangeReturn >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
+                  {displayRangeReturn >= 0 ? '+' : ''}{displayRangeReturn.toFixed(2)}%
                 </strong>
               </span>
             )}

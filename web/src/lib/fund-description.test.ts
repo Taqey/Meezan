@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { filterPriceHistoryByRange, parseFundDescription } from './fund-description';
+import {
+  filterPriceHistoryByRange,
+  matchStartaFund,
+  parseFundDescription,
+  type StartaFundSnapshot,
+} from './fund-description';
 
 describe('Fund Description Parser & NAV Range Filter (TDD)', () => {
   it('extracts structured allocations and intro paragraphs from Pharos-style description', () => {
@@ -40,5 +45,30 @@ describe('Fund Description Parser & NAV Range Filter (TDD)', () => {
     const r1m = filterPriceHistoryByRange(pts, '1M');
     expect(r1m.points).toHaveLength(2);
     expect(r1m.periodReturnPct).toBeCloseTo(3.45, 2);
+  });
+
+  it('matches Starta Markets fund snapshots by slug or normalized Arabic name', () => {
+    const startaList: StartaFundSnapshot[] = [
+      {
+        slug: '2738-abc-bank-egypt-fund',
+        nameAr: 'صندوق بنك ABC مصر',
+        altNameAr: 'صندوق استثمار بنك المؤسسة العربية المصرفية - مصر',
+        nameEn: 'Bank ABC Egypt Fund',
+        latestNav: 558.94,
+        return1Y: 44.32,
+      },
+      {
+        slug: '101-pharos-first-fund',
+        nameAr: 'صندوق فاروس الأول',
+        altNameAr: 'صندوق استثمار فاروس الأول',
+        nameEn: 'Pharos First Fund',
+        latestNav: 412.5,
+        return1Y: 60.12,
+      },
+    ];
+
+    expect(matchStartaFund({ slug: '2738-abc-bank-egypt-fund' }, startaList)?.latestNav).toBe(558.94);
+    expect(matchStartaFund({ nameAr: 'صندوق استثمار فاروس الاول' }, startaList)?.latestNav).toBe(412.5);
+    expect(matchStartaFund({ nameAr: 'صندوق غير موجود تماماً' }, startaList)).toBeNull();
   });
 });

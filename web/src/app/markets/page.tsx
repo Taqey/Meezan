@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import { matchStartaFund, type StartaFundSnapshot } from '@/lib/fund-description';
 
 type MarketTab = 'funds' | 'stocks' | 'indices' | 'sectors';
 
@@ -96,6 +97,7 @@ export default function MarketsPage() {
   const [compareIds, setCompareIds] = useState<FundRow[]>([]);
   const [favs, setFavs] = useState<string[]>([]);
   const [fallbackPrices, setFallbackPrices] = useState<Record<string, number>>({});
+  const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
 
   useEffect(() => {
     try {
@@ -113,6 +115,12 @@ export default function MarketsPage() {
           if (typeof v?.price === 'number' && v.price > 0) map[k.toUpperCase()] = v.price;
         }
         setFallbackPrices(map);
+      })
+      .catch(() => {});
+    fetch('/data/starta-funds.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { funds?: StartaFundSnapshot[] } | null) => {
+        if (Array.isArray(d?.funds)) setStartaFunds(d.funds);
       })
       .catch(() => {});
   }, []);
@@ -312,25 +320,29 @@ export default function MarketsPage() {
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {compareIds.map((cf) => (
-              <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-                <strong className="block text-[14px] mb-2">{cf.nameAr}</strong>
-                <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
-                  <span className="text-[var(--ink-muted)]">العائد السنوي</span>
-                  <strong className="num-ltr text-[var(--good)]">
-                    {cf.return1Y != null ? `${cf.return1Y.toFixed(2)}%` : '—'}
-                  </strong>
-                </div>
+            {compareIds.map((cf) => {
+              const matched = matchStartaFund(cf, startaFunds);
+              const effRet = cf.return1Y ?? matched?.return1Y ?? null;
+              return (
+                <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                  <strong className="block text-[14px] mb-2">{cf.nameAr}</strong>
+                  <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
+                    <span className="text-[var(--ink-muted)]">العائد السنوي</span>
+                    <strong className="num-ltr text-[var(--good)]">
+                      {effRet != null ? `${effRet.toFixed(2)}%` : '—'}
+                    </strong>
+                  </div>
                 <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
                   <span className="text-[var(--ink-muted)]">المصاريف الإدارية</span>
                   <strong className="num-ltr">{cf.managementFee != null ? `${cf.managementFee}%` : '—'}</strong>
                 </div>
-                <div className="text-[12.5px] flex justify-between py-1">
-                  <span className="text-[var(--ink-muted)]">الشرعية</span>
-                  <strong>{cf.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}</strong>
+                  <div className="text-[12.5px] flex justify-between py-1">
+                    <span className="text-[var(--ink-muted)]">الشرعية</span>
+                    <strong>{cf.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}</strong>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
@@ -349,6 +361,7 @@ export default function MarketsPage() {
                 <th className="py-3 px-4 text-start">الصندوق ومدير الأصول</th>
                 <th className="py-3 px-4 text-start hidden sm:table-cell">النوع</th>
                 <th className="py-3 px-4 text-start">الشرعية</th>
+                <th className="py-3 px-4 text-start hidden md:table-cell">سعر الوثيقة</th>
                 <th className="py-3 px-4 text-start">العائد السنوي</th>
                 <th className="py-3 px-4"></th>
               </tr>
@@ -356,6 +369,13 @@ export default function MarketsPage() {
             <tbody>
               {funds.map((f) => {
                 const selected = compareIds.some((x) => x.id === f.id);
+                const matched = matchStartaFund(f, startaFunds);
+                const effPrice =
+                  f.currentPrice != null && f.currentPrice > 0
+                    ? f.currentPrice
+                    : matched?.latestNav ?? null;
+                const effReturn1Y = f.return1Y ?? matched?.return1Y ?? null;
+                const effLogo = f.logoUrl || matched?.logoUrl || null;
                 return (
                   <tr key={f.id} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
                     <td className="py-3 px-4">
@@ -372,9 +392,9 @@ export default function MarketsPage() {
                     </td>
                     <td className="py-3 px-4">
                       <Link href={`/markets/funds/${f.slug}`} className="no-underline flex items-center gap-3">
-                        {f.logoUrl ? (
+                        {effLogo ? (
                           <img
-                            src={f.logoUrl}
+                            src={effLogo}
                             alt={f.displayName || f.nameAr}
                             className="w-9 h-9 rounded-xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
                           />
@@ -399,8 +419,11 @@ export default function MarketsPage() {
                         {f.isIslamic ? 'شرعي' : 'تقليدي'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 num-ltr font-extrabold text-[var(--good)]">
-                      {f.return1Y != null ? `${f.return1Y >= 0 ? '+' : ''}${f.return1Y.toFixed(2)}%` : '—'}
+                    <td className="py-3 px-4 num-ltr font-bold hidden md:table-cell">
+                      {effPrice != null ? effPrice.toFixed(2) : '—'}
+                    </td>
+                    <td className={`py-3 px-4 num-ltr font-extrabold ${effReturn1Y != null && effReturn1Y < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
+                      {effReturn1Y != null ? `${effReturn1Y >= 0 ? '+' : ''}${effReturn1Y.toFixed(2)}%` : '—'}
                     </td>
                     <td className="py-3 px-4 text-end">
                       <Link href={`/markets/funds/${f.slug}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)] hover:text-[var(--accent)]">
