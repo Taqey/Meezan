@@ -212,11 +212,20 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     );
   }
 
+  const effectivePe = data.peRatio ?? sws?.peRatio ?? null;
+  const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
+  const effectivePeg =
+    data.pegRatio ??
+    sws?.pegRatio ??
+    (effectivePe != null && effectivePe > 0 && effectiveGrowth != null && effectiveGrowth > 0
+      ? effectivePe / effectiveGrowth
+      : null);
+
   // Compute Graham Number: sqrt(22.5 * EPS * BVPS)
   const effectiveEps =
     data.eps ??
-    (data.closingPrice != null && data.peRatio != null && data.peRatio > 0
-      ? data.closingPrice / data.peRatio
+    (data.closingPrice != null && effectivePe != null && effectivePe > 0
+      ? data.closingPrice / effectivePe
       : null);
   const effectiveBvps =
     data.bookValue ??
@@ -229,17 +238,19 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       ? Math.sqrt(22.5 * effectiveEps * effectiveBvps)
       : null;
 
-  const effectiveFairValue =
-    data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? grahamNumber;
+  // Compute Peter Lynch PEG Fair Value (at PEG = 1): EPS * Earnings Growth %
+  const pegFairValue =
+    effectiveEps != null && effectiveEps > 0 && effectiveGrowth != null && effectiveGrowth > 0
+      ? effectiveEps * effectiveGrowth
+      : null;
 
-  const effectivePe = data.peRatio ?? sws?.peRatio ?? null;
-  const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
-  const effectivePeg =
-    data.pegRatio ??
-    sws?.pegRatio ??
-    (effectivePe != null && effectivePe > 0 && effectiveGrowth != null && effectiveGrowth > 0
-      ? effectivePe / effectiveGrowth
-      : null);
+  const computedBlend =
+    grahamNumber != null && pegFairValue != null
+      ? (grahamNumber + pegFairValue) / 2
+      : grahamNumber ?? pegFairValue;
+
+  const effectiveFairValue =
+    data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? computedBlend;
 
   const isCompliant = (data.shariahStatus || '').toLowerCase() === 'compliant';
   const undervalued =
@@ -320,7 +331,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <Box label="القيمة العادلة (جراهام)" val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'} />
+          <Box label="القيمة العادلة" val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'} />
           <Box label="P/E" val={effectivePe != null ? effectivePe.toFixed(2) : '—'} />
           <Box label="P/B" val={data.pbRatio != null ? data.pbRatio.toFixed(2) : '—'} />
           <Box label="PEG Ratio" val={effectivePeg != null ? effectivePeg.toFixed(2) : '—'} />
@@ -400,7 +411,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                     </div>
                   )}
 
-                  {/* Expandable Graham & Fair Value Panel */}
+                  {/* Expandable Graham & PEG Fair Value Panel */}
                   {item.key === 'fairValue' && isOpen && (
                     <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/60 flex flex-col gap-3 text-[13px]">
                       <div className="flex items-center justify-between">
@@ -409,6 +420,20 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                           {grahamNumber != null ? `${grahamNumber.toFixed(2)} EGP` : 'غير متاح'}
                         </strong>
                       </div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-[var(--ink-secondary)]">القيمة العادلة بـ PEG (عند PEG = 1)</span>
+                        <strong className="num-ltr text-[15px] font-extrabold text-[var(--good)]">
+                          {pegFairValue != null ? `${pegFairValue.toFixed(2)} EGP` : 'غير متاح'}
+                        </strong>
+                      </div>
+                      {grahamNumber != null && pegFairValue != null && (
+                        <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                          <span className="font-bold text-[var(--ink)]">المتوسط التقديري للقيمة العادلة</span>
+                          <strong className="num-ltr text-[15px] font-extrabold text-[var(--gold)]">
+                            {((grahamNumber + pegFairValue) / 2).toFixed(2)} EGP
+                          </strong>
+                        </div>
+                      )}
                       <div className="grid grid-cols-2 gap-2 text-[12px]">
                         <div className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
                           <span className="text-[var(--ink-muted)]">ربحية السهم (EPS)</span>
@@ -420,7 +445,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                         </div>
                       </div>
                       <div className="text-[11.5px] text-[var(--ink-muted)] num-ltr">
-                        المعادلة: √(22.5 × EPS × BVPS)
+                        جراهام: √(22.5 × EPS × BVPS) · PEG: EPS × معدل نمو الأرباح %
                       </div>
                       {sws?.revenueGrowthPct != null && (
                         <div className="flex justify-between pt-2 border-t border-[var(--border)] text-[12.5px]">
