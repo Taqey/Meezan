@@ -1,0 +1,309 @@
+<section class="decisions-shell">
+  <header class="decisions-intro">
+    <h1>مركز القرارات الاقتصادية</h1>
+    <p>أدوات حسابية عملية تساعدك تقرر بالأرقام: كاش ولا تقسيط ولا مرابحة، إيجار ولا شراء شقة، وبناء شخصيتك المالية وتوزيع استثماراتك.</p>
+
+    <div class="decision-tabs" role="tablist" aria-label="أدوات القرار الاقتصادي">
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'financing'"
+        [class.active]="activeTab === 'financing'"
+        (click)="setTab('financing')">
+        <lucide-icon [img]="CalculatorIcon" size="17"></lucide-icon>
+        <span>كاش ولا تقسيط ولا مرابحة</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'realestate'"
+        [class.active]="activeTab === 'realestate'"
+        (click)="setTab('realestate')">
+        <lucide-icon [img]="BuildingIcon" size="17"></lucide-icon>
+        <span>إيجار ولا شراء عقار</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'persona'"
+        [class.active]="activeTab === 'persona'"
+        (click)="setTab('persona')">
+        <lucide-icon [img]="UserCheckIcon" size="17"></lucide-icon>
+        <span>شخصيتك المالية واستثمارك</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TAB 1: Financing -->
+  <div class="decision-grid" *ngIf="activeTab === 'financing'" role="tabpanel">
+    <div class="decision-card inputs-card">
+      <h2>بيانات التمويل والبديل الاستثماري</h2>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>سعر السلعة أو الأصل (ج.م)</span>
+          <input type="number" min="1000" step="1000" [(ngModel)]="assetPrice" />
+        </label>
+
+        <label class="field">
+          <span>المقدم (%)</span>
+          <input type="number" min="0" max="90" step="5" [(ngModel)]="downPaymentPct" />
+        </label>
+
+        <label class="field">
+          <span>مدة التقسيط (بالشهور)</span>
+          <input type="number" min="3" max="120" step="3" [(ngModel)]="months" />
+        </label>
+
+        <label class="field">
+          <span>نسبة الفائدة / الربح السنوية (%)</span>
+          <input type="number" min="0" max="60" step="0.5" [(ngModel)]="annualRatePct" />
+        </label>
+
+        <label class="field">
+          <span>العائد المتوقع لو استثمرت الكاش (% سنوياً)</span>
+          <input type="number" min="0" max="50" step="0.5" [(ngModel)]="altReturnPct" />
+        </label>
+
+        <label class="toggle-field">
+          <input type="checkbox" [(ngModel)]="shariahOnly" />
+          <span>الالتزام الشرعي أولوية (استبعاد القرض الربوي والاقتصار على المرابحة/الكاش)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="decision-card results-card">
+      <div class="verdict-banner" [class.is-good]="financingVerdict.tone === 'good'" [class.is-warn]="financingVerdict.tone === 'warn'">
+        <span class="verdict-pill">{{ financingVerdict.badge }}</span>
+        <h3>{{ financingVerdict.title }}</h3>
+        <p>{{ financingVerdict.detail }}</p>
+      </div>
+
+      <div class="metrics-ledger">
+        <div class="ledger-item">
+          <span>القسط الشهري التقديري</span>
+          <strong class="tabular-nums">{{ monthlyInstallment | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>المقدم المطلوب</span>
+          <strong class="tabular-nums">{{ downPaymentAmount | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>إجمالي تكلفة التمويل (الزيادة عن الكاش)</span>
+          <strong class="tabular-nums">{{ totalFinancingCost | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>العائد البديل التقريبي للسيولة</span>
+          <strong class="tabular-nums">{{ opportunityGainOnCash | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item highlight">
+          <span>إجمالي المدفوع بالتقسيط</span>
+          <strong class="tabular-nums">{{ totalInstallmentPaid | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item highlight">
+          <span>صافي فرق التقسيط مقابل الكاش</span>
+          <strong class="tabular-nums" [class.pos]="netInstallmentAdvantage >= 0" [class.neg]="netInstallmentAdvantage < 0">
+            {{ netInstallmentAdvantage >= 0 ? '+' : '' }}{{ netInstallmentAdvantage | number:'1.0-0' }} ج.م
+          </strong>
+        </div>
+      </div>
+
+      <div class="shariah-note">
+        <lucide-icon [img]="ShieldCheckIcon" size="16"></lucide-icon>
+        <span>الفرق الجوهري: المرابحة الشرعية تتم بشراء البائع للسلعة أولاً ثم بيعها لك بربح معلوم، بخلاف القرض النقدي بفائدة.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Real Estate -->
+  <div class="decision-grid" *ngIf="activeTab === 'realestate'" role="tabpanel">
+    <div class="decision-card inputs-card">
+      <h2>مقارنة العقار: إيجار أم شراء؟</h2>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>سعر الشقة / العقار (ج.م)</span>
+          <input type="number" min="100000" step="50000" [(ngModel)]="propertyPrice" />
+        </label>
+
+        <label class="field">
+          <span>الإيجار الشهري الحالي (ج.م)</span>
+          <input type="number" min="1000" step="500" [(ngModel)]="monthlyRent" />
+        </label>
+
+        <label class="field">
+          <span>الزيادة السنوية للإيجار (%)</span>
+          <input type="number" min="0" max="30" step="1" [(ngModel)]="rentGrowthPct" />
+        </label>
+
+        <label class="field">
+          <span>المقدم (%)</span>
+          <input type="number" min="5" max="90" step="5" [(ngModel)]="propDownPct" />
+        </label>
+
+        <label class="field">
+          <span>سنوات التقسيط / المقارنة</span>
+          <input type="number" min="1" max="20" step="1" [(ngModel)]="propYears" />
+        </label>
+
+        <label class="field">
+          <span>تكلفة التمويل العقاري السنوية (%)</span>
+          <input type="number" min="0" max="40" step="0.5" [(ngModel)]="propRatePct" />
+        </label>
+
+        <label class="field">
+          <span>توقع نمو سعر العقار (% سنوياً)</span>
+          <input type="number" min="0" max="40" step="1" [(ngModel)]="propAppreciationPct" />
+        </label>
+
+        <label class="field">
+          <span>عائد استثمار الفارق (% سنوياً)</span>
+          <input type="number" min="0" max="40" step="1" [(ngModel)]="investReturnPct" />
+        </label>
+      </div>
+    </div>
+
+    <div class="decision-card results-card">
+      <div class="verdict-banner is-good">
+        <span class="verdict-pill">تحليل الأفق الزمني ({{ propYears }} سنوات)</span>
+        <h3>{{ realEstateVerdict.title }}</h3>
+        <p>{{ realEstateVerdict.summary }}</p>
+      </div>
+
+      <div class="metrics-ledger">
+        <div class="ledger-item">
+          <span>المقدم المطلوب للشراء</span>
+          <strong class="tabular-nums">{{ propDownAmount | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>القسط الشهري التقديري</span>
+          <strong class="tabular-nums">{{ propMonthlyInstallment | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>إجمالي الإيجار المدفوع خلال {{ propYears }} سنوات</span>
+          <strong class="tabular-nums">{{ totalCumulativeRent | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item">
+          <span>إجمالي مدفوعات الشراء بالتقسيط</span>
+          <strong class="tabular-nums">{{ propTotalInstallmentPaid | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item highlight">
+          <span>القيمة المتوقعة للعقار مستقبلاً</span>
+          <strong class="tabular-nums pos">{{ futurePropertyValue | number:'1.0-0' }} ج.م</strong>
+        </div>
+        <div class="ledger-item highlight">
+          <span>محفظتك لو أجّرت واستثمرت الفارق</span>
+          <strong class="tabular-nums">{{ rentInvestedPortfolioValue | number:'1.0-0' }} ج.م</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Financial Persona Builder -->
+  <div class="decision-grid" *ngIf="activeTab === 'persona'" role="tabpanel">
+    <div class="decision-card inputs-card">
+      <h2>أسئلة بناء شخصيتك المالية</h2>
+
+      <div class="persona-questions">
+        <div class="q-group">
+          <label>1. نسبة الادخار الشهري من دخلك</label>
+          <div class="option-pills">
+            <button type="button" [class.active]="savingsBand === 'low'" (click)="savingsBand = 'low'">أقل من 10%</button>
+            <button type="button" [class.active]="savingsBand === 'medium'" (click)="savingsBand = 'medium'">10% – 25%</button>
+            <button type="button" [class.active]="savingsBand === 'high'" (click)="savingsBand = 'high'">أكثر من 25%</button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label>2. هل لديك صندوق طوارئ يغطي 3–6 شهور؟</label>
+          <div class="option-pills">
+            <button type="button" [class.active]="hasEmergencyFund === 'yes'" (click)="hasEmergencyFund = 'yes'">نعم مكتمل</button>
+            <button type="button" [class.active]="hasEmergencyFund === 'building'" (click)="hasEmergencyFund = 'building'">أكوّنه حالياً</button>
+            <button type="button" [class.active]="hasEmergencyFund === 'no'" (click)="hasEmergencyFund = 'no'">ليس بعد</button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label>3. الأفق الزمني للاستثمار</label>
+          <div class="option-pills">
+            <button type="button" [class.active]="horizon === 'short'" (click)="horizon = 'short'">أقل من سنتين</button>
+            <button type="button" [class.active]="horizon === 'medium'" (click)="horizon = 'medium'">2 – 5 سنوات</button>
+            <button type="button" [class.active]="horizon === 'long'" (click)="horizon = 'long'">أكثر من 5 سنوات</button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label>4. تقبّل التذبذب في قيمة استثمارك</label>
+          <div class="option-pills">
+            <button type="button" [class.active]="riskLevel === 'conservative'" (click)="riskLevel = 'conservative'">أمان واستقرار</button>
+            <button type="button" [class.active]="riskLevel === 'balanced'" (click)="riskLevel = 'balanced'">توازن مدروس</button>
+            <button type="button" [class.active]="riskLevel === 'growth'" (click)="riskLevel = 'growth'">نمو أعلى وتذبذب</button>
+          </div>
+        </div>
+
+        <label class="toggle-field">
+          <input type="checkbox" [(ngModel)]="personaShariahStrict" />
+          <span>الالتزام الكامل بالأسهم والصناديق المتوافقة مع الضوابط الشرعية</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="decision-card results-card">
+      <div class="verdict-banner is-good">
+        <span class="verdict-pill">
+          <lucide-icon [img]="SparklesIcon" size="14"></lucide-icon>
+          شخصيتك المالية المقترحة
+        </span>
+        <h3>{{ computedPersona.title }}</h3>
+        <p>{{ computedPersona.subtitle }}</p>
+      </div>
+
+      <div class="allocation-box">
+        <div class="alloc-head">
+          <span>توزيع محفظتك المقترح</span>
+          <span class="tabular-nums">100%</span>
+        </div>
+        <div class="alloc-bar" aria-label="شريط توزيع الاستثمارات">
+          <div class="bar-seg seg-cash" [style.width.%]="computedPersona.cashPct"></div>
+          <div class="bar-seg seg-funds" [style.width.%]="computedPersona.fundsPct"></div>
+          <div class="bar-seg seg-stocks" [style.width.%]="computedPersona.stocksPct"></div>
+        </div>
+        <div class="alloc-legend">
+          <div class="legend-item">
+            <i class="dot dot-cash"></i>
+            <span>سيولة وطوارئ</span>
+            <strong class="tabular-nums">{{ computedPersona.cashPct }}%</strong>
+          </div>
+          <div class="legend-item">
+            <i class="dot dot-funds"></i>
+            <span>صناديق استثمار</span>
+            <strong class="tabular-nums">{{ computedPersona.fundsPct }}%</strong>
+          </div>
+          <div class="legend-item">
+            <i class="dot dot-stocks"></i>
+            <span>أسهم قيمة ونمو</span>
+            <strong class="tabular-nums">{{ computedPersona.stocksPct }}%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-actions">
+        <button type="button" class="btn btn-primary" (click)="savePersona()">
+          <lucide-icon [img]="CheckIcon" size="16"></lucide-icon>
+          <span>احفظ شخصيتي على جهازي</span>
+        </button>
+        <a routerLink="/stocks" class="btn btn-outline">
+          استكشف الأسهم المناسبة
+          <lucide-icon [img]="ArrowLeftIcon" size="15"></lucide-icon>
+        </a>
+        <a routerLink="/funds" class="btn btn-outline">تصفح الصناديق</a>
+      </div>
+
+      <div class="saved-toast" *ngIf="personaSavedNotice">
+        تم حفظ شخصيتك المالية بنجاح وستظهر لك تلقائياً في الصفحة الرئيسية.
+      </div>
+    </div>
+  </div>
+</section>

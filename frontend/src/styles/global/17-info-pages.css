@@ -107,7 +107,7 @@ app-purification .calc-radio:focus-within {
 }
 
 .standards-table th {
-  background: #f1f6f2;
+  background: var(--surface-tint, #eff3f0);
   color: #43524b;
   font-weight: 600;
   font-size: 12.5px;
@@ -129,7 +129,7 @@ app-purification .calc-radio:focus-within {
 }
 
 .standards-table tbody tr:hover {
-  background: #f4f9f5;
+  background: var(--good-soft, #e4f4ed);
 }
 
 .std-name {
@@ -186,12 +186,12 @@ app-shariah-standards .std-en {
 
 /* Fatwa row + notes: clearly visible soft tinted box. */
 app-shariah-standards .scholars-row {
-  background: #fff7e6;
+  background: var(--warn-soft, #fff4d9);
 }
 
 app-shariah-standards .scholars-note,
 app-shariah-standards .explainer-note {
-  background: #fff7e6;
+  background: var(--warn-soft, #fff4d9);
   border: 1px solid #f0e3c4;
   border-radius: 12px;
   padding: 14px 16px;
@@ -210,7 +210,7 @@ app-shariah-standards .explainer-note {
 }
 
 .explainer-cell {
-  background: #fbfdfb;
+  background: var(--surface-tint, #eff3f0);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;

@@ -1,78 +1,93 @@
+<header class="site-header">
+  <div class="nav-shell">
+    <a routerLink="/" class="brand-link" aria-label="ميزان — الرئيسية">
+      <app-mz-brand-logo></app-mz-brand-logo>
+    </a>
 
-    <header class="site-header">
-      <div class="nav-shell">
-        <a routerLink="/" class="brand">
-          <span class="brand-mark">
-            <lucide-icon [img]="LineChartIcon" size="21"></lucide-icon>
-          </span>
-          <span>
-            <strong>ميزان</strong>
-            <small>EGX</small>
-          </span>
+    <nav class="nav-links" [class.is-open]="isMenuOpen" aria-label="التنقل الرئيسي">
+      <a routerLink="/decisions" routerLinkActive="active" (click)="closeMenu()">قراراتك المالية</a>
+      <a routerLink="/stocks" routerLinkActive="active" (click)="closeMenu()">الأسهم</a>
+      <a routerLink="/funds" routerLinkActive="active" (click)="closeMenu()">الصناديق</a>
+      <a routerLink="/indices" routerLinkActive="active" (click)="closeMenu()">المؤشرات</a>
+      <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">المحفظة</a>
+      <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeMenu()">مُبسّط المحفظة</a>
+      <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeMenu()">الشريعة</a>
+      <a routerLink="/purification" routerLinkActive="active" (click)="closeMenu()">التطهير</a>
+      <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()">
+        المفضلة
+        <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <app-mz-theme-toggle></app-mz-theme-toggle>
+      <button class="menu-button" (click)="toggleDrawer()" aria-label="فتح القائمة" [attr.aria-expanded]="isDrawerOpen">
+        <lucide-icon [img]="isDrawerOpen ? XIcon : MenuIcon" size="20"></lucide-icon>
+      </button>
+    </div>
+  </div>
+</header>
+
+<button class="drawer-scrim" *ngIf="isDrawerOpen" (click)="closeDrawer()" aria-hidden="true" aria-label="إغلاق القائمة" [class.visible]="isDrawerOpen"></button>
+
+<aside class="drawer" [class.open]="isDrawerOpen" aria-label="القائمة الجانبية" role="dialog" aria-modal="true">
+  <div class="drawer-header">
+    <app-mz-brand-logo [compact]="true"></app-mz-brand-logo>
+    <button class="drawer-close" (click)="closeDrawer()" aria-label="إغلاق القائمة">
+      <lucide-icon [img]="XIcon" size="18"></lucide-icon>
+    </button>
+  </div>
+  <nav class="drawer-nav" aria-label="القائمة الجانبية">
+    <a routerLink="/decisions" routerLinkActive="active" (click)="closeDrawer()">قراراتك المالية</a>
+    <a routerLink="/stocks" routerLinkActive="active" (click)="closeDrawer()">الأسهم</a>
+    <a routerLink="/funds" routerLinkActive="active" (click)="closeDrawer()">الصناديق</a>
+    <a routerLink="/indices" routerLinkActive="active" (click)="closeDrawer()">المؤشرات</a>
+    <a routerLink="/portfolio" routerLinkActive="active" (click)="closeDrawer()">المحفظة الاستثمارية</a>
+    <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeDrawer()">مُبسّط المحفظة</a>
+    <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeDrawer()">المعايير الشرعية</a>
+    <a routerLink="/purification" routerLinkActive="active" (click)="closeDrawer()">حاسبة التطهير</a>
+    <a routerLink="/favorites" routerLinkActive="active" (click)="closeDrawer()">
+      المفضلة
+      <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
+    </a>
+  </nav>
+</aside>
+
+<main class="main-content" [style.padding-top.px]="headerHeight">
+  <router-outlet></router-outlet>
+</main>
+
+<app-toast-host></app-toast-host>
+
+<footer>
+  <div class="footer-shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a routerLink="/" aria-label="ميزان — الرئيسية">
+          <app-mz-brand-logo></app-mz-brand-logo>
         </a>
-
-        <nav class="nav-links" [class.is-open]="isMenuOpen" aria-label="التنقل الرئيسي">
-          <a routerLink="/stocks" routerLinkActive="active" (click)="closeMenu()">الأسهم</a>
-          <a routerLink="/funds" routerLinkActive="active" (click)="closeMenu()">الصناديق</a>
-          <a routerLink="/indices" routerLinkActive="active" (click)="closeMenu()">المؤشرات</a>
-          <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">تكوين محفظة استثمارية</a>
-          <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeMenu()">مُبسّط المحفظة</a>
-          <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeMenu()">المعايير الشرعية</a>
-          <a routerLink="/purification" routerLinkActive="active" (click)="closeMenu()">التطهير</a>
-          <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()">
-            المفضلة
-            <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
-          </a>
-        </nav>
-
-        <div class="header-meta">
-          <span class="live-dot"></span>
-          <span>بيانات السوق مباشرة من البورصة المصرية</span>
-        </div>
-
-        <button class="menu-button" (click)="toggleDrawer()" aria-label="فتح القائمة" [attr.aria-expanded]="isDrawerOpen">
-          <lucide-icon [img]="isDrawerOpen ? XIcon : MenuIcon" size="20"></lucide-icon>
-        </button>
+        <p>مساعدك الاقتصادي الشخصي لحساب قرارات التمويل والعقار، وبناء شخصيتك المالية، وتحليل الأسهم والصناديق وفق القيمة العادلة والضوابط الشرعية.</p>
       </div>
-    </header>
 
-    <button class="drawer-scrim" *ngIf="isDrawerOpen" (click)="closeDrawer()" aria-hidden="true" aria-label="إغلاق القائمة" [class.visible]="isDrawerOpen"></button>
-
-    <aside class="drawer" [class.open]="isDrawerOpen" aria-label="القائمة الجانبية" role="dialog" aria-modal="true">
-      <nav class="drawer-nav" aria-label="القائمة الجانبية">
-        <a routerLink="/stocks" routerLinkActive="active" (click)="closeDrawer()">الأسهم</a>
-        <a routerLink="/funds" routerLinkActive="active" (click)="closeDrawer()">الصناديق</a>
-        <a routerLink="/indices" routerLinkActive="active" (click)="closeDrawer()">المؤشرات</a>
-        <a routerLink="/portfolio" routerLinkActive="active" (click)="closeDrawer()">تكوين محفظة استثمارية</a>
-        <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeDrawer()">مُبسّط المحفظة</a>
-        <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeDrawer()">المعايير الشرعية</a>
-        <a routerLink="/purification" routerLinkActive="active" (click)="closeDrawer()">التطهير</a>
-        <a routerLink="/favorites" routerLinkActive="active" (click)="closeDrawer()">
-          المفضلة
-          <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
-        </a>
-      </nav>
-    </aside>
-
-    <main class="main-content" [style.padding-top.px]="headerHeight">
-      <router-outlet></router-outlet>
-    </main>
-
-    <app-toast-host></app-toast-host>
-
-    <footer>
-      <div class="footer-shell">
-        <a routerLink="/" class="brand">
-          <span class="brand-mark">
-            <lucide-icon [img]="LineChartIcon" size="21"></lucide-icon>
-          </span>
-          <span>
-            <strong>ميزان</strong>
-            <small>EGX</small>
-          </span>
-        </a>
-        <span>تغطية متكاملة لـ 8 هيئات شرعية · 4 نماذج للقيمة العادلة · متصل بخادم Meezan Backend</span>
-        <span>© 2026 ميزان EGX</span>
+      <div class="footer-col">
+        <h3>القرارات الاقتصادية</h3>
+        <a routerLink="/decisions" [queryParams]="{ tab: 'financing' }">كاش vs تقسيط vs مرابحة</a>
+        <a routerLink="/decisions" [queryParams]="{ tab: 'realestate' }">إيجار vs شراء عقار</a>
+        <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }">بناء شخصيتك المالية</a>
       </div>
-    </footer>
-  
+
+      <div class="footer-col">
+        <h3>الأسواق والشرعية</h3>
+        <a routerLink="/stocks">الأسهم والقيمة العادلة</a>
+        <a routerLink="/funds">صناديق الاستثمار</a>
+        <a routerLink="/shariah-standards">المعايير الشرعية</a>
+        <a routerLink="/purification">حاسبة التطهير</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>الأدوات والأرقام للتحليل والتوضيح فقط وليست توصية استثمارية أو فتوى ملزمة</span>
+      <span>© 2026 ميزان — المساعد الاقتصادي الشخصي</span>
+    </div>
+  </div>
+</footer>

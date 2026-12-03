@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #fbfdfb;
+  background: var(--surface-tint, #eff3f0);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px 16px;
@@ -61,7 +61,7 @@
 }
 
 .approach-toggle:hover {
-  background: #f6faf7;
+  background: var(--surface-tint, #eff3f0);
 }
 
 .approach-letter {
@@ -120,7 +120,7 @@
   padding: 18px;
   font-size: 14px;
   line-height: 1.9;
-  background: #fbfdfb;
+  background: var(--surface-tint, #eff3f0);
 }
 
 .approach-panel p {
@@ -157,7 +157,7 @@
 }
 
 .summary-card {
-  background: #fbfdfb;
+  background: var(--surface-tint, #eff3f0);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;

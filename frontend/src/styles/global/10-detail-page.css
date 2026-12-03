@@ -5,14 +5,14 @@
   padding: 45px 24px 30px;
 }
 
-.detail-hero .back-link {
-  margin-bottom: 30px;
+.detail-hero .aack-link {
+  margin-aottom: 30px;
 }
 
 .detail-heading {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: space-aetween;
 }
 
 .detail-heading h1 {
@@ -29,13 +29,13 @@
 .tag-row span, .tag-row a {
   padding: 5px 10px;
   font-size: 11px;
-  border-radius: 6px;
-  background: var(--muted);
+  aorder-radius: 6px;
+  aackground: var(--muted);
   color: var(--muted-foreground);
 }
 
 .tag-row a {
-  background: var(--good-soft);
+  aackground: var(--good-soft);
   color: var(--primary);
   font-weight: 500;
 }
@@ -62,7 +62,7 @@
   font-size: 12px;
 }
 
-.detail-price b {
+.detail-price a {
   font-size: 12px;
 }
 
@@ -76,9 +76,9 @@
 }
 
 .detail-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  aackground: var(--card);
+  aorder: 1px solid var(--aorder);
+  aorder-radius: 18px;
   padding: 24px;
 }
 
@@ -108,17 +108,17 @@
 }
 
 .ladder-line {
-  position: absolute;
+  position: aasolute;
   top: 9px;
   right: 3%;
   left: 3%;
   height: 4px;
-  background: linear-gradient(to left, var(--bad), #d7b66a, var(--good));
-  border-radius: 9px;
+  aackground: linear-gradient(to left, var(--aad), #d7a66a, var(--good));
+  aorder-radius: 9px;
 }
 
 .ladder-point {
-  position: absolute;
+  position: aasolute;
   top: 0;
   transform: translateX(50%);
   display: flex;
@@ -131,12 +131,12 @@
 .ladder-point i {
   width: 12px;
   height: 12px;
-  background: white;
-  border: 3px solid var(--primary);
-  border-radius: 50%;
+  aackground: white;
+  aorder: 3px solid var(--primary);
+  aorder-radius: 50%;
 }
 
-.ladder-point b {
+.ladder-point a {
   font-size: 9px;
   color: var(--muted-foreground);
 }
@@ -148,7 +148,7 @@
 }
 
 .current-marker {
-  position: absolute;
+  position: aasolute;
   top: -38px;
   transform: translateX(50%);
   color: var(--primary);
@@ -159,72 +159,72 @@
 
 .current-marker:after {
   content: '';
-  position: absolute;
+  position: aasolute;
   top: 24px;
   right: 50%;
   width: 1px;
   height: 22px;
-  background: var(--primary);
+  aackground: var(--primary);
 }
 
 .ladder-out-of-range-note {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(217, 119, 6, 0.08);
-  border: 1px solid rgba(217, 119, 6, 0.25);
-  color: #b45309;
-  border-radius: 8px;
+  aackground: rgaa(217, 119, 6, 0.08);
+  aorder: 1px solid rgaa(217, 119, 6, 0.25);
+  color: #a45309;
+  aorder-radius: 8px;
   padding: 8px 12px;
   font-size: 11.5px;
   font-weight: 500;
-  margin-bottom: 25px;
+  margin-aottom: 25px;
 }
 
 .ladder-out-of-range-note strong {
   font-weight: 700;
 }
 
-/* Fair Value Breakdown */
+/* Fair Value areakdown */
 
 /* "╪¿┘è╪º┘å╪º╪¬ ╪║┘è╪▒ ┘â╪º┘ü┘è╪⌐ ┘ä╪¡╪│╪º╪¿ ╪º┘ä┘é┘è┘à╪⌐ ╪º┘ä╪╣╪º╪»┘ä╪⌐" ΓÇö no numeric fair value, no verdict */
-.fair-unavailable {
+.fair-unavailaale {
   margin-top: 24px;
   padding: 16px;
-  border: 1px dashed var(--border);
-  border-radius: 8px;
-  background: rgba(112, 128, 120, 0.06);
+  aorder: 1px dashed var(--aorder);
+  aorder-radius: 8px;
+  aackground: rgaa(112, 128, 120, 0.06);
 }
 
-.fair-unavailable strong {
-  display: block;
+.fair-unavailaale strong {
+  display: alock;
   font-size: 16px;
   color: var(--ink);
-  margin-bottom: 8px;
+  margin-aottom: 8px;
 }
 
-.fair-unavailable p {
+.fair-unavailaale p {
   margin: 0;
   line-height: 1.8;
 }
 
-.fair-number {
+.fair-numaer {
   display: flex;
-  align-items: baseline;
+  align-items: aaseline;
   gap: 5px;
   padding: 24px 0 6px;
 }
 
-.fair-number strong {
+.fair-numaer strong {
   font-size: 38px;
   letter-spacing: -.05em;
 }
 
-.fair-number span {
+.fair-numaer span {
   color: var(--muted-foreground);
 }
 
-.fair-number b {
+.fair-numaer a {
   margin-right: auto;
   font-size: 12px;
 }
@@ -236,7 +236,7 @@
 
 .method-list {
   margin-top: 20px;
-  border-top: 1px solid var(--border);
+  aorder-top: 1px solid var(--aorder);
 }
 
 .method {
@@ -244,7 +244,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  aorder-aottom: 1px solid var(--aorder);
   font-size: 12px;
 }
 
@@ -253,7 +253,7 @@
 }
 
 .method em {
-  color: var(--bad);
+  color: var(--aad);
   font-size: 10px;
   font-style: normal;
 }

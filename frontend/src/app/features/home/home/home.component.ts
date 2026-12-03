@@ -3,12 +3,16 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   LucideAngularModule,
-  Sparkles,
   ArrowLeft,
   ChevronLeft,
   ShieldCheck,
   CircleHelp,
-  LineChart
+  Calculator,
+  Building2,
+  UserCheck,
+  PieChart,
+  Layers,
+  TrendingUp
 } from 'lucide-angular';
 import { ApiService } from '../../../core/api/api.service';
 import { MzListingCardComponent } from '../../../shared/components/ui/mz-listing-card/mz-listing-card.component';
@@ -17,7 +21,10 @@ import { stockToCard } from '../../../shared/components/ui/mappers/stock-to-card
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { CountUpDirective } from '../../../shared/directives/count-up.directive';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
-import { IndexSummaryDto, StockListItemDto } from '../../../shared/models/api.models';
+import { StockListItemDto } from '../../../shared/models/api.models';
+import { type SavedPersona } from '../../decisions/decisions-hub/decisions-hub.component';
+
+const PERSONA_STORAGE_KEY = 'meezan_persona';
 
 @Component({
   selector: 'app-home',
@@ -27,19 +34,26 @@ import { IndexSummaryDto, StockListItemDto } from '../../../shared/models/api.mo
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements OnInit {
-  readonly SparklesIcon = Sparkles;
   readonly ArrowLeftIcon = ArrowLeft;
   readonly ChevronLeftIcon = ChevronLeft;
   readonly ShieldCheckIcon = ShieldCheck;
   readonly CircleHelpIcon = CircleHelp;
-  readonly LineChartIcon = LineChart;
+  readonly CalculatorIcon = Calculator;
+  readonly BuildingIcon = Building2;
+  readonly UserCheckIcon = UserCheck;
+  readonly PieChartIcon = PieChart;
+  readonly LayersIcon = Layers;
+  readonly TrendingUpIcon = TrendingUp;
 
   totalStocksCount = 0;
+  totalFundsCount = 0;
   indicesCount = 8;
   topStocks: StockListItemDto[] = [];
   topCards: MzListingCardData[] = [];
+  readonly skeletonSlots = [0, 1, 2, 3, 4, 5];
   trackCard = (_: number, c: MzListingCardData) => c.id;
   loading = true;
+  savedPersona: SavedPersona | null = null;
 
   sampleSources = [
     { name: 'مصفّى (Musaffa)', status: 'Compliant' },
@@ -54,7 +68,19 @@ export class HomeComponent implements OnInit {
   constructor(private api: ApiService) {}
 
   ngOnInit(): void {
+    this.loadSavedPersona();
     this.loadData();
+  }
+
+  private loadSavedPersona(): void {
+    try {
+      const raw = localStorage.getItem(PERSONA_STORAGE_KEY);
+      if (raw) {
+        this.savedPersona = JSON.parse(raw) as SavedPersona;
+      }
+    } catch {
+      this.savedPersona = null;
+    }
   }
 
   loadData(): void {
@@ -76,6 +102,17 @@ export class HomeComponent implements OnInit {
         if (indices?.length) {
           this.indicesCount = indices.length;
         }
+      }
+    });
+
+    this.api.getFundStats().subscribe({
+      next: (stats) => {
+        if (stats?.totalCount) {
+          this.totalFundsCount = stats.totalCount;
+        }
+      },
+      error: () => {
+        // Non-critical summary counter.
       }
     });
   }

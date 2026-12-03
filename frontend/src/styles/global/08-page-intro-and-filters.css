@@ -60,7 +60,7 @@
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 0 12px;
-  background: #fbfcfb;
+  background: var(--input, #ffffff);
 }
 
 .search-wrap lucide-icon, .search-wrap svg {
@@ -82,7 +82,7 @@
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: #fbfcfb;
+  background: var(--input, #ffffff);
   color: var(--foreground);
   padding: 0 10px;
   height: 40px;
@@ -101,7 +101,7 @@
   height: 40px;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: #fbfcfb;
+  background: var(--input, #ffffff);
   color: var(--foreground);
   padding: 0 10px;
   font-size: 12px;
@@ -166,7 +166,7 @@
 
 /* Slicer controls */
 .slicer-card {
-  background: #fbfcfb;
+  background: var(--input, #ffffff);
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 8px 12px;
@@ -198,7 +198,7 @@
   padding: 0 6px;
   font-size: 11px;
   text-align: center;
-  background: #fff;
+  background: var(--card, #ffffff);
   outline-color: var(--primary);
 }
 

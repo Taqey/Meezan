@@ -1,22 +1,23 @@
-/* Meezan shared UI kit — tokens from 01_design-system/DESIGN.md + stocks reference.
-   Typography: Cairo font family across all weights (400–900), matching svce_code.html reference. */
+/* Meezan shared UI kit — unified Light + Dark mode tokens.
+   Typography: Cairo font family across all weights (400–900). */
 .mz {
-  --mz-bg: #faf8ff;
+  --mz-bg: #f6f7f5;
   --mz-surface: #ffffff;
-  --mz-surface-low: #f2f3ff;
-  --mz-surface-container: #eaedff;
-  --mz-primary: #006948;
+  --mz-surface-low: #eff3f0;
+  --mz-surface-container: #e6ece8;
+  --mz-primary: #0a7c59;
   --mz-on-primary: #ffffff;
-  --mz-secondary: #006c4e;
-  --mz-secondary-fixed: #97f5cc;
-  --mz-primary-fixed: #85f8c4;
-  --mz-on-surface: #131b2e;
-  --mz-on-surface-variant: #3d4a42;
-  --mz-outline: #6d7a72;
-  --mz-outline-variant: #bccac0;
-  --mz-error: #ba1a1a;
-  --mz-error-container: #ffdad6;
-  --mz-on-error-container: #93000a;
+  --mz-secondary: #08684a;
+  --mz-secondary-fixed: #d3f2e6;
+  --mz-primary-fixed: #d3f2e6;
+  --mz-accent-gold: #b88425;
+  --mz-on-surface: #111c18;
+  --mz-on-surface-variant: #4a5b53;
+  --mz-outline: #64756d;
+  --mz-outline-variant: #d5dfd9;
+  --mz-error: #c83e37;
+  --mz-error-container: #fdecec;
+  --mz-on-error-container: #8f1d18;
   --mz-warn: #b47b20;
   --mz-warn-soft: #fff4d9;
   --mz-radius: 12px;
@@ -31,6 +32,29 @@
   line-height: 1.6;
   color: var(--mz-on-surface);
 }
+
+[data-theme="dark"] .mz {
+  --mz-bg: #0b1210;
+  --mz-surface: #121c19;
+  --mz-surface-low: #172420;
+  --mz-surface-container: #1d2d28;
+  --mz-primary: #22c58b;
+  --mz-on-primary: #062118;
+  --mz-secondary: #34d399;
+  --mz-secondary-fixed: #12382c;
+  --mz-primary-fixed: #12382c;
+  --mz-accent-gold: #e5b552;
+  --mz-on-surface: #ecf2ef;
+  --mz-on-surface-variant: #a2b5ad;
+  --mz-outline: #7c9289;
+  --mz-outline-variant: #253831;
+  --mz-error: #f87171;
+  --mz-error-container: #3b1919;
+  --mz-on-error-container: #fecaca;
+  --mz-warn: #fbbf24;
+  --mz-warn-soft: #33270f;
+}
+
 .mz *, .mz *::before, .mz *::after { box-sizing: border-box; }
 .mz-stack { display: flex; flex-direction: column; gap: 16px; }
 .mz-ltr { direction: ltr; unicode-bidi: embed; }

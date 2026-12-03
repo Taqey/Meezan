@@ -1,4 +1,3 @@
-
 :root {
   /* Motion tokens: unified durations and easing curve across the whole site */
   --mz-dur-fast: 140ms;
@@ -14,28 +13,76 @@
   --dur-slow: 300ms;
   --stagger-step: 40ms;
   --reveal-y: 8px;
+
   color-scheme: light;
-  --background: #f7f8f6;
-  --foreground: #17231f;
-  --card: #fff;
-  --card-foreground: #17231f;
-  --primary: #087f5b;
-  --primary-foreground: #fff;
+  --background: #f6f7f5;
+  --foreground: #111c18;
+  --card: #ffffff;
+  --card-foreground: #111c18;
+  --primary: #0a7c59;
+  --primary-hover: #076347;
+  --primary-foreground: #ffffff;
   --secondary: #e7f3ef;
-  --secondary-foreground: #087f5b;
+  --secondary-foreground: #0a7c59;
+  --surface-tint: #eff3f0;
   --muted: #eef2ef;
-  --muted-foreground: #708078;
-  --border: #e2e9e5;
-  --input: #fff;
-  --ring: #0b8f67;
-  --ink: #17231f;
+  --muted-foreground: #4a5b53;
+  --border: #dfe7e2;
+  --border-strong: #c8d6ce;
+  --input: #ffffff;
+  --ring: #0a7c59;
+  --ink: #111c18;
   --cream: #fbfaf5;
-  --good: #087f5b;
+  --gold: #b88425;
+  --gold-soft: #fbf4e4;
+  --good: #0a7c59;
   --good-soft: #e4f4ed;
-  --bad: #c8443d;
-  --bad-soft: #f9e9e7;
+  --bad: #c83e37;
+  --bad-soft: #fdecec;
   --warn: #b47b20;
   --warn-soft: #fff4d9;
+  --header-bg: rgba(246, 247, 245, 0.9);
+  --selection-bg: #cfe8de;
+  --scrollbar-thumb: #c5d4cc;
+  --scrollbar-thumb-hover: #9db5a8;
+  --shadow-sm: 0 1px 4px rgba(17, 28, 24, 0.05);
+  --shadow-md: 0 14px 34px rgba(17, 28, 24, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b1210;
+  --foreground: #ecf2ef;
+  --card: #121c19;
+  --card-foreground: #ecf2ef;
+  --primary: #22c58b;
+  --primary-hover: #34d399;
+  --primary-foreground: #062118;
+  --secondary: #12382c;
+  --secondary-foreground: #34d399;
+  --surface-tint: #172420;
+  --muted: #172420;
+  --muted-foreground: #a2b5ad;
+  --border: #22332c;
+  --border-strong: #2f463d;
+  --input: #172420;
+  --ring: #22c58b;
+  --ink: #ecf2ef;
+  --cream: #15211d;
+  --gold: #e5b552;
+  --gold-soft: #2e2512;
+  --good: #22c58b;
+  --good-soft: #12382c;
+  --bad: #f87171;
+  --bad-soft: #3b1919;
+  --warn: #fbbf24;
+  --warn-soft: #33270f;
+  --header-bg: rgba(11, 18, 16, 0.88);
+  --selection-bg: #174939;
+  --scrollbar-thumb: #2b4239;
+  --scrollbar-thumb-hover: #3c5c50;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
 }
 
 * {
@@ -59,6 +106,8 @@ svg {
 
 html {
   direction: rtl;
+  scrollbar-color: var(--scrollbar-thumb) var(--background);
+  scrollbar-width: thin;
 }
 
 body {
@@ -71,6 +120,7 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 h1, h2 {
@@ -85,9 +135,65 @@ h3, h4 {
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 button, input, select, textarea {
   font: inherit;
+  caret-color: var(--primary);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular-nums,
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Dark mode overrides for inline-styled legacy badges & scholars row */
+:root[data-theme="dark"] .mz-sector-badge {
+  background: var(--surface-tint) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .scholars-row {
+  background: var(--surface-tint) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .scholars-row td,
+:root[data-theme="dark"] .scholars-row p,
+:root[data-theme="dark"] .scholars-row small {
+  color: var(--muted-foreground) !important;
 }

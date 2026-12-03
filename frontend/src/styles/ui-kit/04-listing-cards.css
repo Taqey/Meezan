@@ -174,7 +174,7 @@
 /* Default subtitle (non-stock): simple muted block text */
 .mz-lcard-sub { display: block; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--mz-outline); text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 /* Stock-card only: monospace ticker pill */
-.mz-lcard.is-stock-card .mz-lcard-sub { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-weight: 600; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; box-sizing: border-box; margin-top: 1px; }
+.mz-lcard.is-stock-card .mz-lcard-sub { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-weight: 600; background: var(--mz-surface-low, #eff3f0); color: var(--mz-on-surface-variant, #4a5b53); border: 1px solid var(--mz-outline-variant, #d5dfd9); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; box-sizing: border-box; margin-top: 1px; }
 .mz-lcard-sub.empty { visibility: hidden; }
 .mz-lcard-badges { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
 .mz-lcard-main { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 8px; min-height: 34px; }

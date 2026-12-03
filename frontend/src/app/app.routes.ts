@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { PublicLayoutComponent } from './core/layouts/public-layout/public-layout.component';
 import { HomeComponent } from './features/home/home/home.component';
+import { DecisionsHubComponent } from './features/decisions/decisions-hub/decisions-hub.component';
 import { StocksListComponent } from './features/stocks/stocks-list/stocks-list.component';
 import { StockDetailComponent } from './features/stocks/stock-detail/stock-detail.component';
 import { IndicesListComponent } from './features/indices/indices-list/indices-list.component';
@@ -25,6 +26,7 @@ export const routes: Routes = [
     component: PublicLayoutComponent,
     children: [
       { path: '', component: HomeComponent, pathMatch: 'full' },
+      { path: 'decisions', component: DecisionsHubComponent },
       { path: 'stocks', component: StocksListComponent },
       { path: 'stocks/:code', component: StockDetailComponent },
       { path: 'funds', component: FundsListComponent },

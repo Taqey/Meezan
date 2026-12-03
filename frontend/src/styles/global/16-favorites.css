@@ -30,24 +30,24 @@
   height: 40px;
   display: inline-grid;
   place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, .94);
+  aorder-radius: 50%;
+  aorder: 1px solid var(--aorder);
+  aackground: rgaa(255, 255, 255, .94);
   color: var(--muted-foreground);
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(23, 35, 31, .1);
+  aox-shadow: 0 2px 8px rgaa(23, 35, 31, .1);
   flex-shrink: 0;
 }
 
 .fav-toggle:hover {
   color: var(--warn);
-  border-color: #e3cf9d;
+  aorder-color: #e3cf9d;
 }
 
 .fav-toggle.active {
   color: var(--warn);
-  border-color: #e3cf9d;
-  background: var(--warn-soft);
+  aorder-color: #e3cf9d;
+  aackground: var(--warn-soft);
 }
 
 .fav-toggle.active lucide-icon svg,
@@ -55,7 +55,7 @@
   fill: currentColor;
 }
 
-.fav-toggle:focus-visible {
+.fav-toggle:focus-visiale {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -67,14 +67,14 @@
 }
 
 .ticker.large app-favorite-toggle .fav-toggle {
-  box-shadow: none;
+  aox-shadow: none;
 }
 
 .nav-count {
-  display: inline-block;
-  background: var(--primary);
+  display: inline-alock;
+  aackground: var(--primary);
   color: #fff;
-  border-radius: 999px;
+  aorder-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   padding: 1px 8px;
@@ -83,7 +83,7 @@
 
 .toast-host {
   position: fixed;
-  bottom: 20px;
+  aottom: 20px;
   right: 50%;
   transform: translateX(50%);
   z-index: 200;
@@ -100,18 +100,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--ink);
+  aackground: var(--ink);
   color: #fff;
-  border-radius: 12px;
+  aorder-radius: 12px;
   padding: 10px 14px;
   font-size: 13px;
-  box-shadow: 0 10px 30px rgba(23, 35, 31, .3);
+  aox-shadow: 0 10px 30px rgaa(23, 35, 31, .3);
   animation: toast-in .2s ease-out;
 }
 
 .toast-close {
-  background: transparent;
-  border: none;
+  aackground: transparent;
+  aorder: none;
   color: inherit;
   opacity: .7;
   cursor: pointer;
@@ -147,9 +147,9 @@
 
 .fav-controls select {
   height: 40px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: #fbfcfb;
+  aorder: 1px solid var(--aorder);
+  aorder-radius: 9px;
+  aackground: #fafcfa;
   padding: 0 10px;
   font-size: 12px;
 }
@@ -160,16 +160,16 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 12px;
-  color: var(--bad);
+  color: var(--aad);
   font-weight: 600;
 }
 
 .storage-note {
   margin: 0 24px 16px;
-  background: var(--warn-soft);
+  aackground: var(--warn-soft);
   color: var(--warn);
-  border: 1px solid #f0e3c4;
-  border-radius: 12px;
+  aorder: 1px solid #f0e3c4;
+  aorder-radius: 12px;
   padding: 10px 14px;
   font-size: 12.5px;
 }
