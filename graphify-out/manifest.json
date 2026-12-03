@@ -20549,6 +20549,192 @@
     "ast_hash": "667fae62a6085ccd52d7c2a1b142fcb4",
     "semantic_hash": ""
   },
+  "web/eslint.config.mjs": {
+    "mtime": 1796319540.7754781,
+    "seen": 1796320349.5433733,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "web/next.config.ts": {
+    "mtime": 1796319541.226094,
+    "seen": 1796320349.5433767,
+    "ast_hash": "59ace8843cd0f04a4328b2189aead87b",
+    "semantic_hash": ""
+  },
+  "web/package.json": {
+    "mtime": 1796319789.9317386,
+    "seen": 1796320349.5433798,
+    "ast_hash": "58537de953d6cba2a6a2476b19f93158",
+    "semantic_hash": ""
+  },
+  "web/src/app/admin/page.tsx": {
+    "mtime": 1796320054.4804647,
+    "seen": 1796320349.5433822,
+    "ast_hash": "47be5a3367d90632ce93369ae11f74c8",
+    "semantic_hash": ""
+  },
+  "web/src/app/assistant/page.tsx": {
+    "mtime": 1796319879.0237398,
+    "seen": 1796320349.543384,
+    "ast_hash": "53d47023d71d867ec018503cdce30e19",
+    "semantic_hash": ""
+  },
+  "web/src/app/layout.tsx": {
+    "mtime": 1796320095.222395,
+    "seen": 1796320349.5433857,
+    "ast_hash": "b04af79494ffd03ab774f8d3b5137fae",
+    "semantic_hash": ""
+  },
+  "web/src/app/learn/page.tsx": {
+    "mtime": 1796320170.5053775,
+    "seen": 1796320349.543388,
+    "ast_hash": "c56c138824014cc68ef250225eaa01d0",
+    "semantic_hash": ""
+  },
+  "web/src/app/login/page.tsx": {
+    "mtime": 1796319737.2764306,
+    "seen": 1796320349.5433903,
+    "ast_hash": "7b8eb5a396b2961bcfa318eaeb642a48",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/funds/[slug]/page.tsx": {
+    "mtime": 1796319945.3416798,
+    "seen": 1796320349.543392,
+    "ast_hash": "47c796a809eb032b8aa9d9f223184598",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/indices/[code]/page.tsx": {
+    "mtime": 1796319948.336563,
+    "seen": 1796320349.5433939,
+    "ast_hash": "3e69ba63652603af99d94d35e6d42bd4",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/page.tsx": {
+    "mtime": 1796319917.616621,
+    "seen": 1796320349.5433955,
+    "ast_hash": "2bd31c650d4cb581fd6d383e2e739606",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/stocks/[ticker]/page.tsx": {
+    "mtime": 1796319946.9082544,
+    "seen": 1796320349.5433977,
+    "ast_hash": "6ad5a675adf99753c43ff887d73e6311",
+    "semantic_hash": ""
+  },
+  "web/src/app/page.tsx": {
+    "mtime": 1796319791.5907226,
+    "seen": 1796320349.5433993,
+    "ast_hash": "3ad1fe938d70fbec05aaec1abfd576f5",
+    "semantic_hash": ""
+  },
+  "web/src/app/register/page.tsx": {
+    "mtime": 1796319738.983196,
+    "seen": 1796320349.5434012,
+    "ast_hash": "f3a925a8af8ce560820f8d6d0a8f3866",
+    "semantic_hash": ""
+  },
+  "web/src/app/tools/page.tsx": {
+    "mtime": 1796319919.213793,
+    "seen": 1796320349.5434036,
+    "ast_hash": "0f69eb89f1f0a4a36829da42dca263a2",
+    "semantic_hash": ""
+  },
+  "web/src/components/AppShell.tsx": {
+    "mtime": 1796319733.9832256,
+    "seen": 1796320349.5434055,
+    "ast_hash": "07ba2211852409c5659f5614c89a6cef",
+    "semantic_hash": ""
+  },
+  "web/src/components/BrandMark.tsx": {
+    "mtime": 1796319692.7122297,
+    "seen": 1796320349.5434077,
+    "ast_hash": "f8f224240e73c29ace5d50dbb0ee990c",
+    "semantic_hash": ""
+  },
+  "web/src/components/learn/TechnicalVisuals.tsx": {
+    "mtime": 1796319992.405299,
+    "seen": 1796320349.5434089,
+    "ast_hash": "9f26830dcf135b3aabdc88048f26fd20",
+    "semantic_hash": ""
+  },
+  "web/src/context/AuthContext.tsx": {
+    "mtime": 1796319690.9139225,
+    "seen": 1796320349.54341,
+    "ast_hash": "ac550a1754e85998b0a26697af8cc947",
+    "semantic_hash": ""
+  },
+  "web/src/data/learn-curriculum.ts": {
+    "mtime": 1796319994.0749674,
+    "seen": 1796320349.543412,
+    "ast_hash": "3d187f6cd8a2a5364015b6a7880b3643",
+    "semantic_hash": ""
+  },
+  "web/src/lib/api.ts": {
+    "mtime": 1796319663.383345,
+    "seen": 1796320349.5434132,
+    "ast_hash": "0f84dc246ec7c1e9a427be92feb4f85a",
+    "semantic_hash": ""
+  },
+  "web/src/lib/finance-engine.test.ts": {
+    "mtime": 1796319820.9204092,
+    "seen": 1796320349.5434155,
+    "ast_hash": "a11f4a19f32e8c386655a071575abab9",
+    "semantic_hash": ""
+  },
+  "web/src/lib/finance-engine.ts": {
+    "mtime": 1796319819.5959368,
+    "seen": 1796320349.5434175,
+    "ast_hash": "5853ce63b3788c38263c936f0507f78d",
+    "semantic_hash": ""
+  },
+  "web/tsconfig.json": {
+    "mtime": 1796319541.2271504,
+    "seen": 1796320349.543419,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": ""
+  },
+  "web/AGENTS.md": {
+    "mtime": 1796319638.0105412,
+    "seen": 1796320349.634084,
+    "ast_hash": "52c86b72e163b3f31eb1ecba5472250d",
+    "semantic_hash": ""
+  },
+  "web/README.md": {
+    "mtime": 1796319540.7435756,
+    "seen": 1796320349.6340868,
+    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "semantic_hash": ""
+  },
+  "web/public/file.svg": {
+    "mtime": 1796319540.8215861,
+    "seen": 1796320349.821111,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "web/public/globe.svg": {
+    "mtime": 1796319540.8366997,
+    "seen": 1796320349.8211157,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "web/public/next.svg": {
+    "mtime": 1796319540.8527782,
+    "seen": 1796320349.8211193,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "web/public/vercel.svg": {
+    "mtime": 1796319540.869845,
+    "seen": 1796320349.8211212,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "web/public/window.svg": {
+    "mtime": 1796319540.884166,
+    "seen": 1796320349.8211236,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
   "frontend/package-lock.json": {
     "mtime": 1796306351.4438188,
     "seen": 1796308719.7228613,
@@ -20559,6 +20745,12 @@
     "mtime": 1793873686.9887867,
     "seen": 1796295445.685787,
     "ast_hash": "2455bb8f4d2cae8a7a9586f496a4d1a9",
+    "semantic_hash": ""
+  },
+  "web/package-lock.json": {
+    "mtime": 1796319790.0421045,
+    "seen": 1796320349.8214278,
+    "ast_hash": "67dbc8a51189bb8bb7db6a05614de6da",
     "semantic_hash": ""
   }
 }

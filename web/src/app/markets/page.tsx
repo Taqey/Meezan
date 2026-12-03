@@ -1,0 +1,494 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import {
+  BarChart3,
+  CheckSquare,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Layers,
+  PieChart,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+  X,
+} from 'lucide-react';
+import { apiFetch } from '@/lib/api';
+
+type MarketTab = 'funds' | 'stocks' | 'indices' | 'sectors';
+
+interface FundRow {
+  id: number;
+  slug: string;
+  nameAr: string;
+  assetManagerNameAr?: string;
+  typeNameAr?: string;
+  currentPrice?: number | null;
+  dailyChange?: number | null;
+  return1Y?: number | null;
+  managementFee?: number | null;
+  riskLevel?: string | number;
+  isIslamic?: boolean;
+}
+
+interface StockRow {
+  ticker: string;
+  nameAr?: string;
+  nameEn?: string;
+  sectorNameAr?: string;
+  closePrice?: number | null;
+  lastPrice?: number | null;
+  changePct?: number | null;
+  fairValue?: number | null;
+  shariahStatus?: string;
+}
+
+interface IndexRow {
+  code: string;
+  nameAr: string;
+  lastValue?: number | null;
+  changePct?: number | null;
+  shariahCompliancePct?: number | null;
+  stockCount?: number;
+  constituentCount?: number;
+}
+
+interface SectorRow {
+  id: number;
+  nameAr: string;
+  stockCount?: number;
+  shariahCompliancePct?: number | null;
+}
+
+const FAV_KEY = 'meezan_fav_symbols';
+
+export default function MarketsPage() {
+  const [tab, setTab] = useState<MarketTab>('funds');
+  const [search, setSearch] = useState('');
+  const [shariahOnly, setShariahOnly] = useState(false);
+  const [sortBy, setSortBy] = useState('return1Y');
+  const [page, setPage] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  const [funds, setFunds] = useState<FundRow[]>([]);
+  const [stocks, setStocks] = useState<StockRow[]>([]);
+  const [indices, setIndices] = useState<IndexRow[]>([]);
+  const [sectors, setSectors] = useState<SectorRow[]>([]);
+  const [compareIds, setCompareIds] = useState<FundRow[]>([]);
+  const [favs, setFavs] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(FAV_KEY);
+      if (raw) setFavs(JSON.parse(raw));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        if (tab === 'funds') {
+          const qs = new URLSearchParams({
+            page: String(page),
+            pageSize: '20',
+            sortBy,
+            sortDir: 'desc',
+          });
+          if (search.trim()) qs.set('search', search.trim());
+          if (shariahOnly) qs.set('isIslamic', 'true');
+          const res = await apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`);
+          if (active) {
+            setFunds(res.items || []);
+            setTotalCount(res.totalCount || 0);
+          }
+        } else if (tab === 'stocks') {
+          const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
+          if (search.trim()) qs.set('search', search.trim());
+          if (shariahOnly) qs.set('shariahStatus', 'Compliant');
+          if (sortBy) qs.set('sortBy', sortBy);
+          const res = await apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`);
+          if (active) {
+            setStocks(res.items || []);
+            setTotalCount(res.totalCount || 0);
+          }
+        } else if (tab === 'indices') {
+          const list = await apiFetch<IndexRow[]>('/api/indices');
+          if (active) {
+            const q = search.trim().toLowerCase();
+            const filtered = q
+              ? list.filter((i) => i.code.toLowerCase().includes(q) || (i.nameAr || '').toLowerCase().includes(q))
+              : list;
+            setIndices(filtered);
+            setTotalCount(filtered.length);
+          }
+        } else {
+          const list = await apiFetch<SectorRow[]>('/api/sectors');
+          if (active) {
+            const q = search.trim().toLowerCase();
+            const filtered = q ? list.filter((s) => (s.nameAr || '').toLowerCase().includes(q)) : list;
+            setSectors(filtered);
+            setTotalCount(filtered.length);
+          }
+        }
+      } catch {
+        // ignore
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [tab, search, shariahOnly, sortBy, page]);
+
+  const toggleFav = (ticker: string) => {
+    setFavs((prev) => {
+      const next = prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker];
+      localStorage.setItem(FAV_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const toggleCompare = (fund: FundRow) => {
+    setCompareIds((prev) => {
+      if (prev.some((x) => x.id === fund.id)) return prev.filter((x) => x.id !== fund.id);
+      if (prev.length >= 3) return [...prev.slice(1), fund];
+      return [...prev, fund];
+    });
+  };
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / 20));
+
+  return (
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
+      <header className="mb-7">
+        <h1 className="text-[clamp(26px,3.2vw,36px)] font-extrabold m-0 mb-2">
+          محطة الأسواق المصرية
+        </h1>
+        <p className="text-[15px] text-[var(--ink-secondary)] m-0">
+          قارن الصناديق جنباً إلى جنب، وتابع الأسهم والقيمة العادلة والتوافق الشرعي والمؤشرات والقطاعات.
+        </p>
+      </header>
+
+      {/* Toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+          {(
+            [
+              { id: 'funds', label: 'الصناديق', icon: PieChart },
+              { id: 'stocks', label: 'الأسهم', icon: TrendingUp },
+              { id: 'indices', label: 'المؤشرات', icon: BarChart3 },
+              { id: 'sectors', label: 'القطاعات', icon: Layers },
+            ] as const
+          ).map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setTab(t.id);
+                  setPage(1);
+                  setSortBy(t.id === 'funds' ? 'return1Y' : 'changePct');
+                }}
+                className={`relative inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] font-bold cursor-pointer ${
+                  active ? 'text-[var(--accent-fg)]' : 'text-[var(--ink-secondary)]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="markets-tab-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-[var(--accent)]"
+                  />
+                )}
+                <Icon className="w-4 h-4 relative z-10" />
+                <span className="relative z-10">{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] min-w-[220px]">
+            <Search className="w-4 h-4 text-[var(--ink-muted)]" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              placeholder="ابحث بالاسم أو الكود..."
+              className="w-full bg-transparent outline-none text-[13.5px]"
+            />
+          </div>
+
+          {(tab === 'funds' || tab === 'stocks') && (
+            <button
+              type="button"
+              onClick={() => {
+                setShariahOnly((v) => !v);
+                setPage(1);
+              }}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold cursor-pointer ${
+                shariahOnly
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)]'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>متوافق شرعياً فقط</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Fund Comparator Bar */}
+      {compareIds.length > 0 && (
+        <div className="mb-5 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] p-5 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <strong className="text-[14.5px] text-[var(--accent)]">
+              مقارنة الصناديق ({compareIds.length} / 3)
+            </strong>
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="text-[12.5px] font-bold text-[var(--bad)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>مسح المقارنة</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {compareIds.map((cf) => (
+              <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                <strong className="block text-[14px] mb-2">{cf.nameAr}</strong>
+                <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
+                  <span className="text-[var(--ink-muted)]">العائد السنوي</span>
+                  <strong className="num-ltr text-[var(--good)]">
+                    {cf.return1Y != null ? `${cf.return1Y.toFixed(2)}%` : '—'}
+                  </strong>
+                </div>
+                <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
+                  <span className="text-[var(--ink-muted)]">المصاريف الإدارية</span>
+                  <strong className="num-ltr">{cf.managementFee != null ? `${cf.managementFee}%` : '—'}</strong>
+                </div>
+                <div className="text-[12.5px] flex justify-between py-1">
+                  <span className="text-[var(--ink-muted)]">الشرعية</span>
+                  <strong>{cf.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}</strong>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="text-[12.5px] text-[var(--ink-muted)] mb-3">
+        {loading ? 'جاري التحميل...' : `عرض ${totalCount.toLocaleString('en-US')} نتيجة`}
+      </div>
+
+      {/* TABLES */}
+      <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-x-auto shadow-sm">
+        {tab === 'funds' && (
+          <table className="w-full border-collapse text-[13.5px]">
+            <thead>
+              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
+                <th className="py-3 px-4 text-start">مقارنة</th>
+                <th className="py-3 px-4 text-start">الصندوق ومدير الأصول</th>
+                <th className="py-3 px-4 text-start hidden sm:table-cell">النوع</th>
+                <th className="py-3 px-4 text-start">الشرعية</th>
+                <th className="py-3 px-4 text-start">العائد السنوي</th>
+                <th className="py-3 px-4"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {funds.map((f) => {
+                const selected = compareIds.some((x) => x.id === f.id);
+                return (
+                  <tr key={f.id} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
+                    <td className="py-3 px-4">
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(f)}
+                        className={`p-1.5 rounded-lg cursor-pointer ${
+                          selected ? 'bg-[var(--accent)] text-[var(--accent-fg)]' : 'text-[var(--ink-muted)]'
+                        }`}
+                        aria-label="أضف للمقارنة"
+                      >
+                        <CheckSquare className="w-4 h-4" />
+                      </button>
+                    </td>
+                    <td className="py-3 px-4">
+                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex flex-col">
+                        <strong className="text-[var(--ink)]">{f.nameAr}</strong>
+                        <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerNameAr}</small>
+                      </Link>
+                    </td>
+                    <td className="py-3 px-4 hidden sm:table-cell">
+                      <span className="px-2.5 py-1 rounded-full text-[11.5px] font-bold bg-[var(--surface-subtle)]">
+                        {f.typeNameAr || 'عام'}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${f.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
+                        {f.isIslamic ? 'شرعي' : 'تقليدي'}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 num-ltr font-extrabold text-[var(--good)]">
+                      {f.return1Y != null ? `${f.return1Y >= 0 ? '+' : ''}${f.return1Y.toFixed(2)}%` : '—'}
+                    </td>
+                    <td className="py-3 px-4 text-end">
+                      <Link href={`/markets/funds/${f.slug}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)] hover:text-[var(--accent)]">
+                        <ChevronLeft className="w-4 h-4" />
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+
+        {tab === 'stocks' && (
+          <table className="w-full border-collapse text-[13.5px]">
+            <thead>
+              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
+                <th className="py-3 px-4 text-start">السهم</th>
+                <th className="py-3 px-4 text-start hidden sm:table-cell">القطاع</th>
+                <th className="py-3 px-4 text-start">الشرعية</th>
+                <th className="py-3 px-4 text-start">السعر</th>
+                <th className="py-3 px-4 text-start">القيمة العادلة</th>
+                <th className="py-3 px-4"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {stocks.map((s) => {
+                const price = s.closePrice ?? s.lastPrice;
+                const compliant = (s.shariahStatus || '').toLowerCase() === 'compliant';
+                const isFav = favs.includes(s.ticker);
+                return (
+                  <tr key={s.ticker} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
+                    <td className="py-3 px-4">
+                      <Link href={`/markets/stocks/${s.ticker}`} className="no-underline flex flex-col">
+                        <strong className="text-[var(--ink)]">{s.nameAr || s.nameEn || s.ticker}</strong>
+                        <small className="num-ltr text-[12px] text-[var(--ink-muted)]">{s.ticker}</small>
+                      </Link>
+                    </td>
+                    <td className="py-3 px-4 hidden sm:table-cell">{s.sectorNameAr || 'عام'}</td>
+                    <td className="py-3 px-4">
+                      <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${compliant ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
+                        {compliant ? 'متوافق' : 'غير متوافق / مراجعة'}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 num-ltr font-extrabold">{price != null ? price.toFixed(2) : '—'}</td>
+                    <td className="py-3 px-4 num-ltr">{s.fairValue != null ? s.fairValue.toFixed(2) : '—'}</td>
+                    <td className="py-3 px-4 text-end flex items-center justify-end gap-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleFav(s.ticker)}
+                        className={`p-1.5 rounded-lg cursor-pointer ${isFav ? 'text-[var(--bad)]' : 'text-[var(--ink-muted)]'}`}
+                        aria-label="المفضلة"
+                      >
+                        <Heart className="w-4 h-4" />
+                      </button>
+                      <Link href={`/markets/stocks/${s.ticker}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)]">
+                        <ChevronLeft className="w-4 h-4" />
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+
+        {tab === 'indices' && (
+          <table className="w-full border-collapse text-[13.5px]">
+            <thead>
+              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
+                <th className="py-3 px-4 text-start">المؤشر</th>
+                <th className="py-3 px-4 text-start">الرمز</th>
+                <th className="py-3 px-4 text-start">القيمة</th>
+                <th className="py-3 px-4 text-start">التوافق الشرعي</th>
+                <th className="py-3 px-4"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {indices.map((i) => (
+                <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
+                  <td className="py-3 px-4 font-bold">{i.nameAr}</td>
+                  <td className="py-3 px-4 num-ltr font-extrabold text-[var(--accent)]">{i.code}</td>
+                  <td className="py-3 px-4 num-ltr">{i.lastValue != null ? i.lastValue.toFixed(2) : '—'}</td>
+                  <td className="py-3 px-4 num-ltr">{i.shariahCompliancePct != null ? `${i.shariahCompliancePct}%` : '—'}</td>
+                  <td className="py-3 px-4 text-end">
+                    <Link href={`/markets/indices/${i.code}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)]">
+                      <ChevronLeft className="w-4 h-4" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {tab === 'sectors' && (
+          <table className="w-full border-collapse text-[13.5px]">
+            <thead>
+              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
+                <th className="py-3 px-4 text-start">القطاع</th>
+                <th className="py-3 px-4 text-start">عدد الأسهم</th>
+                <th className="py-3 px-4 text-start">نسبة التوافق</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sectors.map((sec) => (
+                <tr key={sec.id} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="py-3 px-4 font-bold">{sec.nameAr}</td>
+                  <td className="py-3 px-4 num-ltr">{sec.stockCount ?? '—'}</td>
+                  <td className="py-3 px-4 num-ltr">{sec.shariahCompliancePct != null ? `${sec.shariahCompliancePct}%` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {(tab === 'funds' || tab === 'stocks') && totalPages > 1 && (
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => p - 1)}
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[13px] font-bold disabled:opacity-40 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+            <span>السابق</span>
+          </button>
+          <span className="num-ltr text-[13px] font-bold">
+            {page} / {totalPages}
+          </span>
+          <button
+            type="button"
+            disabled={page >= totalPages}
+            onClick={() => setPage((p) => p + 1)}
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[13px] font-bold disabled:opacity-40 cursor-pointer"
+          >
+            <span>التالي</span>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
