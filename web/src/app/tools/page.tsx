@@ -1,10 +1,22 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Calculator, Check, ChevronLeft, Heart, Minus, PieChart, ShieldCheck, Trash2 } from 'lucide-react';
-import { PortfolioOptimizer } from '@/components/tools/PortfolioOptimizer';
+
+const PortfolioOptimizer = dynamic(
+  () => import('@/components/tools/PortfolioOptimizer').then((m) => m.PortfolioOptimizer),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 text-center text-[14px] text-[var(--ink-muted)]">
+        جاري تحميل محرك تحسين المحفظة...
+      </div>
+    ),
+  }
+);
 import {
   CRITERION_EXPLAINERS,
   FAISAL_SUB_ROW,

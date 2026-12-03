@@ -96,8 +96,13 @@ coverage/
 
 
 # =========================================
-# Package manager
+# Package manager & Overnight Cleanup
 # =========================================
+scripts/
+*.pubxml
+*.pubxml.user
+web/.next/
+web/out/
 
 # Keep lock files - DO NOT ignore these
 # package-lock.json

@@ -3,9 +3,11 @@ using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
@@ -34,6 +36,7 @@ public class AuthController : ControllerBase
     public sealed record LogoutRequest(string? RefreshToken);
 
     [HttpPost("register")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Register([FromBody] RegisterRequest req, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
@@ -62,6 +65,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Login([FromBody] LoginRequest req, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
@@ -77,6 +81,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("refresh")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Refresh([FromBody] RefreshRequest req, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(req.RefreshToken))

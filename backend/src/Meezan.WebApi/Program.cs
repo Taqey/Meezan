@@ -3,6 +3,7 @@ using Meezan.Infrastructure;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
+using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -21,6 +22,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add Clean Architecture Layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddWebApiPerformance(builder.Configuration);
 
 // Ensure rapid graceful shutdown (<10s)
 builder.Services.Configure<HostOptions>(options =>
@@ -165,6 +167,7 @@ if (app.Environment.IsDevelopment() || true)
 }
 
 app.UseCors("AllowFrontend");
+app.UseWebApiPerformance();
 
 // Serve locally downloaded fund logos so production does not depend on Supabase.
 var logoRoot = builder.Configuration["Funds:Logos:RootPath"];

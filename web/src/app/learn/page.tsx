@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft } from 'lucide-react';
 import { BUILTIN_LESSONS, type LearnLessonItem } from '@/data/learn-curriculum';
@@ -8,7 +9,6 @@ import {
   AtrDiagram,
   BollingerDiagram,
   CandleAnatomyDiagram,
-  CandlestickAtlas,
   IndicatorsGallery,
   MacdDiagram,
   MovingAveragesDiagram,
@@ -18,6 +18,18 @@ import {
   SupportResistanceDiagram,
   VolumeObvDiagram,
 } from '@/components/learn/TechnicalVisuals';
+
+const CandlestickAtlas = dynamic(
+  () => import('@/components/learn/TechnicalVisuals').then((m) => m.CandlestickAtlas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-center text-[13px] text-[var(--ink-muted)]">
+        جاري تحميل أطلس الشموع اليابانية...
+      </div>
+    ),
+  }
+);
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { SCHOLARS_DEBT_MAX, SHARIAH_STANDARDS } from '@/lib/shariah-data';

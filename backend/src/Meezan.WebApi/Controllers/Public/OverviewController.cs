@@ -3,7 +3,9 @@ using Meezan.Application.Features.Funds.Listing.Queries.GetFunds;
 using Meezan.Application.Features.Funds.Listing.Queries.GetFundStats;
 using Meezan.Application.Features.Indices.Queries.GetIndicesList;
 using Meezan.Application.Features.Scraping.Queries.GetStocksList;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -23,6 +25,7 @@ public class OverviewController : ControllerBase
     }
 
     [HttpGet]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     public async Task<IActionResult> GetOverview(CancellationToken cancellationToken)
     {
         var fundStatsRes = await _sender.Send(new GetFundStatsQuery(), cancellationToken);
