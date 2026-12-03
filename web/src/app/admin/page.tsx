@@ -188,6 +188,19 @@ export default function AdminPage() {
     }
   };
 
+  const syncGrowthPegFromSws = async () => {
+    setStatusMsg('جارٍ مزامنة بيانات النمو و PEG من Simply Wall St...');
+    try {
+      const res = await apiFetch<{ updated: number; fetched: number }>(
+        '/api/admin/stocks-management/growth-peg/sync',
+        { method: 'POST', auth: true }
+      );
+      setStatusMsg(`تم سحب ${res.fetched} سهم وتحديث Growth & PEG لـ ${res.updated} سهم بنجاح.`);
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'تعذر المزامنة من Simply Wall St.');
+    }
+  };
+
   const searchFunds = async () => {
     const res = await apiFetch<{ items?: FundSearchItem[] }>(
       `/api/admin/funds/funds?search=${encodeURIComponent(fundQ)}&page=1&pageSize=20`,
@@ -416,10 +429,16 @@ export default function AdminPage() {
                 onChange={(e) => setBulkPegJson(e.target.value)}
                 className="num-ltr w-full p-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[13px] mb-3"
               />
-              <button type="button" onClick={importGrowthPeg} className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <Upload className="w-4 h-4" />
-                <span>استيراد وحساب PEG تلقائياً</span>
-              </button>
+              <div className="flex flex-wrap gap-2.5">
+                <button type="button" onClick={importGrowthPeg} className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                  <Upload className="w-4 h-4" />
+                  <span>استيراد وحساب PEG تلقائياً</span>
+                </button>
+                <button type="button" onClick={syncGrowthPegFromSws} className="px-5 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[var(--accent)]">
+                  <RefreshCw className="w-4 h-4 text-[var(--accent)]" />
+                  <span>مزامنة تلقائية من Simply Wall St</span>
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -79,6 +79,13 @@ interface SupportResistance {
   isCalculatedFallback?: boolean;
 }
 
+interface SwsGrowthEntry {
+  peRatio?: number | null;
+  earningsGrowthPct?: number | null;
+  revenueGrowthPct?: number | null;
+  pegRatio?: number | null;
+}
+
 const SOURCE_LABELS_AR: Record<string, string> = {
   HalalBourse: 'بورصة حلال',
   Musaffa: 'مصفّى',
@@ -117,6 +124,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const { ticker } = use(params);
   const [data, setData] = useState<StockMarketData | null>(null);
   const [sr, setSr] = useState<SupportResistance | null>(null);
+  const [sws, setSws] = useState<SwsGrowthEntry | null>(null);
   const [loading, setLoading] = useState(true);
   const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
 
@@ -124,12 +132,17 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     let active = true;
     (async () => {
       try {
-        const [md, srRes] = await Promise.all([
+        const [md, srRes, swsRes] = await Promise.all([
           apiFetch<StockMarketData>(`/api/stocks/${encodeURIComponent(ticker)}/market-data`).catch(() => null),
           apiFetch<SupportResistance>(`/api/stocks/${encodeURIComponent(ticker)}/support-resistance`).catch(() => null),
+          fetch('/data/egx-growth-peg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
         if (!active) return;
         setData(md);
+        const swsStock = (swsRes as { stocks?: Record<string, SwsGrowthEntry> } | null)?.stocks?.[
+          ticker.toUpperCase()
+        ];
+        if (swsStock) setSws(swsStock);
 
         const normSr: SupportResistance | null = srRes
           ? {
@@ -219,10 +232,19 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const effectiveFairValue =
     data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? grahamNumber;
 
+  const effectivePe = data.peRatio ?? sws?.peRatio ?? null;
+  const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
+  const effectivePeg =
+    data.pegRatio ??
+    sws?.pegRatio ??
+    (effectivePe != null && effectivePe > 0 && effectiveGrowth != null && effectiveGrowth > 0
+      ? effectivePe / effectiveGrowth
+      : null);
+
   const isCompliant = (data.shariahStatus || '').toLowerCase() === 'compliant';
   const undervalued =
     effectiveFairValue != null && data.closingPrice != null && effectiveFairValue > data.closingPrice;
-  const reasonablePeg = data.pegRatio != null && data.pegRatio > 0 && data.pegRatio <= 1.5;
+  const reasonablePeg = effectivePeg != null && effectivePeg > 0 && effectivePeg <= 1.5;
   const nearSupport =
     sr?.support1 != null && data.closingPrice != null && data.closingPrice <= sr.support1 * 1.05;
 
@@ -249,7 +271,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       expandable: false,
       label: 'مؤشر النمو PEG Ratio',
       ok: reasonablePeg,
-      detail: data.pegRatio != null ? `PEG = ${data.pegRatio.toFixed(2)}` : 'غير متوفر بعد',
+      detail: effectivePeg != null ? `PEG = ${effectivePeg.toFixed(2)}` : 'غير متوفر بعد',
     },
     {
       key: 'support' as const,
@@ -262,8 +284,8 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       key: 'multiples' as const,
       expandable: false,
       label: 'اكتمال مضاعفات التقييم',
-      ok: data.peRatio != null && data.pbRatio != null,
-      detail: data.peRatio != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
+      ok: effectivePe != null && data.pbRatio != null,
+      detail: effectivePe != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
     },
   ];
 
@@ -299,10 +321,10 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <Box label="القيمة العادلة (جراهام)" val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'} />
-          <Box label="P/E" val={data.peRatio != null ? data.peRatio.toFixed(2) : '—'} />
+          <Box label="P/E" val={effectivePe != null ? effectivePe.toFixed(2) : '—'} />
           <Box label="P/B" val={data.pbRatio != null ? data.pbRatio.toFixed(2) : '—'} />
-          <Box label="PEG Ratio" val={data.pegRatio != null ? data.pegRatio.toFixed(2) : '—'} />
-          <Box label="نمو الأرباح" val={data.earningsGrowthRate != null ? `${data.earningsGrowthRate.toFixed(1)}%` : '—'} />
+          <Box label="PEG Ratio" val={effectivePeg != null ? effectivePeg.toFixed(2) : '—'} />
+          <Box label="نمو الأرباح" val={effectiveGrowth != null ? `${effectiveGrowth.toFixed(1)}%` : '—'} />
         </div>
       </div>
 
@@ -400,6 +422,12 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                       <div className="text-[11.5px] text-[var(--ink-muted)] num-ltr">
                         المعادلة: √(22.5 × EPS × BVPS)
                       </div>
+                      {sws?.revenueGrowthPct != null && (
+                        <div className="flex justify-between pt-2 border-t border-[var(--border)] text-[12.5px]">
+                          <span className="text-[var(--ink-muted)]">نمو الإيرادات السنوي (Simply Wall St)</span>
+                          <strong className="num-ltr text-[var(--good)]">{sws.revenueGrowthPct.toFixed(1)}%</strong>
+                        </div>
+                      )}
                       {metrics?.fairValueValuation != null && (
                         <div className="flex justify-between pt-2 border-t border-[var(--border)] text-[12.5px]">
                           <span className="text-[var(--ink-muted)]">تقييم القيمة العادلة المرجعي</span>
