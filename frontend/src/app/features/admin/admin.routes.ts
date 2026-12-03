@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AdminLayoutComponent } from '../../core/layouts/admin-layout/admin-layout.component';
 import { AdminComponent } from './admin/admin.component';
 import { AdminFundsComponent } from './admin-funds/admin-funds.component';
+import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { adminAuthChildGuard } from '../../core/auth/admin-auth.guard';
 
 /**
@@ -95,6 +96,14 @@ export const adminRoutes: Routes = [
         data: {
           title: 'إدارة الصناديق',
           subtitle: 'سجل المزامنة، تصنيفات الصناديق، التجاوزات اليدوية وسجل التغييرات'
+        }
+      },
+      {
+        path: 'settings',
+        component: AdminSettingsComponent,
+        data: {
+          title: 'إعدادات النظام والمساعد الاقتصادي',
+          subtitle: 'التحكم الكامل في ثوابت المساعد الاقتصادي وإعدادات قاعدة البيانات'
         }
       }
     ]

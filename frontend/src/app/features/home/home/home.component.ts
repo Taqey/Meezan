@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
@@ -14,6 +14,8 @@ import {
   Sparkles
 } from 'lucide-angular';
 import { ApiService } from '../../../core/api/api.service';
+import { MotionService } from '../../../core/services/motion.service';
+import { HeroCanvasComponent } from '../../../shared/components/hero-canvas/hero-canvas.component';
 import { MzListingCardComponent } from '../../../shared/components/ui/mz-listing-card/mz-listing-card.component';
 import { type MzListingCardData } from '../../../shared/components/ui/models/mz-listing-card-data.model';
 import { stockToCard } from '../../../shared/components/ui/mappers/stock-to-card.util';
@@ -27,11 +29,11 @@ const PROFILE_STORAGE_KEY = 'meezan_assistant_profile';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, LucideAngularModule, MzListingCardComponent, CountUpDirective, RevealDirective],
+  imports: [CommonModule, RouterLink, LucideAngularModule, HeroCanvasComponent, MzListingCardComponent, CountUpDirective, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewInit {
   readonly ArrowLeftIcon = ArrowLeft;
   readonly ChevronLeftIcon = ChevronLeft;
   readonly CompassIcon = Compass;
@@ -52,11 +54,22 @@ export class HomeComponent implements OnInit {
   loading = true;
   savedProfile: SavedAssistantProfile | null = null;
 
-  constructor(private api: ApiService) {}
+  constructor(
+    private api: ApiService,
+    private motion: MotionService,
+    private host: ElementRef<HTMLElement>
+  ) {}
 
   ngOnInit(): void {
     this.loadSavedProfile();
     this.loadData();
+  }
+
+  ngAfterViewInit(): void {
+    const el = this.host.nativeElement;
+    this.motion.animateHeroEntrance(el);
+    this.motion.animateNumberLineBars(el);
+    this.motion.animateStaggerCards(el, '.value-card');
   }
 
   private loadSavedProfile(): void {

@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { FavoritesService } from '../../services/favorites.service';
 import { SessionCacheService } from '../../services/session-cache.service';
 import { ThemeService } from '../../services/theme.service';
+import { MotionService } from '../../services/motion.service';
 import { ToastHostComponent } from '../../../shared/components/toast-host/toast-host.component';
 import { MzBrandLogoComponent } from '../../../shared/components/mz-brand-logo/mz-brand-logo.component';
 import { MzThemeToggleComponent } from '../../../shared/components/mz-theme-toggle/mz-theme-toggle.component';
@@ -53,6 +54,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   constructor(
     readonly favorites: FavoritesService,
     readonly themeService: ThemeService,
+    private readonly motion: MotionService,
     private readonly cache: SessionCacheService,
     private readonly router: Router,
     private readonly host: ElementRef<HTMLElement>
@@ -63,6 +65,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    this.motion.initSmoothScroll();
     if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }

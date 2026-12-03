@@ -12,7 +12,7 @@
 
       <div class="nav-dropdown">
         <button type="button" class="nav-drop-btn" (click)="toggleMore()" [attr.aria-expanded]="isMoreOpen">
-          <span>المحفظة والشرعية</span>
+          <span>المزيد</span>
           <lucide-icon [img]="ChevronDownIcon" size="15"></lucide-icon>
         </button>
         <div class="nav-drop-menu" *ngIf="isMoreOpen">
@@ -31,7 +31,7 @@
     <div class="header-actions">
       <app-mz-theme-toggle></app-mz-theme-toggle>
       <a routerLink="/assistant" class="header-cta">
-        <span>ابدأ رحلتك</span>
+        <span>ابدأ خطتك</span>
         <lucide-icon [img]="ArrowLeftIcon" size="15"></lucide-icon>
       </a>
       <button class="menu-button" (click)="toggleDrawer()" aria-label="فتح القائمة" [attr.aria-expanded]="isDrawerOpen">
@@ -83,14 +83,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a routerLink="/" aria-label="ميزان — الرئيسية">
-          <app-mz-brand-logo [onDark]="true"></app-mz-brand-logo>
+          <app-mz-brand-logo></app-mz-brand-logo>
         </a>
-        <p>المساعد الاقتصادي المصري لاتخاذ قراراتك المالية خطوة بخطوة: الميزانية، الطوارئ، التمويل والعقار، وتوجيهك لأفضل الصناديق والأسواق المتوافقة مع أهدافك.</p>
+        <p>مساعدك الاقتصادي الشخصي لحساب الميزانية والطوارئ، قرارات الكاش والتقسيط والعقار، واختيار أفضل الصناديق والأسهم المتوافقة مع أهدافك.</p>
       </div>
 
       <div class="footer-col">
         <h3>المساعد الاقتصادي</h3>
-        <a routerLink="/assistant">الرحلة الكاملة (صحتك ← استثمارك)</a>
+        <a routerLink="/assistant">الرحلة الكاملة</a>
         <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }">كاش ولا تقسيط ولا مرابحة</a>
         <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }">شراء شقة ولا إيجار</a>
         <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }">حاسبة الغلا والتضخم</a>
@@ -107,7 +107,7 @@
 
     <div class="footer-bottom">
       <span>الأدوات والأرقام تعليمية وتحليلية وليست توصية استثمارية أو فتوى ملزمة</span>
-      <span>© 2026 ميزان — المساعد الاقتصادي الشخصي</span>
+      <span>© 2026 ميزان — المساعد الاقتصادي</span>
     </div>
   </div>
 </footer>

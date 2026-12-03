@@ -25,10 +25,14 @@ import {
   ClipboardCheck,
   Layers,
   PiggyBank,
+  SlidersHorizontal,
   type LucideIconData
 } from 'lucide-angular';
 import { AdminAuthService } from '../../auth/admin-auth.service';
+import { ThemeService } from '../../services/theme.service';
 import { ToastHostComponent } from '../../../shared/components/toast-host/toast-host.component';
+import { MzBrandLogoComponent } from '../../../shared/components/mz-brand-logo/mz-brand-logo.component';
+import { MzThemeToggleComponent } from '../../../shared/components/mz-theme-toggle/mz-theme-toggle.component';
 
 interface AdminNavItem {
   path: string;
@@ -51,7 +55,9 @@ interface AdminNavItem {
     RouterLink,
     RouterLinkActive,
     LucideAngularModule,
-    ToastHostComponent
+    ToastHostComponent,
+    MzBrandLogoComponent,
+    MzThemeToggleComponent
   ],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.css',
@@ -72,7 +78,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     { path: 'shariah-reports', label: 'رفع تقارير فيصل/أسطول (PDF)', icon: FileText },
     { path: 'review-queue', label: 'قائمة المراجعة', icon: ClipboardCheck },
     { path: 'stocks', label: 'إدارة الأسهم والقطاعات والمؤشرات', icon: Layers },
-    { path: 'funds', label: 'إدارة الصناديق', icon: PiggyBank }
+    { path: 'funds', label: 'إدارة الصناديق', icon: PiggyBank },
+    { path: 'settings', label: 'إعدادات النظام والمساعد', icon: SlidersHorizontal }
   ];
 
   pageTitle = 'لوحة الإدارة';
@@ -84,6 +91,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly auth: AdminAuthService,
+    readonly themeService: ThemeService,
     private readonly router: Router,
     private readonly route: ActivatedRoute,
     private readonly meta: Meta

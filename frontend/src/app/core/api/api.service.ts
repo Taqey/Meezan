@@ -752,4 +752,30 @@ export class ApiService {
   updateSectorDailyConfig(payload: { usdEgpRate?: number; weightingMethod?: string; externalSectorPullEnabled?: boolean }): Observable<any> {
     return this.http.put<any>(`${this.baseUrl}/api/admin/sector-daily/config`, payload);
   }
+
+  // System Settings & Assistant Config
+  getPublicSettings(): Observable<Record<string, string>> {
+    return this.http.get<Record<string, string>>(`${this.baseUrl}/api/settings/public`);
+  }
+
+  getAdminSettings(): Observable<Array<{ id: number; key: string; value: string; description?: string | null; updatedAt: string }>> {
+    return this.http.get<Array<{ id: number; key: string; value: string; description?: string | null; updatedAt: string }>>(`${this.baseUrl}/api/admin/settings`);
+  }
+
+  upsertAdminSetting(payload: { key: string; value: string; description?: string | null }): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/api/admin/settings`, payload);
+  }
+
+  deleteAdminSetting(key: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/api/admin/settings/${encodeURIComponent(key)}`);
+  }
+
+  // Shariah Source Opinions Manual Override
+  getAdminShariahOpinions(ticker: string): Observable<{ ticker: string; opinions: any[] }> {
+    return this.http.get<{ ticker: string; opinions: any[] }>(`${this.baseUrl}/api/admin/shariah/${encodeURIComponent(ticker)}/opinions`);
+  }
+
+  upsertAdminShariahOpinion(ticker: string, payload: { sourceKey: string; status: string | null; percentage?: number | null; note?: string | null }): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/api/admin/shariah/${encodeURIComponent(ticker)}/opinions`, payload);
+  }
 }

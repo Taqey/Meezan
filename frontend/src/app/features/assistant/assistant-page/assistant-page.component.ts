@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ApiService } from '../../../core/api/api.service';
+import { MotionService } from '../../../core/services/motion.service';
 import {
   LucideAngularModule,
   Compass,
@@ -174,12 +176,38 @@ export class AssistantPageComponent implements OnInit {
     Aggressive: 'هجومي'
   };
 
+  liveConfig = JSON.parse(JSON.stringify(DEFAULT_ASSISTANT_CONFIG));
+
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly recommender: FundRecommenderService
+    private readonly recommender: FundRecommenderService,
+    private readonly api: ApiService,
+    private readonly motion: MotionService,
+    private readonly host: ElementRef<HTMLElement>
   ) {}
 
   ngOnInit(): void {
+    this.api.getPublicSettings().subscribe({
+      next: (s) => {
+        const numOr = (k: string, fb: number) => {
+          const v = Number(s?.[k]);
+          return Number.isFinite(v) && v > 0 ? v : fb;
+        };
+        this.liveConfig.inflationRate = numOr('ASSISTANT_INFLATION_RATE', this.liveConfig.inflationRate);
+        this.liveConfig.debtRefRate = numOr('ASSISTANT_DEBT_REF_RATE', this.liveConfig.debtRefRate);
+        this.liveConfig.debtMargin = numOr('ASSISTANT_DEBT_MARGIN', this.liveConfig.debtMargin);
+        this.liveConfig.dtiThresholds.green = numOr('ASSISTANT_DTI_GREEN', this.liveConfig.dtiThresholds.green);
+        this.liveConfig.dtiThresholds.yellow = numOr('ASSISTANT_DTI_YELLOW', this.liveConfig.dtiThresholds.yellow);
+        this.liveConfig.dtiThresholds.orange = numOr('ASSISTANT_DTI_ORANGE', this.liveConfig.dtiThresholds.orange);
+        this.liveConfig.illustrativeReturns.fi = numOr('ASSISTANT_RET_FI', this.liveConfig.illustrativeReturns.fi);
+        this.liveConfig.illustrativeReturns.index = numOr('ASSISTANT_RET_INDEX', this.liveConfig.illustrativeReturns.index);
+        this.liveConfig.illustrativeReturns.gold = numOr('ASSISTANT_RET_GOLD', this.liveConfig.illustrativeReturns.gold);
+        this.infRatePct = this.liveConfig.inflationRate;
+        this.recomputeAll();
+      },
+      error: () => {}
+    });
+
     this.route.queryParamMap.subscribe((params) => {
       const m = params.get('mode') || params.get('tab');
       if (m === 'financing' || m === 'realestate' || m === 'inflation' || m === 'journey') {
@@ -211,7 +239,7 @@ export class AssistantPageComponent implements OnInit {
   }
 
   get activeSteps(): WizardStepId[] {
-    const hh = computeFinancialHealth(this.h, DEFAULT_ASSISTANT_CONFIG);
+    const hh = computeFinancialHealth(this.h, this.liveConfig);
     const list: WizardStepId[] = ['h1', 'h2'];
     if (Number(this.h.installments) > 0) list.push('h3');
     list.push('h4');
@@ -243,6 +271,8 @@ export class AssistantPageComponent implements OnInit {
     this.step = next;
     if (next === 'dash') {
       this.recomputeAll();
+    } else {
+      setTimeout(() => this.motion.animateStepTransition(this.host.nativeElement.querySelector('.wizard-card')), 0);
     }
   }
 
@@ -251,6 +281,7 @@ export class AssistantPageComponent implements OnInit {
     const steps = this.activeSteps;
     const idx = steps.indexOf(this.step);
     this.step = steps[Math.max(0, idx - 1)];
+    setTimeout(() => this.motion.animateStepTransition(this.host.nativeElement.querySelector('.wizard-card')), 0);
   }
 
   jumpToDashboard(): void {
@@ -259,9 +290,10 @@ export class AssistantPageComponent implements OnInit {
   }
 
   recomputeAll(): void {
-    this.healthResult = computeFinancialHealth(this.h, DEFAULT_ASSISTANT_CONFIG);
-    this.invResult = computeInvestment(this.healthResult, this.inv, DEFAULT_ASSISTANT_CONFIG);
+    this.healthResult = computeFinancialHealth(this.h, this.liveConfig);
+    this.invResult = computeInvestment(this.healthResult, this.inv, this.liveConfig);
     this.persistProfile();
+    setTimeout(() => this.motion.animateNumberLineBars(this.host.nativeElement), 0);
 
     if (!this.invResult.skipped && this.inv.experienceMode === 'hands_off') {
       this.fetchFundRecommendations();
