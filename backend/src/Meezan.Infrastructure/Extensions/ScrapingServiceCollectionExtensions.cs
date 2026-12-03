@@ -55,6 +55,12 @@ public static class ScrapingServiceCollectionExtensions
             client.Timeout = TimeSpan.FromSeconds(30);
         });
 
+        // Simply Wall St EGX growth & PEG client
+        services.AddHttpClient<ISimplyWallStClient, SimplyWallStClient>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(30);
+        });
+
         // Part 4 — background services
         services.AddHostedService<ScrapingBackgroundService>();
         services.AddHostedService<SlowMarketDataBackgroundService>();

@@ -118,15 +118,17 @@ public class StartaScraperClient : IStockScraperClient
             return await _mubasherClient.ScrapeSupportResistanceAsync(ticker, ct);
         }
 
+        var mubasherSr = await _mubasherClient.ScrapeSupportResistanceAsync(ticker, ct);
+
         return new ScrapedSupportResistance(
             Ticker: ticker,
-            LastPrice: quote.Price,
-            ChangePct: quote.ChangePct ?? 0m,
-            Pivot: null,
-            R1: null,
-            R2: null,
-            S1: null,
-            S2: null
+            LastPrice: quote.Price ?? mubasherSr?.LastPrice,
+            ChangePct: quote.ChangePct ?? mubasherSr?.ChangePct ?? 0m,
+            Pivot: mubasherSr?.Pivot,
+            R1: mubasherSr?.R1,
+            R2: mubasherSr?.R2,
+            S1: mubasherSr?.S1,
+            S2: mubasherSr?.S2
         );
     }
 
@@ -173,6 +175,9 @@ public class StartaScraperClient : IStockScraperClient
 
             using var request = new HttpRequestMessage(HttpMethod.Get, CompaniesUrl);
             request.Headers.Add("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+            request.Headers.TryAddWithoutValidation("Accept-Language", "en-US,en;q=0.9");
+            request.Headers.TryAddWithoutValidation("Cookie", "starta-lang=en");
 
             using var response = await _httpClient.SendAsync(request, ct);
             response.EnsureSuccessStatusCode();

@@ -132,4 +132,81 @@ public class StartaAndMubasherScraperTests
         Assert.Equal(2.88m, rows[0].S1);
         Assert.Equal(3.08m, rows[0].R1);
     }
+
+    [Fact]
+    public void ParseBulkSupportResistanceApiJson_ParsesSaudAndComputesPivot()
+    {
+        const string json = """
+        {
+          "status": 200,
+          "data": {
+            "content": [
+              {
+                "name": "بنك البركة",
+                "url": "/markets/EGX/stocks/SAUD",
+                "lastPrice": 22.47,
+                "changePercentage": 0.85,
+                "l1Resistance": 23.08,
+                "l2Resistance": 23.69,
+                "l1Support": 21.78,
+                "l2Support": 21.09
+              }
+            ],
+            "isLast": true
+          }
+        }
+        """;
+
+        var (items, isLast) = MubasherScraperClient.ParseBulkSupportResistanceApiJson(json);
+
+        Assert.True(isLast);
+        Assert.Single(items);
+        var saud = items[0];
+        Assert.Equal("SAUD", saud.Ticker);
+        Assert.Equal(22.47m, saud.LastPrice);
+        Assert.Equal(0.85m, saud.ChangePct);
+        Assert.Equal(21.78m, saud.S1);
+        Assert.Equal(21.09m, saud.S2);
+        Assert.Equal(23.08m, saud.R1);
+        Assert.Equal(23.69m, saud.R2);
+        Assert.NotNull(saud.Pivot);
+    }
+
+    [Fact]
+    public void ParseGridFilterJson_ParsesSimplyWallStGrowthAndPeg()
+    {
+        const string json = """
+        {
+          "meta": { "total_records": 228 },
+          "data": [
+            {
+              "id": 123,
+              "name": "Palm Hills Developments",
+              "ticker_symbol": "phdc",
+              "grid": {
+                "data": {
+                  "share_price": 11.36,
+                  "pe": 7.95,
+                  "net_income_growth_annual": 0.547,
+                  "revenue_growth_annual": 0.422
+                }
+              }
+            }
+          ]
+        }
+        """;
+
+        var (items, total) = SimplyWallStClient.ParseGridFilterJson(json);
+
+        Assert.Equal(228, total);
+        Assert.Single(items);
+        var phdc = items[0];
+        Assert.Equal("PHDC", phdc.Ticker);
+        Assert.Equal(11.36m, phdc.SharePrice);
+        Assert.Equal(7.95m, phdc.PeRatio);
+        Assert.Equal(54.70m, phdc.EarningsGrowthPct);
+        Assert.Equal(42.20m, phdc.RevenueGrowthPct);
+        Assert.NotNull(phdc.PegRatio);
+        Assert.True(phdc.PegRatio > 0 && phdc.PegRatio < 0.2m);
+    }
 }

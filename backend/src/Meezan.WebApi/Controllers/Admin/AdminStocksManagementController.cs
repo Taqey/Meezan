@@ -4,6 +4,7 @@ using Meezan.Application.Features.Stocks.Commands.AssignSector;
 using Meezan.Application.Features.Stocks.Commands.CreateStock;
 using Meezan.Application.Features.Stocks.Commands.RemoveFromSector;
 using Meezan.Application.Features.Stocks.Commands.RemoveStockFromIndex;
+using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Features.Stocks.DTOs;
 using Meezan.Application.Features.Stocks.Queries.GetIndexPickers;
 using Meezan.Application.Features.Stocks.Queries.GetSectorPickers;
@@ -31,11 +32,16 @@ public class AdminStocksManagementController : ControllerBase
 {
     private readonly ISender _sender;
     private readonly ApplicationDbContext _db;
+    private readonly ISimplyWallStClient _simplyWallSt;
 
-    public AdminStocksManagementController(ISender sender, ApplicationDbContext db)
+    public AdminStocksManagementController(
+        ISender sender,
+        ApplicationDbContext db,
+        ISimplyWallStClient simplyWallSt)
     {
         _sender = sender;
         _db = db;
+        _simplyWallSt = simplyWallSt;
     }
 
     // ── Stock search ──────────────────────────────────────────────────────────
@@ -250,5 +256,43 @@ public class AdminStocksManagementController : ControllerBase
 
         await _db.SaveChangesAsync(ct);
         return Ok(new { updated, totalRequested = rows.Count });
+    }
+
+    /// <summary>
+    /// Syncs EGX earnings growth &amp; PEG ratio directly from Simply Wall St.
+    /// </summary>
+    [HttpPost("growth-peg/sync")]
+    public async Task<IActionResult> SyncGrowthAndPegFromSimplyWallSt(CancellationToken ct)
+    {
+        var fetched = await _simplyWallSt.FetchEgxGrowthStocksAsync(ct);
+        if (fetched.Count == 0)
+            return Ok(new { updated = 0, fetched = 0 });
+
+        var tickers = fetched.Select(x => x.Ticker).Distinct().ToList();
+        var stocks = await _db.Stocks
+            .Include(s => s.MarketData)
+            .Where(s => tickers.Contains(s.Ticker))
+            .ToListAsync(ct);
+
+        var byTicker = stocks.ToDictionary(s => s.Ticker, StringComparer.OrdinalIgnoreCase);
+        var updated = 0;
+
+        foreach (var item in fetched)
+        {
+            if (!byTicker.TryGetValue(item.Ticker, out var stock)) continue;
+
+            stock.MarketData ??= new Meezan.Domain.Entities.StockMarketData { StockId = stock.Id };
+            if (item.EarningsGrowthPct.HasValue)
+                stock.MarketData.EarningsGrowthRate = item.EarningsGrowthPct;
+            if (!stock.MarketData.PeRatio.HasValue && item.PeRatio.HasValue)
+                stock.MarketData.PeRatio = item.PeRatio;
+
+            var effectiveGrowth = stock.MarketData.EpsGrowthRate ?? stock.MarketData.EarningsGrowthRate;
+            stock.MarketData.PegRatio = item.PegRatio ?? PegCalculator.Compute(stock.MarketData.PeRatio, effectiveGrowth);
+            updated++;
+        }
+
+        await _db.SaveChangesAsync(ct);
+        return Ok(new { updated, fetched = fetched.Count });
     }
 }
