@@ -419,11 +419,11 @@ export default function MarketsPage() {
                         {f.isIslamic ? 'شرعي' : 'تقليدي'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 num-ltr font-bold hidden md:table-cell">
-                      {effPrice != null ? effPrice.toFixed(2) : '—'}
+                    <td className="py-3 px-4 text-start font-bold hidden md:table-cell">
+                      <span className="num-ltr">{effPrice != null ? effPrice.toFixed(2) : '—'}</span>
                     </td>
-                    <td className={`py-3 px-4 num-ltr font-extrabold ${effReturn1Y != null && effReturn1Y < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
-                      {effReturn1Y != null ? `${effReturn1Y >= 0 ? '+' : ''}${effReturn1Y.toFixed(2)}%` : '—'}
+                    <td className={`py-3 px-4 text-start font-extrabold ${effReturn1Y != null && effReturn1Y < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
+                      <span className="num-ltr">{effReturn1Y != null ? `${effReturn1Y >= 0 ? '+' : ''}${effReturn1Y.toFixed(2)}%` : '—'}</span>
                     </td>
                     <td className="py-3 px-4 text-end">
                       <Link href={`/markets/funds/${f.slug}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)] hover:text-[var(--accent)]">
@@ -459,20 +459,24 @@ export default function MarketsPage() {
                 const isFav = favs.includes(s.ticker);
                 return (
                   <tr key={s.ticker} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                    <td className="py-3 px-4">
-                      <Link href={`/markets/stocks/${s.ticker}`} className="no-underline flex flex-col">
+                    <td className="py-3 px-4 text-start">
+                      <Link href={`/markets/stocks/${s.ticker}`} className="no-underline flex flex-col items-start">
                         <strong className="text-[var(--ink)]">{s.nameAr || s.nameEn || s.ticker}</strong>
                         <small className="num-ltr text-[12px] text-[var(--ink-muted)]">{s.ticker}</small>
                       </Link>
                     </td>
-                    <td className="py-3 px-4 hidden sm:table-cell">{s.sectorNameAr || 'عام'}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 text-start hidden sm:table-cell">{s.sectorNameAr || 'عام'}</td>
+                    <td className="py-3 px-4 text-start">
                       <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${compliant ? 'bg-[var(--good-soft)] text-[var(--good)]' : nonCompliant ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : 'bg-[var(--surface-subtle)]'}`}>
                         {compliant ? 'متوافق' : nonCompliant ? 'غير متوافق' : 'قيد المراجعة'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 num-ltr font-extrabold">{price != null ? price.toFixed(2) : '—'}</td>
-                    <td className="py-3 px-4 num-ltr">{s.fairValue != null ? s.fairValue.toFixed(2) : '—'}</td>
+                    <td className="py-3 px-4 text-start font-extrabold">
+                      <span className="num-ltr">{price != null ? price.toFixed(2) : '—'}</span>
+                    </td>
+                    <td className="py-3 px-4 text-start">
+                      <span className="num-ltr">{s.fairValue != null ? s.fairValue.toFixed(2) : '—'}</span>
+                    </td>
                     <td className="py-3 px-4 text-end flex items-center justify-end gap-1">
                       <button
                         type="button"
@@ -508,13 +512,19 @@ export default function MarketsPage() {
             <tbody>
               {indices.map((i) => (
                 <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                  <td className="py-3 px-4 font-bold">{i.nameAr}</td>
-                  <td className="py-3 px-4 num-ltr font-extrabold text-[var(--accent)]">{i.code}</td>
-                  <td className="py-3 px-4 num-ltr">{i.lastValue != null ? i.lastValue.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}</td>
-                  <td className={`py-3 px-4 num-ltr font-bold ${(i.changePct ?? 0) >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
-                    {i.changePct != null ? `${i.changePct >= 0 ? '+' : ''}${i.changePct.toFixed(2)}%` : '—'}
+                  <td className="py-3 px-4 text-start font-bold">{i.nameAr}</td>
+                  <td className="py-3 px-4 text-start font-extrabold text-[var(--accent)]">
+                    <span className="num-ltr">{i.code}</span>
                   </td>
-                  <td className="py-3 px-4 num-ltr">{i.constituentsCount ?? i.constituentCount ?? i.stockCount ?? '—'}</td>
+                  <td className="py-3 px-4 text-start">
+                    <span className="num-ltr">{i.lastValue != null ? i.lastValue.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}</span>
+                  </td>
+                  <td className={`py-3 px-4 text-start font-bold ${(i.changePct ?? 0) >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
+                    <span className="num-ltr">{i.changePct != null ? `${i.changePct >= 0 ? '+' : ''}${i.changePct.toFixed(2)}%` : '—'}</span>
+                  </td>
+                  <td className="py-3 px-4 text-start">
+                    <span className="num-ltr">{i.constituentsCount ?? i.constituentCount ?? i.stockCount ?? '—'}</span>
+                  </td>
                   <td className="py-3 px-4 text-end">
                     <Link href={`/markets/indices/${i.code}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)]">
                       <ChevronLeft className="w-4 h-4" />
@@ -541,9 +551,13 @@ export default function MarketsPage() {
                 const compliance = sec.complianceRatePct ?? sec.shariahCompliancePct;
                 return (
                   <tr key={sec.id} className="border-b border-[var(--border)] last:border-b-0">
-                    <td className="py-3 px-4 font-bold">{sec.nameAr}</td>
-                    <td className="py-3 px-4 num-ltr">{count ?? '—'}</td>
-                    <td className="py-3 px-4 num-ltr">{compliance != null ? `${compliance}%` : '—'}</td>
+                    <td className="py-3 px-4 text-start font-bold">{sec.nameAr}</td>
+                    <td className="py-3 px-4 text-start">
+                      <span className="num-ltr">{count ?? '—'}</span>
+                    </td>
+                    <td className="py-3 px-4 text-start">
+                      <span className="num-ltr">{compliance != null ? `${compliance}%` : '—'}</span>
+                    </td>
                   </tr>
                 );
               })}
