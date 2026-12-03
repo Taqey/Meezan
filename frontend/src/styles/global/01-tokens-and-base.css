@@ -1,5 +1,5 @@
 :root {
-  /* Motion tokens: unified durations and easing curve across the whole site */
+  /* Motion tokens */
   --mz-dur-fast: 140ms;
   --mz-dur-base: 200ms;
   --mz-dur-slow: 300ms;
@@ -14,82 +14,85 @@
   --stagger-step: 40ms;
   --reveal-y: 8px;
 
+  /* Light Mode: Nile Alabaster & Midnight Navy */
   color-scheme: light;
-  --background: #f6f7f5;
-  --foreground: #111c18;
+  --background: #f4f2ec;
+  --foreground: #0c1b2a;
   --card: #ffffff;
-  --card-foreground: #111c18;
-  --primary: #0a7c59;
-  --primary-hover: #076347;
+  --card-foreground: #0c1b2a;
+  --primary: #0d7a5f;
+  --primary-hover: #09614b;
   --primary-foreground: #ffffff;
-  --secondary: #e7f3ef;
-  --secondary-foreground: #0a7c59;
-  --surface-tint: #eff3f0;
-  --muted: #eef2ef;
-  --muted-foreground: #4a5b53;
-  --border: #dfe7e2;
-  --border-strong: #c8d6ce;
+  --secondary: #e2f3ee;
+  --secondary-foreground: #0d7a5f;
+  --surface-tint: #eceae2;
+  --muted: #eceae2;
+  --muted-foreground: #4b5b6b;
+  --border: #e0ddd3;
+  --border-strong: #cac5b8;
   --input: #ffffff;
-  --ring: #0a7c59;
-  --ink: #111c18;
-  --cream: #fbfaf5;
-  --gold: #b88425;
-  --gold-soft: #fbf4e4;
-  --good: #0a7c59;
-  --good-soft: #e4f4ed;
+  --ring: #0d7a5f;
+  --ink: #0c1b2a;
+  --navy: #0c1b2a;
+  --cream: #faf8f3;
+  --gold: #c5963e;
+  --gold-soft: #faf3e3;
+  --good: #0d7a5f;
+  --good-soft: #e2f3ee;
   --bad: #c83e37;
   --bad-soft: #fdecec;
   --warn: #b47b20;
-  --warn-soft: #fff4d9;
-  --header-bg: rgba(246, 247, 245, 0.9);
-  --selection-bg: #cfe8de;
-  --scrollbar-thumb: #c5d4cc;
-  --scrollbar-thumb-hover: #9db5a8;
-  --shadow-sm: 0 1px 4px rgba(17, 28, 24, 0.05);
-  --shadow-md: 0 14px 34px rgba(17, 28, 24, 0.08);
+  --warn-soft: #faf3e3;
+  --header-bg: rgba(244, 242, 236, 0.9);
+  --selection-bg: #cdebe2;
+  --scrollbar-thumb: #c4bfb2;
+  --scrollbar-thumb-hover: #9f998a;
+  --shadow-sm: 0 2px 6px rgba(12, 27, 42, 0.05);
+  --shadow-md: 0 16px 38px rgba(12, 27, 42, 0.09);
 }
 
 :root[data-theme="dark"] {
+  /* Dark Mode: Cairo Midnight & Sovereign Gold */
   color-scheme: dark;
-  --background: #0b1210;
-  --foreground: #ecf2ef;
-  --card: #121c19;
-  --card-foreground: #ecf2ef;
-  --primary: #22c58b;
-  --primary-hover: #34d399;
+  --background: #071019;
+  --foreground: #f2f5f7;
+  --card: #0e1c2b;
+  --card-foreground: #f2f5f7;
+  --primary: #1ed3a2;
+  --primary-hover: #3ae3b5;
   --primary-foreground: #062118;
-  --secondary: #12382c;
-  --secondary-foreground: #34d399;
-  --surface-tint: #172420;
-  --muted: #172420;
-  --muted-foreground: #a2b5ad;
-  --border: #22332c;
-  --border-strong: #2f463d;
-  --input: #172420;
-  --ring: #22c58b;
-  --ink: #ecf2ef;
-  --cream: #15211d;
-  --gold: #e5b552;
-  --gold-soft: #2e2512;
-  --good: #22c58b;
-  --good-soft: #12382c;
+  --secondary: #113830;
+  --secondary-foreground: #1ed3a2;
+  --surface-tint: #15273a;
+  --muted: #15273a;
+  --muted-foreground: #9cb0c4;
+  --border: #1d3145;
+  --border-strong: #2b455f;
+  --input: #15273a;
+  --ring: #1ed3a2;
+  --ink: #f2f5f7;
+  --navy: #0c1b2a;
+  --cream: #102030;
+  --gold: #e6b85c;
+  --gold-soft: #2a2211;
+  --good: #1ed3a2;
+  --good-soft: #113830;
   --bad: #f87171;
   --bad-soft: #3b1919;
   --warn: #fbbf24;
-  --warn-soft: #33270f;
-  --header-bg: rgba(11, 18, 16, 0.88);
-  --selection-bg: #174939;
-  --scrollbar-thumb: #2b4239;
-  --scrollbar-thumb-hover: #3c5c50;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+  --warn-soft: #2a2211;
+  --header-bg: rgba(7, 16, 25, 0.88);
+  --selection-bg: #12483b;
+  --scrollbar-thumb: #243b52;
+  --scrollbar-thumb-hover: #355575;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.48);
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* Backstop: page itself never scrolls horizontally (sticky/fixed unaffected by clip). */
 html, body {
   overflow-x: clip;
   max-width: 100%;
@@ -114,22 +117,23 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Cairo', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.65;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-h1, h2 {
-  font-weight: 900;
+h1, h2, h3 {
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-h3, h4 {
-  font-weight: 800;
+h4 {
+  font-weight: 700;
 }
 
 a {

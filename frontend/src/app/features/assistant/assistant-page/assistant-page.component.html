@@ -1,0 +1,696 @@
+<section class="assistant-shell">
+  <!-- Top Mode Switcher -->
+  <header class="assistant-header">
+    <div>
+      <h1>المساعد الاقتصادي الشامل</h1>
+      <p>نظام دعم القرارات المالية للسوق المصري — من ميزانيتك وطوارئك وصولاً لتوزيع استثماراتك أو ترشيح أفضل الصناديق لك.</p>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="أدوات المساعد الاقتصادي">
+      <button type="button" [class.active]="mode === 'journey'" (click)="setMode('journey')">
+        <lucide-icon [img]="CompassIcon" size="16"></lucide-icon>
+        <span>الرحلة الكاملة (صحتك ← استثمارك)</span>
+      </button>
+      <button type="button" [class.active]="mode === 'financing'" (click)="setMode('financing')">
+        <lucide-icon [img]="CalculatorIcon" size="16"></lucide-icon>
+        <span>كاش ولا تقسيط ولا مرابحة؟</span>
+      </button>
+      <button type="button" [class.active]="mode === 'realestate'" (click)="setMode('realestate')">
+        <lucide-icon [img]="BuildingIcon" size="16"></lucide-icon>
+        <span>شراء شقة ولا إيجار؟</span>
+      </button>
+      <button type="button" [class.active]="mode === 'inflation'" (click)="setMode('inflation')">
+        <lucide-icon [img]="FlameIcon" size="16"></lucide-icon>
+        <span>حاسبة الغلا والتضخم</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MODE 1: FULL GUIDED JOURNEY ==================== -->
+  <ng-container *ngIf="mode === 'journey'">
+    <!-- Presets Strip -->
+    <div class="presets-bar">
+      <span class="presets-label">جرّب حالة مصرية جاهزة فوراً:</span>
+      <div class="preset-chips">
+        <button type="button" *ngFor="let p of presets; let i = index" (click)="applyPreset(i)">
+          {{ p.label }}
+        </button>
+      </div>
+      <button type="button" class="reset-link" *ngIf="step === 'dash'" (click)="resetWizard()">
+        <lucide-icon [img]="ResetIcon" size="14"></lucide-icon>
+        <span>ابدأ الأسئلة من الأول</span>
+      </button>
+    </div>
+
+    <!-- Wizard Step Card -->
+    <div class="wizard-card" *ngIf="step !== 'dash'">
+      <div class="wizard-progress">
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="stepProgressPct"></div>
+        </div>
+        <span class="tabular-nums">{{ stepProgressPct }}%</span>
+      </div>
+
+      <!-- h1 -->
+      <div class="step-body" *ngIf="step === 'h1'">
+        <h2>1. عنك ودخلك الشهري</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>سنّك كام؟ (18 – 80)</span>
+            <input type="number" min="18" max="80" [(ngModel)]="h.age" />
+          </label>
+          <div class="field">
+            <span>نوع الدخل</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.incomeType === 'fixed'" (click)="h.incomeType = 'fixed'">ثابت</button>
+              <button type="button" [class.active]="h.incomeType === 'variable'" (click)="h.incomeType = 'variable'">متغير</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>{{ h.incomeType === 'variable' ? 'متوسط دخلك الشهري (ج.م)' : 'دخلك الشهري الصافي (ج.م)' }}</span>
+            <input type="number" min="0" step="500" [(ngModel)]="h.income" />
+          </label>
+          <label class="field" *ngIf="h.incomeType === 'variable'">
+            <span>أضعف شهر دخلك كان كام؟ (ج.م)</span>
+            <input type="number" min="0" step="500" [(ngModel)]="h.minIncome" />
+          </label>
+        </div>
+      </div>
+
+      <!-- h2 -->
+      <div class="step-body" *ngIf="step === 'h2'">
+        <h2>2. مصاريفك والتزاماتك الشهرية</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>المصاريف الأساسية (إيجار، أكل، فواتير، مواصلات)</span>
+            <input type="number" min="0" step="500" [(ngModel)]="h.essentials" />
+          </label>
+          <label class="field">
+            <span>الأقساط والديون الشهرية (0 لو مفيش)</span>
+            <input type="number" min="0" step="250" [(ngModel)]="h.installments" />
+          </label>
+          <label class="field">
+            <span>الرغبات والترفيه</span>
+            <input type="number" min="0" step="250" [(ngModel)]="h.wants" />
+          </label>
+        </div>
+      </div>
+
+      <!-- h3 -->
+      <div class="step-body" *ngIf="step === 'h3'">
+        <h2>3. تفاصيل الدين القائم</h2>
+        <div class="form-grid">
+          <div class="field">
+            <span>هل عليك دين أو قرض بفايدة؟</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.hasDebt === 'yes'" (click)="h.hasDebt = 'yes'">أيوه</button>
+              <button type="button" [class.active]="h.hasDebt === 'no'" (click)="h.hasDebt = 'no'">لأ</button>
+            </div>
+          </div>
+          <label class="field" *ngIf="h.hasDebt === 'yes'">
+            <span>الرصيد المتبقي من الدين (ج.م)</span>
+            <input type="number" min="0" step="1000" [(ngModel)]="h.debtBalance" />
+          </label>
+          <label class="field" *ngIf="h.hasDebt === 'yes'">
+            <span>نسبة الفايدة السنوية (%)</span>
+            <input type="number" min="0" max="100" step="1" [(ngModel)]="h.debtRate" />
+          </label>
+        </div>
+      </div>
+
+      <!-- h4 -->
+      <div class="step-body" *ngIf="step === 'h4'">
+        <h2>4. السيولة المتاحة وظروف عملك</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>إجمالي الكاش المدخر معاك حالياً (ج.م)</span>
+            <input type="number" min="0" step="1000" [(ngModel)]="h.cash" />
+          </label>
+          <div class="field">
+            <span>كام منه مخصص للطوارئ؟</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.emMode === 'none'" (click)="h.emMode = 'none'">ولا مليم</button>
+              <button type="button" [class.active]="h.emMode === 'half'" (click)="h.emMode = 'half'">النص تقريباً</button>
+              <button type="button" [class.active]="h.emMode === 'all'" (click)="h.emMode = 'all'">كله</button>
+              <button type="button" [class.active]="h.emMode === 'amount'" (click)="h.emMode = 'amount'">مبلغ محدد</button>
+              <button type="button" [class.active]="h.emMode === 'unknown'" (click)="h.emMode = 'unknown'">مش عارف</button>
+            </div>
+          </div>
+          <label class="field" *ngIf="h.emMode === 'amount'">
+            <span>مبلغ الطوارئ المحدد (ج.م)</span>
+            <input type="number" min="0" step="1000" [(ngModel)]="h.emAmount" />
+          </label>
+          <div class="field">
+            <span>استقرار دخلك / وظيفتك</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.stability === 'stable'" (click)="h.stability = 'stable'">مستقر</button>
+              <button type="button" [class.active]="h.stability === 'medium'" (click)="h.stability = 'medium'">متوسط</button>
+              <button type="button" [class.active]="h.stability === 'unstable'" (click)="h.stability = 'unstable'">غير مستقر</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>عدد المعيلين في البيت</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.earners === '1'" (click)="h.earners = '1'">شخص واحد</button>
+              <button type="button" [class.active]="h.earners === '2'" (click)="h.earners = '2'">2 فأكثر</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>عندك مُعالين (أبناء / أسرة)؟</span>
+            <div class="pill-group">
+              <button type="button" [class.active]="h.dependents === 'yes'" (click)="h.dependents = 'yes'">أيوه</button>
+              <button type="button" [class.active]="h.dependents === 'no'" (click)="h.dependents = 'no'">لأ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- h5 -->
+      <div class="step-body" *ngIf="step === 'h5'">
+        <h2>5. مراجعة بند الاحتياجات (خطة التقشف)</h2>
+        <p class="step-desc">احتياجاتك الحالية أعلى من المستهدف المرجعي لتوفير 20% من دخلك. هل تقدر تضغطها؟</p>
+        <div class="pill-group">
+          <button type="button" [class.active]="h.ausChoice === 'yes'" (click)="h.ausChoice = 'yes'">أيوه هضغطها بالكامل للمستهدف</button>
+          <button type="button" [class.active]="h.ausChoice === 'part'" (click)="h.ausChoice = 'part'">جزء منها بس</button>
+          <button type="button" [class.active]="h.ausChoice === 'no'" (click)="h.ausChoice = 'no'">لأ مش هقدر</button>
+        </div>
+        <label class="field" *ngIf="h.ausChoice === 'part'" style="margin-top: 14px;">
+          <span>الرقم المستهدف للاحتياجات (ج.م)</span>
+          <input type="number" min="0" step="500" [(ngModel)]="h.ausValue" />
+        </label>
+      </div>
+
+      <!-- i1 -->
+      <div class="step-body" *ngIf="step === 'i1'">
+        <h2>6. طبعك مع تذبذب السوق (1/2)</h2>
+        <div class="q-stack">
+          <div class="q-block">
+            <label>لو فلوسك نزلت من 100 لـ 80 في شهر، هتعمل إيه؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q1 === '0'" (click)="inv.q1 = '0'">أبيع وأطلع</button>
+              <button type="button" [class.active]="inv.q1 === '5'" (click)="inv.q1 = '5'">أستنى لحد ما ترجع</button>
+              <button type="button" [class.active]="inv.q1 === '10'" (click)="inv.q1 = '10'">أشتري أكتر</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>الأقرب لطبعك الاستثماري:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q2 === '0'" (click)="inv.q2 = '0'">مكسب هادي وثابت</button>
+              <button type="button" [class.active]="inv.q2 === '5'" (click)="inv.q2 = '5'">مكسب أعلى بتذبذب بسيط</button>
+              <button type="button" [class.active]="inv.q2 === '10'" (click)="inv.q2 = '10'">مكسب كبير حتى مع تقلب حاد</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>لما استثمارك يتذبذب صعوداً وهبوطاً:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q3 === '0'" (click)="inv.q3 = '0'">بقلق وأتابعه كل يوم</button>
+              <button type="button" [class.active]="inv.q3 === '5'" (click)="inv.q3 = '5'">بقلق شوية وبعدين أنسى</button>
+              <button type="button" [class.active]="inv.q3 === '10'" (click)="inv.q3 = '10'">عادي مبتأثرش</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>استثمارك خسر 10% والكل بيبيع:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q4 === '0'" (click)="inv.q4 = '0'">أبيع معاهم</button>
+              <button type="button" [class.active]="inv.q4 === '5'" (click)="inv.q4 = '5'">أستنى وأتابع</button>
+              <button type="button" [class.active]="inv.q4 === '10'" (click)="inv.q4 = '10'">أستغل الهبوط وأشتري</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- i2 -->
+      <div class="step-body" *ngIf="step === 'i2'">
+        <h2>7. طبعك وخبرتك في البورصة (2/2)</h2>
+        <div class="q-stack">
+          <div class="q-block">
+            <label>أهم أولوية عندك:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q5 === '0'" (click)="inv.q5 = '0'">ما أخسرش حتى لو المكسب قليل</button>
+              <button type="button" [class.active]="inv.q5 === '5'" (click)="inv.q5 = '5'">توازن بين الأمان والمكسب</button>
+              <button type="button" [class.active]="inv.q5 === '10'" (click)="inv.q5 = '10'">أكبر نمو حتى مع خسارة مؤقتة</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>خبرتك العملية مع الاستثمار:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q6 === '0'" (click)="inv.q6 = '0'">عمري ما استثمرت</button>
+              <button type="button" [class.active]="inv.q6 === '5'" (click)="inv.q6 = '5'">جربت شوية</button>
+              <button type="button" [class.active]="inv.q6 === '10'" (click)="inv.q6 = '10'">عندي خبرة وعدّيت بهبوط</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>هدفك الأساسي من الاستثمار:</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q7 === '0'" (click)="inv.q7 = '0'">أحافظ على الفلوس</button>
+              <button type="button" [class.active]="inv.q7 === '5'" (click)="inv.q7 = '5'">أنمّيها بحذر</button>
+              <button type="button" [class.active]="inv.q7 === '10'" (click)="inv.q7 = '10'">أكبّرها بأقصى سرعة</button>
+            </div>
+          </div>
+          <div class="q-block highlight-q">
+            <label>هل عندك خبرة في البورصة ووقت تتابع السوق بنفسك؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.experienceMode === 'hands_off'" (click)="inv.experienceMode = 'hands_off'">
+                لأ — معنديش خبرة أو وقت (رشّح لي أفضل الصناديق جاهزة)
+              </button>
+              <button type="button" [class.active]="inv.experienceMode === 'self_directed'" (click)="inv.experienceMode = 'self_directed'">
+                أيوة — عندي خبرة ووقت أتابع السوق (اديني نسب الفئات بس)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- i3 -->
+      <div class="step-body" *ngIf="step === 'i3'">
+        <h2>8. الأفق الزمني للاستثمار</h2>
+        <div class="q-stack">
+          <div class="q-block">
+            <label>هل هتحتاج الفلوس دي قريب؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q8 === 'yes'" (click)="inv.q8 = 'yes'">أيوه أكيد</button>
+              <button type="button" [class.active]="inv.q8 === 'maybe'" (click)="inv.q8 = 'maybe'">ممكن</button>
+              <button type="button" [class.active]="inv.q8 === 'no'" (click)="inv.q8 = 'no'">لأ</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>ناوي تسيب الاستثمار كام سنة؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q9 === 'under_3'" (click)="inv.q9 = 'under_3'">أقل من 3 سنوات</button>
+              <button type="button" [class.active]="inv.q9 === '3_to_5'" (click)="inv.q9 = '3_to_5'">من 3 لـ 5 سنوات</button>
+              <button type="button" [class.active]="inv.q9 === '6_to_10'" (click)="inv.q9 = '6_to_10'">من 6 لـ 10 سنوات</button>
+              <button type="button" [class.active]="inv.q9 === 'over_10'" (click)="inv.q9 = 'over_10'">أكثر من 10 سنوات</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- i4 -->
+      <div class="step-body" *ngIf="step === 'i4'">
+        <h2>9. التحوط من الغلا والالتزام الشرعي</h2>
+        <div class="q-stack">
+          <div class="q-block">
+            <label>قلقك من ارتفاع الأسعار وضعف القوة الشرائية (الدهب)؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q10 === 'not'" (click)="inv.q10 = 'not'">مش قلقان</button>
+              <button type="button" [class.active]="inv.q10 === 'somewhat'" (click)="inv.q10 = 'somewhat'">قلقان شوية</button>
+              <button type="button" [class.active]="inv.q10 === 'very'" (click)="inv.q10 = 'very'">قلقان جداً</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label>هل تشترط أن تكون استثماراتك متوافقة مع الشريعة (حلال)؟</label>
+            <div class="pill-group">
+              <button type="button" [class.active]="inv.q11 === 'yes'" (click)="inv.q11 = 'yes'">أيوه — حلال فقط</button>
+              <button type="button" [class.active]="inv.q11 === 'no'" (click)="inv.q11 = 'no'">مش فارق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- p -->
+      <div class="step-body" *ngIf="step === 'p'">
+        <h2>10. ناوي تدخل قسط شهري جديد؟ (اختياري)</h2>
+        <label class="field" style="max-width: 360px;">
+          <span>اكتب قيمة القسط الشهري الجديد (أو سيبه فاضي)</span>
+          <input type="number" min="0" step="250" [(ngModel)]="newInst" placeholder="مثلاً 2500" />
+        </label>
+      </div>
+
+      <div class="step-error" *ngIf="stepError">{{ stepError }}</div>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-outline" [disabled]="step === 'h1'" (click)="prevStep()">
+          <lucide-icon [img]="ArrowRightIcon" size="16"></lucide-icon>
+          <span>السابق</span>
+        </button>
+        <div class="nav-right">
+          <button type="button" class="btn-ghost" (click)="jumpToDashboard()">عرض النتائج فوراً</button>
+          <button type="button" class="btn btn-primary" (click)="nextStep()">
+            <span>{{ step === 'p' ? 'اعرض خطتي الكاملة' : 'التالي' }}</span>
+            <lucide-icon [img]="ArrowLeftIcon" size="16"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DASHBOARD RESULTS ==================== -->
+    <div class="dash-wrap" *ngIf="step === 'dash'">
+      <!-- Top Action Bar -->
+      <div class="dash-topbar">
+        <div class="exp-toggle">
+          <span>مستوى خبرتك ووقتك في البورصة:</span>
+          <div class="pill-group compact">
+            <button type="button" [class.active]="inv.experienceMode === 'hands_off'" (click)="setExperienceMode('hands_off')">
+              معنديش خبرة/وقت (رشّح لي صناديق)
+            </button>
+            <button type="button" [class.active]="inv.experienceMode === 'self_directed'" (click)="setExperienceMode('self_directed')">
+              فاهم في البورصة (الفئات فقط)
+            </button>
+          </div>
+        </div>
+
+        <div class="dash-actions">
+          <button type="button" class="btn btn-outline btn-sm" (click)="resetWizard()">عدّل إجاباتي</button>
+          <button type="button" class="btn btn-primary btn-sm" (click)="saveProfileExplicit()">
+            <lucide-icon [img]="CheckIcon" size="15"></lucide-icon>
+            <span>احفظ خطتي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="saved-banner" *ngIf="savedNotice">تم حفظ خطتك المالية على جهازك وستظهر تلقائياً في الصفحة الرئيسية.</div>
+
+      <!-- TOP 3 KPI SUMMARY -->
+      <div class="kpi-trio">
+        <div class="kpi-tile">
+          <span>التحويش الشهري المتاح</span>
+          <strong class="tabular-nums">{{ healthResult.S_prime | number:'1.0-0' }} ج.م</strong>
+          <small>{{ healthResult.S_prime_rate | number:'1.1-1' }}% من دخلك</small>
+        </div>
+        <div class="kpi-tile">
+          <span>هدف صندوق الطوارئ</span>
+          <strong class="tabular-nums">{{ healthResult.T | number:'1.0-0' }} ج.م</strong>
+          <small>{{ healthResult.mm }} شهور احتياجات · مكتمل {{ (healthResult.c * 100) | number:'1.0-0' }}%</small>
+        </div>
+        <div class="kpi-tile">
+          <span>العائد السنوي التوضيحي</span>
+          <strong class="tabular-nums" *ngIf="!invResult.skipped">{{ invResult.expectedReturnNominal | number:'1.1-1' }}%</strong>
+          <strong *ngIf="invResult.skipped">—</strong>
+          <small *ngIf="!invResult.skipped">{{ invResult.expectedReturnReal | number:'1.1-1' }}% حقيقي فوق التضخم</small>
+        </div>
+      </div>
+
+      <!-- PROMINENT ALLOCATION NUMBER-LINE (Only when investment is active) -->
+      <section class="number-line-card" *ngIf="!invResult.skipped && invResult.percentages && invResult.amounts">
+        <div class="nl-head">
+          <div>
+            <span class="nl-tag">
+              <lucide-icon [img]="SparklesIcon" size="14"></lucide-icon>
+              شخصيتك: {{ typeArMap[invResult.investorType || 'Balanced'] }} · {{ invResult.selectedMethod?.name }}
+            </span>
+            <h2>شريط توزيع القيمة الكلية للاستثمار الشهري</h2>
+          </div>
+          <div class="nl-total">
+            <span>إجمالي الاستثمار الشهري</span>
+            <strong class="tabular-nums">{{ invResult.amountsBase | number:'1.0-0' }} ج.م</strong>
+          </div>
+        </div>
+
+        <div class="nl-scale" aria-label="شريط توزيع الاستثمار">
+          <div class="nl-seg seg-fi" *ngIf="invResult.percentages.fi > 0" [style.width.%]="invResult.percentages.fi" title="دخل ثابت ونقدي">
+            <span *ngIf="invResult.percentages.fi >= 12">{{ invResult.percentages.fi | number:'1.0-0' }}%</span>
+          </div>
+          <div class="nl-seg seg-core" *ngIf="invResult.percentages.core > 0" [style.width.%]="invResult.percentages.core" title="مؤشرات وأسهم">
+            <span *ngIf="invResult.percentages.core >= 12">{{ invResult.percentages.core | number:'1.0-0' }}%</span>
+          </div>
+          <div class="nl-seg seg-sat" *ngIf="invResult.percentages.sat > 0" [style.width.%]="invResult.percentages.sat" title="قطاعات ونمو">
+            <span *ngIf="invResult.percentages.sat >= 10">{{ invResult.percentages.sat | number:'1.0-0' }}%</span>
+          </div>
+          <div class="nl-seg seg-gold" *ngIf="invResult.percentages.gold > 0" [style.width.%]="invResult.percentages.gold" title="ذهب">
+            <span *ngIf="invResult.percentages.gold >= 8">{{ invResult.percentages.gold | number:'1.0-0' }}%</span>
+          </div>
+        </div>
+
+        <div class="nl-ticks">
+          <div class="nl-tick" *ngIf="invResult.percentages.fi > 0">
+            <i class="dot seg-fi"></i>
+            <div>
+              <span>دخل ثابت ونقدي</span>
+              <strong class="tabular-nums">{{ invResult.amounts.fi | number:'1.0-0' }} ج.م ({{ invResult.percentages.fi | number:'1.1-1' }}%)</strong>
+            </div>
+          </div>
+          <div class="nl-tick" *ngIf="invResult.percentages.core > 0">
+            <i class="dot seg-core"></i>
+            <div>
+              <span>مؤشرات وأسهم عامة</span>
+              <strong class="tabular-nums">{{ invResult.amounts.core | number:'1.0-0' }} ج.م ({{ invResult.percentages.core | number:'1.1-1' }}%)</strong>
+            </div>
+          </div>
+          <div class="nl-tick" *ngIf="invResult.percentages.sat > 0">
+            <i class="dot seg-sat"></i>
+            <div>
+              <span>قطاعات ({{ invResult.growthName }})</span>
+              <strong class="tabular-nums">{{ invResult.amounts.sat | number:'1.0-0' }} ج.م ({{ invResult.percentages.sat | number:'1.1-1' }}%)</strong>
+            </div>
+          </div>
+          <div class="nl-tick" *ngIf="invResult.percentages.gold > 0">
+            <i class="dot seg-gold"></i>
+            <div>
+              <span>تحوط بالذهب</span>
+              <strong class="tabular-nums">{{ invResult.amounts.gold | number:'1.0-0' }} ج.م ({{ invResult.percentages.gold | number:'1.1-1' }}%)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="nl-foot" *ngIf="invResult.increaseNote || invResult.wantGold || inv.manualRemoveGold">
+          <span *ngIf="invResult.increaseNote">{{ invResult.increaseNote }}</span>
+          <button type="button" class="btn-ghost" *ngIf="invResult.wantGold || inv.manualRemoveGold" (click)="toggleGoldOverride()">
+            {{ inv.manualRemoveGold ? 'إرجاع حصة الذهب' : 'استبعاد الذهب من التوزيع' }}
+          </button>
+        </div>
+      </section>
+
+      <!-- GUIDED RECOMMENDATIONS: HANDS_OFF -> BEST FUNDS PER CATEGORY -->
+      <section class="reco-section" *ngIf="!invResult.skipped && inv.experienceMode === 'hands_off'">
+        <div class="reco-head">
+          <div>
+            <h2>ترشيح ميزان لأفضل الصناديق في كل فئة</h2>
+            <p>بما إنك فضّلت عدم متابعة البورصة يومياً، اختارنا لك أعلى صندوق تقييماً وعائداً في كل فئة من قاعدة بيانات ميزان.</p>
+          </div>
+          <a routerLink="/funds" class="btn btn-outline btn-sm">تصفح كل الصناديق</a>
+        </div>
+
+        <div class="reco-loading" *ngIf="loadingFunds">جاري مطابقة أفضل الصناديق من قاعدة البيانات...</div>
+
+        <div class="reco-grid" *ngIf="!loadingFunds">
+          <div class="reco-card" *ngFor="let m of fundMatches">
+            <div class="reco-card-top">
+              <span class="reco-cat">{{ m.categoryLabel }}</span>
+              <strong class="reco-amt tabular-nums">{{ m.amount | number:'1.0-0' }} ج.م / شهر ({{ m.pct }}%)</strong>
+            </div>
+
+            <ng-container *ngIf="m.fund; else noFundTemplate">
+              <h3>{{ m.fund.displayName || m.fund.nameAr }}</h3>
+              <p class="reco-mgr">{{ m.fund.assetManagerName }} · {{ m.fund.typeNameAr }}</p>
+              <div class="reco-stats">
+                <span *ngIf="m.fund.return1Y !== null" class="tabular-nums">عائد سنة: <b>{{ m.fund.return1Y | number:'1.1-1' }}%</b></span>
+                <span *ngIf="m.fund.isIslamic" class="islamic-pill">متوافق شرعياً</span>
+              </div>
+              <p class="reco-reason">{{ m.reasonAr }}</p>
+              <div class="reco-links">
+                <a [routerLink]="['/funds', m.fund.slug]" class="btn btn-primary btn-sm">
+                  تفاصيل الصندوق
+                  <lucide-icon [img]="ArrowLeftIcon" size="14"></lucide-icon>
+                </a>
+                <a routerLink="/funds" [queryParams]="m.filterQueryParams" class="btn btn-outline btn-sm">قارن الفئة</a>
+              </div>
+            </ng-container>
+
+            <ng-template #noFundTemplate>
+              <p class="reco-reason">{{ m.reasonAr }}</p>
+              <a routerLink="/funds" [queryParams]="m.filterQueryParams" class="btn btn-outline btn-sm">استكشف الفئة</a>
+            </ng-template>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELF-DIRECTED: CATEGORY ALLOCATIONS ONLY (NEVER RECOMMENDS INDIVIDUAL STOCKS) -->
+      <section class="reco-section self-directed-box" *ngIf="!invResult.skipped && inv.experienceMode === 'self_directed'">
+        <div class="reco-head">
+          <div>
+            <h2>خطة الفئات للمستثمر المتابع للسوق</h2>
+            <p>أنت تتابع السوق بنفسك؛ لذلك نعرض لك نسب الفئات المستهدفة ومبالغها فقط دون ترشيح أسهم فردية.</p>
+          </div>
+        </div>
+        <div class="self-links">
+          <a routerLink="/funds" class="btn btn-primary btn-sm">مقارنة الصناديق</a>
+          <a routerLink="/indices" class="btn btn-outline btn-sm">المؤشرات والقطاعات</a>
+          <a routerLink="/stocks" class="btn btn-outline btn-sm">شاشة الأسهم والقيمة العادلة</a>
+          <a routerLink="/shariah-standards" class="btn btn-outline btn-sm">المعايير الشرعية</a>
+          <a routerLink="/portfolio" class="btn btn-outline btn-sm">تكوين محفظتي</a>
+        </div>
+      </section>
+
+      <!-- DETAILED HEALTH & WEALTH CARDS -->
+      <div class="dash-cards-grid">
+        <!-- Budget -->
+        <article class="dash-card">
+          <h3>ميزانيتك الشهرية (50 / 30 / 20)</h3>
+          <div class="kv-row">
+            <span>الاحتياجات والأقساط</span>
+            <strong class="tabular-nums">{{ healthResult.N_prime | number:'1.0-0' }} ج.م ({{ (healthResult.Y ? healthResult.N_prime / healthResult.Y * 100 : 0) | number:'1.1-1' }}%)</strong>
+          </div>
+          <div class="kv-row">
+            <span>الرغبات</span>
+            <strong class="tabular-nums">{{ healthResult.W | number:'1.0-0' }} ج.م ({{ (healthResult.Y ? healthResult.W / healthResult.Y * 100 : 0) | number:'1.1-1' }}%)</strong>
+          </div>
+          <div class="kv-row">
+            <span>نسبة الأقساط للدخل (DTI)</span>
+            <strong class="tabular-nums" [style.color]="healthResult.dtiLevel.color">{{ healthResult.dti | number:'1.1-1' }}% — {{ healthResult.dtiLevel.label }}</strong>
+          </div>
+          <div class="note-box" *ngIf="healthResult.austerityNote">{{ healthResult.austerityNote }}</div>
+          <div class="note-box warn" *ngIf="healthResult.variableIncomeWarning">{{ healthResult.variableIncomeWarning.text }}</div>
+        </article>
+
+        <!-- Inflation Simulation -->
+        <article class="dash-card" *ngIf="!invResult.skipped && invResult.longTermSim">
+          <h3>الحماية من الغلا ({{ invResult.longTermSim.years }} سنوات)</h3>
+          <div class="kv-row">
+            <span>إجمالي المدفوعات التراكمية</span>
+            <strong class="tabular-nums">{{ invResult.longTermSim.totalDeposited | number:'1.0-0' }} ج.م</strong>
+          </div>
+          <div class="kv-row">
+            <span>القيمة الاسمية المتوقعة</span>
+            <strong class="tabular-nums pos">{{ invResult.longTermSim.futureValueNominal | number:'1.0-0' }} ج.م</strong>
+          </div>
+          <div class="kv-row">
+            <span>القوة الشرائية الحقيقية للاستثمار</span>
+            <strong class="tabular-nums pos">{{ invResult.longTermSim.futureValueReal | number:'1.0-0' }} ج.م</strong>
+          </div>
+          <div class="kv-row">
+            <span>لو احتفظت بها كاش (القوة الشرائية)</span>
+            <strong class="tabular-nums neg">{{ invResult.longTermSim.cashPurchasingPower | number:'1.0-0' }} ج.م</strong>
+          </div>
+        </article>
+
+        <!-- Emergency Phases OR Deficit Plan -->
+        <article class="dash-card full-span" *ngIf="healthResult.simulation">
+          <h3>خطة بناء الطوارئ والانتقال للاستثمار ({{ healthResult.simulation.totalMonthsToComplete }} شهر للاكتمال)</h3>
+          <div class="phases-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المرحلة</th>
+                  <th>الشهور</th>
+                  <th>للطوارئ شهرياً</th>
+                  <th>للاستثمار شهرياً</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let ph of healthResult.simulation.phases">
+                  <td>{{ ph.name }}</td>
+                  <td class="tabular-nums">{{ ph.months }}</td>
+                  <td class="tabular-nums">{{ ph.emAmount | number:'1.0-0' }} ج.م</td>
+                  <td class="tabular-nums">{{ ph.invAmount | number:'1.0-0' }} ج.م</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="dash-card full-span" *ngIf="healthResult.deficitPlan">
+          <h3>خطة وقف العجز الشهري ({{ healthResult.deficitPlan.deficitAmount | number:'1.0-0' }} ج.م)</h3>
+          <p>المصاريف تفوق الدخل حالياً. خفّض الرغبات لتصل لفائض شهري يبني شهر أمان أولاً:</p>
+          <div class="kv-row">
+            <span>الخيار أ: توفير 500 ج.م شهرياً</span>
+            <strong class="tabular-nums">الرغبات الجديدة {{ healthResult.deficitPlan.optA.newWants | number:'1.0-0' }} ج.م</strong>
+          </div>
+          <div class="kv-row" *ngIf="healthResult.deficitPlan.optB.possible">
+            <span>الخيار ب: توفير 10% من الدخل</span>
+            <strong class="tabular-nums">الرغبات الجديدة {{ healthResult.deficitPlan.optB.newWants | number:'1.0-0' }} ج.م</strong>
+          </div>
+        </article>
+
+        <!-- Debt Plan & New Installment -->
+        <article class="dash-card" *ngIf="healthResult.debtPlan">
+          <h3>خطة التعامل مع الدين ({{ healthResult.debtPlan.debtRate }}%)</h3>
+          <p class="note-box">{{ healthResult.debtPlan.decisionText }}</p>
+          <div class="kv-row">
+            <span>السداد بالقسط العادي</span>
+            <strong class="tabular-nums">{{ healthResult.debtPlan.normalMonths ?? healthResult.debtPlan.normalStatus }} شهر</strong>
+          </div>
+          <div class="kv-row">
+            <span>السداد مع الزيادة المقترحة</span>
+            <strong class="tabular-nums">{{ healthResult.debtPlan.fastMonths ?? healthResult.debtPlan.fastStatus }} شهر</strong>
+          </div>
+        </article>
+
+        <article class="dash-card" *ngIf="newInstallmentImpact">
+          <h3>أثر القسط الجديد ({{ newInstallmentImpact.installment | number:'1.0-0' }} ج.م)</h3>
+          <div class="kv-row">
+            <span>التحويش الجديد</span>
+            <strong class="tabular-nums">{{ newInstallmentImpact.isPossible ? (newInstallmentImpact.newS | number:'1.0-0') + ' ج.م' : 'غير ممكن مع دخلك' }}</strong>
+          </div>
+          <div class="kv-row">
+            <span>نسبة الأقساط للدخل الجديدة</span>
+            <strong class="tabular-nums">{{ newInstallmentImpact.newDti | number:'1.1-1' }}%</strong>
+          </div>
+        </article>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ==================== MODE 2: FINANCING ==================== -->
+  <div class="companion-grid" *ngIf="mode === 'financing'">
+    <div class="dash-card">
+      <h2>حاسبة كاش ولا تقسيط ولا مرابحة</h2>
+      <div class="form-grid">
+        <label class="field"><span>سعر السلعة/الأصل (ج.م)</span><input type="number" [(ngModel)]="assetPrice" /></label>
+        <label class="field"><span>المقدم (%)</span><input type="number" [(ngModel)]="downPaymentPct" /></label>
+        <label class="field"><span>عدد الشهور</span><input type="number" [(ngModel)]="months" /></label>
+        <label class="field"><span>معدل الفائدة / الربح السنوي (%)</span><input type="number" [(ngModel)]="annualRatePct" /></label>
+        <label class="field"><span>عائد استثمار الكاش البديل (%)</span><input type="number" [(ngModel)]="altReturnPct" /></label>
+        <label class="toggle-row"><input type="checkbox" [(ngModel)]="shariahOnly" /><span>الالتزام الشرعي أولوية (مرابحة بسلعة محددة)</span></label>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="verdict-box" [class.good]="netInstallmentAdvantage > 0" [class.warn]="netInstallmentAdvantage <= 0">
+        <h3>{{ netInstallmentAdvantage > 0 ? (shariahOnly ? 'المرابحة أو التقسيط المباشر أنسب' : 'التقسيط أنسب رقمياً') : 'الدفع كاش أوفر مالياً' }}</h3>
+        <p>{{ shariahOnly ? 'تأكد من أن التمويل بيع مرابحة لسلعة محددة بهامش ربح معلوم وليس قرضاً نقدياً بفائدة.' : 'مقارنة صافية بعد احتساب تكلفة الفرصة البديلة للسيولة.' }}</p>
+      </div>
+      <div class="kv-row"><span>القسط الشهري التقديري</span><strong class="tabular-nums">{{ monthlyInstallment | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>تكلفة التمويل الإجمالية</span><strong class="tabular-nums">{{ totalFinancingCost | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>عائد الفرصة البديلة التقريبي</span><strong class="tabular-nums">{{ opportunityGainOnCash | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>صافي الفرق لصالح التقسيط</span><strong class="tabular-nums" [class.pos]="netInstallmentAdvantage >= 0" [class.neg]="netInstallmentAdvantage < 0">{{ netInstallmentAdvantage | number:'1.0-0' }} ج.م</strong></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODE 3: REAL ESTATE ==================== -->
+  <div class="companion-grid" *ngIf="mode === 'realestate'">
+    <div class="dash-card">
+      <h2>أشتري شقة ولا أفضل في الإيجار؟</h2>
+      <div class="form-grid">
+        <label class="field"><span>سعر العقار (ج.م)</span><input type="number" [(ngModel)]="propertyPrice" /></label>
+        <label class="field"><span>الإيجار الشهري (ج.م)</span><input type="number" [(ngModel)]="monthlyRent" /></label>
+        <label class="field"><span>زيادة الإيجار السنوية (%)</span><input type="number" [(ngModel)]="rentGrowthPct" /></label>
+        <label class="field"><span>المقدم (%)</span><input type="number" [(ngModel)]="propDownPct" /></label>
+        <label class="field"><span>سنوات المقارنة والتقسيط</span><input type="number" [(ngModel)]="propYears" /></label>
+        <label class="field"><span>تكلفة التمويل السنوية (%)</span><input type="number" [(ngModel)]="propRatePct" /></label>
+        <label class="field"><span>نمو سعر العقار سنوياً (%)</span><input type="number" [(ngModel)]="propAppreciationPct" /></label>
+        <label class="field"><span>عائد استثمار الفارق (%)</span><input type="number" [(ngModel)]="investReturnPct" /></label>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="verdict-box good">
+        <h3>{{ futurePropertyValue >= rentInvestedPortfolioValue ? 'الشراء يتفوق في نهاية المدة' : 'الإيجار + استثمار الفارق يتفوق رقمياً' }}</h3>
+        <p>مقارنة تراكمية خلال {{ propYears }} سنوات بين قيمة العقار المستقبلية ومحفظة استثمار المقدم وفارق القسط.</p>
+      </div>
+      <div class="kv-row"><span>المقدم المطلوب</span><strong class="tabular-nums">{{ propDownAmount | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>القسط الشهري التقديري</span><strong class="tabular-nums">{{ propMonthlyInstallment | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>إجمالي الإيجار المدفوع</span><strong class="tabular-nums">{{ totalCumulativeRent | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>قيمة العقار المتوقعة مستقبلاً</span><strong class="tabular-nums pos">{{ futurePropertyValue | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>محفظتك لو أجّرت واستثمرت</span><strong class="tabular-nums">{{ rentInvestedPortfolioValue | number:'1.0-0' }} ج.م</strong></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODE 4: INFLATION ==================== -->
+  <div class="companion-grid" *ngIf="mode === 'inflation'">
+    <div class="dash-card">
+      <h2>حاسبة الغلا وتآكل القوة الشرائية</h2>
+      <div class="form-grid">
+        <label class="field"><span>المبلغ الحالي (ج.م)</span><input type="number" [(ngModel)]="infAmount" /></label>
+        <label class="field"><span>عدد السنوات</span><input type="number" [(ngModel)]="infYears" /></label>
+        <label class="field"><span>معدل التضخم السنوي (%)</span><input type="number" step="0.5" [(ngModel)]="infRatePct" /></label>
+        <label class="field"><span>عائد الاستثمار السنوي (%)</span><input type="number" step="0.5" [(ngModel)]="infAltReturnPct" /></label>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="verdict-box warn">
+        <h3>الكاش الثابت يفقد قيمته مع التضخم</h3>
+        <p>القوة الشرائية الحقيقية لمبلغ {{ infAmount | number:'1.0-0' }} ج.م بعد {{ infYears }} سنوات عند تضخم {{ infRatePct }}%.</p>
+      </div>
+      <div class="kv-row"><span>القوة الشرائية لو سبتهم كاش</span><strong class="tabular-nums neg">{{ cashRealValueAfterInflation | number:'1.0-0' }} ج.م</strong></div>
+      <div class="kv-row"><span>القوة الشرائية لو استثمرتهم</span><strong class="tabular-nums pos">{{ investedRealValueAfterInflation | number:'1.0-0' }} ج.م</strong></div>
+    </div>
+  </div>
+</section>

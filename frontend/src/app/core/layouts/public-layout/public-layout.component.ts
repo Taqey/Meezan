@@ -11,13 +11,11 @@ import { MzThemeToggleComponent } from '../../../shared/components/mz-theme-togg
 import {
   LucideAngularModule,
   Menu,
-  X
+  X,
+  ChevronDown,
+  ArrowLeft
 } from 'lucide-angular';
 
-/**
- * Public site shell: header + drawer + footer + navigation.
- * Wraps all public pages (home, decisions, stocks, funds, indices, portfolio, shariah).
- */
 @Component({
   selector: 'app-public-layout',
   standalone: true,
@@ -37,15 +35,17 @@ import {
 export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   readonly MenuIcon = Menu;
   readonly XIcon = X;
+  readonly ChevronDownIcon = ChevronDown;
+  readonly ArrowLeftIcon = ArrowLeft;
 
   isMenuOpen = false;
   isDrawerOpen = false;
+  isMoreOpen = false;
 
-  readonly headerHeight = 68;
+  readonly headerHeight = 70;
 
   private routerSub: Subscription | null = null;
   private resizeHandler: (() => void) | null = null;
-  private remeasureTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollResetTimer: ReturnType<typeof setTimeout> | null = null;
   private lastNavTrigger: string | null = null;
   private lastNavPathname: string | null = typeof window !== 'undefined' ? (window.location.hash ? window.location.hash.slice(1).split('?')[0] : window.location.pathname) : null;
@@ -72,6 +72,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
         this.onNavigationStart(e.navigationTrigger ?? '', e.url);
       }
       if (e instanceof NavigationEnd) {
+        this.isMoreOpen = false;
         const newPathname = e.urlAfterRedirects.split('?')[0].split('#')[0];
         const pathnameChanged = newPathname !== this.lastNavPathname;
         const previousPathname = this.lastNavPathname;
@@ -81,20 +82,14 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
           if (this.scrollResetTimer !== null) clearTimeout(this.scrollResetTimer);
           this.performScrollReset(previousPathname, newPathname);
         }
-        this.scheduleIndicatorUpdate();
       }
     });
     this.resizeHandler = () => {
-      if (window.innerWidth > 1100 && this.isDrawerOpen) {
+      if (window.innerWidth > 1040 && this.isDrawerOpen) {
         this.closeDrawer();
       }
-      this.scheduleIndicatorUpdate();
     };
     window.addEventListener('resize', this.resizeHandler);
-    this.scheduleIndicatorUpdate();
-    if (typeof document !== 'undefined' && document.fonts) {
-      document.fonts.ready.then(() => this.scheduleIndicatorUpdate()).catch(() => {});
-    }
   }
 
   ngOnDestroy(): void {
@@ -104,14 +99,18 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
       window.removeEventListener('resize', this.resizeHandler);
       this.resizeHandler = null;
     }
-    if (this.remeasureTimer !== null) {
-      clearTimeout(this.remeasureTimer);
-      this.remeasureTimer = null;
-    }
     if (this.scrollResetTimer !== null) {
       clearTimeout(this.scrollResetTimer);
       this.scrollResetTimer = null;
     }
+  }
+
+  toggleMore(): void {
+    this.isMoreOpen = !this.isMoreOpen;
+  }
+
+  closeMore(): void {
+    this.isMoreOpen = false;
   }
 
   toggleMenu(): void {
@@ -199,32 +198,5 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
         requestAnimationFrame(resetScroll);
       });
     }
-  }
-
-  private scheduleIndicatorUpdate(): void {
-    if (this.remeasureTimer !== null) clearTimeout(this.remeasureTimer);
-    this.remeasureTimer = setTimeout(() => this.updateIndicator(), 0);
-  }
-
-  private updateIndicator(): void {
-    const root = this.host.nativeElement;
-    const bar = root.querySelector<HTMLElement>('.nav-indicator');
-    const nav = root.querySelector<HTMLElement>('.nav-links');
-    const active = root.querySelector<HTMLElement>('.nav-links a.active');
-    if (!bar || !nav || !active) {
-      bar?.classList.remove('on');
-      return;
-    }
-    const navRect = nav.getBoundingClientRect();
-    const linkRect = active.getBoundingClientRect();
-    if (linkRect.width <= 0) {
-      bar.classList.remove('on');
-      return;
-    }
-    const x = linkRect.left - navRect.left;
-    const y = linkRect.bottom - navRect.top - 2;
-    bar.style.transform = `translate(${x}px, ${y}px)`;
-    bar.style.width = `${linkRect.width}px`;
-    bar.classList.add('on');
   }
 }

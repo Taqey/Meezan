@@ -20,14 +20,13 @@ describe('HomeComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the economic assistant headline and decision/market links', () => {
+  it('should render the redesigned economic assistant headline and guided links', () => {
     const el: HTMLElement = fixture.nativeElement;
     const h1 = el.querySelector('h1');
-    expect(h1?.textContent).toContain('قرار مالي');
+    expect(h1?.textContent).toContain('قرارك المالي');
     const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(links.some((l) => l?.startsWith('/decisions'))).toBeTrue();
-    expect(links).toContain('/stocks');
+    expect(links.some((l) => l?.startsWith('/assistant'))).toBeTrue();
     expect(links).toContain('/funds');
-    expect(links).toContain('/shariah-standards');
+    expect(links).toContain('/stocks');
   });
 });

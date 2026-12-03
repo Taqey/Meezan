@@ -5,22 +5,35 @@
     </a>
 
     <nav class="nav-links" [class.is-open]="isMenuOpen" aria-label="التنقل الرئيسي">
-      <a routerLink="/decisions" routerLinkActive="active" (click)="closeMenu()">قراراتك المالية</a>
-      <a routerLink="/stocks" routerLinkActive="active" (click)="closeMenu()">الأسهم</a>
+      <a routerLink="/assistant" routerLinkActive="active" (click)="closeMenu()">المساعد الاقتصادي</a>
       <a routerLink="/funds" routerLinkActive="active" (click)="closeMenu()">الصناديق</a>
+      <a routerLink="/stocks" routerLinkActive="active" (click)="closeMenu()">الأسهم</a>
       <a routerLink="/indices" routerLinkActive="active" (click)="closeMenu()">المؤشرات</a>
-      <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">المحفظة</a>
-      <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeMenu()">مُبسّط المحفظة</a>
-      <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeMenu()">الشريعة</a>
-      <a routerLink="/purification" routerLinkActive="active" (click)="closeMenu()">التطهير</a>
-      <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()">
-        المفضلة
-        <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
-      </a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" (click)="toggleMore()" [attr.aria-expanded]="isMoreOpen">
+          <span>المحفظة والشرعية</span>
+          <lucide-icon [img]="ChevronDownIcon" size="15"></lucide-icon>
+        </button>
+        <div class="nav-drop-menu" *ngIf="isMoreOpen">
+          <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMore()">المحفظة الاستثمارية</a>
+          <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeMore()">مُبسّط المحفظة</a>
+          <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeMore()">المعايير الشرعية</a>
+          <a routerLink="/purification" routerLinkActive="active" (click)="closeMore()">حاسبة التطهير</a>
+          <a routerLink="/favorites" routerLinkActive="active" (click)="closeMore()">
+            المفضلة
+            <span *ngIf="favCount > 0" class="nav-count">{{ favCount }}</span>
+          </a>
+        </div>
+      </div>
     </nav>
 
     <div class="header-actions">
       <app-mz-theme-toggle></app-mz-theme-toggle>
+      <a routerLink="/assistant" class="header-cta">
+        <span>ابدأ رحلتك</span>
+        <lucide-icon [img]="ArrowLeftIcon" size="15"></lucide-icon>
+      </a>
       <button class="menu-button" (click)="toggleDrawer()" aria-label="فتح القائمة" [attr.aria-expanded]="isDrawerOpen">
         <lucide-icon [img]="isDrawerOpen ? XIcon : MenuIcon" size="20"></lucide-icon>
       </button>
@@ -38,10 +51,16 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="القائمة الجانبية">
-    <a routerLink="/decisions" routerLinkActive="active" (click)="closeDrawer()">قراراتك المالية</a>
-    <a routerLink="/stocks" routerLinkActive="active" (click)="closeDrawer()">الأسهم</a>
-    <a routerLink="/funds" routerLinkActive="active" (click)="closeDrawer()">الصناديق</a>
-    <a routerLink="/indices" routerLinkActive="active" (click)="closeDrawer()">المؤشرات</a>
+    <div class="drawer-group-label">المساعد والقرارات</div>
+    <a routerLink="/assistant" routerLinkActive="active" (click)="closeDrawer()">المساعد الاقتصادي (الرحلة الكاملة)</a>
+    <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }" (click)="closeDrawer()">كاش ولا تقسيط ولا مرابحة؟</a>
+    <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }" (click)="closeDrawer()">شراء شقة ولا إيجار؟</a>
+    <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }" (click)="closeDrawer()">حاسبة الغلا والتضخم</a>
+
+    <div class="drawer-group-label">الأسواق والمحفظة والشرعية</div>
+    <a routerLink="/funds" routerLinkActive="active" (click)="closeDrawer()">الصناديق الاستثمارية</a>
+    <a routerLink="/stocks" routerLinkActive="active" (click)="closeDrawer()">الأسهم والقيمة العادلة</a>
+    <a routerLink="/indices" routerLinkActive="active" (click)="closeDrawer()">المؤشرات والقطاعات</a>
     <a routerLink="/portfolio" routerLinkActive="active" (click)="closeDrawer()">المحفظة الاستثمارية</a>
     <a routerLink="/portfolio-simplifier" routerLinkActive="active" (click)="closeDrawer()">مُبسّط المحفظة</a>
     <a routerLink="/shariah-standards" routerLinkActive="active" (click)="closeDrawer()">المعايير الشرعية</a>
@@ -59,34 +78,35 @@
 
 <app-toast-host></app-toast-host>
 
-<footer>
+<footer class="site-footer">
   <div class="footer-shell">
     <div class="footer-grid">
       <div class="footer-brand">
         <a routerLink="/" aria-label="ميزان — الرئيسية">
-          <app-mz-brand-logo></app-mz-brand-logo>
+          <app-mz-brand-logo [onDark]="true"></app-mz-brand-logo>
         </a>
-        <p>مساعدك الاقتصادي الشخصي لحساب قرارات التمويل والعقار، وبناء شخصيتك المالية، وتحليل الأسهم والصناديق وفق القيمة العادلة والضوابط الشرعية.</p>
+        <p>المساعد الاقتصادي المصري لاتخاذ قراراتك المالية خطوة بخطوة: الميزانية، الطوارئ، التمويل والعقار، وتوجيهك لأفضل الصناديق والأسواق المتوافقة مع أهدافك.</p>
       </div>
 
       <div class="footer-col">
-        <h3>القرارات الاقتصادية</h3>
-        <a routerLink="/decisions" [queryParams]="{ tab: 'financing' }">كاش vs تقسيط vs مرابحة</a>
-        <a routerLink="/decisions" [queryParams]="{ tab: 'realestate' }">إيجار vs شراء عقار</a>
-        <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }">بناء شخصيتك المالية</a>
+        <h3>المساعد الاقتصادي</h3>
+        <a routerLink="/assistant">الرحلة الكاملة (صحتك ← استثمارك)</a>
+        <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }">كاش ولا تقسيط ولا مرابحة</a>
+        <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }">شراء شقة ولا إيجار</a>
+        <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }">حاسبة الغلا والتضخم</a>
       </div>
 
       <div class="footer-col">
         <h3>الأسواق والشرعية</h3>
-        <a routerLink="/stocks">الأسهم والقيمة العادلة</a>
         <a routerLink="/funds">صناديق الاستثمار</a>
+        <a routerLink="/stocks">الأسهم والقيمة العادلة</a>
         <a routerLink="/shariah-standards">المعايير الشرعية</a>
         <a routerLink="/purification">حاسبة التطهير</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>الأدوات والأرقام للتحليل والتوضيح فقط وليست توصية استثمارية أو فتوى ملزمة</span>
+      <span>الأدوات والأرقام تعليمية وتحليلية وليست توصية استثمارية أو فتوى ملزمة</span>
       <span>© 2026 ميزان — المساعد الاقتصادي الشخصي</span>
     </div>
   </div>

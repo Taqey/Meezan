@@ -1,128 +1,175 @@
-<!-- Band 1: Editorial Economic Assistant Hero -->
-<section class="hero landing-hero">
-  <div class="hero-copy">
-    <h1>مساعدك الاقتصادي لكل <span>قرار مالي</span> واستثماري.</h1>
-    <p>
-      من قرارك اليومي بين الكاش والتقسيط والمرابحة أو الإيجار وشراء العقار، إلى بناء شخصيتك المالية، وصولاً لتحليل الأسهم والصناديق وفق القيمة العادلة والضوابط الشرعية.
-    </p>
-    <div class="hero-actions">
-      <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }" class="btn btn-primary">
-        اكتشف شخصيتك المالية
+<!-- Band 1: Full-Width Nile Midnight Hero Canvas -->
+<section class="nile-hero">
+  <div class="nile-hero-inner">
+    <div class="hero-copy">
+      <h1>قرارك المالي في مصر... بحسابات واضحة <span>وميزان واحد.</span></h1>
+      <p>
+        المساعد الاقتصادي الذي يرتب ميزانيتك، يحدد صندوق طوارئك، يحسب لك الكاش أم التقسيط أم المرابحة أو شراء العقار، ثم يوزع استثمارك على شريط رقمي واضح ويرشح لك أفضل الصناديق أو الفئات حسب خبرتك.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/assistant" class="btn btn-gold">
+          ابدأ الرحلة الاقتصادية
+          <lucide-icon [img]="ArrowLeftIcon" size="16"></lucide-icon>
+        </a>
+        <a routerLink="/assistant" [queryParams]="{ preset: 'dash' }" class="btn btn-hero-ghost">
+          شاهد مثالاً عملياً فوراً
+        </a>
+      </div>
+    </div>
+
+    <!-- Saved Profile Banner OR Goal Launcher -->
+    <div class="goal-launcher" aria-label="اختر هدفك الاقتصادي">
+      <div class="saved-strip" *ngIf="savedProfile">
+        <div>
+          <span class="saved-label">خطتك المحفوظة: {{ savedProfile.investorTypeAr }}</span>
+          <strong class="tabular-nums">{{ savedProfile.monthlyInvestAmount | number:'1.0-0' }} ج.م / شهر</strong>
+        </div>
+        <a routerLink="/assistant" [queryParams]="{ preset: 'dash' }" class="strip-btn">عرض الخطة</a>
+      </div>
+
+      <div class="launcher-grid">
+        <a routerLink="/assistant" class="launch-tile primary-tile">
+          <lucide-icon [img]="CompassIcon" size="20"></lucide-icon>
+          <div>
+            <strong>الرحلة الكاملة (صحتك ← استثمارك)</strong>
+            <span>ميزانية 50/30/20 + طوارئ + توزيع واستثمار</span>
+          </div>
+          <lucide-icon [img]="ChevronLeftIcon" size="16" class="tile-arrow"></lucide-icon>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }" class="launch-tile">
+          <lucide-icon [img]="CalculatorIcon" size="20"></lucide-icon>
+          <div>
+            <strong>كاش ولا تقسيط ولا مرابحة؟</strong>
+            <span>مقارنة تكلفة التمويل بالفرصة البديلة</span>
+          </div>
+          <lucide-icon [img]="ChevronLeftIcon" size="16" class="tile-arrow"></lucide-icon>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }" class="launch-tile">
+          <lucide-icon [img]="BuildingIcon" size="20"></lucide-icon>
+          <div>
+            <strong>أشتري شقة ولا أأجّر؟</strong>
+            <span>مقارنة العقار مقابل استثمار الفارق</span>
+          </div>
+          <lucide-icon [img]="ChevronLeftIcon" size="16" class="tile-arrow"></lucide-icon>
+        </a>
+
+        <a routerLink="/funds" class="launch-tile">
+          <lucide-icon [img]="PieChartIcon" size="20"></lucide-icon>
+          <div>
+            <strong>دليل الصناديق والأسهم</strong>
+            <span>{{ totalFundsCount > 0 ? totalFundsCount + ' صندوق · ' : '' }}{{ totalStocksCount > 0 ? totalStocksCount + ' سهم' : 'تغطية شاملة للسوق' }}</span>
+          </div>
+          <lucide-icon [img]="ChevronLeftIcon" size="16" class="tile-arrow"></lucide-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Band 2: How the Guided Flow & Allocation Number-Line Work -->
+<section class="page-band flow-band" appReveal>
+  <div class="band-head">
+    <h2>كيف يوجّهك ميزان من السؤال إلى القرار؟</h2>
+    <p>رحلة واضحة من 3 خطوات تنتهي بشريط توزيع رقمي للقيمة الكلية للاستثمار، وتوصيات مخصصة حسب خبرتك ووقتك.</p>
+  </div>
+
+  <div class="flow-grid">
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="step-num tabular-nums">01</span>
+        <div>
+          <h3>تحليل وضعك المالي الحالي</h3>
+          <p>حساب نسبة الادخار، خطة الطوارئ بالشهور، حد الأقساط الآمن للبنك المركزي، وأولوية سداد الديون.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-num tabular-nums">02</span>
+        <div>
+          <h3>تحديد شخصيتك وخبرتك في البورصة</h3>
+          <p>هل عندك خبرة ووقت تتابع السوق بنفسك أم تفضل ترشيح أفضل الصناديق جاهزة دون تعقيد؟</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-num tabular-nums">03</span>
+        <div>
+          <h3>شريط التوزيع الكلي وتنفيذ الخطة</h3>
+          <p>لو مبتدئ أو مشغول: نرشح لك أعلى صندوق في كل فئة من قاعدة بيانات ميزان. ولو خبير: نعرض لك نسب الفئات فقط.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nl-preview-card">
+      <div class="nl-p-head">
+        <span>مثال شريط التوزيع الشهري</span>
+        <strong class="tabular-nums">5,000 ج.م / شهر</strong>
+      </div>
+      <div class="nl-p-bar" aria-hidden="true">
+        <span style="width: 37%; background: #0c1b2a; color: #ffffff;">37%</span>
+        <span style="width: 39%; background: var(--primary); color: #ffffff;">39%</span>
+        <span style="width: 16%; background: #1e6b4c; color: #ffffff;">16%</span>
+        <span style="width: 8%; background: var(--gold); color: #0c1b2a;">8%</span>
+      </div>
+      <div class="nl-p-legend">
+        <span><b>دخل ثابت / نقدي:</b> 1,850 ج.م ← ترشيح أعلى صندوق نقدي</span>
+        <span><b>مؤشرات عامة:</b> 1,950 ج.م ← ترشيح أعلى صندوق مؤشرات</span>
+        <span><b>قطاعات ونمو:</b> 800 ج.م ← مقارنة صناديق النمو</span>
+        <span><b>تحوط ذهب:</b> 400 ج.م ← صندوق ذهب متوافق</span>
+      </div>
+      <a routerLink="/assistant" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+        احسب شريط التوزيع الخاص بك الآن
         <lucide-icon [img]="ArrowLeftIcon" size="16"></lucide-icon>
       </a>
-      <a routerLink="/decisions" [queryParams]="{ tab: 'financing' }" class="btn btn-outline">
-        حاسبة كاش ولا تقسيط
-      </a>
-    </div>
-    <div class="trust-row">
-      <span><lucide-icon [img]="ShieldCheckIcon" size="14"></lucide-icon> تحليل رقمي وشرعي شفاف</span>
-      <span><lucide-icon [img]="CircleHelpIcon" size="14"></lucide-icon> أداة مساعدة للقرار وليست توصية ملزمة</span>
     </div>
   </div>
-
-  <aside class="command-panel" aria-label="لوحة القرار الاقتصادي والأسواق">
-    <div class="command-head">
-      <span class="command-title">لوحة ميزان الذكية</span>
-      <span class="market-state">
-        <span class="live-dot"></span> متصل ببيانات السوق
-      </span>
-    </div>
-
-    <div class="persona-status" *ngIf="savedPersona; else personaPrompt">
-      <div class="persona-badge-row">
-        <span class="persona-tag">شخصيتك المحفوظة</span>
-        <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }" class="edit-link">تحديث</a>
-      </div>
-      <strong>{{ savedPersona.title }}</strong>
-      <div class="mini-alloc">
-        <span>سيولة {{ savedPersona.cashPct }}%</span>
-        <span>صناديق {{ savedPersona.fundsPct }}%</span>
-        <span>أسهم {{ savedPersona.stocksPct }}%</span>
-      </div>
-    </div>
-
-    <ng-template #personaPrompt>
-      <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }" class="persona-cta-box">
-        <div>
-          <strong>ابنِ شخصيتك المالية في 30 ثانية</strong>
-          <span>أجب عن 4 أسئلة لنقترح لك نسب السيولة والصناديق والأسهم</span>
-        </div>
-        <lucide-icon [img]="ArrowLeftIcon" size="17"></lucide-icon>
-      </a>
-    </ng-template>
-
-    <div class="ledger-rows">
-      <a routerLink="/decisions" [queryParams]="{ tab: 'financing' }" class="ledger-row">
-        <span>حاسبة التمويل (كاش · تقسيط · مرابحة · قرض)</span>
-        <b>افتح الحاسبة</b>
-      </a>
-      <a routerLink="/decisions" [queryParams]="{ tab: 'realestate' }" class="ledger-row">
-        <span>حاسبة العقار (إيجار أم شراء؟)</span>
-        <b>قارن الآن</b>
-      </a>
-      <a routerLink="/stocks" class="ledger-row">
-        <span>الأسهم وصناديق الاستثمار المُتابعة</span>
-        <b class="tabular-nums">
-          <span [appCountUp]="totalStocksCount"></span> سهم<ng-container *ngIf="totalFundsCount > 0"> · <span [appCountUp]="totalFundsCount"></span> صندوق</ng-container>
-        </b>
-      </a>
-      <a routerLink="/shariah-standards" class="ledger-row">
-        <span>التغطية الشرعية ونماذج التقييم</span>
-        <b class="tabular-nums">7 جهات · 4 نماذج</b>
-      </a>
-    </div>
-  </aside>
 </section>
 
-<!-- Band 2: Economic Decision Assistant Pathways -->
-<section class="home-section decisions-band" appReveal>
-  <div class="section-heading">
-    <div>
-      <h2>قراراتك المالية الكبيرة بالأرقام</h2>
-      <p>أدوات عملية تحسب لك تكلفة الفرصة البديلة قبل أن تلتزم بقسط أو عقد طويل الأجل.</p>
-    </div>
-    <a routerLink="/decisions" class="text-link">
-      فتح مركز القرارات
-      <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon>
-    </a>
+<!-- Band 3: Asymmetric 12-Column Bento Showcase -->
+<section class="page-band" appReveal>
+  <div class="band-head">
+    <h2>منظومة متكاملة للمستثمر والمدخر المصري</h2>
+    <p>كل الأدوات التي تحتاجها لاتخاذ قرارات يومية سليمة ومتابعة الأسواق من مكان واحد.</p>
   </div>
 
-  <div class="decision-pathways">
-    <a routerLink="/decisions" [queryParams]="{ tab: 'financing' }" class="pathway-row">
-      <div class="pathway-icon"><lucide-icon [img]="CalculatorIcon" size="21"></lucide-icon></div>
-      <div class="pathway-body">
-        <h3>كاش ولا تقسيط ولا مرابحة ولا قرض؟</h3>
-        <p>احسب القسط الشهري وتكلفة التمويل الفعلية وقارنها بالعائد لو استثمرت الكاش، مع تمييز واضح للمرابحة الشرعية.</p>
-      </div>
-      <span class="pathway-action">احسب التمويل <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+  <div class="bento-grid">
+    <a routerLink="/funds" class="bento-card span-7">
+      <div class="bento-icon"><lucide-icon [img]="PieChartIcon" size="22"></lucide-icon></div>
+      <h3>صناديق الاستثمار المصرية</h3>
+      <p>قارن الصناديق النقدية والأسهم والمؤشرات والذهب، مع فرز الصناديق المتوافقة شرعياً، ومؤشرات الأداء والمخاطرة ومديري الأصول.</p>
+      <span class="bento-link">تصفح الصناديق <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
     </a>
 
-    <a routerLink="/decisions" [queryParams]="{ tab: 'realestate' }" class="pathway-row">
-      <div class="pathway-icon"><lucide-icon [img]="BuildingIcon" size="21"></lucide-icon></div>
-      <div class="pathway-body">
-        <h3>تؤجّر شقة وتستثمر الفارق أم تشتريها؟</h3>
-        <p>مقارنة تراكمية عبر السنوات بين تكلفة الإيجار واستثمار المقدم مقابل نمو قيمة العقار وتكلفة الأقساط.</p>
-      </div>
-      <span class="pathway-action">قارن العقار <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+    <a routerLink="/shariah-standards" class="bento-card span-5 gold-accent">
+      <div class="bento-icon"><lucide-icon [img]="ShieldCheckIcon" size="22"></lucide-icon></div>
+      <h3>7 جهات شرعية + حاسبة التطهير</h3>
+      <p>شفافية كاملة بآراء 7 جهات مستقلة و5 معايير كمية مع حساب دقيق لنسبة التطهير.</p>
+      <span class="bento-link">استعرض المعايير <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
     </a>
 
-    <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }" class="pathway-row">
-      <div class="pathway-icon"><lucide-icon [img]="UserCheckIcon" size="21"></lucide-icon></div>
-      <div class="pathway-body">
-        <h3>شخصيتك المالية وخريطة استثماراتك</h3>
-        <p>بناء ملفك المالي حسب الادخار والأفق الزمني وتقبّل المخاطرة لتحديد نسب السيولة والصناديق والأسهم المناسبة لك.</p>
-      </div>
-      <span class="pathway-action">ابنِ شخصيتك <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+    <a routerLink="/stocks" class="bento-card span-5">
+      <div class="bento-icon"><lucide-icon [img]="TrendingUpIcon" size="22"></lucide-icon></div>
+      <h3>شاشة الأسهم والقيمة العادلة</h3>
+      <p>تحليل الأسهم بـ 4 نماذج معيارية (جراهام ومضاعفات القطاع وIQR) ومستويات الدعم والمقاومة.</p>
+      <span class="bento-link">شاشة الأسهم <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+    </a>
+
+    <a routerLink="/portfolio" class="bento-card span-7">
+      <div class="bento-icon"><lucide-icon [img]="SparklesIcon" size="22"></lucide-icon></div>
+      <h3>محفظتك ومُبسّط المحفظة</h3>
+      <p>كوّن محفظتك محلياً على جهازك، بسّط الأوزان، واحسب قيمة التطهير المستحقة دون تسجيل حساب أو مشاركة بياناتك.</p>
+      <span class="bento-link">افتح المحفظة <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
     </a>
   </div>
 </section>
 
-<!-- Band 3: Live Market Movers -->
-<section class="home-section" appReveal>
-  <div class="section-heading">
+<!-- Band 4: Live Market Movers -->
+<section class="page-band" appReveal>
+  <div class="band-head row-head">
     <div>
-      <h2>نبض السوق: أبرز الأسهم تحركاً</h2>
-      <p>أعلى الأسهم تغيراً في الجلسة مع السعر العادل والحالة الشرعية.</p>
+      <h2>نبض السوق: أبرز الأسهم تحركاً اليوم</h2>
+      <p>متابعة سريعة لأعلى الأسهم تغيراً مع القيمة العادلة والحكم الشرعي.</p>
     </div>
     <a routerLink="/stocks" class="text-link">
       عرض كل الأسهم
@@ -130,7 +177,7 @@
     </a>
   </div>
 
-  <div class="leader-grid" *ngIf="loading" aria-busy="true" aria-label="جاري تحميل الأسهم">
+  <div class="leader-grid" *ngIf="loading" aria-busy="true">
     <div class="skeleton-card" *ngFor="let slot of skeletonSlots">
       <div class="sk-line sk-w-40"></div>
       <div class="sk-line sk-w-75"></div>
@@ -147,90 +194,6 @@
   </div>
 
   <div *ngIf="!loading && !topCards.length" class="empty-state">
-    <p>لا توجد بيانات أسهم حالياً. يمكنك استخدام أدوات القرار الاقتصادي بالأعلى أو مراجعة لوحة الإدارة.</p>
-  </div>
-</section>
-
-<!-- Band 4: Multi-Source Shariah Consensus -->
-<section class="home-section feature-section" appReveal>
-  <div class="feature-copy">
-    <h2>لا نختصر الرأي الشرعي في إجابة واحدة.</h2>
-    <p>
-      نعرض لك رأي كل جهة من الجهات السبع المستقلة كما هو، مع نسبة التطهير، وتاريخ التحديث، والمعايير الكمية الخمسة لتبني قراءتك على معلومات موثقة.
-    </p>
-    <div class="feature-links">
-      <a routerLink="/shariah-standards" class="text-link">
-        تصفح المعايير الشرعية
-        <lucide-icon [img]="ArrowLeftIcon" size="15"></lucide-icon>
-      </a>
-      <a routerLink="/purification" class="text-link">
-        حاسبة التطهير
-        <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon>
-      </a>
-    </div>
-  </div>
-
-  <div class="opinion-preview">
-    <div class="opinion-head">
-      <span>عينة مقارنة الإجماع الشرعي</span>
-      <strong class="tabular-nums">7 مصادر</strong>
-    </div>
-    <div class="opinion-row" *ngFor="let src of sampleSources">
-      <span>{{ src.name }}</span>
-      <app-status-badge [status]="src.status"></app-status-badge>
-    </div>
-  </div>
-</section>
-
-<!-- Band 5: Markets & Portfolio Ecosystem -->
-<section class="home-section ecosystem-section" appReveal>
-  <div class="section-heading">
-    <div>
-      <h2>أدوات الأسواق وإدارة المحفظة</h2>
-      <p>كل ما تحتاجه لمتابعة الصناديق والمؤشرات وتنظيم محفظتك محلياً على جهازك.</p>
-    </div>
-  </div>
-
-  <div class="ecosystem-list">
-    <a routerLink="/funds" class="ecosystem-row">
-      <div class="eco-icon"><lucide-icon [img]="PieChartIcon" size="20"></lucide-icon></div>
-      <div class="eco-body">
-        <h3>صناديق الاستثمار المصرية</h3>
-        <p>مقارنة أداء الصناديق الإسلامية والتقليدية ومؤشرات المخاطرة والعائد ونسبة شارب وأقصى تراجع.</p>
-      </div>
-      <span class="eco-action">تصفح الصناديق <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-
-    <a routerLink="/indices" class="ecosystem-row">
-      <div class="eco-icon"><lucide-icon [img]="TrendingUpIcon" size="20"></lucide-icon></div>
-      <div class="eco-body">
-        <h3>المؤشرات الرسمية والقطاعات</h3>
-        <p>متابعة المؤشرات الرئيسية والقطاعية وأوزان الأسهم المكونة لكل قطاع.</p>
-      </div>
-      <span class="eco-action">استعرض المؤشرات <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-
-    <a routerLink="/portfolio" class="ecosystem-row">
-      <div class="eco-icon"><lucide-icon [img]="LayersIcon" size="20"></lucide-icon></div>
-      <div class="eco-body">
-        <h3>المحفظة ومُبسّط المحفظة</h3>
-        <p>كوّن محفظتك وقسّم أوزانها واحسب التطهير تلقائياً على جهازك دون إنشاء حساب.</p>
-      </div>
-      <span class="eco-action">افتح المحفظة <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-  </div>
-</section>
-
-<!-- Band 6: Closing Action Band -->
-<section class="home-section closing-band-wrap" appReveal>
-  <div class="closing-band">
-    <div class="closing-copy">
-      <h2>رتّب قرارك المالي قبل خطوتك الجاية</h2>
-      <p>ابدأ ببناء شخصيتك المالية أو احسب تكلفة التمويل والعقار، ثم انتقل لاختيار الأسهم والصناديق المناسبة لك.</p>
-    </div>
-    <div class="closing-actions">
-      <a routerLink="/decisions" [queryParams]="{ tab: 'persona' }" class="btn btn-primary">ابدأ بشخصيتك المالية</a>
-      <a routerLink="/stocks" class="btn btn-closing-outline">استكشف الأسهم</a>
-    </div>
+    <p>لا توجد بيانات أسهم محملة حالياً — يمكنك البدء مباشرة في <a routerLink="/assistant">المساعد الاقتصادي</a>.</p>
   </div>
 </section>

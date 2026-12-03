@@ -6,17 +6,9 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <span class="mz-brand-lockup" [class.compact]="compact">
-      <span class="mz-brand-emblem" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="32" height="32" rx="10" class="emblem-bg" />
-          <path d="M18 8V27" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
-          <path d="M9.5 13.5H26.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
-          <path d="M9.5 13.5L6.8 20.5H12.2L9.5 13.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M26.5 13.5L23.8 20.5H29.2L26.5 13.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M13.5 27H22.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
-          <circle cx="18" cy="13.5" r="2.2" class="emblem-gold" />
-        </svg>
+    <span class="mz-brand-lockup" [class.compact]="compact" [class.on-dark]="onDark">
+      <span class="mz-brand-frame">
+        <img src="brand/meezan-logo.jpg" alt="شعار ميزان" width="40" height="40" />
       </span>
       <span class="mz-brand-text">
         <strong>ميزان</strong>
@@ -30,29 +22,23 @@ import { CommonModule } from '@angular/common';
       align-items: center;
       gap: 10px;
       direction: rtl;
-      color: var(--ink);
     }
-    .mz-brand-emblem {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
+    .mz-brand-frame {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0c1b2a;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(12, 27, 42, 0.14);
     }
-    .mz-brand-emblem svg {
-      width: 38px;
-      height: 38px;
+    .mz-brand-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
       display: block;
-    }
-    .emblem-bg {
-      fill: var(--primary);
-    }
-    .emblem-gold {
-      fill: var(--gold, #e5b552);
-    }
-    :host-context([data-theme="dark"]) .mz-brand-emblem {
-      color: #062118;
     }
     .mz-brand-text {
       display: flex;
@@ -60,20 +46,28 @@ import { CommonModule } from '@angular/common';
       line-height: 1.1;
     }
     .mz-brand-text strong {
+      font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
       font-size: 19px;
-      font-weight: 900;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
     .mz-brand-text small {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--primary);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold);
       margin-top: 2px;
       white-space: nowrap;
+    }
+    .on-dark .mz-brand-text strong {
+      color: #f2f5f7;
+    }
+    .on-dark .mz-brand-text small {
+      color: #e6b85c;
     }
   `]
 })
 export class MzBrandLogoComponent {
   @Input() compact = false;
+  @Input() onDark = false;
 }

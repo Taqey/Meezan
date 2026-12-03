@@ -1,14 +1,15 @@
-/* Footer */
-footer {
+/* Nile Midnight Footer */
+footer.site-footer {
   margin-top: 72px;
-  border-top: 1px solid var(--border);
-  background: var(--cream);
+  background: #0c1b2a;
+  color: #d6e0ea;
+  border-top: 1px solid #1d3145;
 }
 
 .footer-shell {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 40px 24px 24px;
+  padding: 44px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -21,45 +22,45 @@ footer {
 }
 
 .footer-brand p {
-  margin: 12px 0 0;
-  color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 1.75;
+  margin: 14px 0 0;
+  color: #9cb0c4;
+  font-size: 13.5px;
+  line-height: 1.8;
   max-width: 44ch;
 }
 
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .footer-col h3 {
   margin: 0 0 4px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  color: #f2f5f7;
 }
 
 .footer-col a {
   font-size: 13px;
-  color: var(--muted-foreground);
+  color: #9cb0c4;
   transition: color 140ms ease;
 }
 
 .footer-col a:hover {
-  color: var(--primary);
+  color: #e6b85c;
 }
 
 .footer-bottom {
   padding-top: 18px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #1d3145;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  color: var(--muted-foreground);
+  color: #8298ae;
   font-size: 12px;
 }
 
