@@ -5,11 +5,18 @@ import Link from 'next/link';
 import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft } from 'lucide-react';
 import { BUILTIN_LESSONS, type LearnLessonItem } from '@/data/learn-curriculum';
 import {
+  AtrDiagram,
+  BollingerDiagram,
+  CandleAnatomyDiagram,
   CandlestickAtlas,
   IndicatorsGallery,
+  MacdDiagram,
   MovingAveragesDiagram,
   PriceChannelDiagram,
+  RsiDiagram,
+  StochasticDiagram,
   SupportResistanceDiagram,
+  VolumeObvDiagram,
 } from '@/components/learn/TechnicalVisuals';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
@@ -258,11 +265,21 @@ export default function LearnPage() {
           )}
 
           {/* Visual Diagrams */}
+          {current.visualKey === 'candle_anatomy' && <CandleAnatomyDiagram />}
+          {current.visualKey === 'candles_bullish' && <CandlestickAtlas fixedCategory="bullish" />}
+          {current.visualKey === 'candles_bearish' && <CandlestickAtlas fixedCategory="bearish" />}
+          {current.visualKey === 'candles_neutral' && <CandlestickAtlas fixedCategory="neutral" />}
           {current.visualKey === 'candlestick_atlas' && <CandlestickAtlas />}
           {current.visualKey === 'support_resistance' && <SupportResistanceDiagram />}
           {current.visualKey === 'price_channel' && <PriceChannelDiagram />}
           {current.visualKey === 'moving_averages' && <MovingAveragesDiagram />}
           {current.visualKey === 'indicators' && <IndicatorsGallery />}
+          {current.visualKey === 'ind_rsi' && <RsiDiagram />}
+          {current.visualKey === 'ind_macd' && <MacdDiagram />}
+          {current.visualKey === 'ind_stochastic' && <StochasticDiagram />}
+          {current.visualKey === 'ind_volume' && <VolumeObvDiagram />}
+          {current.visualKey === 'ind_bollinger' && <BollingerDiagram />}
+          {current.visualKey === 'ind_atr' && <AtrDiagram />}
           {current.visualKey === 'shariah_table' && (
             <div className="my-5 pt-5 border-t border-[var(--border)]">
               <h3 className="text-[15.5px] font-extrabold m-0 mb-3">
