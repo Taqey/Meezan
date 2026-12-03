@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, CheckCircle2, ChevronLeft } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft } from 'lucide-react';
 import { BUILTIN_LESSONS, type LearnLessonItem } from '@/data/learn-curriculum';
 import {
   CandlestickAtlas,
   IndicatorsGallery,
+  MovingAveragesDiagram,
   PriceChannelDiagram,
   SupportResistanceDiagram,
 } from '@/components/learn/TechnicalVisuals';
@@ -20,6 +21,7 @@ export default function LearnPage() {
   const { user } = useAuth();
   const [lessons, setLessons] = useState<LearnLessonItem[]>(BUILTIN_LESSONS);
   const [activeSlug, setActiveSlug] = useState<string>(BUILTIN_LESSONS[0].slug);
+  const [openTracks, setOpenTracks] = useState<string[]>([BUILTIN_LESSONS[0].trackKey]);
   const [completed, setCompleted] = useState<string[]>([]);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
 
@@ -93,7 +95,41 @@ export default function LearnPage() {
   const selectLesson = (slug: string) => {
     setActiveSlug(slug);
     setQuizChoice(null);
+    const target = lessons.find((l) => l.slug === slug);
+    if (target && !openTracks.includes(target.trackKey)) {
+      setOpenTracks((prev) => [...prev, target.trackKey]);
+    }
   };
+
+  const toggleTrack = (trackKey: string) => {
+    setOpenTracks((prev) =>
+      prev.includes(trackKey) ? prev.filter((k) => k !== trackKey) : [...prev, trackKey]
+    );
+  };
+
+  const trackGroups = useMemo(() => {
+    const map = new Map<
+      string,
+      { trackKey: string; trackTitleAr: string; trackOrder: number; items: LearnLessonItem[] }
+    >();
+    const sorted = [...lessons].sort(
+      (a, b) => a.trackOrder - b.trackOrder || a.lessonOrder - b.lessonOrder
+    );
+    for (const l of sorted) {
+      const existing = map.get(l.trackKey);
+      if (existing) {
+        existing.items.push(l);
+      } else {
+        map.set(l.trackKey, {
+          trackKey: l.trackKey,
+          trackTitleAr: l.trackTitleAr,
+          trackOrder: l.trackOrder,
+          items: [l],
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [lessons]);
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
@@ -117,34 +153,77 @@ export default function LearnPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Curriculum Sidebar */}
+        {/* Curriculum Track Accordion Sidebar */}
         <aside className="lg:col-span-4 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col gap-2">
-          {lessons.map((l) => {
-            const active = l.slug === current.slug;
-            const done = completed.includes(l.slug);
+          {trackGroups.map((group) => {
+            const isOpen = openTracks.includes(group.trackKey);
+            const doneCount = group.items.filter((i) => completed.includes(i.slug)).length;
+            const hasActive = group.items.some((i) => i.slug === current.slug);
+
             return (
-              <button
-                key={l.slug}
-                type="button"
-                onClick={() => selectLesson(l.slug)}
-                className={`text-start p-3.5 rounded-2xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                    : 'border-transparent hover:bg-[var(--surface-subtle)]'
+              <div
+                key={group.trackKey}
+                className={`rounded-2xl border overflow-hidden ${
+                  hasActive ? 'border-[var(--accent)]/50 bg-[var(--bg)]/50' : 'border-[var(--border)] bg-[var(--bg)]/30'
                 }`}
               >
-                <span className="mt-0.5 flex-shrink-0">
-                  {done ? (
-                    <CheckCircle2 className="w-4 h-4 text-[var(--good)]" />
-                  ) : (
-                    <BookOpen className="w-4 h-4 text-[var(--ink-muted)]" />
-                  )}
-                </span>
-                <div>
-                  <span className="block text-[11px] font-bold text-[var(--accent)]">{l.trackTitleAr}</span>
-                  <strong className="block text-[13.5px] text-[var(--ink)]">{l.titleAr}</strong>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => toggleTrack(group.trackKey)}
+                  className="w-full p-3.5 text-start flex items-center justify-between gap-2 cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <strong className="block text-[13.5px] font-extrabold text-[var(--ink)]">
+                      {group.trackTitleAr}
+                    </strong>
+                    <span className="text-[11.5px] text-[var(--ink-muted)] num-ltr">
+                      {group.items.length} {group.items.length === 1 ? 'درس' : 'دروس'} · {doneCount}/{group.items.length} مكتمل
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`w-4 h-4 shrink-0 text-[var(--ink-muted)] transition-transform ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="px-2 pb-2 pt-1 border-t border-[var(--border)] flex flex-col gap-1">
+                    {group.items.map((l, idx) => {
+                      const active = l.slug === current.slug;
+                      const done = completed.includes(l.slug);
+                      return (
+                        <button
+                          key={l.slug}
+                          type="button"
+                          onClick={() => selectLesson(l.slug)}
+                          className={`text-start p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-2 ${
+                            active
+                              ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                              : 'border-transparent hover:bg-[var(--surface-subtle)]'
+                          }`}
+                        >
+                          <span className="mt-0.5 flex-shrink-0">
+                            {done ? (
+                              <CheckCircle2 className="w-4 h-4 text-[var(--good)]" />
+                            ) : (
+                              <BookOpen className="w-4 h-4 text-[var(--ink-muted)]" />
+                            )}
+                          </span>
+                          <div>
+                            <span className="block text-[11px] font-bold text-[var(--accent)]">
+                              الدرس {idx + 1}
+                            </span>
+                            <strong className="block text-[13px] text-[var(--ink)] leading-snug">
+                              {l.titleAr}
+                            </strong>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
         </aside>
@@ -182,31 +261,7 @@ export default function LearnPage() {
           {current.visualKey === 'candlestick_atlas' && <CandlestickAtlas />}
           {current.visualKey === 'support_resistance' && <SupportResistanceDiagram />}
           {current.visualKey === 'price_channel' && <PriceChannelDiagram />}
-          {current.visualKey === 'moving_averages' && (
-            <div className="my-5 pt-5 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                <span className="num-ltr text-[12px] font-extrabold text-[var(--accent)]">SMA 50 / 200</span>
-                <strong className="block text-[14.5px] mt-1 mb-1">المتوسط المتحرك البسيط</strong>
-                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
-                  يعطي وزناً متساوياً لجميع الجلسات. يحدد الاتجاه العام وتقاطع 50 مع 200 (Golden / Death Cross).
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                <span className="num-ltr text-[12px] font-extrabold text-[var(--good)]">EMA 9 / 20</span>
-                <strong className="block text-[14.5px] mt-1 mb-1">المتوسط المتحرك الأسي</strong>
-                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
-                  يركز على أحدث الأسعار فيستجيب أسرع لتغيرات السعر، مثالي لتحديد نقاط الدخول والارتداد السريع.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                <span className="num-ltr text-[12px] font-extrabold text-[var(--gold)]">VWAP</span>
-                <strong className="block text-[14.5px] mt-1 mb-1">متوسط السعر المرجح بالحجم</strong>
-                <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
-                  يكشف متوسط تكلفة السيولة المؤسسية؛ بقاء السعر فوقه إشارة قوة شرائية حقيقية.
-                </p>
-              </div>
-            </div>
-          )}
+          {current.visualKey === 'moving_averages' && <MovingAveragesDiagram />}
           {current.visualKey === 'indicators' && <IndicatorsGallery />}
           {current.visualKey === 'shariah_table' && (
             <div className="my-5 pt-5 border-t border-[var(--border)]">
