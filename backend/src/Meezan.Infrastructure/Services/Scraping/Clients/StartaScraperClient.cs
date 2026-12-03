@@ -71,10 +71,10 @@ public class StartaScraperClient : IStockScraperClient
 
         await EnsureQuotesLoadedAsync(ct);
 
-        if (!TryGetQuote(ticker, out var quote))
+        if (!TryGetQuote(ticker, out var quote) || quote.Price is null)
         {
-            _logger.LogWarning("Starta Markets: Stock {Ticker} not found in companies list.", ticker);
-            return new ScrapedMarketData(ticker, null, null, null, null, null, null, null, null, null, null, null, null, IsNotFound: true);
+            _logger.LogInformation("Starta Markets: {Ticker} missing or has no price; falling back to MubasherScraperClient.", ticker);
+            return await _mubasherClient.ScrapeMarketDataAsync(ticker, ct);
         }
 
         // Return market data containing the latest price and quote status
@@ -114,7 +114,8 @@ public class StartaScraperClient : IStockScraperClient
 
         if (!TryGetQuote(ticker, out var quote))
         {
-            return null;
+            _logger.LogInformation("Starta Markets: {Ticker} missing from companies list; falling back to MubasherScraperClient for S/R.", ticker);
+            return await _mubasherClient.ScrapeSupportResistanceAsync(ticker, ct);
         }
 
         return new ScrapedSupportResistance(

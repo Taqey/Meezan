@@ -21,6 +21,7 @@ public partial class MubasherScraperClient : IStockScraperClient
 
     // Matches scrape_support_resistance.py: BASE_URL = "https://english.mubasher.info/markets/EGX/stocks/{symbol}/support-resistance"
     private const string SupportResistanceUrlTemplate = "https://english.mubasher.info/markets/EGX/stocks/{symbol}/support-resistance";
+    public const string BulkSupportResistanceUrl = "https://www.mubasher.info/analysis-tools/stocks-support-resistance/EGX";
 
     // Matches scraper.py HEADERS
     private const string UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -450,5 +451,59 @@ public partial class MubasherScraperClient : IStockScraperClient
         {
             WalkTextNodes(child, output);
         }
+    }
+
+    public sealed record BulkSupportResistanceRow(
+        string CompanyNameAr,
+        decimal? LastPrice,
+        decimal? ChangePct,
+        decimal? S1,
+        decimal? R1,
+        string? LastUpdateText
+    );
+
+    /// <summary>
+    /// Parses the new Mubasher EGX bulk support/resistance table
+    /// (https://www.mubasher.info/analysis-tools/stocks-support-resistance/EGX).
+    /// </summary>
+    public static async Task<List<BulkSupportResistanceRow>> ParseBulkSupportResistanceTableHtmlAsync(
+        string html,
+        CancellationToken ct = default)
+    {
+        var results = new List<BulkSupportResistanceRow>();
+        if (string.IsNullOrWhiteSpace(html)) return results;
+
+        var config = Configuration.Default;
+        using var context = BrowsingContext.New(config);
+        var doc = await context.OpenAsync(req => req.Content(html), ct) as IHtmlDocument;
+        if (doc is null) return results;
+
+        foreach (var row in doc.QuerySelectorAll("tbody tr"))
+        {
+            var cols = row.QuerySelectorAll("td");
+            if (cols.Length < 4) continue;
+
+            var nameAr = cols[0].TextContent.Trim();
+            if (string.IsNullOrWhiteSpace(nameAr)) continue;
+
+            var lastPrice = ParseDecimalSafe(cols[1].TextContent);
+            var changePct = ParseDecimalSafe(cols[2].TextContent);
+
+            var srSpans = cols[3].QuerySelectorAll("span.keep-ltr");
+            decimal? s1 = srSpans.Length >= 1 ? ParseDecimalSafe(srSpans[0].TextContent) : null;
+            decimal? r1 = srSpans.Length >= 2 ? ParseDecimalSafe(srSpans[srSpans.Length - 1].TextContent) : null;
+            var updated = cols.Length >= 5 ? cols[4].TextContent.Trim() : null;
+
+            results.Add(new BulkSupportResistanceRow(nameAr, lastPrice, changePct, s1, r1, updated));
+        }
+
+        return results;
+    }
+
+    private static decimal? ParseDecimalSafe(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var s = raw.Replace("%", "").Replace(",", "").Replace("+", "").Trim();
+        return decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var val) ? val : null;
     }
 }
