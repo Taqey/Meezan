@@ -1,17 +1,28 @@
 'use client';
 
-import React, { use, useEffect, useState } from 'react';
+import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import {
+  filterPriceHistoryByRange,
+  parseFundDescription,
+  type FundPricePoint,
+  type FundRangeKey,
+} from '@/lib/fund-description';
 
 interface FundDetail {
   id: number;
   nameAr: string;
+  displayName?: string;
   nameEn?: string;
   descriptionAr?: string;
+  investmentStrategy?: string;
+  assetManagerName?: string;
   assetManagerNameAr?: string;
   typeNameAr?: string;
+  logoUrl?: string | null;
+  prospectusUrl?: string | null;
   isIslamic?: boolean;
   currentPrice?: number | null;
   dailyChange?: number | null;
@@ -19,14 +30,29 @@ interface FundDetail {
   return3M?: number | null;
   return6M?: number | null;
   return1Y?: number | null;
+  return3Y?: number | null;
   managementFee?: number | null;
-  minInvestment?: number | null;
+  minimumInvestment?: string | number | null;
+  currency?: string;
+  priceHistory?: FundPricePoint[];
 }
+
+const RANGES: Array<{ key: FundRangeKey; label: string }> = [
+  { key: '1W', label: 'أسبوع' },
+  { key: '1M', label: 'شهر' },
+  { key: '3M', label: '3 شهور' },
+  { key: '6M', label: '6 شهور' },
+  { key: 'YTD', label: 'العام الحالي' },
+  { key: '1Y', label: 'سنة' },
+  { key: '3Y', label: '3 سنين' },
+  { key: '5Y', label: '5 سنين' },
+];
 
 export default function FundDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const [fund, setFund] = useState<FundDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [range, setRange] = useState<FundRangeKey>('1Y');
 
   useEffect(() => {
     let active = true;
@@ -45,60 +71,272 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
     };
   }, [slug]);
 
+  const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr), [fund?.descriptionAr]);
+
+  const chartData = useMemo(
+    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], range),
+    [fund?.priceHistory, range]
+  );
+
+  const computed1Y = useMemo(
+    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '1Y').periodReturnPct,
+    [fund?.priceHistory]
+  );
+
+  const computed3M = useMemo(
+    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '3M').periodReturnPct,
+    [fund?.priceHistory]
+  );
+
+  const computed6M = useMemo(
+    () => filterPriceHistoryByRange(fund?.priceHistory ?? [], '6M').periodReturnPct,
+    [fund?.priceHistory]
+  );
+
+  const svgGeometry = useMemo(() => {
+    const pts = chartData.points;
+    if (pts.length < 2) return null;
+    const W = 720;
+    const H = 210;
+    const PAD = 16;
+    const minP = Math.min(...pts.map((p) => p.price));
+    const maxP = Math.max(...pts.map((p) => p.price));
+    const span = Math.max(1e-6, maxP - minP);
+
+    const coords = pts.map((p, i) => {
+      const x = PAD + (i / (pts.length - 1)) * (W - PAD * 2);
+      const y = H - PAD - ((p.price - minP) / span) * (H - PAD * 2);
+      return { x, y, ...p };
+    });
+
+    const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+    const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${H - PAD} L ${coords[0].x.toFixed(1)} ${H - PAD} Z`;
+    return { W, H, coords, linePath, areaPath, minP, maxP };
+  }, [chartData.points]);
+
   if (loading) {
-    return <div className="max-w-[1000px] mx-auto px-4 py-16 text-[var(--ink-muted)]">جاري تحميل بيانات الصندوق...</div>;
+    return <div className="max-w-[1040px] mx-auto px-4 py-16 text-[var(--ink-muted)]">جاري تحميل بيانات الصندوق...</div>;
   }
 
   if (!fund) {
     return (
-      <div className="max-w-[1000px] mx-auto px-4 py-16">
+      <div className="max-w-[1040px] mx-auto px-4 py-16">
         <p className="mb-4">تعذر العثور على الصندوق المطلوب.</p>
         <Link href="/markets" className="font-bold text-[var(--accent)]">العودة للأسواق</Link>
       </div>
     );
   }
 
+  const displayTitle = fund.displayName || fund.nameAr;
+  const managerName = fund.assetManagerName || fund.assetManagerNameAr;
+  const annualReturn = computed1Y ?? fund.return1Y;
+  const ret3M = computed3M ?? fund.return3M;
+  const ret6M = computed6M ?? fund.return6M;
+  const totalAllocWeight = parsedDesc.allocations.reduce((acc, a) => acc + Math.max(5, a.maxPct), 0) || 1;
+
   return (
-    <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
-      <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline mb-5 hover:text-[var(--accent)]">
+    <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9 flex flex-col gap-6">
+      <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline hover:text-[var(--accent)]">
         <ArrowRight className="w-4 h-4" />
         <span>العودة لبوابة الأسواق</span>
       </Link>
 
+      {/* Header + Key Metrics */}
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-          <div>
-            <div className="flex flex-wrap gap-2 mb-2">
-              <span className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--surface-subtle)]">{fund.typeNameAr || 'صندوق استثماري'}</span>
-              <span className={`px-3 py-1 rounded-full text-[12px] font-bold ${fund.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
-                {fund.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}
+          <div className="flex items-start gap-4">
+            {fund.logoUrl ? (
+              <img
+                src={fund.logoUrl}
+                alt={displayTitle}
+                className="w-14 h-14 rounded-2xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
+              />
+            ) : (
+              <span className="w-14 h-14 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-xl grid place-items-center shrink-0">
+                {displayTitle.slice(0, 1)}
               </span>
+            )}
+            <div>
+              <div className="flex flex-wrap gap-2 mb-2">
+                <span className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--surface-subtle)]">
+                  {fund.typeNameAr || 'صندوق استثماري'}
+                </span>
+                <span className={`px-3 py-1 rounded-full text-[12px] font-bold ${fund.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
+                  {fund.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}
+                </span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold m-0">{displayTitle}</h1>
+              {managerName && (
+                <p className="text-[14px] text-[var(--ink-muted)] mt-1 mb-0">{managerName}</p>
+              )}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold m-0">{fund.nameAr}</h1>
-            <p className="text-[14px] text-[var(--ink-muted)] mt-1 mb-0">{fund.assetManagerNameAr}</p>
           </div>
 
-          {fund.return1Y != null && (
-            <div className="text-end p-4 rounded-2xl bg-[var(--good-soft)]">
-              <span className="block text-[12px] text-[var(--good)] font-bold">العائد السنوي</span>
-              <strong className="num-ltr text-2xl font-extrabold text-[var(--good)]">
-                {fund.return1Y >= 0 ? '+' : ''}{fund.return1Y.toFixed(2)}%
-              </strong>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {fund.prospectusUrl && fund.prospectusUrl.trim() ? (
+              <a
+                href={fund.prospectusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[13px] font-bold no-underline text-[var(--ink)] hover:border-[var(--accent)]"
+              >
+                <FileText className="w-4 h-4 text-[var(--accent)]" />
+                <span>نشرة الاكتتاب</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
+                <FileText className="w-3.5 h-3.5" />
+                <span>نشرة الاكتتاب غير مضافة بعد</span>
+              </span>
+            )}
+
+            {annualReturn != null && (
+              <div className="text-end p-4 rounded-2xl bg-[var(--good-soft)]">
+                <span className="block text-[12px] text-[var(--good)] font-bold">العائد السنوي (1Y)</span>
+                <strong className="num-ltr text-2xl font-extrabold text-[var(--good)]">
+                  {annualReturn >= 0 ? '+' : ''}{annualReturn.toFixed(2)}%
+                </strong>
+              </div>
+            )}
+          </div>
         </div>
 
-        {fund.descriptionAr && (
-          <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-6">{fund.descriptionAr}</p>
-        )}
-
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <MetricBox label="سعر الوثيقة" val={fund.currentPrice != null ? `${fund.currentPrice.toFixed(2)} ج.م` : '—'} />
-          <MetricBox label="عائد 3 أشهر" val={fund.return3M != null ? `${fund.return3M.toFixed(2)}%` : '—'} />
-          <MetricBox label="عائد 6 أشهر" val={fund.return6M != null ? `${fund.return6M.toFixed(2)}%` : '—'} />
+          <MetricBox label="سعر الوثيقة" val={fund.currentPrice != null ? `${fund.currentPrice.toFixed(2)} ${fund.currency || 'ج.م'}` : '—'} />
+          <MetricBox label="عائد 3 أشهر" val={ret3M != null ? `${ret3M >= 0 ? '+' : ''}${ret3M.toFixed(2)}%` : '—'} />
+          <MetricBox label="عائد 6 أشهر" val={ret6M != null ? `${ret6M >= 0 ? '+' : ''}${ret6M.toFixed(2)}%` : '—'} />
           <MetricBox label="المصاريف الإدارية" val={fund.managementFee != null ? `${fund.managementFee}%` : '—'} />
         </div>
       </div>
+
+      {/* Interactive NAV Performance Chart (8 Timeframes) */}
+      <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-lg font-extrabold m-0">أداء سعر الوثيقة (NAV)</h2>
+            {chartData.periodReturnPct != null && (
+              <span className="text-[13px] text-[var(--ink-muted)]">
+                عائد الفترة المختارة:{' '}
+                <strong className={`num-ltr ${chartData.periodReturnPct >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
+                  {chartData.periodReturnPct >= 0 ? '+' : ''}{chartData.periodReturnPct.toFixed(2)}%
+                </strong>
+              </span>
+            )}
+          </div>
+
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+            {RANGES.map((r) => (
+              <button
+                key={r.key}
+                type="button"
+                onClick={() => setRange(r.key)}
+                className={`px-3 py-1.5 rounded-xl text-[12px] font-bold cursor-pointer ${
+                  range === r.key
+                    ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                    : 'text-[var(--ink-secondary)]'
+                }`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {svgGeometry ? (
+          <div className="rounded-2xl bg-[#0b1320] p-4">
+            <svg viewBox={`0 0 ${svgGeometry.W} ${svgGeometry.H}`} className="w-full h-52">
+              <defs>
+                <linearGradient id="fundNavGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity="0.02" />
+                </linearGradient>
+              </defs>
+              <path d={svgGeometry.areaPath} fill="url(#fundNavGrad)" />
+              <path d={svgGeometry.linePath} fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div className="flex justify-between text-[11.5px] text-[#94a3b8] num-ltr mt-2">
+              <span>{chartData.points[0]?.date.slice(0, 10)} · {chartData.points[0]?.price.toFixed(2)}</span>
+              <span>
+                {chartData.points[chartData.points.length - 1]?.date.slice(0, 10)} ·{' '}
+                {chartData.points[chartData.points.length - 1]?.price.toFixed(2)}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="p-6 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-center text-[13px] text-[var(--ink-muted)]">
+            لا تتوفر سلسلة أسعار تاريخية كافية لهذا الصندوق حالياً.
+          </div>
+        )}
+      </div>
+
+      {/* Allocation Number-Line & Structured Description Sections */}
+      {(parsedDesc.introParagraphs.length > 0 || parsedDesc.allocations.length > 0 || fund.investmentStrategy) && (
+        <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+          {parsedDesc.allocations.length > 0 && (
+            <div>
+              <h2 className="text-lg font-extrabold m-0 mb-1">حدود التوزيع الاستثماري</h2>
+              <p className="text-[13px] text-[var(--ink-muted)] m-0 mb-4">
+                التوزيع المستهدف لأصول الصندوق وفق نشرة الاكتتاب والسياسة الاستثمارية.
+              </p>
+
+              {/* Number-Line Bar */}
+              <div className="flex h-3.5 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-subtle)] mb-4">
+                {parsedDesc.allocations.map((a) => (
+                  <div
+                    key={a.label}
+                    style={{
+                      flexGrow: Math.max(5, a.maxPct) / totalAllocWeight,
+                      backgroundColor: a.color,
+                    }}
+                    title={`${a.label}: ${a.rangeText}`}
+                  />
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {parsedDesc.allocations.map((a) => (
+                  <div key={a.label} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: a.color }} />
+                        <strong className="text-[13.5px] truncate">{a.label}</strong>
+                      </div>
+                      <span className="num-ltr text-[12px] font-extrabold text-[var(--accent)] shrink-0">
+                        {a.minPct != null ? `${a.minPct}%–${a.maxPct}%` : `≤ ${a.maxPct}%`}
+                      </span>
+                    </div>
+                    <p className="text-[12px] text-[var(--ink-secondary)] m-0">{a.rangeText}</p>
+                    {a.note && <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{a.note}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {parsedDesc.introParagraphs.length > 0 && (
+            <div className={parsedDesc.allocations.length > 0 ? 'pt-5 border-t border-[var(--border)]' : ''}>
+              <h2 className="text-lg font-extrabold m-0 mb-2.5">نبذة عن الصندوق والسياسة الاستثمارية</h2>
+              <div className="flex flex-col gap-2.5 text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
+                {parsedDesc.introParagraphs.map((p, idx) => (
+                  <p key={idx} className="m-0">{p}</p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {parsedDesc.otherBullets.length > 0 && (
+            <div className="pt-5 border-t border-[var(--border)]">
+              <h3 className="text-[15.5px] font-extrabold m-0 mb-2">ضوابط وتفاصيل إضافية</h3>
+              <ul className="space-y-1.5 pr-5 text-[13.5px] text-[var(--ink-secondary)] m-0">
+                {parsedDesc.otherBullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

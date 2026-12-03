@@ -10,6 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import { SHARIAH_STANDARDS } from '@/lib/shariah-data';
 
 interface FairValueMethodItem {
   methodName?: string;
@@ -37,6 +38,7 @@ interface ShariahMetricsData {
   interestBearingDebtRatio?: number | null;
   fairValueValuation?: number | null;
   bookValue?: number | null;
+  categoryAr?: string | null;
   coreActivityCompliant?: boolean | null;
   isCompliantActivity?: boolean | null;
   isCompliantAaoifi?: boolean | null;
@@ -61,6 +63,8 @@ interface StockMarketData {
   earningsGrowthRate?: number | null;
   shariahStatus?: string;
   shariahPct?: number | null;
+  activityCompliant?: boolean | null;
+  activityClassification?: string | null;
   shariahOpinions?: ShariahOpinionItem[] | null;
   shariahMetrics?: ShariahMetricsData | null;
 }
@@ -80,6 +84,7 @@ interface SupportResistance {
 }
 
 interface SwsGrowthEntry {
+  price?: number | null;
   peRatio?: number | null;
   earningsGrowthPct?: number | null;
   revenueGrowthPct?: number | null;
@@ -125,6 +130,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const [data, setData] = useState<StockMarketData | null>(null);
   const [sr, setSr] = useState<SupportResistance | null>(null);
   const [sws, setSws] = useState<SwsGrowthEntry | null>(null);
+  const [histClose, setHistClose] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
 
@@ -165,8 +171,10 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
           setSr(normSr);
         } else if (md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low) {
           setSr(computeClassicPivot(md.high, md.low, md.closingPrice));
-        } else {
-          // Fallback to last 20 sessions from built-in EGX history
+        }
+
+        // Load built-in EGX history for price fallback and/or S/R fallback
+        if (!hasApiSr || md?.closingPrice == null || md.closingPrice <= 0) {
           try {
             const histRes = await fetch('/data/egx-history.json');
             if (histRes.ok) {
@@ -176,13 +184,18 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
               const match = hist.stocks.find(
                 (s) => s.ticker.toUpperCase() === ticker.toUpperCase()
               );
-              if (match && match.pairs.length >= 3) {
-                const recent = match.pairs.slice(-20).map((p) => p[1]);
-                const high = Math.max(...recent);
-                const low = Math.min(...recent);
-                const close = md?.closingPrice ?? recent[recent.length - 1];
-                if (active && high > low) {
-                  setSr(computeClassicPivot(high, low, close));
+              if (match && match.pairs.length >= 1) {
+                const lastHistPrice = match.pairs[match.pairs.length - 1][1];
+                if (active) setHistClose(lastHistPrice);
+
+                if (!hasApiSr && match.pairs.length >= 3 && !(md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low)) {
+                  const recent = match.pairs.slice(-20).map((p) => p[1]);
+                  const high = Math.max(...recent);
+                  const low = Math.min(...recent);
+                  const close = md?.closingPrice ?? lastHistPrice;
+                  if (active && high > low) {
+                    setSr(computeClassicPivot(high, low, close));
+                  }
                 }
               }
             }
@@ -212,6 +225,11 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     );
   }
 
+  const effectiveClosingPrice =
+    data.closingPrice != null && data.closingPrice > 0
+      ? data.closingPrice
+      : (histClose ?? sws?.price ?? null);
+
   const effectivePe = data.peRatio ?? sws?.peRatio ?? null;
   const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
   const effectivePeg =
@@ -224,13 +242,13 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   // Compute Graham Number: sqrt(22.5 * EPS * BVPS)
   const effectiveEps =
     data.eps ??
-    (data.closingPrice != null && effectivePe != null && effectivePe > 0
-      ? data.closingPrice / effectivePe
+    (effectiveClosingPrice != null && effectivePe != null && effectivePe > 0
+      ? effectiveClosingPrice / effectivePe
       : null);
   const effectiveBvps =
     data.bookValue ??
-    (data.closingPrice != null && data.pbRatio != null && data.pbRatio > 0
-      ? data.closingPrice / data.pbRatio
+    (effectiveClosingPrice != null && data.pbRatio != null && data.pbRatio > 0
+      ? effectiveClosingPrice / data.pbRatio
       : null);
 
   const grahamNumber =
@@ -252,12 +270,21 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const effectiveFairValue =
     data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? computedBlend;
 
-  const isCompliant = (data.shariahStatus || '').toLowerCase() === 'compliant';
+  const normalizedShariah = (data.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
+  const isCompliant = normalizedShariah === 'compliant';
+  const isExplicitNonCompliant = normalizedShariah === 'noncompliant' || normalizedShariah === 'haram';
+  const isActivityHaram =
+    data.activityCompliant === false ||
+    data.shariahMetrics?.coreActivityCompliant === false ||
+    data.shariahMetrics?.isCompliantActivity === false;
+  const activityTypeLabel =
+    data.activityClassification || data.shariahMetrics?.categoryAr || data.sectorNameAr || 'نشاط غير متوافق';
+
   const undervalued =
-    effectiveFairValue != null && data.closingPrice != null && effectiveFairValue > data.closingPrice;
+    effectiveFairValue != null && effectiveClosingPrice != null && effectiveFairValue > effectiveClosingPrice;
   const reasonablePeg = effectivePeg != null && effectivePeg > 0 && effectivePeg <= 1.5;
   const nearSupport =
-    sr?.support1 != null && data.closingPrice != null && data.closingPrice <= sr.support1 * 1.05;
+    sr?.support1 != null && effectiveClosingPrice != null && effectiveClosingPrice <= sr.support1 * 1.05;
 
   const checklist = [
     {
@@ -265,13 +292,19 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       expandable: true,
       label: 'التوافق الشرعي',
       ok: isCompliant,
-      detail: isCompliant ? 'متوافق شرعياً (اضغط للتفاصيل)' : 'غير متوافق أو قيد المراجعة (اضغط للتفاصيل)',
+      isBad: isExplicitNonCompliant || isActivityHaram,
+      detail: isCompliant
+        ? 'متوافق شرعياً (اضغط للتفاصيل)'
+        : isExplicitNonCompliant || isActivityHaram
+          ? 'غير متوافق (اضغط للتفاصيل)'
+          : 'قيد المراجعة (اضغط للتفاصيل)',
     },
     {
       key: 'fairValue' as const,
       expandable: true,
       label: 'القيمة العادلة مقابل السعر',
       ok: undervalued,
+      isBad: false,
       detail:
         effectiveFairValue != null
           ? `${effectiveFairValue.toFixed(2)} ج.م — ${undervalued ? 'أقل من العادلة' : 'أعلى من العادلة'} (اضغط للتفاصيل)`
@@ -282,6 +315,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       expandable: false,
       label: 'مؤشر النمو PEG Ratio',
       ok: reasonablePeg,
+      isBad: false,
       detail: effectivePeg != null ? `PEG = ${effectivePeg.toFixed(2)}` : 'غير متوفر بعد',
     },
     {
@@ -289,6 +323,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       expandable: false,
       label: 'القرب من الدعم الفني',
       ok: nearSupport,
+      isBad: false,
       detail: sr?.support1 != null ? `أقرب دعم: ${sr.support1.toFixed(2)}` : 'غير محدد',
     },
     {
@@ -296,6 +331,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       expandable: false,
       label: 'اكتمال مضاعفات التقييم',
       ok: effectivePe != null && data.pbRatio != null,
+      isBad: false,
       detail: effectivePe != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
     },
   ];
@@ -322,10 +358,12 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
             <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)]">{ticker.toUpperCase()}</span>
             <h1 className="text-2xl sm:text-3xl font-extrabold m-0 mt-1">{data.nameAr || data.nameEn || ticker}</h1>
           </div>
-          {data.closingPrice != null && (
+          {effectiveClosingPrice != null && (
             <div className="text-end">
-              <span className="block text-[12px] text-[var(--ink-muted)]">آخر سعر إغلاق</span>
-              <strong className="num-ltr text-3xl font-extrabold">{data.closingPrice.toFixed(2)} EGP</strong>
+              <span className="block text-[12px] text-[var(--ink-muted)]">
+                {data.closingPrice != null && data.closingPrice > 0 ? 'آخر سعر إغلاق' : 'سعر الإغلاق (من البيانات التاريخية)'}
+              </span>
+              <strong className="num-ltr text-3xl font-extrabold">{effectiveClosingPrice.toFixed(2)} EGP</strong>
             </div>
           )}
         </div>
@@ -384,12 +422,14 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                         {item.ok ? (
                           <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
                         ) : (
-                          <XCircle className="w-4 h-4 text-[var(--ink-muted)] flex-shrink-0" />
+                          <XCircle className={`w-4 h-4 flex-shrink-0 ${item.isBad ? 'text-[var(--bad)]' : 'text-[var(--ink-muted)]'}`} />
                         )}
                         <strong className="text-[13.5px]">{item.label}</strong>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[11.5px] text-[var(--ink-muted)] hidden sm:inline">{item.detail}</span>
+                        <span className={`text-[11.5px] hidden sm:inline ${item.isBad ? 'text-[var(--bad)] font-bold' : 'text-[var(--ink-muted)]'}`}>
+                          {item.detail}
+                        </span>
                         <ChevronDown
                           className={`w-4 h-4 text-[var(--ink-muted)] transition-transform ${
                             isOpen ? 'rotate-180' : ''
@@ -479,94 +519,118 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                   {/* Expandable Shariah Details Panel (Opinions + Quantitative Ratios) */}
                   {item.key === 'shariah' && isOpen && (
                     <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/60 flex flex-col gap-3.5 text-[12.5px]">
-                      {opinions.length > 0 && (
-                        <div>
-                          <div className="flex items-center gap-1.5 font-extrabold mb-2 text-[var(--ink)]">
-                            <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
-                            <span>آراء الجهات الشرعية</span>
-                          </div>
-                          <div className="flex flex-col gap-1.5">
-                            {opinions.map((op, i) => {
-                              const st = statusLabelAr(op.status);
-                              const srcName = SOURCE_LABELS_AR[op.sourceKeyName || ''] || op.sourceKeyName;
-                              const badgeCls =
-                                st.tone === 'good'
-                                  ? 'bg-[var(--good-soft)] text-[var(--good)]'
-                                  : st.tone === 'bad'
-                                    ? 'bg-[var(--bad-soft)] text-[var(--bad)]'
-                                    : st.tone === 'warn'
-                                      ? 'bg-[var(--gold)]/15 text-[var(--gold)]'
-                                      : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]';
+                      {isActivityHaram ? (
+                        <div className="p-3.5 rounded-xl bg-[var(--bad-soft)] border border-[var(--bad)]/30 text-[var(--bad)]">
+                          <strong className="block text-[13px] mb-1">سبب عدم التوافق: النشاط الأساسي غير متوافق شرعياً</strong>
+                          <span>نوع النشاط: {activityTypeLabel}</span>
+                        </div>
+                      ) : (
+                        <>
+                          {isExplicitNonCompliant && (
+                            <div className="p-3 rounded-xl bg-[var(--bad-soft)] border border-[var(--bad)]/30 text-[var(--bad)] font-bold">
+                              سبب عدم التوافق: تجاوز في حدود المعايير المالية الشرعية
+                            </div>
+                          )}
 
-                              return (
-                                <div key={op.id ?? i} className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                                  <div className="flex items-center justify-between gap-2">
-                                    <strong className="text-[12.5px]">{srcName}</strong>
-                                    <div className="flex items-center gap-1.5">
-                                      {op.percentage != null && (
-                                        <span className="num-ltr text-[11px] font-bold text-[var(--ink-muted)]">
-                                          {op.percentage}%
-                                        </span>
+                          {opinions.length > 0 && (
+                            <div>
+                              <div className="flex items-center gap-1.5 font-extrabold mb-2 text-[var(--ink)]">
+                                <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
+                                <span>آراء الجهات الشرعية</span>
+                              </div>
+                              <div className="flex flex-col gap-1.5">
+                                {opinions.map((op, i) => {
+                                  const st = statusLabelAr(op.status);
+                                  const srcName = SOURCE_LABELS_AR[op.sourceKeyName || ''] || op.sourceKeyName;
+                                  const badgeCls =
+                                    st.tone === 'good'
+                                      ? 'bg-[var(--good-soft)] text-[var(--good)]'
+                                      : st.tone === 'bad'
+                                        ? 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                                        : st.tone === 'warn'
+                                          ? 'bg-[var(--gold)]/15 text-[var(--gold)]'
+                                          : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]';
+
+                                  return (
+                                    <div key={op.id ?? i} className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
+                                      <div className="flex items-center justify-between gap-2">
+                                        <strong className="text-[12.5px]">{srcName}</strong>
+                                        <div className="flex items-center gap-1.5">
+                                          {op.percentage != null && (
+                                            <span className="num-ltr text-[11px] font-bold text-[var(--ink-muted)]">
+                                              {op.percentage}%
+                                            </span>
+                                          )}
+                                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`}>
+                                            {st.text}
+                                          </span>
+                                        </div>
+                                      </div>
+                                      {op.note && (
+                                        <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{op.note}</p>
                                       )}
-                                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`}>
-                                        {st.text}
-                                      </span>
                                     </div>
-                                  </div>
-                                  {op.note && (
-                                    <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{op.note}</p>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
 
-                      {metrics && (
-                        <div>
-                          <strong className="block mb-2 text-[var(--ink)]">النسب والمؤشرات الشرعية الكمية</strong>
-                          <div className="grid grid-cols-2 gap-2">
-                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                              <span className="text-[var(--ink-muted)]">الإيرادات المحرمة</span>
-                              <strong className="num-ltr">
-                                {haramRevenuePct != null ? `${haramRevenuePct.toFixed(2)}%` : '—'}
-                              </strong>
+                          {metrics && (
+                            <div>
+                              <strong className="block mb-2 text-[var(--ink)]">النسب والمؤشرات الشرعية الكمية وتقييم الهيئات الـ 5</strong>
+                              <div className="grid grid-cols-2 gap-2 mb-2.5">
+                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                                  <span className="text-[var(--ink-muted)]">الإيرادات المحرمة</span>
+                                  <strong className="num-ltr">
+                                    {haramRevenuePct != null ? `${haramRevenuePct.toFixed(2)}%` : '—'}
+                                  </strong>
+                                </div>
+                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                                  <span className="text-[var(--ink-muted)]">الديون الربوية</span>
+                                  <strong className="num-ltr">
+                                    {debtRatioPct != null ? `${debtRatioPct.toFixed(2)}%` : '—'}
+                                  </strong>
+                                </div>
+                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                                  <span className="text-[var(--ink-muted)]">تطهير السهم (AAOIFI)</span>
+                                  <strong className="num-ltr">
+                                    {metrics.aaoifiHaramEarningPerShare != null
+                                      ? `${metrics.aaoifiHaramEarningPerShare.toFixed(4)}`
+                                      : '—'}
+                                  </strong>
+                                </div>
+                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
+                                  <span className="text-[var(--ink-muted)]">زكاة السهم</span>
+                                  <strong className="num-ltr">
+                                    {metrics.zakat != null ? `${metrics.zakat.toFixed(4)}` : '—'}
+                                  </strong>
+                                </div>
+                              </div>
+                              {(haramRevenuePct != null || debtRatioPct != null) && (
+                                <div className="flex flex-wrap gap-1.5">
+                                  {SHARIAH_STANDARDS.map((std) => {
+                                    const revOk = haramRevenuePct == null || haramRevenuePct <= std.prohibitedRevenueMax;
+                                    const debtOk = debtRatioPct == null || debtRatioPct <= std.debtMax;
+                                    const passed = revOk && debtOk;
+                                    return (
+                                      <span
+                                        key={std.id}
+                                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                          passed
+                                            ? 'bg-[var(--good-soft)] text-[var(--good)]'
+                                            : 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                                        }`}
+                                      >
+                                        {std.nameEn}: {passed ? 'متوافق' : 'تجاوز الحد'}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
+                              )}
                             </div>
-                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                              <span className="text-[var(--ink-muted)]">الديون الربوية</span>
-                              <strong className="num-ltr">
-                                {debtRatioPct != null ? `${debtRatioPct.toFixed(2)}%` : '—'}
-                              </strong>
-                            </div>
-                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                              <span className="text-[var(--ink-muted)]">تطهير السهم (AAOIFI)</span>
-                              <strong className="num-ltr">
-                                {metrics.aaoifiHaramEarningPerShare != null
-                                  ? `${metrics.aaoifiHaramEarningPerShare.toFixed(4)}`
-                                  : '—'}
-                              </strong>
-                            </div>
-                            <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                              <span className="text-[var(--ink-muted)]">زكاة السهم</span>
-                              <strong className="num-ltr">
-                                {metrics.zakat != null ? `${metrics.zakat.toFixed(4)}` : '—'}
-                              </strong>
-                            </div>
-                          </div>
-                          <div className="flex flex-wrap gap-1.5 mt-2">
-                            {metrics.isCompliantAaoifi != null && (
-                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${metrics.isCompliantAaoifi ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
-                                AAOIFI: {metrics.isCompliantAaoifi ? 'متوافق' : 'غير متوافق'}
-                              </span>
-                            )}
-                            {metrics.isCompliantSp != null && (
-                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${metrics.isCompliantSp ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
-                                S&P: {metrics.isCompliantSp ? 'متوافق' : 'غير متوافق'}
-                              </span>
-                            )}
-                          </div>
-                        </div>
+                          )}
+                        </>
                       )}
 
                       <Link href="/tools" className="text-[12px] font-bold text-[var(--accent)] no-underline hover:underline">

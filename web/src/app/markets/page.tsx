@@ -28,6 +28,7 @@ interface FundRow {
   assetManagerName?: string;
   assetManagerNameAr?: string;
   typeNameAr?: string;
+  logoUrl?: string | null;
   currentPrice?: number | null;
   dailyChange?: number | null;
   return1Y?: number | null;
@@ -94,6 +95,7 @@ export default function MarketsPage() {
   const [sectors, setSectors] = useState<SectorRow[]>([]);
   const [compareIds, setCompareIds] = useState<FundRow[]>([]);
   const [favs, setFavs] = useState<string[]>([]);
+  const [fallbackPrices, setFallbackPrices] = useState<Record<string, number>>({});
 
   useEffect(() => {
     try {
@@ -102,6 +104,17 @@ export default function MarketsPage() {
     } catch {
       // ignore
     }
+    fetch('/data/egx-growth-peg.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { stocks?: Record<string, { price?: number | null }> } | null) => {
+        if (!d?.stocks) return;
+        const map: Record<string, number> = {};
+        for (const [k, v] of Object.entries(d.stocks)) {
+          if (typeof v?.price === 'number' && v.price > 0) map[k.toUpperCase()] = v.price;
+        }
+        setFallbackPrices(map);
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -358,9 +371,22 @@ export default function MarketsPage() {
                       </button>
                     </td>
                     <td className="py-3 px-4">
-                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex flex-col">
-                        <strong className="text-[var(--ink)]">{f.displayName || f.nameAr}</strong>
-                        <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerName || f.assetManagerNameAr}</small>
+                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex items-center gap-3">
+                        {f.logoUrl ? (
+                          <img
+                            src={f.logoUrl}
+                            alt={f.displayName || f.nameAr}
+                            className="w-9 h-9 rounded-xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
+                          />
+                        ) : (
+                          <span className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-[13px] grid place-items-center shrink-0">
+                            {(f.displayName || f.nameAr || 'ص').slice(0, 1)}
+                          </span>
+                        )}
+                        <div className="flex flex-col min-w-0">
+                          <strong className="text-[var(--ink)]">{f.displayName || f.nameAr}</strong>
+                          <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerName || f.assetManagerNameAr}</small>
+                        </div>
                       </Link>
                     </td>
                     <td className="py-3 px-4 hidden sm:table-cell">
@@ -402,8 +428,11 @@ export default function MarketsPage() {
             </thead>
             <tbody>
               {stocks.map((s) => {
-                const price = s.closingPrice ?? s.closePrice ?? s.lastPrice;
-                const compliant = (s.shariahStatus || '').toLowerCase() === 'compliant';
+                const rawPrice = s.closingPrice ?? s.closePrice ?? s.lastPrice;
+                const price = rawPrice != null && rawPrice > 0 ? rawPrice : (fallbackPrices[s.ticker.toUpperCase()] ?? null);
+                const normShariah = (s.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
+                const compliant = normShariah === 'compliant';
+                const nonCompliant = normShariah === 'noncompliant' || normShariah === 'haram';
                 const isFav = favs.includes(s.ticker);
                 return (
                   <tr key={s.ticker} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
@@ -415,8 +444,8 @@ export default function MarketsPage() {
                     </td>
                     <td className="py-3 px-4 hidden sm:table-cell">{s.sectorNameAr || 'عام'}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${compliant ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
-                        {compliant ? 'متوافق' : 'غير متوافق / مراجعة'}
+                      <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${compliant ? 'bg-[var(--good-soft)] text-[var(--good)]' : nonCompliant ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : 'bg-[var(--surface-subtle)]'}`}>
+                        {compliant ? 'متوافق' : nonCompliant ? 'غير متوافق' : 'قيد المراجعة'}
                       </span>
                     </td>
                     <td className="py-3 px-4 num-ltr font-extrabold">{price != null ? price.toFixed(2) : '—'}</td>
