@@ -117,29 +117,6 @@ export class AssistantPageComponent implements OnInit {
 
   newInst: number | string = '';
 
-  readonly presets: Array<{ label: string; h: HealthRawInput; inv: InvestmentRawInput }> = [
-    {
-      label: 'أحمد (28 سنة · موظف)',
-      h: { age: 28, incomeType: 'fixed', income: 20000, essentials: 12000, installments: 2000, wants: 6000, hasDebt: 'no', cash: 40000, emMode: 'unknown', stability: 'medium', earners: '1', dependents: 'no', ausChoice: 'yes' },
-      inv: { q1: '5', q2: '5', q3: '5', q4: '5', q5: '5', q6: '0', q7: '5', q8: 'maybe', q9: '3_to_5', q10: 'somewhat', q11: 'yes', experienceMode: 'hands_off', manualRemoveGold: false }
-    },
-    {
-      label: 'سارة (30 سنة · دخلين)',
-      h: { age: 30, incomeType: 'fixed', income: 32000, essentials: 14000, installments: 0, wants: 8000, hasDebt: 'no', cash: 250000, emMode: 'amount', emAmount: 100000, stability: 'stable', earners: '2', dependents: 'no' },
-      inv: { q1: '10', q2: '10', q3: '10', q4: '10', q5: '10', q6: '10', q7: '10', q8: 'no', q9: '6_to_10', q10: 'not', q11: 'no', experienceMode: 'self_directed', manualRemoveGold: false }
-    },
-    {
-      label: 'كريم (عليه دين بفايدة)',
-      h: { age: 32, incomeType: 'fixed', income: 25000, essentials: 11000, installments: 3000, wants: 6000, hasDebt: 'yes', debtBalance: 60000, debtRate: 36, cash: 20000, emMode: 'amount', emAmount: 15000, stability: 'medium', earners: '1', dependents: 'no' },
-      inv: { q1: '5', q2: '5', q3: '5', q4: '5', q5: '5', q6: '5', q7: '5', q8: 'maybe', q9: '3_to_5', q10: 'not', q11: 'no', experienceMode: 'hands_off', manualRemoveGold: false }
-    },
-    {
-      label: 'محمود (دخل متغير)',
-      h: { age: 35, incomeType: 'variable', income: 25000, minIncome: 12000, essentials: 11000, installments: 0, wants: 7000, hasDebt: 'no', cash: 30000, emMode: 'amount', emAmount: 20000, stability: 'medium', earners: '1', dependents: 'no' },
-      inv: { q1: '5', q2: '5', q3: '5', q4: '5', q5: '5', q6: '5', q7: '5', q8: 'maybe', q9: '3_to_5', q10: 'somewhat', q11: 'yes', experienceMode: 'hands_off', manualRemoveGold: false }
-    }
-  ];
-
   healthResult: FinancialHealthResult = computeFinancialHealth(this.h);
   invResult: InvestmentResult = computeInvestment(this.healthResult, this.inv);
   fundMatches: RecommendedFundMatch[] = [];
@@ -224,13 +201,26 @@ export class AssistantPageComponent implements OnInit {
     this.mode = m;
   }
 
-  applyPreset(idx: number): void {
-    const p = this.presets[idx];
-    if (!p) return;
-    this.h = { ...p.h };
-    this.inv = { ...p.inv };
-    this.stepError = '';
-    this.jumpToDashboard();
+  get stepIndex(): number {
+    const idx = this.activeSteps.indexOf(this.step);
+    return idx >= 0 ? idx : 0;
+  }
+
+  stepLabel(id: WizardStepId): string {
+    const labels: Record<WizardStepId, string> = {
+      h1: 'السن والدخل',
+      h2: 'المصاريف والأقساط',
+      h3: 'تغطية الأقساط',
+      h4: 'الديون والسيولة',
+      h5: 'الاستقرار والمعالين',
+      i1: 'أسلوب الاستثمار',
+      i2: 'مقياس تقبل المخاطر',
+      i3: 'تحمل التقلبات',
+      i4: 'الأفق الزمني والشريعة',
+      p: 'التفضيلات النهائية',
+      dash: 'لوحة الخطة المالية'
+    };
+    return labels[id] ?? id;
   }
 
   resetWizard(): void {

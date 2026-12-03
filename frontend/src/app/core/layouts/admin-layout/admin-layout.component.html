@@ -9,14 +9,17 @@
     </div>
 
     <nav class="sidebar-nav" aria-label="أقسام الإدارة">
-      <a *ngFor="let item of navItems"
-         [routerLink]="item.path"
-         routerLinkActive="active"
-         (click)="closeDrawer()"
-         class="sidebar-link">
-        <lucide-icon [img]="item.icon" size="17"></lucide-icon>
-        <span>{{ item.label }}</span>
-      </a>
+      <div class="sidebar-group" *ngFor="let group of navGroups">
+        <div class="sidebar-group-label">{{ group.title }}</div>
+        <a *ngFor="let item of group.items"
+           [routerLink]="item.path"
+           routerLinkActive="active"
+           (click)="closeDrawer()"
+           class="sidebar-link">
+          <lucide-icon [img]="item.icon" size="16"></lucide-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      </div>
     </nav>
 
     <div class="sidebar-footer">
@@ -51,7 +54,7 @@
     </div>
 
     <div class="admin-content">
-      <div class="admin-content-inner">
+      <div #adminContentInner class="admin-content-inner">
         <router-outlet></router-outlet>
       </div>
     </div>

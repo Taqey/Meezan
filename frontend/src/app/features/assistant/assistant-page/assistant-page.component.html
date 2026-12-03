@@ -28,22 +28,34 @@
 
   <!-- ==================== MODE 1: FULL GUIDED JOURNEY ==================== -->
   <ng-container *ngIf="mode === 'journey'">
-    <!-- Presets Strip -->
-    <div class="presets-bar">
-      <span class="presets-label">جرّب حالة مصرية جاهزة فوراً:</span>
-      <div class="preset-chips">
-        <button type="button" *ngFor="let p of presets; let i = index" (click)="applyPreset(i)">
-          {{ p.label }}
-        </button>
-      </div>
-      <button type="button" class="reset-link" *ngIf="step === 'dash'" (click)="resetWizard()">
+    <!-- Dashboard Action Bar -->
+    <div class="dash-topbar" *ngIf="step === 'dash'">
+      <span class="dash-topbar-hint">خطة مالية مخصصة حسب بياناتك الفعلية</span>
+      <button type="button" class="reset-link" (click)="resetWizard()">
         <lucide-icon [img]="ResetIcon" size="14"></lucide-icon>
-        <span>ابدأ الأسئلة من الأول</span>
+        <span>تعديل الإجابات من الأول</span>
       </button>
     </div>
 
-    <!-- Wizard Step Card -->
-    <div class="wizard-card" *ngIf="step !== 'dash'">
+    <!-- 2-Column Wizard Layout (Vertical Step-Tracker Rail + Question Card) -->
+    <div class="wizard-layout" *ngIf="step !== 'dash'">
+      <aside class="wizard-rail" aria-label="خطوات التقييم">
+        <div class="rail-header">
+          <span>خطوات بناء خطتك</span>
+          <strong>{{ stepIndex + 1 }} / {{ activeSteps.length - 1 }}</strong>
+        </div>
+        <ol class="rail-list">
+          <li *ngFor="let s of activeSteps.slice(0, -1); let i = index"
+              class="rail-step"
+              [class.active]="s === step"
+              [class.done]="i < stepIndex">
+            <span class="rail-num">{{ i + 1 }}</span>
+            <span class="rail-title">{{ stepLabel(s) }}</span>
+          </li>
+        </ol>
+      </aside>
+
+      <div class="wizard-card">
       <div class="wizard-progress">
         <div class="progress-track">
           <div class="progress-fill" [style.width.%]="stepProgressPct"></div>
@@ -330,6 +342,7 @@
             <lucide-icon [img]="ArrowLeftIcon" size="16"></lucide-icon>
           </button>
         </div>
+      </div>
       </div>
     </div>
 

@@ -1,17 +1,10 @@
-import { Injectable, OnDestroy } from '@angular/core';
+import { Injectable } from '@angular/core';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-
-gsap.registerPlugin(ScrollTrigger);
 
 @Injectable({
   providedIn: 'root'
 })
-export class MotionService implements OnDestroy {
-  private lenis: Lenis | null = null;
-  private tickerCb: ((time: number) => void) | null = null;
-
+export class MotionService {
   get prefersReducedMotion(): boolean {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return false;
@@ -19,105 +12,103 @@ export class MotionService implements OnDestroy {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  initSmoothScroll(): void {
-    if (typeof window === 'undefined' || this.lenis || this.prefersReducedMotion) {
-      return;
-    }
-    this.lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
-    });
-
-    this.lenis.on('scroll', ScrollTrigger.update);
-    this.tickerCb = (time: number) => {
-      this.lenis?.raf(time * 1000);
-    };
-    gsap.ticker.add(this.tickerCb);
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  animateHeroEntrance(container: HTMLElement): void {
-    if (this.prefersReducedMotion) return;
-    const targets = container.querySelectorAll('.gsap-hero-item');
-    if (!targets.length) return;
-
+  /**
+   * 60fps route transition on main view container.
+   * Uses GPU-composited opacity + translateY only (zero scroll hijacking, zero blur).
+   */
+  animatePageEnter(el: HTMLElement | null): void {
+    if (!el || this.prefersReducedMotion) return;
+    gsap.killTweensOf(el);
     gsap.fromTo(
-      targets,
-      { opacity: 0, y: 22, filter: 'blur(6px)' },
+      el,
+      { opacity: 0, y: 12 },
       {
         opacity: 1,
         y: 0,
-        filter: 'blur(0px)',
-        duration: 0.72,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'filter,transform'
+        duration: 0.32,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity'
       }
     );
   }
 
-  animateNumberLineBars(container: HTMLElement): void {
-    if (this.prefersReducedMotion) return;
+  animateHeroEntrance(container: HTMLElement | null): void {
+    if (!container || this.prefersReducedMotion) return;
+    const targets = container.querySelectorAll('.gsap-hero-item');
+    if (!targets.length) return;
+
+    gsap.killTweensOf(targets);
+    gsap.fromTo(
+      targets,
+      { opacity: 0, y: 16 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        stagger: 0.06,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity'
+      }
+    );
+  }
+
+  animateNumberLineBars(container: HTMLElement | null): void {
+    if (!container || this.prefersReducedMotion) return;
     const bars = container.querySelectorAll('.nl-bar span, .nl-seg');
     if (!bars.length) return;
 
+    gsap.killTweensOf(bars);
     gsap.fromTo(
       bars,
       { scaleX: 0, transformOrigin: 'right center' },
       {
         scaleX: 1,
-        duration: 0.85,
-        stagger: 0.07,
+        duration: 0.65,
+        stagger: 0.05,
         ease: 'power3.out',
-        scrollTrigger: {
-          trigger: container,
-          start: 'top 85%',
-          once: true
-        }
+        force3D: true,
+        clearProps: 'transform'
       }
     );
   }
 
-  animateStaggerCards(container: HTMLElement, selector = '.value-card, .reco-card, .kpi-tile'): void {
-    if (this.prefersReducedMotion) return;
+  animateStaggerCards(container: HTMLElement | null, selector = '.mz-stagger-item'): void {
+    if (!container || this.prefersReducedMotion) return;
     const cards = container.querySelectorAll(selector);
     if (!cards.length) return;
 
+    gsap.killTweensOf(cards);
     gsap.fromTo(
       cards,
-      { opacity: 0, y: 20 },
+      { opacity: 0, y: 14 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.55,
-        stagger: 0.08,
+        duration: 0.38,
+        stagger: 0.05,
         ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: container,
-          start: 'top 86%',
-          once: true
-        }
+        force3D: true,
+        clearProps: 'transform,opacity'
       }
     );
   }
 
   animateStepTransition(el: HTMLElement | null): void {
     if (!el || this.prefersReducedMotion) return;
+    gsap.killTweensOf(el);
     gsap.fromTo(
       el,
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out', clearProps: 'transform' }
+      { opacity: 0, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.28,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity'
+      }
     );
-  }
-
-  ngOnDestroy(): void {
-    if (this.tickerCb) {
-      gsap.ticker.remove(this.tickerCb);
-      this.tickerCb = null;
-    }
-    this.lenis?.destroy();
-    this.lenis = null;
   }
 }

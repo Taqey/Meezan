@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   ActivatedRoute,
@@ -30,6 +30,7 @@ import {
 } from 'lucide-angular';
 import { AdminAuthService } from '../../auth/admin-auth.service';
 import { ThemeService } from '../../services/theme.service';
+import { MotionService } from '../../services/motion.service';
 import { ToastHostComponent } from '../../../shared/components/toast-host/toast-host.component';
 import { MzBrandLogoComponent } from '../../../shared/components/mz-brand-logo/mz-brand-logo.component';
 import { MzThemeToggleComponent } from '../../../shared/components/mz-theme-toggle/mz-theme-toggle.component';
@@ -38,6 +39,11 @@ interface AdminNavItem {
   path: string;
   label: string;
   icon: LucideIconData;
+}
+
+interface AdminNavGroup {
+  title: string;
+  items: AdminNavItem[];
 }
 
 /**
@@ -69,18 +75,45 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   readonly LogOutIcon = LogOut;
   readonly BackIcon = ArrowLeft;
 
-  readonly navItems: AdminNavItem[] = [
-    { path: 'market-data', label: 'سحب بيانات السوق (Live & Quarterly)', icon: Database },
-    { path: 'manual-edit', label: 'تعديل بيانات السوق يدوياً', icon: Edit3 },
-    { path: 'shariah-edit', label: 'تعديل البيانات الشرعية', icon: ShieldCheck },
-    { path: 'index-files', label: 'رفع ملفات المؤشرات (Excel)', icon: Upload },
-    { path: 'shariah-seed', label: 'تحديث وبذر بيانات الشريعة', icon: ShieldCheck },
-    { path: 'shariah-reports', label: 'رفع تقارير فيصل/أسطول (PDF)', icon: FileText },
-    { path: 'review-queue', label: 'قائمة المراجعة', icon: ClipboardCheck },
-    { path: 'stocks', label: 'إدارة الأسهم والقطاعات والمؤشرات', icon: Layers },
-    { path: 'funds', label: 'إدارة الصناديق', icon: PiggyBank },
-    { path: 'settings', label: 'إعدادات النظام والمساعد', icon: SlidersHorizontal }
+  readonly navGroups: AdminNavGroup[] = [
+    {
+      title: 'العمليات والأتمتة',
+      items: [
+        { path: 'market-data', label: 'سحب بيانات السوق', icon: Database },
+        { path: 'review-queue', label: 'قائمة المراجعة', icon: ClipboardCheck }
+      ]
+    },
+    {
+      title: 'السوق والأسهم',
+      items: [
+        { path: 'stocks', label: 'الأسهم والقطاعات والمؤشرات', icon: Layers },
+        { path: 'manual-edit', label: 'تعديل الأسعار يدوياً', icon: Edit3 },
+        { path: 'index-files', label: 'ملفات المؤشرات (Excel)', icon: Upload }
+      ]
+    },
+    {
+      title: 'الصناديق الاستثمارية',
+      items: [
+        { path: 'funds', label: 'إدارة الصناديق', icon: PiggyBank }
+      ]
+    },
+    {
+      title: 'الشريعة والتقارير',
+      items: [
+        { path: 'shariah-edit', label: 'تعديل البيانات الشرعية', icon: ShieldCheck },
+        { path: 'shariah-seed', label: 'بذر وتحديث الشريعة', icon: ShieldCheck },
+        { path: 'shariah-reports', label: 'تقارير فيصل/أسطول (PDF)', icon: FileText }
+      ]
+    },
+    {
+      title: 'إعدادات المنصة',
+      items: [
+        { path: 'settings', label: 'ثوابت المساعد والنظام', icon: SlidersHorizontal }
+      ]
+    }
   ];
+
+  @ViewChild('adminContentInner') adminContentInner?: ElementRef<HTMLElement>;
 
   pageTitle = 'لوحة الإدارة';
   pageSubtitle = '';
@@ -92,6 +125,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   constructor(
     private readonly auth: AdminAuthService,
     readonly themeService: ThemeService,
+    private readonly motion: MotionService,
     private readonly router: Router,
     private readonly route: ActivatedRoute,
     private readonly meta: Meta
@@ -105,6 +139,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       .subscribe(() => {
         this.updateTitles();
         this.closeDrawer();
+        requestAnimationFrame(() => {
+          this.motion.animatePageEnter(this.adminContentInner?.nativeElement ?? null);
+        });
       });
     this.resizeHandler = () => {
       if (this.drawerOpen) {

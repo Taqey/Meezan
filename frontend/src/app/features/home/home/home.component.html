@@ -1,158 +1,235 @@
-<!-- Airy Centered Modern FinTech Hero with 60fps Interactive Canvas -->
-<section class="ft-hero">
-  <app-hero-canvas></app-hero-canvas>
-  <div class="ft-hero-inner">
-    <div class="saved-pill gsap-hero-item" *ngIf="savedProfile">
-      <span>خطتك المحفوظة: <b>{{ savedProfile.investorTypeAr }}</b> ({{ savedProfile.monthlyInvestAmount | number:'1.0-0' }} ج.م/شهر)</span>
-      <a routerLink="/assistant" [queryParams]="{ preset: 'dash' }">عرض الخطة ←</a>
+<div class="home-page">
+  <!-- 1. HERO: Editorial Storytelling + Live Number-Line Preview -->
+  <section class="hero-section">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge gsap-hero-item">
+          <lucide-icon [img]="ScaleIcon" size="15"></lucide-icon>
+          <span>المساعد الاقتصادي الشخصي للسوق المصري</span>
+        </div>
+
+        <h1 class="hero-title gsap-hero-item">
+          قراراتك المالية في مصر...
+          <span>بميزان واضح، مش تخمين</span>
+        </h1>
+
+        <p class="hero-desc gsap-hero-item">
+          من أول تنظيم مرتبك ومصاريفك في ظل التضخم، لحد قرار الكاش ولا التقسيط ولا شراء الشقة، وصولاً لأفضل الصناديق الاستثمارية المناسبة لشخصيتك ومستوى خبرتك.
+        </p>
+
+        <div class="hero-actions gsap-hero-item">
+          <a routerLink="/assistant" class="btn-primary-hero">
+            <span>ابدأ خطتك المالية الآن</span>
+            <lucide-icon [img]="ArrowLeftIcon" size="18"></lucide-icon>
+          </a>
+          <a routerLink="/funds" class="btn-secondary-hero">
+            <span>استعرض الصناديق</span>
+            <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+          </a>
+        </div>
+
+        <div class="hero-proof gsap-hero-item">
+          <div class="proof-pill">
+            <strong [appCountUp]="totalFundsCount || 172">172</strong>
+            <span>صندوق استثماري</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-pill">
+            <strong [appCountUp]="totalStocksCount || 261">261</strong>
+            <span>سهم بالبورصة</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-pill">
+            <strong [appCountUp]="indicesCount">8</strong>
+            <span>مؤشرات رسمية</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Preview Card: Sample Egyptian Investor Number-Line -->
+      <div class="hero-preview gsap-hero-item">
+        <div class="preview-card">
+          <div class="preview-head">
+            <div>
+              <span class="preview-kicker">مثال حي لخطة ميزان</span>
+              <h3>توزيع فائض شهري: <strong class="mz-ltr">25,000 EGP</strong></h3>
+            </div>
+            <span class="preview-badge">متوازن · شرعي</span>
+          </div>
+
+          <div class="nl-track-wrap">
+            <div class="nl-bar">
+              <span class="nl-seg seg-equity" style="width: 40%" title="صناديق أسهم شرعية 40%"></span>
+              <span class="nl-seg seg-fixed" style="width: 30%" title="صناديق نقدية وعائد ثابت 30%"></span>
+              <span class="nl-seg seg-gold" style="width: 20%" title="ذهب وتحوط تضخم 20%"></span>
+              <span class="nl-seg seg-cash" style="width: 10%" title="سيولة طوارئ 10%"></span>
+            </div>
+            <div class="nl-ticks">
+              <span>0%</span>
+              <span>40%</span>
+              <span>70%</span>
+              <span>90%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="preview-rows">
+            <div class="preview-row">
+              <div class="pr-label"><i class="dot seg-equity"></i><span>صندوق أسهم شرعي (نمو)</span></div>
+              <div class="pr-val mz-ltr">10,000 EGP · 40%</div>
+            </div>
+            <div class="preview-row">
+              <div class="pr-label"><i class="dot seg-fixed"></i><span>صندوق نقدي / عائد يومي</span></div>
+              <div class="pr-val mz-ltr">7,500 EGP · 30%</div>
+            </div>
+            <div class="preview-row">
+              <div class="pr-label"><i class="dot seg-gold"></i><span>ذهب وتحوط من التضخم</span></div>
+              <div class="pr-val mz-ltr">5,000 EGP · 20%</div>
+            </div>
+            <div class="preview-row">
+              <div class="pr-label"><i class="dot seg-cash"></i><span>احتياطي طوارئ فوري</span></div>
+              <div class="pr-val mz-ltr">2,500 EGP · 10%</div>
+            </div>
+          </div>
+
+          <a routerLink="/assistant" class="preview-footer-link">
+            <span>احسب خطتك بأرقامك الحقيقية في أقل من دقيقتين</span>
+            <lucide-icon [img]="ChevronLeftIcon" size="16"></lucide-icon>
+          </a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <h1 class="gsap-hero-item">قراراتك المالية والاستثمارية في مصر... <span>بأرقام واضحة.</span></h1>
-    <p class="ft-hero-sub gsap-hero-item">
-      رتّب ميزانيتك، احسب صندوق طوارئك، قارن بين الكاش والتقسيط والمرابحة أو شراء العقار، ووزّع استثمارك على أفضل الصناديق أو الفئات حسب خبرتك ووقتك.
-    </p>
-
-    <div class="ft-hero-cta gsap-hero-item">
-      <a routerLink="/assistant" class="btn btn-primary">
-        ابدأ المساعد الاقتصادي
-        <lucide-icon [img]="ArrowLeftIcon" size="16"></lucide-icon>
-      </a>
-      <a routerLink="/assistant" [queryParams]="{ preset: 'dash' }" class="btn btn-outline">
-        شاهد مثالاً عملياً
-      </a>
+  <!-- Saved Profile Banner -->
+  <section class="saved-banner-wrap" *ngIf="savedProfile">
+    <div class="container">
+      <div class="saved-banner">
+        <div>
+          <span class="saved-kicker">خطتك المحفوظة جاهزة</span>
+          <h3>ملفك المالي: {{ savedProfile.investorTypeAr || 'شخصي' }} — استثمار شهري {{ savedProfile.monthlyInvestAmount | number:'1.0-0' }} ج.م</h3>
+        </div>
+        <a routerLink="/assistant" class="btn-outline-sm">
+          <span>استكمل أو عدّل خطتك</span>
+          <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <div class="ft-intent-strip gsap-hero-item" aria-label="اختصارات سريعة">
-      <a routerLink="/assistant" class="intent-pill">
-        <lucide-icon [img]="CompassIcon" size="16"></lucide-icon>
-        <span>الرحلة الكاملة (صحتك ← استثمارك)</span>
-      </a>
-      <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }" class="intent-pill">
-        <lucide-icon [img]="CalculatorIcon" size="16"></lucide-icon>
-        <span>كاش ولا تقسيط ولا مرابحة؟</span>
-      </a>
-      <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }" class="intent-pill">
-        <lucide-icon [img]="BuildingIcon" size="16"></lucide-icon>
-        <span>شراء شقة ولا إيجار؟</span>
-      </a>
-      <a routerLink="/funds" class="intent-pill">
-        <lucide-icon [img]="PieChartIcon" size="16"></lucide-icon>
-        <span>الصناديق والأسهم</span>
-      </a>
+  <!-- 2. THREE REAL EGYPTIAN DECISIONS -->
+  <section class="home-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">أدوات القرار اليومي</span>
+        <h2>قبل ما تاخد قرار مالي كبير... اسأل ميزان</h2>
+        <p>حاسبات عملية مبنية على واقع الفائدة والتضخم والأسعار في السوق المصري.</p>
+      </div>
+
+      <div class="decisions-grid">
+        <a routerLink="/assistant" [queryParams]="{ mode: 'financing' }" class="decision-card mz-stagger-item">
+          <div class="dc-icon"><lucide-icon [img]="CalculatorIcon" size="22"></lucide-icon></div>
+          <h3>كاش vs تقسيط vs مرابحة</h3>
+          <p>تحسبلك الفرق الحقيقي بين الدفع كاش وتقسيط 0% أو مرابحة، مع حساب الفرصة البديلة لاستثمار الكاش.</p>
+          <span class="dc-link">احسبها الآن <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'realestate' }" class="decision-card mz-stagger-item">
+          <div class="dc-icon"><lucide-icon [img]="BuildingIcon" size="22"></lucide-icon></div>
+          <h3>شراء شقة vs إيجار</h3>
+          <p>مقارنة دقيقة بين قسط التمليك والمقدم مقابل الإيجار واستثمار الفارق على مدار 5 إلى 15 سنة.</p>
+          <span class="dc-link">قارن الآن <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+
+        <a routerLink="/assistant" [queryParams]="{ mode: 'inflation' }" class="decision-card mz-stagger-item">
+          <div class="dc-icon"><lucide-icon [img]="FlameIcon" size="22"></lucide-icon></div>
+          <h3>حاسبة الغلا والتضخم</h3>
+          <p>شوف القوة الشرائية لمدخراتك بعد 3 أو 5 سنين، وإزاي تحمي فلوسك بعائد أعلى من التضخم.</p>
+          <span class="dc-link">اختبر مدخراتك <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Interactive Allocation Number-Line Preview -->
-<section class="ft-section">
-  <div class="nl-showcase">
-    <div class="nl-top">
+  <!-- 3. HOW MEEZAN WORKS -->
+  <section class="home-section surface-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">منهجية العمل</span>
+        <h2>إزاي ميزان بيبني خطتك؟</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card mz-stagger-item">
+          <span class="step-num">01</span>
+          <h3>تحليل الوضع المالي</h3>
+          <p>بتحدد دخلك، التزاماتك، صندوق الطوارئ، ومستوى خبرتك في الاستثمار بدون أي مصطلحات معقدة.</p>
+        </div>
+        <div class="step-card mz-stagger-item">
+          <span class="step-num">02</span>
+          <h3>خط الأرقام والنسب</h3>
+          <p>بنطلعلك توزيع واضح بالجنيه والنسبة لكل وعاء (أسهم، نقدي، ذهب، طوارئ) حسب هدفك وأفقك الزمني.</p>
+        </div>
+        <div class="step-card mz-stagger-item">
+          <span class="step-num">03</span>
+          <h3>ترشيح الصندوق الأنسب</h3>
+          <p>لو مبتدئ أو وقتك محدود بنرشحلك أفضل صندوق لكل فئة؛ ولو محترف بنحددلك الفئات والأوزان فقط بدون ترشيح أسهم فردية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MARKETS GATEWAY -->
+  <section class="home-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">بيانات السوق المباشرة</span>
+        <h2>أقسام السوق والتحليل الشرعي</h2>
+      </div>
+
+      <div class="markets-grid">
+        <a routerLink="/funds" class="market-tile mz-stagger-item">
+          <div class="mt-head">
+            <div class="mt-icon"><lucide-icon [img]="PieChartIcon" size="20"></lucide-icon></div>
+            <span class="mt-count">{{ totalFundsCount || 172 }} صندوق</span>
+          </div>
+          <h3>الصناديق الاستثمارية</h3>
+          <p>مقارنة العوائد، المصاريف الإدارية، ومستوى المخاطرة والتوافق الشرعي لكل صندوق مصري.</p>
+        </a>
+
+        <a routerLink="/stocks" class="market-tile mz-stagger-item">
+          <div class="mt-head">
+            <div class="mt-icon"><lucide-icon [img]="TrendingUpIcon" size="20"></lucide-icon></div>
+            <span class="mt-count">{{ totalStocksCount || 261 }} سهم</span>
+          </div>
+          <h3>الأسهم والقيمة العادلة</h3>
+          <p>أسعار الإغلاق، القيمة العادلة المقدرة، وفحص التوافق الشرعي للأسهم المدرجة.</p>
+        </a>
+
+        <a routerLink="/indices" class="market-tile mz-stagger-item">
+          <div class="mt-head">
+            <div class="mt-icon"><lucide-icon [img]="ShieldCheckIcon" size="20"></lucide-icon></div>
+            <span class="mt-count">{{ indicesCount }} مؤشرات</span>
+          </div>
+          <h3>المؤشرات والقطاعات</h3>
+          <p>تحليل مكونات EGX30 و EGX70 و EGX33 الشريعة ونسب التوافق داخل كل مؤشر.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CLOSING CTA -->
+  <section class="closing-cta">
+    <div class="container closing-inner">
       <div>
-        <h2>شريط توزيع القيمة الكلية للاستثمار</h2>
-        <p>بعد الإجابة عن أسئلتك، يحدد ميزان المبلغ الشهري للاستثمار ويوزعه على الفئات — ويرشح لك أفضل صندوق في كل فئة إذا لم يكن لديك وقت لمتابعة البورصة.</p>
+        <h2>جاهز ترتب فلوسك بخطوات واضحة؟</h2>
+        <p>ابدأ رحلة المساعد الاقتصادي دلوقتي واحصل على خطتك المخصصة في دقيقتين.</p>
       </div>
-      <div class="nl-figure">
-        <span>مثال شهري</span>
-        <strong class="tabular-nums">5,000 ج.م</strong>
-      </div>
+      <a routerLink="/assistant" class="btn-primary-hero">
+        <span>ابدأ المساعد الاقتصادي</span>
+        <lucide-icon [img]="ArrowLeftIcon" size="18"></lucide-icon>
+      </a>
     </div>
-
-    <div class="nl-bar" aria-hidden="true">
-      <span class="seg-1" style="width: 37%;">37%</span>
-      <span class="seg-2" style="width: 39%;">39%</span>
-      <span class="seg-3" style="width: 16%;">16%</span>
-      <span class="seg-4" style="width: 8%;">8%</span>
-    </div>
-
-    <div class="nl-items">
-      <div class="nl-item">
-        <i class="dot seg-1"></i>
-        <div>
-          <span>دخل ثابت ونقدي</span>
-          <strong class="tabular-nums">1,850 ج.م</strong>
-        </div>
-      </div>
-      <div class="nl-item">
-        <i class="dot seg-2"></i>
-        <div>
-          <span>مؤشرات وأسهم عامة</span>
-          <strong class="tabular-nums">1,950 ج.م</strong>
-        </div>
-      </div>
-      <div class="nl-item">
-        <i class="dot seg-3"></i>
-        <div>
-          <span>قطاعات ونمو</span>
-          <strong class="tabular-nums">800 ج.م</strong>
-        </div>
-      </div>
-      <div class="nl-item">
-        <i class="dot seg-4"></i>
-        <div>
-          <span>تحوط بالذهب</span>
-          <strong class="tabular-nums">400 ج.م</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3-Column Clean FinTech Value Grid -->
-<section class="ft-section">
-  <div class="value-grid">
-    <a routerLink="/assistant" class="value-card">
-      <div class="value-icon"><lucide-icon [img]="CompassIcon" size="20"></lucide-icon></div>
-      <h3>مساعد اقتصادي متكامل</h3>
-      <p>تحليل الميزانية 50/30/20، حساب صندوق الطوارئ بالشهور، خطة الديون، وحماية مدخراتك من التضخم.</p>
-      <span class="value-link">افتح المساعد <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-
-    <a routerLink="/funds" class="value-card">
-      <div class="value-icon"><lucide-icon [img]="PieChartIcon" size="20"></lucide-icon></div>
-      <h3>ترشيح أفضل الصناديق أو الفئات</h3>
-      <p>لو مبتدئ أو مشغول، نرشح لك أعلى صندوق في كل فئة. ولو خبير، نعرض لك نسب الفئات فقط دون ترشيح أسهم فردية.</p>
-      <span class="value-link">دليل الصناديق <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-
-    <a routerLink="/shariah-standards" class="value-card">
-      <div class="value-icon"><lucide-icon [img]="ShieldCheckIcon" size="20"></lucide-icon></div>
-      <h3>شفافية شرعية وقيمة عادلة</h3>
-      <p>آراء 7 جهات شرعية مستقلة وحاسبة تطهير دقيقة، مع تقييم الأسهم عبر 4 نماذج كمية معيارية.</p>
-      <span class="value-link">المعايير والأسهم <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon></span>
-    </a>
-  </div>
-</section>
-
-<!-- Live Market Movers -->
-<section class="ft-section">
-  <div class="section-head">
-    <div>
-      <h2>أبرز تحركات السوق اليوم</h2>
-      <p>نظرة سريعة على الأسهم الأكثر تحركاً مع السعر العادل والحكم الشرعي.</p>
-    </div>
-    <a routerLink="/stocks" class="text-link">
-      عرض كل الأسهم
-      <lucide-icon [img]="ChevronLeftIcon" size="15"></lucide-icon>
-    </a>
-  </div>
-
-  <div class="leader-grid" *ngIf="loading" aria-busy="true">
-    <div class="skeleton-card" *ngFor="let slot of skeletonSlots">
-      <div class="sk-line sk-w-40"></div>
-      <div class="sk-line sk-w-75"></div>
-      <div class="sk-line sk-w-55"></div>
-    </div>
-  </div>
-
-  <div class="leader-grid" *ngIf="!loading && topCards.length">
-    <mz-listing-card
-      *ngFor="let c of topCards; let i = index; trackBy: trackCard"
-      [card]="c"
-      [style.--item-index]="i">
-    </mz-listing-card>
-  </div>
-
-  <div *ngIf="!loading && !topCards.length" class="empty-state">
-    <p>لا توجد بيانات أسهم محملة حالياً — يمكنك البدء مباشرة في <a routerLink="/assistant" class="text-link">المساعد الاقتصادي</a>.</p>
-  </div>
-</section>
+  </section>
+</div>

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, NavigationStart, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -43,6 +43,8 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   isDrawerOpen = false;
   isMoreOpen = false;
 
+  @ViewChild('mainContent') mainContent?: ElementRef<HTMLElement>;
+
   readonly headerHeight = 70;
 
   private routerSub: Subscription | null = null;
@@ -65,10 +67,10 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.motion.initSmoothScroll();
     if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
+    this.motion.animatePageEnter(this.mainContent?.nativeElement ?? null);
     this.routerSub = this.router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {
         this.lastNavTrigger = e.navigationTrigger ?? null;
@@ -84,6 +86,9 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
         if (pathnameChanged) {
           if (this.scrollResetTimer !== null) clearTimeout(this.scrollResetTimer);
           this.performScrollReset(previousPathname, newPathname);
+          requestAnimationFrame(() => {
+            this.motion.animatePageEnter(this.mainContent?.nativeElement ?? null);
+          });
         }
       }
     });
