@@ -24,6 +24,8 @@ interface FundRow {
   id: number;
   slug: string;
   nameAr: string;
+  displayName?: string;
+  assetManagerName?: string;
   assetManagerNameAr?: string;
   typeNameAr?: string;
   currentPrice?: number | null;
@@ -39,6 +41,7 @@ interface StockRow {
   nameAr?: string;
   nameEn?: string;
   sectorNameAr?: string;
+  closingPrice?: number | null;
   closePrice?: number | null;
   lastPrice?: number | null;
   changePct?: number | null;
@@ -54,13 +57,24 @@ interface IndexRow {
   shariahCompliancePct?: number | null;
   stockCount?: number;
   constituentCount?: number;
+  constituentsCount?: number;
 }
 
 interface SectorRow {
   id: number;
   nameAr: string;
   stockCount?: number;
+  stocksCount?: number;
   shariahCompliancePct?: number | null;
+  complianceRatePct?: number | null;
+  averageChangePct?: number | null;
+}
+
+interface MarketSnapshotItem {
+  kind: string;
+  code: string;
+  value?: number | null;
+  changePct?: number | null;
 }
 
 const FAV_KEY = 'meezan_fav_symbols';
@@ -120,12 +134,27 @@ export default function MarketsPage() {
             setTotalCount(res.totalCount || 0);
           }
         } else if (tab === 'indices') {
-          const list = await apiFetch<IndexRow[]>('/api/indices');
+          const [list, snapshots] = await Promise.all([
+            apiFetch<IndexRow[]>('/api/indices'),
+            apiFetch<MarketSnapshotItem[]>('/api/market-snapshots').catch(() => [] as MarketSnapshotItem[]),
+          ]);
           if (active) {
+            const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
+            const snapMap = new Map(
+              (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
+            );
+            const enriched = (Array.isArray(list) ? list : []).map((idx) => {
+              const snap = snapMap.get(norm(idx.code));
+              return {
+                ...idx,
+                lastValue: idx.lastValue ?? snap?.value ?? null,
+                changePct: idx.changePct ?? snap?.changePct ?? null,
+              };
+            });
             const q = search.trim().toLowerCase();
             const filtered = q
-              ? list.filter((i) => i.code.toLowerCase().includes(q) || (i.nameAr || '').toLowerCase().includes(q))
-              : list;
+              ? enriched.filter((i) => i.code.toLowerCase().includes(q) || (i.nameAr || '').toLowerCase().includes(q))
+              : enriched;
             setIndices(filtered);
             setTotalCount(filtered.length);
           }
@@ -330,8 +359,8 @@ export default function MarketsPage() {
                     </td>
                     <td className="py-3 px-4">
                       <Link href={`/markets/funds/${f.slug}`} className="no-underline flex flex-col">
-                        <strong className="text-[var(--ink)]">{f.nameAr}</strong>
-                        <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerNameAr}</small>
+                        <strong className="text-[var(--ink)]">{f.displayName || f.nameAr}</strong>
+                        <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerName || f.assetManagerNameAr}</small>
                       </Link>
                     </td>
                     <td className="py-3 px-4 hidden sm:table-cell">
@@ -373,7 +402,7 @@ export default function MarketsPage() {
             </thead>
             <tbody>
               {stocks.map((s) => {
-                const price = s.closePrice ?? s.lastPrice;
+                const price = s.closingPrice ?? s.closePrice ?? s.lastPrice;
                 const compliant = (s.shariahStatus || '').toLowerCase() === 'compliant';
                 const isFav = favs.includes(s.ticker);
                 return (
@@ -419,7 +448,8 @@ export default function MarketsPage() {
                 <th className="py-3 px-4 text-start">المؤشر</th>
                 <th className="py-3 px-4 text-start">الرمز</th>
                 <th className="py-3 px-4 text-start">القيمة</th>
-                <th className="py-3 px-4 text-start">التوافق الشرعي</th>
+                <th className="py-3 px-4 text-start">التغير %</th>
+                <th className="py-3 px-4 text-start">عدد الأسهم</th>
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
@@ -428,8 +458,11 @@ export default function MarketsPage() {
                 <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
                   <td className="py-3 px-4 font-bold">{i.nameAr}</td>
                   <td className="py-3 px-4 num-ltr font-extrabold text-[var(--accent)]">{i.code}</td>
-                  <td className="py-3 px-4 num-ltr">{i.lastValue != null ? i.lastValue.toFixed(2) : '—'}</td>
-                  <td className="py-3 px-4 num-ltr">{i.shariahCompliancePct != null ? `${i.shariahCompliancePct}%` : '—'}</td>
+                  <td className="py-3 px-4 num-ltr">{i.lastValue != null ? i.lastValue.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}</td>
+                  <td className={`py-3 px-4 num-ltr font-bold ${(i.changePct ?? 0) >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
+                    {i.changePct != null ? `${i.changePct >= 0 ? '+' : ''}${i.changePct.toFixed(2)}%` : '—'}
+                  </td>
+                  <td className="py-3 px-4 num-ltr">{i.constituentsCount ?? i.constituentCount ?? i.stockCount ?? '—'}</td>
                   <td className="py-3 px-4 text-end">
                     <Link href={`/markets/indices/${i.code}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)]">
                       <ChevronLeft className="w-4 h-4" />
@@ -451,13 +484,17 @@ export default function MarketsPage() {
               </tr>
             </thead>
             <tbody>
-              {sectors.map((sec) => (
-                <tr key={sec.id} className="border-b border-[var(--border)] last:border-b-0">
-                  <td className="py-3 px-4 font-bold">{sec.nameAr}</td>
-                  <td className="py-3 px-4 num-ltr">{sec.stockCount ?? '—'}</td>
-                  <td className="py-3 px-4 num-ltr">{sec.shariahCompliancePct != null ? `${sec.shariahCompliancePct}%` : '—'}</td>
-                </tr>
-              ))}
+              {sectors.map((sec) => {
+                const count = sec.stocksCount ?? sec.stockCount;
+                const compliance = sec.complianceRatePct ?? sec.shariahCompliancePct;
+                return (
+                  <tr key={sec.id} className="border-b border-[var(--border)] last:border-b-0">
+                    <td className="py-3 px-4 font-bold">{sec.nameAr}</td>
+                    <td className="py-3 px-4 num-ltr">{count ?? '—'}</td>
+                    <td className="py-3 px-4 num-ltr">{compliance != null ? `${compliance}%` : '—'}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}

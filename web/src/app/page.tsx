@@ -13,6 +13,8 @@ interface OverviewFund {
   id: number;
   slug: string;
   nameAr: string;
+  displayName?: string;
+  assetManagerName?: string;
   assetManagerNameAr?: string;
   managerNameAr?: string;
   typeNameAr?: string;
@@ -66,19 +68,32 @@ export default function LandingPage() {
       } catch {
         // Fallback to existing endpoints if remote backend is pre-Phase1
         try {
-          const [stats, funds, indices, stocks] = await Promise.all([
+          const [stats, funds, indices, stocks, snapshots] = await Promise.all([
             apiFetch<{ totalCount?: number }>('/api/funds/stats').catch(() => ({})),
             apiFetch<{ items?: OverviewFund[] }>('/api/funds?page=1&pageSize=6&sortBy=return1Y&sortDir=desc').catch(() => ({ items: [] })),
             apiFetch<OverviewIndex[]>('/api/indices').catch(() => []),
             apiFetch<{ totalCount?: number }>('/api/stocks?page=1&pageSize=1').catch(() => ({})),
+            apiFetch<Array<{ code: string; value?: number | null; changePct?: number | null }>>('/api/market-snapshots').catch(() => []),
           ]);
           if (!active) return;
+          const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
+          const snapMap = new Map(
+            (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
+          );
+          const mergedIndices = (Array.isArray(indices) ? indices : []).map((idx) => {
+            const snap = snapMap.get(norm(idx.code));
+            return {
+              ...idx,
+              lastValue: idx.lastValue ?? snap?.value ?? null,
+              changePct: idx.changePct ?? snap?.changePct ?? null,
+            };
+          });
           setOverview({
             totalFunds: (stats as { totalCount?: number }).totalCount ?? 172,
             totalStocks: (stocks as { totalCount?: number }).totalCount ?? 261,
-            totalIndices: Array.isArray(indices) && indices.length ? indices.length : 8,
+            totalIndices: mergedIndices.length || 8,
             topFunds: (funds as { items?: OverviewFund[] }).items ?? [],
-            indices: Array.isArray(indices) ? indices : [],
+            indices: mergedIndices,
           });
         } catch {
           // keep baseline defaults
@@ -556,9 +571,9 @@ export default function LandingPage() {
                       <tr key={f.id} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
                         <td className="py-3.5 px-4">
                           <Link href={`/markets/funds/${f.slug}`} className="no-underline flex flex-col">
-                            <strong className="text-[var(--ink)]">{f.nameAr}</strong>
+                            <strong className="text-[var(--ink)]">{f.displayName || f.nameAr}</strong>
                             <small className="text-[12px] text-[var(--ink-muted)]">
-                              {f.assetManagerNameAr || f.managerNameAr}
+                              {f.assetManagerName || f.assetManagerNameAr || f.managerNameAr}
                             </small>
                           </Link>
                         </td>
