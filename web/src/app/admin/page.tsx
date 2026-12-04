@@ -17,6 +17,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
+import { TablePageSkeleton } from '@/components/PageSkeleton';
 
 type AdminTab = 'stocks' | 'funds' | 'ops' | 'learn' | 'settings';
 
@@ -109,7 +110,7 @@ export default function AdminPage() {
   }, [tab, isAdmin]);
 
   if (loading) {
-    return <div className="min-h-screen grid place-items-center bg-[var(--bg)]">جاري التحقق من الصلاحيات...</div>;
+    return <TablePageSkeleton />;
   }
 
   if (!user || !isAdmin) {

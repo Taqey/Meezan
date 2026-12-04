@@ -10,7 +10,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
-import { SHARIAH_STANDARDS } from '@/lib/shariah-data';
+import { SHARIAH_BOARD_FROZEN_TICKERS, SHARIAH_STANDARDS } from '@/lib/shariah-data';
+import { DetailPageSkeleton } from '@/components/PageSkeleton';
 
 interface FairValueMethodItem {
   methodName?: string;
@@ -213,7 +214,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   }, [ticker]);
 
   if (loading) {
-    return <div className="max-w-[1040px] mx-auto px-4 py-16 text-[var(--ink-muted)]">جاري تحميل بيانات السهم...</div>;
+    return <DetailPageSkeleton />;
   }
 
   if (!data) {
@@ -279,13 +280,15 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       ? 'وفق جراهام'
       : null;
 
+  const isShariahBoardFrozen = SHARIAH_BOARD_FROZEN_TICKERS.includes(ticker.toUpperCase());
   const normalizedShariah = (data.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
-  const isCompliant = normalizedShariah === 'compliant';
-  const isExplicitNonCompliant = normalizedShariah === 'noncompliant' || normalizedShariah === 'haram';
+  const isCompliant = isShariahBoardFrozen || normalizedShariah === 'compliant';
+  const isExplicitNonCompliant = !isShariahBoardFrozen && (normalizedShariah === 'noncompliant' || normalizedShariah === 'haram');
   const isActivityHaram =
-    data.activityCompliant === false ||
-    data.shariahMetrics?.coreActivityCompliant === false ||
-    data.shariahMetrics?.isCompliantActivity === false;
+    !isShariahBoardFrozen &&
+    (data.activityCompliant === false ||
+      data.shariahMetrics?.coreActivityCompliant === false ||
+      data.shariahMetrics?.isCompliantActivity === false);
   const activityTypeLabel =
     data.activityClassification || data.shariahMetrics?.categoryAr || data.sectorNameAr || 'نشاط غير متوافق';
 
@@ -302,11 +305,13 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
       label: 'التوافق الشرعي',
       ok: isCompliant,
       isBad: isExplicitNonCompliant || isActivityHaram,
-      detail: isCompliant
-        ? 'متوافق شرعياً (اضغط للتفاصيل)'
-        : isExplicitNonCompliant || isActivityHaram
-          ? 'غير متوافق (اضغط للتفاصيل)'
-          : 'قيد المراجعة (اضغط للتفاصيل)',
+      detail: isShariahBoardFrozen
+        ? 'يوجد لجنة شرعية'
+        : isCompliant
+          ? 'متوافق شرعياً (اضغط للتفاصيل)'
+          : isExplicitNonCompliant || isActivityHaram
+            ? 'غير متوافق (اضغط للتفاصيل)'
+            : 'قيد المراجعة (اضغط للتفاصيل)',
     },
     {
       key: 'fairValue' as const,
@@ -532,7 +537,12 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                   {/* Expandable Shariah Details Panel (Opinions + Quantitative Ratios) */}
                   {item.key === 'shariah' && isOpen && (
                     <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/60 flex flex-col gap-3.5 text-[12.5px]">
-                      {isActivityHaram ? (
+                      {isShariahBoardFrozen ? (
+                        <div className="p-3.5 rounded-xl bg-[var(--good-soft)] border border-[var(--good)]/30 text-[var(--good)]">
+                          <strong className="block text-[13px] mb-1">يوجد لجنة شرعية</strong>
+                          <span>السهم متوافق شرعياً لوجود هيئة/لجنة رقابة شرعية معتمدة لدى المؤسسة.</span>
+                        </div>
+                      ) : isActivityHaram ? (
                         <div className="p-3.5 rounded-xl bg-[var(--bad-soft)] border border-[var(--bad)]/30 text-[var(--bad)]">
                           <strong className="block text-[13px] mb-1">سبب عدم التوافق: النشاط الأساسي غير متوافق شرعياً</strong>
                           <span>نوع النشاط: {activityTypeLabel}</span>
@@ -568,16 +578,9 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                                     <div key={op.id ?? i} className="p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                                       <div className="flex items-center justify-between gap-2">
                                         <strong className="text-[12.5px]">{srcName}</strong>
-                                        <div className="flex items-center gap-1.5">
-                                          {op.percentage != null && (
-                                            <span className="num-ltr text-[11px] font-bold text-[var(--ink-muted)]">
-                                              {op.percentage}%
-                                            </span>
-                                          )}
-                                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`}>
-                                            {st.text}
-                                          </span>
-                                        </div>
+                                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`}>
+                                          {st.text}
+                                        </span>
                                       </div>
                                       {op.note && (
                                         <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{op.note}</p>
@@ -603,20 +606,6 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                                   <span className="text-[var(--ink-muted)]">الديون الربوية</span>
                                   <strong className="num-ltr">
                                     {debtRatioPct != null ? `${debtRatioPct.toFixed(2)}%` : '—'}
-                                  </strong>
-                                </div>
-                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                                  <span className="text-[var(--ink-muted)]">تطهير السهم (AAOIFI)</span>
-                                  <strong className="num-ltr">
-                                    {metrics.aaoifiHaramEarningPerShare != null
-                                      ? `${metrics.aaoifiHaramEarningPerShare.toFixed(4)}`
-                                      : '—'}
-                                  </strong>
-                                </div>
-                                <div className="p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                                  <span className="text-[var(--ink-muted)]">زكاة السهم</span>
-                                  <strong className="num-ltr">
-                                    {metrics.zakat != null ? `${metrics.zakat.toFixed(4)}` : '—'}
                                   </strong>
                                 </div>
                               </div>

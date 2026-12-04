@@ -4,6 +4,7 @@ import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import { DetailPageSkeleton } from '@/components/PageSkeleton';
 
 interface ConstituentRow {
   ticker: string;
@@ -37,6 +38,10 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
     };
   }, [code]);
 
+  if (loading) {
+    return <DetailPageSkeleton />;
+  }
+
   return (
     <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
       <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline mb-5 hover:text-[var(--accent)]">
@@ -47,10 +52,7 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
       <h1 className="text-2xl sm:text-3xl font-extrabold mb-6 num-ltr">{code.toUpperCase()} — مكونات المؤشر</h1>
 
       <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-x-auto">
-        {loading ? (
-          <p className="p-6 text-[var(--ink-muted)]">جاري التحميل...</p>
-        ) : (
-          <table className="w-full border-collapse text-[13.5px]">
+        <table className="w-full border-collapse text-[13.5px]">
             <thead>
               <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
                 <th className="py-3 px-4 text-start">السهم</th>
@@ -72,9 +74,8 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
                   <td className="py-3 px-4 num-ltr">{row.weight != null ? `${row.weight.toFixed(2)}%` : '—'}</td>
                 </tr>
               ))}
-            </tbody>
-          </table>
-        )}
+          </tbody>
+        </table>
       </div>
     </div>
   );

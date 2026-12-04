@@ -17238,9 +17238,9 @@
     "semantic_hash": ""
   },
   "web/src/app/admin/page.tsx": {
-    "mtime": 1796335875.9870505,
-    "seen": 1796344152.3647385,
-    "ast_hash": "c79233934a40611ca252b02fcd01affa",
+    "mtime": 1796374875.609439,
+    "seen": 1796374938.5811517,
+    "ast_hash": "2def6840ea666d7fbff0fcc8ce0cb118",
     "semantic_hash": ""
   },
   "web/src/app/assistant/page.tsx": {
@@ -17250,9 +17250,9 @@
     "semantic_hash": ""
   },
   "web/src/app/layout.tsx": {
-    "mtime": 1796320095.222395,
-    "seen": 1796320349.5433857,
-    "ast_hash": "b04af79494ffd03ab774f8d3b5137fae",
+    "mtime": 1796374823.7924469,
+    "seen": 1796374938.5811565,
+    "ast_hash": "227ebd029473958ff9c1276d894223c3",
     "semantic_hash": ""
   },
   "web/src/app/learn/page.tsx": {
@@ -17268,27 +17268,27 @@
     "semantic_hash": ""
   },
   "web/src/app/markets/funds/[slug]/page.tsx": {
-    "mtime": 1796339067.7800572,
-    "seen": 1796344152.3654761,
-    "ast_hash": "48ed3cc439101804f31740b7c826e4f0",
+    "mtime": 1796384026.8541627,
+    "seen": 1796384076.063093,
+    "ast_hash": "3489dfd3d74702f1f9018fe3e0929df2",
     "semantic_hash": ""
   },
   "web/src/app/markets/indices/[code]/page.tsx": {
-    "mtime": 1796319948.336563,
-    "seen": 1796320349.5433939,
-    "ast_hash": "3e69ba63652603af99d94d35e6d42bd4",
+    "mtime": 1796374897.5457659,
+    "seen": 1796374938.5811696,
+    "ast_hash": "a4df19018ced57ea2b7c780d4ec6ced3",
     "semantic_hash": ""
   },
   "web/src/app/markets/page.tsx": {
-    "mtime": 1796339230.6971087,
-    "seen": 1796344152.365729,
-    "ast_hash": "88766c11d98f8447e94f0535aad647ab",
+    "mtime": 1796384023.7053173,
+    "seen": 1796384076.0631008,
+    "ast_hash": "6443a73c0c71dbfee64772873c15ad54",
     "semantic_hash": ""
   },
   "web/src/app/markets/stocks/[ticker]/page.tsx": {
-    "mtime": 1796338017.4779663,
-    "seen": 1796344152.3657331,
-    "ast_hash": "f7e7733bdb9f64981ca77547b4ad32be",
+    "mtime": 1796383420.2940824,
+    "seen": 1796383507.9773145,
+    "ast_hash": "59f8a13fcd29fec43cce785041358a85",
     "semantic_hash": ""
   },
   "web/src/app/page.tsx": {
@@ -17472,15 +17472,15 @@
     "semantic_hash": ""
   },
   "web/src/lib/fund-description.test.ts": {
-    "mtime": 1796337357.405009,
-    "seen": 1796344152.367266,
-    "ast_hash": "3a1783942579e55f90e1c1e926b2de34",
+    "mtime": 1796383056.118258,
+    "seen": 1796383097.426382,
+    "ast_hash": "0e9ee8b470b1a489dcb9b6ec415e08ca",
     "semantic_hash": ""
   },
   "web/src/lib/fund-description.ts": {
-    "mtime": 1796337702.7219465,
-    "seen": 1796344152.3672705,
-    "ast_hash": "3038adaac10d6897d7bdbd5b5b6f757d",
+    "mtime": 1796383055.046109,
+    "seen": 1796383097.4263844,
+    "ast_hash": "0eab5861ce574853b23603bf80727380",
     "semantic_hash": ""
   },
   "web/src/lib/portfolio-optimizer.test.ts": {
@@ -17502,9 +17502,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/shariah-data.ts": {
-    "mtime": 1796329158.0499315,
-    "seen": 1796344152.367283,
-    "ast_hash": "abac27c893d794c4625aaa7ff243450c",
+    "mtime": 1796383418.902582,
+    "seen": 1796383507.977351,
+    "ast_hash": "de4840c1bdc349b29641e135439f515d",
     "semantic_hash": ""
   },
   "web/src/lib/stock-valuation.test.ts": {
@@ -17613,6 +17613,66 @@
     "mtime": 1796371063.0854769,
     "seen": 1796373157.4555762,
     "ast_hash": "ea31aa233423c21a0e5487204fc3d9dc",
+    "semantic_hash": ""
+  },
+  "web/src/app/admin/loading.tsx": {
+    "mtime": 1796374817.192619,
+    "seen": 1796374938.5811493,
+    "ast_hash": "100fd82b0b7f69a786b162cfd7e1a84d",
+    "semantic_hash": ""
+  },
+  "web/src/app/assistant/loading.tsx": {
+    "mtime": 1796374822.2386458,
+    "seen": 1796374938.5811534,
+    "ast_hash": "f071df8f345eb438dcfcab8d3db28deb",
+    "semantic_hash": ""
+  },
+  "web/src/app/learn/loading.tsx": {
+    "mtime": 1796374820.7122042,
+    "seen": 1796374938.5811584,
+    "ast_hash": "f071df8f345eb438dcfcab8d3db28deb",
+    "semantic_hash": ""
+  },
+  "web/src/app/loading.tsx": {
+    "mtime": 1796374806.8876953,
+    "seen": 1796374938.5811615,
+    "ast_hash": "f071df8f345eb438dcfcab8d3db28deb",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/funds/[slug]/loading.tsx": {
+    "mtime": 1796374811.4890199,
+    "seen": 1796374938.5811656,
+    "ast_hash": "e8adca2f170482c42b0ddbd0b207e0b7",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/indices/[code]/loading.tsx": {
+    "mtime": 1796374815.7565253,
+    "seen": 1796374938.5811684,
+    "ast_hash": "e8adca2f170482c42b0ddbd0b207e0b7",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/loading.tsx": {
+    "mtime": 1796374809.4540727,
+    "seen": 1796374938.581171,
+    "ast_hash": "100fd82b0b7f69a786b162cfd7e1a84d",
+    "semantic_hash": ""
+  },
+  "web/src/app/markets/stocks/[ticker]/loading.tsx": {
+    "mtime": 1796374813.5861895,
+    "seen": 1796374938.5811732,
+    "ast_hash": "e8adca2f170482c42b0ddbd0b207e0b7",
+    "semantic_hash": ""
+  },
+  "web/src/app/tools/loading.tsx": {
+    "mtime": 1796374818.7591634,
+    "seen": 1796374938.5811794,
+    "ast_hash": "f071df8f345eb438dcfcab8d3db28deb",
+    "semantic_hash": ""
+  },
+  "web/src/components/PageSkeleton.tsx": {
+    "mtime": 1796374804.9643393,
+    "seen": 1796374938.5811923,
+    "ast_hash": "5c339fa3199ecf3ec0683741f1017f1a",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

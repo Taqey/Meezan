@@ -1,3 +1,12 @@
+export const SHARIAH_BOARD_FROZEN_TICKERS: readonly string[] = [
+  'ADIB',
+  'SAUD',
+  'FAIT',
+  'FAITA',
+  'ATLC',
+  'AMIA',
+];
+
 export type PurificationApproachId = 'dividends-only' | 'received-profits' | 'ownership';
 
 export interface PurificationApproach {

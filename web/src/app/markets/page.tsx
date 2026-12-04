@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { matchStartaFund, type StartaFundSnapshot } from '@/lib/fund-description';
+import { SHARIAH_BOARD_FROZEN_TICKERS } from '@/lib/shariah-data';
 import {
   computeStockValuation,
   countActiveStockFilters,
@@ -141,7 +142,7 @@ export default function MarketsPage() {
 
   const filtersActive = hasActiveStockFilters(stockFilters);
   const activeFilterCount = countActiveStockFilters(stockFilters);
-  const customFundSortActive = fundSort.field !== 'return1Y' || fundSort.dir !== 'desc';
+  const customFundSortActive = fundSort.field !== 'return1Y' || fundSort.dir !== 'desc' || startaFunds.length > 0;
   const customStockSortActive = filtersActive || stockSort.field !== null;
 
   useEffect(() => {
@@ -294,7 +295,7 @@ export default function MarketsPage() {
             : a.currentPrice != null && a.currentPrice > 0
             ? a.currentPrice
             : null
-          : ma?.return1Y ?? a.return1Y ?? null;
+          : ma?.returnYtd ?? ma?.return1Y ?? a.return1Y ?? null;
       const vb =
         fundSort.field === 'price'
           ? mb?.latestNav != null && mb.latestNav > 0
@@ -302,7 +303,7 @@ export default function MarketsPage() {
             : b.currentPrice != null && b.currentPrice > 0
             ? b.currentPrice
             : null
-          : mb?.return1Y ?? b.return1Y ?? null;
+          : mb?.returnYtd ?? mb?.return1Y ?? b.return1Y ?? null;
       if (va == null && vb == null) return 0;
       if (va == null) return 1;
       if (vb == null) return -1;
@@ -501,7 +502,7 @@ export default function MarketsPage() {
                 }}
                 className="bg-transparent font-bold text-[var(--ink)] outline-none cursor-pointer"
               >
-                <option value="return1Y">العائد السنوي</option>
+                <option value="return1Y">عائد العام الحالي</option>
                 <option value="price">سعر الوثيقة</option>
                 <option value="name">الاسم</option>
               </select>
@@ -774,12 +775,12 @@ export default function MarketsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {compareIds.map((cf) => {
               const matched = matchStartaFund(cf, startaFunds);
-              const effRet = matched?.return1Y ?? cf.return1Y ?? null;
+              const effRet = matched?.returnYtd ?? matched?.return1Y ?? cf.return1Y ?? null;
               return (
                 <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
                   <strong className="block text-[14px] mb-2">{cf.nameAr}</strong>
                   <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
-                    <span className="text-[var(--ink-muted)]">العائد السنوي</span>
+                    <span className="text-[var(--ink-muted)]">عائد العام الحالي</span>
                     <strong className="num-ltr text-[var(--good)]">
                       {effRet != null ? `${effRet.toFixed(2)}%` : '—'}
                     </strong>
@@ -804,12 +805,12 @@ export default function MarketsPage() {
       </div>
 
       {/* TABLES */}
-      <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-x-auto shadow-sm">
+      <div className={`rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm ${tab === 'funds' ? 'overflow-hidden sm:overflow-x-auto' : 'overflow-x-auto'}`}>
         {tab === 'funds' && (
-          <table className="w-full border-collapse text-[13.5px]">
+          <table className="w-full table-fixed sm:table-auto border-collapse text-[12.5px] sm:text-[13.5px]">
             <thead>
-              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
-                <th className="py-3 px-4 text-start">مقارنة</th>
+              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
+                <th className="w-10 sm:w-auto py-2.5 px-1 sm:py-3 sm:px-4 text-center">مقارنة</th>
                 <SortableTh
                   label="الصندوق ومدير الأصول"
                   active={fundSort.field === 'name'}
@@ -820,7 +821,7 @@ export default function MarketsPage() {
                   }}
                 />
                 <th className="py-3 px-4 text-start hidden sm:table-cell">النوع</th>
-                <th className="py-3 px-4 text-start">الشرعية</th>
+                <th className="w-[60px] sm:w-auto py-2.5 px-1 sm:py-3 sm:px-4 text-center sm:text-start">الشرعية</th>
                 <SortableTh
                   label="سعر الوثيقة"
                   active={fundSort.field === 'price'}
@@ -832,19 +833,50 @@ export default function MarketsPage() {
                   }}
                 />
                 <SortableTh
-                  label="العائد السنوي"
+                  label="العام الحالي"
                   active={fundSort.field === 'return1Y'}
                   dir={fundSort.dir}
+                  className="w-[76px] sm:w-auto"
                   onClick={() => {
                     setFundSort((p) => ({ field: 'return1Y', dir: p.field === 'return1Y' && p.dir === 'desc' ? 'asc' : 'desc' }));
                     setPage(1);
                   }}
                 />
-                <th className="py-3 px-4"></th>
+                <th className="py-3 px-4 hidden sm:table-cell"></th>
               </tr>
             </thead>
             <tbody>
-              {displayedFunds.map((f) => {
+              {loading && displayedFunds.length === 0
+                ? [0, 1, 2, 3, 4, 5].map((i) => (
+                    <tr key={`sk-${i}`} className="border-b border-[var(--border)] last:border-b-0">
+                      <td className="py-3 px-2 text-center">
+                        <div className="w-4 h-4 mx-auto rounded bg-[var(--surface-subtle)] animate-pulse" />
+                      </td>
+                      <td className="py-3 px-2 sm:px-4">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--surface-subtle)] animate-pulse shrink-0" />
+                          <div className="flex flex-col gap-1.5 flex-1">
+                            <div className="h-3.5 w-36 max-w-full rounded bg-[var(--surface-subtle)] animate-pulse" />
+                            <div className="h-3 w-24 rounded bg-[var(--surface-subtle)] animate-pulse" />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 hidden sm:table-cell">
+                        <div className="h-6 w-20 rounded-full bg-[var(--surface-subtle)] animate-pulse" />
+                      </td>
+                      <td className="py-3 px-2 sm:px-4">
+                        <div className="h-6 w-14 rounded-full bg-[var(--surface-subtle)] animate-pulse mx-auto sm:mx-0" />
+                      </td>
+                      <td className="py-3 px-4 hidden md:table-cell">
+                        <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse" />
+                      </td>
+                      <td className="py-3 px-2 sm:px-4">
+                        <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse ms-auto sm:ms-0" />
+                      </td>
+                      <td className="py-3 px-4 hidden sm:table-cell"></td>
+                    </tr>
+                  ))
+                : displayedFunds.map((f) => {
                 const selected = compareIds.some((x) => x.id === f.id);
                 const matched = matchStartaFund(f, startaFunds);
                 const effPrice =
@@ -853,11 +885,11 @@ export default function MarketsPage() {
                     : f.currentPrice != null && f.currentPrice > 0
                     ? f.currentPrice
                     : null;
-                const effReturn1Y = matched?.return1Y ?? f.return1Y ?? null;
+                const effReturnYtd = matched?.returnYtd ?? matched?.return1Y ?? f.return1Y ?? null;
                 const effLogo = f.logoUrl || matched?.logoUrl || null;
                 return (
                   <tr key={f.id} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                    <td className="py-3 px-4">
+                    <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-center">
                       <button
                         type="button"
                         onClick={() => toggleCompare(f)}
@@ -869,22 +901,22 @@ export default function MarketsPage() {
                         <CheckSquare className="w-4 h-4" />
                       </button>
                     </td>
-                    <td className="py-3 px-4">
-                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex items-center gap-3">
+                    <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
+                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex items-center gap-2 sm:gap-3 min-w-0">
                         {effLogo ? (
                           <img
                             src={effLogo}
                             alt={f.displayName || f.nameAr}
-                            className="w-9 h-9 rounded-xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
                           />
                         ) : (
-                          <span className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-[13px] grid place-items-center shrink-0">
+                          <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-[12px] sm:text-[13px] grid place-items-center shrink-0">
                             {(f.displayName || f.nameAr || 'ص').slice(0, 1)}
                           </span>
                         )}
                         <div className="flex flex-col min-w-0">
-                          <strong className="text-[var(--ink)]">{f.displayName || f.nameAr}</strong>
-                          <small className="text-[12px] text-[var(--ink-muted)]">{f.assetManagerName || f.assetManagerNameAr}</small>
+                          <strong className="text-[var(--ink)] text-[12.5px] sm:text-[13.5px] leading-snug line-clamp-2">{f.displayName || f.nameAr}</strong>
+                          <small className="text-[11px] sm:text-[12px] text-[var(--ink-muted)] truncate">{f.assetManagerName || f.assetManagerNameAr}</small>
                         </div>
                       </Link>
                     </td>
@@ -893,18 +925,18 @@ export default function MarketsPage() {
                         {f.typeNameAr || 'عام'}
                       </span>
                     </td>
-                    <td className="py-3 px-4">
-                      <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${f.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
+                    <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-center sm:text-start">
+                      <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10.5px] sm:text-[11.5px] font-bold whitespace-nowrap ${f.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
                         {f.isIslamic ? 'شرعي' : 'تقليدي'}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-start font-bold hidden md:table-cell">
                       <span className="num-ltr">{effPrice != null ? effPrice.toFixed(2) : '—'}</span>
                     </td>
-                    <td className={`py-3 px-4 text-start font-extrabold ${effReturn1Y != null && effReturn1Y < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
-                      <span className="num-ltr">{effReturn1Y != null ? `${effReturn1Y >= 0 ? '+' : ''}${effReturn1Y.toFixed(2)}%` : '—'}</span>
+                    <td className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-end sm:text-start font-extrabold whitespace-nowrap ${effReturnYtd != null && effReturnYtd < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
+                      <span className="num-ltr">{effReturnYtd != null ? `${effReturnYtd >= 0 ? '+' : ''}${effReturnYtd.toFixed(2)}%` : '—'}</span>
                     </td>
-                    <td className="py-3 px-4 text-end">
+                    <td className="py-3 px-4 text-end hidden sm:table-cell">
                       <Link href={`/markets/funds/${f.slug}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)] hover:text-[var(--accent)]">
                         <ChevronLeft className="w-4 h-4" />
                       </Link>
@@ -968,9 +1000,10 @@ export default function MarketsPage() {
                 const fv = val.listFairValue.value;
                 const fvSource = val.listFairValue.source;
                 const isUndervalued = fv != null && price != null && fv > price;
+                const hasBoard = SHARIAH_BOARD_FROZEN_TICKERS.includes((s.ticker || '').toUpperCase());
                 const normShariah = (s.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
-                const compliant = normShariah === 'compliant';
-                const nonCompliant = normShariah === 'noncompliant' || normShariah === 'haram';
+                const compliant = hasBoard || normShariah === 'compliant';
+                const nonCompliant = !hasBoard && (normShariah === 'noncompliant' || normShariah === 'haram');
                 const isFav = favs.includes(s.ticker);
                 return (
                   <tr key={s.ticker} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
@@ -983,7 +1016,7 @@ export default function MarketsPage() {
                     <td className="py-3 px-4 text-start hidden sm:table-cell">{s.sectorNameAr || 'عام'}</td>
                     <td className="py-3 px-4 text-start">
                       <span className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold ${compliant ? 'bg-[var(--good-soft)] text-[var(--good)]' : nonCompliant ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : 'bg-[var(--surface-subtle)]'}`}>
-                        {compliant ? 'متوافق' : nonCompliant ? 'غير متوافق' : 'قيد المراجعة'}
+                        {hasBoard ? 'يوجد لجنة شرعية' : compliant ? 'متوافق' : nonCompliant ? 'غير متوافق' : 'قيد المراجعة'}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-start font-extrabold">
@@ -1178,7 +1211,7 @@ function SortableTh({
   className?: string;
 }) {
   return (
-    <th className={`py-3 px-4 text-start ${className}`}>
+    <th className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-start ${className}`}>
       <button
         type="button"
         onClick={onClick}
@@ -1189,12 +1222,12 @@ function SortableTh({
         <span>{label}</span>
         {active ? (
           dir === 'asc' ? (
-            <ArrowUp className="w-3.5 h-3.5" />
+            <ArrowUp className="w-3.5 h-3.5 shrink-0" />
           ) : (
-            <ArrowDown className="w-3.5 h-3.5" />
+            <ArrowDown className="w-3.5 h-3.5 shrink-0" />
           )
         ) : (
-          <ArrowUpDown className="w-3 h-3 opacity-45" />
+          <ArrowUpDown className="w-3 h-3 opacity-45 shrink-0" />
         )}
       </button>
     </th>

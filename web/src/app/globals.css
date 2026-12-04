@@ -67,13 +67,17 @@ html {
   scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-arabic), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-arabic), 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  font-optical-sizing: auto;
   line-height: 1.65;
   overflow-x: hidden;
 }

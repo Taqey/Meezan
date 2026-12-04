@@ -4,7 +4,9 @@ import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import { DetailPageSkeleton } from '@/components/PageSkeleton';
 import {
+  computeAllocationScenarios,
   filterPriceHistoryByRange,
   matchStartaFund,
   parseFundDescription,
@@ -56,7 +58,8 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
   const [startaHistory, setStartaHistory] = useState<Record<string, Array<[string, number]>>>({});
   const [loading, setLoading] = useState(true);
-  const [range, setRange] = useState<FundRangeKey>('1Y');
+  const [range, setRange] = useState<FundRangeKey>('YTD');
+  const [allocMode, setAllocMode] = useState<'normal' | 'defensive'>('normal');
 
   useEffect(() => {
     let active = true;
@@ -116,15 +119,19 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       .map(([date, price]) => ({ date, price }));
   }, [fund?.priceHistory, startaMatch, startaHistory]);
 
-  const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr), [fund?.descriptionAr]);
+  const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr, slug), [fund?.descriptionAr, slug]);
+  const scenarios = useMemo(
+    () => computeAllocationScenarios(parsedDesc.allocations, fund?.descriptionAr),
+    [parsedDesc.allocations, fund?.descriptionAr]
+  );
 
   const chartData = useMemo(
     () => filterPriceHistoryByRange(effectivePriceHistory, range),
     [effectivePriceHistory, range]
   );
 
-  const computed1Y = useMemo(
-    () => filterPriceHistoryByRange(effectivePriceHistory, '1Y').periodReturnPct,
+  const computedYtd = useMemo(
+    () => filterPriceHistoryByRange(effectivePriceHistory, 'YTD').periodReturnPct,
     [effectivePriceHistory]
   );
 
@@ -160,7 +167,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   }, [chartData.points]);
 
   if (loading) {
-    return <div className="max-w-[1040px] mx-auto px-4 py-16 text-[var(--ink-muted)]">جاري تحميل بيانات الصندوق...</div>;
+    return <DetailPageSkeleton />;
   }
 
   if (!fund) {
@@ -182,7 +189,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       ? fund.currentPrice
       : null;
   const effectiveCurrency = fund.currency || startaMatch?.currency || 'ج.م';
-  const annualReturn = startaMatch?.return1Y ?? computed1Y ?? fund.return1Y;
+  const ytdReturn = startaMatch?.returnYtd ?? computedYtd ?? startaMatch?.return1Y ?? fund.return1Y;
   const ret3M = startaMatch?.return3M ?? computed3M ?? fund.return3M;
   const ret6M = computed6M ?? fund.return6M;
   const startaRangeReturn: number | null =
@@ -198,7 +205,8 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       ? startaMatch?.return5Y ?? null
       : null;
   const displayRangeReturn = startaRangeReturn ?? chartData.periodReturnPct;
-  const totalAllocWeight = parsedDesc.allocations.reduce((acc, a) => acc + Math.max(5, a.maxPct), 0) || 1;
+  const activeSlices =
+    allocMode === 'defensive' && scenarios.isFlexible ? scenarios.defensive : scenarios.normal;
 
   return (
     <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9 flex flex-col gap-6">
@@ -257,11 +265,11 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
               </span>
             )}
 
-            {annualReturn != null && (
+            {ytdReturn != null && (
               <div className="text-end p-4 rounded-2xl bg-[var(--good-soft)]">
-                <span className="block text-[12px] text-[var(--good)] font-bold">العائد السنوي (1Y)</span>
+                <span className="block text-[12px] text-[var(--good)] font-bold">عائد العام الحالي (YTD)</span>
                 <strong className="num-ltr text-2xl font-extrabold text-[var(--good)]">
-                  {annualReturn >= 0 ? '+' : ''}{annualReturn.toFixed(2)}%
+                  {ytdReturn >= 0 ? '+' : ''}{ytdReturn.toFixed(2)}%
                 </strong>
               </div>
             )}
@@ -342,46 +350,146 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       {/* Allocation Number-Line & Structured Description Sections */}
       {(parsedDesc.introParagraphs.length > 0 || parsedDesc.allocations.length > 0 || fund.investmentStrategy) && (
         <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm flex flex-col gap-6">
-          {parsedDesc.allocations.length > 0 && (
-            <div>
-              <h2 className="text-lg font-extrabold m-0 mb-1">حدود التوزيع الاستثماري</h2>
-              <p className="text-[13px] text-[var(--ink-muted)] m-0 mb-4">
-                التوزيع المستهدف لأصول الصندوق وفق نشرة الاكتتاب والسياسة الاستثمارية.
-              </p>
+          {parsedDesc.allocations.length > 0 && (() => {
+            const visibleSlices = activeSlices.filter((s) => s.pct > 0);
+            const modeLabel = allocMode === 'defensive' && scenarios.isFlexible ? 'توزيع التقلبات' : 'الوضع الطبيعي';
+            const liveBannerText = scenarios.isFlexible
+              ? allocMode === 'defensive'
+                ? `وضع تقلبات السوق مفعل الآن: ${visibleSlices.map((s) => `${s.label} ${s.pct}%`).join(' • ')}`
+                : `الوضع الطبيعي مفعل الآن: ${visibleSlices.map((s) => `${s.label} ${s.pct}%`).join(' • ')}`
+              : null;
 
-              {/* Number-Line Bar */}
-              <div className="flex h-3.5 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-subtle)] mb-4">
-                {parsedDesc.allocations.map((a) => (
-                  <div
-                    key={a.label}
-                    style={{
-                      flexGrow: Math.max(5, a.maxPct) / totalAllocWeight,
-                      backgroundColor: a.color,
-                    }}
-                    title={`${a.label}: ${a.rangeText}`}
-                  />
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {parsedDesc.allocations.map((a) => (
-                  <div key={a.label} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: a.color }} />
-                        <strong className="text-[13.5px] truncate">{a.label}</strong>
-                      </div>
-                      <span className="num-ltr text-[12px] font-extrabold text-[var(--accent)] shrink-0">
-                        {a.minPct != null ? `${a.minPct}%–${a.maxPct}%` : `≤ ${a.maxPct}%`}
-                      </span>
-                    </div>
-                    <p className="text-[12px] text-[var(--ink-secondary)] m-0">{a.rangeText}</p>
-                    {a.note && <p className="text-[11.5px] text-[var(--ink-muted)] m-0 mt-1">{a.note}</p>}
+            return (
+              <div>
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h2 className="text-lg font-extrabold m-0 mb-1">حدود التوزيع الاستثماري</h2>
+                    <p className="text-[13px] text-[var(--ink-muted)] m-0">
+                      {scenarios.isFlexible && allocMode === 'defensive'
+                        ? 'التوزيع الدفاعي المتوقع عند تقلبات السوق ضمن حدود نشرة الاكتتاب.'
+                        : 'التوزيع المستهدف لأصول الصندوق وفق نشرة الاكتتاب والسياسة الاستثمارية.'}
+                    </p>
                   </div>
-                ))}
+
+                  {scenarios.isFlexible && (
+                    <div className="inline-flex rounded-xl bg-[var(--surface-subtle)] p-1 gap-1 border border-[var(--border)]">
+                      <button
+                        type="button"
+                        onClick={() => setAllocMode('normal')}
+                        className={`px-3 py-1.5 rounded-lg text-[12px] font-bold cursor-pointer border-0 transition-colors ${
+                          allocMode === 'normal'
+                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm'
+                            : 'bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        الوضع الطبيعي
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAllocMode('defensive')}
+                        className={`px-3 py-1.5 rounded-lg text-[12px] font-bold cursor-pointer border-0 transition-colors ${
+                          allocMode === 'defensive'
+                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm'
+                            : 'bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        عند تقلبات السوق
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {liveBannerText && (
+                  <div className="mb-4 px-4 py-2.5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--border)] text-[12.5px] font-semibold text-[var(--ink-secondary)] leading-relaxed">
+                    {liveBannerText}
+                  </div>
+                )}
+
+                {/* Compact Legend Pills for Current Mode */}
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  {visibleSlices.map((slice, idx) => (
+                    <div
+                      key={`leg-${slice.label}-${idx}`}
+                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[12px]"
+                    >
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: slice.color }} />
+                      <span className="font-semibold text-[var(--ink-secondary)]">{slice.label}</span>
+                      <strong className="num-ltr font-extrabold text-[var(--ink)]">{slice.pct}%</strong>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Sleek 0% - 100% Continuous Segmented Number-Line */}
+                <div className="flex h-3.5 rounded-full overflow-hidden bg-[var(--surface-subtle)] border border-[var(--border)]">
+                  {visibleSlices.map((slice, idx) => (
+                    <div
+                      key={`${slice.label}-${idx}`}
+                      style={{
+                        width: `${slice.pct}%`,
+                        backgroundColor: slice.color,
+                      }}
+                      className="h-full transition-all duration-500 border-e border-[var(--surface)]/80 last:border-e-0"
+                      title={`${slice.label}: ${slice.pct}% (${slice.officialLimit})`}
+                    />
+                  ))}
+                </div>
+                <div className="flex justify-between text-[11px] text-[var(--ink-muted)] num-ltr px-0.5 mt-1.5 mb-5">
+                  <span>0%</span>
+                  <span>25%</span>
+                  <span>50%</span>
+                  <span>75%</span>
+                  <span>100%</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {visibleSlices.map((slice, idx) => (
+                    <div key={`${slice.label}-${idx}`} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: slice.color }} />
+                          <strong className="text-[13.5px] leading-snug">{slice.label}</strong>
+                        </div>
+                        <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)] shrink-0">
+                          {slice.pct}%
+                        </span>
+                      </div>
+
+                      {/* Animated Live Allocation Bar */}
+                      <div className="relative h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${slice.pct}%`,
+                            backgroundColor: slice.color,
+                          }}
+                        />
+                      </div>
+
+                      {slice.mergedDetails ? (
+                        <div className="flex flex-col gap-1 text-[11.5px] text-[var(--ink-muted)]">
+                          <span>{modeLabel}: <strong className="num-ltr text-[var(--ink)]">{slice.pct}%</strong> موزعة بين:</span>
+                          {slice.mergedDetails.map((d, di) => (
+                            <div key={di} className="flex items-center justify-between gap-2">
+                              <span className="truncate">• {d.label}</span>
+                              <strong className="num-ltr text-[var(--ink-secondary)] shrink-0">{d.officialLimit}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--ink-muted)]">
+                            <span>{modeLabel}: <strong className="num-ltr text-[var(--ink)]">{slice.pct}%</strong></span>
+                            <span>حد النشرة: <strong className="num-ltr text-[var(--ink-secondary)]">{slice.officialLimit}</strong></span>
+                          </div>
+                          {slice.note && <p className="text-[11.5px] text-[var(--ink-muted)] m-0">{slice.note}</p>}
+                        </>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {parsedDesc.introParagraphs.length > 0 && (
             <div className={parsedDesc.allocations.length > 0 ? 'pt-5 border-t border-[var(--border)]' : ''}>

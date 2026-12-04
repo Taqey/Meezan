@@ -1,63 +1,63 @@
 # Graph Report - Meezan  (2026-12-04)
 
 ## Corpus Check
-- 1681 files · ~1,344,184 words
+- 1691 files · ~1,348,892 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 94 file(s) not represented in the graph (top: .css 85, (none) 3, .pubxml 2)
 
 ## Summary
-- 12766 nodes · 29604 edges · 886 communities (496 shown, 390 thin omitted)
+- 12873 nodes · 29786 edges · 900 communities (516 shown, 384 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2114 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0b2286ca`
+- Built from commit: `8819b27b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- RefreshMarketSnapshotsCommandHandler.Handle
-- Meezan.Domain.Entities
-- Task
-- ISectorDailyService
-- Task
+- Fund
+- mediatr
 - CancellationToken
-- FundSimilar
-- microsoft_entityframeworkcore_migrations
+- Result
+- Task
+- Index
+- Meezan.Application.Common.Interfaces.Repositories.Stocks
+- microsoft_entityframeworkcore
 - List
-- FundCategoryOverride
-- GetMarketDataQueryHandler.Handle
+- microsoft_entityframeworkcore
+- DateOnly
 - lib
 - live-browser.js
 - resumeSession
-- ResultPatternFoundationTests
+- ShariahSourcePdfStorage
 - gate.mjs
-- Stock
-- Result
-- ScrapeRunLog
-- Fund
+- IEnumerable
+- FundCategory
+- ScrapingServiceCollectionExtensions.AddScrapingServices
+- IFundRepository
 - MubasherScraperClient
 - Meezan.Infrastructure.Persistence
-- Meezan.Application.Features.Funds.Sync.Dtos
-- ShariahSourcePdfStorage
+- FundCategoryOverride
+- ScrapingServiceCollectionExtensions.cs
 - ApplicationDbContext
 - SectorDaily
-- FundClassificationNode
-- Meezan.Application.Features.Funds.Classification.Dtos
+- FundClassificationTreeTests
+- microsoft_aspnetcore_mvc
 - StockShariahMetrics
-- MongoMarketStore
+- make-posters.mjs
 - Prompt: Leon Vasari, VHS filmography shelf hero
 - FundSyncCharacterizationTests
-- DateTime
+- MigrationBuilder
 - scenes/lib.js
 - connectSSE
 - FundDetailDto
 - modern-screenshot.umd.js
 - ShariahVerdictService
-- Meezan.Application.Features.Stocks.DTOs
-- Index
+- Meezan.WebApi/Program.cs
+- ShariahStandardsEvaluatorTests
 - EntityTypeBuilder
-- FundPriceHistory
+- InlineData
 - ClassificationContext
 - Meezan.Domain.Models
 - IClassFixture
@@ -69,18 +69,18 @@
 - photos.mjs
 - Blendy — smoothie flavour slider hero: exact recreation prompt
 - FundListItemDto
-- CachedFundPriceSnapshot
+- StockSupportResistance
 - FundPriceHistoryBackfillResultDto
 - el
-- FundSyncService
+- ShariahRefreshLog
 - StockFairValue
 - ExternalStockMergedDto
 - CachingServiceCollectionExtensions.AddCachingServices
 - dotted-globe/effect.js
 - CachedFundStatic
-- FundClassificationOverride
+- FundClassificationNode
 - showToast
-- clamp
+- runWidth
 - fluentvalidation
 - SndukFundDto
 - FundSyncSettings
@@ -94,10 +94,10 @@
 - ExcelParserService
 - print3d.js
 - effects.mjs
-- ShariahRefreshLog
-- MarketDataDto
+- RefreshMarketSnapshotsCommandHandler.Handle
+- GetMarketDataQueryHandler.Handle
 - DynamicClassificationFilterTests.CreateServices
-- UserPortfolioHolding
+- MubasherMarketSnapshotClient
 - start.mjs
 - CreateFundTypeRequest
 - initPageChat
@@ -111,13 +111,13 @@
 - 3. Full Data Model — As Implemented
 - CachedClassificationDataset
 - EffectiveClassificationDto
-- ApplicationExceptionBase
+- JobRunState
 - copy-lint.mjs
-- Meezan.Application.Features.Scraping.DTOs
+- CreateFundCategoryCommand
 - FundType
 - StartaCompany
 - initGlobalBar
-- FundCategory
+- PageSkeleton.tsx
 - CachedFundAnalysis
 - GetNodeFundsResultDto
 - StockShariahMetricsDto
@@ -128,12 +128,12 @@
 - FundAnalysisDto
 - ClassificationChangeAction
 - FundClassificationRouteTests
-- Dictionary
+- UploadIndexFileResultDto
 - FundClassificationBackup
-- UploadIndexFileCommandHandler.Handle
+- AuthFlowTests.MeController_IsolatesHoldingsPerUser_PreventingIDOR
 - IndexStaticCache
 - CategoryChangeAction
-- MubasherMarketSnapshotClient
+- Meezan.WebApi.Models.Admin
 - MarketIndexSnapshot
 - GetFundsQuery
 - Mossline: Floating Moss Island Scroll Fly-In (exact recreation prompt)
@@ -142,74 +142,74 @@
 - bake.mjs
 - AddToIndexRequest
 - layout/check.mjs
-- UploadHistory
+- ShariahSourceOpinionDto
 - CreateClassificationNodeCommand
 - backend/README.md
 - impeccable/SKILL.md
 - FundPriceDto
 - FetchFundMissingPricesResultDto
-- ShariahComplianceDto
+- FundsRouteSnapshotTests
 - StockDailySnapshot
-- Refactor verification log
+- ShariahRefreshLogDoc
 - ref_node_fs
-- BulkAddClassificationFundsCommandValidator
+- Reverse API Engineer
 - Impeccable Asset Producer
-- FundClassificationService
+- WebApplicationFactory
 - ui.js
-- StockFairValueMethod
-- JsonSerializerOptions
+- IReadOnlyList
+- ShariahStatusResolver.EffectiveStatus
 - moments.mjs
-- FundPriceHistoryRepository
+- withLoop
 - Meezan.Infrastructure.csproj
 - http
 - duotone-grade/effect.js
 - Issue tracker: GitHub
 - ClassificationMigrationReport
-- Meezan.WebApi/Program.cs
+- meezan_domain_entities
 - bag
-- FundSimilarDto
-- bakeDraw
+- FundAutoClassification
+- norm
 - CreateNodeRequest
 - perf.mjs
-- Meezan.Application.Common.Interfaces.Integrations
-- FundSyncLogDetail
-- react
+- ResultPatternFoundationTests
+- FundSyncDetailStatus
+- fund-description.ts
 - split-reveal/object.js
 - Type & text motion
-- StockSupportResistance
+- RunCombinedScrapeCommandHandler
 - MongoDbContext
-- UpdateNodeRequest
-- GetSupportResistanceQueryHandler
+- TimeOnly
+- UpdateFundCategoryCommand
 - Meezan.Application.csproj
-- Meezan.Domain.Entities
+- FreshRow
 - معمارية البيانات والـ Schemas ذات الـ 4 طبقات — مشروع ميزان (Meezan)
-- FundSortBy
-- apiFetch
+- AdminFundTypesSnapshotTests
+- ApplicationExceptionBase
 - Meezan.Infrastructure.Tests.csproj
-- FundSyncLogDoc
+- [ticker]/page.tsx
 - ShariahComplianceDto
-- Program
+- FundSortBy
 - Error
 - FundTypeChangeAction
 - CLAUDE.md - AI Coding Assistant Guidelines for Meezan
-- MigrationBuilder
+- FundDetailBundle
 - Meezan (ميزان)
 - kit.js
 - FundCategoryDto
 - diagram.js
 - compilerOptions
-- 20261006135721_AddMarketIndexSnapshots.Designer.cs
+- sleep
 - moments/lib.js
-- ShariahSourceClient
-- ScrapeRunLogRepository
+- FundPriceHistoryRepository
+- Stop 13 (Phase 2.1 — Meezan.Infrastructure Repositories Split)
 - Layout & UI patterns
 - motion.js
 - _demo/shoot.mjs
-- Meezan.WebApi.Contracts.Classification
-- FundSyncLogRepository
+- FundClassificationService
+- ShariahCompliance
 - new-work-world.md
-- clamp
-- DependencyInjection.AddInfrastructure
+- block
+- IConfiguration
 - loop
 - UpdateClassificationNodeCommand
 - inspect_special_symbols.js
@@ -219,43 +219,43 @@
 - agent-wave.md
 - scripts/shoot.mjs
 - createLiveBrowserSessionState
-- SndukRawMetricsDto
+- CurrentUser
 - teach/SKILL.md
 - export_parsed_starta.js
 - critique.md
-- ErrorType
-- FundCategoryMembershipDto
+- audit.native.md
+- FundSimilarDto
 - Process
 - backgrounds/check.mjs
-- GetFundSyncStatusQuery
-- FundPricePointDto
-- SndukScoresDto
+- SndukFundClientTests.CreateClient
+- UploadHistory
+- FundSyncLogDoc
 - Triage
 - EndpointSnapshot
 - mountPrint
 - system.js
-- Meezan.WebApi.Models.Admin
+- StockDataStatus
 - ScrapeStatusResponseDto
-- CurrentUser
+- FundClassificationTreeDto
 - template.sh
 - Responsive Design
-- android.md
-- BulkRemoveRequest
+- Generate Report
+- GetRemovalCandidatesQuery
 - Meezan.WebApi.csproj
 - AXON — Motion research hub: recreation brief
 - Meezan.Domain.Enums
 - MeezanDbTool.csproj
 - new-work.md
 - shoot.py
-- AssignFundRequest
-- MergeNodesRequest
+- CachedFundPriceSnapshot
+- IFundTypeFields
 - UnitTest1.cs
 - DbQuery.csproj
 - Generate Combined Critique Report
-- GetIndexConstituentsQueryHandler.Handle
+- FundSyncLogDetailDoc
 - rng
 - Codebase Design
-- AuthFlowTests.Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd
+- AuthController.Refresh
 - animate.md
 - onboard.md
 - actOnAgentTarget
@@ -263,20 +263,20 @@
 - Diagram
 - mount
 - mount
-- FundAutoClassification
+- IndexStaticRow
 - Nielsen's 10 Heuristics
 - New visual work
 - The Toolkit
 - onAnnotDown
 - Cards
-- UpdateFundCategoryCommand
+- AbstractValidator
 - createLiveBrowserDomHelpers
 - Visual Companion Guide
 - HTML Report Format
 - soft-light-bars/effect.js
 - photoGL
 - Workflow
-- StockDoc
+- ClassificationChangesResultDto
 - AuditDoc
 - Session diagnosis: <session-id>
 - RunCombinedScrapeCommandHandler.Handle
@@ -285,7 +285,7 @@
 - still
 - Testing CLAUDE.md Skills Documentation
 - Testing Skills With Subagents
-- Generate Report
+- Overnight Execution Report: Funds Cache, Dynamic Classification, and UI Upgrades
 - Common Cognitive Load Violations
 - Handle `generate`
 - Ask Matt
@@ -302,23 +302,23 @@
 - mountProduct
 - shared.js
 - product-render/auto.js
-- withLoop
+- RunFundPriceSyncCommand
 - IndexReimportTool.csproj
 - ShariahAuditTool.csproj
 - handleRequest
 - startServer
 - Using Git Worktrees
-- RefreshToken
+- ScrapingSnapshotTests
 - Prompt: Orvante branding-agency page (three sections)
-- RunCombinedScrapeCommandHandler
+- SectorStaticCache
 - optimize.md
 - startServer
 - Dispatching Parallel Agents
 - stage
 - 4. Place
 - System
-- FundRiskLevel
-- Result
+- FundCategoryMembershipDto
+- Meezan.Application.Common.Models.Funds
 - Scan mode (approach C: auto-extract, then confirm descriptive language)
 - line-engraving/effect.js
 - layout.js
@@ -348,11 +348,11 @@
 - ruled-grounds/effect.js
 - init
 - Objects and prints (`assets/objects`)
-- ShariahSourceOpinionDto
+- RefreshToken
 - SystemSetting
 - issue.md
 - code-reviewer.md
-- gradient-mesh/effect.js
+- FundAutoClassificationTests
 - Product render (`assets/objects/product-render`)
 - s
 - Layout: one section per screen, equal edges, heroes, type
@@ -366,8 +366,8 @@
 - Operate mode depth (and Read notes)
 - Shape
 - fx-dither-object/component.js
-- FreshRow
-- painterly-landscape/effect.js
+- CachedPricePoint
+- frag
 - Objects (`assets/objects/print-*`)
 - Copy
 - Copy voice
@@ -380,7 +380,7 @@
 - Prompt: freight scroll hero ("Logistics that works as hard as you do.")
 - Lumen Roof — Morning / Night Fog Hero (exact recreation prompt)
 - Process
-- film-light-leak/effect.js
+- deal.mjs
 - god-rays/effect.js
 - prism-dispersion/effect.js
 - Photo prints
@@ -401,15 +401,15 @@
 - Executing Plans
 - Code Reviewer Prompt Template
 - Subagent-Driven Development
-- pElbow
+- ApplicationDbContext.ApplicationDbContext
 - silk-folds/effect.js
-- print-globe/object.js
+- definePrint
 - Copy tells
 - Icons
 - Hermes Agent Tool Mapping
 - REFACTOR Phase: Close Loopholes (Stay Green)
 - render-graphs.js
-- SndukAnalysisResponse
+- FundPricePointDto
 - Craft: the taste rules
 - Depth & interaction
 - Init flow
@@ -428,7 +428,7 @@
 - _print-core/auto.js
 - Scene objects (`assets/objects/<id>`, runtime in `_scenes`)
 - Backgrounds
-- The finish gate
+- ShariahSourceClient
 - Page plans
 - interface
 - interface
@@ -440,9 +440,9 @@
 - using-superpowers/SKILL.md
 - interface
 - interface
-- app/page.tsx
+- markets/page.tsx
 - LearningLesson
-- FundSyncService.PreviewHistoricalDataAsync
+- FundCacheService
 - IndexConstituentReadQuery.QueryPageAsync
 - ArchitectureTests
 - The Task Loop
@@ -455,7 +455,7 @@
 - Anti-Patterns
 - Testing All Skill Types
 - RED-GREEN-REFACTOR for Skills
-- SndukExplanationsDto
+- SndukAnalysisResponse
 - Surfaces & buttons
 - DESIGN.md
 - interface
@@ -482,7 +482,7 @@
 - File Organization
 - Skill Types
 - iOS platform
-- system_text_json_serialization
+- FundRiskLevel
 - Frontend Design
 - RedisOptions
 - start-server.sh
@@ -501,108 +501,121 @@
 - find-polluter.sh
 - word-highlight/moment.js
 - { color, normalizePalette, readPalette, GLSL_LIB }
-- GetMarketDataQueryHandler
+- UpdateNodeRequest
 - Scroll
-- FundTypeOverride
-- FundSyncLogDetailDoc
-- ShariahRefreshLogDoc
-- IndexStaticRow
-- AdminApiKeyAuthenticationHandler
+- system_text_json_serialization
+- ResultPatternFoundationTests.ValidationBehavior_WhenValidationFails_ReturnsResultFailure
+- ClassificationOverrideAction
+- SndukCompetingResponse
+- SectorWeightCalculator.Calculate
 - Prompt: Facet "Designed in glass" hero
-- ExternalSourceOpinionDto
-- SndukAnalysisJson
+- JsonSerializerOptions
+- Program
 - Media: sourcing, generating, preparing
 - parse_starta.js
 - The build spec
 - Android platform
-- ClassificationChangesResultDto
+- AuthFlowTests.Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd
 - Look-and-fix review
-- GetAdminFundsQuery
+- Result
 - Refactor verification log
 - Persona-Based Design Testing
 - 3D & WebGL
 - Technique library: index
 - react
-- IConfiguration
+- DeleteFundCategoryCommandValidator
 - Extract Flow
-- AssignClassificationFundResultDto
-- ClearFundTypeCommandValidator
-- FundAutoClassificationTests
-- FundSyncLog
-- AbstractValidator
-- DeleteClassificationNodeResultDto
-- MergeClassificationNodesResultDto
-- GetTypeFundsQueryValidator
+- UpdateJobSettingRequest.cs
+- ExternalSourceOpinionDto
+- UpdateSyncSettingsCommand
+- FundSyncStatus
+- MergeClassificationNodesCommandValidator
+- StartaItem
+- FundEffectiveTypeEngine.Calculate
+- ApplicationUser
 - WebApiPerformanceExtensions.AddWebApiPerformance
-- Stop 12 (Phase 2.1 — Meezan.Domain Multi-Type Files Split)
-- CachedPricePoint
-- UploadIndexFileCommandValidator
-- StockDataStatus
+- Dictionary
+- UpdateSyncSettingsCommandValidator
+- StartaCompany
+- poolCap
 - PersistenceServiceCollectionExtensions.cs
 - web/README.md
-- IncludeFundInCategoryCommandValidator
-- 20260920123756_Part4_MarketDataAndScraping.Designer.cs
-- GetSourcePdfQueryValidator
-- GetSourcePdfsStatusQueryValidator
-- AssignClassificationFundCommandValidator
-- ScrapingServiceCollectionExtensions.AddScrapingServices
-- FundClassificationTreeTests
-- DeleteClassificationNodeCommandValidator
-- 20260925211743_AddStockSoftDeactivation.Designer.cs
-- FundSimilarDoc
-- ResetClassificationFundAssignmentCommandValidator
+- CachedTypeDefinition
+- edge-glow/effect.js
+- UserPortfolioHolding
+- UpdateFundTypeCommandValidator
+- Meezan.WebApi.Contracts.Classification
+- IShariahSourceClient
+- GetIndicesListQueryValidator
+- RefreshMarketSnapshotsCommandValidator
+- spotlight-cone/effect.js
+- ExecuteStartaMigration.RunAsync
+- ShariahSourceOpinion
+- UploadIndexFileCommandValidator
+- README.md
+- MarketSnapshotsBackgroundService.ComputeDelayUntilNextRun
+- ReactivateSelectedCommandValidator
+- StockDoc
+- RefreshSelectedStocksCommandValidator
+- pElbow
+- BackfillFundLogosCommand
+- FundTypeOptionDto
+- GetFundTypeChangesQuery
+- examples/INDEX.md
+- MEDIA.md
+- builders.md
+- Task
+- RestoreFundCategoryCommandValidator
+- BulkAddClassificationFundsCommandValidator
+- InvestingScraperClient
+- SndukFundData
+- SndukReturnsDto
 - GetClassificationChangesQueryValidator
 - GetNodeFundsQueryValidator
 - UpdateAdminFundDetailsCommandValidator
 - GetFundBySlugQueryValidator
-- NavDoc
+- GetFundsQueryValidator
 - RunFundPriceSyncCommandValidator
 - RunFundSyncCommandValidator
-- Portfolio & Favorites Features
-- CreateFundTypeCommandValidator
-- Shared Design System & Components
-- examples/INDEX.md
-- MEDIA.md
-- builders.md
-- RefreshSelectedStocksCommandHandler.Handle
-- MergeFundCategoriesCommandValidator
-- RestoreFundTypeCommandValidator
-- SetFundTypeCommandValidator
-- UpdateFundTypeCommandValidator
-- RestoreFundCategoryCommandValidator
-- GetFundTypeChangesQueryValidator
+- 2. Institutional Opinions Engine
+- fix
+- DateTime
+- AssignClassificationFundCommandValidator
+- _print-core/demo.js
+- DeleteClassificationNodeCommandValidator
 - MoveClassificationNodeCommandValidator
-- UpdateSyncSettingsCommand
-- UpdateJobSettingCommandValidator
-- RestoreClassificationNodeCommandValidator
-- GetMarketSnapshotsQueryValidator
-- ConfirmRemovalsCommandValidator
-- ReactivateSelectedCommandValidator
-- GetRemovalCandidatesQueryValidator
-- RefreshSelectedStocksCommandValidator
-- RunCombinedScrapeCommandValidator
-- IFundTypeFields
-- GetSectorsListQueryValidator
-- GetFundsQueryValidator
-- GetIndexConstituentsQueryValidator
 - web/AGENTS.md
-- scripts
+- FundSyncProgressSnapshot
 - Scoring the report
-- ResultExtensions
-- GetIndicesListQueryValidator
+- GetFundTypeChangesQueryValidator
+- GetTypeFundsQueryValidator
 - JobSetting
-- FundRegressionTests.Bug3_FundCategoryFilter_HonorsAutoSyncAndManualOverrides
-- FundCompareChartDto
-- CreateFundCategoryCommand
-- DeleteFundCategoryCommandValidator
-- GetScrapeStatusQueryValidator
-- ExcludeFundFromCategoryCommandValidator
-- ShariahRefreshLogRepository
+- AssignClassificationFundResultDto
+- ResetClassificationFundAssignmentCommandValidator
+- MergeClassificationNodesResultDto
+- GetIndexConstituentsQueryValidator
+- ClearFundTypeCommandValidator
+- BulkRemoveRequest
+- FullStockShariahDto
+- ConfirmRemovalsCommandValidator
+- RuleShape
+- AssignFundRequest
+- RefreshSelectedStocksCommandHandler.Handle
+- RunCombinedScrapeCommandValidator
+- SetFundTypeCommandValidator
 - RemovalCandidatesSelectionRequest
-- UpdateSyncSettingsCommandValidator
-- Program
-- RefreshMarketSnapshotsCommandValidator
-- GetStocksListQueryValidator
+- GetSectorsListQueryValidator
+- MergeNodesRequest
+- Portfolio & Favorites Features
+- Shared Design System & Components
+- ResetCategoryOverridesCommandValidator
+- BulkAddFundsToTypeCommandValidator
+- DeleteFundTypeCommandValidator
+- MoveFundTypeCommandValidator
+- GetJobSettingsQueryValidator
+- GetSupportResistanceQueryValidator
+- CreateStockCommandValidator
+- UnitOfWork.cs
 
 ## God Nodes (most connected - your core abstractions)
 1. `Result` - 341 edges
@@ -617,65 +630,65 @@
 10. `Stock` - 82 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Key Schema Table (`KeyPrefix = "meezan:"`)` --references--> `NoSqlStockSnapshot`  [INFERRED]
-  docs/DATA_ARCHITECTURE_AND_SCHEMAS.md → backend/src/Meezan.Application/Common/Interfaces/NoSql/IMarketNoSqlStore.cs
 - `3.1 Latency & Query Counts` --references--> `TargetDesignVerificationTests`  [INFERRED]
   docs/overnight-report.md → backend/tests/Meezan.Infrastructure.Tests/Features/Funds/TargetDesignVerificationTests.cs
 - `1. Security & Authentication` --references--> `AuthController`  [INFERRED]
   docs/backend/admin-api.md → backend/src/Meezan.WebApi/Controllers/Public/AuthController.cs
-- `Sector Daily Operations (`AdminSectorDailyController`)` --references--> `AdminSectorDailyController`  [INFERRED]
-  docs/backend/admin-api.md → backend/src/Meezan.WebApi/Controllers/Admin/AdminSectorDailyController.cs
+- `2. Root Causes Found & Solutions` --references--> `RunFundPriceSyncCommand`  [INFERRED]
+  docs/overnight-report.md → backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundPriceSync/RunFundPriceSyncCommand.cs
 - `7. Inspect and finish` --references--> `fix`  [INFERRED]
   .agent/skills/impeccable/reference/new-work.md → backend/src/Meezan.Infrastructure/Migrations/20260920193149_fix.Designer.cs
+- `Comp-led: the comp is a measured contract` --references--> `fix`  [INFERRED]
+  .agent/skills/impeccable/reference/new-work-comp.md → backend/src/Meezan.Infrastructure/Migrations/20260920193149_fix.Designer.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (886 total, 390 thin omitted)
+## Communities (900 total, 384 thin omitted)
 
-### Community 0 - "RefreshMarketSnapshotsCommandHandler.Handle"
-Cohesion: 0.08
-Nodes (14): ISectorStaticCache, IMarketSnapshotRepository, SectorStaticEntry, Id, NameAr, NameEn, RefreshMarketSnapshotsCommand, RefreshMarketSnapshotsCommandHandler (+6 more)
+### Community 0 - "Fund"
+Cohesion: 0.04
+Nodes (51): Fund, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryOverrides (+43 more)
 
-### Community 1 - "Meezan.Domain.Entities"
+### Community 1 - "mediatr"
 Cohesion: 0.02
-Nodes (86): FundCacheOptions, Enabled, WarmupOnStartup, UpdateJobSettingRequest, Meezan.Application.Features.Funds.Sync.Commands.RunFundSync, Meezan.Application.Features.Funds.Types.Commands.ClearFundType, Meezan.Application.Features.Shariah.Commands.RecomputeVerdicts, Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting (+78 more)
+Nodes (83): Meezan.Application.Features.Funds.Sync.Commands.RunFundSync, Meezan.Application.Features.Funds.Types.Commands.ClearFundType, Meezan.Application.Features.Shariah.Commands.RecomputeVerdicts, Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting, Meezan.Application.Features.Stocks.Commands.AssignSector, Meezan.Application.Features.Funds.Classification.Commands.RestoreClassificationNode, Meezan.Application.Features.Funds.Classification.Commands.ResetClassificationFundAssignment, Meezan.Application.Features.Funds.Classification.Queries.GetFundClassificationTree (+75 more)
 
-### Community 3 - "Task"
-Cohesion: 0.02
-Nodes (38): Solution Projects and Namespaces, IMarketCacheService, ProviderName, IFundSyncService, AdminFundClassificationController, AdminFundsController, AdminFundTypesController, AdminMarketDataController (+30 more)
+### Community 3 - "CancellationToken"
+Cohesion: 0.03
+Nodes (36): GetFundSyncStatusQuery, GetStocksListQuery, ResultExtensions, AdminFundClassificationController, AdminFundsController, AdminFundTypesController, AdminMarketDataController, AdminSettingsController (+28 more)
 
-### Community 4 - "ISectorDailyService"
-Cohesion: 0.06
-Nodes (15): IIndexStaticCache, ISectorDailyService, TopContributorDto, ConfirmRemovalsCommand, ConfirmRemovalsCommandHandler, ReactivateSelectedCommand, ReactivateSelectedCommandHandler, ConfirmRemovalsResultDto (+7 more)
+### Community 4 - "Result"
+Cohesion: 0.01
+Nodes (147): IInvalidatesFundCatalog, ITransactionalCommand, Result, Error, IsFailure, IsSuccess, DeleteFundCategoryCommand, DeleteFundCategoryResultDto (+139 more)
 
 ### Community 5 - "Task"
+Cohesion: 0.06
+Nodes (6): AdminFundClassificationSnapshotTests, AdminFundsSnapshotTests, AdminStocksManagementSnapshotTests, RemovalCandidatesSnapshotTests, ShariahSnapshotTests, SnapshotAssert
+
+### Community 6 - "Index"
+Cohesion: 0.17
+Nodes (10): Index, Code, Constituents, Description, Id, LastUpdated, NameAr, NameEn (+2 more)
+
+### Community 7 - "Meezan.Application.Common.Interfaces.Repositories.Stocks"
 Cohesion: 0.04
-Nodes (10): AdminFundClassificationSnapshotTests, AdminFundsSnapshotTests, AdminFundTypesSnapshotTests, AdminStocksManagementSnapshotTests, FundsRouteSnapshotTests, JobScheduleAndSettingsTests, RemovalCandidatesSnapshotTests, ShariahSnapshotTests (+2 more)
+Nodes (21): StockListProjection, RunCombinedScrapeResultDto, Meezan.Application.Features.Sectors.Queries.GetSectorsList, Meezan.Application.Features.RemovalCandidates.Queries.GetRemovalCandidates, Meezan.Application.Common.Services.Market, Meezan.Application.Common.Interfaces.Repositories.Stocks, Meezan.Application.Features.Scraping.Queries.GetScrapeStatus, Meezan.Application.Common.Interfaces.Queries.RemovalCandidates (+13 more)
 
-### Community 6 - "CancellationToken"
-Cohesion: 0.02
-Nodes (19): IFundClassificationReadOnlyQuery, IFundClassificationBackupRepository, ISectorRepository, BackfillFundLogosCommand, BackfillFundLogosCommandHandler, BackfillFundLogosResultDto, FundAnalysisRepository, FundClassificationBackupRepository (+11 more)
-
-### Community 7 - "FundSimilar"
-Cohesion: 0.12
-Nodes (16): FundDetailBundle, Analysis, Categories, Fund, Overrides, PriceHistory, SimilarFunds, TypeDefinitions (+8 more)
-
-### Community 8 - "microsoft_entityframeworkcore_migrations"
-Cohesion: 0.04
-Nodes (24): Step 1: Run the pass, InitialCreate, AddShariahTables, MakeStockNamesNullable, CollapseStockCodesToTicker, fix, fix2, FixIndex6 (+16 more)
+### Community 8 - "microsoft_entityframeworkcore"
+Cohesion: 0.07
+Nodes (6): Meezan.Infrastructure.Persistence, Meezan.Infrastructure.Persistence.Migrations, MeezanDbTool, Meezan.Infrastructure.Migrations, Program, RecalcSectors
 
 ### Community 9 - "List"
 Cohesion: 0.02
-Nodes (53): IFundReadQuery, IRemovalCandidatesReadQuery, IStockManagementReadQuery, PagedResult, GetFundCategoriesQuery, GetFundCategoriesQueryHandler, BulkAddFundsResultDto, Added (+45 more)
+Nodes (46): IStockManagementReadQuery, IMarketSnapshotRepository, SectorStaticEntry, Id, NameAr, NameEn, PagedResult, GetFundCategoriesQuery (+38 more)
 
-### Community 10 - "FundCategoryOverride"
+### Community 10 - "microsoft_entityframeworkcore"
+Cohesion: 0.08
+Nodes (11): Meezan.Infrastructure.Services.Jobs, Meezan.Infrastructure.Persistence.Configurations.Sectors, Meezan.Infrastructure.Persistence.Configurations.Indices, Meezan.Infrastructure.Persistence.Configurations.System, Meezan.Infrastructure.Persistence.Repositories.Sectors, Meezan.Tools.IndexReimport, Meezan.Infrastructure.Persistence.Configurations.Funds, Meezan.Infrastructure.Persistence.Configurations.Stocks (+3 more)
+
+### Community 11 - "DateOnly"
 Cohesion: 0.09
-Nodes (14): GetFundCategoryOverridesQuery, GetFundCategoryOverridesQueryHandler, FundCategoryInfoDto, FundCategoryStatusDto, FundCategoryOverride, Action, Category, CategoryId (+6 more)
-
-### Community 11 - "GetMarketDataQueryHandler.Handle"
-Cohesion: 0.23
-Nodes (4): StockListFilter, StockListProjection, SectorStockWeightInput, GetMarketDataQuery
+Nodes (6): AddSectorDailyAndSnapshots, AddIsSharesManualToStockMarketData, AddChangePctUncappedToSectorDaily, AddIdentityProfilesHoldingsLearnAndPeg, DropLegacyNoSqlMigratedTables, ApplicationDbContextModelSnapshot
 
 ### Community 14 - "lib"
 Cohesion: 0.06
@@ -689,77 +702,77 @@ Nodes (130): absolutizeUrls(), applyGlobalBarLabelState(), applyOriginalAttrsToS
 Cohesion: 0.04
 Nodes (105): abortSvelteComponentInjection(), applyPlaceholderSizingStyles(), applySavedSessionMeta(), captureAndEmit(), checkpointPayload(), clampVariantIndex(), clearHandled(), closedClipPath() (+97 more)
 
-### Community 17 - "ResultPatternFoundationTests"
-Cohesion: 0.08
-Nodes (9): CacheInvalidationBehavior, TransactionBehavior, ValidationBehavior, UnitOfWork, ResultPatternFoundationTests, TestTxCommand, TestValidationCommand, TestValidationCommandValidator (+1 more)
+### Community 17 - "ShariahSourcePdfStorage"
+Cohesion: 0.11
+Nodes (11): IShariahSourcePdfStorage, UploadSourceReportFileCommand, UploadSourceReportFileCommandHandler, SourcePdfFileResultDto, SourcePdfStatusDto, UploadSourceReportFileResultDto, GetSourcePdfQuery, GetSourcePdfQueryHandler (+3 more)
 
 ### Community 19 - "gate.mjs"
-Cohesion: 0.03
-Nodes (90): activeIn(), allow(), applyFlags(), applyWaivers(), args, attrs(), base, below() (+82 more)
-
-### Community 20 - "Stock"
-Cohesion: 0.02
-Nodes (83): 4. The Data Flows — As Implemented, 5. Full API Surface — As Implemented, Flow 1: Index Excel Upload, Flow 2: Shariah Seed and Refresh, IShariahMapLoader, IIndexRepository, IShariahComplianceRepository, IShariahRefreshLogRepository (+75 more)
-
-### Community 21 - "Result"
-Cohesion: 0.02
-Nodes (198): IInvalidatesFundCatalog, ITransactionalCommand, IUnitOfWork, IFundCategoryChangeLogRepository, IFundCategoryOverrideRepository, IFundCategoryRepository, IFundClassificationChangeLogRepository, IFundClassificationNodeRepository (+190 more)
-
-### Community 23 - "ScrapeRunLog"
-Cohesion: 0.07
-Nodes (21): Flow 3: Market-Data Scrape Run, IJobSettingsService, RunCombinedScrapeCommand, ScrapeDataBucket, LiveDaily, SlowQuarterly, ScrapeRunLog, ErrorSummary (+13 more)
-
-### Community 24 - "Fund"
 Cohesion: 0.04
-Nodes (51): Fund, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryOverrides (+43 more)
+Nodes (70): applyFlags(), args, attrs(), base, browserChecks(), children, codeOnly(), copyChecks() (+62 more)
+
+### Community 20 - "IEnumerable"
+Cohesion: 0.04
+Nodes (29): IFundClassificationBackupRepository, FundTypeDefinition, Color, CreatedAt, CreatedBy, DeletedAt, DeletedReason, DisplayOrder (+21 more)
+
+### Community 21 - "FundCategory"
+Cohesion: 0.06
+Nodes (26): CreateFundCategoryCommandHandler, GetAllCategoriesQuery, GetAllCategoriesQueryHandler, GetCategoryByIdQuery, GetCategoryByIdQueryHandler, FundCategory, AutoRuleJson, Color (+18 more)
+
+### Community 23 - "ScrapingServiceCollectionExtensions.AddScrapingServices"
+Cohesion: 0.05
+Nodes (18): IInvestingScraperService, IStockMarketDataRepository, IStockSupportResistanceRepository, IJobSettingsService, RefreshMarketSnapshotsCommand, RefreshMarketSnapshotsCommandHandler, RefreshMarketSnapshotsResultDto, RunCombinedScrapeCommand (+10 more)
+
+### Community 24 - "IFundRepository"
+Cohesion: 0.02
+Nodes (128): IFundPriceCacheInvalidator, ISndukFundClient, IUnitOfWork, IFundCategoryChangeLogRepository, IFundCategoryOverrideRepository, IFundCategoryRepository, IFundClassificationChangeLogRepository, IFundClassificationNodeRepository (+120 more)
 
 ### Community 25 - "MubasherScraperClient"
-Cohesion: 0.10
-Nodes (8): IStockScraperClient, ScrapedMarketData, ScrapedSupportResistance, MubasherScraperClient, StartaScraperClient, StartaCompanyQuote, FakeStockScraperClient, Scraping Client Roles
+Cohesion: 0.09
+Nodes (10): IStockScraperClient, ScrapedMarketData, ScrapedSupportResistance, MubasherScraperClient, StartaScraperClient, StartaCompanyQuote, FakeStockScraperClient, 1. Market Data Scraping Pipeline (+2 more)
 
 ### Community 26 - "Meezan.Infrastructure.Persistence"
-Cohesion: 0.07
-Nodes (12): Meezan.Infrastructure.Persistence, Meezan.Infrastructure.Tests.Features.Indices, Meezan.Infrastructure.Tests.Features.Funds, Meezan.Infrastructure.Tests.Features.RemovalCandidates, Meezan.Infrastructure.Services.Jobs, Meezan.Infrastructure.Caching, Meezan.Infrastructure.Tests.Features.Scraping, Meezan.WebApi.Middleware (+4 more)
+Cohesion: 0.05
+Nodes (18): FundCacheOptions, Enabled, WarmupOnStartup, Meezan.Infrastructure.Tests.Features.Indices, Meezan.Infrastructure.Tests.Features.Funds, Meezan.Infrastructure.Tests.Features.RemovalCandidates, Meezan.Infrastructure.Services.Shariah.Clients, Meezan.Infrastructure.Caching (+10 more)
 
-### Community 27 - "Meezan.Application.Features.Funds.Sync.Dtos"
-Cohesion: 0.12
-Nodes (6): Meezan.Application.Features.Funds.Sync.Dtos, Meezan.Application.Features.Funds.Sync.Queries.GetFundSyncStatus, MeezanDbTool, Meezan.Application.Features.Funds.Sync.Commands.BackfillFundPriceHistory, Meezan.Application.Features.Funds.Sync.Commands.RunFundPriceSync, Program
+### Community 27 - "FundCategoryOverride"
+Cohesion: 0.08
+Nodes (14): GetFundCategoryOverridesQuery, GetFundCategoryOverridesQueryHandler, FundCategoryInfoDto, FundCategoryStatusDto, FundCategoryOverride, Action, Category, CategoryId (+6 more)
 
-### Community 29 - "ShariahSourcePdfStorage"
-Cohesion: 0.09
-Nodes (12): IShariahSourcePdfStorage, UploadSourceReportFileCommand, UploadSourceReportFileCommandHandler, SourcePdfFileResultDto, SourcePdfStatusDto, UploadSourceReportFileResultDto, GetSourcePdfQuery, GetSourcePdfQueryHandler (+4 more)
+### Community 29 - "ScrapingServiceCollectionExtensions.cs"
+Cohesion: 0.11
+Nodes (9): ScrapingServiceCollectionExtensions, Meezan.Infrastructure.Persistence.Repositories.SystemSettings, Meezan.Application.Common.Interfaces.Repositories.System, Meezan.Infrastructure.Persistence.Repositories.Market, Meezan.Application.Features.Market.DTOs, Meezan.Application.Common.Interfaces.Repositories.Market, Meezan.Application.Features.Market.Commands.RefreshMarketSnapshots, Meezan.Application.Features.Market.Queries.GetMarketSnapshots (+1 more)
 
 ### Community 31 - "ApplicationDbContext"
 Cohesion: 0.03
-Nodes (50): IShariahSourceClient, ApplicationDbContext, FundAnalyses, FundCategories, FundCategoryChangeLogs, FundCategoryOverrides, FundClassificationBackups, FundClassificationChangeLogs (+42 more)
+Nodes (40): ApplicationDbContext, FundAnalyses, FundCategories, FundCategoryChangeLogs, FundCategoryOverrides, FundClassificationBackups, FundClassificationChangeLogs, FundClassificationNodes (+32 more)
 
 ### Community 32 - "SectorDaily"
 Cohesion: 0.10
 Nodes (20): SectorDaily, Advancers, Approximate, ChangePct, ChangePctUncapped, ComputedAt, CoveragePct, Decliners (+12 more)
 
-### Community 33 - "FundClassificationNode"
-Cohesion: 0.06
-Nodes (29): FundClassificationNode, AutoClassificationEnabled, AutoRuleJson, ChangeLogs, Children, ChildrenLabelAr, ChildrenLabelEn, Color (+21 more)
-
-### Community 34 - "Meezan.Application.Features.Funds.Classification.Dtos"
-Cohesion: 0.04
-Nodes (21): Meezan.Infrastructure.Tests.Auth, Meezan.Application.Common.Interfaces.NoSql, Meezan.Application.Features.Funds.Listing.Dtos, Meezan.Infrastructure.Identity, Meezan.WebApi.Common, Meezan.Application.Features.Funds.Details.Queries.GetFundBySlug, Meezan.Application.Features.Funds.Listing.Queries.GetFunds, Meezan.Application.Features.Funds.Listing.Queries.GetFundAssetManagers (+13 more)
+### Community 34 - "microsoft_aspnetcore_mvc"
+Cohesion: 0.03
+Nodes (26): TopContributorDto, Meezan.Application.Features.Stocks.Commands.CreateStock, Meezan.Application.Common.Interfaces.NoSql, Meezan.Application.Common.Interfaces.Queries.Indices, Meezan.WebApi.Controllers.Admin, Meezan.WebApi.Common, Meezan.Application.Common.Interfaces.Repositories.Indices, Meezan.Application.Features.Stocks.Queries.GetSectorPickers (+18 more)
 
 ### Community 36 - "StockShariahMetrics"
-Cohesion: 0.04
-Nodes (57): ShariahStandardsEvaluator, AllThresholds, StandardThresholds, ShariahStatusResolver, ShariahCompliance, HalalStatus, HasShariahBoard, Id (+49 more)
+Cohesion: 0.06
+Nodes (32): StockShariahMetrics, AaoifiHaramEarningPerShare, BookValue, CashLiquidityCompliant, CategoryAr, CategoryArOverride, CategoryEn, CategoryEnOverride (+24 more)
 
-### Community 37 - "MongoMarketStore"
+### Community 37 - "make-posters.mjs"
 Cohesion: 0.11
-Nodes (7): IMarketNoSqlStore, NoSqlFundGraphNode, NoSqlHealthStatus, NoSqlNavPoint, NoSqlStockSnapshot, NoSqlSyncAuditLog, MongoMarketStore
+Nodes (14): args, child, guard, here, kill(), MIME, opt(), portFile (+6 more)
 
 ### Community 38 - "Prompt: Leon Vasari, VHS filmography shelf hero"
 Cohesion: 0.06
 Nodes (33): 1. Top bar, 2. Decade tabs, 3. The shelf (3D stage), 4. Play ring, 5. Caption, 6. Arrows, 7. Footer, 8. Custom cursor (+25 more)
 
 ### Community 39 - "FundSyncCharacterizationTests"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (5): FundPriceSyncTests, FundSyncCharacterizationTests, FakeLogoStorage, IsEnabled, Stored
+
+### Community 40 - "MigrationBuilder"
+Cohesion: 0.04
+Nodes (20): MakeStockNamesNullable, CollapseStockCodesToTicker, fix2, FixIndex6, RemoveMohamedRamadanShariaData, AddSlowDataFetchedAt, FixDataStatusValueGeneration, AddStockDataStatus (+12 more)
 
 ### Community 41 - "scenes/lib.js"
 Cohesion: 0.07
@@ -774,44 +787,44 @@ Cohesion: 0.04
 Nodes (53): FundDetailDto, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryMemberships (+45 more)
 
 ### Community 45 - "modern-screenshot.umd.js"
-Cohesion: 0.06
-Nodes (64): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+56 more)
+Cohesion: 0.09
+Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 46 - "ShariahVerdictService"
-Cohesion: 0.06
-Nodes (15): ShariahVerdictService, CriterionResult, OverallSource, RatioCheck, StoredDetails, VerdictResult, ShariahSourceKey, FaisalBank (+7 more)
+Cohesion: 0.08
+Nodes (7): ShariahVerdictService, CriterionResult, OverallSource, RatioCheck, StoredDetails, VerdictResult, ShariahVerdictServiceTests
 
-### Community 49 - "Meezan.Application.Features.Stocks.DTOs"
-Cohesion: 0.10
-Nodes (10): Meezan.Application.Features.Stocks.Commands.CreateStock, Meezan.Application.Features.Stocks.Commands.AssignSector, Meezan.Application.Features.Stocks.Queries.GetSectorPickers, Meezan.Application.Features.Stocks.Queries.SearchStocks, Meezan.Application.Features.Stocks.Queries.GetIndexPickers, Meezan.Application.Features.Stocks.Commands.RemoveFromSector, Meezan.Application.Common.Interfaces.Repositories.Sectors, Meezan.Application.Features.Stocks.DTOs (+2 more)
+### Community 49 - "Meezan.WebApi/Program.cs"
+Cohesion: 0.08
+Nodes (4): ImageContentTypeProvider, Meezan.Infrastructure.Tests.Auth, Meezan.Infrastructure.Identity, Meezan.WebApi.Auth
 
-### Community 50 - "Index"
-Cohesion: 0.10
-Nodes (16): Index, Code, Constituents, Description, Id, LastUpdated, NameAr, NameEn (+8 more)
+### Community 50 - "ShariahStandardsEvaluatorTests"
+Cohesion: 0.12
+Nodes (4): ShariahStandardsEvaluator, AllThresholds, StandardThresholds, ShariahStandardsEvaluatorTests
 
 ### Community 51 - "EntityTypeBuilder"
-Cohesion: 0.08
-Nodes (17): FundAnalysisConfiguration, FundCategoryChangeLogConfiguration, FundCategoryConfiguration, FundCategoryOverrideConfiguration, FundClassificationChangeLogConfiguration, FundClassificationOverrideConfiguration, FundTypeChangeLogConfiguration, FundTypeDefinitionConfiguration (+9 more)
+Cohesion: 0.10
+Nodes (14): FundCategoryChangeLogConfiguration, FundCategoryConfiguration, FundCategoryOverrideConfiguration, FundClassificationChangeLogConfiguration, FundClassificationNodeConfiguration, FundClassificationOverrideConfiguration, FundTypeChangeLogConfiguration, FundTypeDefinitionConfiguration (+6 more)
 
-### Community 52 - "FundPriceHistory"
-Cohesion: 0.08
-Nodes (31): ISndukFundClient, IFundPriceHistoryRepository, IFundSyncLogDetailRepository, SndukPerformanceResponse, Data, Result, Summary, SndukPricePointDto (+23 more)
+### Community 52 - "InlineData"
+Cohesion: 0.09
+Nodes (4): PegCalculator, MubasherMarketSnapshotParserTests, FairValuePremiumTests, Meezan.Infrastructure.Tests.Features.Market
 
 ### Community 53 - "ClassificationContext"
-Cohesion: 0.08
-Nodes (23): ClassificationContext, AutoEnabled, ById, BySlug, Nodes, OverridesByFund, EffectiveClassification, DisplayPathAr (+15 more)
+Cohesion: 0.09
+Nodes (19): ClassificationContext, AutoEnabled, ById, BySlug, Nodes, OverridesByFund, EffectiveClassification, DisplayPathAr (+11 more)
 
 ### Community 54 - "Meezan.Domain.Models"
-Cohesion: 0.10
-Nodes (7): FundDeletionRules, FundSlugValidator, Meezan.Application.Features.Funds.Classification.Commands.SeedMigrateClassification, Meezan.Domain.Models, Meezan.Domain.Services, Meezan.Application.Features.Funds.Classification.Commands.ReclassifyUnclassified, Meezan.Application.Features.Funds.Details
+Cohesion: 0.07
+Nodes (12): FundDeletionRules, FundSlugValidator, Meezan.Application.Features.Funds.Listing.Dtos, Meezan.Domain.Models, Meezan.Application.Features.Funds.Listing.Queries.GetFundAssetManagers, Meezan.Application.Features.Funds.Types.Queries.GetFundTypes, Meezan.Application.Features.Funds.Types.Dtos, Meezan.Infrastructure.Persistence.Queries.Funds (+4 more)
 
 ### Community 55 - "IClassFixture"
 Cohesion: 0.05
-Nodes (11): IndicesSnapshotTests, MarketSnapshotsSnapshotTests, MarketSnapshotsTestFactory, ScrapingSnapshotTests, ScrapingTestFactory, SectorsSnapshotTests, StocksSnapshotTests, DependencyInjectionComparisonTests (+3 more)
+Nodes (15): Sector, Id, NameAr, NameEn, Stocks, SectorConfiguration, IndicesSnapshotTests, MarketSnapshotsSnapshotTests (+7 more)
 
 ### Community 56 - "consistency.mjs"
 Cohesion: 0.03
-Nodes (117): addressMod, areaMod, argv, asJson, AUDIENCE, auditFindings(), BANNED, basicsMod (+109 more)
+Nodes (62): argv, asJson, AUDIENCE, BANNED, BUSY_EDGE, BUSY_RNG, CATEGORY, CHECKS (+54 more)
 
 ### Community 58 - "FundSyncSettingsUpdateRequest"
 Cohesion: 0.04
@@ -823,7 +836,7 @@ Nodes (22): Books, Camera, Canvas (z 2), Fonts and colour, Intro, Layout (all fi
 
 ### Community 60 - "FundAnalysis"
 Cohesion: 0.06
-Nodes (34): FundAnalysis, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+26 more)
+Nodes (31): FundAnalysis, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+23 more)
 
 ### Community 61 - "Haldoren — "Laptop Dive" Portfolio Hero: Build Brief"
 Cohesion: 0.09
@@ -841,9 +854,9 @@ Nodes (19): 10. Tablet and mobile, 11. Reduced motion, 12. Acceptance checklist,
 Cohesion: 0.05
 Nodes (44): FundListItemDto, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, ClassificationPathAr, ClassificationSlug, ClassificationSource (+36 more)
 
-### Community 65 - "CachedFundPriceSnapshot"
-Cohesion: 0.18
-Nodes (10): CachedFundPriceSnapshot, CurrentPrice, DailyChange, FundId, PricesUpdatedAt, Return1M, Return1Y, Return3M (+2 more)
+### Community 65 - "StockSupportResistance"
+Cohesion: 0.08
+Nodes (24): 4. The Data Flows — As Implemented, Flow 3: Market-Data Scrape Run, ScrapeRunLog, ErrorSummary, FailedStocks, FinishedAt, Id, StartedAt (+16 more)
 
 ### Community 66 - "FundPriceHistoryBackfillResultDto"
 Cohesion: 0.13
@@ -853,9 +866,9 @@ Nodes (14): FundPriceHistoryBackfillItemDto, FundCode, FundId, MissingCount, Mis
 Cohesion: 0.06
 Nodes (65): actionLabel(), applyConfigureBarChrome(), barPaletteForTheme(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl() (+57 more)
 
-### Community 69 - "FundSyncService"
-Cohesion: 0.10
-Nodes (6): IFundPriceCacheInvalidator, IFundAnalysisRepository, IFundSimilarRepository, IFundSyncProgressTracker, CheckNewFundsResultDto, FundSyncService
+### Community 69 - "ShariahRefreshLog"
+Cohesion: 0.22
+Nodes (8): ShariahRefreshLog, Id, PctUpdatedCount, RunAt, SkippedNotFoundCount, SkippedNoValueCount, StocksFullyRefreshedCount, TriggeredBy
 
 ### Community 70 - "StockFairValue"
 Cohesion: 0.08
@@ -866,44 +879,44 @@ Cohesion: 0.06
 Nodes (32): ExternalStockMergedDto, AaoifiHaramEarningPerShare, BookValue, CashLiquidityCompliant, Category, CategoryAr, CoreActivityCompliant, CreatedAt (+24 more)
 
 ### Community 72 - "CachingServiceCollectionExtensions.AddCachingServices"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (3): CachingServiceCollectionExtensions, FundReadQuery, FundDetailQuery
 
 ### Community 73 - "dotted-globe/effect.js"
-Cohesion: 0.07
-Nodes (61): at(), L(), mount(), params, tones(), uniforms(), CITIES, earthSampler() (+53 more)
+Cohesion: 0.08
+Nodes (54): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+46 more)
 
 ### Community 74 - "CachedFundStatic"
 Cohesion: 0.05
 Nodes (39): CachedFundStatic, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryIds (+31 more)
 
-### Community 76 - "FundClassificationOverride"
-Cohesion: 0.13
-Nodes (10): FundClassificationOverride, Action, CreatedAt, CreatedBy, Fund, FundId, Id, Node (+2 more)
+### Community 76 - "FundClassificationNode"
+Cohesion: 0.05
+Nodes (31): FundClassificationNode, AutoClassificationEnabled, AutoRuleJson, ChangeLogs, Children, ChildrenLabelAr, ChildrenLabelEn, Color (+23 more)
 
 ### Community 77 - "showToast"
 Cohesion: 0.05
 Nodes (60): abandonForeignSession(), abandonSupersededGo(), addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRestoreManualEditElement(), collectEditableTextRows(), visit() (+52 more)
 
-### Community 78 - "clamp"
-Cohesion: 0.19
-Nodes (20): clamp(), cssHex(), filmicInv(), filmicJs(), fromOklab(), gam22(), groundPalette(), hexRgb() (+12 more)
+### Community 78 - "runWidth"
+Cohesion: 0.12
+Nodes (23): auditFindings(), bySev(), clean(), clusterLooks(), extrasFindings(), groupLike(), groupSame(), invertedLook() (+15 more)
 
 ### Community 79 - "fluentvalidation"
-Cohesion: 0.07
-Nodes (9): ResetFundOverridesCommandValidator, MoveFundTypeCommandValidator, ReorderFundTypesCommandValidator, GetAdminFundTypesQueryValidator, GetFundTypeByIdQueryValidator, GetMarketDataQueryValidator, GetSupportResistanceQueryValidator, UploadSourceReportFileCommandValidator (+1 more)
+Cohesion: 0.06
+Nodes (11): MergeFundCategoriesCommandValidator, ResetFundCategoryOverrideCommandValidator, ResetFundOverridesCommandValidator, BackfillFundLogosCommandValidator, GetAdminFundTypesQueryValidator, GetFundTypeByIdQueryValidator, GetMarketSnapshotsQueryValidator, GetStocksListQueryValidator (+3 more)
 
 ### Community 80 - "SndukFundDto"
-Cohesion: 0.04
-Nodes (51): SndukFundDto, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, Code, CreatedAt (+43 more)
+Cohesion: 0.06
+Nodes (35): SndukFundDto, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, Code, CreatedAt (+27 more)
 
 ### Community 81 - "FundSyncSettings"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (16): FundSyncSettings, AutoClassificationEnabled, AutoIndexFundTypeEnabled, CreatedAt, FullSyncRunTimeCairo, FullSyncScheduleEnabled, Id, IsEnabled (+8 more)
 
 ### Community 82 - "web/package.json"
-Cohesion: 0.08
-Nodes (31): eslint, eslint-config-next, react-dom, tailwindcss, @tailwindcss/turbopack, @types/node, @types/react, @types/react-dom (+23 more)
+Cohesion: 0.07
+Nodes (36): eslint, eslint-config-next, react-dom, tailwindcss, @tailwindcss/turbopack, @types/node, @types/react, @types/react-dom (+28 more)
 
 ### Community 83 - "FundListFilter"
 Cohesion: 0.12
@@ -911,47 +924,47 @@ Nodes (16): FundListFilter, AssetManagerId, CategoryId, IsFeatured, IsIslamic, M
 
 ### Community 84 - "StockMarketData"
 Cohesion: 0.08
-Nodes (24): StockMarketData, BookValue, ClosingPrice, Currency, EarningsGrowthRate, Eps, EpsGrowthRate, FetchedAt (+16 more)
+Nodes (25): StockMarketData, BookValue, ClosingPrice, Currency, EarningsGrowthRate, Eps, EpsGrowthRate, FetchedAt (+17 more)
 
 ### Community 85 - "shader"
-Cohesion: 0.07
-Nodes (51): mount(), params, tones(), uniforms(), mount(), params, tones(), uniforms() (+43 more)
+Cohesion: 0.10
+Nodes (35): mount(), params, tones(), uniforms(), violet(), lit(), mount(), params (+27 more)
 
 ### Community 86 - "icons.mjs"
 Cohesion: 0.08
 Nodes (54): ALIAS, argv, CACHE, checkCmd(), clean(), colours(), contentBox(), fetchCached() (+46 more)
 
 ### Community 87 - "build.js"
-Cohesion: 0.08
-Nodes (50): add(), AXES, axisAngle(), axisOf(), build(), BUILTIN, checkSpec(), colorOf() (+42 more)
+Cohesion: 0.07
+Nodes (52): add(), AXES, axisAngle(), axisOf(), build(), BUILTIN, checkSpec(), colorOf() (+44 more)
 
 ### Community 88 - "RefreshSelectedStocksCommandHandler.Handle"
-Cohesion: 0.23
-Nodes (4): FairValueCalculator, FairValueMethodResult, FairValueResult, SectorMedians
+Cohesion: 0.20
+Nodes (5): FairValueCalculator, FairValueMethodResult, FairValueResult, ScrapedMarketDataValues, SectorMedians
 
 ### Community 89 - "ExcelParserService"
-Cohesion: 0.05
-Nodes (21): IExcelParserService, ParsedConstituentDto, EffectiveDate, NameAr, NameEn, ReutersCode, RowNumber, SectorAr (+13 more)
+Cohesion: 0.09
+Nodes (16): IExcelParserService, ParsedConstituentDto, EffectiveDate, NameAr, NameEn, ReutersCode, RowNumber, SectorAr (+8 more)
 
 ### Community 90 - "print3d.js"
-Cohesion: 0.05
-Nodes (42): EFFECT_LABEL, PAPERS, acquire(), atlas, CELL, colMajor(), COMMON_PARAMS, config (+34 more)
+Cohesion: 0.07
+Nodes (50): atlas, CELL, clamp(), colMajor(), COMMON_PARAMS, config, cross(), cssHex() (+42 more)
 
 ### Community 91 - "effects.mjs"
 Cohesion: 0.07
-Nodes (47): clashes(), dealable(), filterEffects(), fitsKind(), kindOf(), KINDS, parseSlot(), pick() (+39 more)
+Nodes (48): clashes(), dealable(), filterEffects(), fitsKind(), kindOf(), KINDS, parseSlot(), pick() (+40 more)
 
-### Community 92 - "ShariahRefreshLog"
-Cohesion: 0.22
-Nodes (8): ShariahRefreshLog, Id, PctUpdatedCount, RunAt, SkippedNotFoundCount, SkippedNoValueCount, StocksFullyRefreshedCount, TriggeredBy
+### Community 92 - "RefreshMarketSnapshotsCommandHandler.Handle"
+Cohesion: 0.08
+Nodes (10): IMarketCacheService, ProviderName, IMarketNoSqlStore, NoSqlFundGraphNode, NoSqlHealthStatus, NoSqlNavPoint, NoSqlStockSnapshot, NoSqlSyncAuditLog (+2 more)
 
-### Community 93 - "MarketDataDto"
-Cohesion: 0.25
-Nodes (3): FairValueMethodDto, IndexInStockDto, MarketDataDto
+### Community 93 - "GetMarketDataQueryHandler.Handle"
+Cohesion: 0.07
+Nodes (15): IStockFairValueRepository, StockListFilter, PageSizeHelper, SectorStockWeightInput, ConstituentItemDto, IndexConstituentsPagedResultDto, GetIndexConstituentsQuery, GetIndexConstituentsQueryHandler (+7 more)
 
-### Community 95 - "UserPortfolioHolding"
-Cohesion: 0.22
-Nodes (8): UserPortfolioHolding, AssetName, Bucket, CurrentValueEgp, Id, Notes, UpdatedAtUtc, UserId
+### Community 95 - "MubasherMarketSnapshotClient"
+Cohesion: 0.16
+Nodes (5): IMubasherMarketSnapshotClient, MarketSnapshotQuote, MubasherStaleDetector, MubasherMarketSnapshotClient, FakeMubasherMarketSnapshotClient
 
 ### Community 96 - "start.mjs"
 Cohesion: 0.05
@@ -966,68 +979,68 @@ Cohesion: 0.08
 Nodes (52): armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer(), collapsePageChat() (+44 more)
 
 ### Community 99 - "SndukFundClient"
-Cohesion: 0.10
-Nodes (5): JsonElementExtensions, SndukFundClient, SndukFundClientTests, FakeHandler, NoopLogger
+Cohesion: 0.20
+Nodes (4): JsonElementExtensions, SndukFundClient, 2. External Integration: SNDUK Pipeline, Sync Execution Modes
 
 ### Community 100 - "AdminClassificationNodeDto"
 Cohesion: 0.08
 Nodes (25): AdminClassificationNodeDto, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, CreatedAt, CreatedBy (+17 more)
 
 ### Community 102 - "TargetDesignVerificationTests"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (4): DbCommandCountInterceptor, CommandCount, TargetDesignVerificationTests, SectorsPerformanceIntegrationTests
 
 ### Community 103 - "fx.js"
 Cohesion: 0.07
-Nodes (45): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+37 more)
+Nodes (46): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+38 more)
 
 ### Community 104 - "server.cjs"
 Cohesion: 0.07
 Nodes (29): brandMarkup(), clients, CONTENT_DIR, crypto, debounceTimers, escapeHtmlText(), frameTemplate, fs (+21 more)
 
 ### Community 106 - "assistant/page.tsx"
-Cohesion: 0.16
-Nodes (21): AssistantPage(), DashTab, DEFAULT_INPUT, FieldNum(), PortfolioHolding, RecommendedItem, STEP_TITLES, AllocationBucket (+13 more)
+Cohesion: 0.13
+Nodes (26): framer-motion, framer-motion@^14.14.0, AssistantPage(), DashTab, DEFAULT_INPUT, FieldNum(), PortfolioHolding, RecommendedItem (+18 more)
 
 ### Community 107 - "3. Full Data Model — As Implemented"
 Cohesion: 0.08
 Nodes (25): 10. `StockMarketData` (`StockMarketDataConfiguration.cs`), 11. `StockFairValues` (`StockFairValueConfiguration.cs`), 12. `StockFairValueMethods` (`StockFairValueConfiguration.cs`), 13. `StockSupportResistance` (`StockSupportResistanceConfiguration.cs`), 14. `ScrapeRunLogs` (`ScrapeRunLogConfiguration.cs`), 1. High-level Overview, 1. `Stocks` (`StockConfiguration.cs`), 2. Architecture — As Implemented (+17 more)
 
 ### Community 108 - "CachedClassificationDataset"
-Cohesion: 0.04
-Nodes (43): CachedClassificationDataset, AssetManagers, EffectiveByFundId, NodeDescendantFundIds, SlugToNodeId, Stats, Tree, TypeDefsBySlug (+35 more)
+Cohesion: 0.12
+Nodes (16): CachedClassificationDataset, AssetManagers, EffectiveByFundId, NodeDescendantFundIds, SlugToNodeId, Stats, Tree, TypeDefsBySlug (+8 more)
 
 ### Community 109 - "EffectiveClassificationDto"
 Cohesion: 0.12
 Nodes (16): EffectiveClassificationDto, LeafNameAr, LeafNameEn, LeafSlug, NameAr, NameEn, NodeId, Path (+8 more)
 
-### Community 110 - "ApplicationExceptionBase"
-Cohesion: 0.16
-Nodes (7): ApplicationExceptionBase, Payload, StatusCode, BadRequestException, ConflictException, NotFoundException, Meezan.Application.Common.Exceptions
+### Community 110 - "JobRunState"
+Cohesion: 0.10
+Nodes (18): ScrapeRunStatus, Committing, Completed, Failed, NotRunning, Running, JobRunState, CurrentItem (+10 more)
 
 ### Community 111 - "copy-lint.mjs"
 Cohesion: 0.07
 Nodes (47): APART, args, attrOf(), BLOCK, brandsOf(), CAST, CAST_CO, clip() (+39 more)
 
-### Community 112 - "Meezan.Application.Features.Scraping.DTOs"
-Cohesion: 0.16
-Nodes (6): RunCombinedScrapeResultDto, Meezan.Application.Features.Scraping.Queries.GetStocksList, Meezan.Application.Features.Scraping.DTOs, Meezan.Application.Features.Scraping.Queries.GetSupportResistance, Meezan.Application.Common, Meezan.Application.Features.Scraping.Queries.GetMarketData
+### Community 112 - "CreateFundCategoryCommand"
+Cohesion: 0.14
+Nodes (12): CreateFundCategoryCommand, AutoRuleJson, Color, DisplayOrder, Icon, IsAutoDerived, IsIndexTracking, IsVisible (+4 more)
 
 ### Community 113 - "FundType"
-Cohesion: 0.07
-Nodes (19): FundType, Balanced, CapitalPreservation, Commodities, Equity, FixedIncome, FixedIncomeUsd, Gold (+11 more)
+Cohesion: 0.12
+Nodes (13): FundType, Balanced, CapitalPreservation, Commodities, Equity, FixedIncome, FixedIncomeUsd, Gold (+5 more)
 
 ### Community 114 - "StartaCompany"
-Cohesion: 0.09
-Nodes (20): StartaDryRun, FixStockItem, Action, FileMarketCap, FilePrice, Note, SectorAr, Shares (+12 more)
+Cohesion: 0.17
+Nodes (9): StartaDryRun, FixStockItem, Action, FileMarketCap, FilePrice, Note, SectorAr, Shares (+1 more)
 
 ### Community 115 - "initGlobalBar"
 Cohesion: 0.08
 Nodes (46): agentHasWorkInFlight(), agentStatusText(), brandMarkSvg(), clearStoredManualApplyState(), ensureAgentPollTooltip(), ensureSpinKeyframes(), fetchAgentPollingStatus(), fetchPendingCount() (+38 more)
 
-### Community 116 - "FundCategory"
-Cohesion: 0.04
-Nodes (40): CreateFundCategoryCommandHandler, GetAllCategoriesQuery, GetAllCategoriesQueryHandler, GetCategoryByIdQuery, GetCategoryByIdQueryHandler, CategoryChangesResultDto, GetCategoryChangesQuery, GetCategoryChangesQueryHandler (+32 more)
+### Community 116 - "PageSkeleton.tsx"
+Cohesion: 0.15
+Nodes (15): Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), ConstituentRow, IndexDetailPage() (+7 more)
 
 ### Community 117 - "CachedFundAnalysis"
 Cohesion: 0.08
@@ -1038,7 +1051,7 @@ Cohesion: 0.06
 Nodes (29): AdminNodeBriefDto, Id, NameAr, NameEn, Slug, AdminNodeFundRowDto, AssetManagerName, Code (+21 more)
 
 ### Community 119 - "StockShariahMetricsDto"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (25): StockShariahMetricsDto, AaoifiHaramEarningPerShare, ActivityClassification, BookValue, CashLiquidityCompliant, CategoryAr, CategoryEn, CoreActivityCompliant (+17 more)
 
 ### Community 120 - "ReviewRow"
@@ -1046,16 +1059,16 @@ Cohesion: 0.08
 Nodes (24): ClassificationReviewDto, Conflicting, ConflictingCount, MissingChild, MissingChildCount, UnclassifiedCount, UnclassifiedEquity, ReviewQueue (+16 more)
 
 ### Community 121 - "FundLogoStorage.StoreAsync"
-Cohesion: 0.12
-Nodes (10): IFundLogoStorage, FundLogoStorage, FundLogoStorageOptions, AllowedContentTypes, AllowedSourceExtensions, MaxBytes, PublicBaseUrl, RootPath (+2 more)
+Cohesion: 0.14
+Nodes (9): FundLogoStorage, FundLogoStorageOptions, AllowedContentTypes, AllowedSourceExtensions, MaxBytes, PublicBaseUrl, RootPath, FundLogoStorageTests (+1 more)
 
 ### Community 122 - "docs/frontend/README.md"
 Cohesion: 0.08
 Nodes (19): 1. Routed Pages (`features/admin/pages/`), 2. Specialized Tab Hubs, 3. Domain Services (`features/admin/services/`), Admin Control Panel & Automation, Modular Architecture, Frontend Architecture & Conventions, Principles, Components (+11 more)
 
 ### Community 124 - "RunFundPriceSyncCommand"
-Cohesion: 0.05
-Nodes (39): IInvalidatesFundPrices, RunFundPriceSyncCommand, RunFundPriceSyncCommandHandler, FundPriceSyncResultDto, 1.1 Controllers (Meezan.WebApi), 1.2 Application Layer & Result Pattern (Meezan.Application), 1.3 Persistence & Writes, 1.4 Reads & Queries (+31 more)
+Cohesion: 0.11
+Nodes (18): 1.1 Controllers (Meezan.WebApi), 1.2 Application Layer & Result Pattern (Meezan.Application), 1.3 Persistence & Writes, 1.4 Reads & Queries, 1.5 Domain & Business Rules, 1.6 Background Services, 1.7 API Contract Preservation, 1. Core Architectural Rules (+10 more)
 
 ### Community 125 - "FundAnalysisDto"
 Cohesion: 0.08
@@ -1065,21 +1078,17 @@ Nodes (24): FundAnalysisDto, Alpha, Cagr, CalculatedAt, Consistency, CostExplana
 Cohesion: 0.08
 Nodes (24): ClassificationChangeAction, AutoAdded, AutoRemoved, BulkAssigned, BulkRemoved, FundAssigned, FundOverridden, FundOverrideRemoved (+16 more)
 
-### Community 127 - "FundClassificationRouteTests"
-Cohesion: 0.23
-Nodes (4): FundClassificationRouteTests, 6.1 Baseline Failures (Existed before run started), 6.2 Snapshots Updated Intentionally (Additive Fields Only), 6. Pre-existing Baseline Test Failures & Snapshot Updates
-
-### Community 128 - "Dictionary"
-Cohesion: 0.05
-Nodes (18): IFundCacheService, IFundDetailQuery, CacheStatusDto, ClearFundCacheCommand, ClearFundCacheCommandHandler, RebuildFundCacheCommand, RebuildFundCacheCommandHandler, GetCacheStatusQuery (+10 more)
+### Community 128 - "UploadIndexFileResultDto"
+Cohesion: 0.12
+Nodes (15): SkippedRowDetail, Identifier, Reason, RowNumber, UploadIndexFileResultDto, IndexCode, Inserted, Message (+7 more)
 
 ### Community 129 - "FundClassificationBackup"
 Cohesion: 0.11
 Nodes (17): FundClassificationBackup, BackedUpAt, BackedUpBy, FundCode, FundId, FundNameAr, FundNameEn, Id (+9 more)
 
-### Community 130 - "UploadIndexFileCommandHandler.Handle"
-Cohesion: 0.12
-Nodes (15): SkippedRowDetail, Identifier, Reason, RowNumber, UploadIndexFileResultDto, IndexCode, Inserted, Message (+7 more)
+### Community 130 - "AuthFlowTests.MeController_IsolatesHoldingsPerUser_PreventingIDOR"
+Cohesion: 0.22
+Nodes (4): MeController, HoldingRequest, SaveProfileRequest, AuthFlowTests
 
 ### Community 131 - "IndexStaticCache"
 Cohesion: 0.17
@@ -1089,9 +1098,9 @@ Nodes (10): IndexStaticEntry, Code, Complete, IndexId, LastUpdated, NameAr, Name
 Cohesion: 0.09
 Nodes (21): FundCategoryChangeLogFilter, Action, CategoryId, FromDate, FundId, Page, PageSize, ToDate (+13 more)
 
-### Community 133 - "MubasherMarketSnapshotClient"
-Cohesion: 0.15
-Nodes (5): IMubasherMarketSnapshotClient, MarketSnapshotQuote, MubasherStaleDetector, MubasherMarketSnapshotClient, FakeMubasherMarketSnapshotClient
+### Community 133 - "Meezan.WebApi.Models.Admin"
+Cohesion: 0.09
+Nodes (9): AdminStockLookupItem, ManualMarketDataUpdateRequest, ManualMarketDataUpdateResponse, RecomputeRangeRequest, SaveShariahOverridesRequest, UpdateDataStatusRequest, UpdateSectorDailyConfigRequest, Meezan.WebApi.Models.Admin (+1 more)
 
 ### Community 134 - "MarketIndexSnapshot"
 Cohesion: 0.15
@@ -1122,20 +1131,20 @@ Cohesion: 0.20
 Nodes (4): AddToIndexRequest, AssignSectorRequest, CreateStockRequest, Meezan.WebApi.Contracts.AdminStocksManagement
 
 ### Community 142 - "layout/check.mjs"
-Cohesion: 0.05
-Nodes (33): args, child, chrome, defaultProfile(), guard, here, { heroes }, kill() (+25 more)
+Cohesion: 0.09
+Nodes (19): args, child, chrome, defaultProfile(), guard, here, { heroes }, kill() (+11 more)
 
-### Community 143 - "UploadHistory"
+### Community 143 - "ShariahSourceOpinionDto"
 Cohesion: 0.17
-Nodes (11): UploadHistory, ErrorMessage, FileName, Id, Index, IndexId, RowsAffected, Status (+3 more)
+Nodes (12): ShariahSourceOpinionDto, ExtraData, FetchedAt, Id, Note, PdfUrl, Percentage, SourceKey (+4 more)
 
 ### Community 144 - "CreateClassificationNodeCommand"
 Cohesion: 0.10
 Nodes (19): CreateClassificationNodeCommand, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, DisplayOrder, FundDisposition (+11 more)
 
 ### Community 145 - "backend/README.md"
-Cohesion: 0.05
-Nodes (27): SectorStockWeightResult, SectorWeightCalculator, SectorWeightsCalculationResult, SectorWeightCalculatorTests, 1. Security & Authentication, 3. Background Services & Progress Tracking, Admin API, Controls & Operations, 1. Clean Architecture Layers (+19 more)
+Cohesion: 0.09
+Nodes (17): 1. Security & Authentication, 3. Background Services & Progress Tracking, Admin API, Controls & Operations, 1. Clean Architecture Layers, 2. CQRS & Pipeline Behaviors, Backend Architecture & CQRS Pipeline, Layer Constraints Enforced by Automated Tests, Typical Command Pattern (+9 more)
 
 ### Community 147 - "impeccable/SKILL.md"
 Cohesion: 0.07
@@ -1146,44 +1155,52 @@ Cohesion: 0.18
 Nodes (10): FundPriceDto, CurrentPrice, DailyChange, Id, PricesUpdatedAt, Return1M, Return1Y, Return3M (+2 more)
 
 ### Community 151 - "FetchFundMissingPricesResultDto"
-Cohesion: 0.10
-Nodes (19): FetchFundMissingPricesCommand, FetchFundMissingPricesCommandHandler, FetchFundMissingPricesResultDto, AddedCount, AddedDates, AlreadyRunning, CooldownRemainingSeconds, FundCode (+11 more)
+Cohesion: 0.12
+Nodes (17): FetchFundMissingPricesResultDto, AddedCount, AddedDates, AlreadyRunning, CooldownRemainingSeconds, FundCode, FundId, FundNameAr (+9 more)
 
-### Community 152 - "ShariahComplianceDto"
-Cohesion: 0.11
-Nodes (16): FaisalOsoulOpinionsFile, FaisalBank, Ostoul, FaisalOsoulSourceBlock, Compliant, HasShariahBoard, NonCompliant, ReportDate (+8 more)
+### Community 152 - "FundsRouteSnapshotTests"
+Cohesion: 0.14
+Nodes (4): FundsRouteSnapshotTests, 6.1 Baseline Failures (Existed before run started), 6.2 Snapshots Updated Intentionally (Additive Fields Only), 6. Pre-existing Baseline Test Failures & Snapshot Updates
 
 ### Community 153 - "StockDailySnapshot"
 Cohesion: 0.12
 Nodes (15): StockDailySnapshot, ChangePct, Currency, Id, PrevClose, Price, RecordedAt, Sector (+7 more)
 
-### Community 154 - "Refactor verification log"
-Cohesion: 0.25
-Nodes (4): 1. Operating Rules for AI Agents, 2. Fast Verification Commands, 3. Directory & Responsibility Map, AGENTS.md - Multi-Agent Operating Manual for Meezan
+### Community 154 - "ShariahRefreshLogDoc"
+Cohesion: 0.29
+Nodes (7): ShariahRefreshLogDoc, PctUpdatedCount, RunAt, SkippedNotFoundCount, SkippedNoValueCount, StocksFullyRefreshedCount, TriggeredBy
 
 ### Community 155 - "ref_node_fs"
 Cohesion: 0.06
-Nodes (30): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+22 more)
+Nodes (25): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+17 more)
+
+### Community 156 - "Reverse API Engineer"
+Cohesion: 0.10
+Nodes (18): Good capture goals, Logged-in sites, Sessions and blocked sites, When the agent cannot get through, Model access, Requirements, Settings, Setup and configuration (+10 more)
 
 ### Community 157 - "Impeccable Asset Producer"
 Cohesion: 0.07
 Nodes (22): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+14 more)
 
-### Community 159 - "ui.js"
-Cohesion: 0.10
-Nodes (27): addPause(), AGAIN, bakeQueue, BASE, boxes, boxOf(), cache, css (+19 more)
+### Community 158 - "WebApplicationFactory"
+Cohesion: 0.09
+Nodes (10): BulkRemoveFundsResultDto, Errors, Failed, Moved, Reset, Program, AdminFundClassificationBugFixTests, AdminFundsMembershipRouteTests (+2 more)
 
-### Community 160 - "StockFairValueMethod"
-Cohesion: 0.14
-Nodes (12): IScrapeBatchCommitter, StockScrapedSnapshot, StockFairValueMethod, EstimatedValue, Id, IsOutlier, MethodName, StockFairValue (+4 more)
+### Community 159 - "ui.js"
+Cohesion: 0.08
+Nodes (42): addPause(), AGAIN, bakeDpr(), bakeDraw(), bakeOne(), bakeQueue, BASE, boxes (+34 more)
+
+### Community 160 - "IReadOnlyList"
+Cohesion: 0.13
+Nodes (11): IScrapeBatchCommitter, StockScrapedSnapshot, StockFairValueMethod, EstimatedValue, Id, IsOutlier, MethodName, StockFairValue (+3 more)
 
 ### Community 162 - "moments.mjs"
 Cohesion: 0.09
-Nodes (35): auditPage(), buildIndex(), cmdCheck(), cmdGallery(), cmdList(), cmdPick(), cmdServe(), cmdSheet() (+27 more)
+Nodes (34): auditPage(), buildIndex(), cmdCheck(), cmdGallery(), cmdList(), cmdPick(), cmdServe(), cmdSheet() (+26 more)
 
-### Community 163 - "FundPriceHistoryRepository"
-Cohesion: 0.17
-Nodes (8): FundPriceHistoryDoc, Change, CreatedAt, Date, FundId, Performance, Price, FundPriceHistoryRepository
+### Community 163 - "withLoop"
+Cohesion: 0.20
+Nodes (10): init(), init(), DATA, init(), PREV, isStill(), withLoop(), init() (+2 more)
 
 ### Community 164 - "Meezan.Infrastructure.csproj"
 Cohesion: 0.11
@@ -1203,23 +1220,19 @@ Nodes (30): Before exploring, read these, Domain Docs, File structure, Flag ADR 
 
 ### Community 168 - "ClassificationMigrationReport"
 Cohesion: 0.07
-Nodes (25): SndukCompetingResponse, Funds, Result, ChangedFund, Code, Name, NewPath, OldPath (+17 more)
-
-### Community 169 - "Meezan.WebApi/Program.cs"
-Cohesion: 0.05
-Nodes (5): ImageContentTypeProvider, Meezan.Infrastructure.Services.Funds.Queries, Meezan.Infrastructure.NoSql, Meezan.Infrastructure.Persistence.Queries.Funds, Meezan.Infrastructure
+Nodes (25): SndukFundListResponse, Funds, Result, ChangedFund, Code, Name, NewPath, OldPath (+17 more)
 
 ### Community 170 - "bag"
 Cohesion: 0.17
 Nodes (26): init(), PARAMS, FILL, init(), DATA, init(), init(), init() (+18 more)
 
-### Community 171 - "FundSimilarDto"
-Cohesion: 0.13
-Nodes (14): FundSimilarDto, ClassificationPathAr, Code, DisplayName, EffectiveClassification, FullNameAr, Id, LocalLogoPath (+6 more)
+### Community 171 - "FundAutoClassification"
+Cohesion: 0.12
+Nodes (12): FundAutoClassification, AutoCategoryRule, Field, Keywords, RuleType, DefaultCategory, FundAutoClassification, AutoCategoryRule (+4 more)
 
-### Community 172 - "bakeDraw"
-Cohesion: 0.18
-Nodes (16): bakeDpr(), bakeDraw(), bakeOne(), grounds(), groundSpec(), liveOn(), mountAt(), nextBake() (+8 more)
+### Community 172 - "norm"
+Cohesion: 0.15
+Nodes (18): addressMod, areaMod, basicsMod, CDP, copyChecks(), copyTerms(), holds(), holdsAny() (+10 more)
 
 ### Community 173 - "CreateNodeRequest"
 Cohesion: 0.13
@@ -1229,17 +1242,17 @@ Nodes (15): CreateNodeRequest, AutoClassificationEnabled, AutoRuleJson, Children
 Cohesion: 0.08
 Nodes (31): analyse(), args, B, child, count(), cpuSnap(), die(), exited (+23 more)
 
-### Community 175 - "Meezan.Application.Common.Interfaces.Integrations"
-Cohesion: 0.04
-Nodes (30): FundServiceCollectionExtensions, ShariahServiceCollectionExtensions, Meezan.Application.Features.Sectors.Queries.GetSectorsList, Meezan.Infrastructure.Services.Scraping.Processing, Meezan.Application.Features.Shariah.DTOs, Meezan.Application.Features.Shariah.Queries.GetSourcePdf, Meezan.Application.Common.Services.Text, Meezan.Infrastructure.Services.Shariah.Clients (+22 more)
+### Community 175 - "ResultPatternFoundationTests"
+Cohesion: 0.14
+Nodes (4): TransactionBehavior, UnitOfWork, ResultPatternFoundationTests, TestTxCommand
 
-### Community 176 - "FundSyncLogDetail"
-Cohesion: 0.11
-Nodes (15): GetSyncRunDetailsQuery, GetSyncRunDetailsQueryHandler, FundSyncDetailStatus, Failed, Skipped, Success, FundSyncLogDetail, AttemptedAt (+7 more)
+### Community 176 - "FundSyncDetailStatus"
+Cohesion: 0.40
+Nodes (4): FundSyncDetailStatus, Failed, Skipped, Success
 
-### Community 177 - "react"
-Cohesion: 0.15
-Nodes (11): lucide-react, next, nextConfig, FundDetail, FundDetailPage(), MetricBox(), ConstituentRow, RegisterPage() (+3 more)
+### Community 177 - "fund-description.ts"
+Cohesion: 0.12
+Nodes (28): FundDetail, FundDetailPage(), MetricBox(), RANGES, ALLOCATION_COLORS, AllocationScenarios, AllocationScenarioSlice, AR_STOP_WORDS (+20 more)
 
 ### Community 178 - "split-reveal/object.js"
 Cohesion: 0.18
@@ -1249,61 +1262,57 @@ Nodes (29): DEFAULT_SEQUENCE, mount(), cutOut(), DEFAULT_PHOTO, lin(), LUT, moun
 Cohesion: 0.13
 Nodes (14): 10. Scroll-linked word-by-word (or char-by-char) opacity reveal, 11. Giant display type as image (ghost word behind subject · edge-to-edge wordmark · watermark · scattered words), 12. Geometric SVG wordmark assembly, 13. Count-up statistics & counter preloader, 1. Staggered blur-rise load choreography (+ settle-zoom media), 2. Fail-safe entrance system with a motion vocabulary, 3. Word-by-word blur-in headline, 4. Split-text headline entrances (masked line/word pull-up · soft word rise · per-character cascade) (+6 more)
 
-### Community 180 - "StockSupportResistance"
-Cohesion: 0.07
-Nodes (23): StockSupportResistance, ChangePct, FetchedAt, Id, LastPrice, Pivot, R1, R2 (+15 more)
+### Community 180 - "RunCombinedScrapeCommandHandler"
+Cohesion: 0.14
+Nodes (8): RunCombinedScrapeCommandHandler, RawStockScrape, ValuationValues, HasAnyValue, RunCombinedScrapeResult, ScrapeDataBucket, LiveDaily, SlowQuarterly
 
 ### Community 181 - "MongoDbContext"
-Cohesion: 0.17
-Nodes (8): MongoDbContext, Database, DatabaseName, FundPriceHistories, FundSimilars, FundSyncLogDetails, FundSyncLogs, ShariahRefreshLogs
+Cohesion: 0.09
+Nodes (16): MongoDbContext, Database, DatabaseName, FundPriceHistories, FundSimilarDoc, CreatedAt, FundId, SimilarFundId (+8 more)
 
-### Community 182 - "UpdateNodeRequest"
-Cohesion: 0.15
-Nodes (13): UpdateNodeRequest, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, DisplayOrder, Icon (+5 more)
+### Community 182 - "TimeOnly"
+Cohesion: 0.10
+Nodes (5): AddFundsFeature, MakeChangeLogFundIdNullable, AddFundCategoryIndexTrackingAndSettings, AddFundPricesSyncAndSchedule, AddSectorStockAndConstituentIndexes
 
-### Community 183 - "GetSupportResistanceQueryHandler"
-Cohesion: 0.19
-Nodes (5): IStockSupportResistanceRepository, SupportResistanceDto, GetSupportResistanceQuery, GetSupportResistanceQueryHandler, StockSupportResistanceRepository
+### Community 183 - "UpdateFundCategoryCommand"
+Cohesion: 0.14
+Nodes (12): UpdateFundCategoryCommand, AutoRuleJson, Color, DisplayOrder, Icon, Id, IsIndexTracking, IsVisible (+4 more)
 
 ### Community 184 - "Meezan.Application.csproj"
 Cohesion: 0.18
 Nodes (9): net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.NET.Sdk, FluentValidation (12.1.1), FluentValidation.DependencyInjectionExtensions (12.1.1), MediatR (14.2.0), Microsoft.Extensions.DependencyInjection.Abstractions (10.0.12) (+1 more)
 
-### Community 185 - "Meezan.Domain.Entities"
-Cohesion: 0.04
-Nodes (23): FundClassificationTypeAliases, Meezan.Infrastructure.Persistence.Repositories.SystemSettings, Meezan.Application.Common.Interfaces.Repositories.System, Meezan.Infrastructure.Persistence.Configurations.Sectors, Meezan.Infrastructure.Persistence.Repositories.Stocks, Meezan.Infrastructure.Persistence.Configurations.Indices, Meezan.Infrastructure.Services.Funds.Classification, Meezan.Application.Features.Funds.Listing.Queries.GetAdminFunds (+15 more)
+### Community 185 - "FreshRow"
+Cohesion: 0.17
+Nodes (12): FreshRow, ChangePct, ClosingPrice, CoreOk, Currency, FairValue, FairValueDiffPct, HasShariahBoard (+4 more)
 
 ### Community 186 - "معمارية البيانات والـ Schemas ذات الـ 4 طبقات — مشروع ميزان (Meezan)"
 Cohesion: 0.13
 Nodes (14): 1. النظرة العامة ومخطط التدفق (4-Layer Architecture), 2. Layer 1 — ASP.NET OutputCache (Edge In-Memory Pre-compressed), 3. Layer 2 — Redis Cloud (Distributed Cache & Locks), 4.1 `fund_nav_history` (Time-Series Collection — `115,479` نقطة), 4.2 `stock_snapshots` (Document Collection — `220` سهم), 4.3 `fund_graph_nodes` (Graph Collection via `$graphLookup` — `206` عقدة), 4.4 `sync_audit_logs` (TTL Collection — حذف تلقائي بعد 30 يوم), 4. Layer 3 — MongoDB Atlas (`meezan_nosql` — Primary NoSQL) (+6 more)
 
-### Community 187 - "FundSortBy"
-Cohesion: 0.17
-Nodes (11): FundSortBy, Aum, CurrentPrice, ManagementFee, Name, Return1M, Return1Y, Return3M (+3 more)
-
-### Community 188 - "apiFetch"
-Cohesion: 0.23
-Nodes (14): Box(), StockDetailPage(), StockMarketData, SupportResistance, AuthContext, AuthContextValue, AuthProvider(), API_BASE (+6 more)
+### Community 188 - "ApplicationExceptionBase"
+Cohesion: 0.16
+Nodes (7): ApplicationExceptionBase, Payload, StatusCode, BadRequestException, ConflictException, NotFoundException, Meezan.Application.Common.Exceptions
 
 ### Community 189 - "Meezan.Infrastructure.Tests.csproj"
 Cohesion: 0.17
 Nodes (11): net10.0, ClosedXML (0.105.1), Microsoft.NET.Sdk, coverlet.collector (6.0.4), Microsoft.AspNetCore.Mvc.Testing (10.0.12), Microsoft.EntityFrameworkCore.InMemory (10.0.12), Microsoft.EntityFrameworkCore.Sqlite (10.0.12), Microsoft.NET.Test.Sdk (17.14.1) (+3 more)
 
-### Community 190 - "FundSyncLogDoc"
-Cohesion: 0.15
-Nodes (13): FundSyncLogDoc, DurationSeconds, ErrorSummary, FailedFunds, FinishedAt, Id, Mode, RunAt (+5 more)
+### Community 190 - "[ticker]/page.tsx"
+Cohesion: 0.09
+Nodes (25): Box(), computeClassicPivot(), FairValueMethodItem, ShariahMetricsData, ShariahOpinionItem, SOURCE_LABELS_AR, statusLabelAr(), StockDetailPage() (+17 more)
 
 ### Community 191 - "ShariahComplianceDto"
 Cohesion: 0.17
 Nodes (12): ShariahComplianceDto, Id, LastCheckedAt, Note, Pct, Status, StatusText, StockId (+4 more)
 
-### Community 192 - "Program"
-Cohesion: 0.10
-Nodes (10): BulkRemoveFundsResultDto, Errors, Failed, Moved, Reset, Program, AdminFundClassificationBugFixTests, AdminFundsMembershipRouteTests (+2 more)
+### Community 192 - "FundSortBy"
+Cohesion: 0.17
+Nodes (11): FundSortBy, Aum, CurrentPrice, ManagementFee, Name, Return1M, Return1Y, Return3M (+3 more)
 
 ### Community 193 - "Error"
-Cohesion: 0.15
-Nodes (6): Error, IResult, Error, IsFailure, IsSuccess, ResultFactory
+Cohesion: 0.10
+Nodes (13): Error, ErrorType, Conflict, Failure, Forbidden, NotFound, Unauthorized, Validation (+5 more)
 
 ### Community 194 - "FundTypeChangeAction"
 Cohesion: 0.18
@@ -1313,9 +1322,9 @@ Nodes (10): FundTypeChangeAction, Created, Deleted, FundOverridden, FundOverride
 Cohesion: 0.18
 Nodes (11): Architecture Stack, Backend, Backend (`backend/src/`), Build & Test Commands, CLAUDE.md - AI Coding Assistant Guidelines for Meezan, Code Structure Conventions, Critical Safety Invariants, Documentation Links (+3 more)
 
-### Community 196 - "MigrationBuilder"
-Cohesion: 0.05
-Nodes (13): AddStockIsManual, AddFundDisplayNameAndManualEditFlags, AddJobSettingsTable, AddFundsFeature, EnlargeFundTextColumns, MakeChangeLogFundIdNullable, AddFundTypes, AddFundCategoryIndexTrackingAndSettings (+5 more)
+### Community 196 - "FundDetailBundle"
+Cohesion: 0.11
+Nodes (16): FundDetailBundle, Analysis, Categories, Fund, Overrides, PriceHistory, SimilarFunds, TypeDefinitions (+8 more)
 
 ### Community 197 - "Meezan (ميزان)"
 Cohesion: 0.18
@@ -1331,39 +1340,55 @@ Nodes (9): FundCategoryDto, Color, DisplayOrder, Icon, Id, IsAutoDerived, NameAr
 
 ### Community 200 - "diagram.js"
 Cohesion: 0.09
-Nodes (27): api, auto(), CAPS, cleanName(), fallbackList(), h(), iconCache, iconMeta (+19 more)
+Nodes (31): api, auto(), CAPS, clamp(), cleanName(), ease(), fallbackList(), h() (+23 more)
 
 ### Community 201 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
+### Community 202 - "sleep"
+Cohesion: 0.22
+Nodes (14): cropTo(), deadIoPass(), glFallbackPass(), hiddenNow(), hiddenWalk(), lose(), narrowPass(), reducedPass() (+6 more)
+
 ### Community 203 - "moments/lib.js"
 Cohesion: 0.08
 Nodes (22): clamp(), ease, inCard(), phone(), reduced(), scrub(), still(), stillWhy() (+14 more)
+
+### Community 204 - "FundPriceHistoryRepository"
+Cohesion: 0.17
+Nodes (8): FundPriceHistoryDoc, Change, CreatedAt, Date, FundId, Performance, Price, FundPriceHistoryRepository
+
+### Community 205 - "Stop 13 (Phase 2.1 — Meezan.Infrastructure Repositories Split)"
+Cohesion: 0.05
+Nodes (10): IFundAnalysisRepository, FundAnalysisRepository, FundCategoryChangeLogRepository, FundClassificationChangeLogRepository, FundSimilarRepository, FundSyncLogDetailRepository, FundSyncSettingsRepository, FundTypeChangeLogRepository (+2 more)
 
 ### Community 206 - "Layout & UI patterns"
 Cohesion: 0.15
 Nodes (12): 10. Seamless infinite marquee (logos, image strip, giant text) with edge-fade mask, 11. Infinite looping card slider (triple clone + instant re-centre), 1. Hero composition patterns, 2. Viewport-locked single-frame hero (height-based design units), 3. Floating pill navigation, 4. Expanding glass capsule menu, 5. Mobile menu: burger morph + staggered overlay / drawer / bottom sheet, 6. Overlapping avatar trust cluster with pill (+4 more)
 
 ### Community 207 - "motion.js"
-Cohesion: 0.10
-Nodes (29): boxOf(), counts(), enter(), enterSteps(), fontsIn(), hostOf(), init(), jump() (+21 more)
+Cohesion: 0.08
+Nodes (34): boxOf(), counts(), enter(), enterSteps(), fontsIn(), hostOf(), init(), jump() (+26 more)
 
 ### Community 208 - "_demo/shoot.mjs"
 Cohesion: 0.12
 Nodes (31): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+23 more)
 
-### Community 209 - "Meezan.WebApi.Contracts.Classification"
-Cohesion: 0.22
-Nodes (5): BulkFundIdsRequest, FundIds, MoveNodeRequest, NewParentId, Meezan.WebApi.Contracts.Classification
+### Community 210 - "ShariahCompliance"
+Cohesion: 0.07
+Nodes (21): ShariahBoardDetector, ShariahStatusResolver, ShariahCompliance, HalalStatus, HasShariahBoard, Id, LastCheckedAt, Note (+13 more)
 
 ### Community 211 - "new-work-world.md"
 Cohesion: 0.13
 Nodes (11): Comps, Directions, Operate, Comps, Directions, Persuade and Experience, Comps, Directions (+3 more)
 
-### Community 212 - "clamp"
-Cohesion: 0.25
-Nodes (7): clamp(), ease(), spread(), unease(), init(), done(), reset()
+### Community 212 - "block"
+Cohesion: 0.15
+Nodes (20): activeIn(), allow(), applyWaivers(), below(), block(), dotOf(), errorReason(), findProject() (+12 more)
+
+### Community 213 - "IConfiguration"
+Cohesion: 0.12
+Nodes (3): DependencyInjection, DependencyInjection, AdminApiKeyAuthenticationHandler
 
 ### Community 214 - "loop"
 Cohesion: 0.09
@@ -1401,9 +1426,9 @@ Nodes (22): tilesMod, args, call(), child, defaultProfile(), guard, HEIGHTS, jum
 Cohesion: 0.14
 Nodes (24): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+16 more)
 
-### Community 223 - "SndukRawMetricsDto"
-Cohesion: 0.25
-Nodes (7): SndukRawMetricsDto, Alpha, Cagr, Consistency, MaxDrawdown, SharpeRatio, Volatility
+### Community 223 - "CurrentUser"
+Cohesion: 0.17
+Nodes (9): ICurrentUser, IsAuthenticated, UserId, UserName, CurrentUser, IsAuthenticated, UserId, UserName (+1 more)
 
 ### Community 224 - "teach/SKILL.md"
 Cohesion: 0.07
@@ -1417,13 +1442,13 @@ Nodes (7): fs, html, rowMatches, rows, tbodyEnd, tbodyHtml, tbodyStart
 Cohesion: 0.15
 Nodes (12): Action Summary, Ask the User, Assessment A: Design Review, Assessment B: Detector + Browser Evidence, Assessment Orchestration, Deliver the Report, Hard Invariants, Persist the Snapshot (+4 more)
 
-### Community 227 - "ErrorType"
-Cohesion: 0.25
-Nodes (7): ErrorType, Conflict, Failure, Forbidden, NotFound, Unauthorized, Validation
+### Community 227 - "audit.native.md"
+Cohesion: 0.12
+Nodes (15): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+7 more)
 
-### Community 228 - "FundCategoryMembershipDto"
-Cohesion: 0.29
-Nodes (6): FundCategoryMembershipDto, CategoryId, CategoryNameAr, CategoryNameEn, CategorySlug, Source
+### Community 228 - "FundSimilarDto"
+Cohesion: 0.13
+Nodes (14): FundSimilarDto, ClassificationPathAr, Code, DisplayName, EffectiveClassification, FullNameAr, Id, LocalLogoPath (+6 more)
 
 ### Community 229 - "Process"
 Cohesion: 0.07
@@ -1433,17 +1458,17 @@ Nodes (25): 1. State the question, 2. Isolate the logic in a portable module, 3.
 Cohesion: 0.08
 Nodes (21): allIds, args, boxIds, by, child, defaultProfile(), fails, guard (+13 more)
 
-### Community 231 - "GetFundSyncStatusQuery"
+### Community 231 - "SndukFundClientTests.CreateClient"
 Cohesion: 0.23
-Nodes (4): FundSyncProgressSnapshot, FundSyncStatusDto, GetFundSyncStatusQuery, GetFundSyncStatusQueryHandler
+Nodes (3): SndukFundClientTests, FakeHandler, NoopLogger
 
-### Community 232 - "FundPricePointDto"
-Cohesion: 0.33
-Nodes (5): FundPricePointDto, Change, Date, Performance, Price
+### Community 232 - "UploadHistory"
+Cohesion: 0.17
+Nodes (11): UploadHistory, ErrorMessage, FileName, Id, Index, IndexId, RowsAffected, Status (+3 more)
 
-### Community 233 - "SndukScoresDto"
-Cohesion: 0.25
-Nodes (7): SndukScoresDto, Cost, Diversification, Performance, Risk, Stability, Total
+### Community 233 - "FundSyncLogDoc"
+Cohesion: 0.15
+Nodes (13): FundSyncLogDoc, DurationSeconds, ErrorSummary, FailedFunds, FinishedAt, Id, Mode, RunAt (+5 more)
 
 ### Community 234 - "Triage"
 Cohesion: 0.07
@@ -1461,17 +1486,17 @@ Nodes (26): isDarkPaper(), mountPrint(), adapt(), advance(), applyNarrow(), ensu
 Cohesion: 0.14
 Nodes (26): actionbar(), DAY_NAMES, DAYS, daySet(), faq(), forms(), glowOnHover(), GROUNDS (+18 more)
 
-### Community 238 - "Meezan.WebApi.Models.Admin"
-Cohesion: 0.09
-Nodes (9): AdminStockLookupItem, ManualMarketDataUpdateRequest, ManualMarketDataUpdateResponse, RecomputeRangeRequest, SaveShariahOverridesRequest, UpdateDataStatusRequest, UpdateSectorDailyConfigRequest, Meezan.WebApi.Models.Admin (+1 more)
+### Community 238 - "StockDataStatus"
+Cohesion: 0.40
+Nodes (4): StockDataStatus, Active, IncompleteNoData, Suspended
 
 ### Community 239 - "ScrapeStatusResponseDto"
-Cohesion: 0.18
-Nodes (4): JobProgressInfoDto, LastRunSummaryDto, LiveProgressInfoDto, ScrapeStatusResponseDto
+Cohesion: 0.16
+Nodes (6): JobProgressInfoDto, LastRunSummaryDto, LiveProgressInfoDto, ScrapeStatusResponseDto, GetScrapeStatusQuery, GetScrapeStatusQueryHandler
 
-### Community 240 - "CurrentUser"
-Cohesion: 0.17
-Nodes (9): ICurrentUser, IsAuthenticated, UserId, UserName, CurrentUser, IsAuthenticated, UserId, UserName (+1 more)
+### Community 240 - "FundClassificationTreeDto"
+Cohesion: 0.14
+Nodes (13): FundClassificationTreeDto, ChildrenLabelAr, ChildrenLabelEn, DirectFundCount, DisplayOrder, HasAutoRule, Id, Level (+5 more)
 
 ### Community 241 - "template.sh"
 Cohesion: 0.14
@@ -1481,13 +1506,13 @@ Nodes (24): 1. Scope the procedure, 2. Map each stage's journey, 3. Author the w
 Cohesion: 0.06
 Nodes (32): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+24 more)
 
-### Community 243 - "android.md"
+### Community 243 - "Generate Report"
 Cohesion: 0.12
-Nodes (15): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+7 more)
+Nodes (15): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+7 more)
 
-### Community 244 - "BulkRemoveRequest"
-Cohesion: 0.40
-Nodes (4): BulkRemoveRequest, DestinationNodeId, FundIds, ResetToAuto
+### Community 244 - "GetRemovalCandidatesQuery"
+Cohesion: 0.20
+Nodes (6): IRemovalCandidatesReadQuery, RemovalCandidateDto, GetRemovalCandidatesQuery, GetRemovalCandidatesQueryHandler, GetRemovalCandidatesQueryValidator, RemovalCandidatesReadQuery
 
 ### Community 245 - "Meezan.WebApi.csproj"
 Cohesion: 0.33
@@ -1498,8 +1523,8 @@ Cohesion: 0.17
 Nodes (11): 10. Acceptance checklist, 1. Media, 2. Fonts, 3. Head and tokens, 4. Layers, 5. UI DOM, in order, desktop measurements, 6. Responsive, 7. Particle system (the hero) (+3 more)
 
 ### Community 247 - "Meezan.Domain.Enums"
-Cohesion: 0.07
-Nodes (13): ShariahPdfUrlNormalizer, Meezan.Infrastructure.Tests.Features.Shariah, Meezan.Application.Common.Services.Market, Meezan.Application.Features.Scraping.Services, Meezan.Application.Common.Interfaces.Queries.Indices, Meezan.Application.Common.Interfaces.Repositories.Indices, Meezan.Application.Features.Stocks.Commands.AddStockToIndex, Meezan.Application.Common.Models.Indices (+5 more)
+Cohesion: 0.04
+Nodes (24): ShariahListFilter, ShariahPdfUrlNormalizer, ArabicTextNormalizer, FaisalOsoulOpinionsFile, FaisalBank, Ostoul, FaisalOsoulSourceBlock, Compliant (+16 more)
 
 ### Community 248 - "MeezanDbTool.csproj"
 Cohesion: 0.40
@@ -1509,13 +1534,13 @@ Nodes (4): ExcelDataReader (3.9.0), ExcelDataReader.DataSet (3.9.0), net10.0, Mi
 Cohesion: 0.06
 Nodes (32): Craft (deprecated alias), Impeccable Documenter, Input Contract, Output Contract, Workflow, Checks, in order, Disposition, Impeccable Finish Reviewer (+24 more)
 
-### Community 251 - "AssignFundRequest"
-Cohesion: 0.50
-Nodes (3): AssignFundRequest, NodeId, Reason
+### Community 251 - "CachedFundPriceSnapshot"
+Cohesion: 0.18
+Nodes (10): CachedFundPriceSnapshot, CurrentPrice, DailyChange, FundId, PricesUpdatedAt, Return1M, Return1Y, Return3M (+2 more)
 
-### Community 252 - "MergeNodesRequest"
-Cohesion: 0.50
-Nodes (3): MergeNodesRequest, SourceId, TargetId
+### Community 252 - "IFundTypeFields"
+Cohesion: 0.12
+Nodes (14): FundMappingExtensions, IFundTypeFields, ClassificationPathAr, ClassificationSlug, ClassificationSource, EffectiveClassification, Type, TypeId (+6 more)
 
 ### Community 254 - "DbQuery.csproj"
 Cohesion: 0.50
@@ -1525,21 +1550,21 @@ Nodes (3): net10.0, Microsoft.NET.Sdk, Microsoft.Data.SqlClient (5.2.2)
 Cohesion: 0.18
 Nodes (11): All Findings, Design Health Score, Design Specificity Verdict, Generate Combined Critique Report, Minor Observations, Overall Impression, Persona Red Flags, Priority Issues (+3 more)
 
-### Community 256 - "GetIndexConstituentsQueryHandler.Handle"
-Cohesion: 0.24
-Nodes (3): PageSizeHelper, ConstituentItemDto, IndexConstituentsPagedResultDto
+### Community 256 - "FundSyncLogDetailDoc"
+Cohesion: 0.29
+Nodes (7): FundSyncLogDetailDoc, AttemptedAt, ErrorMessage, FundCode, FundId, FundSyncLogId, Status
 
 ### Community 257 - "rng"
-Cohesion: 0.16
-Nodes (23): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+15 more)
+Cohesion: 0.13
+Nodes (27): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+19 more)
 
 ### Community 258 - "Codebase Design"
 Cohesion: 0.09
 Nodes (21): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer (+13 more)
 
-### Community 259 - "AuthFlowTests.Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd"
-Cohesion: 0.11
-Nodes (11): ApplicationUser, CreatedAtUtc, FullName, IdentitySeeder, IJwtTokenService, AuthController, LoginRequest, LogoutRequest (+3 more)
+### Community 259 - "AuthController.Refresh"
+Cohesion: 0.27
+Nodes (3): IJwtTokenService, JwtTokenService, JwtAndPegTests
 
 ### Community 261 - "animate.md"
 Cohesion: 0.09
@@ -1566,12 +1591,12 @@ Cohesion: 0.15
 Nodes (21): config, lifecycle(), loop(), sync(), makeGL(), makeNoise(), mount(), applyMask() (+13 more)
 
 ### Community 267 - "mount"
-Cohesion: 0.19
-Nodes (22): makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid(), drawPulse() (+14 more)
+Cohesion: 0.18
+Nodes (23): color, makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid() (+15 more)
 
-### Community 268 - "FundAutoClassification"
-Cohesion: 0.13
-Nodes (12): FundAutoClassification, AutoCategoryRule, Field, Keywords, RuleType, DefaultCategory, FundAutoClassification, AutoCategoryRule (+4 more)
+### Community 268 - "IndexStaticRow"
+Cohesion: 0.22
+Nodes (8): IndexStaticRow, IndexCodes, NameAr, NameEn, SectorNameAr, StockId, Ticker, Weight
 
 ### Community 270 - "Nielsen's 10 Heuristics"
 Cohesion: 0.18
@@ -1593,9 +1618,9 @@ Nodes (21): applyPlaceholderDimensions(), beginEditPin(), buildAnnotationsForCap
 Cohesion: 0.14
 Nodes (14): loadAll(), plan(), startAll(), Cards, Edges and fades, Effects that are not backgrounds, Grounds, Motion (+6 more)
 
-### Community 276 - "UpdateFundCategoryCommand"
-Cohesion: 0.14
-Nodes (12): UpdateFundCategoryCommand, AutoRuleJson, Color, DisplayOrder, Icon, Id, IsIndexTracking, IsVisible (+4 more)
+### Community 276 - "AbstractValidator"
+Cohesion: 0.06
+Nodes (11): ExcludeFundFromCategoryCommandValidator, IncludeFundInCategoryCommandValidator, BulkRemoveClassificationFundsCommandValidator, RestoreClassificationNodeCommandValidator, CreateFundTypeCommandValidator, MergeFundTypesCommandValidator, ReorderFundTypesCommandValidator, RestoreFundTypeCommandValidator (+3 more)
 
 ### Community 277 - "createLiveBrowserDomHelpers"
 Cohesion: 0.16
@@ -1621,9 +1646,9 @@ Nodes (18): mount(), params, makeTexture(), photoGL(), adapt(), bindTextures(), 
 Cohesion: 0.17
 Nodes (11): 1. Read the brief (decide, don't interrogate), 2. Pick ONE reference design, 3. Make it theirs, 4. Build, 5. Look once, fix what matters, 6. Deliver, Files, MotionSites Web Builder (+3 more)
 
-### Community 283 - "StockDoc"
-Cohesion: 0.25
-Nodes (8): StockDoc, EarningsGrowthPct, PegRatio, PeRatio, Price, RevenueGrowthPct, Ticker, UpdatedAtUtc
+### Community 283 - "ClassificationChangesResultDto"
+Cohesion: 0.24
+Nodes (8): ClassificationChangesResultDto, Items, Page, PageSize, TotalCount, TotalPages, GetClassificationChangesQuery, GetClassificationChangesQueryHandler
 
 ### Community 284 - "AuditDoc"
 Cohesion: 0.29
@@ -1634,8 +1659,8 @@ Cohesion: 0.11
 Nodes (18): 1. Problem statement (REQUIRED), 2. Triage verdict (REQUIRED), 3. Environment (REQUIRED), 4. Sessions examined (REQUIRED), 5. Timeline (REQUIRED), 6.1 Skill timeline, 6.2 Plan adherence, 6.3 Repeated work (+10 more)
 
 ### Community 286 - "RunCombinedScrapeCommandHandler.Handle"
-Cohesion: 0.05
-Nodes (22): IScrapeProgressTracker, ScrapeProgressSnapshot, ScrapeRunStatus, Committing, Completed, Failed, NotRunning, Running (+14 more)
+Cohesion: 0.09
+Nodes (4): IScrapeProgressTracker, ScrapeProgressSnapshot, MubasherMarketMap, ScrapeProgressTracker
 
 ### Community 287 - "scheduleAcceptCleanup"
 Cohesion: 0.18
@@ -1657,9 +1682,9 @@ Nodes (16): Documentation Variants to Test, Expected Results, Next Steps, NULL (
 Cohesion: 0.12
 Nodes (17): Common Mistakes (Same as TDD), Example: TDD Skill Bulletproofing, GREEN Phase: Write Minimal Skill (Make It Pass), Initial Test (Failed), Iteration 1 - Add Counter, Iteration 2 - Add Foundational Principle, Meta-Testing (When GREEN Isn't Working), Overview (+9 more)
 
-### Community 292 - "Generate Report"
-Cohesion: 0.12
-Nodes (15): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+7 more)
+### Community 292 - "Overnight Execution Report: Funds Cache, Dynamic Classification, and UI Upgrades"
+Cohesion: 0.13
+Nodes (14): 1. Executive Summary & Task Status, 2. Root Causes Found & Solutions, 3.1 Latency & Query Counts, 3.2 Price Sync Duration, 3.3 Card Sizing Verification (Playwright & DOM Assertions), 3. Performance Metrics & Before / After, 4.1 Remote Database Backups Created, 4.2 Additive Schema Migration (+6 more)
 
 ### Community 293 - "Common Cognitive Load Violations"
 Cohesion: 0.22
@@ -1722,12 +1747,12 @@ Cohesion: 0.16
 Nodes (14): grab(), inkPalette(), mqHover, mqReduce, nextFrame(), pendingStills, roundRect(), safe() (+6 more)
 
 ### Community 308 - "product-render/auto.js"
-Cohesion: 0.19
-Nodes (15): apply(), ATTRS, cache, claimed, json(), mountAll(), optsOf(), placeOf() (+7 more)
+Cohesion: 0.21
+Nodes (14): apply(), ATTRS, cache, claimed, json(), mountAll(), optsOf(), placeOf() (+6 more)
 
-### Community 309 - "withLoop"
-Cohesion: 0.20
-Nodes (10): init(), init(), DATA, init(), PREV, isStill(), withLoop(), init() (+2 more)
+### Community 309 - "RunFundPriceSyncCommand"
+Cohesion: 0.21
+Nodes (8): IInvalidatesFundPrices, RunFundPriceSyncCommand, RunFundPriceSyncCommandHandler, FundPriceSyncResultDto, 4.1 Cache Abstractions & Lifetimes, 4.2 Invalidation Pipeline Behavior, 4.3 Fund Prices Sync, 4. Two-Level Caching & Price Sync Architecture
 
 ### Community 312 - "handleRequest"
 Cohesion: 0.22
@@ -1741,17 +1766,13 @@ Nodes (9): broadcast(), computeAcceptKey(), decodeFrame(), encodeFrame(), handle
 Cohesion: 0.13
 Nodes (14): 1a. Native Worktree Tools (preferred), 1b. Git Worktree Fallback, Common Rationalizations, Create the Worktree, Directory Selection, Overview, Quick Reference, Report (+6 more)
 
-### Community 316 - "RefreshToken"
-Cohesion: 0.15
-Nodes (11): RefreshToken, CreatedAtUtc, ExpiresAtUtc, Id, IsActive, IsExpired, IsRevoked, ReplacedByTokenHash (+3 more)
-
 ### Community 317 - "Prompt: Orvante branding-agency page (three sections)"
 Cohesion: 0.18
 Nodes (10): Acceptance check (1440 wide), Bar and statement, Colours and type, Hero (1440 × 938u), Media (exact URLs, all on Higgsfield CloudFront), Motion, Phone (≤ 760px), Prompt: Orvante branding-agency page (three sections) (+2 more)
 
-### Community 318 - "RunCombinedScrapeCommandHandler"
-Cohesion: 0.17
-Nodes (6): RunCombinedScrapeCommandHandler, RawStockScrape, ValuationValues, HasAnyValue, RunCombinedScrapeResult, ScrapedMarketDataValues
+### Community 318 - "SectorStaticCache"
+Cohesion: 0.15
+Nodes (6): ISectorStaticCache, HybridRedisCacheService, ProviderName, SectorStaticCache, L2Key, RedisUsable
 
 ### Community 319 - "optimize.md"
 Cohesion: 0.14
@@ -1777,13 +1798,13 @@ Nodes (13): 1. Plan in screens, 2. The deal, 3. The plans, 4. Place, 5. Visuals,
 Cohesion: 0.14
 Nodes (13): Access, Base, Cards, lists and forms, Colour, Footer, Forms, Head, Motion (+5 more)
 
-### Community 325 - "FundRiskLevel"
-Cohesion: 0.33
-Nodes (5): FundRiskLevel, High, Low, Medium, Unknown
+### Community 325 - "FundCategoryMembershipDto"
+Cohesion: 0.29
+Nodes (6): FundCategoryMembershipDto, CategoryId, CategoryNameAr, CategoryNameEn, CategorySlug, Source
 
-### Community 326 - "Result"
-Cohesion: 0.22
-Nodes (3): Result, Value, ValueOrDefault
+### Community 326 - "Meezan.Application.Common.Models.Funds"
+Cohesion: 0.03
+Nodes (21): MoveFundTypeResultDto, ShariahServiceCollectionExtensions, FundClassificationTypeAliases, Meezan.Infrastructure.Services.Scraping.Processing, Meezan.Application.Features.Shariah.DTOs, Meezan.Application.Features.Shariah.Queries.GetSourcePdf, Meezan.Infrastructure.Services.Funds.Queries, Meezan.Infrastructure.Services.Funds.Classification (+13 more)
 
 ### Community 327 - "Scan mode (approach C: auto-extract, then confirm descriptive language)"
 Cohesion: 0.08
@@ -1894,16 +1915,16 @@ Cohesion: 0.38
 Nodes (10): clean(), fallback(), geometry(), inBand(), lightAt(), mount(), params, step() (+2 more)
 
 ### Community 355 - "init"
-Cohesion: 0.22
-Nodes (3): init(), init(), POINTER_SVG
+Cohesion: 0.18
+Nodes (5): init(), init(), done(), init(), POINTER_SVG
 
 ### Community 356 - "Objects and prints (`assets/objects`)"
-Cohesion: 0.10
-Nodes (17): Adding an effect, Commands, Effects, Mount, Random pick, The list, GPU cost, Limits (+9 more)
+Cohesion: 0.18
+Nodes (10): GPU cost, Limits, Mount, Never, Objects and prints (`assets/objects`), Posters, Product renders, The spec (+2 more)
 
-### Community 358 - "ShariahSourceOpinionDto"
-Cohesion: 0.17
-Nodes (12): ShariahSourceOpinionDto, ExtraData, FetchedAt, Id, Note, PdfUrl, Percentage, SourceKey (+4 more)
+### Community 358 - "RefreshToken"
+Cohesion: 0.15
+Nodes (11): RefreshToken, CreatedAtUtc, ExpiresAtUtc, Id, IsActive, IsExpired, IsRevoked, ReplacedByTokenHash (+3 more)
 
 ### Community 359 - "SystemSetting"
 Cohesion: 0.25
@@ -1917,13 +1938,9 @@ Nodes (9): Actual behavior, Debug log or conversation transcript, Environment (r
 Cohesion: 0.20
 Nodes (4): Scoped Re-Review Prompt Template, Final Review and Finish, Finish, The Fix Loop
 
-### Community 362 - "gradient-mesh/effect.js"
-Cohesion: 0.33
-Nodes (9): ADD, at(), DEAL, L(), mount(), params, sat(), tones() (+1 more)
-
 ### Community 363 - "Product render (`assets/objects/product-render`)"
-Cohesion: 0.20
-Nodes (9): Behaviour and limits, Materials, Motion, Mount: the product at anchor scale, Parts, Product render (`assets/objects/product-render`), Scenes and props: the product loaded or in use, Stills and posters: run this after every change to a spec (+1 more)
+Cohesion: 0.11
+Nodes (16): Adding an effect, Commands, Effects, Mount, Random pick, The list, Behaviour and limits, Materials (+8 more)
 
 ### Community 365 - "Layout: one section per screen, equal edges, heroes, type"
 Cohesion: 0.20
@@ -1969,13 +1986,13 @@ Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Res
 Cohesion: 0.33
 Nodes (8): DRAW, drawing(), init(), objectEffect(), OBJECTS, SCHEMA, tones(), fx
 
-### Community 376 - "FreshRow"
-Cohesion: 0.17
-Nodes (12): FreshRow, ChangePct, ClosingPrice, CoreOk, Currency, FairValue, FairValueDiffPct, HasShariahBoard (+4 more)
+### Community 376 - "CachedPricePoint"
+Cohesion: 0.33
+Nodes (5): CachedPricePoint, Change, Date, Performance, Price
 
-### Community 378 - "painterly-landscape/effect.js"
-Cohesion: 0.42
-Nodes (8): at(), grainLayer(), L(), mount(), params, sat(), tones(), uniforms()
+### Community 378 - "frag"
+Cohesion: 0.11
+Nodes (29): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+21 more)
 
 ### Community 379 - "Objects (`assets/objects/print-*`)"
 Cohesion: 0.22
@@ -1990,8 +2007,8 @@ Cohesion: 0.22
 Nodes (8): 1. The fact sheet, from the brief, 2. The voice card, 3. Shape from the reader's questions, 4. Draft, 5. The device budget, per page, 6. Check, Copy voice, Why model copy reads as model copy
 
 ### Community 382 - "Effects usage"
-Cohesion: 0.22
-Nodes (8): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Never, Tech budget, The gate (house rule 8), What each kind gets, Where things sit
+Cohesion: 0.20
+Nodes (9): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Motion and cost, Never, Tech budget, The gate (house rule 8), What each kind gets (+1 more)
 
 ### Community 383 - "Features"
 Cohesion: 0.22
@@ -2025,9 +2042,9 @@ Nodes (9): 1. Page basics, 2. Images (use these exact URLs), 3. Layer stack, bot
 Cohesion: 0.25
 Nodes (7): 1. Pin the fixed point, 2. Identify the spec source, 3. Identify the standards sources, 4. Spawn both sub-agents in parallel, 5. Aggregate, Process, Why two axes
 
-### Community 391 - "film-light-leak/effect.js"
-Cohesion: 0.50
-Nodes (7): guard(), isWarm(), mount(), params, pickEdge(), tones(), uniforms()
+### Community 391 - "deal.mjs"
+Cohesion: 0.15
+Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 more)
 
 ### Community 392 - "god-rays/effect.js"
 Cohesion: 0.50
@@ -2109,13 +2126,17 @@ Nodes (7): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor, 
 Cohesion: 0.29
 Nodes (7): Common Rationalizations, Final Review, Model Selection, Setup, Subagent-Driven Development, The Process, When to Use
 
-### Community 414 - "pElbow"
-Cohesion: 0.62
-Nodes (7): joint(), outline(), P(), pCurve(), pElbow(), pLine(), r1()
+### Community 414 - "ApplicationDbContext.ApplicationDbContext"
+Cohesion: 0.15
+Nodes (6): CheckAnfiDetails, CheckSnapshots, CheckStockStatus, InvestigateDifferences, RenameAnfiToTycn, RestoreEligibleStocks
 
 ### Community 415 - "silk-folds/effect.js"
 Cohesion: 0.52
 Nodes (6): cool(), mount(), params, sheenTurn(), tones(), uniforms()
+
+### Community 416 - "definePrint"
+Cohesion: 0.16
+Nodes (4): definePrint(), formShader(), LAKES, LAND
 
 ### Community 417 - "Copy tells"
 Cohesion: 0.29
@@ -2137,9 +2158,9 @@ Nodes (7): 1. Explicit Negation in Rules, 2. Entry in Rationalization Table, 3. 
 Cohesion: 0.48
 Nodes (5): combineGraphs(), extractDotBlocks(), extractGraphBody(), main(), renderToSvg()
 
-### Community 422 - "SndukAnalysisResponse"
-Cohesion: 0.29
-Nodes (7): SndukAnalysisResponse, CalculatedAt, Explanations, RawMetrics, Result, Scores, Weights
+### Community 422 - "FundPricePointDto"
+Cohesion: 0.33
+Nodes (5): FundPricePointDto, Change, Date, Performance, Price
 
 ### Community 423 - "Craft: the taste rules"
 Cohesion: 0.20
@@ -2213,10 +2234,6 @@ Nodes (5): Behaviour, Light on a laptop GPU, Put one on a page, Scene objects (`
 Cohesion: 0.33
 Nodes (5): Backgrounds, Other kinds stay flat, Tech: code-drawn grounds, how they look, Tech: the CSS grounds, The three tokens (every kind)
 
-### Community 441 - "The finish gate"
-Cohesion: 0.33
-Nodes (5): Arm it, As a hook, The finish gate, The manual gate, What it does
-
 ### Community 442 - "Page plans"
 Cohesion: 0.33
 Nodes (6): Gaming, Page plans, Place, Product, Service, Software
@@ -2261,17 +2278,13 @@ Nodes (5): interface, display_name, short_description, policy, allow_implicit_in
 Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
-### Community 453 - "app/page.tsx"
-Cohesion: 0.12
-Nodes (13): framer-motion, framer-motion@^14.14.0, FundRow, IndexRow, MarketTab, SectorRow, StockRow, LandingPage() (+5 more)
+### Community 453 - "markets/page.tsx"
+Cohesion: 0.11
+Nodes (8): FundRow, IndexRow, MarketSnapshotItem, MarketsPage(), MarketTab, SectorRow, SortableTh(), StockRow
 
 ### Community 454 - "LearningLesson"
 Cohesion: 0.12
 Nodes (16): LearningLesson, ActionLabelAr, ActionRoute, ContentMarkdown, Id, IsPublished, LessonOrder, QuizJson (+8 more)
-
-### Community 455 - "FundSyncService.PreviewHistoricalDataAsync"
-Cohesion: 0.29
-Nodes (3): HistoricalDataDiffPointDto, HistoricalDataPreviewFundItemDto, HistoricalDataPreviewResultDto
 
 ### Community 456 - "IndexConstituentReadQuery.QueryPageAsync"
 Cohesion: 0.21
@@ -2313,9 +2326,9 @@ Nodes (5): Discipline-Enforcing Skills (rules/requirements), Pattern Skills (men
 Cohesion: 0.40
 Nodes (5): GREEN: Write Minimal Skill, Micro-Test Wording Before Full Scenarios, RED-GREEN-REFACTOR for Skills, RED: Write Failing Test (Baseline), REFACTOR: Close Loopholes
 
-### Community 468 - "SndukExplanationsDto"
-Cohesion: 0.18
-Nodes (9): SndukExplanationDto, Ar, En, SndukExplanationsDto, Cost, Diversification, Performance, Risk (+1 more)
+### Community 468 - "SndukAnalysisResponse"
+Cohesion: 0.06
+Nodes (40): SndukAnalysisData, Json, SndukAnalysisJson, CalculatedAt, Explanations, RawMetrics, Scores, Weights (+32 more)
 
 ### Community 469 - "Surfaces & buttons"
 Cohesion: 0.20
@@ -2417,9 +2430,9 @@ Nodes (4): Pattern, Reference, Skill Types, Technique
 Cohesion: 0.22
 Nodes (9): Color & materials, Components & controls, iOS platform, Layout & structure, Motion, The iOS slop test, Touch targets, Typography (+1 more)
 
-### Community 495 - "system_text_json_serialization"
-Cohesion: 0.05
-Nodes (28): SndukAnalysisData, Json, SndukAnalysisResult, Data, SndukCompetingData, Json, SndukCompetingJson, Funds (+20 more)
+### Community 495 - "FundRiskLevel"
+Cohesion: 0.33
+Nodes (5): FundRiskLevel, High, Low, Medium, Unknown
 
 ### Community 496 - "Frontend Design"
 Cohesion: 0.29
@@ -2441,37 +2454,37 @@ Nodes (3): Technical notes, Token budgets, YAML frontmatter requirements
 Cohesion: 0.22
 Nodes (8): Acceptance check (1440×1080), Card media (one video for all ten), Frame, Layout (1440×1080), Motion (UI), Phones (≤ 820px), Prompt: Reelmark hero, Type
 
+### Community 554 - "UpdateNodeRequest"
+Cohesion: 0.15
+Nodes (13): UpdateNodeRequest, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, DisplayOrder, Icon (+5 more)
+
 ### Community 555 - "Scroll"
 Cohesion: 0.22
 Nodes (8): 1. Viewport-triggered staggered reveal (+ directional corner decor), 2. Sticky cinematic stage with CSS-variable choreography (scroll windows, split-frame parting, depth-of-field, tint), 3. Panel slide-over hero + viewport-scaled scattered gallery + blend outro, 4. Pinned heading with counter-drifting parallax columns (+ single-element parallax), 5. Sticky stacking cards that scale down, 6. Scroll-linked opposing marquee rows, 7. 3D tilted text crawl on scroll (spring-smoothed), Scroll
 
-### Community 556 - "FundTypeOverride"
+### Community 556 - "system_text_json_serialization"
 Cohesion: 0.08
-Nodes (13): AdminTypeFundRowDto, FundCategoryChipDto, GetTypeFundsQuery, TypeFundsResultDto, FundTypeOverride, CreatedAt, CreatedBy, Definition (+5 more)
+Nodes (24): SndukPerformanceData, Json, SndukPerformanceJson, Data, Summary, SndukPerformanceResult, Data, SndukPerformanceSummaryDto (+16 more)
 
-### Community 557 - "FundSyncLogDetailDoc"
-Cohesion: 0.29
-Nodes (7): FundSyncLogDetailDoc, AttemptedAt, ErrorMessage, FundCode, FundId, FundSyncLogId, Status
+### Community 557 - "ResultPatternFoundationTests.ValidationBehavior_WhenValidationFails_ReturnsResultFailure"
+Cohesion: 0.21
+Nodes (4): CacheInvalidationBehavior, ValidationBehavior, TestValidationCommand, TestValidationCommandValidator
 
-### Community 558 - "ShariahRefreshLogDoc"
-Cohesion: 0.29
-Nodes (7): ShariahRefreshLogDoc, PctUpdatedCount, RunAt, SkippedNotFoundCount, SkippedNoValueCount, StocksFullyRefreshedCount, TriggeredBy
+### Community 558 - "ClassificationOverrideAction"
+Cohesion: 0.15
+Nodes (11): ClassificationOverrideAction, Exclude, Include, ResetToAuto, OverrideAction, Exclude, Include, Phase 2: Backend (.NET 10 WebApi) Verification Log (+3 more)
 
-### Community 559 - "IndexStaticRow"
-Cohesion: 0.22
-Nodes (8): IndexStaticRow, IndexCodes, NameAr, NameEn, SectorNameAr, StockId, Ticker, Weight
+### Community 559 - "SndukCompetingResponse"
+Cohesion: 0.20
+Nodes (9): SndukCompetingData, Json, SndukCompetingJson, Funds, SndukCompetingResponse, Funds, Result, SndukCompetingResult (+1 more)
+
+### Community 560 - "SectorWeightCalculator.Calculate"
+Cohesion: 0.20
+Nodes (5): SectorStockWeightResult, SectorWeightCalculator, SectorWeightsCalculationResult, SectorWeightCalculatorTests, 3. Dependency Injection & Service Registration
 
 ### Community 561 - "Prompt: Facet "Designed in glass" hero"
 Cohesion: 0.25
 Nodes (7): Acceptance check (1440×960), Content printed on the glass, Interaction, Prompt: Facet "Designed in glass" hero, Scene and scale, The cut pattern (live), The glass
-
-### Community 562 - "ExternalSourceOpinionDto"
-Cohesion: 0.25
-Nodes (7): ExternalSourceOpinionDto, ExtraDataJson, LastUpdated, Note, PdfUrl, Percentage, Status
-
-### Community 563 - "SndukAnalysisJson"
-Cohesion: 0.33
-Nodes (6): SndukAnalysisJson, CalculatedAt, Explanations, RawMetrics, Scores, Weights
 
 ### Community 564 - "Media: sourcing, generating, preparing"
 Cohesion: 0.29
@@ -2489,17 +2502,17 @@ Nodes (5): Add-on modules, Consistency pass (before building), Precision rules, 
 Cohesion: 0.25
 Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
 
-### Community 568 - "ClassificationChangesResultDto"
-Cohesion: 0.24
-Nodes (8): ClassificationChangesResultDto, Items, Page, PageSize, TotalCount, TotalPages, GetClassificationChangesQuery, GetClassificationChangesQueryHandler
+### Community 568 - "AuthFlowTests.Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd"
+Cohesion: 0.23
+Nodes (4): LoginRequest, LogoutRequest, RefreshRequest, RegisterRequest
 
 ### Community 569 - "Look-and-fix review"
 Cohesion: 0.40
 Nodes (4): Fix immediately (blocking), Fix loop, Look-and-fix review, Score 1–10 on each
 
-### Community 570 - "GetAdminFundsQuery"
-Cohesion: 0.43
-Nodes (3): AdminFundsResultDto, GetAdminFundsQuery, GetAdminFundsQueryHandler
+### Community 570 - "Result"
+Cohesion: 0.22
+Nodes (3): Result, Value, ValueOrDefault
 
 ### Community 571 - "Refactor verification log"
 Cohesion: 0.17
@@ -2518,124 +2531,204 @@ Cohesion: 0.50
 Nodes (3): How to choose a signature, Technique library: index, Techniques
 
 ### Community 575 - "react"
-Cohesion: 0.15
-Nodes (16): react, AdminPage(), AdminTab, FundSearchItem, LearnRow, StockSearchItem, SystemSettingItem, ibmArabic (+8 more)
+Cohesion: 0.09
+Nodes (36): lucide-react, next, react, nextConfig, AdminPage(), AdminTab, FundSearchItem, LearnRow (+28 more)
 
 ### Community 577 - "Extract Flow"
 Cohesion: 0.25
 Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
 
-### Community 579 - "AssignClassificationFundResultDto"
-Cohesion: 0.40
-Nodes (4): AssignClassificationFundResultDto, FundId, Message, NodeId
+### Community 580 - "ExternalSourceOpinionDto"
+Cohesion: 0.29
+Nodes (7): ExternalSourceOpinionDto, ExtraDataJson, LastUpdated, Note, PdfUrl, Percentage, Status
 
-### Community 582 - "FundSyncLog"
-Cohesion: 0.07
-Nodes (26): IFundSyncLogRepository, LastAdded, HistoricalDataCommitFundResultDto, HistoricalDataCommitResultDto, FundSyncLog, Details, DurationSeconds, ErrorSummary (+18 more)
+### Community 581 - "UpdateSyncSettingsCommand"
+Cohesion: 0.18
+Nodes (11): UpdateSyncSettingsCommand, AutoClassificationEnabled, AutoIndexFundTypeEnabled, FullSyncRunTimeCairo, FullSyncScheduleEnabled, IsEnabled, MaxRetries, PreventOverlap (+3 more)
 
-### Community 583 - "AbstractValidator"
-Cohesion: 0.08
-Nodes (9): ResetCategoryOverridesCommandValidator, ResetFundCategoryOverrideCommandValidator, BulkRemoveClassificationFundsCommandValidator, MergeClassificationNodesCommandValidator, BackfillFundLogosCommandValidator, BulkAddFundsToTypeCommandValidator, DeleteFundTypeCommandValidator, MergeFundTypesCommandValidator (+1 more)
+### Community 582 - "FundSyncStatus"
+Cohesion: 0.33
+Nodes (5): FundSyncStatus, Failed, Partial, Running, Success
 
-### Community 584 - "DeleteClassificationNodeResultDto"
-Cohesion: 0.40
-Nodes (4): DeleteClassificationNodeResultDto, Message, MovedChildren, MovedFunds
+### Community 584 - "StartaItem"
+Cohesion: 0.20
+Nodes (8): CompareAll, StartaItem, nameAr, nameEn, rawChange, rawPrice, rawSector, symbol
 
-### Community 585 - "MergeClassificationNodesResultDto"
-Cohesion: 0.40
-Nodes (4): MergeClassificationNodesResultDto, Message, MovedAssignments, MovedChildren
+### Community 585 - "FundEffectiveTypeEngine.Calculate"
+Cohesion: 0.22
+Nodes (4): EffectiveFundTypeResult, FundEffectiveTypeEngine, EffectiveFundTypeResult, FundEffectiveTypeEngine
+
+### Community 586 - "ApplicationUser"
+Cohesion: 0.24
+Nodes (4): ApplicationUser, CreatedAtUtc, FullName, IdentitySeeder
 
 ### Community 587 - "WebApiPerformanceExtensions.AddWebApiPerformance"
 Cohesion: 0.11
 Nodes (3): WebApiPerformanceExtensions, ExceptionHandlingMiddleware, Meezan.WebApi.Extensions
 
-### Community 588 - "Stop 12 (Phase 2.1 — Meezan.Domain Multi-Type Files Split)"
-Cohesion: 0.15
-Nodes (11): ClassificationOverrideAction, Exclude, Include, ResetToAuto, OverrideAction, Exclude, Include, Phase 2: Backend (.NET 10 WebApi) Verification Log (+3 more)
+### Community 588 - "Dictionary"
+Cohesion: 0.05
+Nodes (24): IFundCacheService, IFundDetailQuery, IFundReadQuery, CacheStatusDto, ClearFundCacheCommand, ClearFundCacheCommandHandler, RebuildFundCacheCommand, RebuildFundCacheCommandHandler (+16 more)
 
-### Community 589 - "CachedPricePoint"
-Cohesion: 0.33
-Nodes (5): CachedPricePoint, Change, Date, Performance, Price
+### Community 590 - "StartaCompany"
+Cohesion: 0.18
+Nodes (11): StartaCompany, Currency, IsNoTradeOrStale, NameAr, NameEn, ParsedChangePct, ParsedPrice, RawChange (+3 more)
 
-### Community 591 - "StockDataStatus"
-Cohesion: 0.40
-Nodes (4): StockDataStatus, Active, IncompleteNoData, Suspended
+### Community 591 - "poolCap"
+Cohesion: 0.24
+Nodes (7): acquire(), LiveSet, poolCap(), tpAdd(), tpHeld(), tpMax(), unwait()
 
 ### Community 593 - "web/README.md"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 599 - "ScrapingServiceCollectionExtensions.AddScrapingServices"
-Cohesion: 0.14
-Nodes (8): IInvestingScraperService, IStockFairValueRepository, IStockMarketDataRepository, ScrapingServiceCollectionExtensions, MarketSnapshotRepository, StockFairValueRepository, StockMarketDataRepository, InvestingScraperClient
+### Community 594 - "CachedTypeDefinition"
+Cohesion: 0.22
+Nodes (8): CachedTypeDefinition, DisplayOrder, Id, IsDeleted, IsVisible, NameAr, NameEn, Slug
 
-### Community 603 - "FundSimilarDoc"
-Cohesion: 0.50
-Nodes (4): FundSimilarDoc, CreatedAt, FundId, SimilarFundId
+### Community 595 - "edge-glow/effect.js"
+Cohesion: 0.46
+Nodes (7): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms()
 
-### Community 609 - "NavDoc"
-Cohesion: 0.50
-Nodes (4): NavDoc, Date, Nav, Slug
+### Community 596 - "UserPortfolioHolding"
+Cohesion: 0.22
+Nodes (8): UserPortfolioHolding, AssetName, Bucket, CurrentValueEgp, Id, Notes, UpdatedAtUtc, UserId
 
-### Community 612 - "Portfolio & Favorites Features"
-Cohesion: 0.50
-Nodes (3): Favorites Feature (`favorites.component`), Portfolio & Favorites Features, Portfolio Feature (`portfolio.component`)
+### Community 598 - "Meezan.WebApi.Contracts.Classification"
+Cohesion: 0.22
+Nodes (5): BulkFundIdsRequest, FundIds, MoveNodeRequest, NewParentId, Meezan.WebApi.Contracts.Classification
 
-### Community 614 - "Shared Design System & Components"
-Cohesion: 0.50
-Nodes (3): Atomic UI Kit (`shared/components/ui/`), Core Shared Components, Shared Design System & Components
+### Community 602 - "spotlight-cone/effect.js"
+Cohesion: 0.67
+Nodes (5): mount(), params, poolX(), tones(), uniforms()
 
-### Community 620 - "RefreshSelectedStocksCommandHandler.Handle"
-Cohesion: 0.12
-Nodes (8): IScrapeRunLogRepository, RefreshSelectedStocksCommand, RefreshSelectedStocksCommandHandler, RefreshSelectedStocksResult, SelectedStockRefreshOutcome, GetScrapeStatusQuery, GetScrapeStatusQueryHandler, SectorPeerData
+### Community 603 - "ExecuteStartaMigration.RunAsync"
+Cohesion: 0.36
+Nodes (3): ExecuteStartaMigration, StartaItem, StocksToFixRow
 
-### Community 630 - "UpdateSyncSettingsCommand"
-Cohesion: 0.18
-Nodes (11): UpdateSyncSettingsCommand, AutoClassificationEnabled, AutoIndexFundTypeEnabled, FullSyncRunTimeCairo, FullSyncScheduleEnabled, IsEnabled, MaxRetries, PreventOverlap (+3 more)
+### Community 604 - "ShariahSourceOpinion"
+Cohesion: 0.02
+Nodes (69): 5. Full API Surface — As Implemented, Flow 2: Shariah Seed and Refresh, Solution Projects and Namespaces, IShariahMapLoader, IIndexRepository, IShariahComplianceRepository, IShariahRefreshLogRepository, IShariahSourceOpinionRepository (+61 more)
 
-### Community 639 - "IFundTypeFields"
-Cohesion: 0.18
-Nodes (11): IFundTypeFields, ClassificationPathAr, ClassificationSlug, ClassificationSource, EffectiveClassification, Type, TypeId, TypeIsOverridden (+3 more)
+### Community 606 - "README.md"
+Cohesion: 0.25
+Nodes (4): 1. Operating Rules for AI Agents, 2. Fast Verification Commands, 3. Directory & Responsibility Map, AGENTS.md - Multi-Agent Operating Manual for Meezan
 
-### Community 644 - "scripts"
+### Community 609 - "StockDoc"
+Cohesion: 0.25
+Nodes (8): StockDoc, EarningsGrowthPct, PegRatio, PeRatio, Price, RevenueGrowthPct, Ticker, UpdatedAtUtc
+
+### Community 611 - "pElbow"
+Cohesion: 0.62
+Nodes (7): joint(), outline(), P(), pCurve(), pElbow(), pLine(), r1()
+
+### Community 612 - "BackfillFundLogosCommand"
+Cohesion: 0.43
+Nodes (3): BackfillFundLogosCommand, BackfillFundLogosCommandHandler, BackfillFundLogosResultDto
+
+### Community 613 - "FundTypeOptionDto"
+Cohesion: 0.29
+Nodes (6): FundTypeOptionDto, DisplayOrder, Id, NameAr, NameEn, Slug
+
+### Community 614 - "GetFundTypeChangesQuery"
+Cohesion: 0.43
+Nodes (3): FundTypeChangesResultDto, GetFundTypeChangesQuery, GetFundTypeChangesQueryHandler
+
+### Community 620 - "Task"
+Cohesion: 0.02
+Nodes (46): Flow 1: Index Excel Upload, IIndexStaticCache, IFundClassificationReadOnlyQuery, ISectorDailyService, ISectorRepository, IUploadHistoryRepository, UploadIndexFileCommand, AssignSectorCommand (+38 more)
+
+### Community 626 - "SndukFundData"
+Cohesion: 0.33
+Nodes (6): SndukFundData, Json, SndukFundJson, Funds, SndukFundResult, Data
+
+### Community 627 - "SndukReturnsDto"
+Cohesion: 0.33
+Nodes (6): SndukReturnsDto, M1, M3, M6, Y1, Y3
+
+### Community 636 - "2. Institutional Opinions Engine"
+Cohesion: 0.33
+Nodes (5): 1. Quantitative Screening Standards, 2. Institutional Opinions Engine, Core Evaluation Rules, Overall Verdict Hierarchy, Shariah Compliance & Opinions Aggregation Engine
+
+### Community 638 - "DateTime"
+Cohesion: 0.05
+Nodes (15): IndexSummaryProjection, FundSyncStatusDto, AdminFundTypeItemDto, IndexSummaryDto, MarketSnapshotDto, InitialCreate, AddShariahTables, Part4_MarketDataAndScraping (+7 more)
+
+### Community 640 - "_print-core/demo.js"
 Cohesion: 0.40
-Nodes (5): scripts, build, dev, lint, start
+Nodes (3): EFFECT_LABEL, PAPERS, EFFECTS
 
 ### Community 645 - "Scoring the report"
 Cohesion: 0.50
 Nodes (4): Issue Severity (P0–P3), Reference Material, Score Summary, Scoring the report
 
 ### Community 648 - "JobSetting"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (10): IJobSettingRepository, UpdateJobSettingCommand, UpdateJobSettingCommandHandler, UpdateJobSettingResultDto, JobSetting, Enabled, Id, JobKey (+2 more)
 
-### Community 651 - "CreateFundCategoryCommand"
-Cohesion: 0.14
-Nodes (12): CreateFundCategoryCommand, AutoRuleJson, Color, DisplayOrder, Icon, IsAutoDerived, IsIndexTracking, IsVisible (+4 more)
+### Community 649 - "AssignClassificationFundResultDto"
+Cohesion: 0.40
+Nodes (4): AssignClassificationFundResultDto, FundId, Message, NodeId
+
+### Community 651 - "MergeClassificationNodesResultDto"
+Cohesion: 0.40
+Nodes (4): MergeClassificationNodesResultDto, Message, MovedAssignments, MovedChildren
+
+### Community 654 - "BulkRemoveRequest"
+Cohesion: 0.40
+Nodes (4): BulkRemoveRequest, DestinationNodeId, FundIds, ResetToAuto
+
+### Community 655 - "FullStockShariahDto"
+Cohesion: 0.50
+Nodes (4): FullStockShariahDto, Compliance, Metrics, Opinions
+
+### Community 657 - "RuleShape"
+Cohesion: 0.50
+Nodes (4): RuleShape, Field, Keywords, RuleType
+
+### Community 658 - "AssignFundRequest"
+Cohesion: 0.50
+Nodes (3): AssignFundRequest, NodeId, Reason
+
+### Community 659 - "RefreshSelectedStocksCommandHandler.Handle"
+Cohesion: 0.17
+Nodes (6): IScrapeRunLogRepository, RefreshSelectedStocksCommand, RefreshSelectedStocksCommandHandler, RefreshSelectedStocksResult, SelectedStockRefreshOutcome, SectorPeerData
 
 ### Community 662 - "RemovalCandidatesSelectionRequest"
 Cohesion: 0.40
 Nodes (4): RemovalCandidatesSelectionRequest, Reason, Tickers, Meezan.WebApi.Contracts.RemovalCandidates
 
+### Community 664 - "MergeNodesRequest"
+Cohesion: 0.50
+Nodes (3): MergeNodesRequest, SourceId, TargetId
+
+### Community 665 - "Portfolio & Favorites Features"
+Cohesion: 0.50
+Nodes (3): Favorites Feature (`favorites.component`), Portfolio & Favorites Features, Portfolio Feature (`portfolio.component`)
+
+### Community 666 - "Shared Design System & Components"
+Cohesion: 0.50
+Nodes (3): Atomic UI Kit (`shared/components/ui/`), Core Shared Components, Shared Design System & Components
+
 ## Knowledge Gaps
-- **1758 isolated node(s):** `Database`, `DatabaseName`, `FundId`, `Date`, `Price` (+1753 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5310 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **390 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1758 isolated node(s):** `Analysis`, `AssetManagerCode`, `AssetManagerId`, `AssetManagerName`, `AssetManagerNameEn` (+1753 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5355 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **384 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Meezan.Domain.Entities` connect `Meezan.Domain.Entities` to `Meezan.Domain.Entities`, `FundClassificationBackup`, `CategoryChangeAction`, `MarketIndexSnapshot`, `FundSimilar`, `UploadHistory`, `Stock`, `Result`, `ScrapeRunLog`, `Fund`, `StockDailySnapshot`, `Meezan.Infrastructure.Persistence`, `Meezan.Application.Features.Funds.Sync.Dtos`, `SectorDaily`, `FundClassificationNode`, `Meezan.Application.Features.Funds.Classification.Dtos`, `StockFairValueMethod`, `StockShariahMetrics`, `Meezan.Application.Common.Interfaces.Integrations`, `FundSyncLogDetail`, `Meezan.Application.Features.Stocks.DTOs`, `Index`, `FundPriceHistory`, `StockSupportResistance`, `Meezan.Domain.Models`, `FundAnalysis`, `RefreshToken`, `FundTypeChangeAction`, `FundRiskLevel`, `FundSyncLog`, `LearningLesson`, `Stop 12 (Phase 2.1 — Meezan.Domain Multi-Type Files Split)`, `FundSyncSettings`, `StockMarketData`, `ShariahRefreshLog`, `UserPortfolioHolding`, `SystemSetting`, `FundType`, `UserFinancialProfile`, `FundCategory`, `Meezan.Domain.Enums`, `ClassificationChangeAction`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **What connects `Database`, `DatabaseName`, `FundId` to the rest of the system?**
+- **Why does `fix` connect `fix` to `microsoft_entityframeworkcore`, `MigrationBuilder`, `Impeccable Asset Producer`, `New visual work`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **What connects `Analysis`, `AssetManagerCode`, `AssetManagerId` to the rest of the system?**
   _1758 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `RefreshMarketSnapshotsCommandHandler.Handle` be split into smaller, more focused modules?**
-  _Cohesion score 0.07557354925775979 - nodes in this community are weakly interconnected._
-- **Why does `fix` connect `microsoft_entityframeworkcore_migrations` to `DateTime`, `MigrationBuilder`, `Impeccable Asset Producer`, `New visual work`?**
+- **Should `Fund` be split into smaller, more focused modules?**
+  _Cohesion score 0.03771043771043771 - nodes in this community are weakly interconnected._
+- **Why does `Step 1: Run the pass` connect `fix` to `new-work.md`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Should `mediatr` be split into smaller, more focused modules?**
+  _Cohesion score 0.022536809262267605 - nodes in this community are weakly interconnected._
+- **Why does `ApplicationDbContext` connect `ApplicationDbContext` to `AuthFlowTests.MeController_IsolatesHoldingsPerUser_PreventingIDOR`, `IndexStaticCache`, `Result`, `CancellationToken`, `Task`, `JobSetting`, `List`, `IEnumerable`, `FundCategory`, `ScrapingServiceCollectionExtensions.AddScrapingServices`, `IFundRepository`, `FundsRouteSnapshotTests`, `FundCategoryOverride`, `ApplicationDbContext.ApplicationDbContext`, `WebApplicationFactory`, `IReadOnlyList`, `FundClassificationTreeTests`, `FundSyncCharacterizationTests`, `ResultPatternFoundationTests`, `SectorWeightCalculator.Calculate`, `Meezan.WebApi/Program.cs`, `IClassFixture`, `AdminFundTypesSnapshotTests`, `ScrapingSnapshotTests`, `CachingServiceCollectionExtensions.AddCachingServices`, `IndexConstituentReadQuery.QueryPageAsync`, `ApplicationUser`, `StartaItem`, `Dictionary`, `Stop 13 (Phase 2.1 — Meezan.Infrastructure Repositories Split)`, `FundClassificationNode`, `IShariahSourceClient`, `ExcelParserService`, `ExecuteStartaMigration.RunAsync`, `ShariahSourceOpinion`, `GetMarketDataQueryHandler.Handle`, `DynamicClassificationFilterTests.CreateServices`, `TargetDesignVerificationTests`, `FundAutoClassificationTests`, `Task`, `StartaCompany`, `GetRemovalCandidatesQuery`, `FundClassificationRouteTests`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
-- **Should `Meezan.Domain.Entities` be split into smaller, more focused modules?**
-  _Cohesion score 0.017373125720876587 - nodes in this community are weakly interconnected._
-- **Why does `Step 1: Run the pass` connect `microsoft_entityframeworkcore_migrations` to `new-work.md`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Should `Task` be split into smaller, more focused modules?**
-  _Cohesion score 0.021060719047296228 - nodes in this community are weakly interconnected._
+- **Should `CancellationToken` be split into smaller, more focused modules?**
+  _Cohesion score 0.027990341121654255 - nodes in this community are weakly interconnected._
