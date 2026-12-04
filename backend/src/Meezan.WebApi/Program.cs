@@ -19,6 +19,14 @@ using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Tune ThreadPool and Kestrel for high-concurrency bursts
+System.Threading.ThreadPool.SetMinThreads(200, 200);
+builder.WebHost.ConfigureKestrel(k =>
+{
+    k.Limits.MaxConcurrentConnections = 5000;
+    k.Limits.MaxConcurrentUpgradedConnections = 5000;
+});
+
 // Add Clean Architecture Layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);

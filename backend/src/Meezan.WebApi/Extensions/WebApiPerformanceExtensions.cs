@@ -51,11 +51,13 @@ public static class WebApiPerformanceExtensions
             options.AddPolicy(MarketRead60Policy, policy =>
                 policy.Expire(TimeSpan.FromSeconds(60))
                       .SetVaryByQuery("*")
+                      .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));
 
             options.AddPolicy(MarketRead300Policy, policy =>
                 policy.Expire(TimeSpan.FromSeconds(300))
                       .SetVaryByQuery("*")
+                      .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));
         });
 
@@ -132,9 +134,9 @@ public static class WebApiPerformanceExtensions
             await next();
         });
 
-        app.UseResponseCompression();
         app.UseRateLimiter();
         app.UseOutputCache();
+        app.UseResponseCompression();
 
         return app;
     }

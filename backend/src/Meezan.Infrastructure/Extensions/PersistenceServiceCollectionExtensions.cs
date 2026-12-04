@@ -26,8 +26,8 @@ public static class PersistenceServiceCollectionExtensions
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString));
+        services.AddDbContextPool<ApplicationDbContext>(options =>
+            options.UseSqlServer(connectionString), poolSize: 128);
 
         services.AddScoped<IIndexRepository, IndexRepository>();
         services.AddScoped<IStockRepository, StockRepository>();
