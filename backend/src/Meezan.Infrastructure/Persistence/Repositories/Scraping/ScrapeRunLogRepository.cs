@@ -1,42 +1,75 @@
 using Meezan.Application.Common.Interfaces.Repositories.Scraping;
 using Meezan.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
+using Meezan.Infrastructure.NoSql;
+using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Persistence.Repositories.Scraping;
 
 public class ScrapeRunLogRepository : IScrapeRunLogRepository
 {
-    private readonly ApplicationDbContext _context;
+    private readonly MongoDbContext _mongo;
 
-    public ScrapeRunLogRepository(ApplicationDbContext context)
+    public ScrapeRunLogRepository(MongoDbContext mongo)
     {
-        _context = context;
+        _mongo = mongo;
     }
 
     public async Task<ScrapeRunLog> CreateAsync(ScrapeRunLog log, CancellationToken ct = default)
     {
-        await _context.ScrapeRunLogs.AddAsync(log, ct);
-        await _context.SaveChangesAsync(ct);
+        if (log.Id <= 0)
+            log.Id = await _mongo.NextIntIdAsync("scrape_run_logs", ct);
+
+        var col = _mongo.ScrapeRunLogs;
+        if (col is not null)
+            await col.InsertOneAsync(MapToDoc(log), cancellationToken: ct);
+
         return log;
     }
 
     public async Task UpdateAsync(ScrapeRunLog log, CancellationToken ct = default)
     {
-        _context.ScrapeRunLogs.Update(log);
-        await _context.SaveChangesAsync(ct);
+        var col = _mongo.ScrapeRunLogs;
+        if (col is null) return;
+        await col.ReplaceOneAsync(x => x.Id == log.Id, MapToDoc(log), new ReplaceOptions { IsUpsert = true }, ct);
     }
 
     public async Task<ScrapeRunLog?> GetLatestAsync(CancellationToken ct = default)
     {
-        // Prefer the latest FINISHED run: an in-progress run still holds zeros
-        // (TotalStocks/Succeeded/Failed are only written on finalisation), so
-        // returning it would report "إجمالي الأسهم: 0" while a run is in flight.
-        // Fall back to the latest row overall only when no finished run exists.
-        return await _context.ScrapeRunLogs
-            .OrderByDescending(l => l.StartedAt)
-            .FirstOrDefaultAsync(l => l.FinishedAt != null, ct)
-            ?? await _context.ScrapeRunLogs
-                .OrderByDescending(l => l.StartedAt)
-                .FirstOrDefaultAsync(ct);
+        var col = _mongo.ScrapeRunLogs;
+        if (col is null) return null;
+
+        var finished = await col.Find(x => x.FinishedAt != null)
+            .SortByDescending(x => x.StartedAt)
+            .FirstOrDefaultAsync(ct);
+
+        var doc = finished ?? await col.Find(FilterDefinition<MongoDbContext.ScrapeRunLogDoc>.Empty)
+            .SortByDescending(x => x.StartedAt)
+            .FirstOrDefaultAsync(ct);
+
+        return doc is null ? null : MapToEntity(doc);
     }
+
+    private static MongoDbContext.ScrapeRunLogDoc MapToDoc(ScrapeRunLog l) => new()
+    {
+        Id = l.Id,
+        StartedAt = DateTime.SpecifyKind(l.StartedAt == default ? DateTime.UtcNow : l.StartedAt, DateTimeKind.Utc),
+        FinishedAt = l.FinishedAt.HasValue ? DateTime.SpecifyKind(l.FinishedAt.Value, DateTimeKind.Utc) : null,
+        TriggeredBy = l.TriggeredBy,
+        TotalStocks = l.TotalStocks,
+        SucceededStocks = l.SucceededStocks,
+        FailedStocks = l.FailedStocks,
+        ErrorSummary = l.ErrorSummary
+    };
+
+    private static ScrapeRunLog MapToEntity(MongoDbContext.ScrapeRunLogDoc d) => new()
+    {
+        Id = d.Id,
+        StartedAt = d.StartedAt,
+        FinishedAt = d.FinishedAt,
+        TriggeredBy = d.TriggeredBy,
+        TotalStocks = d.TotalStocks,
+        SucceededStocks = d.SucceededStocks,
+        FailedStocks = d.FailedStocks,
+        ErrorSummary = d.ErrorSummary
+    };
 }

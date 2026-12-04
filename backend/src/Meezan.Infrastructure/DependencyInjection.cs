@@ -22,6 +22,7 @@ public static class DependencyInjection
         // 4-Layer Polyglot Persistence: L2 Redis Cloud + L3 MongoDB Atlas (Primary NoSQL)
         services.AddMemoryCache();
         services.AddSingleton<IMarketCacheService, HybridRedisCacheService>();
+        services.AddSingleton<MongoDbContext>();
         services.AddSingleton<IMarketNoSqlStore, MongoMarketStore>();
 
         return services;

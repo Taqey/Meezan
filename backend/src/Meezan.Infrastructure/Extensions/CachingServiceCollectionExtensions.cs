@@ -72,7 +72,8 @@ public static class CachingServiceCollectionExtensions
             new FundReadQuery(
                 sp.GetRequiredService<Meezan.Infrastructure.Persistence.ApplicationDbContext>(),
                 sp.GetRequiredService<IFundRepository>(),
-                sp.GetRequiredService<FundDetailQuery>()));
+                sp.GetRequiredService<FundDetailQuery>(),
+                sp.GetRequiredService<Meezan.Infrastructure.NoSql.MongoDbContext>()));
 
         services.AddScoped<IFundReadQuery>(sp =>
             new CachedFundReadQueryDecorator(

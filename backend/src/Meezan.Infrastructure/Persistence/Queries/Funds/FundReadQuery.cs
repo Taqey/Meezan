@@ -3,7 +3,9 @@ using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Application.Features.Funds.Listing.Dtos;
 using Meezan.Application.Features.Funds.Types.Dtos;
+using Meezan.Infrastructure.NoSql;
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Persistence.Queries.Funds;
 
@@ -12,15 +14,18 @@ public sealed class FundReadQuery : IFundReadQuery
     private readonly ApplicationDbContext _db;
     private readonly IFundRepository _fundRepo;
     private readonly IFundDetailQuery _detailQuery;
+    private readonly MongoDbContext? _mongo;
 
     public FundReadQuery(
         ApplicationDbContext db,
         IFundRepository fundRepo,
-        IFundDetailQuery detailQuery)
+        IFundDetailQuery detailQuery,
+        MongoDbContext? mongo = null)
     {
         _db = db;
         _fundRepo = fundRepo;
         _detailQuery = detailQuery;
+        _mongo = mongo;
     }
 
     public async Task<FundStatsDto> GetStatsAsync(CancellationToken ct = default)
@@ -41,13 +46,13 @@ public sealed class FundReadQuery : IFundReadQuery
             .Select(f => new { Value = f.DailyChange!.Value, f.Code, f.Id })
             .ToList();
 
-        // If any fund has null DailyChange, check if FundPriceHistories has history points
+        // If any fund has null DailyChange, check if MongoDB fund_price_histories has history points
         var fundsNeedingHistory = activeFunds.Where(f => !f.DailyChange.HasValue).Select(f => f.Id).ToList();
-        if (fundsNeedingHistory.Count > 0)
+        if (fundsNeedingHistory.Count > 0 && _mongo?.FundPriceHistories is not null)
         {
-            var histories = await _db.FundPriceHistories.AsNoTracking()
-                .Where(h => fundsNeedingHistory.Contains(h.FundId))
-                .OrderByDescending(h => h.Date)
+            var histories = await _mongo.FundPriceHistories
+                .Find(Builders<MongoDbContext.FundPriceHistoryDoc>.Filter.In(h => h.FundId, fundsNeedingHistory))
+                .SortByDescending(h => h.Date)
                 .ToListAsync(ct);
 
             foreach (var group in histories.GroupBy(h => h.FundId))

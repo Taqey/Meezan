@@ -776,159 +776,6 @@ namespace Meezan.Infrastructure.Migrations
                     b.ToTable("FundClassificationOverrides", (string)null);
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Entities.FundPriceHistory", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal?>("Change")
-                        .HasPrecision(10, 4)
-                        .HasColumnType("decimal(10,4)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("FundId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal?>("Performance")
-                        .HasPrecision(10, 4)
-                        .HasColumnType("decimal(10,4)");
-
-                    b.Property<decimal>("Price")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("FundId", "Date")
-                        .IsUnique();
-
-                    b.ToTable("FundPriceHistory", (string)null);
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSimilar", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("FundId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SimilarFundId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("SimilarFundId");
-
-                    b.HasIndex("FundId", "SimilarFundId")
-                        .IsUnique();
-
-                    b.ToTable("FundSimilars", (string)null);
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSyncLog", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("DurationSeconds")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ErrorSummary")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<int>("FailedFunds")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("FinishedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Mode")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
-                        .HasDefaultValue("Full");
-
-                    b.Property<DateTime>("RunAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("SkippedFunds")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TotalFunds")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TriggeredBy")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<int>("UpdatedFunds")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("FundSyncLogs", (string)null);
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSyncLogDetail", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("AttemptedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ErrorMessage")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<string>("FundCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<int>("FundId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("FundSyncLogId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("FundSyncLogId");
-
-                    b.ToTable("FundSyncLogDetails", (string)null);
-                });
-
             modelBuilder.Entity("Meezan.Domain.Entities.FundSyncSettings", b =>
                 {
                     b.Property<int>("Id")
@@ -1628,43 +1475,6 @@ namespace Meezan.Infrastructure.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Entities.ScrapeRunLog", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("ErrorSummary")
-                        .HasMaxLength(4000)
-                        .HasColumnType("nvarchar(4000)");
-
-                    b.Property<int>("FailedStocks")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("FinishedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("SucceededStocks")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TotalStocks")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TriggeredBy")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ScrapeRunLogs", (string)null);
-                });
-
             modelBuilder.Entity("Meezan.Domain.Entities.Sector", b =>
                 {
                     b.Property<int>("Id")
@@ -1817,39 +1627,6 @@ namespace Meezan.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("ShariahCompliances", (string)null);
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.ShariahRefreshLog", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("PctUpdatedCount")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("RunAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("SkippedNoValueCount")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SkippedNotFoundCount")
-                        .HasColumnType("int");
-
-                    b.Property<int>("StocksFullyRefreshedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TriggeredBy")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ShariahRefreshLogs", (string)null);
                 });
 
             modelBuilder.Entity("Meezan.Domain.Entities.ShariahSourceOpinion", b =>
@@ -2766,47 +2543,6 @@ namespace Meezan.Infrastructure.Migrations
                     b.Navigation("Node");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Entities.FundPriceHistory", b =>
-                {
-                    b.HasOne("Meezan.Domain.Entities.Fund", "Fund")
-                        .WithMany("PriceHistory")
-                        .HasForeignKey("FundId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Fund");
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSimilar", b =>
-                {
-                    b.HasOne("Meezan.Domain.Entities.Fund", "Fund")
-                        .WithMany("SimilarFunds")
-                        .HasForeignKey("FundId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Meezan.Domain.Entities.Fund", "SimilarFund")
-                        .WithMany()
-                        .HasForeignKey("SimilarFundId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Fund");
-
-                    b.Navigation("SimilarFund");
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSyncLogDetail", b =>
-                {
-                    b.HasOne("Meezan.Domain.Entities.FundSyncLog", "FundSyncLog")
-                        .WithMany("Details")
-                        .HasForeignKey("FundSyncLogId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("FundSyncLog");
-                });
-
             modelBuilder.Entity("Meezan.Domain.Entities.FundTypeChangeLog", b =>
                 {
                     b.HasOne("Meezan.Domain.Entities.Fund", "Fund")
@@ -3045,10 +2781,6 @@ namespace Meezan.Infrastructure.Migrations
                     b.Navigation("Analysis");
 
                     b.Navigation("CategoryOverrides");
-
-                    b.Navigation("PriceHistory");
-
-                    b.Navigation("SimilarFunds");
                 });
 
             modelBuilder.Entity("Meezan.Domain.Entities.FundCategory", b =>
@@ -3063,11 +2795,6 @@ namespace Meezan.Infrastructure.Migrations
                     b.Navigation("Children");
 
                     b.Navigation("Overrides");
-                });
-
-            modelBuilder.Entity("Meezan.Domain.Entities.FundSyncLog", b =>
-                {
-                    b.Navigation("Details");
                 });
 
             modelBuilder.Entity("Meezan.Domain.Entities.FundTypeDefinition", b =>
