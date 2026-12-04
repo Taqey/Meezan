@@ -4,6 +4,7 @@ using Meezan.Application.Features.Market.DTOs;
 using Meezan.Application.Features.Market.Queries.GetMarketSnapshots;
 using Meezan.WebApi.Common;
 using Meezan.WebApi.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
 
@@ -40,6 +41,7 @@ public class MarketSnapshotsController : ControllerBase
     /// Triggers a snapshots refresh on demand (same job the scheduler runs).
     /// </summary>
     [HttpPost("refresh")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(RefreshMarketSnapshotsResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Refresh(CancellationToken cancellationToken)

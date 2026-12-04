@@ -9,7 +9,7 @@ namespace Meezan.WebApi.Controllers.Public;
 
 [ApiController]
 [Route("api/job-settings")]
-[Authorize]
+[Authorize(Policy = "AdminOnly")]
 public class JobSettingsController : ControllerBase
 {
     private readonly ISender _sender;

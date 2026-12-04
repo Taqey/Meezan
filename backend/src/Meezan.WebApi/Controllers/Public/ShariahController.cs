@@ -8,6 +8,7 @@ using Meezan.Application.Features.Shariah.DTOs;
 using Meezan.Application.Features.Shariah.Queries.GetSourcePdf;
 using Meezan.Application.Features.Shariah.Queries.GetSourcePdfsStatus;
 using Meezan.WebApi.Common;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Meezan.WebApi.Controllers.Public;
@@ -28,6 +29,7 @@ public class ShariahController : ControllerBase
     /// Creates any missing Stock rows by SymbolCode.
     /// </summary>
     [HttpPost("seed")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(SeedShariahMapResult), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Seed([FromBody] Dictionary<string, ShariahSeedItemDto>? payload, CancellationToken cancellationToken)
@@ -40,6 +42,7 @@ public class ShariahController : ControllerBase
     /// Manually triggers a refresh of external shariah data (from stocks_merged.json).
     /// </summary>
     [HttpPost("refresh")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(RefreshShariahDataResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> Refresh(CancellationToken cancellationToken)
     {
@@ -53,6 +56,7 @@ public class ShariahController : ControllerBase
     /// after deployment and as the admin "إعادة حساب الأحكام الشرعية" button).
     /// </summary>
     [HttpPost("recompute-verdicts")]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> RecomputeVerdicts(CancellationToken cancellationToken)
     {
         var result = await _sender.Send(new RecomputeVerdictsCommand(), cancellationToken);
@@ -66,6 +70,7 @@ public class ShariahController : ControllerBase
     /// Optional ?path= points at a specific file.
     /// </summary>
     [HttpPost("import-faisal-osoul")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(ImportFaisalOsoulOpinionsResult), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ImportFaisalOsoulOpinionsResult), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ImportFaisalOsoul([FromQuery] string? path, CancellationToken cancellationToken)
@@ -111,6 +116,7 @@ public class ShariahController : ControllerBase
     /// Uploads a new PDF report for FaisalBank or Ostoul, replacing the existing file for that source.
     /// </summary>
     [HttpPost("sources/{sourceKey}/report-file")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(UploadSourceReportFileResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
