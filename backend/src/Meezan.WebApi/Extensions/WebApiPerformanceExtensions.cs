@@ -1,0 +1,155 @@
+using System.IO.Compression;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.ResponseCompression;
+
+namespace Meezan.WebApi.Extensions;
+
+/// <summary>
+/// Centralizes HTTP performance, resilience, and security middleware registration
+/// (Response Compression, Rate Limiting, Output Caching, and Security Headers).
+/// </summary>
+public static class WebApiPerformanceExtensions
+{
+    public const string MarketRead60Policy = "MarketRead60";
+    public const string MarketRead300Policy = "MarketRead300";
+    public const string MarketCacheTag = "market";
+    public const string AuthStrictRateLimitPolicy = "auth-strict";
+
+    public static IServiceCollection AddWebApiPerformance(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddResponseCompression(options =>
+        {
+            options.EnableForHttps = true;
+            options.Providers.Add<BrotliCompressionProvider>();
+            options.Providers.Add<GzipCompressionProvider>();
+            options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[]
+            {
+                "application/json",
+                "application/problem+json",
+                "image/svg+xml"
+            });
+        });
+
+        services.Configure<BrotliCompressionProviderOptions>(options =>
+        {
+            options.Level = CompressionLevel.Fastest;
+        });
+
+        services.Configure<GzipCompressionProviderOptions>(options =>
+        {
+            options.Level = CompressionLevel.Fastest;
+        });
+
+        services.AddOutputCache(options =>
+        {
+            options.MaximumBodySize = 8 * 1024 * 1024;
+            options.SizeLimit = 128 * 1024 * 1024;
+
+            options.AddPolicy(MarketRead60Policy, policy =>
+                policy.Expire(TimeSpan.FromSeconds(60))
+                      .SetVaryByQuery("*")
+                      .SetVaryByHeader("Accept-Encoding")
+                      .Tag(MarketCacheTag));
+
+            options.AddPolicy(MarketRead300Policy, policy =>
+                policy.Expire(TimeSpan.FromSeconds(300))
+                      .SetVaryByQuery("*")
+                      .SetVaryByHeader("Accept-Encoding")
+                      .Tag(MarketCacheTag));
+        });
+
+        var rateLimitEnabled = configuration.GetValue("RateLimiting:Enabled", true);
+        var globalPermitLimit = configuration.GetValue("RateLimiting:GlobalPermitPerMinute", 300);
+        var authPermitLimit = configuration.GetValue("RateLimiting:AuthPermitPerMinute", 20);
+
+        services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.OnRejected = async (context, cancellationToken) =>
+            {
+                context.HttpContext.Response.ContentType = "application/json; charset=utf-8";
+                if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+                {
+                    context.HttpContext.Response.Headers.RetryAfter =
+                        Math.Ceiling(retryAfter.TotalSeconds).ToString();
+                }
+
+                await context.HttpContext.Response.WriteAsJsonAsync(new
+                {
+                    error = "TooManyRequests",
+                    message = "تم تجاوز الحد المسموح للطلبات مؤقتاً. يرجى المحاولة بعد قليل."
+                }, cancellationToken);
+            };
+
+            options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+            {
+                if (!rateLimitEnabled)
+                    return RateLimitPartition.GetNoLimiter("disabled");
+
+                var clientIp = ResolveClientIp(httpContext);
+                return RateLimitPartition.GetSlidingWindowLimiter(
+                    partitionKey: $"global:{clientIp}",
+                    factory: _ => new SlidingWindowRateLimiterOptions
+                    {
+                        PermitLimit = globalPermitLimit,
+                        Window = TimeSpan.FromMinutes(1),
+                        SegmentsPerWindow = 6,
+                        QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    });
+            });
+
+            options.AddPolicy(AuthStrictRateLimitPolicy, httpContext =>
+            {
+                if (!rateLimitEnabled)
+                    return RateLimitPartition.GetNoLimiter("disabled");
+
+                var clientIp = ResolveClientIp(httpContext);
+                return RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: $"auth:{clientIp}",
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = authPermitLimit,
+                        Window = TimeSpan.FromMinutes(1),
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    });
+            });
+        });
+
+        return services;
+    }
+
+    public static WebApplication UseWebApiPerformance(this WebApplication app)
+    {
+        app.Use(async (context, next) =>
+        {
+            context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
+            context.Response.Headers.TryAdd("X-Frame-Options", "DENY");
+            context.Response.Headers.TryAdd("Referrer-Policy", "strict-origin-when-cross-origin");
+            await next();
+        });
+
+        app.UseRateLimiter();
+        app.UseOutputCache();
+        app.UseResponseCompression();
+
+        return app;
+    }
+
+    private static string ResolveClientIp(HttpContext context)
+    {
+        var forwarded = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+        if (!string.IsNullOrWhiteSpace(forwarded))
+        {
+            var first = forwarded.Split(',')[0].Trim();
+            if (!string.IsNullOrWhiteSpace(first))
+                return first;
+        }
+        return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+    }
+}

@@ -71,10 +71,10 @@ public class StartaScraperClient : IStockScraperClient
 
         await EnsureQuotesLoadedAsync(ct);
 
-        if (!TryGetQuote(ticker, out var quote))
+        if (!TryGetQuote(ticker, out var quote) || quote.Price is null)
         {
-            _logger.LogWarning("Starta Markets: Stock {Ticker} not found in companies list.", ticker);
-            return new ScrapedMarketData(ticker, null, null, null, null, null, null, null, null, null, null, null, null, IsNotFound: true);
+            _logger.LogInformation("Starta Markets: {Ticker} missing or has no price; falling back to MubasherScraperClient.", ticker);
+            return await _mubasherClient.ScrapeMarketDataAsync(ticker, ct);
         }
 
         // Return market data containing the latest price and quote status
@@ -114,18 +114,21 @@ public class StartaScraperClient : IStockScraperClient
 
         if (!TryGetQuote(ticker, out var quote))
         {
-            return null;
+            _logger.LogInformation("Starta Markets: {Ticker} missing from companies list; falling back to MubasherScraperClient for S/R.", ticker);
+            return await _mubasherClient.ScrapeSupportResistanceAsync(ticker, ct);
         }
+
+        var mubasherSr = await _mubasherClient.ScrapeSupportResistanceAsync(ticker, ct);
 
         return new ScrapedSupportResistance(
             Ticker: ticker,
-            LastPrice: quote.Price,
-            ChangePct: quote.ChangePct ?? 0m,
-            Pivot: null,
-            R1: null,
-            R2: null,
-            S1: null,
-            S2: null
+            LastPrice: quote.Price ?? mubasherSr?.LastPrice,
+            ChangePct: quote.ChangePct ?? mubasherSr?.ChangePct ?? 0m,
+            Pivot: mubasherSr?.Pivot,
+            R1: mubasherSr?.R1,
+            R2: mubasherSr?.R2,
+            S1: mubasherSr?.S1,
+            S2: mubasherSr?.S2
         );
     }
 
@@ -172,6 +175,9 @@ public class StartaScraperClient : IStockScraperClient
 
             using var request = new HttpRequestMessage(HttpMethod.Get, CompaniesUrl);
             request.Headers.Add("User-Agent", UserAgent);
+            request.Headers.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+            request.Headers.TryAddWithoutValidation("Accept-Language", "en-US,en;q=0.9");
+            request.Headers.TryAddWithoutValidation("Cookie", "starta-lang=en");
 
             using var response = await _httpClient.SendAsync(request, ct);
             response.EnsureSuccessStatusCode();

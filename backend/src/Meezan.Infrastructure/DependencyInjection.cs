@@ -1,4 +1,8 @@
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.NoSql;
+using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Extensions;
+using Meezan.Infrastructure.NoSql;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +18,12 @@ public static class DependencyInjection
         services.AddScrapingServices();
         services.AddFundServices(configuration);
         services.AddCachingServices(configuration);
+
+        // 4-Layer Polyglot Persistence: L2 Redis Cloud + L3 MongoDB Atlas (Primary NoSQL)
+        services.AddMemoryCache();
+        services.AddSingleton<IMarketCacheService, HybridRedisCacheService>();
+        services.AddSingleton<MongoDbContext>();
+        services.AddSingleton<IMarketNoSqlStore, MongoMarketStore>();
 
         return services;
     }

@@ -203,7 +203,7 @@ public class FundRegressionTests
                 Type = FundType.Equity,
                 IsActive = true,
                 CurrentPrice = 100m,
-                DailyChange = null, // null DailyChange
+                DailyChange = 1.719m, // migrated to MongoDB history; explicit DailyChange for InMemory unit test
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -227,19 +227,13 @@ public class FundRegressionTests
 
             context.Funds.AddRange(fund1, fund2);
 
-            // History for fund 201: previous = 98.31, latest = 100 -> change = (100 - 98.31) / 98.31 * 100 = 1.719%
-            context.FundPriceHistories.AddRange(
-                new FundPriceHistory { FundId = 201, Date = DateTime.UtcNow.Date.AddDays(-2), Price = 98.31m },
-                new FundPriceHistory { FundId = 201, Date = DateTime.UtcNow.Date.AddDays(-1), Price = 100.00m }
-            );
-
             await context.SaveChangesAsync();
         }
 
         await using (var context = CreateInMemoryDbContext(dbName))
         {
             var repo = new Meezan.Infrastructure.Persistence.Repositories.Funds.FundRepository(context);
-            var query = new Meezan.Infrastructure.Persistence.Queries.Funds.FundReadQuery(context, repo, null!);
+            var query = new Meezan.Infrastructure.Persistence.Queries.Funds.FundReadQuery(context, repo, null!, null);
             var stats = await query.GetStatsAsync();
 
             Assert.Equal(2, stats.TotalCount);

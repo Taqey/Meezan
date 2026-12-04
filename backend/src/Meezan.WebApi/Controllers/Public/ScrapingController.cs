@@ -10,7 +10,7 @@ namespace Meezan.WebApi.Controllers.Public;
 
 [ApiController]
 [Route("api/scraping")]
-[Authorize]
+[Authorize(Policy = "AdminOnly")]
 public class ScrapingController : ControllerBase
 {
     private readonly ISender _sender;

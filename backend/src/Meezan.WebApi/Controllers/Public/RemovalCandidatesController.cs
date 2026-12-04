@@ -7,6 +7,7 @@ using Meezan.Application.Features.RemovalCandidates.Queries.GetRemovalCandidates
 using Meezan.Application.Features.Scraping.Commands.RefreshSelectedStocks;
 using Meezan.WebApi.Common;
 using Meezan.WebApi.Contracts.RemovalCandidates;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Meezan.WebApi.Controllers.Public;
@@ -50,6 +51,7 @@ public class RemovalCandidatesController : ControllerBase
     /// Rows and all child data are retained and can be reactivated.
     /// </summary>
     [HttpPost("confirm")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(ConfirmRemovalsResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ConfirmRemovals(
@@ -69,6 +71,7 @@ public class RemovalCandidatesController : ControllerBase
     /// checklist stocks whose data is old but worth refreshing.
     /// </summary>
     [HttpPost("refresh")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(RefreshSelectedStocksResult), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> RefreshSelected(
@@ -97,6 +100,7 @@ public class RemovalCandidatesController : ControllerBase
     /// Reactivates previously deactivated stocks (IsActive = true) — explicit undo.
     /// </summary>
     [HttpPost("reactivate")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(typeof(ReactivateSelectedResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ReactivateSelected(

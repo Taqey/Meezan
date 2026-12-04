@@ -31,7 +31,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 /// Controller delegates all operations to MediatR via ISender.
 /// </summary>
 [ApiController]
-[Authorize]
+[Authorize(Roles = "Admin")]
 [Route("api/admin/funds/classification")]
 public class AdminFundClassificationController : ControllerBase
 {

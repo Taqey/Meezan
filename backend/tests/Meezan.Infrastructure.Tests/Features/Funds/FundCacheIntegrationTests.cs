@@ -27,6 +27,7 @@ public class FundCacheIntegrationTests
 
         services.AddMemoryCache();
         services.AddLogging();
+        services.AddSingleton<NoSql.MongoDbContext>();
 
         // Repositories
         services.AddScoped<Application.Common.Interfaces.Repositories.Funds.IFundRepository, Persistence.Repositories.Funds.FundRepository>();

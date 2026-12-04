@@ -48,21 +48,6 @@ public class ScrapingSnapshotTests : IClassFixture<ScrapingSnapshotTests.Scrapin
             await db.SaveChangesAsync();
         }
 
-        if (!db.ScrapeRunLogs.Any())
-        {
-            db.ScrapeRunLogs.Add(new ScrapeRunLog
-            {
-                TriggeredBy = "Manual-LiveDaily",
-                StartedAt = new DateTime(2026, 10, 1, 10, 0, 0, DateTimeKind.Utc),
-                FinishedAt = new DateTime(2026, 10, 1, 10, 5, 0, DateTimeKind.Utc),
-                TotalStocks = 10,
-                SucceededStocks = 9,
-                FailedStocks = 1,
-                ErrorSummary = "Some error occurred"
-            });
-            await db.SaveChangesAsync();
-        }
-
         var progress = _factory.Services.GetRequiredService<IScrapeProgressTracker>();
         if (progress.GetSnapshot("LiveDaily").Status == ScrapeRunStatus.NotRunning)
         {

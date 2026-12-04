@@ -1,21 +1,36 @@
 using Meezan.Application;
 using Meezan.Infrastructure;
+using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
+using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Tune ThreadPool and Kestrel for high-concurrency bursts
+System.Threading.ThreadPool.SetMinThreads(200, 200);
+builder.WebHost.ConfigureKestrel(k =>
+{
+    k.Limits.MaxConcurrentConnections = 5000;
+    k.Limits.MaxConcurrentUpgradedConnections = 5000;
+});
+
 // Add Clean Architecture Layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddWebApiPerformance(builder.Configuration);
 
 // Ensure rapid graceful shutdown (<10s)
 builder.Services.Configure<HostOptions>(options =>
@@ -34,12 +49,59 @@ builder.Services.AddControllers()
             JavaScriptEncoder.Create(UnicodeRanges.All);
     });
 
-// Admin authentication: shared-secret API key (X-Admin-Key header or Bearer token).
-// Without this every /api/admin/* route was world-readable — see AdminFundsController.
-builder.Services.AddAuthentication(AdminApiKeyAuthenticationHandler.SchemeName)
+// ASP.NET Core Identity (AspNetUsers + Roles)
+builder.Services.AddIdentityCore<ApplicationUser>(opts =>
+    {
+        opts.Password.RequiredLength = 8;
+        opts.Password.RequireDigit = true;
+        opts.Password.RequireLowercase = true;
+        opts.Password.RequireUppercase = false;
+        opts.Password.RequireNonAlphanumeric = false;
+        opts.User.RequireUniqueEmail = true;
+    })
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+
+// Authentication: JWT Bearer (primary for Users & Admins) + legacy AdminApiKey scheme
+var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "Meezan.Api";
+var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "Meezan.Web";
+var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? "Meezan-Super-Secret-Key-Change-In-Production-2026-!@#987654";
+
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = "DualAuth";
+        options.DefaultChallengeScheme = "DualAuth";
+    })
+    .AddPolicyScheme("DualAuth", "JWT or X-Admin-Key", options =>
+    {
+        options.ForwardDefaultSelector = ctx =>
+            ctx.Request.Headers.ContainsKey("X-Admin-Key")
+                ? AdminApiKeyAuthenticationHandler.SchemeName
+                : JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtIssuer,
+            ValidateAudience = true,
+            ValidAudience = jwtAudience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero
+        };
+    })
     .AddScheme<AuthenticationSchemeOptions, AdminApiKeyAuthenticationHandler>(
         AdminApiKeyAuthenticationHandler.SchemeName, _ => { });
-builder.Services.AddAuthorization();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", p => p.RequireRole(IdentitySeeder.RoleAdmin));
+});
 
 // Add CORS for Next.js frontend
 builder.Services.AddCors(options =>
@@ -96,6 +158,8 @@ else
     }
 }
 
+await IdentitySeeder.SeedAsync(app.Services, builder.Configuration);
+
 // Global Exception Handling Middleware
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
@@ -111,6 +175,7 @@ if (app.Environment.IsDevelopment() || true)
 }
 
 app.UseCors("AllowFrontend");
+app.UseWebApiPerformance();
 
 // Serve locally downloaded fund logos so production does not depend on Supabase.
 var logoRoot = builder.Configuration["Funds:Logos:RootPath"];

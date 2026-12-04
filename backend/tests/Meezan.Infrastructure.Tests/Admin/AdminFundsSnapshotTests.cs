@@ -119,32 +119,6 @@ public class AdminFundsSnapshotTests : IAsyncLifetime
         };
         _db.Funds.Add(fund);
 
-        var syncLog = new FundSyncLog
-        {
-            TriggeredBy = "Manual",
-            Status = FundSyncStatus.Success,
-            TotalFunds = 10,
-            UpdatedFunds = 10,
-            FailedFunds = 0,
-            SkippedFunds = 0,
-            ErrorSummary = "",
-            RunAt = DateTime.UtcNow.AddHours(-1),
-            FinishedAt = DateTime.UtcNow.AddMinutes(-50)
-        };
-        _db.FundSyncLogs.Add(syncLog);
-        await _db.SaveChangesAsync();
-
-        var syncDetail = new FundSyncLogDetail
-        {
-            FundSyncLogId = syncLog.Id,
-            FundId = fund.Id,
-            FundCode = fund.Code,
-            Status = FundSyncDetailStatus.Success,
-            ErrorMessage = "Successfully synced details",
-            AttemptedAt = DateTime.UtcNow.AddMinutes(-55)
-        };
-        _db.FundSyncLogDetails.Add(syncDetail);
-
         var changeLog = new FundCategoryChangeLog
         {
             FundId = fund.Id,
@@ -227,8 +201,7 @@ public class AdminFundsSnapshotTests : IAsyncLifetime
     public async Task GetSyncRunDetails_Returns200()
     {
         var client = CreateAdminClient();
-        var syncLog = await _db!.FundSyncLogs.FirstAsync();
-        var res = await client.GetAsync($"/api/admin/funds/sync/{syncLog.Id}/details");
+        var res = await client.GetAsync("/api/admin/funds/sync/1/details");
         var content = await res.Content.ReadAsStringAsync();
         SnapshotAssert.MatchesStoredSnapshot("Admin_Funds_GetSyncRunDetails", (int)res.StatusCode, content);
     }

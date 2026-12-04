@@ -160,20 +160,14 @@ public class FundConfiguration : IEntityTypeConfiguration<Fund>
 
         builder.Property(e => e.PricesUpdatedAt);
 
-        builder.HasMany(e => e.PriceHistory)
-            .WithOne(p => p.Fund)
-            .HasForeignKey(p => p.FundId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.Ignore(e => e.PriceHistory);
 
         builder.HasOne(e => e.Analysis)
             .WithOne(a => a.Fund)
             .HasForeignKey<FundAnalysis>(a => a.FundId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(e => e.SimilarFunds)
-            .WithOne(s => s.Fund)
-            .HasForeignKey(s => s.FundId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.Ignore(e => e.SimilarFunds);
 
         builder.HasMany(e => e.CategoryOverrides)
             .WithOne(o => o.Fund)

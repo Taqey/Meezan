@@ -5,7 +5,10 @@ using Meezan.Application.Features.Indices.DTOs;
 using Meezan.Application.Features.Indices.Queries.GetIndexConstituents;
 using Meezan.Application.Features.Indices.Queries.GetIndicesList;
 using Meezan.WebApi.Common;
+using Meezan.WebApi.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -24,6 +27,7 @@ public class IndicesController : ControllerBase
     /// Returns all indices with summary metadata and constituent counts.
     /// </summary>
     [HttpGet]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(List<IndexSummaryDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
@@ -35,6 +39,7 @@ public class IndicesController : ControllerBase
     /// Returns paginated constituents for a specific index with market data, fair value, and weights.
     /// </summary>
     [HttpGet("{indexCode}/constituents")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(IndexConstituentsPagedResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetConstituents(
@@ -65,6 +70,7 @@ public class IndicesController : ControllerBase
     /// Upload an Excel file to update index constituents and stocks.
     /// </summary>
     [HttpPost("{indexCode}/upload")]
+    [Authorize(Policy = "AdminOnly")]
     [Consumes("multipart/form-data")]
     [ProducesResponseType(typeof(UploadIndexFileResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]

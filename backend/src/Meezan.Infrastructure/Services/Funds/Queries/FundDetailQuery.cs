@@ -30,23 +30,27 @@ public sealed class FundDetailQuery : IFundDetailQuery
         return await work(db);
     }
 
+    private async Task<TResult> InScopeRepoAsync<TRepo, TResult>(Func<TRepo, Task<TResult>> work, CancellationToken ct)
+        where TRepo : notnull
+    {
+        using var scope = _scopeFactory.CreateScope();
+        var repo = scope.ServiceProvider.GetRequiredService<TRepo>();
+        return await work(repo);
+    }
+
     public async Task<FundDetailBundle?> LoadAsync(int fundId, CancellationToken ct = default)
     {
         var fundTask = InScopeAsync(db => db.Funds.AsNoTracking()
             .FirstOrDefaultAsync(f => f.Id == fundId, ct), ct);
 
-        var pricesTask = InScopeAsync(db => db.FundPriceHistories.AsNoTracking()
-            .Where(p => p.FundId == fundId)
-            .OrderBy(p => p.Date)
-            .ToListAsync(ct), ct);
+        var pricesTask = InScopeRepoAsync<IFundPriceHistoryRepository, List<FundPriceHistory>>(
+            repo => repo.GetByFundIdAsync(fundId, ct), ct);
 
         var analysisTask = InScopeAsync(db => db.FundAnalyses.AsNoTracking()
             .FirstOrDefaultAsync(a => a.FundId == fundId, ct), ct);
 
-        var similarsTask = InScopeAsync(db => db.FundSimilars.AsNoTracking()
-            .Include(s => s.SimilarFund)
-            .Where(s => s.FundId == fundId)
-            .ToListAsync(ct), ct);
+        var similarsTask = InScopeRepoAsync<IFundSimilarRepository, List<FundSimilar>>(
+            repo => repo.GetByFundIdAsync(fundId, ct), ct);
 
         var overridesTask = InScopeAsync(db => db.FundCategoryOverrides.AsNoTracking()
             .Where(o => o.FundId == fundId)

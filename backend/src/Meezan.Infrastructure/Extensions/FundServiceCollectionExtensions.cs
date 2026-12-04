@@ -39,8 +39,8 @@ public static class FundServiceCollectionExtensions
         services.AddScoped<IFundTypeOverrideRepository, FundTypeOverrideRepository>();
         services.AddScoped<IFundTypeChangeLogRepository, FundTypeChangeLogRepository>();
 
-        // SNDUK Fund Client
-        services.AddHttpClient<ISndukFundClient, SndukFundClient>(client =>
+        // Starta Markets Fund Client (replaces SNDUK)
+        services.AddHttpClient<ISndukFundClient, StartaFundClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(30);
         });

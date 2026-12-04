@@ -4,7 +4,9 @@ using Meezan.Application.Features.Scraping.Queries.GetMarketData;
 using Meezan.Application.Features.Scraping.Queries.GetStocksList;
 using Meezan.Application.Features.Scraping.Queries.GetSupportResistance;
 using Meezan.WebApi.Common;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -23,6 +25,7 @@ public class StocksController : ControllerBase
     /// Returns paginated stocks with filtering and sorting.
     /// </summary>
     [HttpGet]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(Meezan.Application.Common.PagedResult<StockListItemDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(
         [FromQuery] int? page,
@@ -55,6 +58,7 @@ public class StocksController : ControllerBase
     /// Returns full market data and fair value breakdown for a single stock.
     /// </summary>
     [HttpGet("{ticker}/market-data")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(MarketDataDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetMarketData(
@@ -69,6 +73,7 @@ public class StocksController : ControllerBase
     /// Returns support and resistance levels for a single stock.
     /// </summary>
     [HttpGet("{ticker}/support-resistance")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(SupportResistanceDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetSupportResistance(

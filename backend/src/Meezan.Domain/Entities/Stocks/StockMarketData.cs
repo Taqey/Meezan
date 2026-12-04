@@ -14,6 +14,7 @@ public class StockMarketData
     public bool IsSharesManual { get; set; } = false;
     public decimal? EarningsGrowthRate { get; set; }
     public decimal? EpsGrowthRate { get; set; }
+    public decimal? PegRatio { get; set; }
     public decimal? FreeCashFlow { get; set; }
     public string? Currency { get; set; }
     public decimal? High { get; set; }

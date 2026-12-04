@@ -12,7 +12,9 @@ using Meezan.Application.Features.Funds.Listing.Queries.GetFundStats;
 using Meezan.Application.Features.Funds.Types.Dtos;
 using Meezan.Application.Features.Funds.Types.Queries.GetFundTypes;
 using Meezan.WebApi.Common;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -33,6 +35,7 @@ public class FundsController : ControllerBase
     /// Unknown slugs return an empty 200 result, never a server error.
     /// </summary>
     [HttpGet]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(FundListResultDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFunds(
         [FromQuery] string? search,
@@ -85,6 +88,7 @@ public class FundsController : ControllerBase
     /// Editable fund type catalog powering the public dropdown.
     /// </summary>
     [HttpGet("types")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     [ProducesResponseType(typeof(List<FundTypeOptionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTypes(CancellationToken cancellationToken = default)
     {
@@ -96,6 +100,7 @@ public class FundsController : ControllerBase
     /// Distinct asset managers with fund counts for public filtering.
     /// </summary>
     [HttpGet("managers")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     [ProducesResponseType(typeof(List<FundAssetManagerOptionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetManagers(CancellationToken cancellationToken = default)
     {
@@ -107,6 +112,7 @@ public class FundsController : ControllerBase
     /// Hierarchical classification tree with direct & total fund counts.
     /// </summary>
     [HttpGet("classification-tree")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     [ProducesResponseType(typeof(List<FundClassificationTreeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetClassificationTree(CancellationToken cancellationToken = default)
     {
@@ -118,6 +124,7 @@ public class FundsController : ControllerBase
     /// Lightweight KPI aggregates for the public funds page header strip.
     /// </summary>
     [HttpGet("stats")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(FundStatsDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFundStats(CancellationToken cancellationToken = default)
     {
@@ -140,6 +147,7 @@ public class FundsController : ControllerBase
     /// Fund detail by integer ID.
     /// </summary>
     [HttpGet("{id:int}")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(FundDetailDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetFund(int id, CancellationToken cancellationToken = default)
@@ -152,6 +160,7 @@ public class FundsController : ControllerBase
     /// Fund detail by slug.
     /// </summary>
     [HttpGet("slug/{slug}")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
     [ProducesResponseType(typeof(FundDetailDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetFundBySlug(string slug, CancellationToken cancellationToken = default)

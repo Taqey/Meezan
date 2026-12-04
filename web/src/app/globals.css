@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Meezan 2.0 — Egyptian FinTech Design System (Anthropic frontend-design + Impeccable)
+   60-30-10 Palette | Light + Dark | Zero AI-Slop Defaults | 60fps GPU Surfaces
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-subtle: #eef1f5;
+  --ink: #0b1320;
+  --ink-secondary: #2d3848;
+  --ink-muted: #4b5563;
+  --accent: #006644;
+  --accent-soft: rgba(0, 102, 68, 0.09);
+  --accent-fg: #ffffff;
+  --gold: #8c5e14;
+  --gold-soft: rgba(140, 94, 20, 0.11);
+  --good: #006644;
+  --good-soft: rgba(0, 102, 68, 0.1);
+  --bad: #c9372c;
+  --bad-soft: rgba(201, 55, 44, 0.1);
+  --warn: #a16207;
+  --warn-soft: rgba(161, 98, 7, 0.12);
+  --border: rgba(11, 19, 32, 0.1);
+  --border-strong: rgba(11, 19, 32, 0.2);
+  --shadow-sm: 0 1px 2px rgba(11, 19, 32, 0.04), 0 4px 12px rgba(11, 19, 32, 0.03);
+  --shadow-md: 0 10px 26px rgba(11, 19, 32, 0.07), 0 2px 6px rgba(11, 19, 32, 0.04);
+  --shadow-lg: 0 22px 48px rgba(11, 19, 32, 0.12);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070b12;
+  --surface: #0f1724;
+  --surface-subtle: #162032;
+  --ink: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-fg: #052e20;
+  --gold: #d4a14a;
+  --gold-soft: rgba(212, 161, 74, 0.16);
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.14);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --border: rgba(248, 250, 252, 0.1);
+  --border-strong: rgba(248, 250, 252, 0.22);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-arabic), 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1320 !important;
+  }
+}
