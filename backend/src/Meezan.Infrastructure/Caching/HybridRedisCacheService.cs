@@ -1,14 +1,19 @@
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Caching;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using StackExchange.Redis;
+using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Backplane.StackExchangeRedis;
+using ZiggyCreatures.Caching.Fusion.Serialization.SystemTextJson;
 
 namespace Meezan.Infrastructure.Caching;
 
 /// <summary>
-/// L2 Distributed Cache backed by Redis Cloud with transparent IMemoryCache fallback.
+/// L1+L2 Hybrid Cache backed by ZiggyCreatures.FusionCache (Memory + optional Redis L2 & Backplane)
+/// with Fail-Safe, EagerRefresh, Jitter, and Stampede Protection.
 /// </summary>
 public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
 {
@@ -16,6 +21,22 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
     private readonly ILogger<HybridRedisCacheService> _logger;
     private readonly string _prefix;
     private readonly ConnectionMultiplexer? _muxer;
+    private readonly FusionCache _fusion;
+
+    public static FusionCacheEntryOptions CreateDefaultEntryOptions() => new()
+    {
+        Duration = TimeSpan.FromMinutes(10),
+        IsFailSafeEnabled = true,
+        FailSafeMaxDuration = TimeSpan.FromHours(2),
+        FailSafeThrottleDuration = TimeSpan.FromSeconds(30),
+        EagerRefreshThreshold = 0.8f,
+        JitterMaxDuration = TimeSpan.FromSeconds(5),
+        FactorySoftTimeout = TimeSpan.FromMilliseconds(250),
+        FactoryHardTimeout = TimeSpan.FromSeconds(3),
+        DistributedCacheSoftTimeout = TimeSpan.FromMilliseconds(150),
+        DistributedCacheHardTimeout = TimeSpan.FromSeconds(1.5),
+        AllowBackgroundDistributedCacheOperations = true,
+    };
 
     public HybridRedisCacheService(
         IConfiguration configuration,
@@ -51,12 +72,42 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Redis connection failed during startup; falling back to IMemoryCache.");
+                _logger.LogWarning(ex, "Redis connection failed during startup; falling back to FusionCache Memory-only.");
+            }
+        }
+
+        var fusionOptions = new FusionCacheOptions
+        {
+            DefaultEntryOptions = CreateDefaultEntryOptions(),
+            CacheKeyPrefix = _prefix,
+        };
+        _fusion = new FusionCache(Options.Create(fusionOptions), _memory);
+
+        if (_muxer is { IsConnected: true })
+        {
+            try
+            {
+                var redisCache = new RedisCache(Options.Create(new RedisCacheOptions
+                {
+                    ConnectionMultiplexerFactory = () => Task.FromResult<IConnectionMultiplexer>(_muxer)
+                }));
+                var backplane = new RedisBackplane(Options.Create(new RedisBackplaneOptions
+                {
+                    ConnectionMultiplexerFactory = () => Task.FromResult<IConnectionMultiplexer>(_muxer)
+                }));
+                _fusion.SetupDistributedCache(redisCache, new FusionCacheSystemTextJsonSerializer());
+                _fusion.SetupBackplane(backplane);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "FusionCache Redis L2/Backplane setup failed; continuing with L1 Memory.");
             }
         }
     }
 
-    public string ProviderName => _muxer is { IsConnected: true } ? "Redis" : "MemoryFallback";
+    public IFusionCache FusionCache => _fusion;
+
+    public string ProviderName => _muxer is { IsConnected: true } ? "FusionCache+Redis" : "FusionCache+Memory";
 
     public async Task<bool> PingAsync(CancellationToken ct = default)
     {
@@ -74,58 +125,19 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
 
     public async Task<T?> GetAsync<T>(string key, CancellationToken ct = default)
     {
-        var fullKey = _prefix + key;
-        if (_muxer is { IsConnected: true })
-        {
-            try
-            {
-                var val = await _muxer.GetDatabase().StringGetAsync(fullKey);
-                if (val.HasValue)
-                    return JsonSerializer.Deserialize<T>(val.ToString());
-            }
-            catch (Exception ex)
-            {
-                _logger.LogDebug(ex, "Redis GET failed for {Key}", fullKey);
-            }
-        }
-
-        return _memory.TryGetValue(fullKey, out T? cached) ? cached : default;
+        var maybe = await _fusion.TryGetAsync<T>(key, token: ct);
+        return maybe.HasValue ? maybe.Value : default;
     }
 
     public async Task SetAsync<T>(string key, T value, TimeSpan ttl, CancellationToken ct = default)
     {
-        var fullKey = _prefix + key;
-        _memory.Set(fullKey, value, ttl);
-
-        if (_muxer is { IsConnected: true })
-        {
-            try
-            {
-                var json = JsonSerializer.Serialize(value);
-                await _muxer.GetDatabase().StringSetAsync(fullKey, json, ttl);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogDebug(ex, "Redis SET failed for {Key}", fullKey);
-            }
-        }
+        var entryOptions = CreateDefaultEntryOptions().SetDuration(ttl);
+        await _fusion.SetAsync(key, value, entryOptions, token: ct);
     }
 
     public async Task RemoveAsync(string key, CancellationToken ct = default)
     {
-        var fullKey = _prefix + key;
-        _memory.Remove(fullKey);
-        if (_muxer is { IsConnected: true })
-        {
-            try
-            {
-                await _muxer.GetDatabase().KeyDeleteAsync(fullKey);
-            }
-            catch
-            {
-                // ignore
-            }
-        }
+        await _fusion.RemoveAsync(key, token: ct);
     }
 
     public async Task<bool> TryAcquireLockAsync(string lockKey, TimeSpan ttl, CancellationToken ct = default)
@@ -148,5 +160,9 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
         return true;
     }
 
-    public void Dispose() => _muxer?.Dispose();
+    public void Dispose()
+    {
+        _fusion.Dispose();
+        _muxer?.Dispose();
+    }
 }

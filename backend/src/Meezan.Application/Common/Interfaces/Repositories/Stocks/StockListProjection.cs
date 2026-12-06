@@ -41,5 +41,6 @@ public record StockListProjection(
     decimal? LoansPercentage = null,
     decimal? PurificationPct = null,
     bool ViaScholarsOnly = false,
-    string? VerdictDetailsJson = null
+    string? VerdictDetailsJson = null,
+    decimal? MarketCap = null
 );

@@ -14,9 +14,6 @@ namespace Meezan.Infrastructure.Services.BackgroundServices;
 /// </summary>
 public class SlowMarketDataBackgroundService : BackgroundService
 {
-    private static readonly TimeZoneInfo CairoTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time"); // Windows TZ id
-
     private static readonly int[] QuarterStartMonths = [1, 4, 7, 10];
     private static readonly TimeOnly RunTime = new(9, 0, 0);
 
@@ -113,18 +110,18 @@ public class SlowMarketDataBackgroundService : BackgroundService
     private static DateTime ComputeNextRunUtc()
     {
         var nowUtc = DateTime.UtcNow;
-        var nowCairo = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, CairoTimeZone);
+        var nowCairo = CairoTimeHelper.NowCairo(nowUtc);
 
         foreach (var month in QuarterStartMonths.Where(m => m >= nowCairo.Month))
         {
             var candidate = new DateTime(nowCairo.Year, month, 1) + RunTime.ToTimeSpan();
             if (nowCairo < candidate)
             {
-                return TimeZoneInfo.ConvertTimeToUtc(candidate, CairoTimeZone);
+                return TimeZoneInfo.ConvertTimeToUtc(candidate, CairoTimeHelper.TimeZone);
             }
         }
 
         var nextYearCandidate = new DateTime(nowCairo.Year + 1, QuarterStartMonths[0], 1) + RunTime.ToTimeSpan();
-        return TimeZoneInfo.ConvertTimeToUtc(nextYearCandidate, CairoTimeZone);
+        return TimeZoneInfo.ConvertTimeToUtc(nextYearCandidate, CairoTimeHelper.TimeZone);
     }
 }

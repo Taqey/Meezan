@@ -4,7 +4,13 @@ import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Calculator, Check, ChevronLeft, Heart, Minus, PieChart, ShieldCheck, Trash2 } from 'lucide-react';
+import { Check, ChevronLeft, Minus, Trash2 } from 'lucide-react';
+import {
+  AnimatedCalculatorIcon,
+  AnimatedHeartIcon,
+  AnimatedPieChartIcon,
+  AnimatedShieldCheckIcon,
+} from '@/components/AnimatedIcons';
 
 const PortfolioOptimizer = dynamic(
   () => import('@/components/tools/PortfolioOptimizer').then((m) => m.PortfolioOptimizer),
@@ -32,6 +38,7 @@ const FAV_KEY = 'meezan_fav_symbols';
 
 export default function ToolsPage() {
   const [tab, setTab] = useState<ToolsTab>('purification');
+  const [hoveredTab, setHoveredTab] = useState<ToolsTab | null>(null);
 
   // Purification state
   const [approach, setApproach] = useState<PurificationApproachId>('dividends-only');
@@ -84,21 +91,24 @@ export default function ToolsPage() {
       <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-7">
         {(
           [
-            { id: 'purification', label: 'حاسبة التطهير', icon: Calculator },
-            { id: 'optimizer', label: 'تكوين المحفظة (SIM / CCM)', icon: PieChart },
-            { id: 'shariah', label: 'المعايير الشرعية', icon: ShieldCheck },
-            { id: 'favorites', label: `المفضلة (${favs.length})`, icon: Heart },
+            { id: 'purification', label: 'حاسبة التطهير', icon: AnimatedCalculatorIcon },
+            { id: 'optimizer', label: 'تكوين المحفظة (SIM / CCM)', icon: AnimatedPieChartIcon },
+            { id: 'shariah', label: 'المعايير الشرعية', icon: AnimatedShieldCheckIcon },
+            { id: 'favorites', label: `المفضلة (${favs.length})`, icon: AnimatedHeartIcon },
           ] as const
         ).map((t) => {
           const Icon = t.icon;
           const active = tab === t.id;
+          const hovered = hoveredTab === t.id;
           return (
             <button
               key={t.id}
               type="button"
+              onMouseEnter={() => setHoveredTab(t.id)}
+              onMouseLeave={() => setHoveredTab(null)}
               onClick={() => setTab(t.id)}
               className={`relative inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] font-bold cursor-pointer ${
-                active ? 'text-[var(--accent-fg)]' : 'text-[var(--ink-secondary)]'
+                active ? 'text-[var(--accent-fg)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
               {active && (
@@ -108,7 +118,7 @@ export default function ToolsPage() {
                   className="absolute inset-0 rounded-xl bg-[var(--accent)]"
                 />
               )}
-              <Icon className="w-4 h-4 relative z-10" />
+              <Icon hovered={hovered} active={active} className="w-4 h-4 relative z-10" />
               <span className="relative z-10">{t.label}</span>
             </button>
           );

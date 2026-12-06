@@ -1,4 +1,4 @@
-export const API_BASE =
+﻿export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || 'https://meezaan.runasp.net';
 
 const ACCESS_KEY = 'meezan_access_token';
@@ -84,7 +84,7 @@ export async function refreshAccessToken(): Promise<AuthSession | null> {
   return refreshPromise;
 }
 
-export async function apiFetch<T = unknown>(
+async function apiFetchUncached<T = unknown>(
   path: string,
   init: RequestInit & { auth?: boolean } = {}
 ): Promise<T> {
@@ -125,4 +125,39 @@ export async function apiFetch<T = unknown>(
 
   if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
+}
+
+
+// ---- Client-side GET cache: makes tab/page switches and back-navigation instant ----
+const GET_TTL_MS = 120_000;
+const getCache = new Map<string, { t: number; p: Promise<unknown> }>();
+
+export function apiFetch<T = unknown>(
+  path: string,
+  init: RequestInit & { auth?: boolean } = {}
+): Promise<T> {
+  const method = (init.method || 'GET').toUpperCase();
+  if (init.auth || method !== 'GET' || typeof window === 'undefined') {
+    return apiFetchUncached<T>(path, init);
+  }
+  const hit = getCache.get(path);
+  if (hit && Date.now() - hit.t < GET_TTL_MS) return hit.p as Promise<T>;
+  const p = apiFetchUncached<T>(path, init);
+  getCache.set(path, { t: Date.now(), p });
+  p.catch(() => getCache.delete(path));
+  return p;
+}
+
+const staticJsonCache = new Map<string, Promise<unknown>>();
+
+/** Fetch a static /public JSON once per session (shared across pages). */
+export function fetchStaticJson<T>(url: string): Promise<T | null> {
+  let p = staticJsonCache.get(url);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    staticJsonCache.set(url, p);
+  }
+  return p as Promise<T | null>;
 }

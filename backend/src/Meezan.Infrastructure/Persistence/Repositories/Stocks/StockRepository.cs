@@ -374,6 +374,24 @@ public class StockRepository : IStockRepository
             .GroupBy(p => p.StockId)
             .ToDictionary(g => g.Key, g => g.Select(p => p.Code).Distinct().ToList());
 
+        // Fallback ChangePct from latest StockDailySnapshot when SupportResistance.ChangePct is null
+        var missingChangeIds = pageEntities
+            .Where(st => st.ChangePct == null)
+            .Select(st => st.Id)
+            .ToList();
+        var fallbackChangeByStockId = new Dictionary<int, decimal>();
+        if (missingChangeIds.Count > 0)
+        {
+            var latestSnaps = await _context.StockDailySnapshots
+                .AsNoTracking()
+                .Where(s => missingChangeIds.Contains(s.StockId) && s.ChangePct != null)
+                .OrderByDescending(s => s.TradingDate)
+                .Select(s => new { s.StockId, ChangePct = s.ChangePct!.Value })
+                .ToListAsync(cancellationToken);
+            foreach (var snap in latestSnaps)
+                fallbackChangeByStockId.TryAdd(snap.StockId, snap.ChangePct);
+        }
+
         // If weightIndexCode is SECTORAL-INDICES, sector weights are calculated dynamically on the fly
         // using SectorWeightCalculator based on MarketValue (with USD->EGP conversion and 35% cap).
         // For single official indices (EGX30, etc.), stored weights from IndexConstituent are used.
@@ -443,10 +461,20 @@ public class StockRepository : IStockRepository
                 finalWeight = st.StoredWeight;
             }
 
-            var indexCodes = indexCodesByStockId.TryGetValue(st.Id, out var codes) ? new List<string>(codes) : new List<string>();
-            if (st.SectorId.HasValue && !indexCodes.Any(c => c.Equals("Sectoral-Indices", StringComparison.OrdinalIgnoreCase)))
+            var indexCodes = indexCodesByStockId.TryGetValue(st.Id, out var codes)
+                ? codes.Where(c => !c.Equals("Sectoral-Indices", StringComparison.OrdinalIgnoreCase)).ToList()
+                : new List<string>();
+
+            decimal? marketCapEgp = null;
+            if (st.MarketValue.HasValue && st.MarketValue.Value > 0)
             {
-                indexCodes.Add("Sectoral-Indices");
+                bool isUsd = !string.IsNullOrWhiteSpace(st.Currency) &&
+                    (st.Currency.Contains("USD", StringComparison.OrdinalIgnoreCase) ||
+                     st.Currency.Contains("دولار", StringComparison.OrdinalIgnoreCase) ||
+                     st.Currency.Contains("$"));
+                marketCapEgp = isUsd
+                    ? st.MarketValue.Value * Meezan.Application.Common.Services.Market.SectorWeightCalculator.DefaultUsdExchangeRate
+                    : st.MarketValue.Value;
             }
 
             return new StockListProjection(
@@ -456,7 +484,7 @@ public class StockRepository : IStockRepository
                 string.Join("|", indexCodes),
                 st.ShariahStatus,
                 st.ClosingPrice,
-                st.ChangePct,
+                st.ChangePct ?? (fallbackChangeByStockId.TryGetValue(st.Id, out var fallbackChg) ? fallbackChg : null),
                 st.FairValue,
                 st.PriceComparison,
                 st.FairValueDiffPct,
@@ -475,7 +503,8 @@ public class StockRepository : IStockRepository
                 LoansPercentage: st.LoansPercentage,
                 PurificationPct: st.PurificationPct,
                 ViaScholarsOnly: st.ViaScholarsOnly,
-                VerdictDetailsJson: st.VerdictDetailsJson
+                VerdictDetailsJson: st.VerdictDetailsJson,
+                MarketCap: marketCapEgp
             );
         }).ToList();
 

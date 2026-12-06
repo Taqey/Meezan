@@ -3,17 +3,25 @@
 import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, fetchStaticJson } from '@/lib/api';
 import { DetailPageSkeleton } from '@/components/PageSkeleton';
 import {
   computeAllocationScenarios,
   filterPriceHistoryByRange,
+  inferStartaFundMeta,
   matchStartaFund,
   parseFundDescription,
   type FundPricePoint,
   type FundRangeKey,
   type StartaFundSnapshot,
 } from '@/lib/fund-description';
+import {
+  resolveFundBankLabel,
+  resolveFundLogo,
+  resolveFundShortName,
+  selectSimilarFunds,
+  type SimilarFundCandidate,
+} from '@/lib/fund-display';
 
 interface FundDetail {
   id: number;
@@ -39,6 +47,7 @@ interface FundDetail {
   minimumInvestment?: string | number | null;
   currency?: string;
   priceHistory?: FundPricePoint[];
+  similarFunds?: SimilarFundCandidate[];
 }
 
 const RANGES: Array<{ key: FundRangeKey; label: string }> = [
@@ -56,7 +65,8 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   const { slug } = use(params);
   const [fund, setFund] = useState<FundDetail | null>(null);
   const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
-  const [startaHistory, setStartaHistory] = useState<Record<string, Array<[string, number]>>>({});
+  const [startaLoaded, setStartaLoaded] = useState(false);
+  const [startaSlugPoints, setStartaSlugPoints] = useState<Array<[string, number]>>([]);
   const [loading, setLoading] = useState(true);
   const [range, setRange] = useState<FundRangeKey>('YTD');
   const [allocMode, setAllocMode] = useState<'normal' | 'defensive'>('normal');
@@ -73,42 +83,108 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         if (active) setLoading(false);
       }
     })();
-    fetch('/data/starta-funds.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { funds?: StartaFundSnapshot[] } | null) => {
+    fetchStaticJson<{ funds?: StartaFundSnapshot[] }>('/data/starta-funds.json')
+      .then((d) => {
         if (active && Array.isArray(d?.funds)) setStartaFunds(d.funds);
       })
-      .catch(() => {});
-    fetch('/data/starta-fund-history.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { history?: Record<string, Array<[string, number]>> } | null) => {
-        if (active && d?.history) setStartaHistory(d.history);
-      })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setStartaLoaded(true);
+      });
     return () => {
       active = false;
     };
   }, [slug]);
 
+  const effectiveFund = useMemo<FundDetail | null>(() => {
+    if (fund) return fund;
+    const s = startaFunds.find((item) => item.slug.toLowerCase() === slug.toLowerCase());
+    if (!s) return null;
+    const meta = inferStartaFundMeta(s);
+    return {
+      id: 0,
+      nameAr: s.nameAr,
+      displayName: s.nameAr,
+      nameEn: s.nameEn,
+      assetManagerNameAr: s.managerAr,
+      typeNameAr: meta.typeNameAr,
+      logoUrl: s.logoUrl,
+      isIslamic: meta.isIslamic,
+      currentPrice: s.latestNav,
+      return3M: s.return3M,
+      return1Y: s.return1Y,
+      return3Y: s.return3Y,
+      currency: s.currency || 'ج.م',
+    };
+  }, [fund, startaFunds, slug]);
+
   const startaMatch = useMemo(
-    () => (fund ? matchStartaFund({ slug, nameAr: fund.nameAr, displayName: fund.displayName, nameEn: fund.nameEn }, startaFunds) : null),
-    [fund, slug, startaFunds]
+    () => (effectiveFund ? matchStartaFund({ slug, nameAr: effectiveFund.nameAr, displayName: effectiveFund.displayName, nameEn: effectiveFund.nameEn }, startaFunds) : null),
+    [effectiveFund, slug, startaFunds]
   );
+
+  useEffect(() => {
+    if (!startaMatch?.slug) {
+      setStartaSlugPoints([]);
+      return;
+    }
+    let active = true;
+    const safeSlug = startaMatch.slug.replace(/[<>:"/\\|?*]/g, '_');
+    fetchStaticJson<{ points?: Array<[string, number]> }>(`/data/history/funds/${encodeURIComponent(safeSlug)}.json`)
+      .then((d) => {
+        if (active && Array.isArray(d?.points)) setStartaSlugPoints(d.points);
+      })
+      .catch(() => {
+        if (active) setStartaSlugPoints([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [startaMatch?.slug]);
+
+  const similarFundsList = useMemo(() => {
+    if (!effectiveFund) return [] as SimilarFundCandidate[];
+    const candidates: SimilarFundCandidate[] = startaFunds.map((s) => {
+      const meta = inferStartaFundMeta(s);
+      return {
+        slug: s.slug,
+        nameAr: s.nameAr,
+        nameEn: s.nameEn,
+        assetManagerNameAr: s.managerAr,
+        typeNameAr: meta.typeNameAr,
+        isIslamic: meta.isIslamic,
+        return1Y: s.return1Y,
+        returnYtd: s.returnYtd,
+        latestNav: s.latestNav,
+        logoUrl: s.logoUrl,
+      };
+    });
+    return selectSimilarFunds(
+      {
+        slug,
+        typeNameAr: effectiveFund.typeNameAr,
+        nameAr: effectiveFund.nameAr,
+        displayName: effectiveFund.displayName,
+        nameEn: effectiveFund.nameEn,
+        isIslamic: effectiveFund.isIslamic,
+      },
+      effectiveFund.similarFunds,
+      candidates,
+      4
+    );
+  }, [effectiveFund, slug, startaFunds]);
 
   const effectivePriceHistory = useMemo(() => {
     const byDate = new Map<string, number>();
-    for (const p of fund?.priceHistory ?? []) {
+    for (const p of effectiveFund?.priceHistory ?? []) {
       const dt = p.date ? p.date.slice(0, 10) : '';
       if (dt && typeof p.price === 'number' && p.price > 0) {
         byDate.set(dt, p.price);
       }
     }
-    const histSeries = startaMatch?.slug ? startaHistory[startaMatch.slug] : undefined;
-    if (Array.isArray(histSeries)) {
-      for (const [dt, nav] of histSeries) {
-        if (dt && typeof nav === 'number' && nav > 0) {
-          byDate.set(dt.slice(0, 10), nav);
-        }
+    for (const [dt, nav] of startaSlugPoints) {
+      if (dt && typeof nav === 'number' && nav > 0) {
+        byDate.set(dt.slice(0, 10), nav);
       }
     }
     if (startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate) {
@@ -117,12 +193,12 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
     return Array.from(byDate.entries())
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([date, price]) => ({ date, price }));
-  }, [fund?.priceHistory, startaMatch, startaHistory]);
+  }, [effectiveFund?.priceHistory, startaMatch, startaSlugPoints]);
 
-  const parsedDesc = useMemo(() => parseFundDescription(fund?.descriptionAr, slug), [fund?.descriptionAr, slug]);
+  const parsedDesc = useMemo(() => parseFundDescription(effectiveFund?.descriptionAr, slug), [effectiveFund?.descriptionAr, slug]);
   const scenarios = useMemo(
-    () => computeAllocationScenarios(parsedDesc.allocations, fund?.descriptionAr),
-    [parsedDesc.allocations, fund?.descriptionAr]
+    () => computeAllocationScenarios(parsedDesc.allocations, effectiveFund?.descriptionAr),
+    [parsedDesc.allocations, effectiveFund?.descriptionAr]
   );
 
   const chartData = useMemo(
@@ -166,11 +242,11 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
     return { W, H, coords, linePath, areaPath, minP, maxP };
   }, [chartData.points]);
 
-  if (loading) {
+  if (loading || (!fund && !startaLoaded)) {
     return <DetailPageSkeleton />;
   }
 
-  if (!fund) {
+  if (!effectiveFund) {
     return (
       <div className="max-w-[1040px] mx-auto px-4 py-16">
         <p className="mb-4">تعذر العثور على الصندوق المطلوب.</p>
@@ -179,19 +255,37 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
     );
   }
 
-  const displayTitle = fund.displayName || fund.nameAr;
-  const managerName = fund.assetManagerName || fund.assetManagerNameAr || startaMatch?.managerAr;
-  const effectiveLogo = fund.logoUrl || startaMatch?.logoUrl || null;
+  const displayTitle = resolveFundShortName({
+    slug,
+    displayName: effectiveFund.displayName,
+    nameAr: effectiveFund.nameAr,
+  });
+  const managerName = effectiveFund.assetManagerName || effectiveFund.assetManagerNameAr || startaMatch?.managerAr;
+  const bankLabel = resolveFundBankLabel(slug);
+  const effectiveLogo = resolveFundLogo({
+    slug,
+    assetManagerName: effectiveFund.assetManagerName,
+    assetManagerNameAr: effectiveFund.assetManagerNameAr || startaMatch?.managerAr,
+    logoUrl: effectiveFund.logoUrl || startaMatch?.logoUrl,
+  });
   const effectivePrice =
     startaMatch?.latestNav != null && startaMatch.latestNav > 0
       ? startaMatch.latestNav
-      : fund.currentPrice != null && fund.currentPrice > 0
-      ? fund.currentPrice
+      : effectiveFund.currentPrice != null && effectiveFund.currentPrice > 0
+      ? effectiveFund.currentPrice
       : null;
-  const effectiveCurrency = fund.currency || startaMatch?.currency || 'ج.م';
-  const ytdReturn = startaMatch?.returnYtd ?? computedYtd ?? startaMatch?.return1Y ?? fund.return1Y;
-  const ret3M = startaMatch?.return3M ?? computed3M ?? fund.return3M;
-  const ret6M = computed6M ?? fund.return6M;
+  const effectiveCurrency = effectiveFund.currency || startaMatch?.currency || 'ج.م';
+  const ytdReturn = startaMatch?.returnYtd ?? computedYtd ?? startaMatch?.return1Y ?? effectiveFund.return1Y;
+  const rawApiProspectus = effectiveFund.prospectusUrl?.trim() || null;
+  const effectiveProspectusUrl =
+    rawApiProspectus && !rawApiProspectus.includes('supabase.co')
+      ? rawApiProspectus
+      : parsedDesc.prospectusUrl || rawApiProspectus || null;
+  const extraProspectusUrls = (parsedDesc.additionalProspectusUrls ?? []).filter(
+    (item) => item.url && item.url !== effectiveProspectusUrl
+  );
+  const ret3M = startaMatch?.return3M ?? computed3M ?? effectiveFund.return3M;
+  const ret6M = computed6M ?? effectiveFund.return6M;
   const startaRangeReturn: number | null =
     range === '3M'
       ? startaMatch?.return3M ?? null
@@ -223,6 +317,9 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
               <img
                 src={effectiveLogo}
                 alt={displayTitle}
+                width={56}
+                height={56}
+                decoding="async"
                 className="w-14 h-14 rounded-2xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
               />
             ) : (
@@ -233,11 +330,16 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
             <div>
               <div className="flex flex-wrap gap-2 mb-2">
                 <span className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--surface-subtle)]">
-                  {fund.typeNameAr || 'صندوق استثماري'}
+                  {effectiveFund.typeNameAr || 'صندوق استثماري'}
                 </span>
-                <span className={`px-3 py-1 rounded-full text-[12px] font-bold ${fund.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
-                  {fund.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}
+                <span className={`px-3 py-1 rounded-full text-[12px] font-bold ${effectiveFund.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)]'}`}>
+                  {effectiveFund.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}
                 </span>
+                {bankLabel && (
+                  <span className="px-3 py-1 rounded-full text-[12px] font-bold bg-[var(--accent-soft)] text-[var(--accent)]">
+                    {bankLabel}
+                  </span>
+                )}
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold m-0">{displayTitle}</h1>
               {managerName && (
@@ -247,9 +349,9 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {fund.prospectusUrl && fund.prospectusUrl.trim() ? (
+            {effectiveProspectusUrl ? (
               <a
-                href={fund.prospectusUrl}
+                href={effectiveProspectusUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[13px] font-bold no-underline text-[var(--ink)] hover:border-[var(--accent)]"
@@ -264,6 +366,19 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
                 <span>نشرة الاكتتاب غير مضافة بعد</span>
               </span>
             )}
+            {extraProspectusUrls.map((extra) => (
+              <a
+                key={extra.url}
+                href={extra.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[13px] font-bold no-underline text-[var(--ink)] hover:border-[var(--accent)]"
+              >
+                <FileText className="w-4 h-4 text-[var(--accent)]" />
+                <span>{extra.label}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+              </a>
+            ))}
 
             {ytdReturn != null && (
               <div className="text-end p-4 rounded-2xl bg-[var(--good-soft)]">
@@ -278,12 +393,21 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <MetricBox
-            label={startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate ? `سعر الوثيقة (${startaMatch.lastNavDate})` : 'سعر الوثيقة'}
+            label={
+              startaMatch?.latestNav != null && startaMatch.latestNav > 0 && startaMatch.lastNavDate ? (
+                <>
+                  سعر الوثيقة{' '}
+                  <span className="whitespace-nowrap num-ltr">({startaMatch.lastNavDate})</span>
+                </>
+              ) : (
+                'سعر الوثيقة'
+              )
+            }
             val={effectivePrice != null ? `${effectivePrice.toFixed(2)} ${effectiveCurrency}` : '—'}
           />
           <MetricBox label="عائد 3 أشهر" val={ret3M != null ? `${ret3M >= 0 ? '+' : ''}${ret3M.toFixed(2)}%` : '—'} />
           <MetricBox label="عائد 6 أشهر" val={ret6M != null ? `${ret6M >= 0 ? '+' : ''}${ret6M.toFixed(2)}%` : '—'} />
-          <MetricBox label="المصاريف الإدارية" val={fund.managementFee != null ? `${fund.managementFee}%` : '—'} />
+          <MetricBox label="المصاريف الإدارية" val={effectiveFund.managementFee != null ? `${effectiveFund.managementFee}%` : '—'} />
         </div>
       </div>
 
@@ -348,7 +472,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
       </div>
 
       {/* Allocation Number-Line & Structured Description Sections */}
-      {(parsedDesc.introParagraphs.length > 0 || parsedDesc.allocations.length > 0 || fund.investmentStrategy) && (
+      {(parsedDesc.introParagraphs.length > 0 || parsedDesc.allocations.length > 0 || fund?.investmentStrategy) && (
         <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm flex flex-col gap-6">
           {parsedDesc.allocations.length > 0 && (() => {
             const visibleSlices = activeSlices.filter((s) => s.pct > 0);
@@ -514,11 +638,92 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
           )}
         </div>
       )}
+
+      {/* Similar Funds */}
+      <section className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 shadow-sm">
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <h2 className="text-lg font-extrabold m-0">صناديق مشابهة</h2>
+          <Link href="/markets" className="text-[12.5px] font-bold text-[var(--accent)] no-underline hover:underline">
+            عرض كل الصناديق
+          </Link>
+        </div>
+
+        {!startaLoaded ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={`sim-sk-${idx}`} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--surface-subtle)] animate-pulse shrink-0" />
+                  <div className="flex flex-col gap-1.5 flex-1">
+                    <div className="h-3.5 w-28 rounded bg-[var(--surface-subtle)] animate-pulse" />
+                    <div className="h-3 w-20 rounded bg-[var(--surface-subtle)] animate-pulse" />
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                  <div className="h-5 w-14 rounded-full bg-[var(--surface-subtle)] animate-pulse" />
+                  <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : similarFundsList.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {similarFundsList.map((item) => {
+              const simTitle = resolveFundShortName(item);
+              const simLogo = resolveFundLogo(item);
+              const simRet = item.returnYtd ?? item.return1Y ?? null;
+              return (
+                <Link
+                  key={item.slug}
+                  href={`/markets/funds/${encodeURIComponent(item.slug)}`}
+                  className="no-underline p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    {simLogo ? (
+                      <img
+                        src={simLogo}
+                        alt={simTitle}
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-10 h-10 rounded-xl object-cover bg-[var(--surface)] border border-[var(--border)] shrink-0"
+                      />
+                    ) : (
+                      <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-sm grid place-items-center shrink-0">
+                        {(simTitle || 'ص').slice(0, 1)}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <strong className="block text-[13px] font-bold text-[var(--ink)] leading-snug line-clamp-2">
+                        {simTitle}
+                      </strong>
+                      <small className="block text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
+                        {item.assetManagerName || item.assetManagerNameAr || '—'}
+                      </small>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--border)] text-[11.5px]">
+                    <span className={`px-2 py-0.5 rounded-full font-bold ${item.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]'}`}>
+                      {item.isIslamic ? 'شرعي' : 'تقليدي'}
+                    </span>
+                    <span className={`num-ltr font-extrabold ${simRet != null && simRet < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
+                      {simRet != null ? `${simRet >= 0 ? '+' : ''}${simRet.toFixed(2)}%` : '—'}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-[13px] text-[var(--ink-muted)] m-0">لا توجد صناديق مشابهة متاحة حالياً.</p>
+        )}
+      </section>
     </div>
   );
 }
 
-function MetricBox({ label, val }: { label: string; val: string }) {
+function MetricBox({ label, val }: { label: React.ReactNode; val: string }) {
   return (
     <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
       <span className="block text-[12px] text-[var(--ink-muted)] mb-1">{label}</span>

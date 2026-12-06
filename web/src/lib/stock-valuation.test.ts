@@ -78,4 +78,40 @@ describe('Stock Valuation & Screener Filters', () => {
     const byFvDesc = sortStocks(stocks, swsMap, 'fairValue', 'desc');
     expect(byFvDesc.map((s) => s.ticker)).toEqual(['PHDC', 'CLHO', 'NONE']);
   });
+
+  it('filters stocks by sector and indexTickers set', () => {
+    const stocks: StockValuationInput[] = [
+      { ticker: 'PHDC', nameAr: 'بالم هيلز', sectorNameAr: 'عقارات' },
+      { ticker: 'TMGH', nameAr: 'طلعت مصطفى', sectorNameAr: 'عقارات' },
+      { ticker: 'COMI', nameAr: 'التجاري الدولي', sectorNameAr: 'بنوك' },
+    ];
+    const egx30 = new Set(['TMGH', 'COMI']);
+
+    const bySector = filterStocks(stocks, {}, { ...EMPTY_STOCK_FILTERS, sector: 'عقارات' }, '', false);
+    expect(bySector.map((s) => s.ticker)).toEqual(['PHDC', 'TMGH']);
+
+    const byIndex = filterStocks(stocks, {}, { ...EMPTY_STOCK_FILTERS, indexCode: 'EGX30' }, '', false, egx30);
+    expect(byIndex.map((s) => s.ticker)).toEqual(['TMGH', 'COMI']);
+
+    const byBoth = filterStocks(
+      stocks,
+      {},
+      { ...EMPTY_STOCK_FILTERS, sector: 'عقارات', indexCode: 'EGX30' },
+      '',
+      false,
+      egx30
+    );
+    expect(byBoth.map((s) => s.ticker)).toEqual(['TMGH']);
+  });
+
+  it('sorts stocks by changePct descending with nulls at the bottom', () => {
+    const stocks: StockValuationInput[] = [
+      { ticker: 'NONE', changePct: null },
+      { ticker: 'NEG', changePct: -1.5 },
+      { ticker: 'TOP', changePct: 4.2 },
+      { ticker: 'MID', changePct: 0.8 },
+    ];
+    const sorted = sortStocks(stocks, {}, 'changePct', 'desc');
+    expect(sorted.map((s) => s.ticker)).toEqual(['TOP', 'MID', 'NEG', 'NONE']);
+  });
 });

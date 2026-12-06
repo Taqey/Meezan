@@ -1,3 +1,5 @@
+import curatedPoliciesRaw from '../data/curated-fund-policies.json';
+
 export type FundRangeKey = '1W' | '1M' | '3M' | '6M' | 'YTD' | '1Y' | '3Y' | '5Y';
 
 export interface FundPricePoint {
@@ -32,11 +34,29 @@ export interface AllocationScenarios {
   flexibilitySummary?: string;
 }
 
+export interface ProspectusLink {
+  label: string;
+  url: string;
+}
+
 export interface ParsedFundDescription {
   introParagraphs: string[];
   allocations: FundAllocationItem[];
   otherBullets: string[];
+  prospectusUrl?: string;
+  additionalProspectusUrls?: ProspectusLink[];
 }
+
+interface CuratedFundPolicy {
+  prospectusUrl?: string;
+  additionalProspectusUrls?: ProspectusLink[];
+  sourceUrl?: string;
+  introParagraphs?: string[];
+  allocations?: Omit<FundAllocationItem, 'color'>[];
+  otherBullets?: string[];
+}
+
+const CURATED_FUND_POLICIES = curatedPoliciesRaw as Record<string, CuratedFundPolicy>;
 
 const ALLOCATION_COLORS = ['#10b981', '#38bdf8', '#d4a14a', '#8b5cf6', '#f43f5e', '#14b8a6'];
 
@@ -79,304 +99,19 @@ function classifyAssetLabel(clause: string): string | null {
   return null;
 }
 
-const CURATED_FUND_POLICIES: Record<
-  string,
-  {
-    introParagraphs?: string[];
-    allocations: Omit<FundAllocationItem, 'color'>[];
-    otherBullets: string[];
-  }
-> = {
-  'pharos-fund-1': {
-    allocations: [
-      {
-        label: 'الأسهم',
-        rangeText: 'يستثمر الصندوق في الأسهم بنسبة 95% من أمواله كحد أقصى مع إمكانية التخفيض حسب ظروف السوق',
-        maxPct: 95,
-        operator: 'lte',
-        isDefensive: false,
-      },
-      {
-        label: 'أدوات أسواق النقد والدخل الثابت',
-        rangeText: 'ألا يتعدى الاستثمار في أسواق النقد وأدوات الدخل الثابت 70% من أموال الصندوق',
-        maxPct: 70,
-        operator: 'lte',
-        isDefensive: true,
-        note: 'ودائع مصرفية، أذون خزانة، سندات بتصنيف ائتماني لا يقل عن (-BBB)، ووثائق صناديق نقد',
-      },
-      {
-        label: 'السيولة النقدية',
-        rangeText: 'الحد الأدنى من السيولة الواجب الاحتفاظ بها لا يقل عن 5% من أموال الصندوق',
-        maxPct: 5,
-        operator: 'gte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [
-      'شهادات الإيداع الدولية لشركات مصرية مقيدة بالبورصات العالمية: بحد أقصى 25% من أموال الصندوق.',
-      'الأسهم المدرجة بأسواق الشرق الأوسط وشمال أفريقيا: بحد أقصى 20% من أموال الصندوق.',
-      'الحد الأقصى للاستثمار في القطاع الواحد: 30% من أموال الصندوق.',
-    ],
-  },
-  'mubasher-equity-fund': {
-    introParagraphs: [
-      'صندوق أسهم مباشر للاستثمار في الأسهم المصرية هو صندوق استثمار مفتوح يهدف إلى تحقيق نمو رأسمالي على المدى المتوسط والطويل من خلال إدارة احترافية تعتمد على التحليل المالي والاقتصادي لاختيار أفضل الفرص الاستثمارية.',
-      'يستثمر الصندوق بصفة رئيسية في الأسهم المقيدة بالبورصة المصرية وشهادات الإيداع الدولية للشركات المصرية المقيدة في البورصات الأجنبية، إلى جانب سندات الشركات وأدوات الدخل الثابت والودائع البنكية وأدوات السوق النقدي وفقاً للسياسة الاستثمارية المعتمدة، مع حرية مدير الاستثمار في التنقل بين الأسهم وأدوات الدين تبعاً لظروف السوق.',
-      'لا تزيد نسبة ما يستثمر الصندوق في الأسهم المصرية وشهادات الإيداع الدولية عن 95% من صافي أصوله، مع حد أدنى يصل إلى 50% وفقاً لرؤية مدير الاستثمار وظروف السوق، ويمكن استثمار ما يصل إلى 100% من أصول الصندوق في الودائع وأدوات الدخل الثابت والحكومية لمواجهة مخاطر السوق، ولا تقل السيولة عن 5% من صافي أصول الصندوق في جميع الأوقات.',
-    ],
-    allocations: [
-      {
-        label: 'الأسهم المصرية وشهادات الإيداع الدولية',
-        rangeText: 'لا تزيد عن 95% من صافي أصول الصندوق، بحد أدنى يصل إلى 50% وفقاً لرؤية مدير الاستثمار وظروف السوق',
-        minPct: 50,
-        maxPct: 95,
-        operator: 'range',
-        isDefensive: false,
-      },
-      {
-        label: 'الودائع وأدوات الدخل الثابت والحكومية',
-        rangeText: 'يمكن استثمار ما يصل إلى 100% من أصول الصندوق لمواجهة مخاطر السوق',
-        maxPct: 100,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'السيولة النقدية',
-        rangeText: 'لا تقل السيولة عن 5% من صافي أصول الصندوق في جميع الأوقات',
-        maxPct: 5,
-        operator: 'gte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [],
-  },
-  'beltone-meya-100': {
-    allocations: [
-      {
-        label: 'أسهم مؤشر EGX100',
-        rangeText: 'استثمار 90% على الأقل من صافي أصول الصندوق في أسهم الشركات المكونة لمؤشر EGX100',
-        maxPct: 90,
-        operator: 'gte',
-        isDefensive: false,
-      },
-      {
-        label: 'السيولة وأدوات السوق النقدي',
-        rangeText: 'توجيه ما يصل إلى 10% (أو ما يعادلها) إلى صناديق السوق النقدي أو أدوات السيولة المكافئة',
-        maxPct: 10,
-        operator: 'lte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [],
-  },
-  'al-raeed-fund-pioneers': {
-    allocations: [
-      {
-        label: 'الأسهم والأدوات المالية',
-        rangeText: 'يُسمح بتوجيه حتى 90% من أموال الصندوق للأسهم والسندات والصكوك مجتمعة (مع التركيز على أسهم البورصة المصرية)',
-        maxPct: 90,
-        operator: 'lte',
-        isDefensive: false,
-      },
-      {
-        label: 'السندات والصكوك',
-        rangeText: 'ألا تتجاوز السندات والصكوك 30% من أموال الصندوق',
-        maxPct: 30,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'السيولة والاحتياطي',
-        rangeText: 'الالتزام بالاحتفاظ بما لا يقل عن 10% في صورة سيولة نقدية أو أدوات قصيرة الأجل لمواجهة طلبات الاسترداد',
-        maxPct: 10,
-        operator: 'gte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: ['وثائق صناديق الاستثمار الأخرى: بحد أقصى 20% من أموال الصندوق.'],
-  },
-  'ci-financial-fintech-sectoral-fund-cff': {
-    allocations: [
-      {
-        label: 'أسهم القطاع المستهدف',
-        rangeText: 'بحد أقصى 95% من إجمالي أموال الإصدار',
-        maxPct: 95,
-        operator: 'lte',
-        isDefensive: false,
-        note: 'المؤسسات المالية، التمويل غير المصرفي، والمدفوعات الرقمية',
-      },
-      {
-        label: 'أدوات الدين الحكومية',
-        rangeText: 'بحد أقصى 60% (أذون وسندات الخزانة)',
-        maxPct: 60,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'السيولة النقدية والودائع',
-        rangeText: 'بحد أقصى 10% في حسابات جارية أو ودائع لدى البنوك الخاضعة للبنك المركزي',
-        maxPct: 10,
-        operator: 'lte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [],
-  },
-  'alpha-shariaa-fund-kfh-bank': {
-    allocations: [
-      {
-        label: 'الأسهم المتوافقة مع الشريعة',
-        rangeText: 'بحد أدنى 30% وبحد أقصى 95% من أصول الصندوق (بالبورصة المصرية عدا بورصة النيل)',
-        minPct: 30,
-        maxPct: 95,
-        operator: 'range',
-        isDefensive: false,
-      },
-      {
-        label: 'الصكوك (حكومية وشركات)',
-        rangeText: 'بحد أقصى 60% إجمالاً',
-        maxPct: 60,
-        operator: 'lte',
-        isDefensive: true,
-        note: 'مع تقييد صكوك الشركات بحد أقصى 10% وتصنيف ائتماني لا يقل عن (-BBB)',
-      },
-      {
-        label: 'أدوات السيولة قصيرة الأجل',
-        rangeText: 'بحد أدنى 5% للسيولة، وبحد أقصى 30% في أدوات قصيرة الأجل لإدارة السيولة',
-        minPct: 5,
-        maxPct: 30,
-        operator: 'range',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: ['صناديق استثمار إسلامية أخرى: بحد أقصى 20% (مع حظر الاستثمار في صناديق الملكية الخاصة أو الاستثمار المباشر).'],
-  },
-  'ci-real-estate-fund-cre': {
-    allocations: [
-      {
-        label: 'أسهم قطاع العقارات والبناء',
-        rangeText: 'الجزء الأكبر من الأصول في أسهم قطاع العقارات والبناء حتى 95% مع مرونة التخفيض حسب ظروف السوق',
-        maxPct: 95,
-        operator: 'lte',
-        isDefensive: false,
-      },
-      {
-        label: 'أدوات الدين الحكومية',
-        rangeText: 'بحد أقصى 60% (أذون الخزانة والأوراق المالية الحكومية)',
-        maxPct: 60,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'السيولة النقدية والودائع',
-        rangeText: 'بحد أقصى 10% في الحسابات البنكية والودائع',
-        maxPct: 10,
-        operator: 'lte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [
-      'الحد الأقصى للشركة الواحدة: 15% من صافي أصول الصندوق.',
-      'الحد الأقصى للمجموعة المرتبطة: 20% من صافي أصول الصندوق.',
-      'صناديق الاستثمار الأخرى: بحد أقصى 20% في صندوق واحد (وبما لا يتجاوز 5% من وثائق الصندوق المستثمر فيه).',
-      'أدوات استثمارية أخرى توافق عليها الهيئة العامة للرقابة المالية: بحد أقصى 10%.',
-    ],
-  },
-  'beltone-real-estate-fund': {
-    allocations: [
-      {
-        label: 'أسهم القطاع العقاري',
-        rangeText: 'بحد أدنى 80% من صافي الأصول (تطوير عقاري، مقاولات، ومواد بناء)',
-        maxPct: 80,
-        operator: 'gte',
-        isDefensive: false,
-      },
-      {
-        label: 'السيولة وأدوات الدخل الثابت',
-        rangeText: 'بحد أقصى 20% (صناديق نقدية، أدوات دين، وودائع مصرفية)',
-        maxPct: 20,
-        operator: 'lte',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [
-      'الحد الأقصى للشركة الواحدة: 15% من صافي أصول الصندوق.',
-      'الحد الأقصى لصندوق آخر أو أطراف مرتبطة: 20% من صافي الأصول.',
-    ],
-  },
-  'sanabel-islamic-fund': {
-    allocations: [
-      {
-        label: 'الأسهم وحقوق الاكتتاب المتوافقة شرعاً',
-        rangeText: 'بحد أدنى 40% وبحد أقصى 95% من صافي أصول الصندوق',
-        minPct: 40,
-        maxPct: 95,
-        operator: 'range',
-        isDefensive: false,
-      },
-      {
-        label: 'الأوعية الادخارية والصكوك الإسلامية',
-        rangeText: 'بحد أقصى 50% (أوعية منخفضة المخاطر بالبنوك الإسلامية)',
-        maxPct: 50,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'أدوات السيولة قصيرة الأجل',
-        rangeText: 'بحد أدنى 5% وبحد أقصى 50% (أدوات يسهل تحويلها لنقدية)',
-        minPct: 5,
-        maxPct: 50,
-        operator: 'range',
-        isDefensive: true,
-      },
-    ],
-    otherBullets: [
-      'الحد الأقصى للسهم الواحد: 15% من صافي أصول الصندوق.',
-      'الحد الأقصى للمجموعة المالية الواحدة: 20% من صافي الأصول.',
-      'صناديق استثمار إسلامية أخرى: بحد أقصى 20% (وبما لا يجاوز 5% من وثائق الصندوق المستثمر فيه).',
-    ],
-  },
-  'sahmy-fund-ni-capital': {
-    allocations: [
-      {
-        label: 'الأسهم المقيدة',
-        rangeText: 'يستثمر الصندوق حتى 95% في الأسهم المقيدة بالبورصة المصرية مع مرونة الخفض حتى 40% عند تقلبات السوق',
-        minPct: 40,
-        maxPct: 95,
-        operator: 'range',
-        isDefensive: false,
-      },
-      {
-        label: 'أذون وسندات الخزانة والودائع البنكية',
-        rangeText: 'بحد أقصى 60% في أذون وسندات الخزانة أو الودائع المصرفية وشهادات الادخار لدى البنوك',
-        maxPct: 60,
-        operator: 'lte',
-        isDefensive: true,
-      },
-      {
-        label: 'سندات الشركات وصكوك التوريق',
-        rangeText: 'بحد أقصى 30% في سندات الشركات وصكوك التوريق القابلة للتداول',
-        maxPct: 30,
-        operator: 'lte',
-        isDefensive: true,
-        note: 'ألا يتجاوز الاستثمار في أي إصدار واحد 20% من قيمة الإصدار',
-      },
-    ],
-    otherBullets: ['الحد الأقصى للاستثمار في أي إصدار واحد من سندات الشركات وصكوك التوريق: 20% من قيمة الإصدار.'],
-  },
-};
-
 export function parseFundDescription(raw?: string | null, slug?: string | null): ParsedFundDescription {
   const curated = slug ? CURATED_FUND_POLICIES[slug.toLowerCase()] : undefined;
   if (!raw || !raw.trim()) {
     if (curated) {
       return {
         introParagraphs: curated.introParagraphs ?? [],
-        allocations: curated.allocations.map((a, i) => ({
+        allocations: (curated.allocations ?? []).map((a, i) => ({
           ...a,
           color: ALLOCATION_COLORS[i % ALLOCATION_COLORS.length],
         })),
-        otherBullets: curated.otherBullets,
+        otherBullets: curated.otherBullets ?? [],
+        prospectusUrl: curated.prospectusUrl,
+        additionalProspectusUrls: curated.additionalProspectusUrls,
       };
     }
     return { introParagraphs: [], allocations: [], otherBullets: [] };
@@ -543,13 +278,18 @@ export function parseFundDescription(raw?: string | null, slug?: string | null):
   }
 
   if (curated) {
+    const hasCuratedAllocs = Array.isArray(curated.allocations) && curated.allocations.length > 0;
     return {
       introParagraphs: curated.introParagraphs ?? introParagraphs,
-      allocations: curated.allocations.map((a, i) => ({
-        ...a,
-        color: ALLOCATION_COLORS[i % ALLOCATION_COLORS.length],
-      })),
-      otherBullets: curated.otherBullets,
+      allocations: hasCuratedAllocs
+        ? curated.allocations!.map((a, i) => ({
+            ...a,
+            color: ALLOCATION_COLORS[i % ALLOCATION_COLORS.length],
+          }))
+        : allocations,
+      otherBullets: curated.otherBullets ?? otherBullets,
+      prospectusUrl: curated.prospectusUrl,
+      additionalProspectusUrls: curated.additionalProspectusUrls,
     };
   }
 
@@ -861,7 +601,8 @@ function tokenizeSignificant(norm: string, isAr: boolean): string[] {
     .filter((t) => t.length >= 2 && !stop.has(t));
 }
 
-export function matchStartaFund(
+/** Reference O(N) implementation: kept as the oracle that the indexed matcher is tested against. */
+export function matchStartaFundLinear(
   fund: { slug?: string; nameAr?: string; displayName?: string; nameEn?: string },
   list: StartaFundSnapshot[]
 ): StartaFundSnapshot | null {
@@ -917,4 +658,157 @@ export function matchStartaFund(
   }
 
   return best?.item ?? null;
+}
+
+type StartaMatchTarget = { slug?: string; nameAr?: string; displayName?: string; nameEn?: string };
+
+export interface StartaMatcher {
+  match(fund: StartaMatchTarget): StartaFundSnapshot | null;
+}
+
+/**
+ * Builds a one-time index over the Starta snapshots so a lookup never re-normalizes every snapshot.
+ * Semantics are identical to matchStartaFundLinear (enforced by tests):
+ *  1) first snapshot, in list order, whose slug equals the target or ends with `-<target>`;
+ *  2) first snapshot whose normalized Arabic or English name equals the target's;
+ *  3) best Jaccard token overlap (>= 0.5 and >= 2 shared tokens); strict `>` keeps the earliest on ties.
+ */
+export function createStartaMatcher(list: StartaFundSnapshot[]): StartaMatcher {
+  if (!list || list.length === 0) return { match: () => null };
+
+  const slugFirst = new Map<string, number>();
+  const suffixFirst = new Map<string, number>();
+  const arFirst = new Map<string, number>();
+  const enFirst = new Map<string, number>();
+  const arTokens: Array<Set<string>> = [];
+  const enTokens: Array<Set<string>> = [];
+  const setFirst = (m: Map<string, number>, key: string, index: number) => {
+    if (!m.has(key)) m.set(key, index);
+  };
+
+  list.forEach((s, i) => {
+    const slug = s.slug.toLowerCase();
+    setFirst(slugFirst, slug, i);
+    for (let p = slug.indexOf('-'); p !== -1; p = slug.indexOf('-', p + 1)) {
+      setFirst(suffixFirst, slug.slice(p + 1), i);
+    }
+    const ar = [normalizeAr(s.nameAr), normalizeAr(s.altNameAr)].filter(Boolean);
+    for (const t of ar) setFirst(arFirst, t, i);
+    const en = normalizeEn(s.nameEn);
+    if (en) setFirst(enFirst, en, i);
+    arTokens.push(new Set(ar.flatMap((t) => tokenizeSignificant(t, true))));
+    enTokens.push(new Set(tokenizeSignificant(en, false)));
+  });
+
+  const minDefined = (...values: Array<number | undefined>): number | undefined => {
+    let min: number | undefined;
+    for (const v of values) if (v !== undefined && (min === undefined || v < min)) min = v;
+    return min;
+  };
+
+  const jaccardPass = (
+    target: Set<string>,
+    candidates: Array<Set<string>>,
+    index: number,
+    best: { index: number; score: number } | null
+  ) => {
+    const cand = candidates[index];
+    if (target.size >= 2 && cand.size >= 2) {
+      let inter = 0;
+      for (const t of target) if (cand.has(t)) inter++;
+      const union = target.size + cand.size - inter;
+      const jaccard = union > 0 ? inter / union : 0;
+      if (inter >= 2 && jaccard >= 0.5 && (!best || jaccard > best.score)) {
+        return { index, score: jaccard };
+      }
+    }
+    return best;
+  };
+
+  return {
+    match(fund) {
+      const targetSlug = (fund.slug || '').trim().toLowerCase();
+      if (targetSlug) {
+        const i = minDefined(slugFirst.get(targetSlug), suffixFirst.get(targetSlug));
+        if (i !== undefined) return list[i];
+      }
+
+      const targetArNames = [normalizeAr(fund.displayName), normalizeAr(fund.nameAr)].filter(Boolean);
+      const targetEn = normalizeEn(fund.nameEn);
+
+      const nameHit = minDefined(
+        ...targetArNames.map((t) => arFirst.get(t)),
+        targetEn ? enFirst.get(targetEn) : undefined
+      );
+      if (nameHit !== undefined) return list[nameHit];
+
+      const targetArTokens = new Set(targetArNames.flatMap((t) => tokenizeSignificant(t, true)));
+      const targetEnTokens = new Set(tokenizeSignificant(targetEn, false));
+      if (targetArTokens.size < 2 && targetEnTokens.size < 2) return null;
+
+      let best: { index: number; score: number } | null = null;
+      for (let i = 0; i < list.length; i++) {
+        best = jaccardPass(targetArTokens, arTokens, i, best);
+        best = jaccardPass(targetEnTokens, enTokens, i, best);
+      }
+      return best ? list[best.index] : null;
+    },
+  };
+}
+
+const startaMatcherCache = new WeakMap<StartaFundSnapshot[], StartaMatcher>();
+
+/**
+ * Public matcher. Builds the index once per list instance and reuses it, so every existing caller
+ * becomes O(1) per lookup. The list must not be mutated in place after the first call.
+ */
+export function matchStartaFund(
+  fund: StartaMatchTarget,
+  list: StartaFundSnapshot[]
+): StartaFundSnapshot | null {
+  if (!list || list.length === 0) return null;
+  let matcher = startaMatcherCache.get(list);
+  if (!matcher) {
+    matcher = createStartaMatcher(list);
+    startaMatcherCache.set(list, matcher);
+  }
+  return matcher.match(fund);
+}
+
+/** Infer basic classification metadata for Starta-only funds not yet in the backend API. */
+export function inferStartaFundMeta(s: StartaFundSnapshot): { isIslamic: boolean; typeNameAr: string } {
+  const hay = `${s.nameAr || ''} ${s.altNameAr || ''} ${s.nameEn || ''}`;
+  const isIslamic = /شريعة|شرعي|إسلام|اسلام|تكافل|البركة|فيصل|مصرف\s*أبوظبي|sharia|islamic|takaful/i.test(hay);
+  if (/نقدي|سيولة|money\s*market|cash|youmy|yawmy|yomaty|raseedy|naharda|mazaya/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق نقدي' };
+  }
+  if (/ذهب|فضة|معادن|gold|silver|precious\s*metal|sabayek|fadda/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق معادن نفيسة' };
+  }
+  if (/دخل\s*ثابت|استحقاق|سندات|ادخار|فاليو|حالا|معاشي|fixed\s*income|maturity|valu|halan|maashy|cobonat/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق دخل ثابت' };
+  }
+  if (/متوازن|balanced|tawazon|sanady/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق متوازن' };
+  }
+  if (/خيري|الرياضة|charitable|sports|ataa/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق خيري' };
+  }
+  if (/أسهم|فرص|مؤشر|equity|egx|opportunit/i.test(hay)) {
+    return { isIslamic, typeNameAr: 'صندوق أسهم' };
+  }
+  return { isIslamic, typeNameAr: 'صندوق استثماري' };
+}
+
+/** Return Starta fund snapshots that do not match any fund in the primary API list. */
+export function getUnmatchedStartaFunds<
+  T extends { slug?: string; nameAr?: string; displayName?: string; nameEn?: string },
+>(apiFunds: T[], startaFunds: StartaFundSnapshot[]): StartaFundSnapshot[] {
+  if (!startaFunds || startaFunds.length === 0) return [];
+  const matched = new Set<string>();
+  for (const f of apiFunds) {
+    const m = matchStartaFund(f, startaFunds);
+    if (m) matched.add(m.slug);
+  }
+  return startaFunds.filter((s) => !matched.has(s.slug));
 }

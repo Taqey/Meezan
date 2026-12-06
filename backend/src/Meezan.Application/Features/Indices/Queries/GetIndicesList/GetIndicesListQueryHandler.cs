@@ -17,13 +17,16 @@ public class GetIndicesListQueryHandler : IRequestHandler<GetIndicesListQuery, R
     public async Task<Result<List<IndexSummaryDto>>> Handle(GetIndicesListQuery request, CancellationToken cancellationToken)
     {
         var summaries = await _indexRepo.GetAllSummariesAsync(cancellationToken);
-        return summaries.Select(s => new IndexSummaryDto(
-            s.Code,
-            s.NameAr,
-            s.NameEn,
-            s.Description,
-            s.ConstituentsCount,
-            s.LastUpdated
-        )).ToList();
+        return summaries
+            .Where(s => !string.Equals(s.Code, "Sectoral-Indices", StringComparison.OrdinalIgnoreCase))
+            .Select(s => new IndexSummaryDto(
+                s.Code,
+                s.NameAr,
+                s.NameEn,
+                s.Description,
+                s.ConstituentsCount,
+                s.LastUpdated
+            ))
+            .ToList();
     }
 }

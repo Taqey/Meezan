@@ -47,12 +47,29 @@ public sealed class IndexConstituentReadQuery : IIndexConstituentReadQuery
 
         var (fresh, opinions) = await LoadFreshAsync(pageIds, ct);
 
+        var missingChangeIds = pageIds
+            .Where(id => !fresh.TryGetValue(id, out var fr) || fr.ChangePct == null)
+            .ToList();
+        var fallbackChangeByStockId = new Dictionary<int, decimal>();
+        if (missingChangeIds.Count > 0)
+        {
+            var latestSnaps = await _db.StockDailySnapshots
+                .AsNoTracking()
+                .Where(s => missingChangeIds.Contains(s.StockId) && s.ChangePct != null)
+                .OrderByDescending(s => s.TradingDate)
+                .Select(s => new { s.StockId, ChangePct = s.ChangePct!.Value })
+                .ToListAsync(ct);
+            foreach (var snap in latestSnaps)
+                fallbackChangeByStockId.TryAdd(snap.StockId, snap.ChangePct);
+        }
+
         var items = new List<ConstituentProjection>(pageIds.Count);
         foreach (var id in pageIds)
         {
             if (!byId.TryGetValue(id, out var st)) continue;
             fresh.TryGetValue(id, out var fr);
             opinions.TryGetValue(id, out var ops);
+            var effChangePct = fr?.ChangePct ?? (fallbackChangeByStockId.TryGetValue(id, out var fbChg) ? fbChg : null);
             items.Add(new ConstituentProjection(
                 st.Ticker,
                 st.NameAr,
@@ -61,7 +78,7 @@ public sealed class IndexConstituentReadQuery : IIndexConstituentReadQuery
                 fr?.ShariahStatus,
                 ops ?? new List<ShariahSourceOpinionDto>(),
                 fr?.ClosingPrice,
-                fr?.ChangePct,
+                effChangePct,
                 fr?.FairValue,
                 fr?.PriceComparison,
                 fr?.FairValueDiffPct,

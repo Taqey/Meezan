@@ -23,6 +23,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
+import { StyledSelect } from '@/components/MarketControls';
 import {
   computeFinancialPlan,
   computeFinancingComparison,
@@ -710,16 +711,17 @@ export default function AssistantPage() {
                   <form onSubmit={addHolding} className="flex flex-col gap-3">
                     <div>
                       <label className="block text-[12.5px] font-bold mb-1">الفئة</label>
-                      <select
+                      <StyledSelect
+                        ariaLabel="اختيار الفئة"
                         value={newAssetBucket}
-                        onChange={(e) => setNewAssetBucket(e.target.value as BucketKey)}
-                        className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[14px]"
-                      >
-                        <option value="core">صناديق أسهم رئيسية</option>
-                        <option value="fi">صناديق نقدية وعائد ثابت / شهادات</option>
-                        <option value="gold">ذهب وتحوط تضخم</option>
-                        <option value="sat">نمو وقطاعات مختارة</option>
-                      </select>
+                        onChange={setNewAssetBucket}
+                        options={[
+                          { value: 'core', label: 'صناديق أسهم رئيسية' },
+                          { value: 'fi', label: 'صناديق نقدية وعائد ثابت / شهادات' },
+                          { value: 'gold', label: 'ذهب وتحوط تضخم' },
+                          { value: 'sat', label: 'نمو وقطاعات مختارة' },
+                        ]}
+                      />
                     </div>
                     <div>
                       <label className="block text-[12.5px] font-bold mb-1">اسم الأصل</label>

@@ -103,16 +103,7 @@ public class FundSyncBackgroundService : BackgroundService
     /// "Africa/Cairo" on Linux/Windows-with-IANA, "Egypt Standard Time" on Windows
     /// without ICU. Resolving explicitly avoids a hard crash at schedule time.
     /// </summary>
-    public static TimeZoneInfo ResolveCairoTimeZone()
-    {
-        foreach (var id in new[] { "Africa/Cairo", "Egypt Standard Time" })
-        {
-            try { return TimeZoneInfo.FindSystemTimeZoneById(id); }
-            catch (TimeZoneNotFoundException) { }
-            catch (InvalidTimeZoneException) { }
-        }
-        return TimeZoneInfo.Utc;
-    }
+    public static TimeZoneInfo ResolveCairoTimeZone() => CairoTimeHelper.TimeZone;
 
     public override async Task StopAsync(CancellationToken cancellationToken)
     {
