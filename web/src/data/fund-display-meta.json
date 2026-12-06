@@ -1,0 +1,2009 @@
+{
+  "funds": {
+    "pharos-fund-1": {
+      "shortName": "صندوق فاروس الأول",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "pharos",
+      "logoPath": "/logos/managers/pharos.png"
+    },
+    "mubasher-equity-fund": {
+      "shortName": "صندوق مباشر للأسهم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    },
+    "sahmy-70-fund-ni-capital": {
+      "shortName": "صندوق سهمي 70",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "beltone-wafra": {
+      "shortName": "صندوق بلتون وفرة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "misr-shariah-equity-fund": {
+      "shortName": "صندوق مصر شريعة إكويتي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "beltone-meya-100": {
+      "shortName": "صندوق بلتون مية مية",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "al-raeed-fund-Pioneers": {
+      "shortName": "صندوق الرائد",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "aem",
+      "logoPath": "/logos/managers/aem.png"
+    },
+    "kenz-egx33-shariah-fund": {
+      "shortName": "صندوق كنز شريعة",
+      "bankIds": [
+        "kenz"
+      ],
+      "bankLabel": "صناديق كنز (Kenz)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/kenz.png"
+    },
+    "ci-financial-fintech-sectoral-fund-cff": {
+      "shortName": "صندوق CI مال ومدفوعات رقمية",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "alpha-shariaa-fund-kfh-bank": {
+      "shortName": "صندوق بنك بيت التمويل الكويتي ألفا",
+      "bankIds": [
+        "kfh"
+      ],
+      "bankLabel": "بنك بيت التمويل الكويتي",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/kfh.png"
+    },
+    "ci-real-estate-fund-cre": {
+      "shortName": "صندوق CI عقارات وبناء",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "beltone-real-estate-fund": {
+      "shortName": "صندوق بلتون العقاري",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "sanabel-islamic-fund": {
+      "shortName": "صندوق مصرف أبوظبي الإسلامي سنابل الإسلامي",
+      "bankIds": [
+        "adib",
+        "saib"
+      ],
+      "bankLabel": "مصرف أبوظبي الإسلامي (ADIB) + بنك الشركة المصرفية العربية (SAIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/adib+saib.png"
+    },
+    "helal-fund-bank-nxt": {
+      "shortName": "صندوق بنك نكست هلال",
+      "bankIds": [
+        "nxt"
+      ],
+      "bankLabel": "بنك نكست (Bank NXT)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/nxt.png"
+    },
+    "azimut-opportunities-shariah-az": {
+      "shortName": "صندوق أزيموت فرص الشريعة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "aman-fund-faisal-cib": {
+      "shortName": "صندوق أمان بنك فيصل و CIB",
+      "bankIds": [
+        "faisal",
+        "cib"
+      ],
+      "bankLabel": "بنك فيصل الإسلامي + البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/faisal+cib.png"
+    },
+    "sahmy-fund-ni-capital": {
+      "shortName": "صندوق سهمي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "misr-fourth-fund-elhessn": {
+      "shortName": "صندوق بنك مصر الرابع",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "al-hayah-nbk-islamic-fund": {
+      "shortName": "صندوق بنك الكويت الوطني الحياة",
+      "bankIds": [
+        "nbk"
+      ],
+      "bankLabel": "بنك الكويت الوطني (NBK)",
+      "managerKey": "nbk",
+      "logoPath": "/logos/banks/nbk.png"
+    },
+    "albaraka-bank-islamic-fund": {
+      "shortName": "صندوق وثيقة البركة",
+      "bankIds": [
+        "albaraka"
+      ],
+      "bankLabel": "بنك البركة مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/albaraka.png"
+    },
+    "alkhabeer-fund": {
+      "shortName": "صندوق البنك المصري لتنمية الصادرات الخبير",
+      "bankIds": [
+        "ebank"
+      ],
+      "bankLabel": "البنك المصري لتنمية الصادرات (EBank)",
+      "managerKey": "azimut",
+      "logoPath": "/logos/banks/ebank.png"
+    },
+    "beltone-industrial-fund": {
+      "shortName": "صندوق بلتون الصناعي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "banque-misr-third-fund": {
+      "shortName": "صندوق بنك مصر الثالث",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "banque-misr-second-fund": {
+      "shortName": "صندوق بنك مصر الثاني",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "bashayer-islamic-fund": {
+      "shortName": "صندوق البنك الأهلي وبنك البركة السادس بشائر",
+      "bankIds": [
+        "nbe",
+        "albaraka"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE) + بنك البركة مصر",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe+albaraka.png"
+    },
+    "namaa-equity-fund-nbk": {
+      "shortName": "صندوق بنك الكويت الوطني نماء",
+      "bankIds": [
+        "nbk"
+      ],
+      "bankLabel": "بنك الكويت الوطني (NBK)",
+      "managerKey": "nbk",
+      "logoPath": "/logos/banks/nbk.png"
+    },
+    "misr-equity-fund": {
+      "shortName": "صندوق CI30",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "istithmar-fund-cib": {
+      "shortName": "صندوق استثمار CIB",
+      "bankIds": [
+        "cib"
+      ],
+      "bankLabel": "البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/cib.png"
+    },
+    "nbe-fund-3-equity": {
+      "shortName": "صندوق البنك الأهلي الثالث",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "naeem-misr-sharia-fund": {
+      "shortName": "صندوق نعيم مصر للأسهم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "naeem",
+      "logoPath": "/logos/managers/naeem.png"
+    },
+    "beltone-financial-fund": {
+      "shortName": "صندوق بلتون المالي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "saib-fund-2": {
+      "shortName": "صندوق بنك SAIB الثاني",
+      "bankIds": [
+        "saib"
+      ],
+      "bankLabel": "بنك الشركة المصرفية العربية (SAIB)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/saib.png"
+    },
+    "banque-misr-first-fund": {
+      "shortName": "صندوق بنك مصر الأول",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "nbe-fund-5": {
+      "shortName": "صندوق البنك الأهلي الخامس",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "nbe-second-mutual-fund-2": {
+      "shortName": "صندوق البنك الأهلي الثاني",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "national-bank-balanced-fund": {
+      "shortName": "صندوق البنك الأهلي الأول المتوازن",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "momentum-cairo-capital-fund": {
+      "shortName": "صندوق مومنتم كايرو كابيتال التراكمي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "cfh",
+      "logoPath": "/logos/managers/cfh.png"
+    },
+    "nbe-alhly-hayah-balanced-fund": {
+      "shortName": "صندوق البنك الأهلي حياة المتوازن",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "sanadi-fund-bank-nxt": {
+      "shortName": "صندوق بنك نكست سندي",
+      "bankIds": [
+        "nxt"
+      ],
+      "bankLabel": "بنك نكست (Bank NXT)",
+      "managerKey": "azimut",
+      "logoPath": "/logos/banks/nxt.png"
+    },
+    "faisal-islamic-bank-egypt-fund": {
+      "shortName": "صندوق استثمار بنك فيصل الإسلامي",
+      "bankIds": [
+        "faisal"
+      ],
+      "bankLabel": "بنك فيصل الإسلامي",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/faisal.png"
+    },
+    "azimut-equity-opportunities-fund": {
+      "shortName": "صندوق أزيموت فرص",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "ci-telecom-it-sectoral-fund": {
+      "shortName": "صندوق CI تكنولوجيا و اتصالات",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "takamol-balanced-fund-cib": {
+      "shortName": "صندوق تكامل CIB",
+      "bankIds": [
+        "cib"
+      ],
+      "bankLabel": "البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/cib.png"
+    },
+    "konooz-fund-ebank": {
+      "shortName": "صندوق البنك المصري لتنمية الصادرات كنوز",
+      "bankIds": [
+        "ebank"
+      ],
+      "bankLabel": "البنك المصري لتنمية الصادرات (EBank)",
+      "managerKey": "prime",
+      "logoPath": "/logos/banks/ebank.png"
+    },
+    "menthum-grow-fund": {
+      "shortName": "صندوق منثم Grow Fund",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "al-baraka-bank-shariah-balanced-fund": {
+      "shortName": "صندوق بنك البركة المتوازن",
+      "bankIds": [
+        "albaraka"
+      ],
+      "bankLabel": "بنك البركة مصر",
+      "managerKey": "naeem",
+      "logoPath": "/logos/banks/albaraka.png"
+    },
+    "al-thiqa-balanced-fund-cae": {
+      "shortName": "صندوق استثمار بنك كريدي أجريكول الرابع الثقة المتوازن",
+      "bankIds": [
+        "ca"
+      ],
+      "bankLabel": "بنك كريدي أجريكول مصر",
+      "managerKey": "hc",
+      "logoPath": "/logos/banks/ca.png"
+    },
+    "credit-agricole-first-mutual-fund": {
+      "shortName": "صندوق بنك كريدي أجريكول الأول",
+      "bankIds": [
+        "ca"
+      ],
+      "bankLabel": "بنك كريدي أجريكول مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/ca.png"
+    },
+    "ruya-equity-fund": {
+      "shortName": "صندوق رؤية للأسهم المتداولة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "sigma",
+      "logoPath": "/logos/managers/sigma.png"
+    },
+    "beltone-consumer-fund": {
+      "shortName": "صندوق بلتون الاستهلاكي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "nbk-al-mizan-balanced-fund": {
+      "shortName": "صندوق بنك الكويت الوطني الميزان",
+      "bankIds": [
+        "nbk"
+      ],
+      "bankLabel": "بنك الكويت الوطني (NBK)",
+      "managerKey": "nbk",
+      "logoPath": "/logos/banks/nbk.png"
+    },
+    "agricultural-bank-fund-1": {
+      "shortName": "صندوق البنك الزراعي المصري الأول للبنك الزراعي المصري",
+      "bankIds": [
+        "abe"
+      ],
+      "bankLabel": "البنك الزراعي المصري",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/abe.png"
+    },
+    "misr-al-mostakbal-fund": {
+      "shortName": "صندوق مصر المستقبل",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "hc",
+      "logoPath": "/logos/managers/hc.png"
+    },
+    "bdc-first-fund": {
+      "shortName": "صندوق بنك القاهرة الأول",
+      "bankIds": [
+        "bdc"
+      ],
+      "bankLabel": "بنك القاهرة",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/bdc.png"
+    },
+    "hemaya-fund-cib": {
+      "shortName": "صندوق CIB حماية",
+      "bankIds": [
+        "cib"
+      ],
+      "bankLabel": "البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/cib.png"
+    },
+    "bank-alexandria-mutual-fund-1": {
+      "shortName": "صندوق بنك الإسكندرية الأول",
+      "bankIds": [
+        "alexbank"
+      ],
+      "bankLabel": "بنك الإسكندرية",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/alexbank.png"
+    },
+    "etmnan-fund-fab-misr": {
+      "shortName": "صندوق بنك أبوظبي الأول اطمئنان",
+      "bankIds": [
+        "fabmisr"
+      ],
+      "bankLabel": "بنك أبوظبي الأول مصر (FABMISR)",
+      "managerKey": "hc",
+      "logoPath": "/logos/banks/fabmisr.png"
+    },
+    "iskan-money-market-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي اسكان للتأمين النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "ci-consumer-sectorial-fund": {
+      "shortName": "صندوق CI استهلاكي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "ci-asset-management-fixed-income-fund": {
+      "shortName": "صندوق CI كل شهر",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "ezdehar-sharia-compliant-balanced-fund-fab": {
+      "shortName": "صندوق مصرف أبوظبي الإسلامي ازدهار المتوازن",
+      "bankIds": [
+        "adib"
+      ],
+      "bankLabel": "مصرف أبوظبي الإسلامي (ADIB)",
+      "managerKey": "acumen",
+      "logoPath": "/logos/banks/adib.png"
+    },
+    "allianz-money-market-fund": {
+      "shortName": "صندوق شركة أليانز لتأمينات الحياة النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "tadawol-fund": {
+      "shortName": "صندوق بنك QNB تداول",
+      "bankIds": [
+        "qnb"
+      ],
+      "bankLabel": "بنك QNB الأهلي",
+      "managerKey": "hc",
+      "logoPath": "/logos/banks/qnb.png"
+    },
+    "elthabet-fund-banque-du-caire": {
+      "shortName": "صندوق بنك القاهرة الثابت",
+      "bankIds": [
+        "bdc"
+      ],
+      "bankLabel": "بنك القاهرة",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/bdc.png"
+    },
+    "bareeq-fixed-income-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي بريق للدخل الثابت",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "wethaq-money-market-fund": {
+      "shortName": "صندوق وثاق النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/managers/al-ahly.png"
+    },
+    "alajial-fund-suez-canal-bank": {
+      "shortName": "صندوق بنك قناة السويس الأجيال",
+      "bankIds": [
+        "scb"
+      ],
+      "bankLabel": "بنك قناة السويس",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/scb.png"
+    },
+    "al-hasad-daily-fund": {
+      "shortName": "صندوق البنك الزراعي المصري الحصاد اليومي",
+      "bankIds": [
+        "abe"
+      ],
+      "bankLabel": "البنك الزراعي المصري",
+      "managerKey": "hc",
+      "logoPath": "/logos/banks/abe.png"
+    },
+    "horas-money-market-fund": {
+      "shortName": "صندوق حورس النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/managers/al-ahly.png"
+    },
+    "suez-canal-bank-money-market-fund": {
+      "shortName": "صندوق بنك قناة السويس النقدي",
+      "bankIds": [
+        "scb"
+      ],
+      "bankLabel": "بنك قناة السويس",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/scb.png"
+    },
+    "zaldi-star-fund": {
+      "shortName": "صندوق زالدي ستار النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "zaldi",
+      "logoPath": "/logos/managers/zaldi.png"
+    },
+    "15-30-fixed-income-fund": {
+      "shortName": "صندوق 15/30 للدخل الثابت",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "makaseb-fund-gig-shariah": {
+      "shortName": "صندوق مكاسب النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "credit-agricole-money-market-fund": {
+      "shortName": "صندوق بنك كريدي أجريكول الثالث النقدي",
+      "bankIds": [
+        "ca"
+      ],
+      "bankLabel": "بنك كريدي أجريكول مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/ca.png"
+    },
+    "juman-money-market-fund-aaib": {
+      "shortName": "صندوق البنك العربي الإفريقي جمان النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "rakhaa-money-market-fund": {
+      "shortName": "صندوق المصرف المتحد رخاء النقدي",
+      "bankIds": [
+        "ub"
+      ],
+      "bankLabel": "المصرف المتحد",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/ub.png"
+    },
+    "themar-fund-qnb": {
+      "shortName": "صندوق بنك QNB ثمار",
+      "bankIds": [
+        "qnb"
+      ],
+      "bankLabel": "بنك QNB الأهلي",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/qnb.png"
+    },
+    "siula-fund-ni-capital": {
+      "shortName": "صندوق سيولة النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "yomaty-fund-arab-bank": {
+      "shortName": "صندوق البنك العربي يوماتي النقدي",
+      "bankIds": [
+        "arab-bank"
+      ],
+      "bankLabel": "البنك العربي",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/arab-bank.png"
+    },
+    "banque-du-caire-second-fund": {
+      "shortName": "صندوق بنك القاهرة الثاني",
+      "bankIds": [
+        "bdc"
+      ],
+      "bankLabel": "بنك القاهرة",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/bdc.png"
+    },
+    "bank-nxt-money-market-fund": {
+      "shortName": "صندوق بنك نكست النقدي",
+      "bankIds": [
+        "nxt"
+      ],
+      "bankLabel": "بنك نكست (Bank NXT)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/nxt.png"
+    },
+    "istsmar-w-aman-fixed-income-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي و أمان للدخل الثابت",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "mid-bank-second-fund-money-market": {
+      "shortName": "صندوق ميد بنك الثاني النقدي",
+      "bankIds": [
+        "midbank"
+      ],
+      "bankLabel": "ميد بنك (MIDBANK)",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/midbank.png"
+    },
+    "tharwa-money-market-fund": {
+      "shortName": "صندوق بيت التمويل الكويتي ثروة النقدي",
+      "bankIds": [
+        "kfh"
+      ],
+      "bankLabel": "بنك بيت التمويل الكويتي",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/kfh.png"
+    },
+    "diamond-money-market-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي دياموند النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "el-fanar-money-market-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي الفنار النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "mazaya-money-market-fund": {
+      "shortName": "صندوق بنك ABC مزايا النقدي",
+      "bankIds": [
+        "abc"
+      ],
+      "bankLabel": "بنك المؤسسة العربية المصرفية (Bank ABC)",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/abc.png"
+    },
+    "stream-fixed-income-fund": {
+      "shortName": "صندوق ستريم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "cfh",
+      "logoPath": "/logos/managers/cfh.png"
+    },
+    "al-barakat-fund": {
+      "shortName": "صندوق البركات بنك البركة",
+      "bankIds": [
+        "albaraka"
+      ],
+      "bankLabel": "بنك البركة مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/albaraka.png"
+    },
+    "osoul-money-market-fund": {
+      "shortName": "صندوق CIB أصول",
+      "bankIds": [
+        "cib"
+      ],
+      "bankLabel": "البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/cib.png"
+    },
+    "altameer-fund": {
+      "shortName": "صندوق بنك التعمير والإسكان التعمير",
+      "bankIds": [
+        "hdb"
+      ],
+      "bankLabel": "بنك التعمير والإسكان",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/hdb.png"
+    },
+    "mawared-fund": {
+      "shortName": "صندوق بنك التعمير والإسكان موارد",
+      "bankIds": [
+        "hdb"
+      ],
+      "bankLabel": "بنك التعمير والإسكان",
+      "managerKey": "bfi",
+      "logoPath": "/logos/banks/hdb.png"
+    },
+    "mazid-fund-emirates-nbd": {
+      "shortName": "صندوق مزيد النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "ishraq-money-market-fund": {
+      "shortName": "صندوق بنك الكويت الوطني إشراق",
+      "bankIds": [
+        "nbk"
+      ],
+      "bankLabel": "بنك الكويت الوطني (NBK)",
+      "managerKey": "nbk",
+      "logoPath": "/logos/banks/nbk.png"
+    },
+    "fawry-money-market-fund": {
+      "shortName": "صندوق فوري يومي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "misr-takaful-fund-mtf": {
+      "shortName": "صندوق البنك العربي الإفريقي مصر للتأمين التكافلي النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "sarwaty-money-market-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي ثروتي الانمائي النقدي",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "pfi-cashi-money-market-fund": {
+      "shortName": "صندوق كاشي PFI النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "bfi",
+      "logoPath": "/logos/managers/bfi.png"
+    },
+    "afaaq-fixed-income-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي افاق",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "el-naharda-adib-shariah-money-market-fund": {
+      "shortName": "صندوق مصرف أبوظبي الإسلامي النهارده النقدي",
+      "bankIds": [
+        "adib"
+      ],
+      "bankLabel": "مصرف أبوظبي الإسلامي (ADIB)",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/adib.png"
+    },
+    "granite-egp-money-market-fund": {
+      "shortName": "صندوق جرانيت للدخل الثابت جنيه",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "granite",
+      "logoPath": "/logos/managers/granite.png"
+    },
+    "gozoor-fixed-income-fund-aaib": {
+      "shortName": "صندوق البنك العربي الإفريقي جذور",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "arope-money-market-fund": {
+      "shortName": "صندوق أروب النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "cfh",
+      "logoPath": "/logos/managers/cfh.png"
+    },
+    "modkharaty-fund": {
+      "shortName": "صندوق بنك أبوظبي الأول مدخراتي النقدي",
+      "bankIds": [
+        "fabmisr"
+      ],
+      "bankLabel": "بنك أبوظبي الأول مصر (FABMISR)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/fabmisr.png"
+    },
+    "banque-misr-day-by-day-fund": {
+      "shortName": "صندوق بنك مصر يوم ب يوم النقدي",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "al-wefak-shariah-compliant-fund": {
+      "shortName": "صندوق بنك القاهرة والبنك الزراعي المصري الوفاق الإسلامي",
+      "bankIds": [
+        "bdc",
+        "abe"
+      ],
+      "bankLabel": "بنك القاهرة + البنك الزراعي المصري",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/bdc+abe.png"
+    },
+    "cash-mubasher-fund": {
+      "shortName": "صندوق مباشر كابيتال",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    },
+    "odin-4-money-market-fund": {
+      "shortName": "صندوق أودن النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "alpha",
+      "logoPath": "/logos/managers/alpha.png"
+    },
+    "tawazon-qnb-fund": {
+      "shortName": "صندوق بنك QNB توازن",
+      "bankIds": [
+        "qnb"
+      ],
+      "bankLabel": "بنك QNB الأهلي",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/qnb.png"
+    },
+    "misr-daily-fund": {
+      "shortName": "صندوق مصر اليومي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "beltone-b-secure-fund": {
+      "shortName": "صندوق بلتون B-Secure",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "azimut-nasser-islamic-money-fund": {
+      "shortName": "صندوق أزيموت ناصر النقدي",
+      "bankIds": [
+        "nasser"
+      ],
+      "bankLabel": "بنك ناصر الاجتماعي",
+      "managerKey": "azimut",
+      "logoPath": "/logos/banks/nasser.png"
+    },
+    "thndr-savings-clouds-az": {
+      "shortName": "صندوق ثاندر توفير",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "bank-of-alexandria-fixed-income-fund": {
+      "shortName": "صندوق بنك الإسكندرية الثالث للاستثمار في أدوات الدين",
+      "bankIds": [
+        "alexbank"
+      ],
+      "bankLabel": "بنك الإسكندرية",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/alexbank.png"
+    },
+    "shield-equity-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي شيلد",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "menthum-money-market-fund": {
+      "shortName": "صندوق منثم النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "tharaa-fund": {
+      "shortName": "صندوق البنك المصري الخليجي ثراء",
+      "bankIds": [
+        "egbank"
+      ],
+      "bankLabel": "البنك المصري الخليجي (EG Bank)",
+      "managerKey": "prime",
+      "logoPath": "/logos/banks/egbank.png"
+    },
+    "nbe-seventh-mutual-fund": {
+      "shortName": "صندوق البنك الأهلي السابع",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "target-first-fixed-income-fund": {
+      "shortName": "صندوق تارجت الأول للدخل الثابت",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "target",
+      "logoPath": "/logos/managers/target.png"
+    },
+    "kenz-foras-equity-fund": {
+      "shortName": "صندوق كنز فرص",
+      "bankIds": [
+        "kenz"
+      ],
+      "bankLabel": "صناديق كنز (Kenz)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/kenz.png"
+    },
+    "prime-nmw-fund": {
+      "shortName": "صندوق برايم نمو للاستثمار في الأسهم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "prime",
+      "logoPath": "/logos/managers/prime.png"
+    },
+    "azimut-fixed-income-fund-edkhar-az": {
+      "shortName": "صندوق أزيموت ادخار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "mid-bank-first-fund": {
+      "shortName": "صندوق ميد بنك الأول",
+      "bankIds": [
+        "midbank"
+      ],
+      "bankLabel": "ميد بنك (MIDBANK)",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/midbank.png"
+    },
+    "odin-equity-fund-trend": {
+      "shortName": "صندوق أودن ترند",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "alpha",
+      "logoPath": "/logos/managers/alpha.png"
+    },
+    "CI-exporters-sectorial-fund": {
+      "shortName": "صندوق CI تصدير",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "thabat-fund-cib": {
+      "shortName": "صندوق CIB ثبات",
+      "bankIds": [
+        "cib"
+      ],
+      "bankLabel": "البنك التجاري الدولي (CIB)",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/cib.png"
+    },
+    "nbe-fund9-elwaed": {
+      "shortName": "صندوق البنك الأهلي التاسع",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "al-ahly-dahab-fund": {
+      "shortName": "صندوق الأهلي دهب",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/managers/al-ahly.png"
+    },
+    "sabayek-fund-beltone-gold": {
+      "shortName": "صندوق بلتون سبائك",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "guard-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي جارد",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "beltone-fixed-income-usd-fund": {
+      "shortName": "صندوق بلتون للدخل الثابت دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "az-gold-fund": {
+      "shortName": "صندوق أزيموت جولد",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "maksab-oz-usd-fund": {
+      "shortName": "صندوق مكسب OZ دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "zaldi",
+      "logoPath": "/logos/managers/zaldi.png"
+    },
+    "alahly-tamayoz-money-market-fund": {
+      "shortName": "صندوق البنك الأهلي تميز",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "nbe-fourth-money-market-fund": {
+      "shortName": "صندوق البنك الأهلي الرابع النقدي",
+      "bankIds": [
+        "nbe"
+      ],
+      "bankLabel": "البنك الأهلي المصري (NBE)",
+      "managerKey": "al-ahly",
+      "logoPath": "/logos/banks/nbe.png"
+    },
+    "maksab-oz-euro-fund": {
+      "shortName": "صندوق مكسب OZ يورو",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "zaldi",
+      "logoPath": "/logos/managers/zaldi.png"
+    },
+    "menthum-usd-fixed-income-fund": {
+      "shortName": "صندوق منثم للدخل الثابت دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "day-by-day-fund-usd": {
+      "shortName": "صندوق بنك مصر النقدي دولار",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "banque-misr-fund-euro": {
+      "shortName": "صندوق بنك مصر النقدي يورو",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "ciam-gold-fund-gold-masr": {
+      "shortName": "صندوق جولد مصر",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "dahab-mubasher-gold-fund": {
+      "shortName": "صندوق مباشر للذهب",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    },
+    "azimut-usd-az-30-Fund": {
+      "shortName": "صندوق أزيموت استحقاق 2030 دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "azimut-az-lv-equity-opportunities-fund": {
+      "shortName": "صندوق AZ-LV",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "beltone-b-alpha-fund": {
+      "shortName": "صندوق بلتون B-Alpha",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "gosour-equity-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي جسور للاستثمار في الأسهم",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "beltone-fadda-silver-fund": {
+      "shortName": "صندوق بلتون فضة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "ci-ipo-fund": {
+      "shortName": "صندوق CI للاكتتابات الأولية",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "thndr-t70-fund": {
+      "shortName": "صندوق ثاندر T70",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "thndr",
+      "logoPath": "/logos/managers/thndr.png"
+    },
+    "hermes-equity-fund-1": {
+      "shortName": "صندوق هيرميس للأسهم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "hermes-fund-usd": {
+      "shortName": "صندوق هيرميس للدخل الثابت الامريكي دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "hermes-gold-fund": {
+      "shortName": "صندوق هيرميس للذهب",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "beltone-b35-fund": {
+      "shortName": "صندوق بلتون B35",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "zaldi-elmasry-fund": {
+      "shortName": "صندوق زالدي المصري",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "zaldi",
+      "logoPath": "/logos/managers/zaldi.png"
+    },
+    "rawajj-money-market-fund": {
+      "shortName": "صندوق رواج النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "aspire",
+      "logoPath": "/logos/managers/aspire.png"
+    },
+    "waffrah-plus-fund-aspire": {
+      "shortName": "صندوق وفرة بلس",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "aspire",
+      "logoPath": "/logos/managers/aspire.png"
+    },
+    "ci-the-quant-fund": {
+      "shortName": "صندوق CI The Quant",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "ci-20-hd-fund": {
+      "shortName": "صندوق CI 20HD",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "bond$-fixed-income-fund": {
+      "shortName": "صندوق البنك العربي الإفريقي بوندز دخل ثابت Bond$ دولار",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "beltone-b70-fund": {
+      "shortName": "صندوق بلتون B70",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "efg-hermes-islamic-equity-fund": {
+      "shortName": "صندوق هيرميس لأسهم الشريعة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "fadda-mubasher-fund": {
+      "shortName": "صندوق مباشر للفضة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    },
+    "kenz-egx70-fund": {
+      "shortName": "صندوق كنز EGX70 EWI",
+      "bankIds": [
+        "kenz"
+      ],
+      "bankLabel": "صناديق كنز (Kenz)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/kenz.png"
+    },
+    "efg-hermes-money-market-fund": {
+      "shortName": "صندوق هيرميس النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "granite-usd-fixed-income-fund": {
+      "shortName": "صندوق جرانيت للدخل الثابت الامريكي دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "granite",
+      "logoPath": "/logos/managers/granite.png"
+    },
+    "mubasher-fixed-income-fund-usd": {
+      "shortName": "صندوق مباشر للدخل الثابت دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    },
+    "kenz-egx35-lv-fund": {
+      "shortName": "صندوق كنز EGX35 LV",
+      "bankIds": [
+        "kenz"
+      ],
+      "bankLabel": "صناديق كنز (Kenz)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/kenz.png"
+    },
+    "manasek-islamic-fund": {
+      "shortName": "صندوق بنك البركة مناسك الإسلامي",
+      "bankIds": [
+        "albaraka"
+      ],
+      "bankLabel": "بنك البركة مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/albaraka.png"
+    },
+    "el-shakmagya-bokra-gold-fund": {
+      "shortName": "صندوق الشكمجية بكرة للاستثمار فى الذهب",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "bokra",
+      "logoPath": "/logos/managers/bokra.png"
+    },
+    "beltone-b-cobonat-fund": {
+      "shortName": "صندوق بلتون B-Cobonat",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "beltone-b-yawmy-fund": {
+      "shortName": "صندوق بلتون يومي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "az-wilzy-fund": {
+      "shortName": "صندوق AZ-Wilzy",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "bullion-precious-metals-fund": {
+      "shortName": "صندوق بوليون للاستثمار في الذهب والفضة",
+      "bankIds": [
+        "aaib"
+      ],
+      "bankLabel": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "managerKey": "aaib",
+      "logoPath": "/logos/banks/aaib.png"
+    },
+    "2738-abc-bank-egypt-fund": {
+      "shortName": "صندوق بنك ABC مصر",
+      "bankIds": [
+        "abc"
+      ],
+      "bankLabel": "بنك المؤسسة العربية المصرفية (Bank ABC)",
+      "managerKey": "cfh",
+      "logoPath": "/logos/banks/abc.png"
+    },
+    "2686-abc-bank-equity-fund-1": {
+      "shortName": "صندوق بنك ABC الأول",
+      "bankIds": [
+        "abc"
+      ],
+      "bankLabel": "بنك المؤسسة العربية المصرفية (Bank ABC)",
+      "managerKey": "azimut",
+      "logoPath": "/logos/banks/abc.png"
+    },
+    "2732-abk-egypt-equity-fund": {
+      "shortName": "صندوق البنك الأهلي الكويتي للأسهم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "sigma",
+      "logoPath": "/logos/managers/sigma.png"
+    },
+    "5844-aman-money-market-fund": {
+      "shortName": "صندوق أمان النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "prime",
+      "logoPath": "/logos/managers/prime.png"
+    },
+    "5750-ataa-charitable-investment-fund": {
+      "shortName": "صندوق عطاء الخيري",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "5547-attijariwafa-bank-money-market-fund-raseedy-el-youm": {
+      "shortName": "صندوق التجاري وفا بنك رصيدي اليوم",
+      "bankIds": [
+        "attijariwafa"
+      ],
+      "bankLabel": "التجاري وفا بنك إيجيبت",
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "5959-azimut-fixed-income-fund-az-valu": {
+      "shortName": "صندوق أزيموت فاليو",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "6211-azimut-fixed-income-fund-halan-az": {
+      "shortName": "صندوق أزيموت حالا",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "6429-azimut-fixed-income-fund-maashy-az": {
+      "shortName": "صندوق أزيموت معاشي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "5809-azimut-target-maturity-fund-target-2027-usd": {
+      "shortName": "صندوق أزيموت استحقاق 2027 دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "6146-azimut-target-maturity-fund-target-2029-usd": {
+      "shortName": "صندوق أزيموت استحقاق 2029 دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "6452-azimut-target-maturity-fund-target-2033-usd": {
+      "shortName": "صندوق أزيموت استحقاق 2033 دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "azimut",
+      "logoPath": "/logos/managers/azimut.png"
+    },
+    "2691-bank-of-alexandria-2-money-market-fund": {
+      "shortName": "صندوق بنك الإسكندرية الثاني النقدي",
+      "bankIds": [
+        "alexbank"
+      ],
+      "bankLabel": "بنك الإسكندرية",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/alexbank.png"
+    },
+    "2678-banque-misr-capital-guaranteed-fund-sandouk-el-umr": {
+      "shortName": "صندوق بنك مصر العمر",
+      "bankIds": [
+        "banque-misr"
+      ],
+      "bankLabel": "بنك مصر",
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/banks/banque-misr.png"
+    },
+    "6435-basata-money-market-fund": {
+      "shortName": "صندوق بساطة النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "6063-charitable-investment-fund-in-support-of-sports-egyptian-sports-fund": {
+      "shortName": "صندوق الرياضة المصري الخيري",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "6378-ciam-fixed-income-fund-misr-al-yomy-usd": {
+      "shortName": "صندوق مصر اليومي دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "6379-ciam-invest-stocks-index-s-p-egx-esg-misr-green-sustainability-fund": {
+      "shortName": "صندوق مصر الأخضر استدامة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "5798-civil-aviation-finance-holding-company-money-market-fund-sarwaty": {
+      "shortName": "صندوق ثروتي الإنمائي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "5808-delta-life-assurance-fund": {
+      "shortName": "صندوق الدلتا لتأمينات الحياة",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "alpha",
+      "logoPath": "/logos/managers/alpha.png"
+    },
+    "4087-egyptian-arab-land-bank-fund-al-masry": {
+      "shortName": "صندوق البنك العقاري المصري العربي",
+      "bankIds": [
+        "aai"
+      ],
+      "bankLabel": "البنك العقاري المصري العربي",
+      "managerKey": "alpha",
+      "logoPath": "/logos/managers/alpha.png"
+    },
+    "2698-egyptian-gulf-bank-mutual-fund": {
+      "shortName": "صندوق البنك المصري الخليجي",
+      "bankIds": [
+        "egbank"
+      ],
+      "bankLabel": "البنك المصري الخليجي (EG Bank)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/egbank.png"
+    },
+    "2737-gig-insurance-egypt-equity-fund": {
+      "shortName": "صندوق جي آي جي للتأمين مصر",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "bfi",
+      "logoPath": "/logos/managers/bfi.png"
+    },
+    "5822-gig-insurance-money-market-fund": {
+      "shortName": "صندوق جي آي جي للتأمين النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "bfi",
+      "logoPath": "/logos/managers/bfi.png"
+    },
+    "2669-hsbc-money-market-fund-kol-youm": {
+      "shortName": "صندوق بنك HSBC كل يوم",
+      "bankIds": [
+        "hsbc"
+      ],
+      "bankLabel": "بنك HSBC مصر",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/managers/efg-hermes.png"
+    },
+    "4877-misr-insurance-fund-hesn-el-aman": {
+      "shortName": "صندوق حصن الأمان",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "beltone",
+      "logoPath": "/logos/managers/beltone.png"
+    },
+    "5762-misr-life-insurance-money-market-fund": {
+      "shortName": "صندوق مصر لتأمينات الحياة النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "6064-national-investment-charity-education-fund": {
+      "shortName": "صندوق القومي الخيري للتعليم",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ni-capital",
+      "logoPath": "/logos/managers/ni-capital.png"
+    },
+    "5765-sarwa-life-insurance-money-market-fund": {
+      "shortName": "صندوق ثروة لتأمينات الحياة النقدي",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "ci-capital",
+      "logoPath": "/logos/managers/ci-capital.png"
+    },
+    "3748-societe-arabe-international-de-banque-mutual-fund-3-al-rabeh": {
+      "shortName": "صندوق بنك SAIB الرابح",
+      "bankIds": [
+        "saib"
+      ],
+      "bankLabel": "بنك الشركة المصرفية العربية (SAIB)",
+      "managerKey": "efg-hermes",
+      "logoPath": "/logos/banks/saib.png"
+    },
+    "4533-societe-arabe-internationale-de-banque-money-market-fund-youmy": {
+      "shortName": "صندوق بنك SAIB يومي",
+      "bankIds": [
+        "saib"
+      ],
+      "bankLabel": "بنك الشركة المصرفية العربية (SAIB)",
+      "managerKey": "beltone",
+      "logoPath": "/logos/banks/saib.png"
+    },
+    "2714-suez-canal-bank-fund-1": {
+      "shortName": "صندوق بنك قناة السويس الأول",
+      "bankIds": [
+        "scb"
+      ],
+      "bankLabel": "بنك قناة السويس",
+      "managerKey": "hc",
+      "logoPath": "/logos/banks/scb.png"
+    },
+    "6488-target-second-fixed-income-fund-usd": {
+      "shortName": "صندوق تارجت الثاني دولار",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "target",
+      "logoPath": "/logos/managers/target.png"
+    },
+    "6038-weladna-charitable-investment-fund": {
+      "shortName": "صندوق ولادنا الخيري",
+      "bankIds": [],
+      "bankLabel": null,
+      "managerKey": "mubasher",
+      "logoPath": "/logos/managers/mubasher.png"
+    }
+  },
+  "banks": [
+    {
+      "id": "aaib",
+      "label": "البنك العربي الإفريقي الدولي / العربي الإفريقي للاستثمارات (AAIB)",
+      "logoPath": "/logos/banks/aaib.png",
+      "count": 15
+    },
+    {
+      "id": "nbe",
+      "label": "البنك الأهلي المصري (NBE)",
+      "logoPath": "/logos/banks/nbe.png",
+      "count": 10
+    },
+    {
+      "id": "banque-misr",
+      "label": "بنك مصر",
+      "logoPath": "/logos/banks/banque-misr.png",
+      "count": 8
+    },
+    {
+      "id": "cib",
+      "label": "البنك التجاري الدولي (CIB)",
+      "logoPath": "/logos/banks/cib.png",
+      "count": 6
+    },
+    {
+      "id": "albaraka",
+      "label": "بنك البركة مصر",
+      "logoPath": "/logos/banks/albaraka.png",
+      "count": 5
+    },
+    {
+      "id": "saib",
+      "label": "بنك الشركة المصرفية العربية (SAIB)",
+      "logoPath": "/logos/banks/saib.png",
+      "count": 4
+    },
+    {
+      "id": "bdc",
+      "label": "بنك القاهرة",
+      "logoPath": "/logos/banks/bdc.png",
+      "count": 4
+    },
+    {
+      "id": "nbk",
+      "label": "بنك الكويت الوطني (NBK)",
+      "logoPath": "/logos/banks/nbk.png",
+      "count": 4
+    },
+    {
+      "id": "kenz",
+      "label": "صناديق كنز (Kenz)",
+      "logoPath": "/logos/banks/kenz.png",
+      "count": 4
+    },
+    {
+      "id": "abe",
+      "label": "البنك الزراعي المصري",
+      "logoPath": "/logos/banks/abe.png",
+      "count": 3
+    },
+    {
+      "id": "alexbank",
+      "label": "بنك الإسكندرية",
+      "logoPath": "/logos/banks/alexbank.png",
+      "count": 3
+    },
+    {
+      "id": "abc",
+      "label": "بنك المؤسسة العربية المصرفية (Bank ABC)",
+      "logoPath": "/logos/banks/abc.png",
+      "count": 3
+    },
+    {
+      "id": "scb",
+      "label": "بنك قناة السويس",
+      "logoPath": "/logos/banks/scb.png",
+      "count": 3
+    },
+    {
+      "id": "ca",
+      "label": "بنك كريدي أجريكول مصر",
+      "logoPath": "/logos/banks/ca.png",
+      "count": 3
+    },
+    {
+      "id": "nxt",
+      "label": "بنك نكست (Bank NXT)",
+      "logoPath": "/logos/banks/nxt.png",
+      "count": 3
+    },
+    {
+      "id": "qnb",
+      "label": "بنك QNB الأهلي",
+      "logoPath": "/logos/banks/qnb.png",
+      "count": 3
+    },
+    {
+      "id": "adib",
+      "label": "مصرف أبوظبي الإسلامي (ADIB)",
+      "logoPath": "/logos/banks/adib.png",
+      "count": 3
+    },
+    {
+      "id": "egbank",
+      "label": "البنك المصري الخليجي (EG Bank)",
+      "logoPath": "/logos/banks/egbank.png",
+      "count": 2
+    },
+    {
+      "id": "ebank",
+      "label": "البنك المصري لتنمية الصادرات (EBank)",
+      "logoPath": "/logos/banks/ebank.png",
+      "count": 2
+    },
+    {
+      "id": "fabmisr",
+      "label": "بنك أبوظبي الأول مصر (FABMISR)",
+      "logoPath": "/logos/banks/fabmisr.png",
+      "count": 2
+    },
+    {
+      "id": "hdb",
+      "label": "بنك التعمير والإسكان",
+      "logoPath": "/logos/banks/hdb.png",
+      "count": 2
+    },
+    {
+      "id": "kfh",
+      "label": "بنك بيت التمويل الكويتي",
+      "logoPath": "/logos/banks/kfh.png",
+      "count": 2
+    },
+    {
+      "id": "faisal",
+      "label": "بنك فيصل الإسلامي",
+      "logoPath": "/logos/banks/faisal.png",
+      "count": 2
+    },
+    {
+      "id": "midbank",
+      "label": "ميد بنك (MIDBANK)",
+      "logoPath": "/logos/banks/midbank.png",
+      "count": 2
+    },
+    {
+      "id": "arab-bank",
+      "label": "البنك العربي",
+      "logoPath": "/logos/banks/arab-bank.png",
+      "count": 1
+    },
+    {
+      "id": "aai",
+      "label": "البنك العقاري المصري العربي",
+      "logoPath": null,
+      "count": 1
+    },
+    {
+      "id": "attijariwafa",
+      "label": "التجاري وفا بنك إيجيبت",
+      "logoPath": null,
+      "count": 1
+    },
+    {
+      "id": "ub",
+      "label": "المصرف المتحد",
+      "logoPath": "/logos/banks/ub.png",
+      "count": 1
+    },
+    {
+      "id": "nasser",
+      "label": "بنك ناصر الاجتماعي",
+      "logoPath": "/logos/banks/nasser.png",
+      "count": 1
+    },
+    {
+      "id": "hsbc",
+      "label": "بنك HSBC مصر",
+      "logoPath": null,
+      "count": 1
+    }
+  ],
+  "managers": [
+    {
+      "id": "ci-capital",
+      "label": "سي آي لإدارة الأصول (CI Capital)",
+      "logoPath": "/logos/managers/ci-capital.png",
+      "count": 41
+    },
+    {
+      "id": "beltone",
+      "label": "بلتون لإدارة صناديق الاستثمار",
+      "logoPath": "/logos/managers/beltone.png",
+      "count": 28
+    },
+    {
+      "id": "efg-hermes",
+      "label": "هيرميس لإدارة المحافظ المالية وصناديق الاستثمار",
+      "logoPath": "/logos/managers/efg-hermes.png",
+      "count": 27
+    },
+    {
+      "id": "azimut",
+      "label": "أزيموت للاستثمارات مصر (Azimut)",
+      "logoPath": "/logos/managers/azimut.png",
+      "count": 20
+    },
+    {
+      "id": "aaib",
+      "label": "العربي الإفريقي لإدارة الاستثمارات (AAIB)",
+      "logoPath": "/logos/managers/aaib.png",
+      "count": 20
+    },
+    {
+      "id": "al-ahly",
+      "label": "الأهلي لإدارة الاستثمارات المالية",
+      "logoPath": "/logos/managers/al-ahly.png",
+      "count": 13
+    },
+    {
+      "id": "hc",
+      "label": "إتش سي للأوراق المالية والاستثمار (HC)",
+      "logoPath": "/logos/managers/hc.png",
+      "count": 6
+    },
+    {
+      "id": "ni-capital",
+      "label": "إن آي كابيتال (NI Capital)",
+      "logoPath": "/logos/managers/ni-capital.png",
+      "count": 6
+    },
+    {
+      "id": "mubasher",
+      "label": "مباشر لتكوين وإدارة المحافظ",
+      "logoPath": "/logos/managers/mubasher.png",
+      "count": 6
+    },
+    {
+      "id": "alpha",
+      "label": "ألفا لإدارة الاستثمارات المالية",
+      "logoPath": "/logos/managers/alpha.png",
+      "count": 4
+    },
+    {
+      "id": "nbk",
+      "label": "الوطني مصر للاستثمارات المالية (NBK)",
+      "logoPath": "/logos/managers/nbk.png",
+      "count": 4
+    },
+    {
+      "id": "prime",
+      "label": "برايم إنفستمنتس لإدارة الاستثمارات",
+      "logoPath": "/logos/managers/prime.png",
+      "count": 4
+    },
+    {
+      "id": "bfi",
+      "label": "بي إف آي لإدارة الأصول (BFI)",
+      "logoPath": "/logos/managers/bfi.png",
+      "count": 4
+    },
+    {
+      "id": "cfh",
+      "label": "سي إف إتش لإدارة الأصول (CFH)",
+      "logoPath": "/logos/managers/cfh.png",
+      "count": 4
+    },
+    {
+      "id": "zaldi",
+      "label": "شركة زالدي للاستثمارات",
+      "logoPath": "/logos/managers/zaldi.png",
+      "count": 4
+    },
+    {
+      "id": "aspire",
+      "label": "أسباير كابيتال القابضة للاستثمارات المالية",
+      "logoPath": "/logos/managers/aspire.png",
+      "count": 2
+    },
+    {
+      "id": "naeem",
+      "label": "النعيم للاستثمارات المالية",
+      "logoPath": "/logos/managers/naeem.png",
+      "count": 2
+    },
+    {
+      "id": "target",
+      "label": "تارجت لتكوين وإدارة صناديق الاستثمار",
+      "logoPath": "/logos/managers/target.png",
+      "count": 2
+    },
+    {
+      "id": "granite",
+      "label": "جرانيت لإدارة صناديق الاستثمار",
+      "logoPath": "/logos/managers/granite.png",
+      "count": 2
+    },
+    {
+      "id": "sigma",
+      "label": "سيجما كابيتال",
+      "logoPath": "/logos/managers/sigma.png",
+      "count": 2
+    },
+    {
+      "id": "pharos",
+      "label": "أتون فاروس لإدارة الأصول",
+      "logoPath": "/logos/managers/pharos.png",
+      "count": 1
+    },
+    {
+      "id": "acumen",
+      "label": "أكيومن لإدارة صناديق الاستثمار",
+      "logoPath": "/logos/managers/acumen.png",
+      "count": 1
+    },
+    {
+      "id": "aem",
+      "label": "إيه إي إم للاستثمارات المالية (الرائد)",
+      "logoPath": "/logos/managers/aem.png",
+      "count": 1
+    },
+    {
+      "id": "bokra",
+      "label": "بكرة لإدارة الأصول",
+      "logoPath": "/logos/managers/bokra.png",
+      "count": 1
+    },
+    {
+      "id": "thndr",
+      "label": "ثاندر لإدارة الأصول",
+      "logoPath": "/logos/managers/thndr.png",
+      "count": 1
+    }
+  ],
+  "droppedStartaDuplicates": [
+    "2693-al-baraka-bank-egypt-fund-al-baraka-certificate",
+    "2728-national-bank-of-egypt-mutual-fund-1",
+    "2709-banque-misr-mutual-fund-3",
+    "2674-banque-misr-money-market-fund-youm-b-youm-egp",
+    "4114-fab-misr-al-awal-liquidity-fund",
+    "2671-abc-bank-money-market-fund-mazaya",
+    "2695-credit-agricole-egypt-mutual-fund-2",
+    "2744-egyptian-gulf-bank-money-market-fund-tharaa",
+    "2687-export-development-bank-of-egypt-2-money-market-fund",
+    "2708-midbank-mutual-fund-2-money-market-fund",
+    "6148-beltone-egx100-fund-issuance-2-meya-meya",
+    "2721-naeem-misr-islamic-fund",
+    "5906-horus-money-market-fund-horus",
+    "6448-efg-hermes-equity-fund-issuance-2-index-sharia-egx33",
+    "6122-azimut-equity-opportunities-fund-opportunities-shariah-az",
+    "6402-prime-holding-1st-equity-fund-prime-growth",
+    "5423-adib-egypt-money-market-fund-el-naharda",
+    "2704-qnb-al-ahli-mutual-fund-1-themar",
+    "6403-azimut-fixed-income-sharia-compliant-thndr-az",
+    "5751-afaaq-securities-investment-fund",
+    "5797-ci-asset-management-fixed-income-fund-kol-shahr",
+    "5901-misr-insurance-capital-protection-fund-istsmar-w-aman",
+    "5912-gig-egypt-takaful-shariah-money-market-fund-makaseb-2"
+  ]
+}

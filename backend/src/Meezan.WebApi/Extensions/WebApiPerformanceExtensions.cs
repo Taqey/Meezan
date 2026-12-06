@@ -49,13 +49,13 @@ public static class WebApiPerformanceExtensions
             options.SizeLimit = 128 * 1024 * 1024;
 
             options.AddPolicy(MarketRead60Policy, policy =>
-                policy.Expire(TimeSpan.FromSeconds(60))
+                policy.Expire(TimeSpan.FromSeconds(300))
                       .SetVaryByQuery("*")
                       .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));
 
             options.AddPolicy(MarketRead300Policy, policy =>
-                policy.Expire(TimeSpan.FromSeconds(300))
+                policy.Expire(TimeSpan.FromSeconds(900))
                       .SetVaryByQuery("*")
                       .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));

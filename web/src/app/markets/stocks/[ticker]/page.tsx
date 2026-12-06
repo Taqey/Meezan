@@ -12,6 +12,8 @@ import {
 import { apiFetch } from '@/lib/api';
 import { SHARIAH_BOARD_FROZEN_TICKERS, SHARIAH_STANDARDS } from '@/lib/shariah-data';
 import { DetailPageSkeleton } from '@/components/PageSkeleton';
+import { StockLogo } from '@/components/StockLogo';
+import { isOtcStock, resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
 
 interface FairValueMethodItem {
   methodName?: string;
@@ -82,6 +84,7 @@ interface SupportResistance {
   r1?: number | null;
   r2?: number | null;
   isCalculatedFallback?: boolean;
+  sourceLabel?: string;
 }
 
 interface SwsGrowthEntry {
@@ -132,6 +135,21 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   const [sr, setSr] = useState<SupportResistance | null>(null);
   const [sws, setSws] = useState<SwsGrowthEntry | null>(null);
   const [histClose, setHistClose] = useState<number | null>(null);
+  const [tvQuote, setTvQuote] = useState<{
+    open?: number | null;
+    high?: number | null;
+    low?: number | null;
+    price?: number | null;
+    changePct?: number | null;
+    pe?: number | null;
+    pb?: number | null;
+    pivot?: number | null;
+    s1?: number | null;
+    s2?: number | null;
+    r1?: number | null;
+    r2?: number | null;
+    hasLogo?: boolean;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
 
@@ -139,13 +157,18 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     let active = true;
     (async () => {
       try {
-        const [md, srRes, swsRes] = await Promise.all([
+        const [md, srRes, swsRes, tvRes] = await Promise.all([
           apiFetch<StockMarketData>(`/api/stocks/${encodeURIComponent(ticker)}/market-data`).catch(() => null),
           apiFetch<SupportResistance>(`/api/stocks/${encodeURIComponent(ticker)}/support-resistance`).catch(() => null),
           fetch('/data/egx-growth-peg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch('/data/tv-live-quotes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
         if (!active) return;
         setData(md);
+        const tvEntry = (tvRes as { stocks?: Record<string, typeof tvQuote> } | null)?.stocks?.[
+          ticker.toUpperCase()
+        ];
+        if (tvEntry) setTvQuote(tvEntry);
         const swsStock = (swsRes as { stocks?: Record<string, SwsGrowthEntry> } | null)?.stocks?.[
           ticker.toUpperCase()
         ];
@@ -170,12 +193,43 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
 
         if (hasApiSr) {
           setSr(normSr);
+        } else if (
+          tvEntry?.s1 != null &&
+          tvEntry?.s2 != null &&
+          tvEntry?.r1 != null &&
+          tvEntry?.r2 != null
+        ) {
+          setSr({
+            pivot: tvEntry.pivot ?? null,
+            support1: tvEntry.s1,
+            support2: tvEntry.s2,
+            resistance1: tvEntry.r1,
+            resistance2: tvEntry.r2,
+            isCalculatedFallback: true,
+            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
+          });
+        } else if (
+          tvEntry?.high != null &&
+          tvEntry?.low != null &&
+          tvEntry?.price != null &&
+          tvEntry.high >= tvEntry.low
+        ) {
+          setSr({
+            ...computeClassicPivot(tvEntry.high, tvEntry.low, tvEntry.price),
+            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
+          });
         } else if (md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low) {
-          setSr(computeClassicPivot(md.high, md.low, md.closingPrice));
+          setSr({
+            ...computeClassicPivot(md.high, md.low, md.closingPrice),
+            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
+          });
         }
 
         // Load built-in EGX history for price fallback and/or S/R fallback
-        if (!hasApiSr || md?.closingPrice == null || md.closingPrice <= 0) {
+        const hasTvSr =
+          (tvEntry?.s1 != null && tvEntry?.r1 != null) ||
+          (tvEntry?.high != null && tvEntry?.low != null && tvEntry?.price != null);
+        if (!hasApiSr && !hasTvSr || md?.closingPrice == null || md.closingPrice <= 0) {
           try {
             const histRes = await fetch('/data/egx-history.json');
             if (histRes.ok) {
@@ -189,13 +243,21 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
                 const lastHistPrice = match.pairs[match.pairs.length - 1][1];
                 if (active) setHistClose(lastHistPrice);
 
-                if (!hasApiSr && match.pairs.length >= 3 && !(md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low)) {
+                if (
+                  !hasApiSr &&
+                  !hasTvSr &&
+                  match.pairs.length >= 3 &&
+                  !(md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low)
+                ) {
                   const recent = match.pairs.slice(-20).map((p) => p[1]);
                   const high = Math.max(...recent);
                   const low = Math.min(...recent);
                   const close = md?.closingPrice ?? lastHistPrice;
                   if (active && high > low) {
-                    setSr(computeClassicPivot(high, low, close));
+                    setSr({
+                      ...computeClassicPivot(high, low, close),
+                      sourceLabel: 'محسوبة فنياً (20 جلسة)',
+                    });
                   }
                 }
               }
@@ -227,11 +289,13 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   }
 
   const effectiveClosingPrice =
-    data.closingPrice != null && data.closingPrice > 0
+    tvQuote?.price != null && tvQuote.price > 0
+      ? tvQuote.price
+      : data.closingPrice != null && data.closingPrice > 0
       ? data.closingPrice
       : (histClose ?? sws?.price ?? null);
 
-  const effectivePe = data.peRatio ?? sws?.peRatio ?? null;
+  const effectivePe = tvQuote?.pe ?? data.peRatio ?? sws?.peRatio ?? null;
   const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
   const effectivePeg =
     data.pegRatio ??
@@ -368,18 +432,58 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
 
       <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm mb-6">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-          <div>
-            <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)]">{ticker.toUpperCase()}</span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold m-0 mt-1">{data.nameAr || data.nameEn || ticker}</h1>
+          <div className="flex items-center gap-3.5">
+            <StockLogo
+              ticker={ticker}
+              hasLogo={tvQuote?.hasLogo ?? true}
+              size={52}
+            />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)]">{ticker.toUpperCase()}</span>
+                {isOtcStock(ticker) && (
+                  <span
+                    title="خارج المقصورة (OTC) — التداول الإثنين والأربعاء فقط"
+                    className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--warn-soft)] text-[var(--warn)]"
+                  >
+                    خارج المقصورة (OTC)
+                  </span>
+                )}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold m-0 mt-1">{data.nameAr || data.nameEn || ticker}</h1>
+            </div>
           </div>
-          {effectiveClosingPrice != null && (
+          {effectiveClosingPrice != null && (() => {
+            const effectiveChangePct = resolveEffectiveStockChangePct(ticker, tvQuote?.changePct);
+            return (
             <div className="text-end">
               <span className="block text-[12px] text-[var(--ink-muted)]">
-                {data.closingPrice != null && data.closingPrice > 0 ? 'آخر سعر إغلاق' : 'سعر الإغلاق (من البيانات التاريخية)'}
+                {tvQuote?.price != null
+                  ? 'آخر سعر (TradingView)'
+                  : data.closingPrice != null && data.closingPrice > 0
+                  ? 'آخر سعر إغلاق'
+                  : 'سعر الإغلاق (من البيانات التاريخية)'}
               </span>
-              <strong className="num-ltr text-3xl font-extrabold">{effectiveClosingPrice.toFixed(2)} EGP</strong>
+              <div className="flex items-baseline justify-end gap-2">
+                <strong className="num-ltr text-3xl font-extrabold">{effectiveClosingPrice.toFixed(2)} EGP</strong>
+                {effectiveChangePct != null && (
+                  <span
+                    className={`num-ltr text-[14px] font-extrabold ${
+                      effectiveChangePct > 0
+                        ? 'text-[var(--good)]'
+                        : effectiveChangePct < 0
+                        ? 'text-[var(--bad)]'
+                        : 'text-[var(--ink-muted)]'
+                    }`}
+                  >
+                    {effectiveChangePct > 0 ? '+' : ''}
+                    {effectiveChangePct.toFixed(2)}%
+                  </span>
+                )}
+              </div>
             </div>
-          )}
+            );
+          })()}
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -402,7 +506,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
             <h2 className="text-lg font-extrabold m-0">مستويات الدعم والمقاومة</h2>
             {sr?.isCalculatedFallback && (
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                محسوبة فنياً (20 جلسة)
+                {sr.sourceLabel || 'لجلسة الغد (محسوبة يومياً)'}
               </span>
             )}
           </div>

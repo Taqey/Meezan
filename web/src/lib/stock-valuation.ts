@@ -14,6 +14,7 @@ export interface StockValuationInput {
   closingPrice?: number | null;
   closePrice?: number | null;
   lastPrice?: number | null;
+  changePct?: number | null;
   fairValue?: number | null;
   peRatio?: number | null;
   pbRatio?: number | null;
@@ -42,6 +43,7 @@ export interface StockFilterState {
   minEarningsGrowth: string;
   minRevenueGrowth: string;
   sector: string;
+  indexCode: string;
   undervaluedOnly: boolean;
 }
 
@@ -52,6 +54,7 @@ export const EMPTY_STOCK_FILTERS: StockFilterState = {
   minEarningsGrowth: '',
   minRevenueGrowth: '',
   sector: '',
+  indexCode: '',
   undervaluedOnly: false,
 };
 
@@ -63,6 +66,7 @@ export function hasActiveStockFilters(f: StockFilterState): boolean {
       f.minEarningsGrowth.trim() ||
       f.minRevenueGrowth.trim() ||
       f.sector.trim() ||
+      f.indexCode.trim() ||
       f.undervaluedOnly
   );
 }
@@ -75,6 +79,7 @@ export function countActiveStockFilters(f: StockFilterState): number {
   if (f.minEarningsGrowth.trim()) c++;
   if (f.minRevenueGrowth.trim()) c++;
   if (f.sector.trim()) c++;
+  if (f.indexCode.trim()) c++;
   if (f.undervaluedOnly) c++;
   return c;
 }
@@ -148,7 +153,8 @@ export function filterStocks<T extends StockValuationInput>(
   swsMap: Record<string, SwsStockMetrics>,
   filters: StockFilterState,
   search: string,
-  shariahOnly: boolean
+  shariahOnly: boolean,
+  indexTickers?: Set<string> | null
 ): T[] {
   const q = search.trim().toLowerCase();
   const maxPe = filters.maxPe.trim() ? Number(filters.maxPe) : null;
@@ -157,6 +163,7 @@ export function filterStocks<T extends StockValuationInput>(
   const minEg = filters.minEarningsGrowth.trim() ? Number(filters.minEarningsGrowth) : null;
   const minRg = filters.minRevenueGrowth.trim() ? Number(filters.minRevenueGrowth) : null;
   const sector = filters.sector.trim();
+  const indexCode = filters.indexCode.trim();
 
   return stocks.filter((s) => {
     if (q) {
@@ -170,6 +177,8 @@ export function filterStocks<T extends StockValuationInput>(
     }
 
     if (sector && (s.sectorNameAr || 'عام') !== sector) return false;
+
+    if (indexCode && indexTickers && !indexTickers.has(s.ticker.toUpperCase())) return false;
 
     const val = computeStockValuation(s, swsMap[s.ticker.toUpperCase()]);
 
@@ -200,6 +209,7 @@ export function filterStocks<T extends StockValuationInput>(
 
 export type SortDir = 'asc' | 'desc';
 export type StockSortField =
+  | 'changePct'
   | 'name'
   | 'sector'
   | 'price'
@@ -216,6 +226,14 @@ export function sortStocks<T extends StockValuationInput>(
 ): T[] {
   const mult = dir === 'asc' ? 1 : -1;
   return [...stocks].sort((a, b) => {
+    if (field === 'changePct') {
+      const ca = a.changePct ?? null;
+      const cb = b.changePct ?? null;
+      if (ca == null && cb == null) return 0;
+      if (ca == null) return 1;
+      if (cb == null) return -1;
+      return (ca - cb) * mult;
+    }
     if (field === 'name') {
       const na = a.nameAr || a.nameEn || a.ticker;
       const nb = b.nameAr || b.nameEn || b.ticker;

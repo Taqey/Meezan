@@ -73,7 +73,8 @@ public class GetStocksListQueryHandler
             LoansPercentage: p.LoansPercentage,
             PurificationPct: p.PurificationPct,
             ViaScholarsOnly: p.ViaScholarsOnly,
-            VerdictDetailsJson: p.VerdictDetailsJson
+            VerdictDetailsJson: p.VerdictDetailsJson,
+            MarketCap: p.MarketCap
         )).ToList();
 
         return PagedResult<StockListItemDto>.Create(items, page, pageSize, totalCount);

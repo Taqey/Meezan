@@ -3,19 +3,17 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowLeft,
   LogIn,
   LogOut,
-  Menu,
-  Moon,
   Search,
   Shield,
-  Sun,
   X,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { AnimatedSearchIcon, HamburgerIcon, ThemeToggleIcon } from './AnimatedIcons';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 
@@ -38,6 +36,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, isAdmin, logout } = useAuth();
 
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [themeHovered, setThemeHovered] = useState(false);
+  const [menuHovered, setMenuHovered] = useState(false);
+  const [searchHovered, setSearchHovered] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -107,6 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col">
       {!isFullScreenRoute && (
         <header className="no-print sticky top-0 z-50 h-[72px] backdrop-blur-md bg-[var(--bg)]/85 border-b border-[var(--border)]">
@@ -115,7 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <BrandMark />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1" aria-label="التنقل الرئيسي">
+            <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap" aria-label="التنقل الرئيسي">
               {NAV_LINKS.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(item.href + '/');
                 return (
@@ -147,10 +149,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] text-[12.5px] font-semibold hover:border-[var(--accent)] cursor-pointer transition-colors"
+                onMouseEnter={() => setSearchHovered(true)}
+                onMouseLeave={() => setSearchHovered(false)}
+                className="group hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] text-[12.5px] font-semibold whitespace-nowrap hover:border-[var(--accent)] cursor-pointer transition-colors"
                 aria-label="بحث سريع"
               >
-                <Search className="w-3.5 h-3.5" />
+                <AnimatedSearchIcon hovered={searchHovered} className="w-3.5 h-3.5" />
                 <span>بحث سريع</span>
                 <kbd className="num-ltr px-1.5 py-0.5 text-[11px] rounded bg-[var(--surface-subtle)]">Ctrl+K</kbd>
               </button>
@@ -158,10 +162,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center cursor-pointer hover:border-[var(--accent)] transition-colors"
+                onMouseEnter={() => setThemeHovered(true)}
+                onMouseLeave={() => setThemeHovered(false)}
+                onFocus={() => setThemeHovered(true)}
+                onBlur={() => setThemeHovered(false)}
+                className="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center cursor-pointer hover:border-[var(--accent)] active:scale-90 transition-all"
                 aria-label="تبديل المظهر"
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                <ThemeToggleIcon theme={theme} hovered={themeHovered} />
               </button>
 
               {user ? (
@@ -184,28 +192,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ) : (
                 <Link
                   href="/login"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[13px] font-bold text-[var(--ink)] hover:border-[var(--accent)] no-underline transition-colors"
+                  className="group hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[13px] font-bold whitespace-nowrap text-[var(--ink)] hover:border-[var(--accent)] no-underline transition-colors"
                 >
-                  <LogIn className="w-3.5 h-3.5" />
+                  <LogIn className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
                   <span>دخول</span>
                 </Link>
               )}
 
               <Link
                 href="/assistant"
-                className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13.5px] font-bold no-underline transition-transform active:scale-[0.98]"
+                className="group hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13.5px] font-bold no-underline transition-transform active:scale-[0.98]"
               >
                 <span>ابدأ خطتك</span>
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
               </Link>
 
               <button
                 type="button"
                 onClick={() => setDrawerOpen((v) => !v)}
-                className="md:hidden w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] grid place-items-center cursor-pointer"
+                onMouseEnter={() => setMenuHovered(true)}
+                onMouseLeave={() => setMenuHovered(false)}
+                onFocus={() => setMenuHovered(true)}
+                onBlur={() => setMenuHovered(false)}
+                className="lg:hidden w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] grid place-items-center cursor-pointer hover:border-[var(--accent)] active:scale-90 transition-all"
                 aria-label="فتح القائمة"
               >
-                {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                <HamburgerIcon open={drawerOpen} hovered={menuHovered} />
               </button>
             </div>
           </div>
@@ -221,23 +233,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-black/45 md:hidden"
+              className="fixed inset-0 z-50 bg-black/45 lg:hidden"
             />
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
-              className="fixed top-0 right-0 bottom-0 w-72 z-50 bg-[var(--surface)] border-l border-[var(--border)] p-5 flex flex-col gap-5 md:hidden"
+              className="fixed top-0 right-0 bottom-0 w-72 z-50 bg-[var(--surface)] border-l border-[var(--border)] p-5 flex flex-col gap-5 lg:hidden"
             >
               <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                 <BrandMark compact />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  className="w-8 h-8 rounded-lg border border-[var(--border)] grid place-items-center"
+                  className="w-8 h-8 rounded-lg border border-[var(--border)] grid place-items-center cursor-pointer hover:border-[var(--accent)] transition-colors group"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
                 </button>
               </div>
               <nav className="flex flex-col gap-1.5">
@@ -298,23 +310,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
           >
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              initial={{ opacity: 0, y: -14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, y: -10, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-xl rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
-                <Search className="w-4 h-4 text-[var(--ink-muted)]" />
+              <div className="group flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)] focus-within:border-[var(--accent)] transition-colors duration-200">
+                <Search className="w-4 h-4 text-[var(--ink-muted)] group-focus-within:text-[var(--accent)] group-focus-within:scale-110 transition-all duration-200 shrink-0" />
                 <input
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="ابحث عن صندوق، سهم (مثل COMI)، أو مؤشر..."
-                  className="w-full bg-transparent outline-none text-[15px] text-[var(--ink)]"
+                  className="search-input-bare w-full bg-transparent border-0 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
                 />
-                <button type="button" onClick={() => setCmdOpen(false)} className="text-[12px] text-[var(--ink-muted)]">
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    aria-label="مسح البحث"
+                    className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setCmdOpen(false)}
+                  className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--surface-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+                >
                   ESC
                 </button>
               </div>
@@ -419,5 +445,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </footer>
       )}
     </div>
+    </MotionConfig>
   );
 }

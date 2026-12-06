@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   computeAllocationScenarios,
   filterPriceHistoryByRange,
+  getUnmatchedStartaFunds,
+  inferStartaFundMeta,
   matchStartaFund,
   parseFundDescription,
   type StartaFundSnapshot,
@@ -232,5 +234,18 @@ describe('Fund Description Parser & NAV Range Filter (TDD)', () => {
     expect(parsedProse.allocations[0].minPct).toBeUndefined();
     expect(parsedProse.allocations[0].maxPct).toBe(30);
     expect(parsedProse.allocations[0].operator).toBe('lte');
+  });
+
+  it('returns unmatched Starta-only funds and infers Shariah/type metadata', () => {
+    const apiFunds = [{ slug: '2738-abc-bank-egypt-fund', nameAr: 'صندوق بنك ABC مصر' }];
+    const startaList: StartaFundSnapshot[] = [
+      { slug: '2738-abc-bank-egypt-fund', nameAr: 'صندوق بنك ABC مصر', latestNav: null },
+      { slug: '5959-azimut-fixed-income-fund-az-valu', nameAr: 'صندوق أزيموت فاليو AZ', latestNav: null },
+      { slug: '5750-ataa-charitable-investment-fund', nameAr: 'صندوق عطاء الخيري', latestNav: null },
+    ];
+    const unmatched = getUnmatchedStartaFunds(apiFunds, startaList);
+    expect(unmatched).toHaveLength(2);
+    expect(inferStartaFundMeta(unmatched[0])).toEqual({ isIslamic: false, typeNameAr: 'صندوق دخل ثابت' });
+    expect(inferStartaFundMeta(unmatched[1])).toEqual({ isIslamic: false, typeNameAr: 'صندوق خيري' });
   });
 });

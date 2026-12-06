@@ -13,9 +13,6 @@ namespace Meezan.Infrastructure.Services.BackgroundServices;
 /// </summary>
 public class ScrapingBackgroundService : BackgroundService
 {
-    private static readonly TimeZoneInfo CairoTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time"); // Windows TZ id
-
     private static readonly TimeOnly RunTime = new(16, 0, 0); // 4:00 PM Cairo
 
     private readonly IServiceProvider _serviceProvider;
@@ -91,7 +88,7 @@ public class ScrapingBackgroundService : BackgroundService
                         {
                             var sectorDailyService = scope.ServiceProvider.GetRequiredService<Meezan.Application.Common.Interfaces.Repositories.Sectors.ISectorDailyService>();
                             await sectorDailyService.CalculateAsync(
-                                tradingDate: null,
+                                tradingDate: CairoTimeHelper.TodayCairoDate(),
                                 specificSectorIds: null,
                                 triggeredBy: "LiveDailyPriceScrape",
                                 ct: stoppingToken);
@@ -129,7 +126,7 @@ public class ScrapingBackgroundService : BackgroundService
     private static TimeSpan ComputeDelayUntilNextRun()
     {
         var nowUtc = DateTime.UtcNow;
-        var nowCairo = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, CairoTimeZone);
+        var nowCairo = CairoTimeHelper.NowCairo(nowUtc);
 
         var nextRunCairo = nowCairo.Date + RunTime.ToTimeSpan();
         if (nowCairo >= nextRunCairo)
@@ -142,7 +139,7 @@ public class ScrapingBackgroundService : BackgroundService
             nextRunCairo = nextRunCairo.AddDays(1);
         }
 
-        var nextRunUtc = TimeZoneInfo.ConvertTimeToUtc(nextRunCairo, CairoTimeZone);
+        var nextRunUtc = TimeZoneInfo.ConvertTimeToUtc(nextRunCairo, CairoTimeHelper.TimeZone);
         var delay = nextRunUtc - nowUtc;
 
         // Guard: should never be negative, but clamp to 0 just in case

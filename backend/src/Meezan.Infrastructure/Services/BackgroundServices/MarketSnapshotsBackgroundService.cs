@@ -1,6 +1,8 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Application.Features.Market.Commands.RefreshMarketSnapshots;
+using Meezan.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -14,9 +16,6 @@ namespace Meezan.Infrastructure.Services.BackgroundServices;
 /// </summary>
 public class MarketSnapshotsBackgroundService : BackgroundService
 {
-    private static readonly TimeZoneInfo CairoTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time"); // Windows TZ id
-
     private static readonly TimeOnly RunTime = new(16, 0, 0); // 4:00 PM Cairo
 
     private readonly IServiceProvider _serviceProvider;
@@ -37,6 +36,10 @@ public class MarketSnapshotsBackgroundService : BackgroundService
     {
         _logger.LogInformation(
             "MarketSnapshotsBackgroundService started. Daily run scheduled at {RunTime} Cairo time.", RunTime);
+
+        // Startup catch-up: if an IIS idle recycle caused the 16:00 Cairo run to be missed today,
+        // run once after a short warmup delay so snapshots stay current.
+        await TryStartupCatchUpAsync(stoppingToken);
 
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -104,6 +107,45 @@ public class MarketSnapshotsBackgroundService : BackgroundService
         _logger.LogInformation("MarketSnapshotsBackgroundService stopped.");
     }
 
+    private async Task TryStartupCatchUpAsync(CancellationToken stoppingToken)
+    {
+        try
+        {
+            var nowCairo = CairoTimeHelper.NowCairo();
+            if (nowCairo.DayOfWeek is DayOfWeek.Friday or DayOfWeek.Saturday) return;
+            if (nowCairo.TimeOfDay < RunTime.ToTimeSpan()) return;
+            if (!_jobSettings.IsEnabled("MarketSnapshots")) return;
+
+            await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
+
+            using var scope = _serviceProvider.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var latestFetchedUtc = await db.MarketIndexSnapshots
+                .AsNoTracking()
+                .OrderByDescending(s => s.FetchedAt)
+                .Select(s => (DateTime?)s.FetchedAt)
+                .FirstOrDefaultAsync(stoppingToken);
+
+            var todayCairo = CairoTimeHelper.TodayCairoDate();
+            if (latestFetchedUtc.HasValue &&
+                CairoTimeHelper.TodayCairoDate(latestFetchedUtc.Value) >= todayCairo)
+            {
+                return;
+            }
+
+            _logger.LogInformation("MarketSnapshotsBackgroundService: running missed-schedule startup catch-up.");
+            var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+            await sender.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "MarketSnapshotsBackgroundService startup catch-up skipped due to error.");
+        }
+    }
+
     /// <summary>
     /// Computes how long to wait until the next 16:00 Cairo time on Sunday-Thursday.
     /// Friday and Saturday are skipped with no scrape attempt.
@@ -111,7 +153,7 @@ public class MarketSnapshotsBackgroundService : BackgroundService
     public static TimeSpan ComputeDelayUntilNextRun(DateTime? fromUtc = null)
     {
         var nowUtc = fromUtc ?? DateTime.UtcNow;
-        var nowCairo = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, CairoTimeZone);
+        var nowCairo = CairoTimeHelper.NowCairo(nowUtc);
 
         var nextRunCairo = nowCairo.Date + RunTime.ToTimeSpan();
         if (nowCairo >= nextRunCairo)
@@ -124,7 +166,7 @@ public class MarketSnapshotsBackgroundService : BackgroundService
             nextRunCairo = nextRunCairo.AddDays(1);
         }
 
-        var nextRunUtc = TimeZoneInfo.ConvertTimeToUtc(nextRunCairo, CairoTimeZone);
+        var nextRunUtc = TimeZoneInfo.ConvertTimeToUtc(nextRunCairo, CairoTimeHelper.TimeZone);
         var delay = nextRunUtc - nowUtc;
 
         // Guard: should never be negative, but clamp to 0 just in case

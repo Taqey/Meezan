@@ -311,9 +311,7 @@ public class SectorDailyService : ISectorDailyService
             }
             else
             {
-                var nowCairo = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow,
-                    TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time"));
-                tradingDate = DateOnly.FromDateTime(nowCairo);
+                tradingDate = Meezan.Infrastructure.Services.BackgroundServices.CairoTimeHelper.TodayCairoDate();
             }
         }
 

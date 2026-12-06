@@ -3,6 +3,8 @@ using AngleSharp.Html.Dom;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Microsoft.Extensions.Logging;
 using System.Globalization;
+using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace Meezan.Infrastructure.Services.Scraping.Clients;
@@ -23,6 +25,15 @@ public partial class MubasherMarketSnapshotClient : IMubasherMarketSnapshotClien
     private readonly ILogger<MubasherMarketSnapshotClient> _logger;
 
     private const string IndexPageUrlTemplate = "https://www.mubasher.info/markets/EGX/indices/{slug}";
+    private const string TradingViewScannerUrl = "https://scanner.tradingview.com/egypt/scan";
+
+    private static readonly Dictionary<string, string> SlugToTvSymbol = new(StringComparer.OrdinalIgnoreCase)
+    {
+        { "EGX30", "EGX:EGX30" },
+        { "EGX70 EWI", "EGX:EGX70EWI" },
+        { "EGX100 EWI", "EGX:EGX100EWI" },
+        { "TAMAYUZ", "EGX:TAMAYUZ" }
+    };
 
     private const string UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
@@ -41,6 +52,12 @@ public partial class MubasherMarketSnapshotClient : IMubasherMarketSnapshotClien
     public async Task<MarketSnapshotQuote?> ScrapeIndexSummaryAsync(
         string mubasherSlug, CancellationToken ct = default)
     {
+        if (SlugToTvSymbol.TryGetValue(mubasherSlug, out var tvSymbol))
+        {
+            var tvQuote = await TryFetchTradingViewIndexAsync(tvSymbol, ct);
+            if (tvQuote != null) return tvQuote;
+        }
+
         var url = IndexPageUrlTemplate.Replace("{slug}", Uri.EscapeDataString(mubasherSlug));
         string html;
         try
@@ -99,6 +116,56 @@ public partial class MubasherMarketSnapshotClient : IMubasherMarketSnapshotClien
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Snapshot scrape for {Slug} failed on parse", mubasherSlug);
+            return null;
+        }
+    }
+
+    private async Task<MarketSnapshotQuote?> TryFetchTradingViewIndexAsync(string tvSymbol, CancellationToken ct)
+    {
+        try
+        {
+            var payload = JsonSerializer.Serialize(new
+            {
+                symbols = new { tickers = new[] { tvSymbol } },
+                columns = new[] { "name", "close", "change" }
+            });
+            using var req = new HttpRequestMessage(HttpMethod.Post, TradingViewScannerUrl)
+            {
+                Content = new StringContent(payload, Encoding.UTF8, "application/json")
+            };
+            req.Headers.TryAddWithoutValidation("User-Agent", UserAgent);
+            using var resp = await _httpClient.SendAsync(req, ct);
+            if (!resp.IsSuccessStatusCode) return null;
+
+            var json = await resp.Content.ReadAsStringAsync(ct);
+            using var doc = JsonDocument.Parse(json);
+            if (!doc.RootElement.TryGetProperty("data", out var dataEl) ||
+                dataEl.ValueKind != JsonValueKind.Array ||
+                dataEl.GetArrayLength() == 0)
+                return null;
+
+            var dEl = dataEl[0].GetProperty("d");
+            if (dEl.GetArrayLength() < 3) return null;
+            if (dEl[1].ValueKind != JsonValueKind.Number || !dEl[1].TryGetDecimal(out var close)) return null;
+            if (dEl[2].ValueKind != JsonValueKind.Number || !dEl[2].TryGetDecimal(out var chgPct)) return null;
+
+            var roundedClose = Math.Round(close, 2);
+            var roundedPct = Math.Round(chgPct, 2);
+            var denom = 1m + (chgPct / 100m);
+            decimal? change = denom != 0m ? Math.Round(close - (close / denom), 2) : null;
+
+            return new MarketSnapshotQuote(
+                Value: roundedClose,
+                Change: change,
+                ChangePct: roundedPct,
+                IsUp: roundedPct > 0m,
+                SourceDateText: $"TradingView ({DateTime.UtcNow:yyyy-MM-dd})"
+            );
+        }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "TradingView index snapshot failed for {Symbol}.", tvSymbol);
             return null;
         }
     }
