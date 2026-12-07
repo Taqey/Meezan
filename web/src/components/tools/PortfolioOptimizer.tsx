@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import * as XLSX from 'xlsx';
+import { readSheet } from 'read-excel-file/browser';
 import {
   Check,
   Copy,
@@ -44,13 +44,79 @@ interface CatalogStock {
   series: PriceSeries;
 }
 
+function parseCsvToRows(text: string): Record<string, unknown>[] {
+  const clean = text.replace(/^\uFEFF/, '');
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (clean[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(cell);
+      cell = '';
+      if (row.some((v) => v.trim() !== '')) rows.push(row);
+      row = [];
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    if (row.some((v) => v.trim() !== '')) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => h.trim());
+  return rows.slice(1).map((vals) => {
+    const obj: Record<string, unknown> = {};
+    for (let j = 0; j < headers.length; j++) {
+      if (headers[j]) obj[headers[j]] = vals[j] ?? '';
+    }
+    return obj;
+  });
+}
+
 async function readFileToSeries(file: File, sector?: string): Promise<PriceSeries> {
   const isCsv = file.name.toLowerCase().endsWith('.csv');
-  const wb = isCsv
-    ? XLSX.read(await file.text(), { type: 'string', raw: true })
-    : XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  const sheet = wb.Sheets[wb.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
+  let rows: Record<string, unknown>[];
+  if (isCsv) {
+    rows = parseCsvToRows(await file.text());
+  } else {
+    const matrix = await readSheet(file);
+    if (matrix.length < 2) {
+      rows = [];
+    } else {
+      const headers = matrix[0].map((h) => String(h ?? '').trim());
+      rows = matrix.slice(1).map((vals) => {
+        const obj: Record<string, unknown> = {};
+        for (let j = 0; j < headers.length; j++) {
+          if (!headers[j]) continue;
+          const v = vals[j];
+          obj[headers[j]] =
+            v instanceof Date ? v.toISOString().slice(0, 10) : v ?? '';
+        }
+        return obj;
+      });
+    }
+  }
   const baseName = file.name
     .replace(/\.(csv|xlsx|xls)$/i, '')
     .replace(/^بيانات تاريخية\s*-\s*/i, '')
@@ -476,7 +542,7 @@ export function PortfolioOptimizer() {
                 <label className="flex items-center justify-center gap-2 text-[13px] font-bold cursor-pointer text-[var(--ink-secondary)]">
                   <UploadCloud className="w-4 h-4 text-[var(--accent)]" />
                   <span>اختر ملفات أسهم إضافية (CSV / XLSX)</span>
-                  <input type="file" multiple accept=".csv,.xlsx,.xls" onChange={(e) => onStocksUpload(e.target.files)} className="sr-only" />
+                  <input type="file" multiple accept=".csv,.xlsx" onChange={(e) => onStocksUpload(e.target.files)} className="sr-only" />
                 </label>
 
                 {customStocks.length > 0 && (

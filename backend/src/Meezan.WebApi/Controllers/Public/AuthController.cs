@@ -73,9 +73,19 @@ public class AuthController : ControllerBase
 
         var email = req.Email.Trim().ToLowerInvariant();
         var user = await _userManager.FindByEmailAsync(email);
-        if (user is null || !await _userManager.CheckPasswordAsync(user, req.Password))
+        if (user is null)
             return Unauthorized(new { message = "بيانات الدخول غير صحيحة." });
 
+        if (await _userManager.IsLockedOutAsync(user))
+            return StatusCode(StatusCodes.Status429TooManyRequests, new { message = "تم قفل الحساب مؤقتاً بسبب محاولات دخول فاشلة متكررة. حاول مرة أخرى بعد 15 دقيقة." });
+
+        if (!await _userManager.CheckPasswordAsync(user, req.Password))
+        {
+            await _userManager.AccessFailedAsync(user);
+            return Unauthorized(new { message = "بيانات الدخول غير صحيحة." });
+        }
+
+        await _userManager.ResetAccessFailedCountAsync(user);
         var roles = await _userManager.GetRolesAsync(user);
         return Ok(await IssueTokensAsync(user, roles, ct));
     }
@@ -136,6 +146,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("logout")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Logout([FromBody] LogoutRequest req, CancellationToken ct)
     {
         if (!string.IsNullOrWhiteSpace(req.RefreshToken))

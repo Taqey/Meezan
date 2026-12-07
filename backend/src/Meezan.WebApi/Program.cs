@@ -23,6 +23,7 @@ var builder = WebApplication.CreateBuilder(args);
 System.Threading.ThreadPool.SetMinThreads(200, 200);
 builder.WebHost.ConfigureKestrel(k =>
 {
+    k.AddServerHeader = false;
     k.Limits.MaxConcurrentConnections = 5000;
     k.Limits.MaxConcurrentUpgradedConnections = 5000;
 });
@@ -58,6 +59,9 @@ builder.Services.AddIdentityCore<ApplicationUser>(opts =>
         opts.Password.RequireUppercase = false;
         opts.Password.RequireNonAlphanumeric = false;
         opts.User.RequireUniqueEmail = true;
+        opts.Lockout.AllowedForNewUsers = true;
+        opts.Lockout.MaxFailedAccessAttempts = 5;
+        opts.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
@@ -67,7 +71,18 @@ builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 // Authentication: JWT Bearer (primary for Users & Admins) + legacy AdminApiKey scheme
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "Meezan.Api";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "Meezan.Web";
-var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? "Meezan-Super-Secret-Key-Change-In-Production-2026-!@#987654";
+var jwtSecret = builder.Configuration["Jwt:SecretKey"];
+if (string.IsNullOrWhiteSpace(jwtSecret))
+{
+    if (builder.Environment.IsDevelopment())
+    {
+        jwtSecret = "Meezan-Dev-Only-Jwt-Secret-Key-Change-In-Production-2026!";
+    }
+    else
+    {
+        throw new InvalidOperationException("Jwt:SecretKey must be configured in production.");
+    }
+}
 
 builder.Services.AddAuthentication(options =>
     {
@@ -164,7 +179,7 @@ await IdentitySeeder.SeedAsync(app.Services, builder.Configuration);
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Configure HTTP pipeline
-if (app.Environment.IsDevelopment() || true)
+if (app.Environment.IsDevelopment() || builder.Configuration.GetValue<bool>("Swagger:Enabled"))
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>

@@ -131,6 +131,15 @@ public static class WebApiPerformanceExtensions
             context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
             context.Response.Headers.TryAdd("X-Frame-Options", "DENY");
             context.Response.Headers.TryAdd("Referrer-Policy", "strict-origin-when-cross-origin");
+            context.Response.Headers.TryAdd("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+            if (context.Request.IsHttps)
+            {
+                context.Response.Headers.TryAdd("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+            }
+            if (!context.Request.Path.StartsWithSegments("/swagger"))
+            {
+                context.Response.Headers.TryAdd("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+            }
             await next();
         });
 
@@ -143,13 +152,33 @@ public static class WebApiPerformanceExtensions
 
     private static string ResolveClientIp(HttpContext context)
     {
-        var forwarded = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
-        if (!string.IsNullOrWhiteSpace(forwarded))
+        var remoteIp = context.Connection.RemoteIpAddress;
+        if (remoteIp is not null && IsTrustedProxy(remoteIp))
         {
-            var first = forwarded.Split(',')[0].Trim();
-            if (!string.IsNullOrWhiteSpace(first))
-                return first;
+            var forwarded = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(forwarded))
+            {
+                var parts = forwarded.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                for (var i = parts.Length - 1; i >= 0; i--)
+                {
+                    if (System.Net.IPAddress.TryParse(parts[i], out var parsed) && !IsTrustedProxy(parsed))
+                    {
+                        return parsed.ToString();
+                    }
+                }
+            }
         }
-        return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return remoteIp?.ToString() ?? "unknown";
+    }
+
+    private static bool IsTrustedProxy(System.Net.IPAddress ip)
+    {
+        if (System.Net.IPAddress.IsLoopback(ip)) return true;
+        var mapped = ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4() : ip;
+        if (mapped.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) return false;
+        var bytes = mapped.GetAddressBytes();
+        return bytes[0] == 10
+            || (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31)
+            || (bytes[0] == 192 && bytes[1] == 168);
     }
 }
