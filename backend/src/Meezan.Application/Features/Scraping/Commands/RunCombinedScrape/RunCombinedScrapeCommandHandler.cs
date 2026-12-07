@@ -352,16 +352,15 @@ public class RunCombinedScrapeCommandHandler
 
         if (md is not null && !isNotFound)
         {
-            var updateText = bucket == ScrapeDataBucket.LiveDaily
-                // FIX: For staleness detection, always use the stock's EXISTING SourceLastUpdateText
-                // from the DB (not the freshly-scraped value). If the fresh scrape itself shows a
-                // stale date, that could be a transient issue. Our policy is to only deactivate
-                // a stock when our own stored record is also stale — i.e. the stock has been
-                // consistently absent from Mubasher's live feed for an extended period.
-                ? (stock.MarketData?.SourceLastUpdateText ?? md.SourceLastUpdateText)
+            var isNonMubasherSource =
+                string.Equals(md.SourceLastUpdateText, "TradingView", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(md.SourceLastUpdateText, "Starta", StringComparison.OrdinalIgnoreCase);
+
+            var updateText = isNonMubasherSource
+                ? null
                 : (stock.MarketData?.SourceLastUpdateText ?? md.SourceLastUpdateText);
 
-            if (MubasherStaleDetector.IsStale(updateText))
+            if (!string.IsNullOrWhiteSpace(updateText) && MubasherStaleDetector.IsStale(updateText))
             {
                 isStale = true;
             }

@@ -63,11 +63,14 @@ interface LearnRow {
 }
 
 interface ScrapeJobLive {
-  processedStocks?: number;
+  processedCount?: number;
   totalStocks?: number;
-  succeededStocks?: number;
-  failedStocks?: number;
-  currentTicker?: string | null;
+  succeededCount?: number;
+  failedCount?: number;
+  percentComplete?: number;
+  currentStockTicker?: string | null;
+  elapsedSeconds?: number;
+  estimatedSecondsRemaining?: number | null;
 }
 
 interface ScrapeJobEntry {
@@ -290,19 +293,24 @@ export default function AdminPage() {
     }
   }, [tab, isAdmin, learnRows.length]);
 
+  const isScrapeActionBusy = busyOp === 'run-LiveDaily' || busyOp === 'run-SlowQuarterly';
+
   const anyScrapeRunning = useMemo(() => {
+    if (isScrapeActionBusy) return true;
     if (!scrapeStatus) return false;
     if (scrapeStatus.status === 'Running') return true;
     return Object.values(scrapeStatus.jobs ?? {}).some((j) => j.status === 'Running');
-  }, [scrapeStatus]);
+  }, [scrapeStatus, isScrapeActionBusy]);
 
   useEffect(() => {
     if (!isAdmin || !anyScrapeRunning) return;
-    const timer = setInterval(() => {
+    const poll = () => {
       void apiFetch<ScrapeStatusResponse>('/api/scraping/status', { auth: true })
         .then((scr) => setScrapeStatus(scr))
         .catch(() => {});
-    }, 2500);
+    };
+    poll();
+    const timer = setInterval(poll, 1500);
     return () => clearInterval(timer);
   }, [isAdmin, anyScrapeRunning]);
 
@@ -397,10 +405,10 @@ export default function AdminPage() {
     try {
       const res = await apiFetch<Record<string, unknown>>(path, { method: 'POST', auth: true, body: '{}' });
       const summary =
-        res && typeof res === 'object'
-          ? JSON.stringify(res).slice(0, 140)
+        res && typeof res === 'object' && 'totalStocks' in res
+          ? `تم تحديث ${Number(res.succeeded ?? 0)} من ${Number(res.totalStocks ?? 0)} سهم${Number(res.failed ?? 0) > 0 ? ` (فشل ${Number(res.failed)})` : ''}.`
           : 'تم بنجاح';
-      notify(`تم تنفيذ "${label}" بنجاح. ${summary}`, 'ok', label);
+      notify(`تم تنفيذ "${label}" بنجاح — ${summary}`, 'ok', label);
       await loadTelemetry();
     } catch (err) {
       notify(err instanceof Error ? err.message : `تعذر تنفيذ ${label}.`, 'err', label);
@@ -833,8 +841,8 @@ export default function AdminPage() {
                 title="سحب الأسهم اليومي (LiveDaily)"
                 jobKey="LiveDaily"
                 enabled={jobSettings.LiveDaily ?? true}
-                statusText={liveDailyJob?.status === 'Running' ? 'يعمل الآن' : 'مجدول يومياً'}
-                isRunning={liveDailyJob?.status === 'Running'}
+                statusText={liveDailyJob?.status === 'Running' || busyOp === 'run-LiveDaily' ? 'يعمل الآن' : 'مجدول يومياً'}
+                isRunning={liveDailyJob?.status === 'Running' || busyOp === 'run-LiveDaily'}
                 live={liveDailyJob?.live ?? scrapeStatus?.live}
                 lastMeta={
                   lastScrape
@@ -851,8 +859,8 @@ export default function AdminPage() {
                 title="البيانات المالية الربع سنوية (SlowQuarterly)"
                 jobKey="SlowQuarterly"
                 enabled={jobSettings.SlowQuarterly ?? true}
-                statusText={slowQuarterlyJob?.status === 'Running' ? 'يعمل الآن' : 'مجدول ربع سنوياً'}
-                isRunning={slowQuarterlyJob?.status === 'Running'}
+                statusText={slowQuarterlyJob?.status === 'Running' || busyOp === 'run-SlowQuarterly' ? 'يعمل الآن' : 'مجدول ربع سنوياً'}
+                isRunning={slowQuarterlyJob?.status === 'Running' || busyOp === 'run-SlowQuarterly'}
                 live={slowQuarterlyJob?.live}
                 lastMeta={slowQuarterlyJob?.finishedAt ? formatDateTime(slowQuarterlyJob.finishedAt) : 'جاهز للتشغيل'}
                 errorReason={slowQuarterlyJob?.errorReason}
@@ -1297,9 +1305,11 @@ function JobControlCard({
   onRun: () => void;
 }) {
   const pct =
-    live?.totalStocks && live.totalStocks > 0 && live.processedStocks != null
-      ? Math.min(100, Math.round((live.processedStocks / live.totalStocks) * 100))
-      : null;
+    live?.percentComplete != null
+      ? Math.min(100, Math.round(live.percentComplete))
+      : live?.totalStocks && live.totalStocks > 0 && live.processedCount != null
+        ? Math.min(100, Math.round((live.processedCount / live.totalStocks) * 100))
+        : null;
 
   return (
     <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 flex flex-col justify-between gap-3">
@@ -1335,14 +1345,26 @@ function JobControlCard({
           </div>
         )}
 
-        {isRunning && pct != null && (
+        {isRunning && (
           <div className="mt-3">
-            <div className="flex justify-between text-[11px] font-bold mb-1">
-              <span>{live?.currentTicker ? `جاري: ${live.currentTicker}` : 'جاري السحب...'}</span>
-              <span className="num-ltr">{pct}%</span>
+            <div className="flex justify-between items-center text-[11px] font-bold mb-1 gap-2">
+              <span className="truncate">
+                {live?.currentStockTicker
+                  ? `جاري: ${live.currentStockTicker} (${live.processedCount ?? 0}/${live.totalStocks ?? '?'})`
+                  : 'جاري بدء السحب وجلب الأسعار...'}
+              </span>
+              <span className="num-ltr shrink-0">
+                {pct != null ? `${pct}%` : '…'}
+                {live?.estimatedSecondsRemaining != null && live.estimatedSecondsRemaining > 0
+                  ? ` · ~${Math.ceil(live.estimatedSecondsRemaining)}ث`
+                  : ''}
+              </span>
             </div>
             <div className="w-full h-2 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-              <div className="h-full bg-[var(--accent)] transition-all duration-300" style={{ width: `${pct}%` }} />
+              <div
+                className={`h-full bg-[var(--accent)] transition-all duration-300 ${pct == null ? 'animate-pulse w-1/3' : ''}`}
+                style={pct != null ? { width: `${Math.max(4, pct)}%` } : undefined}
+              />
             </div>
           </div>
         )}
