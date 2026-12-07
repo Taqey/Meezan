@@ -25,7 +25,10 @@ public class AssistantRecommendController : ControllerBase
     [HttpPost("recommend-funds")]
     public async Task<IActionResult> RecommendFunds([FromBody] RecommendFundsRequest req, CancellationToken ct)
     {
-        var requested = req.Buckets?.Distinct(StringComparer.OrdinalIgnoreCase).ToList() ?? new List<string>();
+        var requested = req.Buckets?
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(10)
+            .ToList() ?? new List<string>();
         if (requested.Count == 0)
             return Ok(new { recommendations = Array.Empty<object>() });
 
