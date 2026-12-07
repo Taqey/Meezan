@@ -3,8 +3,10 @@ using Meezan.Application.Features.Scraping.Commands.RunCombinedScrape;
 using Meezan.Application.Features.Scraping.DTOs;
 using Meezan.Application.Features.Scraping.Queries.GetScrapeStatus;
 using Meezan.WebApi.Common;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -14,10 +16,12 @@ namespace Meezan.WebApi.Controllers.Public;
 public class ScrapingController : ControllerBase
 {
     private readonly ISender _sender;
+    private readonly IOutputCacheStore _outputCache;
 
-    public ScrapingController(ISender sender)
+    public ScrapingController(ISender sender, IOutputCacheStore outputCache)
     {
         _sender = sender;
+        _outputCache = outputCache;
     }
 
     /// <summary>
@@ -35,6 +39,11 @@ public class ScrapingController : ControllerBase
                 TriggeredBy: bucket == ScrapeDataBucket.LiveDaily ? "Manual-LiveDaily" : "Manual-SlowQuarterly",
                 Bucket: bucket),
             cancellationToken);
+
+        if (result.IsSuccess)
+        {
+            await _outputCache.EvictByTagAsync(WebApiPerformanceExtensions.MarketCacheTag, cancellationToken);
+        }
 
         return result.ToActionResult();
     }
