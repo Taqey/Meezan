@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   Flame,
+  Menu,
   Plus,
   Printer,
   RefreshCw,
@@ -19,6 +20,7 @@ import {
   Target,
   Trash2,
   UserPlus,
+  X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
@@ -274,8 +276,12 @@ export default function AssistantPage() {
   const [input, setInput] = useState<FinancialInput>(DEFAULT_INPUT);
   const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [dashTab, setDashTab] = useState<DashTab>('plan');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const [recommendations, setRecommendations] = useState<RecommendedItem[]>([]);
+  const [recsLoading, setRecsLoading] = useState(false);
+  const [recsError, setRecsError] = useState(false);
+  const [recsRetryNonce, setRecsRetryNonce] = useState(0);
   const [holdings, setHoldings] = useState<PortfolioHolding[]>([]);
   const [newAssetBucket, setNewAssetBucket] = useState<BucketKey>('core');
   const [newAssetName, setNewAssetName] = useState('');
@@ -388,10 +394,19 @@ export default function AssistantPage() {
     [plan.buckets, holdings, plan.monthlyInvestableEgp]
   );
 
-  // Fetch #1 Fund per bucket when plan is active and hands_off
+  const bucketKeysParam = useMemo(
+    () => plan.buckets.map((b) => b.key).join(','),
+    [plan.buckets]
+  );
+
+  // Fetch #1 + #2 Funds per bucket when plan is active and hands_off
   useEffect(() => {
-    if (!hasCompleted || input.experienceMode !== 'hands_off') return;
+    if (!hasCompleted || input.experienceMode !== 'hands_off' || !bucketKeysParam) return;
     let active = true;
+    const requestedBuckets = bucketKeysParam.split(',').filter(Boolean);
+    setRecsLoading(true);
+    setRecsError(false);
+
     (async () => {
       try {
         const res = await apiFetch<{ recommendations: RecommendedItem[] }>(
@@ -399,38 +414,50 @@ export default function AssistantPage() {
           {
             method: 'POST',
             body: JSON.stringify({
-              buckets: plan.buckets.map((b) => b.key),
+              buckets: requestedBuckets,
               halalOnly: input.halalOnly,
             }),
           }
         );
-        if (active && res?.recommendations) setRecommendations(res.recommendations);
+        if (active && Array.isArray(res?.recommendations) && res.recommendations.length > 0) {
+          setRecommendations(res.recommendations);
+          setRecsLoading(false);
+          return;
+        }
       } catch {
-        // Fallback if remote backend hasn't deployed /recommend-funds yet
-        try {
-          const fundsRes = await apiFetch<{ items: RecommendedItem['fund'][] }>(
-            `/api/funds?page=1&pageSize=20&sortBy=return1Y&sortDir=desc${input.halalOnly ? '&isIslamic=true' : ''}`
-          );
-          if (!active || !fundsRes?.items) return;
+        // Fallback below
+      }
+
+      try {
+        const fundsRes = await apiFetch<{ items: RecommendedItem['fund'][] }>(
+          `/api/funds?page=1&pageSize=100&sortBy=return1Y&sortDir=desc${input.halalOnly ? '&isIslamic=true' : ''}`
+        );
+        if (!active) return;
+        if (fundsRes?.items && fundsRes.items.length > 0) {
           const used = new Set<number>();
           const mapped: RecommendedItem[] = [];
-          for (const b of plan.buckets) {
+          for (const key of requestedBuckets) {
             const match = fundsRes.items.find((f) => !used.has(f.id));
             if (match) {
               used.add(match.id);
-              mapped.push({ bucket: b.key, fund: match });
+              mapped.push({ bucket: key, fund: match });
             }
           }
           setRecommendations(mapped);
-        } catch {
-          // ignore
+          setRecsLoading(false);
+          return;
         }
+        setRecsError(true);
+      } catch {
+        if (active) setRecsError(true);
+      } finally {
+        if (active) setRecsLoading(false);
       }
     })();
     return () => {
       active = false;
     };
-  }, [hasCompleted, input.experienceMode, input.halalOnly, plan.buckets]);
+  }, [hasCompleted, input.experienceMode, input.halalOnly, bucketKeysParam, recsRetryNonce]);
 
   const persistProfile = async (nextInput: FinancialInput) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextInput));
@@ -1098,15 +1125,141 @@ export default function AssistantPage() {
         </main>
       ) : (
         /* ==================== UNLOCKED DASHBOARD LAYOUT WITH RTL ASIDE SIDEBAR ==================== */
-        <div className="flex-1 flex flex-col lg:flex-row min-w-0">
-          {/* Executive Aside Sidebar */}
-          <aside className="no-print lg:w-72 shrink-0 bg-[#0b1320] text-[#e2e8f0] p-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-white/10 lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto">
+        <div className="flex-1 flex flex-col md:flex-row min-w-0">
+          {/* Compact Mobile Header (< 768px) */}
+          <div className="no-print md:hidden h-14 bg-[#0b1320] text-[#e2e8f0] px-4 flex items-center justify-between border-b border-white/10 sticky top-0 z-30">
+            <Link href="/" className="no-underline inline-flex items-center">
+              <BrandMark compact />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white text-[12.5px] font-bold cursor-pointer"
+            >
+              <Menu className="w-4 h-4" />
+              <span>القائمة</span>
+            </button>
+          </div>
+
+          {/* Mobile Slide-Over Drawer (< 768px) */}
+          {mobileNavOpen && (
+            <div className="no-print fixed inset-0 z-50 md:hidden flex">
+              <div
+                className="fixed inset-0 bg-black/60"
+                onClick={() => setMobileNavOpen(false)}
+                aria-hidden="true"
+              />
+              <aside className="relative z-10 w-72 max-w-[85vw] bg-[#0b1320] text-[#e2e8f0] p-4 flex flex-col justify-between h-full overflow-y-auto shadow-2xl">
+                <div>
+                  <div className="pb-3 mb-3 border-b border-white/10 flex items-center justify-between">
+                    <Link href="/" className="no-underline inline-block">
+                      <BrandMark compact />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileNavOpen(false)}
+                      aria-label="إغلاق القائمة"
+                      className="w-8 h-8 rounded-lg bg-white/10 text-white grid place-items-center cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="mb-3 p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-white/60">الشخصية المالية</span>
+                      <span className="num-ltr text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#10b981]/20 text-[#34d399]">
+                        {plan.sScore}/100
+                      </span>
+                    </div>
+                    <strong className="text-[13px] text-white leading-snug">{plan.investorTypeAr}</strong>
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10 text-[12px]">
+                      <span className="text-white/65">المتاح شهرياً</span>
+                      <strong className="num-ltr text-[#34d399]">{plan.monthlyInvestableEgp.toLocaleString('en-US')} EGP</strong>
+                    </div>
+                  </div>
+
+                  <nav aria-label="أقسام المساعد الاقتصادي" className="flex flex-col gap-1">
+                    {(
+                      [
+                        { id: 'plan', label: 'خطتك والصناديق', icon: CheckCircle2 },
+                        { id: 'holdings', label: 'محفظتي وإعادة التوازن', icon: RefreshCw },
+                        { id: 'financing', label: 'كاش vs تقسيط', icon: Calculator },
+                        { id: 'realestate', label: 'شراء شقة vs إيجار', icon: Building2 },
+                        { id: 'inflation', label: 'حاسبة التضخم', icon: Flame },
+                        { id: 'goal', label: 'محاكي الأهداف', icon: Target },
+                      ] as const
+                    ).map((t) => {
+                      const Icon = t.icon;
+                      const active = dashTab === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            setDashTab(t.id);
+                            setMobileNavOpen(false);
+                          }}
+                          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-bold transition-colors cursor-pointer text-start ${
+                            active
+                              ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                              : 'text-white/75 hover:bg-white/5 hover:text-white'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span>{t.label}</span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+
+                <div className="pt-3 mt-3 border-t border-white/10 flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileNavOpen(false);
+                      setHasCompleted(false);
+                      setStep(0);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 text-white text-[12.5px] font-bold cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>تحديث وضعي المالي</span>
+                  </button>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileNavOpen(false);
+                        window.print();
+                      }}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 text-white/85 text-[12px] font-bold cursor-pointer"
+                    >
+                      <Printer className="w-3.5 h-3.5" />
+                      <span>طباعة</span>
+                    </button>
+                    <Link
+                      href="/"
+                      className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-white/15 text-white/85 text-[12px] font-bold no-underline"
+                    >
+                      <span>الرئيسية</span>
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          )}
+
+          {/* Desktop & Tablet Side Aside (>= 768px) */}
+          <aside className="no-print hidden md:flex md:w-64 lg:w-72 shrink-0 bg-[#0b1320] text-[#e2e8f0] p-4 flex-col justify-between border-l border-white/10 md:sticky md:top-0 md:h-screen md:overflow-y-auto">
             <div>
-              <div className="pb-3 mb-3 border-b border-white/10 flex items-center justify-between lg:block">
+              <div className="pb-3 mb-3 border-b border-white/10">
                 <Link href="/" className="no-underline inline-block">
                   <BrandMark />
                 </Link>
-                <span className="inline-block text-[11px] text-[#34d399] font-extrabold lg:mt-1.5 px-2.5 py-0.5 rounded-full bg-[#10b981]/15">
+                <span className="inline-block text-[11px] text-[#34d399] font-extrabold mt-1.5 px-2.5 py-0.5 rounded-full bg-[#10b981]/15">
                   المساعد الاقتصادي الشخصي
                 </span>
               </div>
@@ -1133,7 +1286,7 @@ export default function AssistantPage() {
               </div>
 
               {/* Sidebar Tab Navigation */}
-              <nav aria-label="أقسام المساعد الاقتصادي" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
+              <nav aria-label="أقسام المساعد الاقتصادي" className="flex flex-col gap-1">
                 {(
                   [
                     { id: 'plan', label: 'خطتك والصناديق', icon: CheckCircle2 },
@@ -1166,14 +1319,14 @@ export default function AssistantPage() {
             </div>
 
             {/* Sidebar Actions */}
-            <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap lg:flex-col gap-1.5">
+            <div className="pt-3 mt-3 border-t border-white/10 flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   setHasCompleted(false);
                   setStep(0);
                 }}
-                className="flex-1 lg:w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[12.5px] font-bold cursor-pointer transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[12.5px] font-bold cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>تحديث وضعي المالي</span>
@@ -1371,14 +1524,37 @@ export default function AssistantPage() {
                   <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <h3 className="text-lg font-extrabold m-0">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
-                      <span className="text-[12px] text-[var(--ink-muted)]">
-                        مرتّبة حسب التقييم العام وعائد سنة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[12px] text-[var(--ink-muted)]">
+                          مرتّبة حسب التقييم العام وعائد سنة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setRecsRetryNonce((n) => n + 1)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] text-[11.5px] font-bold cursor-pointer hover:border-[var(--accent)]"
+                        >
+                          <RefreshCw className={`w-3 h-3 ${recsLoading ? 'animate-spin' : ''}`} />
+                          <span>تحديث</span>
+                        </button>
+                      </div>
                     </div>
 
-                    {recommendations.length === 0 ? (
+                    {recsLoading && recommendations.length === 0 ? (
                       <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-[13.5px] text-[var(--ink-secondary)]">
                         جاري تحميل ترشيحات الصناديق الحية من قاعدة بيانات ميزان...
+                      </div>
+                    ) : recommendations.length === 0 ? (
+                      <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+                        <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                          {recsError ? 'تعذر الاتصال بخادم الصناديق حالياً.' : 'لم يتم العثور على ترشيحات مطابقة بعد.'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setRecsRetryNonce((n) => n + 1)}
+                          className="px-4 py-1.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[12.5px] font-bold cursor-pointer"
+                        >
+                          إعادة المحاولة
+                        </button>
                       </div>
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
