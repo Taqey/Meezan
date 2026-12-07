@@ -132,6 +132,16 @@ async function apiFetchUncached<T = unknown>(
 const GET_TTL_MS = 120_000;
 const getCache = new Map<string, { t: number; p: Promise<unknown> }>();
 
+export function clearApiGetCache(prefix?: string) {
+  if (!prefix) {
+    getCache.clear();
+    return;
+  }
+  for (const k of getCache.keys()) {
+    if (k.startsWith(prefix)) getCache.delete(k);
+  }
+}
+
 export function apiFetch<T = unknown>(
   path: string,
   init: RequestInit & { auth?: boolean } = {}

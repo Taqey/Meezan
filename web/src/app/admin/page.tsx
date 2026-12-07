@@ -20,7 +20,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, clearApiGetCache } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { SearchInput } from '@/components/MarketControls';
 import { TablePageSkeleton } from '@/components/PageSkeleton';
@@ -409,6 +409,7 @@ export default function AdminPage() {
           ? `تم تحديث ${Number(res.succeeded ?? 0)} من ${Number(res.totalStocks ?? 0)} سهم${Number(res.failed ?? 0) > 0 ? ` (فشل ${Number(res.failed)})` : ''}.`
           : 'تم بنجاح';
       notify(`تم تنفيذ "${label}" بنجاح — ${summary}`, 'ok', label);
+      clearApiGetCache();
       await loadTelemetry();
     } catch (err) {
       notify(err instanceof Error ? err.message : `تعذر تنفيذ ${label}.`, 'err', label);

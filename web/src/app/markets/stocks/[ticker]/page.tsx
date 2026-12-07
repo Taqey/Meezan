@@ -289,13 +289,13 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   }
 
   const effectiveClosingPrice =
-    tvQuote?.price != null && tvQuote.price > 0
-      ? tvQuote.price
-      : data.closingPrice != null && data.closingPrice > 0
+    data.closingPrice != null && data.closingPrice > 0
       ? data.closingPrice
+      : tvQuote?.price != null && tvQuote.price > 0
+      ? tvQuote.price
       : (histClose ?? sws?.price ?? null);
 
-  const effectivePe = tvQuote?.pe ?? data.peRatio ?? sws?.peRatio ?? null;
+  const effectivePe = data.peRatio ?? tvQuote?.pe ?? sws?.peRatio ?? null;
   const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
   const effectivePeg =
     data.pegRatio ??

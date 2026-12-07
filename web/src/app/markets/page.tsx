@@ -941,8 +941,8 @@ export default function MarketsPage() {
       const key = s.ticker.toUpperCase();
       const tv = tvLiveMap[key];
       let raw: number | null = null;
-      if (tv?.changePct != null && Number.isFinite(tv.changePct)) raw = tv.changePct;
-      else if (s.changePct != null && Number.isFinite(s.changePct)) raw = s.changePct;
+      if (s.changePct != null && Number.isFinite(s.changePct)) raw = s.changePct;
+      else if (tv?.changePct != null && Number.isFinite(tv.changePct)) raw = tv.changePct;
       else if (sectorContribChangeMap[key] != null) raw = sectorContribChangeMap[key];
       else if (dailyChangeMap[key] != null) raw = dailyChangeMap[key];
       return resolveEffectiveStockChangePct(s.ticker, raw);
@@ -956,11 +956,11 @@ export default function MarketsPage() {
         const tv = tvLiveMap[s.ticker.toUpperCase()];
         return {
           ...s,
-          closingPrice: tv?.price ?? s.closingPrice,
+          closingPrice: s.closingPrice ?? tv?.price,
           changePct: resolveStockChangePct(s),
-          marketCap: tv?.marketCap ?? s.marketCap,
-          peRatio: tv?.pe ?? s.peRatio,
-          pbRatio: tv?.pb ?? s.pbRatio,
+          marketCap: s.marketCap ?? tv?.marketCap,
+          peRatio: s.peRatio ?? tv?.pe,
+          pbRatio: s.pbRatio ?? tv?.pb,
         };
       }),
     [allStocks, tvLiveMap, resolveStockChangePct]

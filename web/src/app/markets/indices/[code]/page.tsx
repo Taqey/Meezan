@@ -110,10 +110,10 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
         const key = row.ticker.toUpperCase();
         const stk = stockMap[key];
         const tv = tvLiveMap[key];
-        const price = tv?.price ?? row.closingPrice ?? row.closePrice ?? stk?.closingPrice ?? null;
-        const rawChangePct = tv?.changePct ?? row.changePct ?? stk?.changePct ?? dailyChangeMap[key] ?? null;
+        const price = row.closingPrice ?? row.closePrice ?? stk?.closingPrice ?? tv?.price ?? null;
+        const rawChangePct = row.changePct ?? stk?.changePct ?? tv?.changePct ?? dailyChangeMap[key] ?? null;
         const changePct = resolveEffectiveStockChangePct(row.ticker, rawChangePct);
-        const marketCap = tv?.marketCap ?? row.marketCap ?? stk?.marketCap ?? null;
+        const marketCap = row.marketCap ?? stk?.marketCap ?? tv?.marketCap ?? null;
         return {
           ...row,
           nameAr: row.nameAr || stk?.nameAr || row.ticker,
