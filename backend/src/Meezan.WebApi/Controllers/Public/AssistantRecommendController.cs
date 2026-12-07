@@ -31,18 +31,30 @@ public class AssistantRecommendController : ControllerBase
 
     public sealed record RecommendFundsRequest(List<string> Buckets, bool HalalOnly = true);
 
-    private sealed record FundPerfStats(
+    private sealed record CandidateRaw(
         FundListItemDto Fund,
         List<FundPriceHistory> History,
         DateTime? EarliestDate,
         DateTime? LatestDate,
         decimal? LatestPrice,
         decimal? YtdReturnPct,
-        decimal? CommonPeriodReturnPct);
+        decimal? OneYearReturnPct,
+        decimal? ThreeYearReturnPct,
+        decimal? SinceInceptionReturnPct,
+        int AgeDays);
+
+    private sealed record ScoredCandidate(
+        CandidateRaw Raw,
+        decimal? MajorityPeriodReturnPct,
+        decimal FairScore,
+        string LongTermLabelAr,
+        decimal? LongTermReturnPct,
+        bool IsNewFund);
 
     /// <summary>
     /// Recommends a distinct #1 ranked fund (plus a #2 alternative) for each requested portfolio bucket
-    /// ranked fairly by YTD return + Common-Period return starting from the newest peer's inception date.
+    /// using Available-Horizon Peer Percentile (40% YTD + 30% 1Y + 30% Long-Term) with Empirical Bayes
+    /// shrinkage so neither established funds nor high-performing new funds are penalized unfairly.
     /// </summary>
     [HttpPost("recommend-funds")]
     public async Task<IActionResult> RecommendFunds([FromBody] RecommendFundsRequest req, CancellationToken ct)
@@ -88,17 +100,18 @@ public class AssistantRecommendController : ControllerBase
             var pick = await PickForBucketAsync(bucket, allFunds, req.HalalOnly, usedIds, ct);
             if (pick.Primary is not null)
             {
-                usedIds.Add(pick.Primary.Fund.Id);
+                usedIds.Add(pick.Primary.Raw.Fund.Id);
                 output.Add(new
                 {
                     bucket,
-                    fund = pick.Primary.Fund,
-                    alternative = pick.Alternative?.Fund,
-                    ytdReturnPct = pick.Primary.YtdReturnPct,
-                    commonPeriodReturnPct = pick.Primary.CommonPeriodReturnPct,
-                    commonStartYear = pick.CommonStartYear,
-                    altYtdReturnPct = pick.Alternative?.YtdReturnPct,
-                    altCommonPeriodReturnPct = pick.Alternative?.CommonPeriodReturnPct,
+                    fund = pick.Primary.Raw.Fund,
+                    alternative = pick.Alternative?.Raw.Fund,
+                    ytdReturnPct = pick.Primary.Raw.YtdReturnPct,
+                    longTermLabelAr = pick.Primary.LongTermLabelAr,
+                    longTermReturnPct = pick.Primary.LongTermReturnPct,
+                    isNewFund = pick.Primary.IsNewFund,
+                    fairScore = Math.Round(pick.Primary.FairScore, 1),
+                    altYtdReturnPct = pick.Alternative?.Raw.YtdReturnPct,
                     reasonAr = pick.ReasonAr,
                     shariahReviewNote = pick.ShariahReviewNote
                 });
@@ -108,7 +121,7 @@ public class AssistantRecommendController : ControllerBase
         return Ok(new { recommendations = output });
     }
 
-    private async Task<(FundPerfStats? Primary, FundPerfStats? Alternative, int? CommonStartYear, string ReasonAr, string? ShariahReviewNote)> PickForBucketAsync(
+    private async Task<(ScoredCandidate? Primary, ScoredCandidate? Alternative, string ReasonAr, string? ShariahReviewNote)> PickForBucketAsync(
         string bucket,
         List<FundListItemDto> allFunds,
         bool halalOnly,
@@ -117,7 +130,7 @@ public class AssistantRecommendController : ControllerBase
     {
         var halalPool = halalOnly ? allFunds.Where(f => f.IsIslamic).ToList() : allFunds;
         List<FundListItemDto> candidates;
-        string baseReason;
+        string reasonAr;
 
         switch (bucket)
         {
@@ -126,9 +139,9 @@ public class AssistantRecommendController : ControllerBase
                     .Where(f => string.Equals(f.TypeSlug, "money_market", StringComparison.OrdinalIgnoreCase)
                              || string.Equals(f.TypeSlug, "fixed_income", StringComparison.OrdinalIgnoreCase))
                     .ToList();
-                baseReason = halalOnly
-                    ? "الأعلى في عائد العام الحالي والفترة المشتركة بين الصناديق النقدية والدخل الثابت الشرعية"
-                    : "الأعلى في عائد العام الحالي والفترة المشتركة بين الصناديق النقدية والدخل الثابت";
+                reasonAr = halalOnly
+                    ? "الأعلى في التقييم المتوازن (العام الحالي + آخر سنة + المدى الطويل) بين الصناديق النقدية والدخل الثابت الشرعية."
+                    : "الأعلى في التقييم المتوازن (العام الحالي + آخر سنة + المدى الطويل) بين الصناديق النقدية والدخل الثابت.";
                 break;
 
             case "capital_preservation":
@@ -141,11 +154,11 @@ public class AssistantRecommendController : ControllerBase
                         .Where(f => string.Equals(f.TypeSlug, "money_market", StringComparison.OrdinalIgnoreCase)
                                  || string.Equals(f.TypeSlug, "fixed_income", StringComparison.OrdinalIgnoreCase))
                         .ToList();
-                    baseReason = "أقرب بديل متوافق مع الشريعة لحفظ رأس المال (نقدي/دخل ثابت شرعي لعدم توفر صناديق حفظ رأس مال شرعية حالياً)";
+                    reasonAr = "أقرب بديل متوافق مع الشريعة لحفظ رأس المال (نقدي/دخل ثابت شرعي لعدم توفر صناديق حفظ رأس مال شرعية حالياً).";
                 }
                 else
                 {
-                    baseReason = "الأعلى أداءً في فئة الحفاظ على رأس المال";
+                    reasonAr = "الأعلى أداءً واستقراراً في فئة الحفاظ على رأس المال.";
                 }
                 break;
 
@@ -153,18 +166,18 @@ public class AssistantRecommendController : ControllerBase
                 candidates = halalPool
                     .Where(f => string.Equals(f.TypeSlug, "balanced", StringComparison.OrdinalIgnoreCase))
                     .ToList();
-                baseReason = halalOnly
-                    ? "أفضل صندوق متوازن شرعي يجمع بين الأسهم والدخل الثابت"
-                    : "أفضل صندوق متوازن يجمع بين النمو والدخل الثابت مع إعادة توازن تلقائية";
+                reasonAr = halalOnly
+                    ? "أفضل صندوق متوازن شرعي يجمع بين الأسهم والدخل الثابت عبر الفترات الزمنية."
+                    : "أفضل صندوق متوازن يجمع بين النمو والدخل الثابت مع إعادة توازن تلقائية.";
                 break;
 
             case "gold":
                 candidates = halalPool
                     .Where(f => string.Equals(f.TypeSlug, "gold", StringComparison.OrdinalIgnoreCase))
                     .ToList();
-                baseReason = halalOnly
-                    ? "أفضل صندوق ذهب شرعي للتحوط ضد التضخم"
-                    : "أفضل صندوق ذهب للتحوط ضد التضخم وتقلبات العملة";
+                reasonAr = halalOnly
+                    ? "أفضل صندوق ذهب شرعي للتحوط ضد التضخم بمقارنة عادلة للقديم والحديث."
+                    : "أفضل صندوق ذهب للتحوط ضد التضخم بمقارنة عادلة للقديم والحديث.";
                 break;
 
             case "core":
@@ -182,9 +195,9 @@ public class AssistantRecommendController : ControllerBase
                         .Where(f => string.Equals(f.TypeSlug, "equity", StringComparison.OrdinalIgnoreCase))
                         .ToList();
                 }
-                baseReason = halalOnly
-                    ? "الأعلى أداءً في عائد العام الحالي والفترة المشتركة بين صناديق المؤشرات الشرعية"
-                    : "الأعلى أداءً في عائد العام الحالي والفترة المشتركة بين صناديق المؤشرات الرئيسية";
+                reasonAr = halalOnly
+                    ? "الأعلى في التقييم المتوازن بين صناديق المؤشرات الشرعية (العام الحالي + الأداء التراكمي)."
+                    : "الأعلى في التقييم المتوازن بين صناديق المؤشرات الرئيسية.";
                 break;
 
             case "sat":
@@ -204,84 +217,148 @@ public class AssistantRecommendController : ControllerBase
                         ? activeIslamic
                         : allFunds.Where(f => string.Equals(f.TypeSlug, "equity", StringComparison.OrdinalIgnoreCase)).ToList());
 
-                baseReason = "الأعلى أداءً في عائد العام الحالي والفترة المشتركة بين الصناديق القطاعية";
+                reasonAr = "الأعلى تقييماً بين الصناديق القطاعية في العام الحالي والمدى المتاح.";
                 break;
 
             default:
                 candidates = halalPool;
-                baseReason = "الأعلى أداءً في الفئة المختارة";
+                reasonAr = "الأعلى أداءً واستقراراً في الفئة المختارة.";
                 break;
         }
 
         if (candidates.Count == 0)
             candidates = halalPool.Count > 0 ? halalPool : allFunds;
 
-        // Limit history fetch to top 15 candidates by 1Y/TotalScore for speed
         var shortlist = candidates
             .OrderByDescending(f => (f.TotalScore ?? 0m) * 10m + (f.Return1Y ?? -999m))
             .Take(15)
             .ToList();
 
-        var rawStats = new List<(FundListItemDto Fund, List<FundPriceHistory> History, DateTime? Earliest, DateTime? Latest, decimal? LatestPrice, decimal? Ytd)>();
+        var rawList = new List<CandidateRaw>(shortlist.Count);
         foreach (var fund in shortlist)
         {
             var hist = await GetCachedHistoryAsync(fund.Id, ct);
             DateTime? earliest = hist.Count > 0 ? hist[0].Date.Date : null;
             DateTime? latest = hist.Count > 0 ? hist[^1].Date.Date : null;
             decimal? latestPrice = hist.Count > 0 ? hist[^1].Price : fund.CurrentPrice;
-            decimal? ytd = ComputeYtdReturn(hist, latest, latestPrice);
-            rawStats.Add((fund, hist, earliest, latest, latestPrice, ytd));
+            var ageDays = earliest.HasValue && latest.HasValue
+                ? Math.Max(0, (int)(latest.Value - earliest.Value).TotalDays)
+                : 0;
+
+            var ytd = ComputeYtdReturn(hist, latest, latestPrice);
+            decimal? oneYear = fund.Return1Y.HasValue ? Math.Round(fund.Return1Y.Value, 1) : null;
+            decimal? threeYear = fund.Return3Y.HasValue ? Math.Round(fund.Return3Y.Value, 1) : null;
+            var sinceInc = ComputeReturnSince(hist, earliest ?? DateTime.UtcNow.Date, latestPrice);
+
+            rawList.Add(new CandidateRaw(fund, hist, earliest, latest, latestPrice, ytd, oneYear, threeYear, sinceInc, ageDays));
         }
 
-        // Common comparison start date = newest fund inception date among peers with >= 45 days of data
-        var eligibleStarts = rawStats
-            .Where(s => s.Earliest.HasValue && s.Latest.HasValue && (s.Latest.Value - s.Earliest.Value).TotalDays >= 45)
-            .Select(s => s.Earliest!.Value)
+        // Compute majority 75%-coverage start date for newer categories lacking 3Y history
+        var eligibleStarts = rawList
+            .Where(r => r.EarliestDate.HasValue && r.AgeDays >= 45)
+            .Select(r => r.EarliestDate!.Value)
+            .OrderBy(d => d)
             .ToList();
 
-        DateTime? commonStart = eligibleStarts.Count > 0 ? eligibleStarts.Max() : null;
-        int? commonStartYear = commonStart?.Year;
-
-        var perfList = rawStats.Select(s =>
+        DateTime? majorityStart = null;
+        if (eligibleStarts.Count > 0)
         {
-            decimal? commonRet = commonStart.HasValue
-                ? ComputeReturnSince(s.History, commonStart.Value, s.LatestPrice)
-                : null;
-            return new FundPerfStats(s.Fund, s.History, s.Earliest, s.Latest, s.LatestPrice, s.Ytd, commonRet);
-        }).ToList();
-
-        decimal CompositeScore(FundPerfStats p)
-        {
-            if (p.YtdReturnPct.HasValue && p.CommonPeriodReturnPct.HasValue)
-                return 0.55m * p.YtdReturnPct.Value + 0.45m * p.CommonPeriodReturnPct.Value;
-            if (p.YtdReturnPct.HasValue)
-                return p.YtdReturnPct.Value;
-            if (p.Fund.Return1Y.HasValue)
-                return p.Fund.Return1Y.Value;
-            return p.Fund.TotalScore ?? -999m;
+            var idx75 = Math.Min(eligibleStarts.Count - 1, (int)Math.Floor((eligibleStarts.Count - 1) * 0.75));
+            majorityStart = eligibleStarts[idx75];
         }
 
-        var ranked = perfList
-            .OrderByDescending(p => p.YtdReturnPct.HasValue || p.CommonPeriodReturnPct.HasValue ? 1 : 0)
-            .ThenByDescending(CompositeScore)
-            .ToList();
+        var majorityReturns = rawList.ToDictionary(
+            r => r.Fund.Id,
+            r => majorityStart.HasValue ? ComputeReturnSince(r.History, majorityStart.Value, r.LatestPrice) : null
+        );
 
-        var primary = ranked.FirstOrDefault(p => !usedIds.Contains(p.Fund.Id)) ?? ranked.FirstOrDefault();
+        var ytdValues = rawList.Where(r => r.YtdReturnPct.HasValue).Select(r => r.YtdReturnPct!.Value).ToList();
+        var oneYearValues = rawList.Where(r => r.OneYearReturnPct.HasValue).Select(r => r.OneYearReturnPct!.Value).ToList();
+        var threeYearValues = rawList.Where(r => r.ThreeYearReturnPct.HasValue).Select(r => r.ThreeYearReturnPct!.Value).ToList();
+        var majorityValues = majorityReturns.Values.Where(v => v.HasValue).Select(v => v!.Value).ToList();
+        bool use3YForLongTerm = threeYearValues.Count >= 2;
+
+        var scored = rawList.Select(r =>
+        {
+            var ytdRank = r.YtdReturnPct.HasValue
+                ? ComputePercentileRank(r.YtdReturnPct.Value, ytdValues)
+                : 50m;
+
+            // Empirical Bayes shrinkage for 1Y if fund is younger than 1 year
+            var oneYearRank = r.OneYearReturnPct.HasValue
+                ? ComputePercentileRank(r.OneYearReturnPct.Value, oneYearValues)
+                : 50m + 0.35m * (ytdRank - 50m);
+
+            decimal longTermRank;
+            if (use3YForLongTerm)
+            {
+                longTermRank = r.ThreeYearReturnPct.HasValue
+                    ? ComputePercentileRank(r.ThreeYearReturnPct.Value, threeYearValues)
+                    : 50m + 0.25m * (ytdRank - 50m);
+            }
+            else if (majorityReturns[r.Fund.Id].HasValue && majorityValues.Count >= 2)
+            {
+                longTermRank = ComputePercentileRank(majorityReturns[r.Fund.Id]!.Value, majorityValues);
+            }
+            else
+            {
+                longTermRank = oneYearRank;
+            }
+
+            var fairScore = 0.40m * ytdRank
+                          + 0.30m * oneYearRank
+                          + 0.30m * longTermRank
+                          + 0.001m * (r.Fund.TotalScore ?? 0m);
+
+            string longTermLabelAr;
+            decimal? longTermReturnPct;
+            bool isNewFund;
+
+            if (r.ThreeYearReturnPct.HasValue)
+            {
+                longTermLabelAr = "آخر 3 سنوات";
+                longTermReturnPct = r.ThreeYearReturnPct.Value;
+                isNewFund = false;
+            }
+            else if (r.OneYearReturnPct.HasValue)
+            {
+                longTermLabelAr = "آخر سنة";
+                longTermReturnPct = r.OneYearReturnPct.Value;
+                isNewFund = false;
+            }
+            else
+            {
+                var incYear = r.EarliestDate?.Year;
+                longTermLabelAr = incYear.HasValue ? $"منذ التأسيس ({incYear.Value})" : "منذ التأسيس";
+                longTermReturnPct = r.SinceInceptionReturnPct;
+                isNewFund = r.AgeDays < 365;
+            }
+
+            return new ScoredCandidate(r, majorityReturns[r.Fund.Id], fairScore, longTermLabelAr, longTermReturnPct, isNewFund);
+        })
+        .OrderByDescending(s => s.FairScore)
+        .ToList();
+
+        var primary = scored.FirstOrDefault(s => !usedIds.Contains(s.Raw.Fund.Id)) ?? scored.FirstOrDefault();
         var alternative = primary is null
             ? null
-            : ranked.FirstOrDefault(p => p.Fund.Id != primary.Fund.Id && !usedIds.Contains(p.Fund.Id));
+            : scored.FirstOrDefault(s => s.Raw.Fund.Id != primary.Raw.Fund.Id && !usedIds.Contains(s.Raw.Fund.Id));
 
         string? shariahReviewNote = null;
-        if (bucket == "sat" && halalOnly && primary is not null && !primary.Fund.IsIslamic)
+        if (bucket == "sat" && halalOnly && primary is not null && !primary.Raw.Fund.IsIslamic)
         {
             shariahReviewNote = SectorShariahReviewNote;
         }
 
-        var reasonAr = commonStartYear.HasValue
-            ? $"{baseReason} (مقارنة عادلة منذ {commonStartYear.Value})."
-            : $"{baseReason}.";
+        return (primary, alternative, reasonAr, shariahReviewNote);
+    }
 
-        return (primary, alternative, commonStartYear, reasonAr, shariahReviewNote);
+    private static decimal ComputePercentileRank(decimal value, List<decimal> peers)
+    {
+        if (peers.Count <= 1) return 50m;
+        var below = peers.Count(p => p < value);
+        var equal = peers.Count(p => p == value);
+        return ((below + 0.5m * Math.Max(0, equal - 1)) / (peers.Count - 1)) * 100m;
     }
 
     private async Task<List<FundPriceHistory>> GetCachedHistoryAsync(int fundId, CancellationToken ct)

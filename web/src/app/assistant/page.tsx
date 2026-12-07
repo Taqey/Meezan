@@ -65,10 +65,11 @@ interface RecommendedItem {
   fund: FundSummary;
   alternative?: FundSummary | null;
   ytdReturnPct?: number | null;
-  commonPeriodReturnPct?: number | null;
-  commonStartYear?: number | null;
+  longTermLabelAr?: string | null;
+  longTermReturnPct?: number | null;
+  isNewFund?: boolean;
+  fairScore?: number | null;
   altYtdReturnPct?: number | null;
-  altCommonPeriodReturnPct?: number | null;
   reasonAr?: string | null;
   shariahReviewNote?: string | null;
 }
@@ -1537,7 +1538,7 @@ export default function AssistantPage() {
                       <h3 className="text-lg font-extrabold m-0">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
                       <div className="flex items-center gap-2">
                         <span className="text-[12px] text-[var(--ink-muted)]">
-                          حسب عائد العام الحالي والفترة المشتركة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
+                          تقييم عادل متعدد الفترات: العام الحالي + المدى الطويل ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
                         </span>
                         <button
                           type="button"
@@ -1640,7 +1641,7 @@ export default function AssistantPage() {
                                 </div>
                               </Link>
 
-                              {/* Performance Comparison Badges (YTD + Common Period) */}
+                              {/* Performance Comparison Badges (YTD + Available Long-Term Horizon) */}
                               <div className="flex flex-wrap gap-1.5 text-[11.5px]">
                                 {primaryYtd != null && (
                                   <span className="px-2.5 py-1 rounded-lg bg-[var(--good-soft)] text-[var(--good)] font-bold">
@@ -1650,14 +1651,19 @@ export default function AssistantPage() {
                                     </span>
                                   </span>
                                 )}
-                                {rec.commonPeriodReturnPct != null && rec.commonStartYear && (
+                                {rec.longTermReturnPct != null && rec.longTermLabelAr && (
                                   <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] text-[var(--ink)] font-bold">
-                                    منذ {rec.commonStartYear}:{' '}
+                                    {rec.longTermLabelAr}:{' '}
                                     <span className="num-ltr text-[var(--accent)]">
-                                      {rec.commonPeriodReturnPct >= 0
-                                        ? `+${rec.commonPeriodReturnPct.toFixed(1)}%`
-                                        : `${rec.commonPeriodReturnPct.toFixed(1)}%`}
+                                      {rec.longTermReturnPct >= 0
+                                        ? `+${rec.longTermReturnPct.toFixed(1)}%`
+                                        : `${rec.longTermReturnPct.toFixed(1)}%`}
                                     </span>
+                                  </span>
+                                )}
+                                {rec.isNewFund && (
+                                  <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] font-bold">
+                                    صندوق حديث
                                   </span>
                                 )}
                               </div>
