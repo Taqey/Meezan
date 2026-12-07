@@ -475,9 +475,9 @@ export default function AssistantPage() {
     [plan.buckets]
   );
 
-  // Fetch #1 + #2 Funds per bucket when plan is active and hands_off
+  // Fetch #1 + Top 5 alternative funds per bucket whenever plan is active
   useEffect(() => {
-    if (!hasCompleted || input.experienceMode !== 'hands_off' || !bucketKeysParam) return;
+    if (!hasCompleted || !bucketKeysParam) return;
     let active = true;
     const requestedBuckets = bucketKeysParam.split(',').filter(Boolean);
     setRecsLoading(true);
@@ -1595,9 +1595,155 @@ export default function AssistantPage() {
                   </div>
                 )}
 
-                {/* Recommendations (Hands-off Funds vs Self-Directed Categories Only) */}
-                {input.experienceMode === 'hands_off' ? (
-                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6">
+                {/* Pro Investor Dual Options & Stock Portfolio Architecture Guide */}
+                {input.experienceMode === 'self_directed' && (
+                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4">
+                    <div>
+                      <span className="text-[11.5px] font-bold text-[var(--accent)] block mb-1">
+                        خيارات المستثمر المتمرس — الصناديق أو بناء محفظة أسهم بنفسك
+                      </span>
+                      <h3 className="text-lg font-extrabold m-0 mb-1.5">
+                        عندك خيارين لتنفيذ خطتك الاستثمارية
+                      </h3>
+                      <p className="text-[13.5px] text-[var(--ink-secondary)] m-0">
+                        تقدر تعتمد على <strong className="text-[var(--ink)]">ترشيحات الصناديق وأفضل 5 بدائل</strong> بالأسفل، أو تبني <strong className="text-[var(--ink)]">محفظة أسهم مباشرة</strong> بالتركيب العلمي التالي وتختبر أوزانها بأدوات <span className="num-ltr font-bold">SIM / CCM</span>:
+                      </p>
+                    </div>
+
+                    {/* 2 Options Summary Cards */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                        <span className="inline-block px-2 py-0.5 rounded-md bg-[var(--good-soft)] text-[var(--good)] text-[11px] font-bold mb-1.5">
+                          الخيار 1 — الصناديق الجاهزة
+                        </span>
+                        <h4 className="text-[14.5px] font-extrabold m-0 mb-1">تنفيذ سريع بالصناديق المرشحة</h4>
+                        <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
+                          استخدم الصندوق #1 أو افتح مودال أعلى 5 بدائل في كل فئة لتوزيع المبلغ الشهري فوراً بدون متابعة يومية للأسهم.
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                        <span className="inline-block px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[11px] font-bold mb-1.5">
+                          الخيار 2 — بناء محفظة أسهم (SIM / CCM)
+                        </span>
+                        <h4 className="text-[14.5px] font-extrabold m-0 mb-1">انتقاء الأسهم وتوزيع الأوزان علمياً</h4>
+                        <p className="text-[12.5px] text-[var(--ink-secondary)] m-0">
+                          اختر أسهمك من القطاعات بالأسفل، ثم ادخل على أداة <strong className="num-ltr">SIM / CCM</strong> لحساب التوزيع الأمثل والمخاطرة والعائد المتوقع لمحفظتك.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Scientific Equity Mix: Quality / Defensive / Offensive */}
+                    <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <strong className="text-[14px]">توازن محفظة الأسهم المقترح لشخصيتك ({plan.investorTypeAr})</strong>
+                        <span className="text-[11.5px] text-[var(--ink-muted)]">
+                          امزج بين الثلاث فئات لتقليل التذبذب
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[12.5px]">
+                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <strong className="text-[var(--ink)]">أسهم قوية مالياً (أساسية)</strong>
+                            <span className="num-ltr font-extrabold text-[var(--good)]">
+                              {plan.profileKey === 'conservative' ? '45%' : plan.profileKey === 'balanced' ? '40%' : '35%'}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
+                            شركات قيادية بميزانيات قوية، ديون منخفضة، وتدفقات نقدية مستقرة (Core Quality).
+                          </p>
+                        </div>
+                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <strong className="text-[var(--ink)]">أسهم دفاعية (حماية)</strong>
+                            <span className="num-ltr font-extrabold text-[var(--accent)]">
+                              {plan.profileKey === 'conservative' ? '35%' : plan.profileKey === 'balanced' ? '30%' : '20%'}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
+                            تحمي المحفظة وقت التراجعات: أغذية ومشروبات، أدوية ورعاية صحية، اتصالات، ومرافق.
+                          </p>
+                        </div>
+                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <strong className="text-[var(--ink)]">أسهم هجومية (نمو)</strong>
+                            <span className="num-ltr font-extrabold text-[var(--warn)]">
+                              {plan.profileKey === 'conservative' ? '20%' : plan.profileKey === 'balanced' ? '30%' : '45%'}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
+                            لرفع العائد وقت الصعود: عقارات، موارد أساسية وتعدين، تكنولوجيا، صناعة وخدمات مالية.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Target EGX Sectors to pick from */}
+                      <div className="pt-2 border-t border-[var(--border)] flex flex-col gap-2">
+                        <span className="text-[12px] font-bold text-[var(--ink)]">
+                          القطاعات المقترحة في البورصة المصرية لاختيار أسهمك:
+                        </span>
+                        <div className="flex flex-wrap gap-1.5 text-[11.5px]">
+                          {[
+                            { label: 'الأغذية والمشروبات (دفاعي)', tone: 'good' },
+                            { label: 'الرعاية الصحية والأدوية (دفاعي)', tone: 'good' },
+                            { label: 'الاتصالات والتكنولوجيا (دفاعي/نمو)', tone: 'good' },
+                            { label: 'العقارات (هجومي/تحوط)', tone: 'accent' },
+                            { label: 'الموارد الأساسية والتعدين (هجومي)', tone: 'accent' },
+                            { label: 'الكيماويات والصناعة (قوي/نمو)', tone: 'accent' },
+                            ...(!input.halalOnly
+                              ? [{ label: 'البنوك والخدمات المالية (أساسي)', tone: 'accent' }]
+                              : []),
+                          ].map((sec) => (
+                            <Link
+                              key={sec.label}
+                              href="/markets"
+                              className={`no-underline px-2.5 py-1 rounded-lg font-bold border transition-colors ${
+                                sec.tone === 'good'
+                                  ? 'bg-[var(--good-soft)] text-[var(--good)] border-transparent hover:border-[var(--good)]'
+                                  : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                              }`}
+                            >
+                              {sec.label}
+                            </Link>
+                          ))}
+                        </div>
+                        {input.halalOnly && (
+                          <p className="text-[11.5px] text-[var(--warn)] font-bold m-0">
+                            ملحوظة شرعية: فعّل فلتر «متوافق مع الشريعة» داخل بوابة الأسواق عند اختيار الأسهم الفردية لتجنب البنوك والتمويل التقليدي.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Direct Action Buttons to SIM/CCM & Markets */}
+                    <div className="flex flex-wrap gap-2.5">
+                      <Link
+                        href="/tools?tab=optimizer"
+                        className="no-underline px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] text-[13px] font-bold inline-flex items-center gap-1.5"
+                      >
+                        <span>بناء وحساب المحفظة بـ (SIM / CCM)</span>
+                        <ChevronLeft className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href="/markets"
+                        className="no-underline px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--accent)] text-[13px] font-bold inline-flex items-center gap-1.5"
+                      >
+                        <span>اختيار الأسهم من بوابة الأسواق</span>
+                        <ChevronLeft className="w-4 h-4" />
+                      </Link>
+                      {input.halalOnly && (
+                        <Link
+                          href="/tools?tab=purification"
+                          className="no-underline px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--accent)] text-[13px] font-bold inline-flex items-center gap-1.5"
+                        >
+                          <span>حاسبة التطهير الشرعي</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Recommendations (Shown for BOTH hands_off and self_directed) */}
+                <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <h3 className="text-lg font-extrabold m-0">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
                       <div className="flex items-center gap-2">
@@ -1767,15 +1913,6 @@ export default function AssistantPage() {
                       </div>
                     )}
                   </div>
-                ) : (
-                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-                    <h3 className="text-lg font-extrabold mb-2">وضع المستثمر المحترف — الفئات والأوزان فقط</h3>
-                    <p className="text-[14px] text-[var(--ink-secondary)] m-0">
-                      بناءً على اختيارك لإدارة استثماراتك بنفسك، يعرض لك ميزان نسب الأوعية والمبالغ الشهرية بدون ترشيح أسهم فردية. يمكنك استكشاف الأسهم والصناديق من{' '}
-                      <Link href="/markets" className="font-bold text-[var(--accent)]">بوابة الأسواق</Link>.
-                    </p>
-                  </div>
-                )}
               </div>
             )}
 
