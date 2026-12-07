@@ -35,15 +35,20 @@ public static class ScrapingServiceCollectionExtensions
         // Persisted job schedule settings service (singleton with in-memory caching)
         services.AddSingleton<IJobSettingsService, JobSettingsService>();
 
-        // Part 4 — Stock scraper client (TradingView Egypt Scanner primary, Mubasher fallback)
+        // Part 4 — Stock scraper clients (TradingView, Mubasher, Starta) + runtime switchable router
         services.AddHttpClient<MubasherScraperClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(30);
         });
-        services.AddHttpClient<IStockScraperClient, TradingViewScraperClient>(client =>
+        services.AddHttpClient<TradingViewScraperClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(30);
         });
+        services.AddHttpClient<StartaScraperClient>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(30);
+        });
+        services.AddScoped<IStockScraperClient, SwitchableStockScraperClient>();
         services.AddHttpClient<IMubasherMarketSnapshotClient, MubasherMarketSnapshotClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(30);

@@ -44,6 +44,17 @@ public class BackgroundServicesScheduleTests
     }
 
     [Fact]
+    public void SwitchableStockScraperClient_Normalizes_Provider_Names()
+    {
+        Assert.Equal("TradingView", SwitchableStockScraperClient.NormalizeProvider(null));
+        Assert.Equal("TradingView", SwitchableStockScraperClient.NormalizeProvider("tradingview"));
+        Assert.Equal("Mubasher", SwitchableStockScraperClient.NormalizeProvider(" Mubasher "));
+        Assert.Equal("Starta", SwitchableStockScraperClient.NormalizeProvider("STARTA"));
+        Assert.Equal("Auto", SwitchableStockScraperClient.NormalizeProvider("auto"));
+        Assert.Equal("TradingView", SwitchableStockScraperClient.NormalizeProvider("unknown"));
+    }
+
+    [Fact]
     public void CairoTimeHelper_Resolves_NonNull_TimeZone()
     {
         var tz = CairoTimeHelper.Resolve();

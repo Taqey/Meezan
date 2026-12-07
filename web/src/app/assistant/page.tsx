@@ -101,8 +101,28 @@ export default function AssistantPage() {
   // Calculator states
   const [fin, setFin] = useState({ cashPrice: 120000, downPayment: 20000, monthlyInstallment: 8500, months: 12, altReturn: 23 });
   const [re, setRe] = useState({ price: 3200000, down: 640000, mortgage: 32000, rent: 16000, years: 10, appPct: 18, invPct: 23 });
-  const [inf, setInf] = useState({ amount: 100000, infPct: 24, years: 5, retPct: 26 });
-  const [goal, setGoal] = useState({ target: 500000, years: 3, retPct: 24, infPct: 20 });
+  const [inf, setInf] = useState({ amount: 100000, infPct: 13.9, years: 5, retPct: 26 });
+  const [goal, setGoal] = useState({ target: 500000, years: 3, retPct: 24, infPct: 13.9 });
+  const [platformInflationPct, setPlatformInflationPct] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiFetch<Record<string, string>>('/api/settings/public')
+      .then((map) => {
+        if (!active || !map) return;
+        const raw = map['ASSISTANT_INFLATION_RATE'] ?? map['التضخم'];
+        const parsed = raw != null ? Number(raw) : NaN;
+        if (Number.isFinite(parsed) && parsed > 0) {
+          setPlatformInflationPct(parsed);
+          setInf((prev) => ({ ...prev, infPct: parsed }));
+          setGoal((prev) => ({ ...prev, infPct: parsed }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Hydrate saved profile from API (if authenticated) or localStorage
   useEffect(() => {
@@ -862,7 +882,14 @@ export default function AssistantPage() {
           {dashTab === 'inflation' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
-                <h2 className="text-lg font-extrabold m-0">اختبار القوة الشرائية</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-lg font-extrabold m-0">اختبار القوة الشرائية</h2>
+                  {platformInflationPct != null && (
+                    <span className="num-ltr text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      التضخم المعتمد: {platformInflationPct}%
+                    </span>
+                  )}
+                </div>
                 <FieldNum label="المبلغ الحالي (ج.م)" val={inf.amount} onChange={(v) => setInf({ ...inf, amount: v })} />
                 <FieldNum label="معدل التضخم السنوي (%)" val={inf.infPct} onChange={(v) => setInf({ ...inf, infPct: v })} />
                 <FieldNum label="عدد السنوات" val={inf.years} onChange={(v) => setInf({ ...inf, years: v })} />
@@ -885,7 +912,14 @@ export default function AssistantPage() {
           {dashTab === 'goal' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
-                <h2 className="text-lg font-extrabold m-0">محاكي الأهداف المالية</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-lg font-extrabold m-0">محاكي الأهداف المالية</h2>
+                  {platformInflationPct != null && (
+                    <span className="num-ltr text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      التضخم المعتمد: {platformInflationPct}%
+                    </span>
+                  )}
+                </div>
                 <FieldNum label="قيمة الهدف اليوم (ج.م)" val={goal.target} onChange={(v) => setGoal({ ...goal, target: v })} />
                 <FieldNum label="المدة لتحقيق الهدف (سنوات)" val={goal.years} onChange={(v) => setGoal({ ...goal, years: v })} />
                 <FieldNum label="التضخم السنوي المتوقع (%)" val={goal.infPct} onChange={(v) => setGoal({ ...goal, infPct: v })} />
