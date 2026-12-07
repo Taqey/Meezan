@@ -39,12 +39,22 @@ public class AdminSettingsController : ControllerBase
         var result = new Dictionary<string, string>(PublicDefaults, StringComparer.OrdinalIgnoreCase);
         var dbSettings = await _context.SystemSettings
             .AsNoTracking()
-            .Where(s => s.Key.StartsWith("ASSISTANT_") || s.Key.StartsWith("PUBLIC_") || s.Key == "USD_EGP_RATE")
+            .Where(s => s.Key.StartsWith("ASSISTANT_")
+                     || s.Key.StartsWith("PUBLIC_")
+                     || s.Key == "USD_EGP_RATE"
+                     || s.Key == "التضخم")
             .ToListAsync(ct);
 
         foreach (var s in dbSettings)
         {
             result[s.Key] = s.Value;
+        }
+
+        if (result.TryGetValue("التضخم", out var arabicInflation) &&
+            !string.IsNullOrWhiteSpace(arabicInflation) &&
+            !dbSettings.Any(s => string.Equals(s.Key, "ASSISTANT_INFLATION_RATE", StringComparison.OrdinalIgnoreCase)))
+        {
+            result["ASSISTANT_INFLATION_RATE"] = arabicInflation;
         }
 
         return Ok(result);
