@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -24,6 +24,7 @@ import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { StyledSelect } from '@/components/MarketControls';
+import { SmartNumberPicker } from '@/components/SmartNumberPicker';
 import {
   computeFinancialPlan,
   computeFinancingComparison,
@@ -75,13 +76,80 @@ const DEFAULT_INPUT: FinancialInput = {
   halalOnly: true,
 };
 
-const STEP_TITLES = [
-  'الدخل والمصاريف الأساسية',
-  'الأقساط والديون',
-  'السيولة والطوارئ',
-  'مستوى خبرتك في البورصة',
-  'المخاطرة والأفق والشرعية',
-];
+type QuestionId =
+  | 'monthlyIncome'
+  | 'monthlyEssentials'
+  | 'monthlyWants'
+  | 'age'
+  | 'monthlyInstallments'
+  | 'highInterestDebt'
+  | 'debtAprPct'
+  | 'cashSavings'
+  | 'dependents'
+  | 'experienceMode'
+  | 'riskTolerance'
+  | 'horizon'
+  | 'halalOnly';
+
+interface QuestionMeta {
+  title: string;
+  subtitle: string;
+}
+
+const QUESTION_META: Record<QuestionId, QuestionMeta> = {
+  monthlyIncome: {
+    title: 'كم دخلك الشهري الصافي تقريباً؟',
+    subtitle: 'اختر القيمة الأقرب أو حرّك المؤشر — بدون كتابة.',
+  },
+  monthlyEssentials: {
+    title: 'كم مصاريفك الأساسية شهرياً؟',
+    subtitle: 'الإيجار، الأكل، الفواتير، المواصلات، والالتزامات الثابتة.',
+  },
+  monthlyWants: {
+    title: 'كم تصرف تقريباً على الترفيه والمصاريف المتغيرة؟',
+    subtitle: 'الخروجات، الاشتراكات، التسوق الشخصي، والمصاريف غير الضرورية.',
+  },
+  age: {
+    title: 'كم عمرك؟',
+    subtitle: 'يساعدنا العمر في ضبط درجة الأمان والأفق الاستثماري المناسب لك.',
+  },
+  monthlyInstallments: {
+    title: 'هل عليك أقساط شهرية حالياً؟',
+    subtitle: 'أقساط سلع، سيارة، أو تمويل شهري ملتزم بسداده.',
+  },
+  highInterestDebt: {
+    title: 'هل عليك ديون بفائدة مرتفعة؟',
+    subtitle: 'مثل بطاقات الائتمان أو القروض الاستهلاكية.',
+  },
+  debtAprPct: {
+    title: 'كم نسبة الفائدة السنوية التقريبية على هذا الدين؟',
+    subtitle: 'تساعدنا في تحديد هل سداد الدين أولى من الاستثمار الآن.',
+  },
+  cashSavings: {
+    title: 'كم السيولة النقدية المتاحة معك حالياً للطوارئ؟',
+    subtitle: 'كاش أو حساب جاري/توفير متاح للسحب الفوري.',
+  },
+  dependents: {
+    title: 'هل تعول أسرة أو لديك التزامات إعالة؟',
+    subtitle: 'إعالة أسرة ترفع صندوق الطوارئ الموصى به إلى 6 أشهر أمان.',
+  },
+  experienceMode: {
+    title: 'ما مستوى خبرتك ووقتك للاستثمار؟',
+    subtitle: 'نختار لك أسلوب التوصية الأنسب لوقتك.',
+  },
+  riskTolerance: {
+    title: 'ما مدى تقبلك لتقلبات السوق والمخاطرة؟',
+    subtitle: 'يحدد نسبة الأصول المتوازنة مقابل الأسهم والنمو في محفظتك.',
+  },
+  horizon: {
+    title: 'ما أفقك الزمني للاستثمار؟',
+    subtitle: 'المدة التي لا تحتاج فيها لاسترداد أموالك المستثمرة.',
+  },
+  halalOnly: {
+    title: 'هل تفضل الأدوات المتوافقة مع الشريعة فقط؟',
+    subtitle: 'آخر خطوة قبل بناء خطتك المالية الشخصية وفتح الأدوات.',
+  },
+};
 
 export default function AssistantPage() {
   const { user } = useAuth();
@@ -90,6 +158,7 @@ export default function AssistantPage() {
   const [hasCompleted, setHasCompleted] = useState(false);
   const [step, setStep] = useState(0);
   const [input, setInput] = useState<FinancialInput>(DEFAULT_INPUT);
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [dashTab, setDashTab] = useState<DashTab>('plan');
 
   const [recommendations, setRecommendations] = useState<RecommendedItem[]>([]);
@@ -257,7 +326,81 @@ export default function AssistantPage() {
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+    };
+  }, []);
+
+  const activeQuestions = useMemo<QuestionId[]>(() => {
+    const base: QuestionId[] = [
+      'monthlyIncome',
+      'monthlyEssentials',
+      'monthlyWants',
+      'age',
+      'monthlyInstallments',
+      'highInterestDebt',
+    ];
+    if (input.highInterestDebt > 0) base.push('debtAprPct');
+    base.push('cashSavings', 'dependents', 'experienceMode', 'riskTolerance', 'horizon', 'halalOnly');
+    return base;
+  }, [input.highInterestDebt]);
+
+  const safeStep = Math.min(step, activeQuestions.length - 1);
+  const currentQuestionId = activeQuestions[safeStep];
+  const currentMeta = QUESTION_META[currentQuestionId];
+
+  const clearAutoAdvance = () => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+  };
+
+  const goToNextQuestion = () => {
+    clearAutoAdvance();
+    setStep((s) => Math.min(activeQuestions.length - 1, s + 1));
+  };
+
+  const goToPrevQuestion = () => {
+    clearAutoAdvance();
+    setStep((s) => Math.max(0, s - 1));
+  };
+
+  const advanceWithDelay = () => {
+    clearAutoAdvance();
+    autoAdvanceTimerRef.current = setTimeout(() => {
+      setStep((s) => Math.min(activeQuestions.length - 1, s + 1));
+    }, 180);
+  };
+
+  const essentialPresets = useMemo(() => {
+    const inc = Math.max(input.monthlyIncome, 3000);
+    const ratios = [
+      { pct: 30, label: 'مقتصدة (30%)' },
+      { pct: 45, label: 'متوازنة (45%)' },
+      { pct: 60, label: 'مرتفعة (60%)' },
+      { pct: 75, label: 'ضغط عالٍ (75%)' },
+    ];
+    const seen = new Set<number>();
+    return ratios
+      .map((r) => {
+        const val = Math.round((inc * (r.pct / 100)) / 500) * 500;
+        return {
+          label: `${val.toLocaleString('en-US')} ج.م`,
+          value: val,
+          sublabel: r.label,
+        };
+      })
+      .filter((item) => {
+        if (seen.has(item.value)) return false;
+        seen.add(item.value);
+        return true;
+      });
+  }, [input.monthlyIncome]);
+
   const completeWizard = async () => {
+    clearAutoAdvance();
     await persistProfile(input);
     setHasCompleted(true);
     setDashTab('plan');
@@ -350,17 +493,17 @@ export default function AssistantPage() {
       {/* ==================== FIRST-RUN FULL-SCREEN GATED WIZARD ==================== */}
       {!hasCompleted ? (
         <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-          <div className="w-full max-w-2xl rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-10 shadow-lg">
+          <div className="w-full max-w-2xl rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-10 shadow-lg min-w-0">
             {/* Step Progress */}
             <div className="flex items-center justify-between gap-4 mb-6">
-              <span className="text-[13px] font-bold text-[var(--accent)]">
-                الخطوة {step + 1} من {STEP_TITLES.length}
+              <span className="text-[13px] font-bold text-[var(--accent)] shrink-0">
+                السؤال {safeStep + 1} من {activeQuestions.length}
               </span>
               <div className="flex-1 h-2 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
                 <motion.div
                   className="h-full bg-[var(--accent)] rounded-full"
                   initial={false}
-                  animate={{ width: `${((step + 1) / STEP_TITLES.length) * 100}%` }}
+                  animate={{ width: `${((safeStep + 1) / activeQuestions.length) * 100}%` }}
                   transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
                 />
               </div>
@@ -368,54 +511,215 @@ export default function AssistantPage() {
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={step}
+                key={currentQuestionId}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.2 }}
+                className="min-w-0"
               >
-                <h1 className="text-2xl font-extrabold mb-2">{STEP_TITLES[step]}</h1>
-                <p className="text-[14px] text-[var(--ink-secondary)] mb-6">
-                  أجب بدقة لنبني لك خطتك المالية، وبعدها ستفتح لك كل أدوات القرار والمحفظة تلقائياً.
-                </p>
+                <h1 className="text-xl sm:text-2xl font-extrabold mb-2">{currentMeta.title}</h1>
+                <p className="text-[14px] text-[var(--ink-secondary)] mb-6">{currentMeta.subtitle}</p>
 
-                {step === 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <FieldNum label="الدخل الشهري الصافي (ج.م)" val={input.monthlyIncome} onChange={(v) => setInput({ ...input, monthlyIncome: v })} />
-                    <FieldNum label="المصاريف الأساسية الشهرية (ج.م)" val={input.monthlyEssentials} onChange={(v) => setInput({ ...input, monthlyEssentials: v })} />
-                    <FieldNum label="المصاريف الترفيهية / المتغيرة (ج.م)" val={input.monthlyWants} onChange={(v) => setInput({ ...input, monthlyWants: v })} />
-                    <FieldNum label="العمر (سنة)" val={input.age} onChange={(v) => setInput({ ...input, age: v })} />
-                  </div>
+                {currentQuestionId === 'monthlyIncome' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.monthlyIncome}
+                    onChange={(v) => setInput({ ...input, monthlyIncome: v })}
+                    min={3000}
+                    max={150000}
+                    step={1000}
+                    unit="ج.م"
+                    presets={[
+                      { label: '8,000', value: 8000, sublabel: 'بداية المسار' },
+                      { label: '15,000', value: 15000, sublabel: 'متوسط أول' },
+                      { label: '25,000', value: 25000, sublabel: 'متوسط مريح' },
+                      { label: '40,000', value: 40000, sublabel: 'دخل جيد' },
+                      { label: '60,000', value: 60000, sublabel: 'دخل مرتفع' },
+                      { label: '100,000', value: 100000, sublabel: 'فئة عليا' },
+                    ]}
+                  />
                 )}
 
-                {step === 1 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <FieldNum label="إجمالي الأقساط الشهرية الحالية (ج.م)" val={input.monthlyInstallments} onChange={(v) => setInput({ ...input, monthlyInstallments: v })} />
-                    <FieldNum label="ديون عالية الفائدة قائمة (بطاقات/قروض)" val={input.highInterestDebt} onChange={(v) => setInput({ ...input, highInterestDebt: v })} />
-                    <FieldNum label="نسبة الفائدة السنوية للدين (%)" val={input.debtAprPct} onChange={(v) => setInput({ ...input, debtAprPct: v })} />
-                  </div>
+                {currentQuestionId === 'monthlyEssentials' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.monthlyEssentials}
+                    onChange={(v) => setInput({ ...input, monthlyEssentials: v })}
+                    min={0}
+                    max={Math.max(input.monthlyIncome, 50000)}
+                    step={500}
+                    unit="ج.م"
+                    presets={essentialPresets}
+                  />
                 )}
 
-                {step === 2 && (
-                  <div className="flex flex-col gap-4">
-                    <FieldNum label="السيولة النقدية المتاحة حالياً للطوارئ (ج.م)" val={input.cashSavings} onChange={(v) => setInput({ ...input, cashSavings: v })} />
-                    <label className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={input.dependents}
-                        onChange={(e) => setInput({ ...input, dependents: e.target.checked })}
-                        className="w-4 h-4 accent-[var(--accent)]"
-                      />
-                      <span className="font-semibold text-[14px]">لدي أسرة أو التزامات إعالة (يرفع صندوق الطوارئ إلى 6 أشهر)</span>
-                    </label>
-                  </div>
+                {currentQuestionId === 'monthlyWants' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.monthlyWants}
+                    onChange={(v) => setInput({ ...input, monthlyWants: v })}
+                    min={0}
+                    max={Math.max(Math.round(input.monthlyIncome * 0.6), 20000)}
+                    step={500}
+                    unit="ج.م"
+                    presets={[
+                      { label: 'لا شيء (0)', value: 0, sublabel: 'تقشف كامل' },
+                      { label: '1,500', value: 1500, sublabel: 'محدود' },
+                      { label: '3,000', value: 3000, sublabel: 'معتدل' },
+                      { label: '5,000', value: 5000, sublabel: 'متوسط' },
+                      { label: '8,000', value: 8000, sublabel: 'مرن' },
+                      { label: '12,000', value: 12000, sublabel: 'مرتفع' },
+                    ]}
+                  />
                 )}
 
-                {step === 3 && (
+                {currentQuestionId === 'age' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.age}
+                    onChange={(v) => setInput({ ...input, age: v })}
+                    min={18}
+                    max={70}
+                    step={1}
+                    unit="سنة"
+                    presets={[
+                      { label: 'أقل من 25', value: 23, sublabel: 'شباب وبداية' },
+                      { label: '25 – 34', value: 29, sublabel: 'نمو وتأسيس' },
+                      { label: '35 – 44', value: 39, sublabel: 'استقرار ونمو' },
+                      { label: '45 – 54', value: 49, sublabel: 'توازن وحفظ' },
+                      { label: '55 فأكثر', value: 58, sublabel: 'أمان وتقاعد' },
+                    ]}
+                  />
+                )}
+
+                {currentQuestionId === 'monthlyInstallments' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.monthlyInstallments}
+                    onChange={(v) => setInput({ ...input, monthlyInstallments: v })}
+                    min={0}
+                    max={Math.max(input.monthlyIncome, 50000)}
+                    step={500}
+                    unit="ج.م"
+                    presets={[
+                      { label: 'لا توجد (0)', value: 0, sublabel: 'بدون أقساط' },
+                      { label: '2,000', value: 2000 },
+                      { label: '5,000', value: 5000 },
+                      { label: '10,000', value: 10000 },
+                      { label: '15,000', value: 15000 },
+                      { label: '25,000', value: 25000 },
+                    ]}
+                  />
+                )}
+
+                {currentQuestionId === 'highInterestDebt' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.highInterestDebt}
+                    onChange={(v) => setInput({ ...input, highInterestDebt: v })}
+                    min={0}
+                    max={300000}
+                    step={5000}
+                    unit="ج.م"
+                    presets={[
+                      { label: 'لا توجد ديون (0)', value: 0, sublabel: 'وضع سليم' },
+                      { label: '10,000', value: 10000 },
+                      { label: '25,000', value: 25000 },
+                      { label: '50,000', value: 50000 },
+                      { label: '100,000', value: 100000 },
+                      { label: '200,000', value: 200000 },
+                    ]}
+                  />
+                )}
+
+                {currentQuestionId === 'debtAprPct' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.debtAprPct}
+                    onChange={(v) => setInput({ ...input, debtAprPct: v })}
+                    min={5}
+                    max={60}
+                    step={1}
+                    unit="%"
+                    presets={[
+                      { label: '18%', value: 18, sublabel: 'منخفضة نسبياً' },
+                      { label: '24%', value: 24, sublabel: 'متوسطة' },
+                      { label: '30%', value: 30, sublabel: 'مرتفعة' },
+                      { label: '36%', value: 36, sublabel: 'فائدة بطاقة' },
+                      { label: '42%', value: 42, sublabel: 'عالية جداً' },
+                      { label: '48%', value: 48, sublabel: 'حرجة' },
+                    ]}
+                  />
+                )}
+
+                {currentQuestionId === 'cashSavings' && (
+                  <SmartNumberPicker
+                    variant="wizard"
+                    value={input.cashSavings}
+                    onChange={(v) => setInput({ ...input, cashSavings: v })}
+                    min={0}
+                    max={1000000}
+                    step={5000}
+                    unit="ج.م"
+                    presets={[
+                      { label: 'لا يوجد (0)', value: 0, sublabel: 'تحتاج بناء طوارئ' },
+                      { label: '15,000', value: 15000 },
+                      { label: '50,000', value: 50000 },
+                      { label: '100,000', value: 100000 },
+                      { label: '250,000', value: 250000 },
+                      { label: '500,000', value: 500000 },
+                    ]}
+                  />
+                )}
+
+                {currentQuestionId === 'dependents' && (
                   <div className="grid grid-cols-1 gap-3">
                     <button
                       type="button"
-                      onClick={() => setInput({ ...input, experienceMode: 'hands_off' })}
+                      onClick={() => {
+                        setInput({ ...input, dependents: true });
+                        advanceWithDelay();
+                      }}
+                      className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
+                        input.dependents
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)]'
+                      }`}
+                    >
+                      <strong className="block text-[16px] mb-1">نعم، أعول أسرة أو لدي التزامات إعالة</strong>
+                      <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                        سيضبط ميزان صندوق الطوارئ تلقائياً ليغطي 6 أشهر من المصاريف الأساسية.
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInput({ ...input, dependents: false });
+                        advanceWithDelay();
+                      }}
+                      className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
+                        !input.dependents
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)]'
+                      }`}
+                    >
+                      <strong className="block text-[16px] mb-1">لا، مسؤول عن نفسي فقط</strong>
+                      <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                        يكفي صندوق طوارئ يغطي 3 أشهر قبل التوسع في الاستثمار.
+                      </span>
+                    </button>
+                  </div>
+                )}
+
+                {currentQuestionId === 'experienceMode' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInput({ ...input, experienceMode: 'hands_off' });
+                        advanceWithDelay();
+                      }}
                       className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
                         input.experienceMode === 'hands_off'
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
@@ -429,7 +733,10 @@ export default function AssistantPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setInput({ ...input, experienceMode: 'self_directed' })}
+                      onClick={() => {
+                        setInput({ ...input, experienceMode: 'self_directed' });
+                        advanceWithDelay();
+                      }}
                       className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
                         input.experienceMode === 'self_directed'
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
@@ -444,89 +751,138 @@ export default function AssistantPage() {
                   </div>
                 )}
 
-                {step === 4 && (
-                  <div className="flex flex-col gap-5">
-                    <div>
-                      <span className="block text-[13px] font-bold mb-2">تقبل المخاطر وتقلبات السوق</span>
-                      <div className="grid grid-cols-3 gap-2">
-                        {(
-                          [
-                            { id: 'low', label: 'منخفض' },
-                            { id: 'medium', label: 'متوسط' },
-                            { id: 'high', label: 'مرتفع' },
-                          ] as const
-                        ).map((r) => (
-                          <button
-                            key={r.id}
-                            type="button"
-                            onClick={() => setInput({ ...input, riskTolerance: r.id })}
-                            className={`py-2.5 rounded-xl border font-bold text-[13.5px] cursor-pointer ${
-                              input.riskTolerance === r.id
-                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                                : 'border-[var(--border)] bg-[var(--bg)]'
-                            }`}
-                          >
-                            {r.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                {currentQuestionId === 'riskTolerance' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    {(
+                      [
+                        {
+                          id: 'low',
+                          label: 'منخفض — الأولوية لحفظ رأس المال',
+                          desc: 'تفضّل استقرار العائد وتجنب التذبذب الكبير حتى لو كان العائد أهدأ.',
+                        },
+                        {
+                          id: 'medium',
+                          label: 'متوسط — توازن بين الأمان والنمو',
+                          desc: 'تتقبل تذبذباً محدوداً مقابل عائد يتفوق على التضخم على المدى المتوسط.',
+                        },
+                        {
+                          id: 'high',
+                          label: 'مرتفع — السعي لأعلى نمو ممكن',
+                          desc: 'تتقبل تقلبات السوق والأسهم لفترات من أجل تعظيم العائد على المدى الطويل.',
+                        },
+                      ] as const
+                    ).map((r) => (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => {
+                          setInput({ ...input, riskTolerance: r.id });
+                          advanceWithDelay();
+                        }}
+                        className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                          input.riskTolerance === r.id
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                            : 'border-[var(--border)] bg-[var(--bg)]'
+                        }`}
+                      >
+                        <strong className="block text-[15.5px] mb-1">{r.label}</strong>
+                        <span className="text-[13px] text-[var(--ink-secondary)]">{r.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-                    <div>
-                      <span className="block text-[13px] font-bold mb-2">الأفق الزمني للاستثمار</span>
-                      <div className="grid grid-cols-3 gap-2">
-                        {(
-                          [
-                            { id: 'short', label: 'أقل من سنتين' },
-                            { id: 'medium', label: '3–5 سنوات' },
-                            { id: 'long', label: 'أكثر من 5 سنوات' },
-                          ] as const
-                        ).map((h) => (
-                          <button
-                            key={h.id}
-                            type="button"
-                            onClick={() => setInput({ ...input, horizon: h.id })}
-                            className={`py-2.5 rounded-xl border font-bold text-[13.5px] cursor-pointer ${
-                              input.horizon === h.id
-                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                                : 'border-[var(--border)] bg-[var(--bg)]'
-                            }`}
-                          >
-                            {h.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                {currentQuestionId === 'horizon' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    {(
+                      [
+                        {
+                          id: 'short',
+                          label: 'أقل من سنتين',
+                          desc: 'السيولة قريبة الاستخدام — نركّز على الصناديق النقدية وحفظ القيمة.',
+                        },
+                        {
+                          id: 'medium',
+                          label: '3 – 5 سنوات',
+                          desc: 'أفق متوازن يجمع بين الصناديق النقدية والأسهم والذهب.',
+                        },
+                        {
+                          id: 'long',
+                          label: 'أكثر من 5 سنوات',
+                          desc: 'أفق طويل يسمح بوزن أكبر للأسهم والنمو الحقيقي فوق التضخم.',
+                        },
+                      ] as const
+                    ).map((h) => (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onClick={() => {
+                          setInput({ ...input, horizon: h.id });
+                          advanceWithDelay();
+                        }}
+                        className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                          input.horizon === h.id
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                            : 'border-[var(--border)] bg-[var(--bg)]'
+                        }`}
+                      >
+                        <strong className="block text-[15.5px] mb-1">{h.label}</strong>
+                        <span className="text-[13px] text-[var(--ink-secondary)]">{h.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-                    <label className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={input.halalOnly}
-                        onChange={(e) => setInput({ ...input, halalOnly: e.target.checked })}
-                        className="w-4 h-4 accent-[var(--accent)]"
-                      />
-                      <span className="font-semibold text-[14px]">الالتزام بالصناديق والأدوات المتوافقة مع الشريعة فقط</span>
-                    </label>
+                {currentQuestionId === 'halalOnly' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setInput({ ...input, halalOnly: true })}
+                      className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
+                        input.halalOnly
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)]'
+                      }`}
+                    >
+                      <strong className="block text-[16px] mb-1">نعم، متوافق مع الشريعة فقط</strong>
+                      <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                        يعرض ميزان الصناديق الإسلامية والأدوات المجازة شرعياً فقط.
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInput({ ...input, halalOnly: false })}
+                      className={`text-start p-5 rounded-2xl border transition-colors cursor-pointer ${
+                        !input.halalOnly
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)]'
+                      }`}
+                    >
+                      <strong className="block text-[16px] mb-1">الكل (شرعي وتقليدي)</strong>
+                      <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                        يعرض كافة الصناديق والأدوات المتاحة في السوق المصري بدون استبعاد.
+                      </span>
+                    </button>
                   </div>
                 )}
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-8 pt-5 border-t border-[var(--border)] flex items-center justify-between">
+            <div className="mt-8 pt-5 border-t border-[var(--border)] flex items-center justify-between gap-3">
               <button
                 type="button"
-                disabled={step === 0}
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                disabled={safeStep === 0}
+                onClick={goToPrevQuestion}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border-strong)] font-bold text-[13.5px] disabled:opacity-40 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
               </button>
 
-              {step < STEP_TITLES.length - 1 ? (
+              {safeStep < activeQuestions.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setStep((s) => s + 1)}
+                  onClick={goToNextQuestion}
                   className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold text-[14px] cursor-pointer"
                 >
                   <span>التالي</span>
@@ -753,7 +1109,22 @@ export default function AssistantPage() {
                         className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[14px]"
                       />
                     </div>
-                    <FieldNum label="القيمة الحالية (ج.م)" val={newAssetValue} onChange={setNewAssetValue} />
+                    <SmartNumberPicker
+                      label="القيمة الحالية"
+                      value={newAssetValue}
+                      onChange={setNewAssetValue}
+                      min={0}
+                      max={1000000}
+                      step={5000}
+                      unit="ج.م"
+                      presets={[
+                        { label: '10k', value: 10000 },
+                        { label: '25k', value: 25000 },
+                        { label: '50k', value: 50000 },
+                        { label: '100k', value: 100000 },
+                        { label: '250k', value: 250000 },
+                      ]}
+                    />
                     <button
                       type="submit"
                       className="mt-1 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold text-[14px] inline-flex items-center justify-center gap-1.5 cursor-pointer"
@@ -819,13 +1190,84 @@ export default function AssistantPage() {
           {/* TAB 3: FINANCING */}
           {dashTab === 'financing' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
+              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
                 <h2 className="text-lg font-extrabold m-0">بيانات الشراء والتمويل</h2>
-                <FieldNum label="سعر الكاش (ج.م)" val={fin.cashPrice} onChange={(v) => setFin({ ...fin, cashPrice: v })} />
-                <FieldNum label="المقدم (ج.م)" val={fin.downPayment} onChange={(v) => setFin({ ...fin, downPayment: v })} />
-                <FieldNum label="القسط الشهري (ج.م)" val={fin.monthlyInstallment} onChange={(v) => setFin({ ...fin, monthlyInstallment: v })} />
-                <FieldNum label="عدد الشهور" val={fin.months} onChange={(v) => setFin({ ...fin, months: v })} />
-                <FieldNum label="عائد الاستثمار البديل للكاش (% سنوياً)" val={fin.altReturn} onChange={(v) => setFin({ ...fin, altReturn: v })} />
+                <SmartNumberPicker
+                  label="سعر الكاش"
+                  value={fin.cashPrice}
+                  onChange={(v) => setFin({ ...fin, cashPrice: v })}
+                  min={10000}
+                  max={1000000}
+                  step={5000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '50k', value: 50000 },
+                    { label: '120k', value: 120000 },
+                    { label: '250k', value: 250000 },
+                    { label: '500k', value: 500000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="المقدم"
+                  value={fin.downPayment}
+                  onChange={(v) => setFin({ ...fin, downPayment: v })}
+                  min={0}
+                  max={Math.max(fin.cashPrice, 500000)}
+                  step={2500}
+                  unit="ج.م"
+                  presets={[
+                    { label: '0', value: 0 },
+                    { label: '20k', value: 20000 },
+                    { label: '50k', value: 50000 },
+                    { label: '100k', value: 100000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="القسط الشهري"
+                  value={fin.monthlyInstallment}
+                  onChange={(v) => setFin({ ...fin, monthlyInstallment: v })}
+                  min={500}
+                  max={60000}
+                  step={500}
+                  unit="ج.م"
+                  presets={[
+                    { label: '3,000', value: 3000 },
+                    { label: '5,000', value: 5000 },
+                    { label: '8,500', value: 8500 },
+                    { label: '15,000', value: 15000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="عدد الشهور"
+                  value={fin.months}
+                  onChange={(v) => setFin({ ...fin, months: v })}
+                  min={3}
+                  max={60}
+                  step={3}
+                  unit="شهر"
+                  presets={[
+                    { label: '6', value: 6 },
+                    { label: '12', value: 12 },
+                    { label: '24', value: 24 },
+                    { label: '36', value: 36 },
+                    { label: '48', value: 48 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="عائد الاستثمار البديل للكاش"
+                  value={fin.altReturn}
+                  onChange={(v) => setFin({ ...fin, altReturn: v })}
+                  min={5}
+                  max={45}
+                  step={1}
+                  unit="%"
+                  presets={[
+                    { label: '18%', value: 18 },
+                    { label: '21%', value: 21 },
+                    { label: '23%', value: 23 },
+                    { label: '27%', value: 27 },
+                  ]}
+                />
               </div>
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-between gap-4">
                 <div>
@@ -852,13 +1294,83 @@ export default function AssistantPage() {
           {/* TAB 4: REAL ESTATE */}
           {dashTab === 'realestate' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
+              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
                 <h2 className="text-lg font-extrabold m-0">مقارنة التمليك بالإيجار</h2>
-                <FieldNum label="سعر الشقة (ج.م)" val={re.price} onChange={(v) => setRe({ ...re, price: v })} />
-                <FieldNum label="المقدم (ج.م)" val={re.down} onChange={(v) => setRe({ ...re, down: v })} />
-                <FieldNum label="قسط التمليك الشهري (ج.م)" val={re.mortgage} onChange={(v) => setRe({ ...re, mortgage: v })} />
-                <FieldNum label="الإيجار الشهري المكافئ (ج.م)" val={re.rent} onChange={(v) => setRe({ ...re, rent: v })} />
-                <FieldNum label="المدة (سنوات)" val={re.years} onChange={(v) => setRe({ ...re, years: v })} />
+                <SmartNumberPicker
+                  label="سعر الشقة"
+                  value={re.price}
+                  onChange={(v) => setRe({ ...re, price: v })}
+                  min={500000}
+                  max={15000000}
+                  step={100000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '1.5M', value: 1500000 },
+                    { label: '3.2M', value: 3200000 },
+                    { label: '5M', value: 5000000 },
+                    { label: '8M', value: 8000000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="المقدم"
+                  value={re.down}
+                  onChange={(v) => setRe({ ...re, down: v })}
+                  min={100000}
+                  max={Math.max(re.price, 3000000)}
+                  step={50000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '300k', value: 300000 },
+                    { label: '640k', value: 640000 },
+                    { label: '1M', value: 1000000 },
+                    { label: '2M', value: 2000000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="قسط التمليك الشهري"
+                  value={re.mortgage}
+                  onChange={(v) => setRe({ ...re, mortgage: v })}
+                  min={5000}
+                  max={150000}
+                  step={1000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '15k', value: 15000 },
+                    { label: '32k', value: 32000 },
+                    { label: '50k', value: 50000 },
+                    { label: '80k', value: 80000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="الإيجار الشهري المكافئ"
+                  value={re.rent}
+                  onChange={(v) => setRe({ ...re, rent: v })}
+                  min={3000}
+                  max={80000}
+                  step={1000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '8k', value: 8000 },
+                    { label: '16k', value: 16000 },
+                    { label: '25k', value: 25000 },
+                    { label: '40k', value: 40000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="المدة"
+                  value={re.years}
+                  onChange={(v) => setRe({ ...re, years: v })}
+                  min={3}
+                  max={20}
+                  step={1}
+                  unit="سنة"
+                  presets={[
+                    { label: '5', value: 5 },
+                    { label: '8', value: 8 },
+                    { label: '10', value: 10 },
+                    { label: '15', value: 15 },
+                  ]}
+                />
               </div>
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
                 <h3 className="text-2xl font-extrabold m-0">
@@ -881,7 +1393,7 @@ export default function AssistantPage() {
           {/* TAB 5: INFLATION */}
           {dashTab === 'inflation' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
+              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-lg font-extrabold m-0">اختبار القوة الشرائية</h2>
                   {platformInflationPct != null && (
@@ -890,10 +1402,67 @@ export default function AssistantPage() {
                     </span>
                   )}
                 </div>
-                <FieldNum label="المبلغ الحالي (ج.م)" val={inf.amount} onChange={(v) => setInf({ ...inf, amount: v })} />
-                <FieldNum label="معدل التضخم السنوي (%)" val={inf.infPct} onChange={(v) => setInf({ ...inf, infPct: v })} />
-                <FieldNum label="عدد السنوات" val={inf.years} onChange={(v) => setInf({ ...inf, years: v })} />
-                <FieldNum label="العائد الاستثماري المستهدف (%)" val={inf.retPct} onChange={(v) => setInf({ ...inf, retPct: v })} />
+                <SmartNumberPicker
+                  label="المبلغ الحالي"
+                  value={inf.amount}
+                  onChange={(v) => setInf({ ...inf, amount: v })}
+                  min={10000}
+                  max={2000000}
+                  step={10000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '50k', value: 50000 },
+                    { label: '100k', value: 100000 },
+                    { label: '250k', value: 250000 },
+                    { label: '500k', value: 500000 },
+                    { label: '1M', value: 1000000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="معدل التضخم السنوي"
+                  value={inf.infPct}
+                  onChange={(v) => setInf({ ...inf, infPct: v })}
+                  min={5}
+                  max={40}
+                  step={0.5}
+                  unit="%"
+                  presets={[
+                    { label: `${platformInflationPct ?? 13.9}% (المعتمد)`, value: platformInflationPct ?? 13.9 },
+                    { label: '15%', value: 15 },
+                    { label: '20%', value: 20 },
+                    { label: '25%', value: 25 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="عدد السنوات"
+                  value={inf.years}
+                  onChange={(v) => setInf({ ...inf, years: v })}
+                  min={1}
+                  max={20}
+                  step={1}
+                  unit="سنة"
+                  presets={[
+                    { label: '1', value: 1 },
+                    { label: '3', value: 3 },
+                    { label: '5', value: 5 },
+                    { label: '10', value: 10 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="العائد الاستثماري المستهدف"
+                  value={inf.retPct}
+                  onChange={(v) => setInf({ ...inf, retPct: v })}
+                  min={5}
+                  max={45}
+                  step={1}
+                  unit="%"
+                  presets={[
+                    { label: '20%', value: 20 },
+                    { label: '26%', value: 26 },
+                    { label: '30%', value: 30 },
+                    { label: '35%', value: 35 },
+                  ]}
+                />
               </div>
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
                 <div className="p-4 rounded-2xl bg-[var(--bad-soft)]">
@@ -911,7 +1480,7 @@ export default function AssistantPage() {
           {/* TAB 6: GOAL PLANNER */}
           {dashTab === 'goal' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5">
+              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-lg font-extrabold m-0">محاكي الأهداف المالية</h2>
                   {platformInflationPct != null && (
@@ -920,10 +1489,68 @@ export default function AssistantPage() {
                     </span>
                   )}
                 </div>
-                <FieldNum label="قيمة الهدف اليوم (ج.م)" val={goal.target} onChange={(v) => setGoal({ ...goal, target: v })} />
-                <FieldNum label="المدة لتحقيق الهدف (سنوات)" val={goal.years} onChange={(v) => setGoal({ ...goal, years: v })} />
-                <FieldNum label="التضخم السنوي المتوقع (%)" val={goal.infPct} onChange={(v) => setGoal({ ...goal, infPct: v })} />
-                <FieldNum label="العائد المتوقع للمحفظة (%)" val={goal.retPct} onChange={(v) => setGoal({ ...goal, retPct: v })} />
+                <SmartNumberPicker
+                  label="قيمة الهدف اليوم"
+                  value={goal.target}
+                  onChange={(v) => setGoal({ ...goal, target: v })}
+                  min={50000}
+                  max={5000000}
+                  step={25000}
+                  unit="ج.م"
+                  presets={[
+                    { label: '150k', value: 150000 },
+                    { label: '300k', value: 300000 },
+                    { label: '500k', value: 500000 },
+                    { label: '1M', value: 1000000 },
+                    { label: '2M', value: 2000000 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="المدة لتحقيق الهدف"
+                  value={goal.years}
+                  onChange={(v) => setGoal({ ...goal, years: v })}
+                  min={1}
+                  max={15}
+                  step={1}
+                  unit="سنة"
+                  presets={[
+                    { label: '1', value: 1 },
+                    { label: '3', value: 3 },
+                    { label: '5', value: 5 },
+                    { label: '7', value: 7 },
+                    { label: '10', value: 10 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="التضخم السنوي المتوقع"
+                  value={goal.infPct}
+                  onChange={(v) => setGoal({ ...goal, infPct: v })}
+                  min={5}
+                  max={40}
+                  step={0.5}
+                  unit="%"
+                  presets={[
+                    { label: `${platformInflationPct ?? 13.9}% (المعتمد)`, value: platformInflationPct ?? 13.9 },
+                    { label: '15%', value: 15 },
+                    { label: '20%', value: 20 },
+                    { label: '25%', value: 25 },
+                  ]}
+                />
+                <SmartNumberPicker
+                  label="العائد المتوقع للمحفظة"
+                  value={goal.retPct}
+                  onChange={(v) => setGoal({ ...goal, retPct: v })}
+                  min={5}
+                  max={45}
+                  step={1}
+                  unit="%"
+                  presets={[
+                    { label: '20%', value: 20 },
+                    { label: '24%', value: 24 },
+                    { label: '28%', value: 28 },
+                    { label: '32%', value: 32 },
+                  ]}
+                />
               </div>
               <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
                 <div>
@@ -941,21 +1568,6 @@ export default function AssistantPage() {
           )}
         </main>
       )}
-    </div>
-  );
-}
-
-function FieldNum({ label, val, onChange }: { label: string; val: number; onChange: (n: number) => void }) {
-  return (
-    <div>
-      <label className="block text-[12.5px] font-bold text-[var(--ink-secondary)] mb-1">{label}</label>
-      <input
-        type="number"
-        min={0}
-        value={val}
-        onChange={(e) => onChange(Number(e.target.value || 0))}
-        className="num-ltr w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] text-[14.5px] font-bold"
-      />
     </div>
   );
 }
