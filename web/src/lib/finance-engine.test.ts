@@ -192,4 +192,71 @@ describe('Meezan Finance Engine (TDD)', () => {
     expect(res.expectedReturnReal).toBeLessThan(res.expectedReturnNominal);
     expect(res.buckets.reduce((s, b) => s + b.pct, 0)).toBe(100);
   });
+
+  it('allows simplifiedBalancedMode only for conservative/balanced investors without market experience or time', () => {
+    const balancedNoExp = computeFinancialPlan({
+      age: 32,
+      monthlyIncome: 30000,
+      monthlyEssentials: 12000,
+      monthlyInstallments: 0,
+      monthlyWants: 3000,
+      cashSavings: 150000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'medium',
+      behavioralScores: [5, 5, 0, 5, 5, 5, 5],
+      liquidityRisk: 'no',
+      horizon: '3_to_5',
+      experienceMode: 'hands_off',
+      halalOnly: true,
+      simplifiedBalancedMode: true,
+    });
+    expect(balancedNoExp.profileKey).toBe('balanced');
+    expect(balancedNoExp.canUseSimplifiedBalanced).toBe(true);
+    expect(balancedNoExp.buckets.find((b) => b.key === 'balanced')).toBeDefined();
+
+    const aggressive = computeFinancialPlan({
+      age: 26,
+      monthlyIncome: 30000,
+      monthlyEssentials: 10000,
+      monthlyInstallments: 0,
+      monthlyWants: 3000,
+      cashSavings: 150000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'high',
+      behavioralScores: [10, 10, 5, 10, 10, 10, 10],
+      liquidityRisk: 'no',
+      horizon: 'over_10',
+      experienceMode: 'hands_off',
+      halalOnly: true,
+      simplifiedBalancedMode: true,
+    });
+    expect(aggressive.profileKey).toBe('aggressive');
+    expect(aggressive.canUseSimplifiedBalanced).toBe(false);
+    expect(aggressive.buckets.find((b) => b.key === 'balanced')).toBeUndefined();
+
+    const experienced = computeFinancialPlan({
+      age: 32,
+      monthlyIncome: 30000,
+      monthlyEssentials: 12000,
+      monthlyInstallments: 0,
+      monthlyWants: 3000,
+      cashSavings: 150000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'medium',
+      behavioralScores: [5, 5, 10, 5, 5, 5, 5], // experienced in stocks/funds
+      liquidityRisk: 'no',
+      horizon: '3_to_5',
+      experienceMode: 'hands_off',
+      halalOnly: true,
+      simplifiedBalancedMode: true,
+    });
+    expect(experienced.canUseSimplifiedBalanced).toBe(false);
+    expect(experienced.buckets.find((b) => b.key === 'balanced')).toBeUndefined();
+  });
 });

@@ -296,6 +296,43 @@ const QUESTION_META: Record<QuestionId, QuestionMeta> = {
   },
 };
 
+function FundLogoBox({
+  src,
+  title,
+  sizeClass = 'w-11 h-11 rounded-xl p-1',
+  textClass = 'text-[12px]',
+}: {
+  src: string | null;
+  title: string;
+  sizeClass?: string;
+  textClass?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  return (
+    <div
+      className={`${sizeClass} bg-white border border-[var(--border)] shrink-0 grid place-items-center overflow-hidden`}
+    >
+      {src && !failed ? (
+        <img
+          src={src}
+          alt={title}
+          onError={() => setFailed(true)}
+          className="w-full h-full object-contain"
+        />
+      ) : (
+        <span className={`${textClass} font-extrabold text-[#0b1320]`}>
+          {title.slice(0, 2)}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function AssistantPage() {
   const { user } = useAuth();
 
@@ -1466,7 +1503,7 @@ export default function AssistantPage() {
                       <strong className="text-[var(--ink)]">لماذا هذه الخطة؟ </strong>
                       {plan.whyThisProfileAr}
                     </p>
-                    {input.experienceMode === 'hands_off' && (
+                    {plan.canUseSimplifiedBalanced && (
                       <div className="inline-flex rounded-xl bg-[var(--surface-subtle)] p-1 gap-1 shrink-0">
                         <button
                           type="button"
@@ -1634,19 +1671,7 @@ export default function AssistantPage() {
                                 href={`/markets/funds/${rec.fund.slug}`}
                                 className="no-underline text-inherit w-full flex items-center gap-3 min-w-0 group"
                               >
-                                <div className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] p-1 shrink-0 grid place-items-center overflow-hidden">
-                                  {fundLogo ? (
-                                    <img
-                                      src={fundLogo}
-                                      alt={primaryTitle}
-                                      className="w-full h-full object-contain"
-                                    />
-                                  ) : (
-                                    <span className="text-[12px] font-extrabold text-[#0b1320]">
-                                      {primaryTitle.slice(0, 2)}
-                                    </span>
-                                  )}
-                                </div>
+                                <FundLogoBox src={fundLogo} title={primaryTitle} />
 
                                 <div className="min-w-0 flex-1">
                                   <span className="text-[11.5px] font-bold text-[var(--accent)] block">
@@ -1655,16 +1680,30 @@ export default function AssistantPage() {
                                   <strong className="block text-[15px] mt-0.5 group-hover:text-[var(--accent)] transition-colors leading-snug">
                                     {primaryTitle}
                                   </strong>
-                                  <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
-                                    {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
-                                    <span className="num-ltr font-bold text-[var(--ink)]">
-                                      {bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر
-                                    </span>
+                                  <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5 truncate">
+                                    {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''}
                                   </small>
                                 </div>
                               </Link>
 
-                              {/* Performance Comparison Badges (YTD + Available Long-Term Horizon) */}
+                              {/* Highlighted Monthly Invested Amount */}
+                              <div className="px-3 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between gap-2">
+                                <span className="text-[12px] font-bold text-[var(--ink-secondary)]">
+                                  القيمة المستثمرة شهرياً
+                                </span>
+                                <div className="flex items-baseline gap-1.5 num-ltr whitespace-nowrap">
+                                  <strong className="text-[16px] font-extrabold text-[var(--good)]">
+                                    {bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP
+                                  </strong>
+                                  {bInfo && (
+                                    <span className="text-[11.5px] font-bold text-[var(--ink-muted)]">
+                                      ({bInfo.pct}%)
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Performance Comparison Badges (YTD + Long-Term Horizon + Score) */}
                               <div className="flex flex-wrap gap-1.5 text-[11.5px]">
                                 {primaryYtd != null && (
                                   <span className="px-2.5 py-1 rounded-lg bg-[var(--good-soft)] text-[var(--good)] font-bold">
@@ -1681,6 +1720,14 @@ export default function AssistantPage() {
                                       {rec.longTermReturnPct >= 0
                                         ? `+${rec.longTermReturnPct.toFixed(1)}%`
                                         : `${rec.longTermReturnPct.toFixed(1)}%`}
+                                    </span>
+                                  </span>
+                                )}
+                                {rec.fund.totalScore != null && (
+                                  <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] font-bold">
+                                    التقييم الكلي:{' '}
+                                    <span className="num-ltr">
+                                      {rec.fund.totalScore.toFixed(1)}
                                     </span>
                                   </span>
                                 )}
@@ -2413,19 +2460,12 @@ export default function AssistantPage() {
                       <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] font-extrabold text-[12px] num-ltr shrink-0 mt-0.5">
                         #{alt.rank}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-white border border-[var(--border)] p-1 shrink-0 grid place-items-center overflow-hidden">
-                        {itemLogo ? (
-                          <img
-                            src={itemLogo}
-                            alt={itemTitle}
-                            className="w-full h-full object-contain"
-                          />
-                        ) : (
-                          <span className="text-[11px] font-extrabold text-[#0b1320]">
-                            {itemTitle.slice(0, 2)}
-                          </span>
-                        )}
-                      </div>
+                      <FundLogoBox
+                        src={itemLogo}
+                        title={itemTitle}
+                        sizeClass="w-10 h-10 rounded-xl p-1"
+                        textClass="text-[11px]"
+                      />
                       <div className="min-w-0 flex-1">
                         <strong className="block text-[14.5px] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors leading-snug">
                           {itemTitle}
