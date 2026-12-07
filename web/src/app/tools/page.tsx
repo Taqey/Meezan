@@ -53,6 +53,15 @@ export default function ToolsPage() {
 
   useEffect(() => {
     try {
+      const paramTab = new URLSearchParams(window.location.search).get('tab');
+      if (
+        paramTab === 'purification' ||
+        paramTab === 'optimizer' ||
+        paramTab === 'shariah' ||
+        paramTab === 'favorites'
+      ) {
+        setTab(paramTab);
+      }
       const raw = localStorage.getItem(FAV_KEY);
       if (raw) setFavs(JSON.parse(raw));
     } catch {
