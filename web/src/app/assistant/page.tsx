@@ -27,7 +27,8 @@ import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { StyledSelect } from '@/components/MarketControls';
 import { SmartNumberPicker } from '@/components/SmartNumberPicker';
-import { resolveFundLogo } from '@/lib/fund-display';
+import { StepCalculatorFlow } from '@/components/StepCalculatorFlow';
+import { resolveFundLogo, resolveFundShortName } from '@/lib/fund-display';
 import {
   computeFinancialPlan,
   computeFinancingComparison,
@@ -47,6 +48,7 @@ interface FundSummary {
   id: number;
   slug: string;
   nameAr: string;
+  displayName?: string | null;
   assetManagerName?: string;
   assetManagerNameEn?: string;
   assetManagerNameAr?: string;
@@ -1586,6 +1588,19 @@ export default function AssistantPage() {
                           const primaryYtd = rec.ytdReturnPct ?? rec.fund.return1Y;
                           const altYtd = rec.altYtdReturnPct ?? rec.alternative?.return1Y;
 
+                          const primaryTitle = resolveFundShortName({
+                            slug: rec.fund.slug,
+                            displayName: rec.fund.displayName,
+                            nameAr: rec.fund.nameAr,
+                          });
+                          const altTitle = rec.alternative
+                            ? resolveFundShortName({
+                                slug: rec.alternative.slug,
+                                displayName: rec.alternative.displayName,
+                                nameAr: rec.alternative.nameAr,
+                              })
+                            : '';
+
                           return (
                             <div
                               key={rec.bucket}
@@ -1593,42 +1608,36 @@ export default function AssistantPage() {
                             >
                               <Link
                                 href={`/markets/funds/${rec.fund.slug}`}
-                                className="no-underline text-inherit flex items-start justify-between gap-3 group"
+                                className="no-underline text-inherit w-full flex items-center gap-3 min-w-0 group"
                               >
-                                <div className="flex items-start gap-3 min-w-0">
-                                  <div className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] p-1 shrink-0 grid place-items-center overflow-hidden">
-                                    {fundLogo ? (
-                                      <img
-                                        src={fundLogo}
-                                        alt={rec.fund.nameAr}
-                                        className="w-full h-full object-contain"
-                                      />
-                                    ) : (
-                                      <span className="text-[12px] font-extrabold text-[#0b1320]">
-                                        {rec.fund.nameAr.slice(0, 2)}
-                                      </span>
-                                    )}
-                                  </div>
-
-                                  <div className="min-w-0">
-                                    <span className="text-[11.5px] font-bold text-[var(--accent)] block">
-                                      {bInfo?.labelAr ?? rec.bucket}
+                                <div className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] p-1 shrink-0 grid place-items-center overflow-hidden">
+                                  {fundLogo ? (
+                                    <img
+                                      src={fundLogo}
+                                      alt={primaryTitle}
+                                      className="w-full h-full object-contain"
+                                    />
+                                  ) : (
+                                    <span className="text-[12px] font-extrabold text-[#0b1320]">
+                                      {primaryTitle.slice(0, 2)}
                                     </span>
-                                    <strong className="block text-[14.5px] mt-0.5 group-hover:text-[var(--accent)] transition-colors">
-                                      {rec.fund.nameAr}
-                                    </strong>
-                                    <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
-                                      {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
-                                      <span className="num-ltr font-bold text-[var(--ink)]">
-                                        {bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر
-                                      </span>
-                                    </small>
-                                  </div>
+                                  )}
                                 </div>
 
-                                <span className="inline-flex items-center gap-0.5 text-[11.5px] text-[var(--ink-muted)] shrink-0 mt-1">
-                                  التفاصيل <ChevronLeft className="w-3.5 h-3.5" />
-                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <span className="text-[11.5px] font-bold text-[var(--accent)] block">
+                                    {bInfo?.labelAr ?? rec.bucket}
+                                  </span>
+                                  <strong className="block text-[15px] mt-0.5 group-hover:text-[var(--accent)] transition-colors leading-snug">
+                                    {primaryTitle}
+                                  </strong>
+                                  <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
+                                    {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
+                                    <span className="num-ltr font-bold text-[var(--ink)]">
+                                      {bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر
+                                    </span>
+                                  </small>
+                                </div>
                               </Link>
 
                               {/* Performance Comparison Badges (YTD + Common Period) */}
@@ -1674,11 +1683,11 @@ export default function AssistantPage() {
                                     {altLogo && (
                                       <img
                                         src={altLogo}
-                                        alt={rec.alternative.nameAr}
+                                        alt={altTitle}
                                         className="w-5 h-5 rounded-md bg-white border border-[var(--border)] p-0.5 object-contain shrink-0"
                                       />
                                     )}
-                                    <span className="truncate">{rec.alternative.nameAr}</span>
+                                    <span className="truncate">{altTitle}</span>
                                     {altYtd != null && (
                                       <span className="num-ltr text-[var(--good)] shrink-0">
                                         ({altYtd >= 0 ? `+${altYtd.toFixed(1)}%` : `${altYtd.toFixed(1)}%`})
@@ -1823,387 +1832,481 @@ export default function AssistantPage() {
 
           {/* TAB 3: FINANCING */}
           {dashTab === 'financing' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
-                <h2 className="text-lg font-extrabold m-0">بيانات الشراء والتمويل</h2>
-                <SmartNumberPicker
-                  label="سعر الكاش"
-                  value={fin.cashPrice}
-                  onChange={(v) => setFin({ ...fin, cashPrice: v })}
-                  min={10000}
-                  max={1000000}
-                  step={5000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '50k', value: 50000 },
-                    { label: '120k', value: 120000 },
-                    { label: '250k', value: 250000 },
-                    { label: '500k', value: 500000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="المقدم"
-                  value={fin.downPayment}
-                  onChange={(v) => setFin({ ...fin, downPayment: v })}
-                  min={0}
-                  max={Math.max(fin.cashPrice, 500000)}
-                  step={2500}
-                  unit="ج.م"
-                  presets={[
-                    { label: '0', value: 0 },
-                    { label: '20k', value: 20000 },
-                    { label: '50k', value: 50000 },
-                    { label: '100k', value: 100000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="القسط الشهري"
-                  value={fin.monthlyInstallment}
-                  onChange={(v) => setFin({ ...fin, monthlyInstallment: v })}
-                  min={500}
-                  max={60000}
-                  step={500}
-                  unit="ج.م"
-                  presets={[
+            <StepCalculatorFlow
+              key="financing"
+              title="حاسبة الكاش vs التقسيط"
+              ctaLabel="احسب القرار الأنسب"
+              steps={[
+                {
+                  id: 'fin-cash',
+                  question: 'كم سعر الشراء كاش؟',
+                  subtitle: 'إجمالي سعر السلعة أو الجهاز عند الدفع الفوري.',
+                  value: fin.cashPrice,
+                  onChange: (v) => setFin({ ...fin, cashPrice: v }),
+                  min: 10000,
+                  max: 1000000,
+                  step: 5000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '50,000', value: 50000 },
+                    { label: '120,000', value: 120000 },
+                    { label: '250,000', value: 250000 },
+                    { label: '500,000', value: 500000 },
+                  ],
+                },
+                {
+                  id: 'fin-down',
+                  question: 'كم قيمة المقدم المطلوب؟',
+                  subtitle: 'المبلغ المدفوع عند التعاقد (0 إذا كان تقسيط بدون مقدم).',
+                  value: fin.downPayment,
+                  onChange: (v) => setFin({ ...fin, downPayment: v }),
+                  min: 0,
+                  max: Math.max(fin.cashPrice, 500000),
+                  step: 2500,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: 'بدون مقدم (0)', value: 0 },
+                    { label: '20,000', value: 20000 },
+                    { label: '50,000', value: 50000 },
+                    { label: '100,000', value: 100000 },
+                  ],
+                },
+                {
+                  id: 'fin-inst',
+                  question: 'كم القسط الشهري؟',
+                  value: fin.monthlyInstallment,
+                  onChange: (v) => setFin({ ...fin, monthlyInstallment: v }),
+                  min: 500,
+                  max: 60000,
+                  step: 500,
+                  unit: 'ج.م',
+                  presets: [
                     { label: '3,000', value: 3000 },
                     { label: '5,000', value: 5000 },
                     { label: '8,500', value: 8500 },
                     { label: '15,000', value: 15000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="عدد الشهور"
-                  value={fin.months}
-                  onChange={(v) => setFin({ ...fin, months: v })}
-                  min={3}
-                  max={60}
-                  step={3}
-                  unit="شهر"
-                  presets={[
-                    { label: '6', value: 6 },
-                    { label: '12', value: 12 },
-                    { label: '24', value: 24 },
-                    { label: '36', value: 36 },
-                    { label: '48', value: 48 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="عائد الاستثمار البديل للكاش"
-                  value={fin.altReturn}
-                  onChange={(v) => setFin({ ...fin, altReturn: v })}
-                  min={5}
-                  max={45}
-                  step={1}
-                  unit="%"
-                  presets={[
+                  ],
+                },
+                {
+                  id: 'fin-months',
+                  question: 'كم عدد شهور التقسيط؟',
+                  value: fin.months,
+                  onChange: (v) => setFin({ ...fin, months: v }),
+                  min: 3,
+                  max: 60,
+                  step: 3,
+                  unit: 'شهر',
+                  presets: [
+                    { label: '6 شهور', value: 6 },
+                    { label: '12 شهر', value: 12 },
+                    { label: '24 شهر', value: 24 },
+                    { label: '36 شهر', value: 36 },
+                    { label: '48 شهر', value: 48 },
+                  ],
+                },
+                {
+                  id: 'fin-alt',
+                  question: 'كم العائد البديل المتوقع لاستثمار الكاش سنوياً؟',
+                  subtitle: 'مثل عائد الصناديق النقدية أو الدخل الثابت المتاح حالياً.',
+                  value: fin.altReturn,
+                  onChange: (v) => setFin({ ...fin, altReturn: v }),
+                  min: 5,
+                  max: 45,
+                  step: 1,
+                  unit: '%',
+                  presets: [
                     { label: '18%', value: 18 },
                     { label: '21%', value: 21 },
                     { label: '23%', value: 23 },
                     { label: '27%', value: 27 },
-                  ]}
-                />
-              </div>
-              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
-                <div>
-                  <span className="text-[12.5px] font-bold text-[var(--accent)]">الخلاصة المالية</span>
-                  <h3 className="text-lg sm:text-xl font-extrabold mt-1 mb-2">{finResult.recommendationAr}</h3>
-                  <div className={`p-3 rounded-xl text-[13px] font-bold ${finResult.dtiSafe ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
-                    نسبة الأقساط بعد القسط الجديد: <span className="num-ltr">{finResult.newDtiPct}%</span> ({finResult.dtiSafe ? 'في النطاق الآمن ≤ 35%' : 'يتجاوز حد الأمان 35%'})
+                  ],
+                },
+              ]}
+              renderResult={() => (
+                <div className="flex flex-col gap-4">
+                  <div>
+                    <span className="text-[12px] font-bold text-[var(--accent)] block mb-1">الخلاصة المالية</span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold m-0">{finResult.recommendationAr}</h3>
+                  </div>
+
+                  <div
+                    className={`p-3.5 rounded-2xl text-[13.5px] font-bold ${
+                      finResult.dtiSafe ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                    }`}
+                  >
+                    نسبة الأقساط بعد القسط الجديد: <span className="num-ltr">{finResult.newDtiPct}%</span> (
+                    {finResult.dtiSafe ? 'في النطاق الآمن ≤ 35%' : 'يتجاوز حد الأمان 35%'})
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                      <small className="block text-[12px] text-[var(--ink-muted)] mb-1">إجمالي مدفوع التقسيط</small>
+                      <strong className="num-ltr text-xl font-extrabold whitespace-nowrap">
+                        {finResult.totalInstallmentPaid.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]">
+                      <small className="block text-[12px] text-[var(--accent)] font-bold mb-1">صافي ميزة الفرصة البديلة</small>
+                      <strong className="num-ltr text-xl font-extrabold text-[var(--ink)] whitespace-nowrap">
+                        {finResult.netOpportunityAdvantage.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                    <small className="block text-[12px] text-[var(--ink-muted)]">إجمالي مدفوع التقسيط</small>
-                    <strong className="num-ltr text-[17px] whitespace-nowrap">{finResult.totalInstallmentPaid.toLocaleString('en-US')} EGP</strong>
-                  </div>
-                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                    <small className="block text-[12px] text-[var(--ink-muted)]">صافي ميزة الفرصة البديلة</small>
-                    <strong className="num-ltr text-[17px] text-[var(--accent)] whitespace-nowrap">{finResult.netOpportunityAdvantage.toLocaleString('en-US')} EGP</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
+              )}
+            />
           )}
 
           {/* TAB 4: REAL ESTATE */}
           {dashTab === 'realestate' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
-                <h2 className="text-lg font-extrabold m-0">مقارنة التمليك بالإيجار</h2>
-                <SmartNumberPicker
-                  label="سعر الشقة"
-                  value={re.price}
-                  onChange={(v) => setRe({ ...re, price: v })}
-                  min={500000}
-                  max={15000000}
-                  step={100000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '1.5M', value: 1500000 },
-                    { label: '3.2M', value: 3200000 },
-                    { label: '5M', value: 5000000 },
-                    { label: '8M', value: 8000000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="المقدم"
-                  value={re.down}
-                  onChange={(v) => setRe({ ...re, down: v })}
-                  min={100000}
-                  max={Math.max(re.price, 3000000)}
-                  step={50000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '300k', value: 300000 },
-                    { label: '640k', value: 640000 },
-                    { label: '1M', value: 1000000 },
-                    { label: '2M', value: 2000000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="قسط التمليك الشهري"
-                  value={re.mortgage}
-                  onChange={(v) => setRe({ ...re, mortgage: v })}
-                  min={5000}
-                  max={150000}
-                  step={1000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '15k', value: 15000 },
-                    { label: '32k', value: 32000 },
-                    { label: '50k', value: 50000 },
-                    { label: '80k', value: 80000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="الإيجار الشهري المكافئ"
-                  value={re.rent}
-                  onChange={(v) => setRe({ ...re, rent: v })}
-                  min={3000}
-                  max={80000}
-                  step={1000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '8k', value: 8000 },
-                    { label: '16k', value: 16000 },
-                    { label: '25k', value: 25000 },
-                    { label: '40k', value: 40000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="المدة"
-                  value={re.years}
-                  onChange={(v) => setRe({ ...re, years: v })}
-                  min={3}
-                  max={20}
-                  step={1}
-                  unit="سنة"
-                  presets={[
-                    { label: '5', value: 5 },
-                    { label: '8', value: 8 },
-                    { label: '10', value: 10 },
-                    { label: '15', value: 15 },
-                  ]}
-                />
-              </div>
-              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
-                <span className="text-[12.5px] font-bold text-[var(--accent)]">النتيجة التحليلية</span>
-                <h3 className="text-xl sm:text-2xl font-extrabold m-0">
-                  {reResult.winner === 'buy' ? 'الشراء والتمليك أنسب على هذه المدة' : 'الإيجار + استثمار الفارق أعلى عائداً'}
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                    <small className="block text-[12px] text-[var(--ink-muted)]">قيمة العقار التقديرية</small>
-                    <strong className="num-ltr text-[17px] whitespace-nowrap">{reResult.buyEquityEgp.toLocaleString('en-US')} EGP</strong>
+            <StepCalculatorFlow
+              key="realestate"
+              title="شراء شقة vs الإيجار"
+              ctaLabel="قارن البديلين"
+              steps={[
+                {
+                  id: 're-price',
+                  question: 'كم سعر الشقة الإجمالي؟',
+                  value: re.price,
+                  onChange: (v) => setRe({ ...re, price: v }),
+                  min: 500000,
+                  max: 15000000,
+                  step: 100000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '1.5 مليون', value: 1500000 },
+                    { label: '3.2 مليون', value: 3200000 },
+                    { label: '5 مليون', value: 5000000 },
+                    { label: '8 مليون', value: 8000000 },
+                  ],
+                },
+                {
+                  id: 're-down',
+                  question: 'كم قيمة المقدم المتاح؟',
+                  value: re.down,
+                  onChange: (v) => setRe({ ...re, down: v }),
+                  min: 100000,
+                  max: Math.max(re.price, 3000000),
+                  step: 50000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '300,000', value: 300000 },
+                    { label: '640,000', value: 640000 },
+                    { label: '1 مليون', value: 1000000 },
+                    { label: '2 مليون', value: 2000000 },
+                  ],
+                },
+                {
+                  id: 're-mortgage',
+                  question: 'كم قسط التمليك الشهري؟',
+                  value: re.mortgage,
+                  onChange: (v) => setRe({ ...re, mortgage: v }),
+                  min: 5000,
+                  max: 150000,
+                  step: 1000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '15,000', value: 15000 },
+                    { label: '32,000', value: 32000 },
+                    { label: '50,000', value: 50000 },
+                    { label: '80,000', value: 80000 },
+                  ],
+                },
+                {
+                  id: 're-rent',
+                  question: 'كم الإيجار الشهري لشقة مكافئة؟',
+                  value: re.rent,
+                  onChange: (v) => setRe({ ...re, rent: v }),
+                  min: 3000,
+                  max: 80000,
+                  step: 1000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '8,000', value: 8000 },
+                    { label: '16,000', value: 16000 },
+                    { label: '25,000', value: 25000 },
+                    { label: '40,000', value: 40000 },
+                  ],
+                },
+                {
+                  id: 're-years',
+                  question: 'على مدار كم سنة تقارن القرارين؟',
+                  value: re.years,
+                  onChange: (v) => setRe({ ...re, years: v }),
+                  min: 3,
+                  max: 20,
+                  step: 1,
+                  unit: 'سنة',
+                  presets: [
+                    { label: '5 سنوات', value: 5 },
+                    { label: '8 سنوات', value: 8 },
+                    { label: '10 سنوات', value: 10 },
+                    { label: '15 سنة', value: 15 },
+                  ],
+                },
+              ]}
+              renderResult={() => (
+                <div className="flex flex-col gap-4">
+                  <div>
+                    <span className="text-[12px] font-bold text-[var(--accent)] block mb-1">النتيجة التحليلية</span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold m-0">
+                      {reResult.winner === 'buy'
+                        ? 'الشراء والتمليك أنسب على هذه المدة'
+                        : 'الإيجار + استثمار الفارق أعلى عائداً'}
+                    </h3>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                    <small className="block text-[12px] text-[var(--ink-muted)]">محفظة المستأجر المستثمرة</small>
-                    <strong className="num-ltr text-[17px] text-[var(--accent)] whitespace-nowrap">{reResult.rentPortfolioEgp.toLocaleString('en-US')} EGP</strong>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div
+                      className={`p-4 rounded-2xl border ${
+                        reResult.winner === 'buy'
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
+                          : 'bg-[var(--bg)] border-[var(--border)]'
+                      }`}
+                    >
+                      <small className="block text-[12px] text-[var(--ink-muted)] mb-1">قيمة العقار التقديرية</small>
+                      <strong className="num-ltr text-xl font-extrabold whitespace-nowrap">
+                        {reResult.buyEquityEgp.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
+                    <div
+                      className={`p-4 rounded-2xl border ${
+                        reResult.winner === 'rent'
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
+                          : 'bg-[var(--bg)] border-[var(--border)]'
+                      }`}
+                    >
+                      <small className="block text-[12px] text-[var(--ink-muted)] mb-1">محفظة المستأجر المستثمرة</small>
+                      <strong className="num-ltr text-xl font-extrabold text-[var(--accent)] whitespace-nowrap">
+                        {reResult.rentPortfolioEgp.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              )}
+            />
           )}
 
           {/* TAB 5: INFLATION */}
           {dashTab === 'inflation' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-lg font-extrabold m-0">اختبار القوة الشرائية</h2>
-                  {platformInflationPct != null && (
-                    <span className="text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
-                    </span>
-                  )}
-                </div>
-                <SmartNumberPicker
-                  label="المبلغ الحالي"
-                  value={inf.amount}
-                  onChange={(v) => setInf({ ...inf, amount: v })}
-                  min={10000}
-                  max={2000000}
-                  step={10000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '50k', value: 50000 },
-                    { label: '100k', value: 100000 },
-                    { label: '250k', value: 250000 },
-                    { label: '500k', value: 500000 },
-                    { label: '1M', value: 1000000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="معدل التضخم السنوي"
-                  value={inf.infPct}
-                  onChange={(v) => setInf({ ...inf, infPct: v })}
-                  min={5}
-                  max={40}
-                  step={0.5}
-                  unit="%"
-                  presets={[
+            <StepCalculatorFlow
+              key="inflation"
+              title="حاسبة الغلا والتضخم"
+              badge={
+                platformInflationPct != null ? (
+                  <span className="text-[11.5px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                    التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
+                  </span>
+                ) : undefined
+              }
+              ctaLabel="اختبر القوة الشرائية"
+              steps={[
+                {
+                  id: 'inf-amount',
+                  question: 'كم المبلغ المراد اختباره؟',
+                  value: inf.amount,
+                  onChange: (v) => setInf({ ...inf, amount: v }),
+                  min: 10000,
+                  max: 2000000,
+                  step: 10000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '50,000', value: 50000 },
+                    { label: '100,000', value: 100000 },
+                    { label: '250,000', value: 250000 },
+                    { label: '500,000', value: 500000 },
+                    { label: '1 مليون', value: 1000000 },
+                  ],
+                },
+                {
+                  id: 'inf-pct',
+                  question: 'ما معدل التضخم السنوي المتوقع؟',
+                  subtitle: 'مضبوط تلقائياً على معدل التضخم المعتمد في ميزان.',
+                  value: inf.infPct,
+                  onChange: (v) => setInf({ ...inf, infPct: v }),
+                  min: 5,
+                  max: 40,
+                  step: 0.5,
+                  unit: '%',
+                  presets: [
                     { label: `${platformInflationPct ?? 13.9}% (المعتمد)`, value: platformInflationPct ?? 13.9 },
                     { label: '15%', value: 15 },
                     { label: '20%', value: 20 },
                     { label: '25%', value: 25 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="عدد السنوات"
-                  value={inf.years}
-                  onChange={(v) => setInf({ ...inf, years: v })}
-                  min={1}
-                  max={20}
-                  step={1}
-                  unit="سنة"
-                  presets={[
-                    { label: '1', value: 1 },
-                    { label: '3', value: 3 },
-                    { label: '5', value: 5 },
-                    { label: '10', value: 10 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="العائد الاستثماري المستهدف"
-                  value={inf.retPct}
-                  onChange={(v) => setInf({ ...inf, retPct: v })}
-                  min={5}
-                  max={45}
-                  step={1}
-                  unit="%"
-                  presets={[
+                  ],
+                },
+                {
+                  id: 'inf-years',
+                  question: 'خلال كم سنة؟',
+                  value: inf.years,
+                  onChange: (v) => setInf({ ...inf, years: v }),
+                  min: 1,
+                  max: 20,
+                  step: 1,
+                  unit: 'سنة',
+                  presets: [
+                    { label: 'سنة واحدة', value: 1 },
+                    { label: '3 سنوات', value: 3 },
+                    { label: '5 سنوات', value: 5 },
+                    { label: '10 سنوات', value: 10 },
+                  ],
+                },
+                {
+                  id: 'inf-ret',
+                  question: 'كم العائد الاستثماري السنوي المستهدف لحماية المبلغ؟',
+                  value: inf.retPct,
+                  onChange: (v) => setInf({ ...inf, retPct: v }),
+                  min: 5,
+                  max: 45,
+                  step: 1,
+                  unit: '%',
+                  presets: [
                     { label: '20%', value: 20 },
                     { label: '26%', value: 26 },
                     { label: '30%', value: 30 },
                     { label: '35%', value: 35 },
-                  ]}
-                />
-              </div>
-              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3.5 min-w-0">
-                <span className="text-[12.5px] font-bold text-[var(--accent)]">ملخص القوة الشرائية</span>
-                <div className="p-4 rounded-2xl bg-[var(--bad-soft)]">
-                  <small className="block text-[12px] text-[var(--bad)] font-bold">القوة الشرائية للكاش الراكد</small>
-                  <strong className="num-ltr text-xl sm:text-2xl text-[var(--bad)] whitespace-nowrap">{infResult.idlePurchasingPower.toLocaleString('en-US')} EGP</strong>
+                  ],
+                },
+              ]}
+              renderResult={() => (
+                <div className="flex flex-col gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 rounded-2xl bg-[var(--bad-soft)]">
+                      <small className="block text-[12px] text-[var(--bad)] font-bold mb-1">
+                        القوة الشرائية للكاش الراكد
+                      </small>
+                      <strong className="num-ltr text-2xl font-extrabold text-[var(--bad)] whitespace-nowrap">
+                        {infResult.idlePurchasingPower.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-[var(--good-soft)]">
+                      <small className="block text-[12px] text-[var(--good)] font-bold mb-1">
+                        القيمة الحقيقية بعد الاستثمار
+                      </small>
+                      <strong className="num-ltr text-2xl font-extrabold text-[var(--good)] whitespace-nowrap">
+                        {infResult.investedReal.toLocaleString('en-US')} EGP
+                      </strong>
+                    </div>
+                  </div>
+                  <p className="text-[13px] text-[var(--ink-secondary)] m-0">
+                    ترك <span className="num-ltr font-bold">{inf.amount.toLocaleString('en-US')} EGP</span> بدون استثمار
+                    لمدة <span className="num-ltr font-bold">{inf.years}</span> سنوات يفقدها{' '}
+                    <span className="num-ltr font-bold text-[var(--bad)]">
+                      {Math.round((1 - infResult.idlePurchasingPower / Math.max(1, inf.amount)) * 100)}%
+                    </span>{' '}
+                    من قوتها الشرائية.
+                  </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[var(--good-soft)]">
-                  <small className="block text-[12px] text-[var(--good)] font-bold">القيمة الحقيقية بعد الاستثمار</small>
-                  <strong className="num-ltr text-xl sm:text-2xl text-[var(--good)] whitespace-nowrap">{infResult.investedReal.toLocaleString('en-US')} EGP</strong>
-                </div>
-              </div>
-            </div>
+              )}
+            />
           )}
 
           {/* TAB 6: GOAL PLANNER */}
           {dashTab === 'goal' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-lg font-extrabold m-0">محاكي الأهداف المالية</h2>
-                  {platformInflationPct != null && (
-                    <span className="text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
-                    </span>
-                  )}
-                </div>
-                <SmartNumberPicker
-                  label="قيمة الهدف اليوم"
-                  value={goal.target}
-                  onChange={(v) => setGoal({ ...goal, target: v })}
-                  min={50000}
-                  max={5000000}
-                  step={25000}
-                  unit="ج.م"
-                  presets={[
-                    { label: '150k', value: 150000 },
-                    { label: '300k', value: 300000 },
-                    { label: '500k', value: 500000 },
-                    { label: '1M', value: 1000000 },
-                    { label: '2M', value: 2000000 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="المدة لتحقيق الهدف"
-                  value={goal.years}
-                  onChange={(v) => setGoal({ ...goal, years: v })}
-                  min={1}
-                  max={15}
-                  step={1}
-                  unit="سنة"
-                  presets={[
-                    { label: '1', value: 1 },
-                    { label: '3', value: 3 },
-                    { label: '5', value: 5 },
-                    { label: '7', value: 7 },
-                    { label: '10', value: 10 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="التضخم السنوي المتوقع"
-                  value={goal.infPct}
-                  onChange={(v) => setGoal({ ...goal, infPct: v })}
-                  min={5}
-                  max={40}
-                  step={0.5}
-                  unit="%"
-                  presets={[
+            <StepCalculatorFlow
+              key="goal"
+              title="محاكي الأهداف المالية"
+              badge={
+                platformInflationPct != null ? (
+                  <span className="text-[11.5px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                    التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
+                  </span>
+                ) : undefined
+              }
+              ctaLabel="احسب خطة الهدف"
+              steps={[
+                {
+                  id: 'goal-target',
+                  question: 'كم قيمة هدفك بأسعار اليوم؟',
+                  subtitle: 'مثل شراء سيارة، شقة، أو تكلفة تعليم أو مشروع.',
+                  value: goal.target,
+                  onChange: (v) => setGoal({ ...goal, target: v }),
+                  min: 50000,
+                  max: 5000000,
+                  step: 25000,
+                  unit: 'ج.م',
+                  presets: [
+                    { label: '150,000', value: 150000 },
+                    { label: '300,000', value: 300000 },
+                    { label: '500,000', value: 500000 },
+                    { label: '1 مليون', value: 1000000 },
+                    { label: '2 مليون', value: 2000000 },
+                  ],
+                },
+                {
+                  id: 'goal-years',
+                  question: 'خلال كم سنة تريد تحقيق هذا الهدف؟',
+                  value: goal.years,
+                  onChange: (v) => setGoal({ ...goal, years: v }),
+                  min: 1,
+                  max: 15,
+                  step: 1,
+                  unit: 'سنة',
+                  presets: [
+                    { label: 'سنة واحدة', value: 1 },
+                    { label: '3 سنوات', value: 3 },
+                    { label: '5 سنوات', value: 5 },
+                    { label: '7 سنوات', value: 7 },
+                    { label: '10 سنوات', value: 10 },
+                  ],
+                },
+                {
+                  id: 'goal-inf',
+                  question: 'ما التضخم السنوي المتوقع خلال هذه المدة؟',
+                  value: goal.infPct,
+                  onChange: (v) => setGoal({ ...goal, infPct: v }),
+                  min: 5,
+                  max: 40,
+                  step: 0.5,
+                  unit: '%',
+                  presets: [
                     { label: `${platformInflationPct ?? 13.9}% (المعتمد)`, value: platformInflationPct ?? 13.9 },
                     { label: '15%', value: 15 },
                     { label: '20%', value: 20 },
                     { label: '25%', value: 25 },
-                  ]}
-                />
-                <SmartNumberPicker
-                  label="العائد المتوقع للمحفظة"
-                  value={goal.retPct}
-                  onChange={(v) => setGoal({ ...goal, retPct: v })}
-                  min={5}
-                  max={45}
-                  step={1}
-                  unit="%"
-                  presets={[
+                  ],
+                },
+                {
+                  id: 'goal-ret',
+                  question: 'ما العائد السنوي المتوقع لمحفظتك الاستثمارية؟',
+                  value: goal.retPct,
+                  onChange: (v) => setGoal({ ...goal, retPct: v }),
+                  min: 5,
+                  max: 45,
+                  step: 1,
+                  unit: '%',
+                  presets: [
                     { label: '20%', value: 20 },
                     { label: '24%', value: 24 },
                     { label: '28%', value: 28 },
                     { label: '32%', value: 32 },
-                  ]}
-                />
-              </div>
-              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
-                <div>
-                  <span className="text-[12.5px] font-bold text-[var(--ink-muted)] block mb-1">الهدف المعدّل بالتضخم بعد {goal.years} سنوات</span>
-                  <div className="num-ltr text-2xl font-extrabold text-[var(--ink)]">{goalResult.inflationAdjustedTarget.toLocaleString('en-US')} EGP</div>
-                </div>
-                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]">
-                  <span className="block text-[13px] font-bold text-[var(--accent)] mb-1">الاستثمار الشهري المطلوب للوصول لهدفك</span>
-                  <div className="flex flex-wrap items-baseline gap-1.5">
-                    <strong className="num-ltr text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
-                      {goalResult.requiredMonthly.toLocaleString('en-US')} EGP
-                    </strong>
-                    <span className="text-[14px] font-bold text-[var(--ink-secondary)] whitespace-nowrap">/ شهر</span>
+                  ],
+                },
+              ]}
+              renderResult={() => (
+                <div className="flex flex-col gap-4">
+                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                    <span className="text-[12.5px] font-bold text-[var(--ink-muted)] block mb-1">
+                      تكلفة الهدف المعدّلة بالتضخم بعد {goal.years} سنوات
+                    </span>
+                    <div className="num-ltr text-2xl font-extrabold text-[var(--ink)]">
+                      {goalResult.inflationAdjustedTarget.toLocaleString('en-US')} EGP
+                    </div>
+                  </div>
+                  <div className="p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]">
+                    <span className="block text-[13px] font-bold text-[var(--accent)] mb-1">
+                      الاستثمار الشهري المطلوب للوصول لهدفك
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-1.5">
+                      <strong className="num-ltr text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
+                        {goalResult.requiredMonthly.toLocaleString('en-US')} EGP
+                      </strong>
+                      <span className="text-[14px] font-bold text-[var(--ink-secondary)] whitespace-nowrap">/ شهر</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              )}
+            />
           )}
         </main>
         </div>
