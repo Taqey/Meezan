@@ -28,6 +28,13 @@ builder.WebHost.ConfigureKestrel(k =>
     k.Limits.MaxConcurrentUpgradedConnections = 5000;
 });
 
+// Fail fast in production if required environment variables are missing
+if (!builder.Environment.IsDevelopment() &&
+    string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("DefaultConnection")))
+{
+    throw new InvalidOperationException("ConnectionStrings__DefaultConnection must be configured in production.");
+}
+
 // Add Clean Architecture Layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
