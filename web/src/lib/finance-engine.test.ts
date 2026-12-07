@@ -187,7 +187,11 @@ describe('Meezan Finance Engine (TDD)', () => {
     const equityTotalPct = res.buckets
       .filter((b) => b.key === 'core' || b.key === 'sat')
       .reduce((s, b) => s + b.pct, 0);
-    expect(equityTotalPct).toBeLessThanOrEqual(85);
+    expect(equityTotalPct).toBeLessThanOrEqual(90);
+    const corePct = res.buckets.find((b) => b.key === 'core')?.pct ?? 0;
+    const satPct = res.buckets.find((b) => b.key === 'sat')?.pct ?? 0;
+    expect(Math.round((corePct / equityTotalPct) * 100)).toBe(60);
+    expect(Math.round((satPct / equityTotalPct) * 100)).toBe(40);
     expect(res.expectedReturnNominal).toBeGreaterThan(20);
     expect(res.expectedReturnReal).toBeLessThan(res.expectedReturnNominal);
     expect(res.buckets.reduce((s, b) => s + b.pct, 0)).toBe(100);

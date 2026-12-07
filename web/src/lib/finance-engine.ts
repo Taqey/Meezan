@@ -81,18 +81,18 @@ interface RuleDef {
 
 const INVESTMENT_RULES: Record<'conservative' | 'balanced' | 'aggressive', RuleDef[]> = {
   conservative: [
-    { name: 'قاعدة 100 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(85, 100 - age)), coreRatio: 0.8, satRatio: 0.2 },
-    { name: 'المحفظة المتحفظة (40/60)', isAge: false, calc: () => 40, coreRatio: 0.8, satRatio: 0.2 },
-    { name: 'توزيع متعادل (50/50)', isAge: false, calc: () => 50, coreRatio: 0.8, satRatio: 0.2 },
+    { name: 'قاعدة 100 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(90, 100 - age)), coreRatio: 0.8, satRatio: 0.2 },
+    { name: 'Vanguard LifeStrategy Conservative (40/60)', isAge: false, calc: () => 40, coreRatio: 0.8, satRatio: 0.2 },
+    { name: 'Couch Potato — Scott Burns (50/50)', isAge: false, calc: () => 50, coreRatio: 0.8, satRatio: 0.2 },
   ],
   balanced: [
-    { name: 'قاعدة 110 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(85, 110 - age)), coreRatio: 0.7, satRatio: 0.3 },
-    { name: 'المحفظة المتوازنة (60/40)', isAge: false, calc: () => 60, coreRatio: 0.7, satRatio: 0.3 },
+    { name: 'قاعدة 110 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(90, 110 - age)), coreRatio: 0.7, satRatio: 0.3 },
+    { name: 'Vanguard LifeStrategy Balanced (60/40)', isAge: false, calc: () => 60, coreRatio: 0.7, satRatio: 0.3 },
   ],
   aggressive: [
-    { name: 'قاعدة 120 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(85, 120 - age)), coreRatio: 0.65, satRatio: 0.35 },
-    { name: 'محفظة النمو (80/20)', isAge: false, calc: () => 80, coreRatio: 0.65, satRatio: 0.35 },
-    { name: 'تركيز الأسهم (85/15)', isAge: false, calc: () => 85, coreRatio: 0.65, satRatio: 0.35 },
+    { name: 'قاعدة 120 − السن', isAge: true, calc: (age) => Math.max(0, Math.min(90, 120 - age)), coreRatio: 0.6, satRatio: 0.4 },
+    { name: 'Vanguard LifeStrategy Aggressive (80/20)', isAge: false, calc: () => 80, coreRatio: 0.6, satRatio: 0.4 },
+    { name: 'Buffett (90/10)', isAge: false, calc: () => 90, coreRatio: 0.6, satRatio: 0.4 },
   ],
 };
 
@@ -273,7 +273,7 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
     input.experienceMode === 'hands_off' &&
     !hasMarketExperience;
 
-  // E* = 30 + 0.65 * S_score, matched to closest global rule, max equity 85%
+  // E* = 30 + 0.65 * S_score, matched to closest global rule, max equity 90% (Buffett 90/10)
   const eStar = 30 + 0.65 * sScore;
   const rules = INVESTMENT_RULES[profileKey];
   let chosenRule = rules[0];
@@ -286,7 +286,7 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
       chosenRule = r;
     }
   }
-  const rawEq = Math.min(85, chosenRule.calc(age));
+  const rawEq = Math.min(90, chosenRule.calc(age));
 
   // Monthly investable during current phase
   let monthlyInvestableEgp = surplus;
@@ -386,7 +386,7 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
   } else {
     // Cases 6, 8, 9, 12: Balanced or Aggressive with >=3000 EGP, >=3y horizon, age < 50
     const nonGold = 100 - goldWeight;
-    const eqShare = Math.min(85, Math.max(35, rawEq));
+    const eqShare = Math.min(90, Math.max(35, rawEq));
     const fiShare = Math.max(10, 100 - eqShare);
     const totalEf = eqShare + fiShare;
     const normEq = (eqShare / totalEf) * nonGold;
