@@ -56,6 +56,8 @@ export interface FinancialPlanResult {
   debtAlert: boolean;
   debtDecision: 'all' | 'half' | 'invest' | 'none';
   debtDecisionText: string;
+  profileKey: 'conservative' | 'balanced' | 'aggressive';
+  canUseSimplifiedBalanced: boolean;
   investorTypeAr: string;
   stol: number;
   cap: number;
@@ -265,6 +267,11 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
   const sScore = Math.min(stol, cap);
   const profileKey: 'conservative' | 'balanced' | 'aggressive' =
     sScore <= 33 ? 'conservative' : sScore <= 66 ? 'balanced' : 'aggressive';
+  const hasMarketExperience = (input.behavioralScores?.[2] ?? 5) >= 10;
+  const canUseSimplifiedBalanced =
+    (profileKey === 'conservative' || profileKey === 'balanced') &&
+    input.experienceMode === 'hands_off' &&
+    !hasMarketExperience;
 
   // E* = 30 + 0.65 * S_score, matched to closest global rule, max equity 85%
   const eStar = 30 + 0.65 * sScore;
@@ -340,7 +347,10 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
         { key: 'gold', rawPct: goldWeight },
       ];
     }
-  } else if (input.simplifiedBalancedMode || (input.experienceMode === 'hands_off' && monthlyInvestableEgp > 0 && monthlyInvestableEgp < 3000)) {
+  } else if (
+    (canUseSimplifiedBalanced && input.simplifiedBalancedMode) ||
+    (input.experienceMode === 'hands_off' && monthlyInvestableEgp > 0 && monthlyInvestableEgp < 3000)
+  ) {
     // Case 5: Small investable amount (<3000) or user opted for simplified balanced mode -> Sat = 0%
     investorTypeAr = profileKey === 'conservative' ? 'محافظ (خطة مبسطة)' : 'متوازن (خطة مبسطة بصندوق متوازن)';
     whyThisProfileAr =
@@ -414,6 +424,8 @@ export function computeFinancialPlan(input: FinancialInput): FinancialPlanResult
     debtAlert,
     debtDecision,
     debtDecisionText,
+    profileKey,
+    canUseSimplifiedBalanced,
     investorTypeAr,
     stol,
     cap,
