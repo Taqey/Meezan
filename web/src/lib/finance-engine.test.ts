@@ -113,4 +113,83 @@ describe('Meezan Finance Engine (TDD)', () => {
     expect(p.purificationAmount).toBe(100);
     expect(p.netHalal).toBe(2400);
   });
+
+  it('caps aggressive behavioral score when horizon is under 2 years and excludes sat', () => {
+    const res = computeFinancialPlan({
+      age: 26,
+      monthlyIncome: 30000,
+      monthlyEssentials: 10000,
+      monthlyInstallments: 0,
+      monthlyWants: 4000,
+      cashSavings: 100000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'high',
+      behavioralScores: [10, 10, 10, 10, 10, 10, 10], // stol = 100
+      liquidityRisk: 'no',
+      horizon: 'under_2',
+      experienceMode: 'hands_off',
+      halalOnly: false,
+    });
+
+    expect(res.stol).toBe(100);
+    expect(res.cap).toBe(33);
+    expect(res.sScore).toBe(33);
+    expect(res.buckets.find((b) => b.key === 'sat')).toBeUndefined();
+    expect(res.buckets.find((b) => b.key === 'capital_preservation')).toBeDefined();
+    expect(res.buckets.reduce((s, b) => s + b.pct, 0)).toBe(100);
+  });
+
+  it('routes small monthly amounts (< 3000) in hands_off mode to balanced fund without sat', () => {
+    const res = computeFinancialPlan({
+      age: 28,
+      monthlyIncome: 15000,
+      monthlyEssentials: 9000,
+      monthlyInstallments: 0,
+      monthlyWants: 4000, // surplus = 2000 < 3000
+      cashSavings: 100000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'medium',
+      horizon: '3_to_5',
+      experienceMode: 'hands_off',
+      halalOnly: true,
+    });
+
+    expect(res.buckets.find((b) => b.key === 'balanced')).toBeDefined();
+    expect(res.buckets.find((b) => b.key === 'sat')).toBeUndefined();
+    expect(res.buckets.reduce((s, b) => s + b.pct, 0)).toBe(100);
+  });
+
+  it('applies 85% max equity cap and Fisher real return for young aggressive investor', () => {
+    const res = computeFinancialPlan({
+      age: 22,
+      monthlyIncome: 40000,
+      monthlyEssentials: 10000,
+      monthlyInstallments: 0,
+      monthlyWants: 5000,
+      cashSavings: 200000,
+      highInterestDebt: 0,
+      debtAprPct: 0,
+      dependents: false,
+      riskTolerance: 'high',
+      behavioralScores: [10, 10, 10, 10, 10, 10, 10],
+      liquidityRisk: 'no',
+      horizon: 'over_10',
+      goldPreference: 'not',
+      experienceMode: 'hands_off',
+      halalOnly: false,
+      inflationRatePct: 13.9,
+    });
+
+    const equityTotalPct = res.buckets
+      .filter((b) => b.key === 'core' || b.key === 'sat')
+      .reduce((s, b) => s + b.pct, 0);
+    expect(equityTotalPct).toBeLessThanOrEqual(85);
+    expect(res.expectedReturnNominal).toBeGreaterThan(20);
+    expect(res.expectedReturnReal).toBeLessThan(res.expectedReturnNominal);
+    expect(res.buckets.reduce((s, b) => s + b.pct, 0)).toBe(100);
+  });
 });

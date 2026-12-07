@@ -40,17 +40,24 @@ const STORAGE_KEY = 'meezan_v2_profile';
 
 type DashTab = 'plan' | 'holdings' | 'financing' | 'realestate' | 'inflation' | 'goal';
 
+interface FundSummary {
+  id: number;
+  slug: string;
+  nameAr: string;
+  assetManagerName?: string;
+  assetManagerNameAr?: string;
+  typeNameAr?: string;
+  return1Y?: number | null;
+  totalScore?: number | null;
+  isIslamic?: boolean;
+}
+
 interface RecommendedItem {
-  bucket: string;
-  fund: {
-    id: number;
-    slug: string;
-    nameAr: string;
-    assetManagerNameAr?: string;
-    typeNameAr?: string;
-    return1Y?: number | null;
-    isIslamic?: boolean;
-  };
+  bucket: BucketKey | string;
+  fund: FundSummary;
+  alternative?: FundSummary | null;
+  reasonAr?: string | null;
+  shariahReviewNote?: string | null;
 }
 
 interface PortfolioHolding {
@@ -71,10 +78,18 @@ const DEFAULT_INPUT: FinancialInput = {
   debtAprPct: 0,
   dependents: false,
   riskTolerance: 'medium',
-  horizon: 'medium',
+  horizon: '3_to_5',
   experienceMode: 'hands_off',
   halalOnly: true,
+  behavioralScores: [5, 5, 5, 5, 5, 5, 5],
+  liquidityRisk: 'maybe',
+  goldPreference: 'somewhat',
+  incomeStability: 'medium',
+  soleEarner: false,
+  simplifiedBalancedMode: false,
 };
+
+type BehavioralKey = 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'q6' | 'q7';
 
 type QuestionId =
   | 'monthlyIncome'
@@ -86,15 +101,99 @@ type QuestionId =
   | 'debtAprPct'
   | 'cashSavings'
   | 'dependents'
+  | 'incomeStability'
   | 'experienceMode'
-  | 'riskTolerance'
+  | BehavioralKey
+  | 'liquidityRisk'
   | 'horizon'
+  | 'goldPreference'
   | 'halalOnly';
 
 interface QuestionMeta {
   title: string;
   subtitle: string;
 }
+
+const BEHAVIORAL_QUESTIONS: Record<
+  BehavioralKey,
+  {
+    index: number;
+    title: string;
+    subtitle: string;
+    options: ReadonlyArray<{ score: 0 | 5 | 10; label: string; desc: string }>;
+  }
+> = {
+  q1: {
+    index: 0,
+    title: 'لو استثمرت 100 ألف جنيه وبعد شهرين السوق نزل وبقوا 82 ألف، هتعمل إيه؟',
+    subtitle: 'يقيس هذا الموقف رد فعلك الفعلي وقت التراجعات الحادة.',
+    options: [
+      { score: 0, label: 'أبيع فوراً لتجنب خسارة أكبر', desc: 'الأمان النفسي عندي أهم من انتظار تعافي السوق.' },
+      { score: 5, label: 'أنتظر حتى يعود المبلغ لرأس مالي بدون إضافة', desc: 'أتحمل الهبوط المؤقت لكن دون ضخ أموال إضافية.' },
+      { score: 10, label: 'أتركه أو أزيد الشراء لأن الأسعار أرخص', desc: 'أرى التراجع فرصة استثمارية على المدى الطويل.' },
+    ],
+  },
+  q2: {
+    index: 1,
+    title: 'أي مسار عائد تفضله لمبلغ لا تحتاجه خلال السنوات القادمة؟',
+    subtitle: 'يحدد مدى استعدادك لمبادلة الاستقرار بعائد أعلى محتمل.',
+    options: [
+      { score: 0, label: 'عائد ثابت ~20% بدون أي تذبذب', desc: 'استقرار تام دون مفاجآت هبوطية.' },
+      { score: 5, label: 'عائد متوقع 28% مع احتمال نزول مؤقت 10%', desc: 'توازن منطقي بين النمو والأمان.' },
+      { score: 10, label: 'عائد +40% طويل الأجل حتى لو نزل 25% في النص', desc: 'أستهدف أعلى نمو مركب رغم التذبذب.' },
+    ],
+  },
+  q3: {
+    index: 2,
+    title: 'ما مدى خبرتك العملية مع أدوات الادخار والاستثمار؟',
+    subtitle: 'الخبرة العملية تجعلك أكثر هدوءاً عند تقلبات الأسعار.',
+    options: [
+      { score: 0, label: 'أول مرة — تعاملت مع البنك والشهادات فقط', desc: 'أفضل التدرج الهادئ وبداية آمنة.' },
+      { score: 5, label: 'جربت الذهب أو صناديق استثمارية بسيطة', desc: 'لدي فكرة عن تحرك الأسعار صعوداً وهبوطاً.' },
+      { score: 10, label: 'متمرس في البورصة أو الصناديق وتقلباتها', desc: 'معتاد على متابعة الأسواق وتقلبات الأسهم.' },
+    ],
+  },
+  q4: {
+    index: 3,
+    title: 'كيف تتابع استثماراتك عادةً؟',
+    subtitle: 'المتابعة اللحظية للأسعار تزيد التوتر وتؤثر على القرار.',
+    options: [
+      { score: 0, label: 'أتابع يومياً وأتوتر عند أي رقم أحمر', desc: 'التذبذب اليومي يسبب لي قلقاً كبيراً.' },
+      { score: 5, label: 'أتابع أسبوعياً أو شهرياً بهدوء', desc: 'أراجع الأداء بشكل دوري دون انفعال.' },
+      { score: 10, label: 'استثمار تلقائي طويل الأجل دون متابعة يومية', desc: 'أركز على الهدف النهائي بعد سنوات.' },
+    ],
+  },
+  q5: {
+    index: 4,
+    title: 'لو تراجعت محفظتك 15% خلال عام واحد، ما قرارك الأقرب؟',
+    subtitle: 'يعكس قدرتك على الالتزام بالخطة في سنوات الهبوط.',
+    options: [
+      { score: 0, label: 'أحوّلها لودائع أو نقدي لحماية الباقي', desc: 'لا أحتمل استمرار الخسارة الدفترية.' },
+      { score: 5, label: 'أحتفظ بالمحفظة كما هي وألتزم بالخطة', desc: 'أنتظر تحسن الدورة الاقتصادية.' },
+      { score: 10, label: 'ألتزم بالشراء الشهري المعتاد بسعر أقل', desc: 'الشراء المنتظم وقت الهبوط يخفض متوسط التكلفة.' },
+    ],
+  },
+  q6: {
+    index: 5,
+    title: 'ما أولويتك الأساسية عند استثمار فائضك الشهري؟',
+    subtitle: 'نحدد بها التوازن بين حفظ أصل المبلغ والتفوق على التضخم.',
+    options: [
+      { score: 0, label: 'حماية رأس المال أولاً ولو بعائد أهدأ', desc: 'عدم خسارة أصل المبلغ هو الأولوية القصوى.' },
+      { score: 5, label: 'مواجهة التضخم مع حماية متوازنة', desc: 'مزيج بين العائد الثابت والأصول الحقيقية.' },
+      { score: 10, label: 'تعظيم القوة الشرائية ونمو الثروة فوق التضخم', desc: 'أبحث عن عائد حقيقي قوي على المدى الطويل.' },
+    ],
+  },
+  q7: {
+    index: 6,
+    title: 'إذا احتاجت خطتك لنسبة أعلى في الأسهم للوصول لهدفك، ما رأيك؟',
+    subtitle: 'التوافق النفسي مع الخطة شرط الاستمرار فيها.',
+    options: [
+      { score: 0, label: 'لا أرتاح — أفضل أن تظل الغالبية في النقدي', desc: 'أفضل هدوء العائد الثابت والدخل المنتظم.' },
+      { score: 5, label: 'مناسب بشرط وجود حصة أمان واضحة بجوارها', desc: 'نعم بنسب متوازنة وموزعة.' },
+      { score: 10, label: 'موافق تماماً طالما الأفق الزمني مناسب', desc: 'أرحب بنسبة نمو أكبر لتحقيق الهدف.' },
+    ],
+  },
+};
 
 const QUESTION_META: Record<QuestionId, QuestionMeta> = {
   monthlyIncome: {
@@ -111,7 +210,7 @@ const QUESTION_META: Record<QuestionId, QuestionMeta> = {
   },
   age: {
     title: 'كم عمرك؟',
-    subtitle: 'يساعدنا العمر في ضبط درجة الأمان والأفق الاستثماري المناسب لك.',
+    subtitle: 'يساعدنا العمر في تطبيق القواعد العالمية (100/110/120 − السن) وضبط الأمان.',
   },
   monthlyInstallments: {
     title: 'هل عليك أقساط شهرية حالياً؟',
@@ -123,7 +222,7 @@ const QUESTION_META: Record<QuestionId, QuestionMeta> = {
   },
   debtAprPct: {
     title: 'كم نسبة الفائدة السنوية التقريبية على هذا الدين؟',
-    subtitle: 'تساعدنا في تحديد هل سداد الدين أولى من الاستثمار الآن.',
+    subtitle: 'نقارنها بعائد الأذون المرجعي لنحدد أولوية السداد مقابل الاستثمار.',
   },
   cashSavings: {
     title: 'كم السيولة النقدية المتاحة معك حالياً للطوارئ؟',
@@ -133,21 +232,36 @@ const QUESTION_META: Record<QuestionId, QuestionMeta> = {
     title: 'هل تعول أسرة أو لديك التزامات إعالة؟',
     subtitle: 'إعالة أسرة ترفع صندوق الطوارئ الموصى به إلى 6 أشهر أمان.',
   },
+  incomeStability: {
+    title: 'ما مدى استقرار دخلك الشهري؟',
+    subtitle: 'الدخل المتغير يحتاج صندوق طوارئ أكبر وسقف مخاطرة أكثر تحفظاً.',
+  },
   experienceMode: {
-    title: 'ما مستوى خبرتك ووقتك للاستثمار؟',
+    title: 'ما مستوى وقتك لمتابعة الاستثمار؟',
     subtitle: 'نختار لك أسلوب التوصية الأنسب لوقتك.',
   },
-  riskTolerance: {
-    title: 'ما مدى تقبلك لتقلبات السوق والمخاطرة؟',
-    subtitle: 'يحدد نسبة الأصول المتوازنة مقابل الأسهم والنمو في محفظتك.',
+  q1: { title: BEHAVIORAL_QUESTIONS.q1.title, subtitle: BEHAVIORAL_QUESTIONS.q1.subtitle },
+  q2: { title: BEHAVIORAL_QUESTIONS.q2.title, subtitle: BEHAVIORAL_QUESTIONS.q2.subtitle },
+  q3: { title: BEHAVIORAL_QUESTIONS.q3.title, subtitle: BEHAVIORAL_QUESTIONS.q3.subtitle },
+  q4: { title: BEHAVIORAL_QUESTIONS.q4.title, subtitle: BEHAVIORAL_QUESTIONS.q4.subtitle },
+  q5: { title: BEHAVIORAL_QUESTIONS.q5.title, subtitle: BEHAVIORAL_QUESTIONS.q5.subtitle },
+  q6: { title: BEHAVIORAL_QUESTIONS.q6.title, subtitle: BEHAVIORAL_QUESTIONS.q6.subtitle },
+  q7: { title: BEHAVIORAL_QUESTIONS.q7.title, subtitle: BEHAVIORAL_QUESTIONS.q7.subtitle },
+  liquidityRisk: {
+    title: 'هل وارد تحتاج تسحب من هذه الفلوس فجأة خلال السنة القادمة؟',
+    subtitle: 'الاحتياج المفاجئ للسيولة يفرض سقف أمان يحميك من البيع وقت الهبوط.',
   },
   horizon: {
     title: 'ما أفقك الزمني للاستثمار؟',
     subtitle: 'المدة التي لا تحتاج فيها لاسترداد أموالك المستثمرة.',
   },
+  goldPreference: {
+    title: 'ما موقفك من إضافة حصة ذهب للتحوط ضد التضخم؟',
+    subtitle: 'يوصي مجلس الذهب العالمي بحصة 5% إلى 10% لتوازن المحفظة.',
+  },
   halalOnly: {
     title: 'هل تفضل الأدوات المتوافقة مع الشريعة فقط؟',
-    subtitle: 'آخر خطوة قبل بناء خطتك المالية الشخصية وفتح الأدوات.',
+    subtitle: 'آخر خطوة قبل بناء خطتك المالية الشخصية وفتح لوحة المساعد.',
   },
 };
 
@@ -227,7 +341,14 @@ export default function AssistantPage() {
     };
   }, [user]);
 
-  const plan = useMemo(() => computeFinancialPlan(input), [input]);
+  const plan = useMemo(
+    () =>
+      computeFinancialPlan({
+        ...input,
+        inflationRatePct: platformInflationPct ?? 13.9,
+      }),
+    [input, platformInflationPct]
+  );
   const finResult = useMemo(
     () =>
       computeFinancingComparison({
@@ -342,7 +463,23 @@ export default function AssistantPage() {
       'highInterestDebt',
     ];
     if (input.highInterestDebt > 0) base.push('debtAprPct');
-    base.push('cashSavings', 'dependents', 'experienceMode', 'riskTolerance', 'horizon', 'halalOnly');
+    base.push(
+      'cashSavings',
+      'dependents',
+      'incomeStability',
+      'experienceMode',
+      'q1',
+      'q2',
+      'q3',
+      'q4',
+      'q5',
+      'q6',
+      'q7',
+      'liquidityRisk',
+      'horizon',
+      'goldPreference',
+      'halalOnly'
+    );
     return base;
   }, [input.highInterestDebt]);
 
@@ -446,49 +583,27 @@ export default function AssistantPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] flex flex-col">
-      {/* Full-Screen Focused Top Bar */}
-      <header className="no-print h-16 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-8 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="no-underline">
-            <BrandMark compact />
-          </Link>
-          <span className="hidden sm:inline-block text-[13px] font-bold text-[var(--ink-muted)]">
-            المساعد الاقتصادي الشخصي
-          </span>
-        </div>
+      {/* Focused Top Bar during Wizard */}
+      {!hasCompleted && (
+        <header className="no-print h-16 border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="no-underline">
+              <BrandMark compact />
+            </Link>
+            <span className="hidden sm:inline-block text-[13px] font-bold text-[var(--ink-muted)]">
+              المساعد الاقتصادي الشخصي
+            </span>
+          </div>
 
-        <div className="flex items-center gap-2.5">
-          {hasCompleted && (
-            <>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[12.5px] font-bold cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">طباعة / PDF</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setHasCompleted(false);
-                  setStep(0);
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[12.5px] font-bold text-[var(--accent)] cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>تحديث وضعي المالي</span>
-              </button>
-            </>
-          )}
           <Link
             href="/"
             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] text-[12.5px] font-bold no-underline text-[var(--ink)]"
           >
             <span>الرئيسية</span>
+            <ChevronLeft className="w-3.5 h-3.5" />
           </Link>
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* ==================== FIRST-RUN FULL-SCREEN GATED WIZARD ==================== */}
       {!hasCompleted ? (
@@ -712,6 +827,35 @@ export default function AssistantPage() {
                   </div>
                 )}
 
+                {currentQuestionId === 'incomeStability' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    {(
+                      [
+                        { id: 'stable', label: 'ثابت ومستقر (راتب أو عقد منتظم)', desc: 'يكفي صندوق طوارئ 3 أشهر أمان (أو 6 مع الإعالة).' },
+                        { id: 'medium', label: 'مستقر نسبياً مع عمولات أو حوافز', desc: 'صندوق طوارئ 4–6 أشهر أمان.' },
+                        { id: 'unstable', label: 'متغير / عمل حر (مشاريع أو تجارة)', desc: 'نرفع صندوق الطوارئ إلى 9 أشهر ونضع سقف أمان للمخاطرة.' },
+                      ] as const
+                    ).map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => {
+                          setInput({ ...input, incomeStability: st.id });
+                          advanceWithDelay();
+                        }}
+                        className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                          (input.incomeStability ?? 'medium') === st.id
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                            : 'border-[var(--border)] bg-[var(--bg)]'
+                        }`}
+                      >
+                        <strong className="block text-[15.5px] mb-1">{st.label}</strong>
+                        <span className="text-[13px] text-[var(--ink-secondary)]">{st.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {currentQuestionId === 'experienceMode' && (
                   <div className="grid grid-cols-1 gap-3">
                     <button
@@ -751,66 +895,88 @@ export default function AssistantPage() {
                   </div>
                 )}
 
-                {currentQuestionId === 'riskTolerance' && (
+                {(currentQuestionId === 'q1' ||
+                  currentQuestionId === 'q2' ||
+                  currentQuestionId === 'q3' ||
+                  currentQuestionId === 'q4' ||
+                  currentQuestionId === 'q5' ||
+                  currentQuestionId === 'q6' ||
+                  currentQuestionId === 'q7') && (
+                  <div className="grid grid-cols-1 gap-3">
+                    {BEHAVIORAL_QUESTIONS[currentQuestionId].options.map((opt) => {
+                      const bIdx = BEHAVIORAL_QUESTIONS[currentQuestionId].index;
+                      const currentScores = input.behavioralScores ?? [5, 5, 5, 5, 5, 5, 5];
+                      const selected = currentScores[bIdx] === opt.score;
+                      return (
+                        <button
+                          key={opt.score}
+                          type="button"
+                          onClick={() => {
+                            const nextScores = [...currentScores] as [
+                              number,
+                              number,
+                              number,
+                              number,
+                              number,
+                              number,
+                              number
+                            ];
+                            nextScores[bIdx] = opt.score;
+                            setInput({ ...input, behavioralScores: nextScores });
+                            advanceWithDelay();
+                          }}
+                          className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                            selected
+                              ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                              : 'border-[var(--border)] bg-[var(--bg)]'
+                          }`}
+                        >
+                          <strong className="block text-[15.5px] mb-1">{opt.label}</strong>
+                          <span className="text-[13px] text-[var(--ink-secondary)]">{opt.desc}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {currentQuestionId === 'liquidityRisk' && (
                   <div className="grid grid-cols-1 gap-3">
                     {(
                       [
-                        {
-                          id: 'low',
-                          label: 'منخفض — الأولوية لحفظ رأس المال',
-                          desc: 'تفضّل استقرار العائد وتجنب التذبذب الكبير حتى لو كان العائد أهدأ.',
-                        },
-                        {
-                          id: 'medium',
-                          label: 'متوسط — توازن بين الأمان والنمو',
-                          desc: 'تتقبل تذبذباً محدوداً مقابل عائد يتفوق على التضخم على المدى المتوسط.',
-                        },
-                        {
-                          id: 'high',
-                          label: 'مرتفع — السعي لأعلى نمو ممكن',
-                          desc: 'تتقبل تقلبات السوق والأسهم لفترات من أجل تعظيم العائد على المدى الطويل.',
-                        },
+                        { id: 'yes', label: 'نعم، وارد جداً أحتاج أسحبها قريباً', desc: 'سنركّز على السيولة وحفظ رأس المال ونلغي مخاطر الأسهم.' },
+                        { id: 'maybe', label: 'محتمل بنسبة بسيطة', desc: 'نحافظ على توازن السيولة مع تجنب الاندفاع.' },
+                        { id: 'no', label: 'لا، لدي صندوق طوارئ منفصل تماماً', desc: 'يسمح لك باستثمار طويل الأمد بدون ضغط سحب.' },
                       ] as const
-                    ).map((r) => (
+                    ).map((lq) => (
                       <button
-                        key={r.id}
+                        key={lq.id}
                         type="button"
                         onClick={() => {
-                          setInput({ ...input, riskTolerance: r.id });
+                          setInput({ ...input, liquidityRisk: lq.id });
                           advanceWithDelay();
                         }}
                         className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
-                          input.riskTolerance === r.id
+                          (input.liquidityRisk ?? 'maybe') === lq.id
                             ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                             : 'border-[var(--border)] bg-[var(--bg)]'
                         }`}
                       >
-                        <strong className="block text-[15.5px] mb-1">{r.label}</strong>
-                        <span className="text-[13px] text-[var(--ink-secondary)]">{r.desc}</span>
+                        <strong className="block text-[15.5px] mb-1">{lq.label}</strong>
+                        <span className="text-[13px] text-[var(--ink-secondary)]">{lq.desc}</span>
                       </button>
                     ))}
                   </div>
                 )}
 
                 {currentQuestionId === 'horizon' && (
-                  <div className="grid grid-cols-1 gap-3">
+                  <div className="grid grid-cols-1 gap-2.5">
                     {(
                       [
-                        {
-                          id: 'short',
-                          label: 'أقل من سنتين',
-                          desc: 'السيولة قريبة الاستخدام — نركّز على الصناديق النقدية وحفظ القيمة.',
-                        },
-                        {
-                          id: 'medium',
-                          label: '3 – 5 سنوات',
-                          desc: 'أفق متوازن يجمع بين الصناديق النقدية والأسهم والذهب.',
-                        },
-                        {
-                          id: 'long',
-                          label: 'أكثر من 5 سنوات',
-                          desc: 'أفق طويل يسمح بوزن أكبر للأسهم والنمو الحقيقي فوق التضخم.',
-                        },
+                        { id: 'under_2', label: 'أقل من سنتين', desc: 'أولوية قصوى للسيولة وحفظ رأس المال (بدون أسهم).' },
+                        { id: '2_to_3', label: '2 – 3 سنوات', desc: 'توازن حذر بين الدخل الثابت وحفظ رأس المال.' },
+                        { id: '3_to_5', label: '3 – 5 سنوات', desc: 'أفق متوازن يجمع بين الدخل الثابت والأسهم والذهب.' },
+                        { id: '6_to_10', label: '6 – 10 سنوات', desc: 'أفق طويل يسمح بنمو الأسهم وتقليص أثر التقلبات.' },
+                        { id: 'over_10', label: 'أكثر من 10 سنوات', desc: 'أفق تراكم ثروة طويل الأجل لتعظيم العائد الحقيقي.' },
                       ] as const
                     ).map((h) => (
                       <button
@@ -820,14 +986,43 @@ export default function AssistantPage() {
                           setInput({ ...input, horizon: h.id });
                           advanceWithDelay();
                         }}
-                        className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                        className={`text-start p-4 rounded-2xl border transition-colors cursor-pointer ${
                           input.horizon === h.id
                             ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                             : 'border-[var(--border)] bg-[var(--bg)]'
                         }`}
                       >
-                        <strong className="block text-[15.5px] mb-1">{h.label}</strong>
-                        <span className="text-[13px] text-[var(--ink-secondary)]">{h.desc}</span>
+                        <strong className="block text-[15px] mb-0.5">{h.label}</strong>
+                        <span className="text-[12.5px] text-[var(--ink-secondary)]">{h.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {currentQuestionId === 'goldPreference' && (
+                  <div className="grid grid-cols-1 gap-3">
+                    {(
+                      [
+                        { id: 'very', label: 'نعم، أفضل وجود حصة ذهب للتحوط', desc: 'نخصص 5% إلى 10% حسب شخصيتك الاستثمارية.' },
+                        { id: 'somewhat', label: 'لا مانع بنسبة متوازنة (توصية ميزان)', desc: 'حصة تحوط ضد التضخم بدون إضعاف النمو المركب.' },
+                        { id: 'not', label: 'لا أريد ذهباً في الخطة حالياً', desc: 'تُوزّع حصته على الصناديق النقدية والأسهم.' },
+                      ] as const
+                    ).map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => {
+                          setInput({ ...input, goldPreference: g.id });
+                          advanceWithDelay();
+                        }}
+                        className={`text-start p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+                          (input.goldPreference ?? 'somewhat') === g.id
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                            : 'border-[var(--border)] bg-[var(--bg)]'
+                        }`}
+                      >
+                        <strong className="block text-[15.5px] mb-1">{g.label}</strong>
+                        <span className="text-[13px] text-[var(--ink-secondary)]">{g.desc}</span>
                       </button>
                     ))}
                   </div>
@@ -902,176 +1097,366 @@ export default function AssistantPage() {
           </div>
         </main>
       ) : (
-        /* ==================== UNLOCKED PERSONAL ECONOMIC DASHBOARD ==================== */
-        <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 py-8">
-          {/* Guest Registration Prompt */}
-          {!user && (
-            <div className="no-print mb-6 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <strong className="block text-[15px] text-[var(--ink)] mb-0.5">
-                  تحب تسجّل حسابك عشان نحفظ خطتك المالية؟
-                </strong>
-                <p className="text-[13.5px] text-[var(--ink-secondary)] m-0">
-                  بالتسجيل تقدر تضيف استثماراتك الحالية وميزان يقولك تعيد توزيعها إزاي أو توجه فلوسك الجديدة فين من أي جهاز.
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/register"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13px] font-bold no-underline"
-                >
-                  <UserPlus className="w-4 h-4" />
-                  <span>سجّل واحفظ خطتك</span>
+        /* ==================== UNLOCKED DASHBOARD LAYOUT WITH RTL ASIDE SIDEBAR ==================== */
+        <div className="flex-1 flex flex-col lg:flex-row min-w-0">
+          {/* Executive Aside Sidebar */}
+          <aside className="no-print lg:w-72 shrink-0 bg-[#0b1320] text-[#e2e8f0] p-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-white/10 lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto">
+            <div>
+              <div className="pb-3 mb-3 border-b border-white/10 flex items-center justify-between lg:block">
+                <Link href="/" className="no-underline inline-block">
+                  <BrandMark />
                 </Link>
-                <Link
-                  href="/login"
-                  className="px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] text-[13px] font-bold no-underline"
+                <span className="inline-block text-[11px] text-[#34d399] font-extrabold lg:mt-1.5 px-2.5 py-0.5 rounded-full bg-[#10b981]/15">
+                  المساعد الاقتصادي الشخصي
+                </span>
+              </div>
+
+              {/* Compact Profile Summary inside Aside */}
+              <div className="mb-3 p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-white/60">الشخصية المالية</span>
+                  <span className="num-ltr text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#10b981]/20 text-[#34d399]">
+                    {plan.sScore}/100
+                  </span>
+                </div>
+                <strong className="text-[13px] text-white leading-snug">{plan.investorTypeAr}</strong>
+                <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10 text-[12px]">
+                  <span className="text-white/65">المتاح شهرياً</span>
+                  <strong className="num-ltr text-[#34d399]">{plan.monthlyInvestableEgp.toLocaleString('en-US')} EGP</strong>
+                </div>
+                <div className="flex flex-wrap gap-1 text-[10.5px]">
+                  <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/85">
+                    {input.halalOnly ? 'متوافق مع الشريعة' : 'شامل كل الصناديق'}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/75">{plan.selectedRuleName}</span>
+                </div>
+              </div>
+
+              {/* Sidebar Tab Navigation */}
+              <nav aria-label="أقسام المساعد الاقتصادي" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
+                {(
+                  [
+                    { id: 'plan', label: 'خطتك والصناديق', icon: CheckCircle2 },
+                    { id: 'holdings', label: 'محفظتي وإعادة التوازن', icon: RefreshCw },
+                    { id: 'financing', label: 'كاش vs تقسيط', icon: Calculator },
+                    { id: 'realestate', label: 'شراء شقة vs إيجار', icon: Building2 },
+                    { id: 'inflation', label: 'حاسبة التضخم', icon: Flame },
+                    { id: 'goal', label: 'محاكي الأهداف', icon: Target },
+                  ] as const
+                ).map((t) => {
+                  const Icon = t.icon;
+                  const active = dashTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setDashTab(t.id)}
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-bold transition-colors cursor-pointer text-start min-w-0 ${
+                        active
+                          ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                          : 'text-white/75 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{t.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Sidebar Actions */}
+            <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap lg:flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setHasCompleted(false);
+                  setStep(0);
+                }}
+                className="flex-1 lg:w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[12.5px] font-bold cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>تحديث وضعي المالي</span>
+              </button>
+              <div className="flex gap-2 w-full">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 text-white/85 hover:text-white text-[12px] font-bold cursor-pointer"
                 >
-                  لدي حساب
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>طباعة</span>
+                </button>
+                <Link
+                  href="/"
+                  className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-white/15 text-white/85 hover:text-white text-[12px] font-bold no-underline"
+                >
+                  <span>الرئيسية</span>
+                  <ChevronLeft className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
-          )}
+          </aside>
 
-          {/* Dashboard Tabs */}
-          <div className="no-print flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-6">
-            {(
-              [
-                { id: 'plan', label: 'خطتك وخط الأرقام', icon: CheckCircle2 },
-                { id: 'holdings', label: 'محفظتي وإعادة التوازن', icon: RefreshCw },
-                { id: 'financing', label: 'كاش vs تقسيط vs مرابحة', icon: Calculator },
-                { id: 'realestate', label: 'شراء شقة vs إيجار', icon: Building2 },
-                { id: 'inflation', label: 'حاسبة الغلا والتضخم', icon: Flame },
-                { id: 'goal', label: 'محاكي الأهداف المالية', icon: Target },
-              ] as const
-            ).map((t) => {
-              const Icon = t.icon;
-              const active = dashTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setDashTab(t.id)}
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold cursor-pointer transition-colors ${
-                    active ? 'text-[var(--accent-fg)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="dash-tab-bg"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[var(--accent)]"
-                    />
-                  )}
-                  <Icon className="w-4 h-4 relative z-10" />
-                  <span className="relative z-10">{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Main Dashboard Content */}
+          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1160px] w-full mx-auto">
+            {/* Guest Registration Prompt */}
+            {!user && (
+              <div className="no-print mb-6 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <strong className="block text-[15px] text-[var(--ink)] mb-0.5">
+                    تحب تسجّل حسابك عشان نحفظ خطتك المالية؟
+                  </strong>
+                  <p className="text-[13.5px] text-[var(--ink-secondary)] m-0">
+                    بالتسجيل تقدر تضيف استثماراتك الحالية وميزان يقولك تعيد توزيعها إزاي أو توجه فلوسك الجديدة فين من أي جهاز.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13px] font-bold no-underline"
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    <span>سجّل واحفظ خطتك</span>
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] text-[13px] font-bold no-underline"
+                  >
+                    لدي حساب
+                  </Link>
+                </div>
+              </div>
+            )}
 
-          {/* TAB 1: PLAN & NUMBER-LINE */}
-          {dashTab === 'plan' && (
-            <div className="flex flex-col gap-6">
-              {/* Top Executive Number-Line */}
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-                  <div>
-                    <span className="text-[12.5px] font-bold text-[var(--accent)]">شخصيتك المالية: {plan.investorTypeAr}</span>
-                    <h2 className="text-2xl font-extrabold m-0 mt-1">
-                      المبلغ الشهري المتاح للاستثمار:{' '}
-                      <span className="num-ltr text-[var(--accent)]">{plan.monthlyInvestableEgp.toLocaleString('en-US')} EGP</span>
-                    </h2>
+            {/* TAB 1: PLAN & RECOMMENDED FUNDS */}
+            {dashTab === 'plan' && (
+              <div className="flex flex-col gap-6">
+                {/* Top Executive Number-Line */}
+                <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 shadow-sm">
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                    <div>
+                      <span className="text-[12.5px] font-bold text-[var(--accent)]">
+                        شخصيتك المالية: {plan.investorTypeAr} · {plan.selectedRuleName}
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-extrabold m-0 mt-1">
+                        المبلغ الشهري المتاح للاستثمار:{' '}
+                        <span className="num-ltr text-[var(--accent)]">
+                          {plan.monthlyInvestableEgp.toLocaleString('en-US')} EGP
+                        </span>
+                      </h2>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5 text-[12.5px]">
+                      <div className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)]">
+                        <span className="text-[var(--ink-muted)] block text-[11px]">نسبة الأقساط (DTI)</span>
+                        <strong className="num-ltr text-[14.5px]">{plan.dtiPct}%</strong>
+                      </div>
+                      <div className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)]">
+                        <span className="text-[var(--ink-muted)] block text-[11px]">فجوة الطوارئ ({plan.emergencyMonths} ش)</span>
+                        <strong className="num-ltr text-[14.5px]">{plan.emergencyGapEgp.toLocaleString('en-US')} EGP</strong>
+                      </div>
+                      <div className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)]">
+                        <span className="text-[var(--ink-muted)] block text-[11px]">عائد متوقع (اسمي / حقيقي)</span>
+                        <strong className="num-ltr text-[14.5px]">
+                          {plan.expectedReturnNominal}% /{' '}
+                          <span className={plan.expectedReturnReal >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}>
+                            {plan.expectedReturnReal}%
+                          </span>
+                        </strong>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-3 text-[13px]">
-                    <div className="px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)]">
-                      <span className="text-[var(--ink-muted)] block text-[11.5px]">نسبة الأقساط للدخل (DTI)</span>
-                      <strong className="num-ltr text-[15px]">{plan.dtiPct}%</strong>
+                  {/* Scientific Explainability & Simplified/Detailed Toggle */}
+                  <div className="mb-5 p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-[13px] text-[var(--ink-secondary)] m-0">
+                      <strong className="text-[var(--ink)]">لماذا هذه الخطة؟ </strong>
+                      {plan.whyThisProfileAr}
+                    </p>
+                    {input.experienceMode === 'hands_off' && (
+                      <div className="inline-flex rounded-xl bg-[var(--surface-subtle)] p-1 gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setInput({ ...input, simplifiedBalancedMode: false })}
+                          className={`px-3 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition-colors ${
+                            !input.simplifiedBalancedMode
+                              ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                              : 'text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          خطة مفصّلة
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setInput({ ...input, simplifiedBalancedMode: true })}
+                          className={`px-3 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition-colors ${
+                            input.simplifiedBalancedMode
+                              ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                              : 'text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          مبسّطة (متوازن)
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {plan.deficitNoteAr && (
+                    <div className="mb-4 p-3.5 rounded-xl bg-[var(--bad-soft)] text-[var(--bad)] text-[13.5px] font-bold flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4 shrink-0" />
+                      <span>{plan.deficitNoteAr}</span>
                     </div>
-                    <div className="px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)]">
-                      <span className="text-[var(--ink-muted)] block text-[11.5px]">فجوة صندوق الطوارئ</span>
-                      <strong className="num-ltr text-[15px]">{plan.emergencyGapEgp.toLocaleString('en-US')} EGP</strong>
+                  )}
+
+                  {plan.debtDecisionText && (
+                    <div
+                      className={`mb-5 p-3.5 rounded-xl text-[13.5px] font-bold flex items-center gap-2 ${
+                        plan.debtAlert ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                      }`}
+                    >
+                      <AlertTriangle className="w-4 h-4 shrink-0" />
+                      <span>{plan.debtDecisionText}</span>
                     </div>
+                  )}
+
+                  {/* Visual Number-Line */}
+                  <div className="flex h-4 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-subtle)] mb-3">
+                    {plan.buckets.map((b) => (
+                      <div key={b.key} style={{ flexGrow: b.pct, backgroundColor: b.color }} title={`${b.labelAr}: ${b.pct}%`} />
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mt-4">
+                    {plan.buckets.map((b) => (
+                      <div key={b.key} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold">
+                            <i className="w-2.5 h-2.5 rounded-full inline-block shrink-0" style={{ backgroundColor: b.color }} />
+                            {b.labelAr}
+                          </span>
+                          <span className="num-ltr text-[12px] font-extrabold text-[var(--ink-muted)] shrink-0">{b.pct}%</span>
+                        </div>
+                        <strong className="num-ltr text-[19px] font-extrabold text-[var(--ink)]">
+                          {b.amountEgp.toLocaleString('en-US')} EGP
+                        </strong>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {plan.debtAlert && (
-                  <div className="mb-5 p-3.5 rounded-xl bg-[var(--bad-soft)] text-[var(--bad)] text-[13.5px] font-bold flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-                    <span>تنبيه: لديك دين عالي الفائدة ({input.debtAprPct}%) — الأولوية لتصفية هذا الدين قبل التوسع في المخاطرة.</span>
+                {/* Emergency Phased Roadmap (if gap exists) */}
+                {plan.emergencyGapEgp > 0 && plan.emergencyPhases.length > 0 && (
+                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6">
+                    <h3 className="text-[16px] font-extrabold mb-3">خطة بناء صندوق الطوارئ التدريجية</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {plan.emergencyPhases.map((ph, idx) => (
+                        <div key={idx} className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                          <div className="flex items-center justify-between gap-2 text-[12px] font-bold text-[var(--accent)] mb-1">
+                            <span>المرحلة {idx + 1}</span>
+                            <span className="num-ltr">{typeof ph.months === 'number' ? `${ph.months} شهر` : ph.months}</span>
+                          </div>
+                          <strong className="block text-[13.5px] mb-1">{ph.nameAr}</strong>
+                          <span className="num-ltr text-[12px] text-[var(--ink-secondary)]">
+                            طوارئ: {ph.emAmountEgp.toLocaleString('en-US')} · استثمار: {ph.invAmountEgp.toLocaleString('en-US')} EGP
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                {/* Visual Number-Line */}
-                <div className="flex h-4 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-subtle)] mb-3">
-                  {plan.buckets.map((b) => (
-                    <div key={b.key} style={{ flexGrow: b.pct, backgroundColor: b.color }} title={`${b.labelAr}: ${b.pct}%`} />
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                  {plan.buckets.map((b) => (
-                    <div key={b.key} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="inline-flex items-center gap-1.5 text-[13px] font-bold">
-                          <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ backgroundColor: b.color }} />
-                          {b.labelAr}
-                        </span>
-                        <span className="num-ltr text-[12px] font-extrabold text-[var(--ink-muted)]">{b.pct}%</span>
-                      </div>
-                      <strong className="num-ltr text-[20px] font-extrabold text-[var(--ink)]">
-                        {b.amountEgp.toLocaleString('en-US')} EGP
-                      </strong>
+                {/* Recommendations (Hands-off Funds vs Self-Directed Categories Only) */}
+                {input.experienceMode === 'hands_off' ? (
+                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <h3 className="text-lg font-extrabold m-0">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
+                      <span className="text-[12px] text-[var(--ink-muted)]">
+                        مرتّبة حسب التقييم العام وعائد سنة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
 
-              {/* Recommendations (Hands-off Funds vs Self-Directed Categories Only) */}
-              {input.experienceMode === 'hands_off' ? (
-                <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-                  <h3 className="text-lg font-extrabold mb-4">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {recommendations.map((rec) => {
-                      const bInfo = plan.buckets.find((x) => x.key === rec.bucket);
-                      return (
-                        <Link
-                          key={rec.bucket}
-                          href={`/markets/funds/${rec.fund.slug}`}
-                          className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] no-underline text-inherit flex items-center justify-between gap-3 hover:border-[var(--accent)]"
-                        >
-                          <div>
-                            <span className="text-[11.5px] font-bold text-[var(--accent)]">{bInfo?.labelAr}</span>
-                            <strong className="block text-[15px] mt-0.5">{rec.fund.nameAr}</strong>
-                            <small className="text-[12px] text-[var(--ink-muted)]">
-                              {rec.fund.assetManagerNameAr} · {bInfo?.amountEgp.toLocaleString('en-US')} EGP/شهر
-                            </small>
-                          </div>
-                          <div className="text-end flex-shrink-0">
-                            {rec.fund.return1Y != null && (
-                              <strong className="num-ltr block text-[15px] text-[var(--good)]">+{rec.fund.return1Y.toFixed(1)}%</strong>
-                            )}
-                            <span className="inline-flex items-center gap-0.5 text-[12px] text-[var(--ink-muted)]">
-                              التفاصيل <ChevronLeft className="w-3.5 h-3.5" />
-                            </span>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                    {recommendations.length === 0 ? (
+                      <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-[13.5px] text-[var(--ink-secondary)]">
+                        جاري تحميل ترشيحات الصناديق الحية من قاعدة بيانات ميزان...
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        {recommendations.map((rec) => {
+                          const bInfo = plan.buckets.find((x) => x.key === rec.bucket);
+                          return (
+                            <div
+                              key={rec.bucket}
+                              className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-between gap-3"
+                            >
+                              <Link
+                                href={`/markets/funds/${rec.fund.slug}`}
+                                className="no-underline text-inherit flex items-start justify-between gap-3 hover:text-[var(--accent)]"
+                              >
+                                <div className="min-w-0">
+                                  <span className="text-[11.5px] font-bold text-[var(--accent)] block">{bInfo?.labelAr ?? rec.bucket}</span>
+                                  <strong className="block text-[15px] mt-0.5">{rec.fund.nameAr}</strong>
+                                  <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
+                                    {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
+                                    <span className="num-ltr">{bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر</span>
+                                  </small>
+                                </div>
+                                <div className="text-end shrink-0">
+                                  {rec.fund.return1Y != null && (
+                                    <strong className="num-ltr block text-[15px] text-[var(--good)]">
+                                      +{rec.fund.return1Y.toFixed(1)}%
+                                    </strong>
+                                  )}
+                                  <span className="inline-flex items-center gap-0.5 text-[12px] text-[var(--ink-muted)]">
+                                    التفاصيل <ChevronLeft className="w-3.5 h-3.5" />
+                                  </span>
+                                </div>
+                              </Link>
+
+                              {rec.reasonAr && (
+                                <p className="text-[12px] text-[var(--ink-secondary)] m-0">{rec.reasonAr}</p>
+                              )}
+
+                              {rec.shariahReviewNote && (
+                                <div className="p-2.5 rounded-xl bg-[var(--warn-soft)] text-[var(--warn)] text-[12px] font-bold flex items-start gap-2">
+                                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                                  <span>{rec.shariahReviewNote}</span>
+                                </div>
+                              )}
+
+                              {rec.alternative && (
+                                <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                                  <span className="text-[var(--ink-muted)]">البديل #2:</span>
+                                  <Link
+                                    href={`/markets/funds/${rec.alternative.slug}`}
+                                    className="font-bold text-[var(--ink)] hover:text-[var(--accent)] no-underline truncate max-w-full"
+                                  >
+                                    {rec.alternative.nameAr}
+                                    {rec.alternative.return1Y != null && (
+                                      <span className="num-ltr text-[var(--good)] ms-1.5">
+                                        (+{rec.alternative.return1Y.toFixed(1)}%)
+                                      </span>
+                                    )}
+                                  </Link>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ) : (
-                <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-                  <h3 className="text-lg font-extrabold mb-2">وضع المستثمر المحترف — الفئات والأوزان فقط</h3>
-                  <p className="text-[14px] text-[var(--ink-secondary)] m-0">
-                    بناءً على اختيارك لإدارة استثماراتك بنفسك، يعرض لك ميزان نسب الأوعية والمبالغ الشهرية بدون ترشيح أسهم فردية. يمكنك استكشاف الأسهم والصناديق من{' '}
-                    <Link href="/markets" className="font-bold text-[var(--accent)]">بوابة الأسواق</Link>.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
+                ) : (
+                  <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
+                    <h3 className="text-lg font-extrabold mb-2">وضع المستثمر المحترف — الفئات والأوزان فقط</h3>
+                    <p className="text-[14px] text-[var(--ink-secondary)] m-0">
+                      بناءً على اختيارك لإدارة استثماراتك بنفسك، يعرض لك ميزان نسب الأوعية والمبالغ الشهرية بدون ترشيح أسهم فردية. يمكنك استكشاف الأسهم والصناديق من{' '}
+                      <Link href="/markets" className="font-bold text-[var(--accent)]">بوابة الأسواق</Link>.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
 
           {/* TAB 2: HOLDINGS & REBALANCE */}
           {dashTab === 'holdings' && (
@@ -1092,10 +1477,12 @@ export default function AssistantPage() {
                         value={newAssetBucket}
                         onChange={setNewAssetBucket}
                         options={[
-                          { value: 'core', label: 'صناديق أسهم رئيسية' },
-                          { value: 'fi', label: 'صناديق نقدية وعائد ثابت / شهادات' },
-                          { value: 'gold', label: 'ذهب وتحوط تضخم' },
+                          { value: 'core', label: 'صناديق أسهم رئيسية (مؤشرات)' },
                           { value: 'sat', label: 'نمو وقطاعات مختارة' },
+                          { value: 'balanced', label: 'صناديق متوازنة (أسهم + دخل ثابت)' },
+                          { value: 'fi', label: 'صناديق نقدية وعائد ثابت / شهادات' },
+                          { value: 'capital_preservation', label: 'حفاظ على رأس المال' },
+                          { value: 'gold', label: 'ذهب وتحوط تضخم' },
                         ]}
                       />
                     </div>
@@ -1567,6 +1954,7 @@ export default function AssistantPage() {
             </div>
           )}
         </main>
+        </div>
       )}
     </div>
   );
