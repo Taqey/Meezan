@@ -1632,65 +1632,83 @@ export default function AssistantPage() {
                       </div>
                     </div>
 
-                    {/* Scientific Equity Mix: Quality / Defensive / Offensive */}
+                    {/* Core-Satellite Exact Old Mapping + SIM / CCM Techniques */}
                     <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <strong className="text-[14px]">توازن محفظة الأسهم المقترح لشخصيتك ({plan.investorTypeAr})</strong>
+                        <strong className="text-[14px]">
+                          هيكلة الأسهم بمنهجية Core-Satellite ({plan.investorTypeAr} · {plan.selectedRuleName})
+                        </strong>
                         <span className="text-[11.5px] text-[var(--ink-muted)]">
-                          امزج بين الثلاث فئات لتقليل التذبذب
+                          Core للقياديات القوية + Satellite للقطاعات
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[12.5px]">
-                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
-                          <div className="flex items-center justify-between gap-1 mb-1">
-                            <strong className="text-[var(--ink)]">أسهم قوية مالياً (أساسية)</strong>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[12.5px]">
+                        <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <strong className="text-[var(--ink)]">1. Core — الأسهم القيادية القوية مالياً</strong>
                             <span className="num-ltr font-extrabold text-[var(--good)]">
-                              {plan.profileKey === 'conservative' ? '45%' : plan.profileKey === 'balanced' ? '40%' : '35%'}
+                              {plan.profileKey === 'conservative' ? '80%' : plan.profileKey === 'balanced' ? '70%' : '60%'} من الأسهم
                             </span>
                           </div>
                           <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
-                            شركات قيادية بميزانيات قوية، ديون منخفضة، وتدفقات نقدية مستقرة (Core Quality).
+                            العمود الفقري للمحفظة: شركات قيادية بميزانيات قوية وتدفقات مستقرة (أو صندوق مؤشر EGX33/EGX30).
                           </p>
-                        </div>
-                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
-                          <div className="flex items-center justify-between gap-1 mb-1">
-                            <strong className="text-[var(--ink)]">أسهم دفاعية (حماية)</strong>
-                            <span className="num-ltr font-extrabold text-[var(--accent)]">
-                              {plan.profileKey === 'conservative' ? '35%' : plan.profileKey === 'balanced' ? '30%' : '20%'}
-                            </span>
+                          <div className="text-[11px] font-bold text-[var(--accent)]">
+                            التكنيك: <span className="num-ltr">SIM</span> (Single Index Model) لقياس حساسية السهم للمؤشر واختيار القائد.
                           </div>
-                          <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
-                            تحمي المحفظة وقت التراجعات: أغذية ومشروبات، أدوية ورعاية صحية، اتصالات، ومرافق.
-                          </p>
                         </div>
-                        <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
-                          <div className="flex items-center justify-between gap-1 mb-1">
-                            <strong className="text-[var(--ink)]">أسهم هجومية (نمو)</strong>
+
+                        <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <strong className="text-[var(--ink)]">
+                              2. Satellite —{' '}
+                              {plan.profileKey === 'conservative'
+                                ? 'قطاعات دفاعية فقط'
+                                : plan.profileKey === 'balanced'
+                                  ? 'مزيج دفاعي + هجومي (50/50)'
+                                  : 'قطاعات هجومية / نمو فقط'}
+                            </strong>
                             <span className="num-ltr font-extrabold text-[var(--warn)]">
-                              {plan.profileKey === 'conservative' ? '20%' : plan.profileKey === 'balanced' ? '30%' : '45%'}
+                              {plan.profileKey === 'conservative' ? '20%' : plan.profileKey === 'balanced' ? '30%' : '40%'} من الأسهم
                             </span>
                           </div>
                           <p className="text-[11.5px] text-[var(--ink-secondary)] m-0">
-                            لرفع العائد وقت الصعود: عقارات، موارد أساسية وتعدين، تكنولوجيا، صناعة وخدمات مالية.
+                            {plan.profileKey === 'conservative'
+                              ? 'دفاعي فقط (100%): سلع استهلاكية أساسية، رعاية صحية وأدوية، ومرافق للحماية وقت الهبوط.'
+                              : plan.profileKey === 'balanced'
+                                ? 'مزيج متوازن (50% دفاعي + 50% هجومي): يجمع بين الاستهلاكي/الدوائي وقطاعات النمو كالعقاري والصناعي.'
+                                : 'هجومي/نمو فقط (100%): العقاري ومواد البناء، الصناعي، التكنولوجي، والخدمات المالية لتعظيم العائد.'}
                           </p>
+                          <div className="text-[11px] font-bold text-[var(--accent)]">
+                            التكنيك: <span className="num-ltr">Sector Champions + CCM</span> لاختيار بطل كل قطاع وتوزيع الأوزان بأقل ارتباط.
+                          </div>
                         </div>
                       </div>
 
                       {/* Target EGX Sectors to pick from */}
                       <div className="pt-2 border-t border-[var(--border)] flex flex-col gap-2">
                         <span className="text-[12px] font-bold text-[var(--ink)]">
-                          القطاعات المقترحة في البورصة المصرية لاختيار أسهمك:
+                          القطاعات المستهدفة لجزء الـ Satellite في البورصة المصرية:
                         </span>
                         <div className="flex flex-wrap gap-1.5 text-[11.5px]">
                           {[
-                            { label: 'الأغذية والمشروبات (دفاعي)', tone: 'good' },
-                            { label: 'الرعاية الصحية والأدوية (دفاعي)', tone: 'good' },
-                            { label: 'الاتصالات والتكنولوجيا (دفاعي/نمو)', tone: 'good' },
-                            { label: 'العقارات (هجومي/تحوط)', tone: 'accent' },
-                            { label: 'الموارد الأساسية والتعدين (هجومي)', tone: 'accent' },
-                            { label: 'الكيماويات والصناعة (قوي/نمو)', tone: 'accent' },
-                            ...(!input.halalOnly
-                              ? [{ label: 'البنوك والخدمات المالية (أساسي)', tone: 'accent' }]
+                            ...(plan.profileKey !== 'aggressive'
+                              ? [
+                                  { label: 'الأغذية والمشروبات (دفاعي)', tone: 'good' },
+                                  { label: 'الرعاية الصحية والأدوية (دفاعي)', tone: 'good' },
+                                  { label: 'المرافق والاتصالات (دفاعي)', tone: 'good' },
+                                ]
+                              : []),
+                            ...(plan.profileKey !== 'conservative'
+                              ? [
+                                  { label: 'العقارات ومواد البناء (هجومي/نمو)', tone: 'accent' },
+                                  { label: 'الصناعة والكيماويات (هجومي/نمو)', tone: 'accent' },
+                                  { label: 'التكنولوجيا والمدفوعات (هجومي/نمو)', tone: 'accent' },
+                                  { label: 'الموارد الأساسية والتعدين (هجومي/نمو)', tone: 'accent' },
+                                  ...(!input.halalOnly
+                                    ? [{ label: 'الخدمات المالية والبنوك (هجومي)', tone: 'accent' }]
+                                    : []),
+                                ]
                               : []),
                           ].map((sec) => (
                             <Link
