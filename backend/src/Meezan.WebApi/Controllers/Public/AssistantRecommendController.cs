@@ -101,17 +101,32 @@ public class AssistantRecommendController : ControllerBase
             if (pick.Primary is not null)
             {
                 usedIds.Add(pick.Primary.Raw.Fund.Id);
+                var firstAlt = pick.Alternatives.FirstOrDefault();
                 output.Add(new
                 {
                     bucket,
                     fund = pick.Primary.Raw.Fund,
-                    alternative = pick.Alternative?.Raw.Fund,
+                    alternative = firstAlt?.Raw.Fund,
                     ytdReturnPct = pick.Primary.Raw.YtdReturnPct,
                     longTermLabelAr = pick.Primary.LongTermLabelAr,
                     longTermReturnPct = pick.Primary.LongTermReturnPct,
                     isNewFund = pick.Primary.IsNewFund,
                     fairScore = Math.Round(pick.Primary.FairScore, 1),
-                    altYtdReturnPct = pick.Alternative?.Raw.YtdReturnPct,
+                    altYtdReturnPct = firstAlt?.Raw.YtdReturnPct,
+                    alternatives = pick.Alternatives.Select((alt, idx) => new
+                    {
+                        rank = idx + 2,
+                        fund = alt.Raw.Fund,
+                        ytdReturnPct = alt.Raw.YtdReturnPct,
+                        oneYearReturnPct = alt.Raw.OneYearReturnPct,
+                        longTermLabelAr = alt.LongTermLabelAr,
+                        longTermReturnPct = alt.LongTermReturnPct,
+                        isNewFund = alt.IsNewFund,
+                        fairScore = Math.Round(alt.FairScore, 1),
+                        shariahReviewNote = bucket == "sat" && req.HalalOnly && !alt.Raw.Fund.IsIslamic
+                            ? SectorShariahReviewNote
+                            : null
+                    }).ToList(),
                     reasonAr = pick.ReasonAr,
                     shariahReviewNote = pick.ShariahReviewNote
                 });
@@ -121,7 +136,7 @@ public class AssistantRecommendController : ControllerBase
         return Ok(new { recommendations = output });
     }
 
-    private async Task<(ScoredCandidate? Primary, ScoredCandidate? Alternative, string ReasonAr, string? ShariahReviewNote)> PickForBucketAsync(
+    private async Task<(ScoredCandidate? Primary, List<ScoredCandidate> Alternatives, string ReasonAr, string? ShariahReviewNote)> PickForBucketAsync(
         string bucket,
         List<FundListItemDto> allFunds,
         bool halalOnly,
@@ -340,9 +355,14 @@ public class AssistantRecommendController : ControllerBase
         .ToList();
 
         var primary = scored.FirstOrDefault(s => !usedIds.Contains(s.Raw.Fund.Id)) ?? scored.FirstOrDefault();
-        var alternative = primary is null
-            ? null
-            : scored.FirstOrDefault(s => s.Raw.Fund.Id != primary.Raw.Fund.Id && !usedIds.Contains(s.Raw.Fund.Id));
+        var alternatives = primary is null
+            ? new List<ScoredCandidate>()
+            : scored
+                .Where(s => s.Raw.Fund.Id != primary.Raw.Fund.Id)
+                .OrderBy(s => usedIds.Contains(s.Raw.Fund.Id) ? 1 : 0)
+                .ThenByDescending(s => s.FairScore)
+                .Take(5)
+                .ToList();
 
         string? shariahReviewNote = null;
         if (bucket == "sat" && halalOnly && primary is not null && !primary.Raw.Fund.IsIslamic)
@@ -350,7 +370,7 @@ public class AssistantRecommendController : ControllerBase
             shariahReviewNote = SectorShariahReviewNote;
         }
 
-        return (primary, alternative, reasonAr, shariahReviewNote);
+        return (primary, alternatives, reasonAr, shariahReviewNote);
     }
 
     private static decimal ComputePercentileRank(decimal value, List<decimal> peers)
