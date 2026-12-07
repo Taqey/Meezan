@@ -47,10 +47,10 @@ export function SmartNumberPicker({
       className={
         isWizard
           ? 'flex flex-col gap-5 min-w-0'
-          : 'rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 flex flex-col gap-3 min-w-0'
+          : 'rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3 flex flex-col gap-2.5 min-w-0'
       }
     >
-      {/* Header + Value Display + Quick Stepper */}
+      {/* Header + Value Display + Quick Stepper (+ Compact Manual Toggle) */}
       <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
         {label ? (
           <span
@@ -67,34 +67,65 @@ export function SmartNumberPicker({
         )}
 
         <div className="flex items-center gap-1.5 min-w-0">
+          {!isWizard && (
+            <button
+              type="button"
+              onClick={() => setManualOpen((prev) => !prev)}
+              aria-label="تعديل يدوياً"
+              title="تعديل يدوياً"
+              className={`w-7 h-7 rounded-full border grid place-items-center transition-colors cursor-pointer shrink-0 ${
+                manualOpen
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--accent)]'
+              }`}
+            >
+              <Keyboard className="w-3.5 h-3.5" />
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => adjustByStep(-step)}
             aria-label={`إنقاص بمقدار ${step}`}
-            className="w-8 h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
 
           <div
-            className={`num-ltr px-3 py-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] font-extrabold text-[var(--ink)] flex items-baseline gap-1.5 min-w-0 ${
-              isWizard ? 'text-xl sm:text-2xl px-4 py-1.5' : 'text-[15px]'
+            className={`num-ltr rounded-xl border border-[var(--border)] bg-[var(--surface)] font-extrabold text-[var(--ink)] flex items-baseline gap-1 min-w-0 ${
+              isWizard ? 'text-xl sm:text-2xl px-4 py-1.5' : 'text-[14px] px-2.5 py-1'
             }`}
           >
             <span>{value.toLocaleString('en-US')}</span>
-            <span className="text-[11.5px] font-bold text-[var(--ink-muted)]">{unit}</span>
+            <span className="text-[11px] font-bold text-[var(--ink-muted)] whitespace-nowrap">{unit}</span>
           </div>
 
           <button
             type="button"
             onClick={() => adjustByStep(step)}
             aria-label={`زيادة بمقدار ${step}`}
-            className="w-8 h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] grid place-items-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
+
+      {/* Inline Manual Input (when toggled in compact mode) */}
+      {!isWizard && manualOpen && (
+        <div className="flex items-center justify-between gap-2 pt-0.5 min-w-0">
+          <span className="text-[11.5px] font-semibold text-[var(--ink-muted)]">إدخال دقيق:</span>
+          <input
+            type="number"
+            min={0}
+            step="any"
+            value={value}
+            onChange={(e) => onChange(Math.max(0, Number(e.target.value || 0)))}
+            className="num-ltr w-36 max-w-full px-3 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-[13px] font-bold"
+          />
+        </div>
+      )}
 
       {/* 1-Tap Presets */}
       <div
@@ -160,28 +191,30 @@ export function SmartNumberPicker({
         </div>
       </div>
 
-      {/* Optional Manual Input Toggle (hidden by default) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-        <button
-          type="button"
-          onClick={() => setManualOpen((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer bg-transparent border-0 p-0"
-        >
-          <Keyboard className="w-3.5 h-3.5" />
-          <span>{isWizard ? 'إدخال رقم محدد' : 'تعديل يدوياً'}</span>
-        </button>
+      {/* Optional Manual Input Toggle (wizard mode only — compact toggle lives in header) */}
+      {isWizard && (
+        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setManualOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer bg-transparent border-0 p-0"
+          >
+            <Keyboard className="w-3.5 h-3.5" />
+            <span>إدخال رقم محدد</span>
+          </button>
 
-        {manualOpen && (
-          <input
-            type="number"
-            min={0}
-            step="any"
-            value={value}
-            onChange={(e) => onChange(Math.max(0, Number(e.target.value || 0)))}
-            className="num-ltr w-36 max-w-full px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-[13.5px] font-bold"
-          />
-        )}
-      </div>
+          {manualOpen && (
+            <input
+              type="number"
+              min={0}
+              step="any"
+              value={value}
+              onChange={(e) => onChange(Math.max(0, Number(e.target.value || 0)))}
+              className="num-ltr w-36 max-w-full px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-[13.5px] font-bold"
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 }

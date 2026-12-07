@@ -27,6 +27,7 @@ import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { StyledSelect } from '@/components/MarketControls';
 import { SmartNumberPicker } from '@/components/SmartNumberPicker';
+import { resolveFundLogo } from '@/lib/fund-display';
 import {
   computeFinancialPlan,
   computeFinancingComparison,
@@ -47,17 +48,25 @@ interface FundSummary {
   slug: string;
   nameAr: string;
   assetManagerName?: string;
+  assetManagerNameEn?: string;
   assetManagerNameAr?: string;
   typeNameAr?: string;
   return1Y?: number | null;
   totalScore?: number | null;
   isIslamic?: boolean;
+  logoUrl?: string | null;
+  localLogoPath?: string | null;
 }
 
 interface RecommendedItem {
   bucket: BucketKey | string;
   fund: FundSummary;
   alternative?: FundSummary | null;
+  ytdReturnPct?: number | null;
+  commonPeriodReturnPct?: number | null;
+  commonStartYear?: number | null;
+  altYtdReturnPct?: number | null;
+  altCommonPeriodReturnPct?: number | null;
   reasonAr?: string | null;
   shariahReviewNote?: string | null;
 }
@@ -1526,7 +1535,7 @@ export default function AssistantPage() {
                       <h3 className="text-lg font-extrabold m-0">أفضل الصناديق المرشحة لكل فئة في خطتك</h3>
                       <div className="flex items-center gap-2">
                         <span className="text-[12px] text-[var(--ink-muted)]">
-                          مرتّبة حسب التقييم العام وعائد سنة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
+                          حسب عائد العام الحالي والفترة المشتركة ({input.halalOnly ? 'متوافق شرعياً' : 'كافة الصناديق'})
                         </span>
                         <button
                           type="button"
@@ -1560,6 +1569,23 @@ export default function AssistantPage() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                         {recommendations.map((rec) => {
                           const bInfo = plan.buckets.find((x) => x.key === rec.bucket);
+                          const fundLogo = resolveFundLogo({
+                            slug: rec.fund.slug,
+                            assetManagerName: rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr,
+                            assetManagerNameAr: rec.fund.assetManagerNameAr,
+                            logoUrl: rec.fund.logoUrl ?? rec.fund.localLogoPath,
+                          });
+                          const altLogo = rec.alternative
+                            ? resolveFundLogo({
+                                slug: rec.alternative.slug,
+                                assetManagerName: rec.alternative.assetManagerName ?? rec.alternative.assetManagerNameAr,
+                                assetManagerNameAr: rec.alternative.assetManagerNameAr,
+                                logoUrl: rec.alternative.logoUrl ?? rec.alternative.localLogoPath,
+                              })
+                            : null;
+                          const primaryYtd = rec.ytdReturnPct ?? rec.fund.return1Y;
+                          const altYtd = rec.altYtdReturnPct ?? rec.alternative?.return1Y;
+
                           return (
                             <div
                               key={rec.bucket}
@@ -1567,27 +1593,65 @@ export default function AssistantPage() {
                             >
                               <Link
                                 href={`/markets/funds/${rec.fund.slug}`}
-                                className="no-underline text-inherit flex items-start justify-between gap-3 hover:text-[var(--accent)]"
+                                className="no-underline text-inherit flex items-start justify-between gap-3 group"
                               >
-                                <div className="min-w-0">
-                                  <span className="text-[11.5px] font-bold text-[var(--accent)] block">{bInfo?.labelAr ?? rec.bucket}</span>
-                                  <strong className="block text-[15px] mt-0.5">{rec.fund.nameAr}</strong>
-                                  <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
-                                    {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
-                                    <span className="num-ltr">{bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر</span>
-                                  </small>
-                                </div>
-                                <div className="text-end shrink-0">
-                                  {rec.fund.return1Y != null && (
-                                    <strong className="num-ltr block text-[15px] text-[var(--good)]">
-                                      +{rec.fund.return1Y.toFixed(1)}%
+                                <div className="flex items-start gap-3 min-w-0">
+                                  <div className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] p-1 shrink-0 grid place-items-center overflow-hidden">
+                                    {fundLogo ? (
+                                      <img
+                                        src={fundLogo}
+                                        alt={rec.fund.nameAr}
+                                        className="w-full h-full object-contain"
+                                      />
+                                    ) : (
+                                      <span className="text-[12px] font-extrabold text-[#0b1320]">
+                                        {rec.fund.nameAr.slice(0, 2)}
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <div className="min-w-0">
+                                    <span className="text-[11.5px] font-bold text-[var(--accent)] block">
+                                      {bInfo?.labelAr ?? rec.bucket}
+                                    </span>
+                                    <strong className="block text-[14.5px] mt-0.5 group-hover:text-[var(--accent)] transition-colors">
+                                      {rec.fund.nameAr}
                                     </strong>
-                                  )}
-                                  <span className="inline-flex items-center gap-0.5 text-[12px] text-[var(--ink-muted)]">
-                                    التفاصيل <ChevronLeft className="w-3.5 h-3.5" />
-                                  </span>
+                                    <small className="text-[12px] text-[var(--ink-muted)] block mt-0.5">
+                                      {rec.fund.assetManagerName ?? rec.fund.assetManagerNameAr ?? ''} ·{' '}
+                                      <span className="num-ltr font-bold text-[var(--ink)]">
+                                        {bInfo?.amountEgp.toLocaleString('en-US') ?? 0} EGP/شهر
+                                      </span>
+                                    </small>
+                                  </div>
                                 </div>
+
+                                <span className="inline-flex items-center gap-0.5 text-[11.5px] text-[var(--ink-muted)] shrink-0 mt-1">
+                                  التفاصيل <ChevronLeft className="w-3.5 h-3.5" />
+                                </span>
                               </Link>
+
+                              {/* Performance Comparison Badges (YTD + Common Period) */}
+                              <div className="flex flex-wrap gap-1.5 text-[11.5px]">
+                                {primaryYtd != null && (
+                                  <span className="px-2.5 py-1 rounded-lg bg-[var(--good-soft)] text-[var(--good)] font-bold">
+                                    العام الحالي:{' '}
+                                    <span className="num-ltr">
+                                      {primaryYtd >= 0 ? `+${primaryYtd.toFixed(1)}%` : `${primaryYtd.toFixed(1)}%`}
+                                    </span>
+                                  </span>
+                                )}
+                                {rec.commonPeriodReturnPct != null && rec.commonStartYear && (
+                                  <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] text-[var(--ink)] font-bold">
+                                    منذ {rec.commonStartYear}:{' '}
+                                    <span className="num-ltr text-[var(--accent)]">
+                                      {rec.commonPeriodReturnPct >= 0
+                                        ? `+${rec.commonPeriodReturnPct.toFixed(1)}%`
+                                        : `${rec.commonPeriodReturnPct.toFixed(1)}%`}
+                                    </span>
+                                  </span>
+                                )}
+                              </div>
 
                               {rec.reasonAr && (
                                 <p className="text-[12px] text-[var(--ink-secondary)] m-0">{rec.reasonAr}</p>
@@ -1602,15 +1666,22 @@ export default function AssistantPage() {
 
                               {rec.alternative && (
                                 <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                                  <span className="text-[var(--ink-muted)]">البديل #2:</span>
+                                  <span className="text-[var(--ink-muted)] shrink-0">البديل #2:</span>
                                   <Link
                                     href={`/markets/funds/${rec.alternative.slug}`}
-                                    className="font-bold text-[var(--ink)] hover:text-[var(--accent)] no-underline truncate max-w-full"
+                                    className="inline-flex items-center gap-1.5 font-bold text-[var(--ink)] hover:text-[var(--accent)] no-underline min-w-0 max-w-full"
                                   >
-                                    {rec.alternative.nameAr}
-                                    {rec.alternative.return1Y != null && (
-                                      <span className="num-ltr text-[var(--good)] ms-1.5">
-                                        (+{rec.alternative.return1Y.toFixed(1)}%)
+                                    {altLogo && (
+                                      <img
+                                        src={altLogo}
+                                        alt={rec.alternative.nameAr}
+                                        className="w-5 h-5 rounded-md bg-white border border-[var(--border)] p-0.5 object-contain shrink-0"
+                                      />
+                                    )}
+                                    <span className="truncate">{rec.alternative.nameAr}</span>
+                                    {altYtd != null && (
+                                      <span className="num-ltr text-[var(--good)] shrink-0">
+                                        ({altYtd >= 0 ? `+${altYtd.toFixed(1)}%` : `${altYtd.toFixed(1)}%`})
                                       </span>
                                     )}
                                   </Link>
@@ -1752,8 +1823,8 @@ export default function AssistantPage() {
 
           {/* TAB 3: FINANCING */}
           {dashTab === 'financing' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
                 <h2 className="text-lg font-extrabold m-0">بيانات الشراء والتمويل</h2>
                 <SmartNumberPicker
                   label="سعر الكاش"
@@ -1832,22 +1903,22 @@ export default function AssistantPage() {
                   ]}
                 />
               </div>
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-between gap-4">
+              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
                 <div>
                   <span className="text-[12.5px] font-bold text-[var(--accent)]">الخلاصة المالية</span>
-                  <h3 className="text-xl font-extrabold mt-1 mb-2">{finResult.recommendationAr}</h3>
+                  <h3 className="text-lg sm:text-xl font-extrabold mt-1 mb-2">{finResult.recommendationAr}</h3>
                   <div className={`p-3 rounded-xl text-[13px] font-bold ${finResult.dtiSafe ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
                     نسبة الأقساط بعد القسط الجديد: <span className="num-ltr">{finResult.newDtiPct}%</span> ({finResult.dtiSafe ? 'في النطاق الآمن ≤ 35%' : 'يتجاوز حد الأمان 35%'})
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
                     <small className="block text-[12px] text-[var(--ink-muted)]">إجمالي مدفوع التقسيط</small>
-                    <strong className="num-ltr text-[18px]">{finResult.totalInstallmentPaid.toLocaleString('en-US')} EGP</strong>
+                    <strong className="num-ltr text-[17px] whitespace-nowrap">{finResult.totalInstallmentPaid.toLocaleString('en-US')} EGP</strong>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
                     <small className="block text-[12px] text-[var(--ink-muted)]">صافي ميزة الفرصة البديلة</small>
-                    <strong className="num-ltr text-[18px] text-[var(--accent)]">{finResult.netOpportunityAdvantage.toLocaleString('en-US')} EGP</strong>
+                    <strong className="num-ltr text-[17px] text-[var(--accent)] whitespace-nowrap">{finResult.netOpportunityAdvantage.toLocaleString('en-US')} EGP</strong>
                   </div>
                 </div>
               </div>
@@ -1856,8 +1927,8 @@ export default function AssistantPage() {
 
           {/* TAB 4: REAL ESTATE */}
           {dashTab === 'realestate' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
                 <h2 className="text-lg font-extrabold m-0">مقارنة التمليك بالإيجار</h2>
                 <SmartNumberPicker
                   label="سعر الشقة"
@@ -1935,18 +2006,19 @@ export default function AssistantPage() {
                   ]}
                 />
               </div>
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
-                <h3 className="text-2xl font-extrabold m-0">
+              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
+                <span className="text-[12.5px] font-bold text-[var(--accent)]">النتيجة التحليلية</span>
+                <h3 className="text-xl sm:text-2xl font-extrabold m-0">
                   {reResult.winner === 'buy' ? 'الشراء والتمليك أنسب على هذه المدة' : 'الإيجار + استثمار الفارق أعلى عائداً'}
                 </h3>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
                     <small className="block text-[12px] text-[var(--ink-muted)]">قيمة العقار التقديرية</small>
-                    <strong className="num-ltr text-[18px]">{reResult.buyEquityEgp.toLocaleString('en-US')} EGP</strong>
+                    <strong className="num-ltr text-[17px] whitespace-nowrap">{reResult.buyEquityEgp.toLocaleString('en-US')} EGP</strong>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
                     <small className="block text-[12px] text-[var(--ink-muted)]">محفظة المستأجر المستثمرة</small>
-                    <strong className="num-ltr text-[18px] text-[var(--accent)]">{reResult.rentPortfolioEgp.toLocaleString('en-US')} EGP</strong>
+                    <strong className="num-ltr text-[17px] text-[var(--accent)] whitespace-nowrap">{reResult.rentPortfolioEgp.toLocaleString('en-US')} EGP</strong>
                   </div>
                 </div>
               </div>
@@ -1955,13 +2027,13 @@ export default function AssistantPage() {
 
           {/* TAB 5: INFLATION */}
           {dashTab === 'inflation' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-lg font-extrabold m-0">اختبار القوة الشرائية</h2>
                   {platformInflationPct != null && (
-                    <span className="num-ltr text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      التضخم المعتمد: {platformInflationPct}%
+                    <span className="text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
                     </span>
                   )}
                 </div>
@@ -2027,14 +2099,15 @@ export default function AssistantPage() {
                   ]}
                 />
               </div>
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
+              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3.5 min-w-0">
+                <span className="text-[12.5px] font-bold text-[var(--accent)]">ملخص القوة الشرائية</span>
                 <div className="p-4 rounded-2xl bg-[var(--bad-soft)]">
                   <small className="block text-[12px] text-[var(--bad)] font-bold">القوة الشرائية للكاش الراكد</small>
-                  <strong className="num-ltr text-2xl text-[var(--bad)]">{infResult.idlePurchasingPower.toLocaleString('en-US')} EGP</strong>
+                  <strong className="num-ltr text-xl sm:text-2xl text-[var(--bad)] whitespace-nowrap">{infResult.idlePurchasingPower.toLocaleString('en-US')} EGP</strong>
                 </div>
                 <div className="p-4 rounded-2xl bg-[var(--good-soft)]">
                   <small className="block text-[12px] text-[var(--good)] font-bold">القيمة الحقيقية بعد الاستثمار</small>
-                  <strong className="num-ltr text-2xl text-[var(--good)]">{infResult.investedReal.toLocaleString('en-US')} EGP</strong>
+                  <strong className="num-ltr text-xl sm:text-2xl text-[var(--good)] whitespace-nowrap">{infResult.investedReal.toLocaleString('en-US')} EGP</strong>
                 </div>
               </div>
             </div>
@@ -2042,13 +2115,13 @@ export default function AssistantPage() {
 
           {/* TAB 6: GOAL PLANNER */}
           {dashTab === 'goal' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-3.5 min-w-0">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              <div className="xl:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-3 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-lg font-extrabold m-0">محاكي الأهداف المالية</h2>
                   {platformInflationPct != null && (
-                    <span className="num-ltr text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      التضخم المعتمد: {platformInflationPct}%
+                    <span className="text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      التضخم المعتمد: <span className="num-ltr">{platformInflationPct}%</span>
                     </span>
                   )}
                 </div>
@@ -2115,16 +2188,19 @@ export default function AssistantPage() {
                   ]}
                 />
               </div>
-              <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col justify-center gap-4">
+              <div className="xl:col-span-5 xl:sticky xl:top-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 flex flex-col gap-4 min-w-0">
                 <div>
-                  <span className="text-[12.5px] font-bold text-[var(--ink-muted)]">الهدف المعدّل بالتضخم بعد {goal.years} سنوات</span>
-                  <div className="num-ltr text-2xl font-extrabold">{goalResult.inflationAdjustedTarget.toLocaleString('en-US')} EGP</div>
+                  <span className="text-[12.5px] font-bold text-[var(--ink-muted)] block mb-1">الهدف المعدّل بالتضخم بعد {goal.years} سنوات</span>
+                  <div className="num-ltr text-2xl font-extrabold text-[var(--ink)]">{goalResult.inflationAdjustedTarget.toLocaleString('en-US')} EGP</div>
                 </div>
-                <div className="p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]">
-                  <span className="block text-[13px] font-bold text-[var(--accent)]">الاستثمار الشهري المطلوب للوصول لهدفك</span>
-                  <strong className="num-ltr text-3xl font-extrabold text-[var(--ink)]">
-                    {goalResult.requiredMonthly.toLocaleString('en-US')} EGP / شهر
-                  </strong>
+                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]">
+                  <span className="block text-[13px] font-bold text-[var(--accent)] mb-1">الاستثمار الشهري المطلوب للوصول لهدفك</span>
+                  <div className="flex flex-wrap items-baseline gap-1.5">
+                    <strong className="num-ltr text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
+                      {goalResult.requiredMonthly.toLocaleString('en-US')} EGP
+                    </strong>
+                    <span className="text-[14px] font-bold text-[var(--ink-secondary)] whitespace-nowrap">/ شهر</span>
+                  </div>
                 </div>
               </div>
             </div>
