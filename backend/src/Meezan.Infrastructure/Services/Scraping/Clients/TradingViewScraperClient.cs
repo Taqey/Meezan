@@ -28,7 +28,23 @@ public sealed class TradingViewScraperClient : IStockScraperClient
     {
         { "EGS385S1C012", "FERC" },
         { "NDRL.", "NDRL" },
-        { "KORA...", "KORA" }
+        { "KORA...", "KORA" },
+        { "ACRO", "EGS3E071C013-EGP" },
+        { "EKHO", "VLMR" },
+        { "MKIT", "EGS659O1C015" },
+        { "AR_EACالمصريهالعربيهثمارلتداول", "EASB" },
+        { "AR_الاستثمارالعقاريالعربياليكو", "RREI" },
+        { "AR_الاسكندريهللخدماتالطبيهالمر", "AMES" },
+        { "AR_الحديدوالصلبالمصريه", "IRON" },
+        { "AR_العامهلصناعهالورقراكتا", "RAKT" },
+        { "AR_العربيهوبولفاراللغزلوالنسيج", "APSW" },
+        { "AR_المجموعهالمصريهالعقاريه", "AREH" },
+        { "AR_تايكونانفستمنتسهولدنج", "TYCN" },
+        { "AR_روادالسياحهالرواد", "ROTO" },
+        { "AR_سبيدميديكال", "SPMD" },
+        { "AR_شمالالصعيدللتنميهوالانتاجال", "NEDA" },
+        { "AR_كرستماركللمقاولاتوالتطويرال", "CRST" },
+        { "AR_مجموعهجيامسيللاستثماراتالصن", "GMCI" }
     };
 
     public sealed record TvStockQuote(
