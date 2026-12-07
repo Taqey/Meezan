@@ -293,7 +293,10 @@ export default function AdminPage() {
     }
   }, [tab, isAdmin, learnRows.length]);
 
-  const isScrapeActionBusy = busyOp === 'run-LiveDaily' || busyOp === 'run-SlowQuarterly';
+  const isScrapeActionBusy =
+    busyOp === 'run-LiveDaily' ||
+    busyOp === 'run-SlowQuarterly' ||
+    busyOp === 'run-MarketSnapshots';
 
   const anyScrapeRunning = useMemo(() => {
     if (isScrapeActionBusy) return true;
@@ -874,8 +877,8 @@ export default function AdminPage() {
                 title="لقطات المؤشرات (MarketSnapshots)"
                 jobKey="MarketSnapshots"
                 enabled={jobSettings.MarketSnapshots ?? true}
-                statusText={snapshotsJob?.status === 'Running' ? 'يعمل الآن' : 'مجدول يومياً'}
-                isRunning={snapshotsJob?.status === 'Running'}
+                statusText={snapshotsJob?.status === 'Running' || busyOp === 'run-MarketSnapshots' ? 'يعمل الآن' : 'مجدول يومياً'}
+                isRunning={snapshotsJob?.status === 'Running' || busyOp === 'run-MarketSnapshots'}
                 live={snapshotsJob?.live}
                 lastMeta={snapshotsJob?.finishedAt ? formatDateTime(snapshotsJob.finishedAt) : 'EGX30 / EGX70 / EGX100 / TAMAYUZ'}
                 errorReason={snapshotsJob?.errorReason}
@@ -888,8 +891,14 @@ export default function AdminPage() {
                 title="مزامنة الصناديق (FundSync)"
                 jobKey="FundSync"
                 enabled={fundSyncEnabled}
-                statusText={fundSyncLatest?.errorSummary ? 'آخر تشغيل به خطأ' : 'مجدول يومياً'}
-                isRunning={fundSyncLatest?.status === 1}
+                statusText={
+                  fundSyncLatest?.status === 1 || busyOp === 'run-FundSync'
+                    ? 'يعمل الآن'
+                    : fundSyncLatest?.errorSummary
+                      ? 'آخر تشغيل به خطأ'
+                      : 'مجدول يومياً'
+                }
+                isRunning={fundSyncLatest?.status === 1 || busyOp === 'run-FundSync'}
                 lastMeta={
                   fundSyncLatest
                     ? `${formatDateTime(fundSyncLatest.runAt)} · محدث ${fundSyncLatest.updatedFunds} / فاشل ${fundSyncLatest.failedFunds}`
