@@ -691,8 +691,8 @@ export default function MarketsPage() {
               const tv = tvIndicesMap[idx.code.replace(/\s+/g, '').toUpperCase()];
               return {
                 ...idx,
-                lastValue: tv?.value ?? idx.lastValue ?? snap?.value ?? null,
-                changePct: tv?.changePct ?? idx.changePct ?? snap?.changePct ?? null,
+                lastValue: snap?.value ?? idx.lastValue ?? tv?.value ?? null,
+                changePct: snap?.changePct ?? idx.changePct ?? tv?.changePct ?? null,
               };
             });
             const q = search.trim().toLowerCase();
