@@ -15,7 +15,6 @@ public static class MubasherMarketMap
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["EGX30"] = "EGX30",
-            ["EGX30TR"] = "EGX30 TR",
             ["EGX35-LV"] = "EGX35-LV",
             ["EGX70"] = "EGX70 EWI",
             ["EGX100"] = "EGX100 EWI",

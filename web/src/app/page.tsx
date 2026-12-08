@@ -525,7 +525,13 @@ export default function LandingPage() {
 
           {overview.indices.length > 0 && (
             <div className="flex flex-wrap gap-2.5 mb-5">
-              {overview.indices.slice(0, 5).map((idx) => (
+              {overview.indices
+                .filter((idx) => {
+                  const code = idx.code.replace(/\s+/g, '').toUpperCase();
+                  return !code.includes('SECTORAL') && code !== 'EGX30TR';
+                })
+                .slice(0, 5)
+                .map((idx) => (
                 <Link
                   key={idx.code}
                   href={`/markets/indices/${idx.code}`}
