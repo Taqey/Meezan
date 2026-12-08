@@ -685,7 +685,10 @@ export default function MarketsPage() {
               (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
             );
             const enriched = (Array.isArray(list) ? list : [])
-              .filter((idx) => !idx.code.toLowerCase().includes('sectoral'))
+              .filter((idx) => {
+                const code = idx.code.replace(/\s+/g, '').toUpperCase();
+                return !code.includes('SECTORAL') && code !== 'EGX30TR';
+              })
               .map((idx) => {
               const snap = snapMap.get(norm(idx.code));
               const tv = tvIndicesMap[idx.code.replace(/\s+/g, '').toUpperCase()];
