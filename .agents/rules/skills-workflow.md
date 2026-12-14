@@ -1,6 +1,8 @@
 ## Mandatory skill workflow (user rule — always apply, in this order)
 
-For every task, read the SKILL.md of each applicable skill before acting, in this order:
+> Full decision matrix and skill path index: [`SKILLS.md`](../../SKILLS.md).
+
+For every task, read the `SKILL.md` of each applicable skill before acting, in this order:
 
 0. **Graphify-first discovery:** Whenever you need to understand code, architecture, symbols, callers, or relationships, query `graphify` (`graphify query "<question>"`, `graphify explain "<concept>"`, `graphify path "<A>" "<B>"`, `graphify section "<heading>"`) FIRST instead of reading or grepping raw files; only open the exact file lines needed for editing.
 1. `using-superpowers` — entry point; decides which skills apply.
@@ -17,4 +19,4 @@ For every task, read the SKILL.md of each applicable skill before acting, in thi
 9. `requesting-code-review` / `code-review` — after a meaningful change set.
 10. **graphify**: after ANY code change, run `graphify update .` (see graphify.md).
 
-Never skip step 0, step 8, or step 10.
+Never skip step 0, step 7 (for UI), step 8, or step 10. See [`SKILLS.md`](../../SKILLS.md) for task-type chains.
