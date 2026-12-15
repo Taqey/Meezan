@@ -1,12 +1,11 @@
-export type ExpenseCategory =
-  | 'food'
-  | 'transport'
-  | 'bills'
-  | 'shopping'
-  | 'health'
-  | 'entertainment'
-  | 'education'
-  | 'other';
+import {
+  EXPENSE_CATEGORIES,
+  resolveExpenseBudgetType,
+  resolveSubcategoryLabel,
+  type ExpenseCategory,
+} from './expense-categories';
+
+export { EXPENSE_CATEGORIES, resolveExpenseBudgetType, resolveSubcategoryLabel, type ExpenseCategory };
 
 export type ExpensePeriodMode = 'daily' | 'weekly' | 'monthly';
 
@@ -15,6 +14,7 @@ export interface ExpenseEntry {
   date: string; // YYYY-MM-DD
   amountEgp: number;
   category: ExpenseCategory;
+  subcategory?: string;
   note: string;
 }
 
@@ -25,12 +25,20 @@ export interface ExpenseSeriesPoint {
   count: number;
 }
 
+export interface ExpenseSubcategorySlice {
+  id: string;
+  labelAr: string;
+  totalEgp: number;
+  pct: number;
+}
+
 export interface ExpenseCategorySlice {
   category: ExpenseCategory;
   labelAr: string;
   color: string;
   totalEgp: number;
   pct: number;
+  subcategories: ExpenseSubcategorySlice[];
 }
 
 export interface ExpenseInsight {
@@ -46,26 +54,16 @@ export interface ExpenseAnalyticsResult {
   deltaPct: number | null;
   budgetThresholdEgp: number;
   projectedMonthEgp: number;
+  actualMonthEssentialsEgp: number;
+  actualMonthWantsEgp: number;
+  projectedMonthEssentialsEgp: number;
+  projectedMonthWantsEgp: number;
   series: ExpenseSeriesPoint[];
   categories: ExpenseCategorySlice[];
   insights: ExpenseInsight[];
 }
 
 export const EXPENSES_STORAGE_KEY = 'meezan_v2_expenses';
-
-export const EXPENSE_CATEGORIES: Record<
-  ExpenseCategory,
-  { labelAr: string; color: string; isDiscretionary: boolean }
-> = {
-  food: { labelAr: 'أكل ومشروبات', color: '#10b981', isDiscretionary: true },
-  transport: { labelAr: 'مواصلات وبنزين', color: '#3b82f6', isDiscretionary: false },
-  bills: { labelAr: 'فواتير وسكن', color: '#0ea5e9', isDiscretionary: false },
-  shopping: { labelAr: 'تسوق ومشتريات', color: '#8b5cf6', isDiscretionary: true },
-  health: { labelAr: 'صحة وعلاج', color: '#ef4444', isDiscretionary: false },
-  entertainment: { labelAr: 'خروجات وترفيه', color: '#f59e0b', isDiscretionary: true },
-  education: { labelAr: 'تعليم وتطوير', color: '#14b8a6', isDiscretionary: false },
-  other: { labelAr: 'أخرى', color: '#64748b', isDiscretionary: true },
-};
 
 function toIsoDate(d: Date): string {
   const y = d.getFullYear();
@@ -81,9 +79,8 @@ function addDays(base: Date, delta: number): Date {
 }
 
 function startOfWeek(d: Date): Date {
-  // Saturday-start week (Egypt standard)
   const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const day = copy.getDay(); // 0=Sun..6=Sat
+  const day = copy.getDay();
   const diff = (day + 1) % 7;
   copy.setDate(copy.getDate() - diff);
   return copy;
@@ -94,21 +91,28 @@ function fmt(n: number): string {
 }
 
 export function createSampleExpenses(referenceDate: Date = new Date()): ExpenseEntry[] {
-  const plan: Array<{ daysAgo: number; amountEgp: number; category: ExpenseCategory; note: string }> = [
-    { daysAgo: 0, amountEgp: 340, category: 'food', note: 'سوبر ماركت وخضار' },
-    { daysAgo: 1, amountEgp: 180, category: 'transport', note: 'أوبر ومواصلات' },
-    { daysAgo: 2, amountEgp: 650, category: 'entertainment', note: 'خروجة وقهوة' },
-    { daysAgo: 3, amountEgp: 420, category: 'food', note: 'غداء عمل' },
-    { daysAgo: 4, amountEgp: 1200, category: 'bills', note: 'فاتورة كهرباء وإنترنت' },
-    { daysAgo: 5, amountEgp: 950, category: 'shopping', note: 'ملابس ومستلزمات' },
-    { daysAgo: 6, amountEgp: 260, category: 'food', note: 'طلبات بيت' },
-    { daysAgo: 8, amountEgp: 450, category: 'health', note: 'صيدلية وفيتامينات' },
-    { daysAgo: 10, amountEgp: 520, category: 'entertainment', note: 'سينما وعشاء' },
-    { daysAgo: 12, amountEgp: 310, category: 'transport', note: 'تفويل سيارة' },
-    { daysAgo: 15, amountEgp: 800, category: 'education', note: 'اشتراك كورس' },
-    { daysAgo: 19, amountEgp: 1450, category: 'bills', note: 'صيانة ومرافق' },
-    { daysAgo: 23, amountEgp: 490, category: 'food', note: 'مشتريات أسبوعية' },
-    { daysAgo: 27, amountEgp: 680, category: 'shopping', note: 'إكسسوارات' },
+  const plan: Array<{
+    daysAgo: number;
+    amountEgp: number;
+    category: ExpenseCategory;
+    subcategory: string;
+    note: string;
+  }> = [
+    { daysAgo: 0, amountEgp: 380, category: 'food', subcategory: 'supermarket', note: 'سوبر ماركت وخضار وفطار' },
+    { daysAgo: 1, amountEgp: 250, category: 'transport', subcategory: 'fuel', note: 'تفويل بنزين العربية' },
+    { daysAgo: 2, amountEgp: 650, category: 'food', subcategory: 'restaurants', note: 'غداء بره وقهوة' },
+    { daysAgo: 3, amountEgp: 540, category: 'food', subcategory: 'meat', note: 'لحوم وفراخ للبيت' },
+    { daysAgo: 4, amountEgp: 1200, category: 'bills', subcategory: 'electricity', note: 'فاتورة كهرباء وإنترنت' },
+    { daysAgo: 5, amountEgp: 950, category: 'shopping', subcategory: 'clothes', note: 'هدوم ومشتريات' },
+    { daysAgo: 6, amountEgp: 220, category: 'food', subcategory: 'vegetables', note: 'خضار وفاكهة طازجة' },
+    { daysAgo: 7, amountEgp: 95, category: 'food', subcategory: 'bakery', note: 'عيش ومخبوزات' },
+    { daysAgo: 8, amountEgp: 450, category: 'health', subcategory: 'pharmacy', note: 'صيدلية وأدوية' },
+    { daysAgo: 10, amountEgp: 520, category: 'entertainment', subcategory: 'hangouts', note: 'خروجة مع الأصدقاء' },
+    { daysAgo: 12, amountEgp: 140, category: 'transport', subcategory: 'public_transit', note: 'مواصلات ومترو' },
+    { daysAgo: 15, amountEgp: 800, category: 'education', subcategory: 'courses', note: 'اشتراك كورس' },
+    { daysAgo: 19, amountEgp: 1450, category: 'bills', subcategory: 'internet', note: 'نت وفواتير شهرية' },
+    { daysAgo: 23, amountEgp: 490, category: 'food', subcategory: 'dairy', note: 'ألبان وأجبان' },
+    { daysAgo: 27, amountEgp: 680, category: 'shopping', subcategory: 'shoes_bags', note: 'حذاء جديد' },
   ];
 
   return plan.map((p, idx) => ({
@@ -116,6 +120,7 @@ export function createSampleExpenses(referenceDate: Date = new Date()): ExpenseE
     date: toIsoDate(addDays(referenceDate, -p.daysAgo)),
     amountEgp: p.amountEgp,
     category: p.category,
+    subcategory: p.subcategory,
     note: p.note,
   }));
 }
@@ -192,15 +197,28 @@ export function computeExpenseAnalytics(
     mode === 'daily' ? safeBudget / 30 : mode === 'weekly' ? safeBudget / 4.33 : safeBudget
   );
 
-  // Current calendar month spend + burn-rate projection
   const curMonthPrefix = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
   const currentMonthEntries = entries.filter((e) => e.date.startsWith(curMonthPrefix));
-  const currentMonthSpend = currentMonthEntries.reduce((sum, e) => sum + e.amountEgp, 0);
+  let actualMonthEssentialsEgp = 0;
+  let actualMonthWantsEgp = 0;
+  for (const e of currentMonthEntries) {
+    if (resolveExpenseBudgetType(e.category, e.subcategory) === 'essential') {
+      actualMonthEssentialsEgp += e.amountEgp;
+    } else {
+      actualMonthWantsEgp += e.amountEgp;
+    }
+  }
+  actualMonthEssentialsEgp = Math.round(actualMonthEssentialsEgp);
+  actualMonthWantsEgp = Math.round(actualMonthWantsEgp);
+
+  const currentMonthSpend = actualMonthEssentialsEgp + actualMonthWantsEgp;
   const dayOfMonth = Math.max(1, today.getDate());
   const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
-  const projectedMonthEgp = Math.round((currentMonthSpend / dayOfMonth) * daysInMonth);
+  const scaleFactor = daysInMonth / dayOfMonth;
+  const projectedMonthEgp = Math.round(currentMonthSpend * scaleFactor);
+  const projectedMonthEssentialsEgp = Math.round(actualMonthEssentialsEgp * scaleFactor);
+  const projectedMonthWantsEgp = Math.round(actualMonthWantsEgp * scaleFactor);
 
-  // Category breakdown across active window keys
   const activeKeys = new Set(series.map((s) => s.key));
   const windowEntries = entries.filter((e) => {
     if (mode === 'daily') return activeKeys.has(e.date);
@@ -213,36 +231,68 @@ export function computeExpenseAnalytics(
   });
 
   const catTotals = new Map<ExpenseCategory, number>();
+  const subTotals = new Map<ExpenseCategory, Map<string, number>>();
+  const discretionarySubTotals = new Map<string, { labelAr: string; totalEgp: number }>();
   let totalWindowSpend = 0;
+
   for (const e of windowEntries) {
     catTotals.set(e.category, (catTotals.get(e.category) ?? 0) + e.amountEgp);
     totalWindowSpend += e.amountEgp;
+
+    const subId = e.subcategory ?? '_general';
+    if (!subTotals.has(e.category)) subTotals.set(e.category, new Map());
+    const catMap = subTotals.get(e.category)!;
+    catMap.set(subId, (catMap.get(subId) ?? 0) + e.amountEgp);
+
+    if (resolveExpenseBudgetType(e.category, e.subcategory) === 'wants') {
+      const subLabel = resolveSubcategoryLabel(e.category, e.subcategory) ?? EXPENSE_CATEGORIES[e.category].labelAr;
+      const key = `${e.category}:${subId}`;
+      const existing = discretionarySubTotals.get(key);
+      discretionarySubTotals.set(key, {
+        labelAr: subLabel,
+        totalEgp: (existing?.totalEgp ?? 0) + e.amountEgp,
+      });
+    }
   }
 
   const categories: ExpenseCategorySlice[] = Array.from(catTotals.entries())
-    .map(([category, totalEgp]) => ({
-      category,
-      labelAr: EXPENSE_CATEGORIES[category].labelAr,
-      color: EXPENSE_CATEGORIES[category].color,
-      totalEgp: Math.round(totalEgp),
-      pct: totalWindowSpend > 0 ? Math.round((totalEgp / totalWindowSpend) * 100) : 0,
-    }))
+    .map(([category, totalEgp]) => {
+      const catMap = subTotals.get(category) ?? new Map<string, number>();
+      const subcategories: ExpenseSubcategorySlice[] = Array.from(catMap.entries())
+        .map(([subId, subAmt]) => ({
+          id: subId,
+          labelAr:
+            subId === '_general'
+              ? 'مصروف عام'
+              : (resolveSubcategoryLabel(category, subId) ?? EXPENSE_CATEGORIES[category].labelAr),
+          totalEgp: Math.round(subAmt),
+          pct: totalEgp > 0 ? Math.round((subAmt / totalEgp) * 100) : 0,
+        }))
+        .sort((a, b) => b.totalEgp - a.totalEgp);
+
+      return {
+        category,
+        labelAr: EXPENSE_CATEGORIES[category].labelAr,
+        color: EXPENSE_CATEGORIES[category].color,
+        totalEgp: Math.round(totalEgp),
+        pct: totalWindowSpend > 0 ? Math.round((totalEgp / totalWindowSpend) * 100) : 0,
+        subcategories,
+      };
+    })
     .sort((a, b) => b.totalEgp - a.totalEgp);
 
-  // Fix rounding drift on percentages so they sum to 100 when non-empty
   if (categories.length > 0 && totalWindowSpend > 0) {
     const sumPct = categories.reduce((s, c) => s + c.pct, 0);
     categories[0].pct += 100 - sumPct;
   }
 
-  // Smart insights, warnings, and investment suggestions
   const insights: ExpenseInsight[] = [];
   if (entries.length === 0) {
     insights.push({
       id: 'empty',
       severity: 'tip',
       titleAr: 'ابدأ بتسجيل مصاريفك اليومية',
-      bodyAr: 'سجّل مصروف واحد يومياً على الأقل، وميزان هيرسم لك منحنى الصرف ويقترح عليك فرص التوفير والاستثمار.',
+      bodyAr: 'سجّل مصاريفك بالتفصيل (خضار، لحوم، بنزين، فواتير...) وميزان هيرسم المنحنى ويظبط أرقام خطتك تلقائياً.',
     });
   } else {
     if (projectedMonthEgp > safeBudget) {
@@ -281,16 +331,17 @@ export function computeExpenseAnalytics(
       });
     }
 
-    const topDiscretionary = categories.find((c) => EXPENSE_CATEGORIES[c.category].isDiscretionary);
-    if (topDiscretionary && topDiscretionary.totalEgp >= 400) {
-      const monthlyTrim = Math.round(topDiscretionary.totalEgp * 0.2);
-      // 5-year compounded value at 24% annual return (monthly contributions)
+    const topDiscretionarySub = Array.from(discretionarySubTotals.values()).sort(
+      (a, b) => b.totalEgp - a.totalEgp
+    )[0];
+    if (topDiscretionarySub && topDiscretionarySub.totalEgp >= 300) {
+      const monthlyTrim = Math.round(topDiscretionarySub.totalEgp * 0.2);
       const r = 0.24 / 12;
       const fiveYearVal = Math.round(monthlyTrim * ((Math.pow(1 + r, 60) - 1) / r));
       insights.push({
         id: 'invest-tip',
         severity: 'tip',
-        titleAr: `فرصة توفير في «${topDiscretionary.labelAr}»`,
+        titleAr: `فرصة توفير في «${topDiscretionarySub.labelAr}»`,
         bodyAr: `خفض 20% فقط (${fmt(monthlyTrim)} EGP/فترة) واستثمارها بعائد 24% سنوياً يحقق حوالي ${fmt(fiveYearVal)} EGP خلال 5 سنوات.`,
       });
     }
@@ -302,6 +353,10 @@ export function computeExpenseAnalytics(
     deltaPct,
     budgetThresholdEgp,
     projectedMonthEgp,
+    actualMonthEssentialsEgp,
+    actualMonthWantsEgp,
+    projectedMonthEssentialsEgp,
+    projectedMonthWantsEgp,
     series,
     categories,
     insights,
