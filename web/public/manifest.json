@@ -1,0 +1,19 @@
+{
+  "name": "ميزان — المساعد الاقتصادي المصري",
+  "short_name": "ميزان",
+  "description": "منصة ذكية لتحليل البورصة المصرية والصناديق الشرعية والتخطيط المالي الشخصي.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#071019",
+  "theme_color": "#0C1B2A",
+  "icons": [
+    {
+      "src": "/globe.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

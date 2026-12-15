@@ -18,6 +18,7 @@ import {
   SupportResistanceDiagram,
   VolumeObvDiagram,
 } from '@/components/learn/TechnicalVisuals';
+import { ConceptVisualCard, type ConceptVisualKey } from '@/components/learn/ConceptVisuals';
 
 const CandlestickAtlas = dynamic(
   () => import('@/components/learn/TechnicalVisuals').then((m) => m.CandlestickAtlas),
@@ -292,6 +293,9 @@ export default function LearnPage() {
           {current.visualKey === 'ind_volume' && <VolumeObvDiagram />}
           {current.visualKey === 'ind_bollinger' && <BollingerDiagram />}
           {current.visualKey === 'ind_atr' && <AtrDiagram />}
+          {current.visualKey?.startsWith('concept_') && (
+            <ConceptVisualCard visualKey={current.visualKey as ConceptVisualKey} />
+          )}
           {current.visualKey === 'shariah_table' && (
             <div className="my-5 pt-5 border-t border-[var(--border)]">
               <h3 className="text-[15.5px] font-extrabold m-0 mb-3">

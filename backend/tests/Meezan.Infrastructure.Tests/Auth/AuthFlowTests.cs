@@ -8,7 +8,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -16,7 +18,7 @@ namespace Meezan.Infrastructure.Tests.Auth;
 
 public class AuthFlowTests
 {
-    private static (ApplicationDbContext Db, UserManager<ApplicationUser> UserManager, RoleManager<IdentityRole> RoleManager, IJwtTokenService Jwt) CreateHarness()
+    private static (ApplicationDbContext Db, UserManager<ApplicationUser> UserManager, RoleManager<IdentityRole> RoleManager, IJwtTokenService Jwt, IMemoryCache Cache, IAuthTokenService TokenService, IOtpService OtpService, ITwoFactorService TwoFactorService) CreateHarness()
     {
         var opts = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase($"AuthFlowTests_{Guid.NewGuid():N}")
@@ -64,24 +66,46 @@ public class AuthFlowTests
             })
             .Build();
 
-        return (db, userManager, roleManager, new JwtTokenService(cfg));
+        var jwt = new JwtTokenService(cfg);
+        var cache = new MemoryCache(new MemoryCacheOptions());
+        var otp = new OtpService(cache);
+        var tokenService = new AuthTokenService(userManager, db, jwt);
+        var delivery = new OtpDeliveryService(cfg, new TestHostEnv(), new DummyHttpClientFactory(), NullLogger<OtpDeliveryService>.Instance);
+        var twoFactor = new TwoFactorService(userManager, otp, delivery);
+
+        return (db, userManager, roleManager, jwt, cache, tokenService, otp, twoFactor);
+    }
+
+    private sealed class TestHostEnv : IHostEnvironment
+    {
+        public string EnvironmentName { get; set; } = Environments.Development;
+        public string ApplicationName { get; set; } = "Meezan.Tests";
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public Microsoft.Extensions.FileProviders.IFileProvider ContentRootFileProvider { get; set; } = new Microsoft.Extensions.FileProviders.NullFileProvider();
+    }
+
+    private sealed class DummyHttpClientFactory : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new();
     }
 
     [Fact]
     public async Task Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd()
     {
-        var (db, um, _, jwt) = CreateHarness();
-        var ctrl = new AuthController(um, db, jwt);
+        var (db, um, rm, _, _, tokenService, _, twoFactor) = CreateHarness();
+        var ctrl = new AuthController(um, rm, tokenService, twoFactor, NullLogger<AuthController>.Instance);
 
         // 1. Register
         var regRes = await ctrl.Register(new AuthController.RegisterRequest("ali@meezan.eg", "Meezan123", "علي محمد"), CancellationToken.None);
         var okReg = Assert.IsType<OkObjectResult>(regRes);
-        var refresh1 = okReg.Value!.GetType().GetProperty("refreshToken")!.GetValue(okReg.Value)!.ToString()!;
+        var session1 = Assert.IsType<AuthSessionDto>(okReg.Value);
+        var refresh1 = session1.RefreshToken;
 
         // 2. Refresh -> rotates refresh1 to refresh2
         var refRes = await ctrl.Refresh(new AuthController.RefreshRequest(refresh1), CancellationToken.None);
         var okRef = Assert.IsType<OkObjectResult>(refRes);
-        var refresh2 = okRef.Value!.GetType().GetProperty("refreshToken")!.GetValue(okRef.Value)!.ToString()!;
+        var session2 = Assert.IsType<AuthSessionDto>(okRef.Value);
+        var refresh2 = session2.RefreshToken;
         Assert.NotEqual(refresh1, refresh2);
 
         // 3. Reuse detection: replaying revoked refresh1 revokes refresh2 as well!
@@ -94,7 +118,8 @@ public class AuthFlowTests
         // 4. Login issues fresh token and Logout revokes it
         var loginRes = await ctrl.Login(new AuthController.LoginRequest("ali@meezan.eg", "Meezan123"), CancellationToken.None);
         var okLogin = Assert.IsType<OkObjectResult>(loginRes);
-        var refresh3 = okLogin.Value!.GetType().GetProperty("refreshToken")!.GetValue(okLogin.Value)!.ToString()!;
+        var session3 = Assert.IsType<AuthSessionDto>(okLogin.Value);
+        var refresh3 = session3.RefreshToken;
 
         var logoutRes = await ctrl.Logout(new AuthController.LogoutRequest(refresh3), CancellationToken.None);
         Assert.IsType<NoContentResult>(logoutRes);
@@ -106,7 +131,7 @@ public class AuthFlowTests
     [Fact]
     public async Task MeController_IsolatesHoldingsPerUser_PreventingIDOR()
     {
-        var (db, _, _, _) = CreateHarness();
+        var (db, _, _, _, _, _, _, _) = CreateHarness();
 
         var userACtrl = new MeController(db)
         {

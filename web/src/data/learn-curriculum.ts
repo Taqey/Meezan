@@ -30,7 +30,15 @@ export interface LearnLessonItem {
     | 'ind_volume'
     | 'ind_bollinger'
     | 'ind_atr'
-    | 'shariah_table';
+    | 'shariah_table'
+    | 'concept_inflation'
+    | 'concept_emergency'
+    | 'concept_debt'
+    | 'concept_stock'
+    | 'concept_fund_index'
+    | 'concept_invest_vs_spec'
+    | 'concept_fundamental_peg'
+    | 'concept_market_maker';
   quiz: {
     question: string;
     options: string[];
@@ -44,6 +52,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   // ── المسار 1: أساسيات الفلوس في مصر (3 دروس منفصلة ومفصلة) ───────────────
   {
     slug: 'inflation-egypt',
+    visualKey: 'concept_inflation',
     trackKey: 'basics',
     trackTitleAr: 'المسار 1: أساسيات الفلوس في مصر',
     trackOrder: 1,
@@ -78,6 +87,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   },
   {
     slug: 'emergency-fund',
+    visualKey: 'concept_emergency',
     trackKey: 'basics',
     trackTitleAr: 'المسار 1: أساسيات الفلوس في مصر',
     trackOrder: 1,
@@ -116,6 +126,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   },
   {
     slug: 'debt-priority',
+    visualKey: 'concept_debt',
     trackKey: 'basics',
     trackTitleAr: 'المسار 1: أساسيات الفلوس في مصر',
     trackOrder: 1,
@@ -152,6 +163,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   // ── المسار 2: مدخل إلى البورصة والشركات والصناديق (من الصفر) ──────────────
   {
     slug: 'what-is-company-and-stock',
+    visualKey: 'concept_stock',
     trackKey: 'markets',
     trackTitleAr: 'المسار 2: مدخل إلى البورصة والشركات والصناديق',
     trackOrder: 2,
@@ -190,6 +202,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   },
   {
     slug: 'what-is-mutual-fund-and-index',
+    visualKey: 'concept_fund_index',
     trackKey: 'markets',
     trackTitleAr: 'المسار 2: مدخل إلى البورصة والشركات والصناديق',
     trackOrder: 2,
@@ -224,6 +237,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   },
   {
     slug: 'stocks-funds-investing-vs-speculation',
+    visualKey: 'concept_invest_vs_spec',
     trackKey: 'markets',
     trackTitleAr: 'المسار 2: مدخل إلى البورصة والشركات والصناديق',
     trackOrder: 2,
@@ -301,6 +315,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   // ── المسار 4: التحليل الأساسي ومؤشر PEG و Graham ──────────────────────────
   {
     slug: 'fundamental-and-peg-ratio',
+    visualKey: 'concept_fundamental_peg',
     trackKey: 'fundamental',
     trackTitleAr: 'المسار 4: التحليل الأساسي ومؤشر PEG Ratio',
     trackOrder: 4,
@@ -753,6 +768,7 @@ export const BUILTIN_LESSONS: LearnLessonItem[] = [
   // ── المسار 6: كواليس السوق وحماية المستثمر ───────────────────────────────
   {
     slug: 'market-maker-and-dyor',
+    visualKey: 'concept_market_maker',
     trackKey: 'market-behind-scenes',
     trackTitleAr: 'المسار 6: كواليس السوق وحماية المستثمر',
     trackOrder: 6,
