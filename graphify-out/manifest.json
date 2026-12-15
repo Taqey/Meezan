@@ -4986,8 +4986,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Program.cs": {
-    "mtime": 1797317244.6592383,
-    "seen": 1797317508.641926,
+    "mtime": 1797317543.1924112,
+    "seen": 1797328099.1786351,
     "ast_hash": "9840ac529357db474f75a42ca7e69dbb",
     "semantic_hash": ""
   },
@@ -16104,8 +16104,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminSettingsController.cs": {
-    "mtime": 1797317245.0238583,
-    "seen": 1797317508.6370013,
+    "mtime": 1797317543.1895535,
+    "seen": 1797328099.1737661,
     "ast_hash": "b12d07a5d3fa6cb0044a9edd06222fc4",
     "semantic_hash": ""
   },
@@ -16194,8 +16194,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/LearningController.cs": {
-    "mtime": 1797317245.3736453,
-    "seen": 1797317508.6382656,
+    "mtime": 1797317543.1901803,
+    "seen": 1797328099.1749735,
     "ast_hash": "7e542a818655ca86efc1a15ef5225bfc",
     "semantic_hash": ""
   },
@@ -16242,8 +16242,8 @@
     "semantic_hash": ""
   },
   "web/next.config.ts": {
-    "mtime": 1797317246.2166588,
-    "seen": 1797317508.6748068,
+    "mtime": 1797317543.4210536,
+    "seen": 1797328099.2083764,
     "ast_hash": "a9b5313a4f33d34f461da7e0247bf3a6",
     "semantic_hash": ""
   },
@@ -16440,9 +16440,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Extensions/WebApiPerformanceExtensions.cs": {
-    "mtime": 1797317244.4975576,
-    "seen": 1797317508.6400642,
-    "ast_hash": "7b1fe17231fed064107dc2eaf9236c38",
+    "mtime": 1797327819.5955706,
+    "seen": 1797328099.1767988,
+    "ast_hash": "5eb9031008de432d67d6deea0f6660f5",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Services/StartaAndMubasherScraperTests.cs": {
@@ -23520,8 +23520,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/TwoFactorController.cs": {
-    "mtime": 1797317245.715914,
-    "seen": 1797317508.640061,
+    "mtime": 1797317543.1907718,
+    "seen": 1797328099.1767957,
     "ast_hash": "66b2133afdaf9d340d54a2910fbb2f9e",
     "semantic_hash": ""
   },
@@ -23664,8 +23664,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Services/Assistant/FundRecommendationService.cs": {
-    "mtime": 1797317246.0497959,
-    "seen": 1797317508.6420684,
+    "mtime": 1797317543.1929636,
+    "seen": 1797328099.1787748,
     "ast_hash": "95b8cd4df2adf9c79c91b01ce9464aac",
     "semantic_hash": ""
   },
@@ -23964,9 +23964,39 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Middleware/SecurityHeadersMiddleware.cs": {
-    "mtime": 1797317215.2900004,
-    "seen": 1797317508.6405227,
-    "ast_hash": "3c686f50cf6084cc73d2ffd711735873",
+    "mtime": 1797317543.1918535,
+    "seen": 1797328099.1772754,
+    "ast_hash": "56f972741598b7b3a1c9a0fd748cd72c",
+    "semantic_hash": ""
+  },
+  ".github/workflows/backend-stress-test.yml": {
+    "mtime": 1797327843.6677413,
+    "seen": 1797328099.0463016,
+    "ast_hash": "7a4fc3517820cfca35da654590b623e7",
+    "semantic_hash": ""
+  },
+  "backend/tests/Meezan.Infrastructure.Tests/Security/LoadTestRateLimitBypassTests.cs": {
+    "mtime": 1797327819.7607162,
+    "seen": 1797328099.1854234,
+    "ast_hash": "4fe5e25d4b7d34d8a79fba15657ed146",
+    "semantic_hash": ""
+  },
+  "tools/load-test/k6-stress.js": {
+    "mtime": 1797327843.4612746,
+    "seen": 1797328099.2080705,
+    "ast_hash": "5b233699a17c65049ff0759ffc434344",
+    "semantic_hash": ""
+  },
+  "tools/load-test/package.json": {
+    "mtime": 1797327843.0647447,
+    "seen": 1797328099.2080727,
+    "ast_hash": "3441c3280c9d11e2d0adf8c93f762ba1",
+    "semantic_hash": ""
+  },
+  "tools/load-test/stress-runner.mjs": {
+    "mtime": 1797327843.2469845,
+    "seen": 1797328099.2080746,
+    "ast_hash": "0b73c116af42ce0bb9bcfc9a02361a18",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

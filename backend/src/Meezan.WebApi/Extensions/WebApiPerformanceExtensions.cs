@@ -1,4 +1,6 @@
 using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading.RateLimiting;
 using Meezan.WebApi.Middleware;
 using Microsoft.AspNetCore.RateLimiting;
@@ -16,6 +18,7 @@ public static class WebApiPerformanceExtensions
     public const string MarketRead300Policy = "MarketRead300";
     public const string MarketCacheTag = "market";
     public const string AuthStrictRateLimitPolicy = "auth-strict";
+    public const string LoadTestBypassHeader = "X-Load-Test";
 
     public static IServiceCollection AddWebApiPerformance(
         this IServiceCollection services,
@@ -65,6 +68,7 @@ public static class WebApiPerformanceExtensions
         var rateLimitEnabled = configuration.GetValue("RateLimiting:Enabled", true);
         var globalPermitLimit = configuration.GetValue("RateLimiting:GlobalPermitPerMinute", 300);
         var authPermitLimit = configuration.GetValue("RateLimiting:AuthPermitPerMinute", 20);
+        var loadTestBypassSecret = configuration["RateLimiting:LoadTestBypassSecret"];
 
         services.AddRateLimiter(options =>
         {
@@ -89,6 +93,9 @@ public static class WebApiPerformanceExtensions
             {
                 if (!rateLimitEnabled)
                     return RateLimitPartition.GetNoLimiter("disabled");
+
+                if (IsValidLoadTestBypass(httpContext, loadTestBypassSecret))
+                    return RateLimitPartition.GetNoLimiter("load-test-bypass");
 
                 var clientIp = ResolveClientIp(httpContext);
                 return RateLimitPartition.GetSlidingWindowLimiter(
@@ -133,6 +140,28 @@ public static class WebApiPerformanceExtensions
         app.UseOutputCache();
 
         return app;
+    }
+
+    /// <summary>
+    /// Validates the <c>X-Load-Test</c> header against <c>RateLimiting:LoadTestBypassSecret</c>
+    /// using constant-time comparison. Never active when the secret is unset/empty.
+    /// </summary>
+    public static bool IsValidLoadTestBypass(HttpContext context, string? configuredSecret)
+    {
+        if (string.IsNullOrWhiteSpace(configuredSecret))
+            return false;
+
+        if (!context.Request.Headers.TryGetValue(LoadTestBypassHeader, out var headerValues))
+            return false;
+
+        var provided = headerValues.FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(provided))
+            return false;
+
+        var expectedBytes = Encoding.UTF8.GetBytes(configuredSecret.Trim());
+        var providedBytes = Encoding.UTF8.GetBytes(provided.Trim());
+        return expectedBytes.Length == providedBytes.Length
+            && CryptographicOperations.FixedTimeEquals(expectedBytes, providedBytes);
     }
 
     private static string ResolveClientIp(HttpContext context)

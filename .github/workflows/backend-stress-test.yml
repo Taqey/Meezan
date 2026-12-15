@@ -1,0 +1,59 @@
+name: Backend Scientific Stress Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Backend base URL to stress test'
+        required: true
+        default: 'https://meezaan.runasp.net'
+      stage_seconds:
+        description: 'Duration per concurrency level (seconds)'
+        required: true
+        default: '60'
+      max_concurrent:
+        description: 'Absolute safety cap for concurrency'
+        required: true
+        default: '2000'
+
+jobs:
+  stress-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install autocannon load runner
+        working-directory: tools/load-test
+        run: npm install --no-audit --no-fund
+
+      - name: Run Stepped Stress Test
+        working-directory: tools/load-test
+        env:
+          TARGET_URL: ${{ inputs.target_url }}
+          LOAD_TEST_SECRET: ${{ secrets.LOAD_TEST_SECRET }}
+          STAGE_SECONDS: ${{ inputs.stage_seconds }}
+          MAX_CONCURRENT: ${{ inputs.max_concurrent }}
+          OUTPUT_PATH: ${{ github.workspace }}/stress-report.md
+        run: node stress-runner.mjs
+
+      - name: Publish Report to Step Summary
+        if: always()
+        run: |
+          if [ -f stress-report.md ]; then
+            cat stress-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Stress Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-stress-report
+          path: stress-report.md
+          if-no-files-found: warn
