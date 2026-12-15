@@ -34,11 +34,13 @@ import { SafetyHealthSection } from '@/components/assistant/SafetyHealthSection'
 import { AllocationStorySection } from '@/components/assistant/AllocationStorySection';
 import { ProInvestorGuideSection } from '@/components/assistant/ProInvestorGuideSection';
 import { RecommendedFundsSection } from '@/components/assistant/RecommendedFundsSection';
+import { ExpensesTrackerTab } from '@/components/assistant/ExpensesTrackerTab';
 import { HoldingsRebalanceTab } from '@/components/assistant/HoldingsRebalanceTab';
-import { FinancingCalculatorTab, type FinancingState } from '@/components/assistant/FinancingCalculatorTab';
-import { RealEstateTab, type RealEstateState } from '@/components/assistant/RealEstateTab';
-import { InflationTab, type InflationState } from '@/components/assistant/InflationTab';
-import { GoalSimulatorTab, type GoalState } from '@/components/assistant/GoalSimulatorTab';
+import { CalculatorsHubTab } from '@/components/assistant/CalculatorsHubTab';
+import type { FinancingState } from '@/components/assistant/FinancingCalculatorTab';
+import type { RealEstateState } from '@/components/assistant/RealEstateTab';
+import type { InflationState } from '@/components/assistant/InflationTab';
+import type { GoalState } from '@/components/assistant/GoalSimulatorTab';
 import { MetricExplainModal } from '@/components/assistant/MetricExplainModal';
 import { FundAlternativesModal } from '@/components/assistant/FundAlternativesModal';
 
@@ -409,6 +411,8 @@ export default function AssistantPage() {
         <div className="flex-1 flex flex-col min-w-0">
           <AssistantTopNav
             dashTab={dashTab}
+            investorTypeAr={plan.investorTypeAr}
+            sScore={plan.sScore}
             onSelectTab={setDashTab}
             onOpenTour={() => setShowStoryTour(true)}
             onResetWizard={() => {
@@ -418,16 +422,17 @@ export default function AssistantPage() {
             }}
           />
 
-          <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1160px] w-full mx-auto pb-24 lg:pb-10 flex flex-col gap-6">
+          <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1160px] w-full mx-auto pb-24 lg:pb-10 flex flex-col gap-5">
             {!user && <GuestSaveBanner />}
 
             {dashTab === 'plan' && (
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-5">
                 <PersonalityHeroCard input={input} plan={plan} onExplain={setActiveExplainKey} />
                 <SafetyHealthSection plan={plan} onExplain={setActiveExplainKey} />
                 <AllocationStorySection
                   input={input}
                   plan={plan}
+                  inflationPct={effectiveInflation}
                   onToggleSimplified={(simplified) => setInput({ ...input, simplifiedBalancedMode: simplified })}
                   onExplain={setActiveExplainKey}
                 />
@@ -447,6 +452,12 @@ export default function AssistantPage() {
               </div>
             )}
 
+            {dashTab === 'expenses' && (
+              <ExpensesTrackerTab
+                monthlyBudgetEgp={Math.max(3000, input.monthlyEssentials + input.monthlyWants)}
+              />
+            )}
+
             {dashTab === 'holdings' && (
               <HoldingsRebalanceTab
                 isAuthenticated={Boolean(user)}
@@ -463,29 +474,21 @@ export default function AssistantPage() {
               />
             )}
 
-            {dashTab === 'financing' && (
-              <FinancingCalculatorTab fin={fin} finResult={finResult} onChange={setFin} />
-            )}
-
-            {dashTab === 'realestate' && (
-              <RealEstateTab re={re} reResult={reResult} onChange={setRe} />
-            )}
-
-            {dashTab === 'inflation' && (
-              <InflationTab
+            {dashTab === 'calculators' && (
+              <CalculatorsHubTab
+                fin={fin}
+                finResult={finResult}
+                onChangeFin={setFin}
+                re={re}
+                reResult={reResult}
+                onChangeRe={setRe}
                 inf={inf}
                 infResult={infResult}
-                platformInflationPct={platformInflationPct}
-                onChange={setInf}
-              />
-            )}
-
-            {dashTab === 'goal' && (
-              <GoalSimulatorTab
+                onChangeInf={setInf}
                 goal={goal}
                 goalResult={goalResult}
+                onChangeGoal={setGoal}
                 platformInflationPct={platformInflationPct}
-                onChange={setGoal}
               />
             )}
           </div>

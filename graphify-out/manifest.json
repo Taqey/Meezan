@@ -16260,9 +16260,9 @@
     "semantic_hash": ""
   },
   "web/src/app/assistant/page.tsx": {
-    "mtime": 1797314860.9762826,
-    "seen": 1797315273.1783543,
-    "ast_hash": "17a21e3af4e78a0d3d6c978df0c419b2",
+    "mtime": 1797315567.8235753,
+    "seen": 1797315908.8647888,
+    "ast_hash": "969d67d55322fb31c2f74a65f94e25a5",
     "semantic_hash": ""
   },
   "web/src/app/layout.tsx": {
@@ -23706,9 +23706,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/types.ts": {
-    "mtime": 1797314687.954881,
-    "seen": 1797315273.183672,
-    "ast_hash": "56d266b3fab534927e04018cff3a803f",
+    "mtime": 1797315464.5031147,
+    "seen": 1797315908.8749933,
+    "ast_hash": "0036a4b9f2d91a6c4ec32b5e96b3940b",
     "semantic_hash": ""
   },
   "web/src/components/markets/MarketsFundsTable.tsx": {
@@ -23766,111 +23766,189 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/AllocationStorySection.tsx": {
-    "mtime": 1797314775.2190762,
-    "seen": 1797315273.1836329,
-    "ast_hash": "93e910242a44b992297e4e6e1a1848ff",
+    "mtime": 1797315507.2579036,
+    "seen": 1797315908.874295,
+    "ast_hash": "6bc3ad62012ef7790da1f88bdfc8177d",
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantStoryTour.tsx": {
-    "mtime": 1797314715.3938007,
-    "seen": 1797315273.1836352,
-    "ast_hash": "5732a6dcf4528974816dcf2572bf9064",
+    "mtime": 1797315299.7080278,
+    "seen": 1797315908.8742983,
+    "ast_hash": "3d8e2469204d0cad416567329e71e786",
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantTopNav.tsx": {
-    "mtime": 1797315056.364119,
-    "seen": 1797315273.183637,
-    "ast_hash": "b248bbc8ad836841f54dade4503ee269",
+    "mtime": 1797315699.704852,
+    "seen": 1797315908.8743012,
+    "ast_hash": "1bbb908f1aa42d65210c0030e95964a8",
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantWizard.tsx": {
-    "mtime": 1797314808.7389677,
-    "seen": 1797315273.1836393,
-    "ast_hash": "3a97164b898673a5127ab6d97d4cc062",
+    "mtime": 1797315299.7090292,
+    "seen": 1797315908.8743038,
+    "ast_hash": "6f2a6234beab186195666e532a4cf4ea",
     "semantic_hash": ""
   },
   "web/src/components/assistant/FinancingCalculatorTab.tsx": {
-    "mtime": 1797314840.4616165,
-    "seen": 1797315273.183642,
-    "ast_hash": "96b457527c27657443b853823ad99d6a",
+    "mtime": 1797315299.7090292,
+    "seen": 1797315908.8743281,
+    "ast_hash": "66a02c9d2588c74ed4c61fc3b36efe92",
     "semantic_hash": ""
   },
   "web/src/components/assistant/GoalSimulatorTab.tsx": {
-    "mtime": 1797314841.4612389,
-    "seen": 1797315273.183649,
-    "ast_hash": "82cc01bc27afdaf8d279173f2387cde4",
+    "mtime": 1797315299.7090292,
+    "seen": 1797315908.874901,
+    "ast_hash": "530ca079f30ebfde4debcede1329041a",
     "semantic_hash": ""
   },
   "web/src/components/assistant/GuestSaveBanner.tsx": {
-    "mtime": 1797314740.718542,
-    "seen": 1797315273.1836507,
-    "ast_hash": "738f552ecf45c6e3f5889c6c2e3d4a7d",
+    "mtime": 1797315299.7100275,
+    "seen": 1797315908.8749087,
+    "ast_hash": "25416b85f13a8c71922113b74a8c1082",
     "semantic_hash": ""
   },
   "web/src/components/assistant/HoldingsRebalanceTab.tsx": {
-    "mtime": 1797314839.7871099,
-    "seen": 1797315273.1836526,
-    "ast_hash": "85a606e4c35e3859f0d85b214afee426",
+    "mtime": 1797315299.7100275,
+    "seen": 1797315908.874913,
+    "ast_hash": "e922d6e943f107ae39163c78e1a90e27",
     "semantic_hash": ""
   },
   "web/src/components/assistant/InflationTab.tsx": {
-    "mtime": 1797314841.255477,
-    "seen": 1797315273.1836543,
-    "ast_hash": "e730e849649a1f0c3ecca573646f0543",
+    "mtime": 1797315299.7100275,
+    "seen": 1797315908.874919,
+    "ast_hash": "8fdac9b6ab558eadaa49c382b982f5c6",
     "semantic_hash": ""
   },
   "web/src/components/assistant/MetricExplainModal.tsx": {
-    "mtime": 1797314714.8957622,
-    "seen": 1797315273.183656,
-    "ast_hash": "144eefb12e389882a647b11d6b1e075b",
+    "mtime": 1797315299.7110283,
+    "seen": 1797315908.8749235,
+    "ast_hash": "3026037abb6563fcb807e90170f4c611",
     "semantic_hash": ""
   },
   "web/src/components/assistant/PersonalityHeroCard.tsx": {
-    "mtime": 1797314741.2065303,
-    "seen": 1797315273.1836574,
-    "ast_hash": "a858ab078d3238dd1713f9d0f6b00f69",
+    "mtime": 1797315506.9125013,
+    "seen": 1797315908.874942,
+    "ast_hash": "f4d56e0433fc7bac4f2f34f1e3730d19",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ProInvestorGuideSection.tsx": {
-    "mtime": 1797314775.7698727,
-    "seen": 1797315273.18366,
-    "ast_hash": "070feeb22c02ffc9c22c8c097f4d3714",
+    "mtime": 1797315299.7110283,
+    "seen": 1797315908.8749452,
+    "ast_hash": "9da7e89884693c4c67f1faac8487f566",
     "semantic_hash": ""
   },
   "web/src/components/assistant/RealEstateTab.tsx": {
-    "mtime": 1797314841.0602274,
-    "seen": 1797315273.1836622,
-    "ast_hash": "5cab8a92b30c8a516d9544ea2cb33257",
+    "mtime": 1797315299.712028,
+    "seen": 1797315908.8749535,
+    "ast_hash": "f72184e9bb6594c07c1f79adba23a685",
     "semantic_hash": ""
   },
   "web/src/components/assistant/RecommendedFundsSection.tsx": {
-    "mtime": 1797314776.3145292,
-    "seen": 1797315273.1836636,
-    "ast_hash": "81a55ced1781afda8773a441fd9da7a2",
+    "mtime": 1797315299.7130377,
+    "seen": 1797315908.8749595,
+    "ast_hash": "b328de899338352bffdf2b011695feb6",
     "semantic_hash": ""
   },
   "web/src/components/assistant/SafetyHealthSection.tsx": {
-    "mtime": 1797314741.3767388,
-    "seen": 1797315273.1836655,
-    "ast_hash": "1f564cbc9d60fa2fc68ca39d8af66ee5",
+    "mtime": 1797315507.0851042,
+    "seen": 1797315908.8749807,
+    "ast_hash": "35b578ea89e0f52becf26077211778b8",
     "semantic_hash": ""
   },
   "web/src/components/assistant/methodology-references.test.ts": {
-    "mtime": 1797314892.789182,
-    "seen": 1797315273.1836677,
-    "ast_hash": "e6effe89f1f4494267c356871c5314c9",
+    "mtime": 1797315299.7140288,
+    "seen": 1797315908.874985,
+    "ast_hash": "0eef3aa4b6c1c1b9a9c85bbed414975a",
     "semantic_hash": ""
   },
   "web/src/components/assistant/methodology-references.ts": {
-    "mtime": 1797314688.2815387,
-    "seen": 1797315273.1836698,
-    "ast_hash": "9b37137899622a68cbb051f5fec7b08d",
+    "mtime": 1797315299.7140288,
+    "seen": 1797315908.874989,
+    "ast_hash": "54f84dda2ab83d9c4c27c9b2fd7f4ab3",
     "semantic_hash": ""
   },
   "web/src/components/assistant/wizard-questions.ts": {
-    "mtime": 1797314688.1248586,
-    "seen": 1797315273.1836734,
-    "ast_hash": "f93eee9a26c49d649502e7f39912f0a7",
+    "mtime": 1797315299.7160282,
+    "seen": 1797315908.8749983,
+    "ast_hash": "4e9213e35a3e70fe87705efc27599047",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/AllocationDonutChart.tsx": {
+    "mtime": 1797315490.3394651,
+    "seen": 1797315908.874291,
+    "ast_hash": "0fdbe7e3793a78bc99c044d8d3d73a01",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/CalculatorsHubTab.tsx": {
+    "mtime": 1797315519.5960379,
+    "seen": 1797315908.8743057,
+    "ast_hash": "36afa939b319614d8c4cf7f9b7ac0ea9",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/CashflowStoryChart.tsx": {
+    "mtime": 1797315489.3608313,
+    "seen": 1797315908.8743112,
+    "ast_hash": "b706ea0f1e03b9923c833230edabeb5f",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpenseCategoryChart.tsx": {
+    "mtime": 1797315541.3220627,
+    "seen": 1797315908.8743143,
+    "ast_hash": "4a2c5c5f050c1dd61d4b768dbc78deb9",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpenseInsightsPanel.tsx": {
+    "mtime": 1797315541.8570676,
+    "seen": 1797315908.8743165,
+    "ast_hash": "9a281d0d12146e9930809dfcb151675b",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpenseLineChart.tsx": {
+    "mtime": 1797315540.8520124,
+    "seen": 1797315908.8743186,
+    "ast_hash": "2e11b7f6b2e03df4c00ee4187bac217c",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpenseQuickAddForm.tsx": {
+    "mtime": 1797315542.0340772,
+    "seen": 1797315908.874321,
+    "ast_hash": "f3ff8e59821908d3d3ee51e308d41dbd",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpensesTrackerTab.tsx": {
+    "mtime": 1797315567.6420288,
+    "seen": 1797315908.8743246,
+    "ast_hash": "8bea634713db8c9ebfa2229aff6c7ce8",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ReturnVsInflationChart.tsx": {
+    "mtime": 1797315490.5167027,
+    "seen": 1797315908.8749645,
+    "ast_hash": "332e79806cc8a4d760f01eb01572c4d8",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/RiskGaugeChart.tsx": {
+    "mtime": 1797315488.8431773,
+    "seen": 1797315908.8749702,
+    "ast_hash": "b8fd6221cc483bf8b02bdb46ef0b4d23",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/SafetyGaugesChart.tsx": {
+    "mtime": 1797315489.8400962,
+    "seen": 1797315908.874975,
+    "ast_hash": "b9a9c9b6938370bf610e698902f2764c",
+    "semantic_hash": ""
+  },
+  "web/src/lib/expense-tracker-engine.test.ts": {
+    "mtime": 1797315464.8878932,
+    "seen": 1797315908.8797827,
+    "ast_hash": "039bd0f85f9fc82c7b1166026a0a0632",
+    "semantic_hash": ""
+  },
+  "web/src/lib/expense-tracker-engine.ts": {
+    "mtime": 1797315464.7198188,
+    "seen": 1797315908.8797858,
+    "ast_hash": "a3bc662b218bb8cac99f939b6fac8329",
     "semantic_hash": ""
   },
   "web/package-lock.json": {
