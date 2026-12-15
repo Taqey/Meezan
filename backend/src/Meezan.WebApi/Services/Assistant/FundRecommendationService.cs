@@ -66,6 +66,10 @@ public sealed class FundRecommendationService : IFundRecommendationService
         if (requested.Count == 0)
             return Array.Empty<object>();
 
+        var recCacheKey = $"assistant:rec:{halalOnly}:{string.Join(',', requested)}";
+        if (_cache.TryGetValue(recCacheKey, out IReadOnlyList<object>? cachedRecs) && cachedRecs is not null)
+            return cachedRecs;
+
         var allFunds = new List<FundListItemDto>(200);
         for (var page = 1; page <= 3; page++)
         {
@@ -130,6 +134,7 @@ public sealed class FundRecommendationService : IFundRecommendationService
             }
         }
 
+        _cache.Set(recCacheKey, (IReadOnlyList<object>)output, TimeSpan.FromMinutes(5));
         return output;
     }
 

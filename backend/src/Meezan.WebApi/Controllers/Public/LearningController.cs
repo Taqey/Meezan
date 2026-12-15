@@ -1,7 +1,9 @@
 using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Persistence;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
@@ -32,6 +34,7 @@ public class LearningController : ControllerBase
         bool IsPublished = true);
 
     [HttpGet("api/public/learn")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     public async Task<IActionResult> GetPublished(CancellationToken ct)
     {
         var items = await _db.LearningLessons
@@ -45,6 +48,7 @@ public class LearningController : ControllerBase
     }
 
     [HttpGet("api/public/learn/{slug}")]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     public async Task<IActionResult> GetBySlug(string slug, CancellationToken ct)
     {
         var item = await _db.LearningLessons

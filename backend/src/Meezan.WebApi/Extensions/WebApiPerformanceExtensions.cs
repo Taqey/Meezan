@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Threading.RateLimiting;
+using Meezan.WebApi.Middleware;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
 
@@ -126,26 +127,10 @@ public static class WebApiPerformanceExtensions
 
     public static WebApplication UseWebApiPerformance(this WebApplication app)
     {
-        app.Use(async (context, next) =>
-        {
-            context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
-            context.Response.Headers.TryAdd("X-Frame-Options", "DENY");
-            context.Response.Headers.TryAdd("Referrer-Policy", "strict-origin-when-cross-origin");
-            context.Response.Headers.TryAdd("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-            if (context.Request.IsHttps)
-            {
-                context.Response.Headers.TryAdd("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-            }
-            if (!context.Request.Path.StartsWithSegments("/swagger"))
-            {
-                context.Response.Headers.TryAdd("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
-            }
-            await next();
-        });
-
+        app.UseMiddleware<SecurityHeadersMiddleware>();
         app.UseRateLimiter();
-        app.UseOutputCache();
         app.UseResponseCompression();
+        app.UseOutputCache();
 
         return app;
     }

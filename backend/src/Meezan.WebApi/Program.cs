@@ -27,6 +27,9 @@ builder.WebHost.ConfigureKestrel(k =>
     k.AddServerHeader = false;
     k.Limits.MaxConcurrentConnections = 5000;
     k.Limits.MaxConcurrentUpgradedConnections = 5000;
+    k.Limits.MaxRequestBodySize = 2 * 1024 * 1024;
+    k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(15);
+    k.Limits.KeepAliveTimeout = TimeSpan.FromSeconds(60);
 });
 
 // Fail fast in production if required environment variables are missing

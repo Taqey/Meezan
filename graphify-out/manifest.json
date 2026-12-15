@@ -4986,9 +4986,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Program.cs": {
-    "mtime": 1797313989.0853941,
-    "seen": 1797315273.092118,
-    "ast_hash": "c4fb3534fc9ffc764f966d1935291b2b",
+    "mtime": 1797317244.6592383,
+    "seen": 1797317508.641926,
+    "ast_hash": "9840ac529357db474f75a42ca7e69dbb",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Properties/launchSettings.json": {
@@ -16104,9 +16104,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminSettingsController.cs": {
-    "mtime": 1796635139.2492912,
-    "seen": 1796650881.0961716,
-    "ast_hash": "42e579c83a1fd9ab14c82c6634191caf",
+    "mtime": 1797317245.0238583,
+    "seen": 1797317508.6370013,
+    "ast_hash": "b12d07a5d3fa6cb0044a9edd06222fc4",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminShariahOpinionsController.cs": {
@@ -16194,9 +16194,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/LearningController.cs": {
-    "mtime": 1796598892.4250398,
-    "seen": 1796650881.0961845,
-    "ast_hash": "526f4a20e839d57e792c6b299aa3d337",
+    "mtime": 1797317245.3736453,
+    "seen": 1797317508.6382656,
+    "ast_hash": "7e542a818655ca86efc1a15ef5225bfc",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/MeController.cs": {
@@ -16242,9 +16242,9 @@
     "semantic_hash": ""
   },
   "web/next.config.ts": {
-    "mtime": 1796631283.033047,
-    "seen": 1796650881.0966506,
-    "ast_hash": "d2bc8954e1b8855895b3d781ae7a2abd",
+    "mtime": 1797317246.2166588,
+    "seen": 1797317508.6748068,
+    "ast_hash": "a9b5313a4f33d34f461da7e0247bf3a6",
     "semantic_hash": ""
   },
   "web/package.json": {
@@ -16260,8 +16260,8 @@
     "semantic_hash": ""
   },
   "web/src/app/assistant/page.tsx": {
-    "mtime": 1797316460.996454,
-    "seen": 1797316808.4155338,
+    "mtime": 1797316831.6625218,
+    "seen": 1797317508.7272177,
     "ast_hash": "05e8d494567943f46ab5bd9f8330bd3f",
     "semantic_hash": ""
   },
@@ -16440,9 +16440,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Extensions/WebApiPerformanceExtensions.cs": {
-    "mtime": 1796631283.031776,
-    "seen": 1796650881.0962033,
-    "ast_hash": "2320fbcc3bb1d33422a6b3994598af86",
+    "mtime": 1797317244.4975576,
+    "seen": 1797317508.6400642,
+    "ast_hash": "7b1fe17231fed064107dc2eaf9236c38",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Services/StartaAndMubasherScraperTests.cs": {
@@ -23520,9 +23520,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/TwoFactorController.cs": {
-    "mtime": 1797312977.350909,
-    "seen": 1797312978.8328464,
-    "ast_hash": "958c6ba8ed085db3b267194a11e0661a",
+    "mtime": 1797317245.715914,
+    "seen": 1797317508.640061,
+    "ast_hash": "66b2133afdaf9d340d54a2910fbb2f9e",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Auth/AuthSecurityTests.cs": {
@@ -23664,9 +23664,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Services/Assistant/FundRecommendationService.cs": {
-    "mtime": 1797313989.0864375,
-    "seen": 1797315273.0923123,
-    "ast_hash": "c1534568c11dd0b12ac1ca5b3db70a7c",
+    "mtime": 1797317246.0497959,
+    "seen": 1797317508.6420684,
+    "ast_hash": "95b8cd4df2adf9c79c91b01ce9464aac",
     "semantic_hash": ""
   },
   "web/src/components/admin/AdminLearnPanel.tsx": {
@@ -23892,9 +23892,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseCategoryChart.tsx": {
-    "mtime": 1797316455.6091115,
-    "seen": 1797316808.4215617,
-    "ast_hash": "a89a1a4f8fe6eae1d8ad2483dbf21782",
+    "mtime": 1797316831.663684,
+    "seen": 1797317508.7353017,
+    "ast_hash": "afdcbcdeefd80b631b057853f3116c19",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseInsightsPanel.tsx": {
@@ -23910,15 +23910,15 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseQuickAddForm.tsx": {
-    "mtime": 1797316455.4221003,
-    "seen": 1797316808.421569,
-    "ast_hash": "c841a19855d43906a73d6cc32b2d682f",
+    "mtime": 1797316831.6641965,
+    "seen": 1797317508.7357683,
+    "ast_hash": "f556d459996c0e1e14f311947f7653dd",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpensesTrackerTab.tsx": {
-    "mtime": 1797316455.9636946,
-    "seen": 1797316808.4215713,
-    "ast_hash": "d6b4a2fd6274c61da3fad1fba95c94b7",
+    "mtime": 1797316831.6647294,
+    "seen": 1797317508.735772,
+    "ast_hash": "b916b6d2f75f21b29356777ca747f55b",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ReturnVsInflationChart.tsx": {
@@ -23940,27 +23940,33 @@
     "semantic_hash": ""
   },
   "web/src/lib/expense-tracker-engine.test.ts": {
-    "mtime": 1797316427.8342755,
-    "seen": 1797316808.4266894,
-    "ast_hash": "338082370384d786e40aea5ed6abd977",
+    "mtime": 1797316831.6657703,
+    "seen": 1797317508.742693,
+    "ast_hash": "7d3850672261d65950d8b590fe6fa805",
     "semantic_hash": ""
   },
   "web/src/lib/expense-tracker-engine.ts": {
-    "mtime": 1797316427.658544,
-    "seen": 1797316808.4266918,
-    "ast_hash": "c0014593124eced850a17492a27a2de7",
+    "mtime": 1797316831.666825,
+    "seen": 1797317508.742695,
+    "ast_hash": "6068b420d86e888133d7e1374d2b2e38",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseBudgetSyncCard.tsx": {
-    "mtime": 1797316455.7850332,
-    "seen": 1797316808.4215596,
-    "ast_hash": "80d910ae57e6159bbc8369117cf3482b",
+    "mtime": 1797316831.6630642,
+    "seen": 1797317508.7352984,
+    "ast_hash": "e755b80a8bf237f5895547a59f77d127",
     "semantic_hash": ""
   },
   "web/src/lib/expense-categories.ts": {
-    "mtime": 1797316427.4577346,
-    "seen": 1797316808.426687,
-    "ast_hash": "1bbcd319a3cdf84dc25bffc9fbac5aeb",
+    "mtime": 1797316831.6652524,
+    "seen": 1797317508.74269,
+    "ast_hash": "7ae28ba7efe0ee6564ab0f5327c06697",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.WebApi/Middleware/SecurityHeadersMiddleware.cs": {
+    "mtime": 1797317215.2900004,
+    "seen": 1797317508.6405227,
+    "ast_hash": "3c686f50cf6084cc73d2ffd711735873",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

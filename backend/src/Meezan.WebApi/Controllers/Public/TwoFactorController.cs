@@ -57,6 +57,7 @@ public class TwoFactorController : ControllerBase
 
     [Authorize]
     [HttpPost("enable")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Enable([FromBody] EnableTwoFactorRequest req)
     {
         if (string.IsNullOrWhiteSpace(req.Code))
@@ -73,6 +74,7 @@ public class TwoFactorController : ControllerBase
 
     [Authorize]
     [HttpPost("disable")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Disable([FromBody] DisableTwoFactorRequest req)
     {
         var user = await GetCurrentUserAsync();

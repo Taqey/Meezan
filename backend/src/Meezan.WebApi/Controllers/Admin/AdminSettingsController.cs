@@ -1,7 +1,9 @@
 using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Persistence;
+using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Admin;
@@ -33,6 +35,7 @@ public class AdminSettingsController : ControllerBase
 
     [HttpGet("api/settings/public")]
     [AllowAnonymous]
+    [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     [ProducesResponseType(typeof(Dictionary<string, string>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPublic(CancellationToken ct)
     {
