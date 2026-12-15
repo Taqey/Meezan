@@ -69,10 +69,9 @@ dotnet test backend/Meezan.slnx
 | Document | Purpose |
 | :--- | :--- |
 | [AGENTS.md](AGENTS.md) | Authoritative operating manual, safety invariants, build/test & deploy workflows |
-| [SKILLS.md](SKILLS.md) | Ordered agent skills playbook (`Phase 0 → 6`) & task-type decision matrix |
-| [CLAUDE.md](CLAUDE.md) | Concise assistant entry point & safety summary |
-| [PRODUCT.md](PRODUCT.md) | `/assistant` product identity & behavior rules |
-| [DESIGN.md](DESIGN.md) | Visual identity, palette, and typography tokens |
+| [docs/SKILLS.md](docs/SKILLS.md) | Ordered agent skills playbook (`Phase 0 → 6`) & task-type decision matrix |
+| [docs/PRODUCT.md](docs/PRODUCT.md) | `/assistant` product identity & behavior rules |
+| [docs/DESIGN.md](docs/DESIGN.md) | Visual identity, palette, and typography tokens |
 | [docs/backend/README.md](docs/backend/README.md) | Backend architecture, endpoints, and scrapers |
 | [docs/frontend/README.md](docs/frontend/README.md) | Frontend subsystem documentation |
 | [docs/refactor-verification.md](docs/refactor-verification.md) | Refactor verification log |

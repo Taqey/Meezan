@@ -1,6 +1,6 @@
 ## Mandatory skill workflow (user rule — always apply, in this order)
 
-> Full decision matrix and skill path index: [`SKILLS.md`](../../SKILLS.md).
+> Full decision matrix and skill path index: [`docs/SKILLS.md`](../../docs/SKILLS.md).
 
 For every task, read the `SKILL.md` of each applicable skill before acting, in this order:
 
@@ -19,4 +19,4 @@ For every task, read the `SKILL.md` of each applicable skill before acting, in t
 9. `requesting-code-review` / `code-review` — after a meaningful change set.
 10. **graphify**: after ANY code change, run `graphify update .` (see graphify.md).
 
-Never skip step 0, step 7 (for UI), step 8, or step 10. See [`SKILLS.md`](../../SKILLS.md) for task-type chains.
+Never skip step 0, step 7 (for UI), step 8, or step 10. See [`docs/SKILLS.md`](../../docs/SKILLS.md) for task-type chains.

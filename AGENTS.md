@@ -80,12 +80,12 @@ Run tests and builds after every code change; report only directly observed resu
 
 | Document | When to Read |
 | :--- | :--- |
-| [`SKILLS.md`](SKILLS.md) | **Every task** — mandatory ordered skills playbook (`Phase 0 → 6`) & decision matrix |
+| [`docs/SKILLS.md`](docs/SKILLS.md) | **Every task** — mandatory ordered skills playbook (`Phase 0 → 6`) & decision matrix |
 | [`.agents/rules/skills-workflow.md`](.agents/rules/skills-workflow.md) | Quick always-loaded mandatory skill sequence |
 | [`.agents/rules/responsive-ux-skeletons.md`](.agents/rules/responsive-ux-skeletons.md) | Any `web/` UI, table, filter, or loading state work |
 | [`.agents/rules/graphify.md`](.agents/rules/graphify.md) | Codebase discovery (`graphify query/explain/path`) and post-edit `graphify update .` |
-| [`PRODUCT.md`](PRODUCT.md) | `/assistant` product behavior and user flows |
-| [`DESIGN.md`](DESIGN.md) | Brand colors, typography, light/dark tokens |
+| [`docs/PRODUCT.md`](docs/PRODUCT.md) | `/assistant` product behavior and user flows |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Brand colors, typography, light/dark tokens |
 | [`docs/backend/README.md`](docs/backend/README.md) | Backend endpoints, CQRS handlers, and scraping subsystems |
 | [`docs/frontend/README.md`](docs/frontend/README.md) | Frontend subsystem notes |
 

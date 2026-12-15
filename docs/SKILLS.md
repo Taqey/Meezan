@@ -28,13 +28,13 @@ Before reading or grepping raw source files to understand architecture, symbols,
 - **UI / Pages / Components (Strict Order):**
   1. `impeccable` — Layout, UX copy, loading skeletons, accessibility, polish.
   2. `design-taste-frontend` (`taste-skill`) or `frontend-design` — Anti-slop visual system, responsive grid, zero horizontal overflow.
-  - Also obey [`.agents/rules/responsive-ux-skeletons.md`](.agents/rules/responsive-ux-skeletons.md).
+  - Also obey [`../.agents/rules/responsive-ux-skeletons.md`](../.agents/rules/responsive-ux-skeletons.md).
 - **Bugs / Performance Lag / Unexpected Behavior:**
   - `systematic-debugging` — Reproduce and isolate root cause before writing any fix.
 - **Parallel Independent Tasks:**
   - `dispatching-parallel-agents` — Fan out independent tasks cleanly.
 - **Creating or Editing Agent Docs:**
-  - `writing-for-agents` — Authoring/pruning `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, and rules.
+  - `writing-for-agents` — Authoring/pruning `AGENTS.md`, `docs/SKILLS.md`, and rules.
 
 ### Phase 4 — UI Evaluation & Anti-Slop Gate *(Mandatory for All UI Changes)*
 Run after building and starting the UI, before claiming completion:
