@@ -55,3 +55,29 @@ export interface PortfolioHolding {
   assetName: string;
   currentValueEgp: number;
 }
+
+export type MetricKey =
+  | 'risk_score'
+  | 'monthly_investable'
+  | 'dti'
+  | 'emergency_fund'
+  | 'allocation_rule'
+  | 'real_return'
+  | 'gold_hedge'
+  | 'fund_scoring';
+
+export interface ReferenceLink {
+  label: string;
+  url: string;
+  external?: boolean;
+}
+
+export interface MetricExplanation {
+  key: MetricKey;
+  titleAr: string;
+  valueDisplay: string;
+  whyItMattersAr: string;
+  formulaAr: string;
+  userCalculationAr: string;
+  references: ReferenceLink[];
+}
