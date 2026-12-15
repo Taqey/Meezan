@@ -5,24 +5,32 @@ import Link from 'next/link';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import {
   ArrowUp,
-  ArrowUpDown,
-  CheckSquare,
-  ChevronLeft,
   LayoutGrid,
   Table2,
   X,
 } from 'lucide-react';
-import { MarketTreemap } from '@/components/MarketTreemap';
-import { StockLogo } from '@/components/StockLogo';
 import type { TreemapItem } from '@/lib/treemap';
 import {
   AnimatedBarChartIcon,
-  AnimatedHeartIcon,
   AnimatedLayersIcon,
   AnimatedPieChartIcon,
   AnimatedTrendingUpIcon,
-  SortDirectionArrow,
 } from '@/components/AnimatedIcons';
+import {
+  type ConstituentLite,
+  formatMarketCap,
+  type FundRow,
+  type IndexRow,
+  type MarketSnapshotItem,
+  type MarketsNavSnapshot,
+  type MarketTab,
+  type SectorRow,
+  type StockRow,
+} from '@/components/markets/types';
+import { FundsTableSkeletonRows, StocksTableSkeletonRows } from '@/components/markets/MarketsTableParts';
+import { MarketsFundsTable } from '@/components/markets/MarketsFundsTable';
+import { MarketsStocksTable } from '@/components/markets/MarketsStocksTable';
+import { MarketsIndicesView, MarketsSectorsView } from '@/components/markets/MarketsIndicesSectorsView';
 import { SearchInput, SortMenu, StockFilterPopover } from '@/components/MarketControls';
 import { isOtcStock, resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
 import { apiFetch, fetchStaticJson } from '@/lib/api';
@@ -44,7 +52,6 @@ import {
 } from '@/lib/fund-display';
 import { EntityAvatar, FundFilterPopover, FundSortMenu, type ShariahMode } from '@/components/FundEntityPicker';
 import { appendUniqueByKey, computeFundsInfiniteState, sliceLocalPages } from '@/lib/infinite-scroll';
-import { SHARIAH_BOARD_FROZEN_TICKERS } from '@/lib/shariah-data';
 import {
   computeStockValuation,
   countActiveStockFilters,
@@ -58,245 +65,9 @@ import {
   type SwsStockMetrics,
 } from '@/lib/stock-valuation';
 
-type MarketTab = 'funds' | 'stocks' | 'indices' | 'sectors';
-
-interface FundRow {
-  id: number;
-  slug: string;
-  nameAr: string;
-  displayName?: string;
-  nameEn?: string;
-  assetManagerName?: string;
-  assetManagerNameAr?: string;
-  typeNameAr?: string;
-  logoUrl?: string | null;
-  currentPrice?: number | null;
-  dailyChange?: number | null;
-  return1Y?: number | null;
-  managementFee?: number | null;
-  riskLevel?: string | number;
-  isIslamic?: boolean;
-}
-
-interface StockRow {
-  ticker: string;
-  nameAr?: string;
-  nameEn?: string;
-  sectorNameAr?: string;
-  closingPrice?: number | null;
-  closePrice?: number | null;
-  lastPrice?: number | null;
-  changePct?: number | null;
-  fairValue?: number | null;
-  peRatio?: number | null;
-  pbRatio?: number | null;
-  shariahStatus?: string;
-  weight?: number | null;
-  marketCap?: number | null;
-}
-
-interface IndexRow {
-  code: string;
-  nameAr: string;
-  lastValue?: number | null;
-  changePct?: number | null;
-  shariahCompliancePct?: number | null;
-  stockCount?: number;
-  constituentCount?: number;
-  constituentsCount?: number;
-}
-
-interface SectorRow {
-  id: number;
-  nameAr: string;
-  stockCount?: number;
-  stocksCount?: number;
-  shariahCompliancePct?: number | null;
-  complianceRatePct?: number | null;
-  averageChangePct?: number | null;
-  marketCapTotal?: number | null;
-  topContributorsJson?: string | null;
-}
-
-interface MarketSnapshotItem {
-  kind: string;
-  code: string;
-  value?: number | null;
-  changePct?: number | null;
-}
-
-interface ConstituentLite {
-  ticker: string;
-  nameAr?: string;
-  weight?: number | null;
-  closingPrice?: number | null;
-  closePrice?: number | null;
-  changePct?: number | null;
-  marketCap?: number | null;
-  shariahStatus?: string;
-}
-
-function formatMarketCap(val: number | null | undefined): string | null {
-  if (val == null || !Number.isFinite(val) || val <= 0) return null;
-  if (val >= 1e9) return `${(val / 1e9).toFixed(1)} مليار`;
-  if (val >= 1e6) return `${(val / 1e6).toFixed(0)} مليون`;
-  return val.toLocaleString('en-US', { maximumFractionDigits: 0 });
-}
-
 const FAV_KEY = 'meezan_fav_symbols';
 const MARKETS_NAV_STATE_KEY = 'meezan_markets_nav_state_v1';
 const MARKETS_NAV_TTL_MS = 30 * 60 * 1000;
-
-interface MarketsNavSnapshot {
-  tab: MarketTab;
-  page: number;
-  scrollY: number;
-  search: string;
-  shariahOnly: boolean;
-  sortBy: string;
-  fundShariahMode: ShariahMode;
-  selectedCategories: FundCategoryNodeId[];
-  selectedEntity: FundEntitySelection;
-  stockFilters: StockFilterState;
-  fundSort: { field: 'name' | 'price' | 'return1Y' | 'dailyChange'; dir: SortDir };
-  stockSort: { field: StockSortField; dir: SortDir };
-  indexSort: { field: 'name' | 'code' | 'value' | 'changePct' | 'count'; dir: SortDir };
-  sectorSort: { field: 'name' | 'count' | 'compliance'; dir: SortDir };
-  sectorsView: 'treemap' | 'table';
-  indicesView: 'treemap' | 'table';
-  savedAt: number;
-}
-
-function FundsTableSkeletonRows({ rows = 8 }: { rows?: number }) {
-  return (
-    <>
-      {Array.from({ length: rows }).map((_, i) => (
-        <motion.tr
-          key={`fsk-${i}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.26, delay: i * 0.032, ease: [0.16, 1, 0.3, 1] }}
-          className="border-b border-[var(--border)] last:border-b-0"
-        >
-          <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-center">
-            <div className="w-4 h-4 mx-auto rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--surface-subtle)] animate-pulse shrink-0" />
-              <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                <div className="h-3.5 w-36 max-w-full rounded bg-[var(--surface-subtle)] animate-pulse" />
-                <div className="h-3 w-24 rounded bg-[var(--surface-subtle)] animate-pulse" />
-              </div>
-            </div>
-          </td>
-          <td className="py-3 px-4 hidden sm:table-cell">
-            <div className="h-6 w-20 rounded-full bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-3 px-4 hidden lg:table-cell">
-            <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
-            <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse ms-auto sm:ms-0" />
-          </td>
-          <td className="py-3 px-4 hidden md:table-cell">
-            <div className="h-4 w-12 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-3 px-4 hidden sm:table-cell">
-            <div className="w-4 h-4 ms-auto rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-        </motion.tr>
-      ))}
-    </>
-  );
-}
-
-function StocksTableSkeletonRows({ rows = 8 }: { rows?: number }) {
-  return (
-    <>
-      {Array.from({ length: rows }).map((_, i) => (
-        <motion.tr
-          key={`ssk-${i}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.26, delay: i * 0.032, ease: [0.16, 1, 0.3, 1] }}
-          className="border-b border-[var(--border)] last:border-b-0"
-        >
-          <td className="py-2.5 px-2 sm:py-3 sm:px-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[var(--surface-subtle)] animate-pulse shrink-0" />
-              <div className="flex flex-col gap-1.5 min-w-0">
-                <div className="h-3.5 w-28 sm:w-32 rounded bg-[var(--surface-subtle)] animate-pulse" />
-                <div className="h-3 w-12 rounded bg-[var(--surface-subtle)] animate-pulse" />
-              </div>
-            </div>
-          </td>
-          <td className="py-3 px-4 hidden sm:table-cell">
-            <div className="h-3.5 w-20 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
-            <div className="h-4 w-12 sm:w-14 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
-            <div className="h-4 w-11 sm:w-12 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-3 px-4 hidden lg:table-cell">
-            <div className="h-4 w-16 rounded bg-[var(--surface-subtle)] animate-pulse" />
-          </td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4">
-            <div className="flex justify-end gap-1.5 sm:gap-2">
-              <div className="w-5 h-5 rounded bg-[var(--surface-subtle)] animate-pulse" />
-              <div className="w-5 h-5 rounded bg-[var(--surface-subtle)] animate-pulse" />
-            </div>
-          </td>
-        </motion.tr>
-      ))}
-    </>
-  );
-}
-
-function IndicesTableSkeletonRows({ rows = 6 }: { rows?: number }) {
-  return (
-    <>
-      {Array.from({ length: rows }).map((_, i) => (
-        <motion.tr
-          key={`isk-${i}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.26, delay: i * 0.032, ease: [0.16, 1, 0.3, 1] }}
-          className="border-b border-[var(--border)] last:border-b-0"
-        >
-          <td className="py-2.5 px-2 sm:py-3 sm:px-4"><div className="h-4 w-28 sm:w-36 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4"><div className="h-4 w-14 sm:w-16 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-3 px-4 hidden lg:table-cell"><div className="h-4 w-20 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4"><div className="h-4 w-12 sm:w-14 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-3 px-4 hidden lg:table-cell"><div className="h-4 w-10 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-2.5 px-1.5 sm:py-3 sm:px-4"><div className="w-4 h-4 ms-auto rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-        </motion.tr>
-      ))}
-    </>
-  );
-}
-
-function SectorsTableSkeletonRows({ rows = 8 }: { rows?: number }) {
-  return (
-    <>
-      {Array.from({ length: rows }).map((_, i) => (
-        <motion.tr
-          key={`secsk-${i}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.26, delay: i * 0.032, ease: [0.16, 1, 0.3, 1] }}
-          className="border-b border-[var(--border)] last:border-b-0"
-        >
-          <td className="py-2.5 px-2.5 sm:py-3 sm:px-4"><div className="h-4 w-28 sm:w-36 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-2.5 px-2 sm:py-3 sm:px-4"><div className="h-4 w-10 sm:w-12 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-          <td className="py-2.5 px-2 sm:py-3 sm:px-4"><div className="h-4 w-14 sm:w-16 rounded bg-[var(--surface-subtle)] animate-pulse" /></td>
-        </motion.tr>
-      ))}
-    </>
-  );
-}
 
 export default function MarketsPage() {
   const [isPending, startTransition] = useTransition();
@@ -1851,549 +1622,112 @@ export default function MarketsPage() {
       {/* TABLES */}
       <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm overflow-hidden">
         {tab === 'funds' && (
-          <table className="w-full table-fixed border-collapse text-[12.5px] sm:text-[13.5px]">
-            <thead>
-              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
-                <th className="w-10 sm:w-[68px] py-2.5 px-1 sm:py-3 sm:px-4 text-center">مقارنة</th>
-                <SortableTh
-                  label="الصندوق ومدير الأصول"
-                  active={fundSort.field === 'name'}
-                  dir={fundSort.dir}
-                  onClick={() => {
-                    setFundSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }));
-                    setPage(1);
-                  }}
-                />
-                <th className="py-3 px-4 text-start hidden sm:table-cell sm:w-[210px]">النوع</th>
-                <SortableTh
-                  label="سعر الوثيقة"
-                  active={fundSort.field === 'price'}
-                  dir={fundSort.dir}
-                  className="hidden lg:table-cell lg:w-[125px]"
-                  onClick={() => {
-                    setFundSort((p) => ({ field: 'price', dir: p.field === 'price' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="العام الحالي"
-                  active={fundSort.field === 'return1Y'}
-                  dir={fundSort.dir}
-                  className="w-[84px] sm:w-[125px]"
-                  onClick={() => {
-                    setFundSort((p) => ({ field: 'return1Y', dir: p.field === 'return1Y' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="التغير اليومي"
-                  active={fundSort.field === 'dailyChange'}
-                  dir={fundSort.dir}
-                  className="hidden md:table-cell md:w-[125px]"
-                  onClick={() => {
-                    setFundSort((p) => ({ field: 'dailyChange', dir: p.field === 'dailyChange' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <th className="py-3 px-4 hidden sm:table-cell sm:w-[44px]"></th>
-              </tr>
-            </thead>
-            <motion.tbody
-              key={`funds-${loading || isPending ? 'sk' : 'data'}-${fundShariahMode}-${selectedCategories.join(',')}-${selectedEntity ? `${selectedEntity.kind}:${selectedEntity.id}` : ''}-${fundSort.field}:${fundSort.dir}-${search.trim()}`}
-              initial={{ opacity: 0, y: 14, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {(loading || isPending)
-                ? <FundsTableSkeletonRows rows={8} />
-                : displayedFunds.map((f) => {
-                const selected = compareIds.some((x) => x.id === f.id);
-                const pre = enrichedBySlug.get(f.slug);
-                const effPrice = pre?.effPrice ?? (f.currentPrice != null && f.currentPrice > 0 ? f.currentPrice : null);
-                const effReturn = pre?.effReturn ?? f.return1Y ?? null;
-                const displayName = pre?.shortName ?? resolveFundShortName(f);
-                const effLogo = pre?.effLogo ?? resolveFundLogo(f);
-                return (
-                  <tr key={f.id} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 64px' }} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                    <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-center">
-                      <button
-                        type="button"
-                        onClick={() => toggleCompare(f)}
-                        className={`p-1.5 rounded-lg cursor-pointer hover:scale-110 active:scale-90 transition-all ${
-                          selected ? 'bg-[var(--accent)] text-[var(--accent-fg)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                        }`}
-                        aria-label="أضف للمقارنة"
-                      >
-                        <CheckSquare className="w-4 h-4" />
-                      </button>
-                    </td>
-                    <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 min-w-0">
-                      <Link href={`/markets/funds/${f.slug}`} className="no-underline flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        {effLogo ? (
-                          <img
-                            src={effLogo}
-                            alt={displayName}
-                            width={44}
-                            height={44}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover bg-[var(--bg)] border border-[var(--border)] shrink-0"
-                          />
-                        ) : (
-                          <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-[13px] sm:text-[14px] grid place-items-center shrink-0">
-                            {(displayName || 'ص').slice(0, 1)}
-                          </span>
-                        )}
-                        <div className="flex flex-col min-w-0">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <strong className="text-[var(--ink)] text-[12.5px] sm:text-[13.5px] leading-snug truncate">{displayName}</strong>
-                            {f.isIslamic && (
-                              <span className="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[var(--good-soft)] text-[var(--good)]">
-                                شرعي
-                              </span>
-                            )}
-                          </div>
-                          <small className="text-[11px] sm:text-[12px] text-[var(--ink-muted)] truncate">{f.assetManagerName || f.assetManagerNameAr}</small>
-                        </div>
-                      </Link>
-                    </td>
-                    <td className="py-3 px-4 hidden sm:table-cell">
-                      <span className="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-[11.5px] font-bold bg-[var(--surface-subtle)]">
-                        {f.typeNameAr || 'عام'}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-start font-bold hidden lg:table-cell">
-                      <span className="num-ltr">{effPrice != null ? effPrice.toFixed(2) : '—'}</span>
-                    </td>
-                    <td className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-end sm:text-start font-extrabold whitespace-nowrap ${effReturn != null && effReturn < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
-                      <span className="num-ltr">{effReturn != null ? `${effReturn >= 0 ? '+' : ''}${effReturn.toFixed(2)}%` : '—'}</span>
-                    </td>
-                    <td
-                      className={`py-3 px-4 text-start font-bold whitespace-nowrap hidden md:table-cell ${
-                        f.dailyChange != null && f.dailyChange > 0
-                          ? 'text-[var(--good)]'
-                          : f.dailyChange != null && f.dailyChange < 0
-                          ? 'text-[var(--bad)]'
-                          : 'text-[var(--ink-muted)]'
-                      }`}
-                    >
-                      <span className="num-ltr">
-                        {f.dailyChange != null
-                          ? `${f.dailyChange > 0 ? '+' : ''}${f.dailyChange.toFixed(2)}%`
-                          : '—'}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-end hidden sm:table-cell">
-                      <Link href={`/markets/funds/${f.slug}`} className="inline-grid place-items-center w-8 h-8 rounded-lg text-[var(--ink-muted)] hover:text-[var(--accent)]">
-                        <ChevronLeft className="w-4 h-4" />
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </motion.tbody>
-          </table>
+          <MarketsFundsTable
+            funds={displayedFunds}
+            loading={loading}
+            isPending={isPending}
+            motionKey={`funds-${loading || isPending ? 'sk' : 'data'}-${fundShariahMode}-${selectedCategories.join(',')}-${selectedEntity ? `${selectedEntity.kind}:${selectedEntity.id}` : ''}-${fundSort.field}:${fundSort.dir}-${search.trim()}`}
+            fundSort={fundSort}
+            onSortChange={(field, defaultDir) => {
+              setFundSort((p) => ({
+                field,
+                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+              }));
+              setPage(1);
+            }}
+            compareIds={compareIds}
+            onToggleCompare={toggleCompare}
+            enrichedBySlug={enrichedBySlug}
+          />
         )}
 
         {tab === 'stocks' && (
-          <table className="w-full table-fixed border-collapse text-[12px] sm:text-[13.5px]">
-            <thead>
-              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
-                <SortableTh
-                  label="السهم"
-                  active={stockSort.field === 'name'}
-                  dir={stockSort.dir}
-                  onClick={() => {
-                    setStockSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="القطاع"
-                  active={stockSort.field === 'sector'}
-                  dir={stockSort.dir}
-                  className="hidden sm:table-cell sm:w-[200px] lg:w-[230px]"
-                  onClick={() => {
-                    setStockSort((p) => ({ field: 'sector', dir: p.field === 'sector' && p.dir === 'asc' ? 'desc' : 'asc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="السعر"
-                  active={stockSort.field === 'price'}
-                  dir={stockSort.dir}
-                  className="w-[72px] sm:w-[110px]"
-                  onClick={() => {
-                    setStockSort((p) => ({ field: 'price', dir: p.field === 'price' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="التغير %"
-                  active={stockSort.field === 'changePct'}
-                  dir={stockSort.dir}
-                  className="w-[72px] sm:w-[110px]"
-                  onClick={() => {
-                    setStockSort((p) => ({ field: 'changePct', dir: p.field === 'changePct' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <SortableTh
-                  label="القيمة العادلة"
-                  active={stockSort.field === 'fairValue'}
-                  dir={stockSort.dir}
-                  className="hidden lg:table-cell lg:w-[180px]"
-                  onClick={() => {
-                    setStockSort((p) => ({ field: 'fairValue', dir: p.field === 'fairValue' && p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  }}
-                />
-                <th className="w-[68px] sm:w-[88px] py-2.5 px-1.5 sm:py-3 sm:px-4"></th>
-              </tr>
-            </thead>
-            <motion.tbody
-              key={`stocks-${loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode) ? 'sk' : 'data'}-${shariahOnly}-${stockSort.field ?? 'def'}:${stockSort.dir}-${JSON.stringify(stockFilters)}-${search.trim()}`}
-              initial={{ opacity: 0, y: 14, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {(loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode)) && <StocksTableSkeletonRows rows={8} />}
-              {!loading && !isPending && !(Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode) && displayedStocks.map((s) => {
-                const val = computeStockValuation(s, swsMap[s.ticker.toUpperCase()]);
-                const price = val.price;
-                const fv = val.listFairValue.value;
-                const fvSource = val.listFairValue.source;
-                const isUndervalued = fv != null && price != null && fv > price;
-                const hasBoard = SHARIAH_BOARD_FROZEN_TICKERS.includes((s.ticker || '').toUpperCase());
-                const normShariah = (s.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
-                const compliant = hasBoard || normShariah === 'compliant';
-                const isFav = favs.includes(s.ticker);
-                return (
-                  <tr key={s.ticker} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 64px' }} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                    <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-start min-w-0">
-                      <Link href={`/markets/stocks/${s.ticker}`} className="no-underline flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <StockLogo
-                          ticker={s.ticker}
-                          hasLogo={tvLiveMap[s.ticker.toUpperCase()]?.hasLogo ?? true}
-                          size={40}
-                        />
-                        <div className="flex flex-col items-start min-w-0">
-                          <div className="flex items-center gap-1.5 min-w-0 max-w-full">
-                            <strong className="text-[var(--ink)] truncate">{s.nameAr || s.nameEn || s.ticker}</strong>
-                            {isOtcStock(s.ticker) && (
-                              <span
-                                title="خارج المقصورة (OTC) — التداول الإثنين والأربعاء فقط"
-                                className="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[var(--warn-soft)] text-[var(--warn)]"
-                              >
-                                خارج المقصورة
-                              </span>
-                            )}
-                            {compliant && (
-                              <span className="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[var(--good-soft)] text-[var(--good)]">
-                                {hasBoard ? 'لجنة شرعية' : 'شرعي'}
-                              </span>
-                            )}
-                          </div>
-                          <small className="num-ltr text-[11px] sm:text-[12px] text-[var(--ink-muted)]">{s.ticker}</small>
-                        </div>
-                      </Link>
-                    </td>
-                    <td className="py-3 px-4 text-start hidden sm:table-cell truncate">{s.sectorNameAr || 'عام'}</td>
-                    <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-extrabold whitespace-nowrap">
-                      <span className="num-ltr">{price != null ? price.toFixed(2) : '—'}</span>
-                    </td>
-                    <td
-                      className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-extrabold whitespace-nowrap ${
-                        s.changePct != null && s.changePct > 0
-                          ? 'text-[var(--good)]'
-                          : s.changePct != null && s.changePct < 0
-                          ? 'text-[var(--bad)]'
-                          : 'text-[var(--ink-muted)]'
-                      }`}
-                    >
-                      <span className="num-ltr">
-                        {s.changePct != null
-                          ? `${s.changePct > 0 ? '+' : ''}${s.changePct.toFixed(2)}%`
-                          : '—'}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-start hidden lg:table-cell">
-                      {fv != null ? (
-                        <div className="inline-flex items-center gap-1.5">
-                          <span className={`num-ltr font-extrabold ${isUndervalued ? 'text-[var(--good)]' : ''}`}>
-                            {fv.toFixed(2)}
-                          </span>
-                          {fvSource && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--surface-subtle)] text-[var(--ink-muted)]">
-                              {fvSource}
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="num-ltr">—</span>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-end">
-                      <div className="flex items-center justify-end gap-0.5 sm:gap-1">
-                        <button
-                          type="button"
-                          onClick={() => toggleFav(s.ticker)}
-                          className={`p-1 sm:p-1.5 rounded-lg cursor-pointer hover:scale-110 active:scale-90 transition-all ${
-                            isFav ? 'text-[var(--bad)]' : 'text-[var(--ink-muted)] hover:text-[var(--bad)]'
-                          }`}
-                          aria-label="المفضلة"
-                        >
-                          <AnimatedHeartIcon filled={isFav} className="w-4 h-4" />
-                        </button>
-                        <Link href={`/markets/stocks/${s.ticker}`} className="inline-grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[var(--ink-muted)]">
-                          <ChevronLeft className="w-4 h-4" />
-                        </Link>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </motion.tbody>
-          </table>
+          <MarketsStocksTable
+            stocks={displayedStocks}
+            isBusy={loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode)}
+            motionKey={`stocks-${loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode) ? 'sk' : 'data'}-${shariahOnly}-${stockSort.field ?? 'def'}:${stockSort.dir}-${JSON.stringify(stockFilters)}-${search.trim()}`}
+            stockSort={stockSort}
+            onSortChange={(field, defaultDir) => {
+              setStockSort((p) => ({
+                field,
+                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+              }));
+              setPage(1);
+            }}
+            swsMap={swsMap}
+            tvLiveMap={tvLiveMap}
+            favs={favs}
+            onToggleFav={toggleFav}
+          />
         )}
 
-        {tab === 'indices' && indicesView === 'treemap' && (
-          selectedTreemapIndex ? (
-            <MarketTreemap
-              loading={loadingIndexCode === selectedTreemapIndex.code}
-              items={indexDrilldownItems}
-              layoutKey={`idx-drill-${selectedTreemapIndex.code}-${indexDrilldownItems.length}-${search.trim()}`}
-              breadcrumbs={[
-                {
-                  label: 'كل المؤشرات',
-                  onClick: () => setSelectedTreemapIndex(null),
-                },
-                { label: selectedTreemapIndex.nameAr || selectedTreemapIndex.code },
-              ]}
-              title={`خريطة أسهم ${selectedTreemapIndex.nameAr || selectedTreemapIndex.code}`}
-              subtitle="حجم كل مربع يمثل وزن السهم في المؤشر، واللون يمثل نسبة التغير اليومي"
-              emptyMessage="لا توجد أسهم مطابقة داخل هذا المؤشر."
-              headerAction={
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const code = selectedTreemapIndex.code;
-                      void ensureAllStocksLoaded();
-                      void ensureIndexConstituents(code);
-                      setTab('stocks');
-                      setStockFilters({ ...EMPTY_STOCK_FILTERS, indexCode: code });
-                      setPage(1);
-                    }}
-                    className="px-3 py-1.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-90"
-                  >
-                    عرض في جدول الأسهم
-                  </button>
-                  <Link
-                    href={`/markets/indices/${encodeURIComponent(selectedTreemapIndex.code)}`}
-                    className="px-3 py-1.5 rounded-xl bg-[var(--bg)] text-[var(--ink)] border border-[var(--border)] text-[12px] font-bold no-underline hover:border-[var(--accent)]"
-                  >
-                    صفحة المؤشر
-                  </Link>
-                </div>
-              }
-            />
-          ) : (
-            <MarketTreemap
-              loading={loading}
-              items={indexTreemapItems}
-              layoutKey={`indices-map-${indexTreemapItems.length}-${search.trim()}`}
-              title="الخريطة الحرارية لمؤشرات البورصة المصرية"
-              subtitle="اضغط على أي مؤشر لعرض الخريطة الحرارية للأسهم المكونة له"
-              onSelectItem={(item) => {
-                if (!item.meta) return;
-                void ensureAllStocksLoaded();
-                void ensureIndexConstituents(item.meta.code);
-                setSelectedTreemapIndex(item.meta);
-              }}
-            />
-          )
+        {tab === 'indices' && (
+          <MarketsIndicesView
+            view={indicesView}
+            loading={loading}
+            isPending={isPending}
+            search={search}
+            selectedTreemapIndex={selectedTreemapIndex}
+            onSelectTreemapIndex={setSelectedTreemapIndex}
+            indexTreemapItems={indexTreemapItems}
+            indexDrilldownItems={indexDrilldownItems}
+            loadingIndexCode={loadingIndexCode}
+            onEnsureIndexData={(code) => {
+              void ensureAllStocksLoaded();
+              void ensureIndexConstituents(code);
+            }}
+            onOpenIndexInStocks={(code) => {
+              void ensureAllStocksLoaded();
+              void ensureIndexConstituents(code);
+              setTab('stocks');
+              setStockFilters({ ...EMPTY_STOCK_FILTERS, indexCode: code });
+              setPage(1);
+            }}
+            sortedIndices={sortedIndices}
+            indexSort={indexSort}
+            onIndexSortChange={(field, defaultDir) => {
+              setIndexSort((p) => ({
+                field,
+                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+              }));
+            }}
+          />
         )}
 
-        {tab === 'indices' && indicesView === 'table' && (
-          <table className="w-full table-fixed lg:table-auto border-collapse text-[12px] sm:text-[13.5px]">
-            <thead>
-              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
-                <SortableTh
-                  label="المؤشر"
-                  active={indexSort.field === 'name'}
-                  dir={indexSort.dir}
-                  onClick={() => setIndexSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }))}
-                />
-                <SortableTh
-                  label="الرمز"
-                  active={indexSort.field === 'code'}
-                  dir={indexSort.dir}
-                  className="w-[74px] sm:w-auto"
-                  onClick={() => setIndexSort((p) => ({ field: 'code', dir: p.field === 'code' && p.dir === 'asc' ? 'desc' : 'asc' }))}
-                />
-                <SortableTh
-                  label="القيمة"
-                  active={indexSort.field === 'value'}
-                  dir={indexSort.dir}
-                  className="hidden lg:table-cell"
-                  onClick={() => setIndexSort((p) => ({ field: 'value', dir: p.field === 'value' && p.dir === 'desc' ? 'asc' : 'desc' }))}
-                />
-                <SortableTh
-                  label="التغير %"
-                  active={indexSort.field === 'changePct'}
-                  dir={indexSort.dir}
-                  className="w-[68px] sm:w-auto"
-                  onClick={() => setIndexSort((p) => ({ field: 'changePct', dir: p.field === 'changePct' && p.dir === 'desc' ? 'asc' : 'desc' }))}
-                />
-                <SortableTh
-                  label="عدد الأسهم"
-                  active={indexSort.field === 'count'}
-                  dir={indexSort.dir}
-                  className="hidden lg:table-cell"
-                  onClick={() => setIndexSort((p) => ({ field: 'count', dir: p.field === 'count' && p.dir === 'desc' ? 'asc' : 'desc' }))}
-                />
-                <th className="w-[38px] sm:w-auto py-2.5 px-1 sm:py-3 sm:px-4"></th>
-              </tr>
-            </thead>
-            <motion.tbody
-              key={`indices-${loading || isPending ? 'sk' : 'data'}-${indexSort.field ?? 'def'}:${indexSort.dir}-${search.trim()}`}
-              initial={{ opacity: 0, y: 14, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {(loading || isPending) && <IndicesTableSkeletonRows rows={6} />}
-              {!loading && !isPending && sortedIndices.map((i) => (
-                <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
-                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-start font-bold truncate">{i.nameAr}</td>
-                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-extrabold text-[var(--accent)] truncate">
-                    <span className="num-ltr">{i.code}</span>
-                  </td>
-                  <td className="py-3 px-4 text-start hidden lg:table-cell">
-                    <span className="num-ltr">{i.lastValue != null ? i.lastValue.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}</span>
-                  </td>
-                  <td className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-bold whitespace-nowrap ${(i.changePct ?? 0) >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
-                    <span className="num-ltr">{i.changePct != null ? `${i.changePct >= 0 ? '+' : ''}${i.changePct.toFixed(2)}%` : '—'}</span>
-                  </td>
-                  <td className="py-3 px-4 text-start hidden lg:table-cell">
-                    <span className="num-ltr">{i.constituentsCount ?? i.constituentCount ?? i.stockCount ?? '—'}</span>
-                  </td>
-                  <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-end">
-                    <Link href={`/markets/indices/${encodeURIComponent(i.code)}`} className="inline-grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[var(--ink-muted)]">
-                      <ChevronLeft className="w-4 h-4" />
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </motion.tbody>
-          </table>
-        )}
-
-        {tab === 'sectors' && sectorsView === 'treemap' && (
-          selectedTreemapSector ? (
-            <MarketTreemap
-              loading={allStocks.length === 0}
-              items={sectorDrilldownItems}
-              layoutKey={`sec-drill-${selectedTreemapSector}-${sectorDrilldownItems.length}-${search.trim()}`}
-              breadcrumbs={[
-                {
-                  label: 'كل القطاعات',
-                  onClick: () => setSelectedTreemapSector(null),
-                },
-                { label: selectedTreemapSector },
-              ]}
-              title={`خريطة أسهم قطاع ${selectedTreemapSector}`}
-              subtitle="اضغط على أي سهم لفتح صفحته التحليلية الكاملة"
-              emptyMessage="لا توجد أسهم مطابقة داخل هذا القطاع."
-              headerAction={
-                <button
-                  type="button"
-                  onClick={() => {
-                    const secName = selectedTreemapSector;
-                    void ensureAllStocksLoaded();
-                    setTab('stocks');
-                    setStockFilters({ ...EMPTY_STOCK_FILTERS, sector: secName });
-                    setPage(1);
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-90"
-                >
-                  عرض في جدول الأسهم
-                </button>
-              }
-            />
-          ) : (
-            <MarketTreemap
-              loading={loading}
-              items={sectorTreemapItems}
-              layoutKey={`sectors-map-${sectorTreemapItems.length}-${search.trim()}`}
-              title="الخريطة الحرارية لقطاعات البورصة المصرية"
-              subtitle="اضغط على أي قطاع لفتح الخريطة الحرارية للأسهم المدرجة به"
-              onSelectItem={(item) => {
-                void ensureAllStocksLoaded();
-                setSelectedTreemapSector(item.label);
-              }}
-            />
-          )
-        )}
-
-        {tab === 'sectors' && sectorsView === 'table' && (
-          <table className="w-full table-fixed lg:table-auto border-collapse text-[12px] sm:text-[13.5px]">
-            <thead>
-              <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
-                <SortableTh
-                  label="القطاع"
-                  active={sectorSort.field === 'name'}
-                  dir={sectorSort.dir}
-                  onClick={() => setSectorSort((p) => ({ field: 'name', dir: p.field === 'name' && p.dir === 'asc' ? 'desc' : 'asc' }))}
-                />
-                <SortableTh
-                  label="عدد الأسهم"
-                  active={sectorSort.field === 'count'}
-                  dir={sectorSort.dir}
-                  className="w-[78px] sm:w-auto"
-                  onClick={() => setSectorSort((p) => ({ field: 'count', dir: p.field === 'count' && p.dir === 'desc' ? 'asc' : 'desc' }))}
-                />
-                <SortableTh
-                  label="نسبة التوافق"
-                  active={sectorSort.field === 'compliance'}
-                  dir={sectorSort.dir}
-                  className="w-[82px] sm:w-auto"
-                  onClick={() => setSectorSort((p) => ({ field: 'compliance', dir: p.field === 'compliance' && p.dir === 'desc' ? 'asc' : 'desc' }))}
-                />
-              </tr>
-            </thead>
-            <motion.tbody
-              key={`sectors-${loading || isPending ? 'sk' : 'data'}-${sectorSort.field}:${sectorSort.dir}-${search.trim()}`}
-              initial={{ opacity: 0, y: 14, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {(loading || isPending) && <SectorsTableSkeletonRows rows={8} />}
-              {!loading && !isPending && sortedSectors.map((sec) => {
-                const count = sec.stocksCount ?? sec.stockCount;
-                const compliance = sec.complianceRatePct ?? sec.shariahCompliancePct;
-                return (
-                  <tr
-                    key={sec.id}
-                    onClick={() => {
-                      void ensureAllStocksLoaded();
-                      setSelectedTreemapSector(sec.nameAr);
-                      setSectorsView('treemap');
-                    }}
-                    className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)] cursor-pointer transition-colors"
-                  >
-                    <td className="py-2.5 px-2.5 sm:py-3 sm:px-4 text-start font-bold truncate">{sec.nameAr}</td>
-                    <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-start">
-                      <span className="num-ltr">{count ?? '—'}</span>
-                    </td>
-                    <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-start">
-                      <span className="num-ltr">{compliance != null ? `${compliance}%` : '—'}</span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </motion.tbody>
-          </table>
+        {tab === 'sectors' && (
+          <MarketsSectorsView
+            view={sectorsView}
+            loading={loading}
+            isPending={isPending}
+            search={search}
+            selectedTreemapSector={selectedTreemapSector}
+            onSelectTreemapSector={setSelectedTreemapSector}
+            allStocksLoaded={allStocks.length > 0}
+            sectorTreemapItems={sectorTreemapItems}
+            sectorDrilldownItems={sectorDrilldownItems}
+            onEnsureAllStocks={() => {
+              void ensureAllStocksLoaded();
+            }}
+            onOpenSectorInStocks={(secName) => {
+              void ensureAllStocksLoaded();
+              setTab('stocks');
+              setStockFilters({ ...EMPTY_STOCK_FILTERS, sector: secName });
+              setPage(1);
+            }}
+            onSwitchToTreemap={(secName) => {
+              void ensureAllStocksLoaded();
+              setSelectedTreemapSector(secName);
+              setSectorsView('treemap');
+            }}
+            sortedSectors={sortedSectors}
+            sectorSort={sectorSort}
+            onSectorSortChange={(field, defaultDir) => {
+              setSectorSort((p) => ({
+                field,
+                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+              }));
+            }}
+          />
         )}
       </div>
 
@@ -2450,38 +1784,5 @@ export default function MarketsPage() {
       </AnimatePresence>
     </div>
     </MotionConfig>
-  );
-}
-
-function SortableTh({
-  label,
-  active,
-  dir,
-  onClick,
-  className = '',
-}: {
-  label: string;
-  active: boolean;
-  dir: SortDir;
-  onClick: () => void;
-  className?: string;
-}) {
-  return (
-    <th className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-start ${className}`}>
-      <button
-        type="button"
-        onClick={onClick}
-        className={`group inline-flex items-center gap-1 font-bold cursor-pointer bg-transparent border-0 p-0 text-inherit hover:text-[var(--ink)] ${
-          active ? 'text-[var(--accent)]' : ''
-        }`}
-      >
-        <span>{label}</span>
-        {active ? (
-          <SortDirectionArrow dir={dir} className="w-3.5 h-3.5" />
-        ) : (
-          <ArrowUpDown className="w-3 h-3 opacity-45 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-        )}
-      </button>
-    </th>
   );
 }

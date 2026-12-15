@@ -12,11 +12,9 @@ import {
   Layers,
   LogOut,
   PiggyBank,
-  Play,
   RefreshCw,
   Save,
   SlidersHorizontal,
-  Trash2,
   Upload,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -24,101 +22,23 @@ import { apiFetch, clearApiGetCache } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { SearchInput } from '@/components/MarketControls';
 import { TablePageSkeleton } from '@/components/PageSkeleton';
+import type {
+  ActivityLogItem,
+  FundSearchItem,
+  FundSyncRunItem,
+  LearnRow,
+  ScrapeJobEntry,
+  ScrapeJobLive,
+  ScrapeStatusResponse,
+  StockSearchItem,
+  SystemSettingItem,
+} from '@/components/admin/types';
+import { JobControlCard } from '@/components/admin/JobControlCard';
+import { AdminSettingsPanel } from '@/components/admin/AdminSettingsPanel';
+import { AdminLearnPanel } from '@/components/admin/AdminLearnPanel';
 
 type AdminTab = 'ops' | 'stocks' | 'funds' | 'settings' | 'learn';
 type ScraperProvider = 'TradingView' | 'Mubasher' | 'Starta' | 'Auto';
-
-interface StockSearchItem {
-  id: number;
-  ticker: string;
-  nameAr?: string;
-  nameEn?: string;
-  isActive?: boolean;
-  sectorId?: number | null;
-}
-
-interface FundSearchItem {
-  id: number;
-  nameAr: string;
-  nameEn?: string;
-  descriptionAr?: string;
-  isIslamic?: boolean;
-  isFeatured?: boolean;
-  managementFee?: number | null;
-}
-
-interface SystemSettingItem {
-  id?: number;
-  key: string;
-  value: string;
-  description?: string | null;
-  updatedAt?: string;
-}
-
-interface LearnRow {
-  id: number;
-  slug: string;
-  trackTitleAr: string;
-  titleAr: string;
-}
-
-interface ScrapeJobLive {
-  processedCount?: number;
-  totalStocks?: number;
-  succeededCount?: number;
-  failedCount?: number;
-  percentComplete?: number;
-  currentStockTicker?: string | null;
-  elapsedSeconds?: number;
-  estimatedSecondsRemaining?: number | null;
-}
-
-interface ScrapeJobEntry {
-  jobKey: string;
-  status: string;
-  live?: ScrapeJobLive | null;
-  finishedAt?: string | null;
-  errorReason?: string | null;
-}
-
-interface ScrapeStatusResponse {
-  status: string;
-  live?: ScrapeJobLive | null;
-  lastRun?: {
-    runAt?: string;
-    finishedAt?: string;
-    durationSeconds?: number;
-    totalStocks?: number;
-    succeededStocks?: number;
-    failedStocks?: number;
-    triggeredBy?: string;
-    hadErrors?: boolean;
-  } | null;
-  jobs?: Record<string, ScrapeJobEntry>;
-}
-
-interface FundSyncRunItem {
-  id: number;
-  runAt: string;
-  finishedAt?: string | null;
-  status: number;
-  totalFunds: number;
-  updatedFunds: number;
-  failedFunds: number;
-  skippedFunds: number;
-  errorSummary?: string | null;
-  triggeredBy?: string | null;
-  mode?: string | null;
-  durationSeconds?: number | null;
-}
-
-interface ActivityLogItem {
-  id: string;
-  time: string;
-  title: string;
-  detail: string;
-  tone: 'ok' | 'err' | 'info';
-}
 
 const SCRAPER_PROVIDERS: ReadonlyArray<{
   id: ScraperProvider;
@@ -1192,203 +1112,37 @@ export default function AdminPage() {
 
         {/* TAB 4: ECONOMIC CONSTANTS & SETTINGS */}
         {tab === 'settings' && (
-          <div className="flex flex-col gap-5">
-            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h1 className="text-xl font-extrabold mb-1">الثوابت الاقتصادية (المساعد الاقتصادي ومحسن المحفظة)</h1>
-              <p className="text-[13px] text-[var(--ink-muted)] mb-4">
-                التضخم يُستخدم تلقائياً في حاسبة الغلا والأهداف في المساعد الاقتصادي، والعائد الخالي من المخاطر في أداة تكوين المحفظة.
-              </p>
-              <form onSubmit={saveEconomicConstants} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-                <div>
-                  <label className="block text-[12px] font-bold mb-1">معدل التضخم السنوي (%)</label>
-                  <input required type="number" step="0.1" value={inflationRate} onChange={(e) => setInflationRate(e.target.value)} className="num-ltr w-full px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold" />
-                </div>
-                <div>
-                  <label className="block text-[12px] font-bold mb-1">العائد الصافي بعد الضريبة (%)</label>
-                  <input required type="number" step="0.1" value={rfNet} onChange={(e) => setRfNet(e.target.value)} className="num-ltr w-full px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold" />
-                </div>
-                <div>
-                  <label className="block text-[12px] font-bold mb-1">العائد الإجمالي قبل الضريبة (%)</label>
-                  <input required type="number" step="0.1" value={rfGross} onChange={(e) => setRfGross(e.target.value)} className="num-ltr w-full px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] font-bold" />
-                </div>
-                <button type="submit" disabled={busyOp === 'save-econ'} className="py-2.5 px-4 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">
-                  حفظ الثوابت
-                </button>
-              </form>
-            </div>
-
-            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="text-lg font-extrabold mb-4">كل إعدادات النظام (تعديل مباشر / إضافة / حذف)</h2>
-              <form onSubmit={saveNewSetting} className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-5">
-                <input required value={newSetting.key} onChange={(e) => setNewSetting({ ...newSetting, key: e.target.value })} placeholder="المفتاح (مثل: ASSISTANT_INFLATION_RATE)" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[13px]" />
-                <input required value={newSetting.value} onChange={(e) => setNewSetting({ ...newSetting, value: e.target.value })} placeholder="القيمة" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[13px]" />
-                <input value={newSetting.description} onChange={(e) => setNewSetting({ ...newSetting, description: e.target.value })} placeholder="وصف اختياري" className="px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[13px]" />
-                <button type="submit" className="py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">إضافة / حفظ</button>
-              </form>
-
-              <div className="flex flex-col gap-2">
-                {settings.map((s) => (
-                  <div key={s.key} className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center gap-2.5">
-                    <div className="min-w-[180px] flex-1">
-                      <strong className="num-ltr block text-[13px]">{s.key}</strong>
-                      {s.description && <small className="text-[11px] text-[var(--ink-muted)]">{s.description}</small>}
-                    </div>
-                    <input
-                      value={settingDrafts[s.key] ?? s.value}
-                      onChange={(e) => setSettingDrafts((prev) => ({ ...prev, [s.key]: e.target.value }))}
-                      className="num-ltr w-44 px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[13px] font-bold"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => void upsertSettingValue(s.key, settingDrafts[s.key] ?? s.value, s.description)}
-                      className="px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-[12px] font-bold cursor-pointer inline-flex items-center gap-1"
-                    >
-                      <Save className="w-3.5 h-3.5" />
-                      <span>حفظ</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void deleteSetting(s.key)}
-                      aria-label={`حذف ${s.key}`}
-                      className="p-1.5 rounded-lg text-[var(--bad)] hover:bg-[var(--bad-soft)] cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <AdminSettingsPanel
+            inflationRate={inflationRate}
+            setInflationRate={setInflationRate}
+            rfNet={rfNet}
+            setRfNet={setRfNet}
+            rfGross={rfGross}
+            setRfGross={setRfGross}
+            busyOp={busyOp}
+            onSaveEconomicConstants={saveEconomicConstants}
+            newSetting={newSetting}
+            setNewSetting={setNewSetting}
+            onSaveNewSetting={saveNewSetting}
+            settings={settings}
+            settingDrafts={settingDrafts}
+            setSettingDrafts={setSettingDrafts}
+            onUpsertSetting={(k, v, d) => void upsertSettingValue(k, v, d)}
+            onDeleteSetting={(k) => void deleteSetting(k)}
+          />
         )}
 
         {/* TAB 5: LEARN */}
         {tab === 'learn' && (
-          <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-            <h1 className="text-xl font-extrabold mb-4">إدارة دروس الأكاديمية</h1>
-            <form onSubmit={createLesson} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-              <input required value={newLesson.slug} onChange={(e) => setNewLesson({ ...newLesson, slug: e.target.value })} placeholder="slug (مثال: cash-flow-lesson)" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <input required value={newLesson.titleAr} onChange={(e) => setNewLesson({ ...newLesson, titleAr: e.target.value })} placeholder="عنوان الدرس" className="px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <input required value={newLesson.summaryAr} onChange={(e) => setNewLesson({ ...newLesson, summaryAr: e.target.value })} placeholder="ملخص الدرس" className="sm:col-span-2 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <textarea required rows={3} value={newLesson.contentMarkdown} onChange={(e) => setNewLesson({ ...newLesson, contentMarkdown: e.target.value })} placeholder="نقاط الدرس (سطر لكل نقطة)" className="sm:col-span-2 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-              <button type="submit" disabled={busyOp === 'create-lesson'} className="sm:col-span-2 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">
-                إضافة درس جديد
-              </button>
-            </form>
-            <div className="flex flex-col gap-2">
-              {learnRows.map((l) => (
-                <div key={l.id} className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex justify-between">
-                  <strong>{l.titleAr}</strong>
-                  <span className="num-ltr text-[12px] text-[var(--ink-muted)]">{l.slug}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <AdminLearnPanel
+            newLesson={newLesson}
+            setNewLesson={setNewLesson}
+            busyOp={busyOp}
+            onCreateLesson={createLesson}
+            learnRows={learnRows}
+          />
         )}
       </main>
-    </div>
-  );
-}
-
-function JobControlCard({
-  title,
-  jobKey,
-  enabled,
-  statusText,
-  isRunning,
-  live,
-  lastMeta,
-  errorReason,
-  busy,
-  onToggle,
-  onRun,
-}: {
-  title: string;
-  jobKey: string;
-  enabled: boolean;
-  statusText: string;
-  isRunning: boolean;
-  live?: ScrapeJobLive | null;
-  lastMeta: string;
-  errorReason?: string | null;
-  busy: boolean;
-  onToggle: () => void;
-  onRun: () => void;
-}) {
-  const pct =
-    live?.percentComplete != null
-      ? Math.min(100, Math.round(live.percentComplete))
-      : live?.totalStocks && live.totalStocks > 0 && live.processedCount != null
-        ? Math.min(100, Math.round((live.processedCount / live.totalStocks) * 100))
-        : null;
-
-  return (
-    <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 flex flex-col justify-between gap-3">
-      <div>
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <div>
-            <h2 className="text-[14.5px] font-extrabold m-0">{title}</h2>
-            <span className="num-ltr text-[11px] text-[var(--ink-muted)]">{jobKey}</span>
-          </div>
-          <button
-            type="button"
-            onClick={onToggle}
-            disabled={busy}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
-              enabled
-                ? 'bg-[var(--good-soft)] text-[var(--good)]'
-                : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]'
-            }`}
-          >
-            {enabled ? 'مفعّل' : 'متوقف'}
-          </button>
-        </div>
-
-        <p className="text-[12px] text-[var(--ink-secondary)] m-0 mb-1.5">
-          <strong>الحالة:</strong> {statusText}
-        </p>
-        <p className="text-[11.5px] text-[var(--ink-muted)] m-0">{lastMeta}</p>
-
-        {errorReason && (
-          <div className="mt-2 p-2 rounded-xl bg-[var(--bad-soft)] text-[var(--bad)] text-[11.5px] flex items-start gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-            <span className="break-words">{errorReason}</span>
-          </div>
-        )}
-
-        {isRunning && (
-          <div className="mt-3">
-            <div className="flex justify-between items-center text-[11px] font-bold mb-1 gap-2">
-              <span className="truncate">
-                {live?.currentStockTicker
-                  ? `جاري: ${live.currentStockTicker} (${live.processedCount ?? 0}/${live.totalStocks ?? '?'})`
-                  : 'جاري بدء السحب وجلب الأسعار...'}
-              </span>
-              <span className="num-ltr shrink-0">
-                {pct != null ? `${pct}%` : '…'}
-                {live?.estimatedSecondsRemaining != null && live.estimatedSecondsRemaining > 0
-                  ? ` · ~${Math.ceil(live.estimatedSecondsRemaining)}ث`
-                  : ''}
-              </span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-              <div
-                className={`h-full bg-[var(--accent)] transition-all duration-300 ${pct == null ? 'animate-pulse w-1/3' : ''}`}
-                style={pct != null ? { width: `${Math.max(4, pct)}%` } : undefined}
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <button
-        type="button"
-        disabled={busy || isRunning}
-        onClick={onRun}
-        className="w-full py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] text-[12.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-      >
-        <Play className="w-3.5 h-3.5" />
-        <span>{isRunning ? 'يعمل الآن...' : 'تشغيل الآن'}</span>
-      </button>
     </div>
   );
 }
