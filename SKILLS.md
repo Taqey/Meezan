@@ -16,28 +16,25 @@ Before reading or grepping raw source files to understand architecture, symbols,
 ### Phase 1 — Entry & Planning
 1. **`using-superpowers`** — Entry point; identifies which skills apply to the request.
 2. **`brainstorming`** — Required before any new feature, component, or behavior change; align on design and get plan approval before coding.
-3. **`grilling`** / **`grill-me`** *(when design decisions are ambiguous)* — Stress-test assumptions via focused questions.
-4. **`writing-plans`** — Convert the approved design into an ordered, verifiable step list.
+3. **`writing-plans`** — Convert the approved design into an ordered, verifiable step list.
 
-### Phase 2 — Architecture & Research *(When Designing Modules, APIs, or Schemas)*
+### Phase 2 — Architecture & Diagrams *(When Designing Modules, APIs, or Schemas)*
 1. **`codebase-design`** — Deep modules, clean interfaces, and testability seams.
-2. **`domain-modeling`** — Sharpen domain terminology, `GLOSSARY.md`, or ADRs.
-3. **`research`** — Investigate external docs or primary sources into a concise repo note when needed.
+2. **`archify`** *(when visualizing systems, flows, schemas, or one-page explainers)* — Build code-backed interactive architecture, sequence, data-flow, or ERD diagrams.
 
 ### Phase 3 — Implementation *(Select by Task Branch)*
 - **Core Logic / Financial Engines / Matchers:**
-  - `test-driven-development` (or `tdd`) — Write failing tests first (red → green → refactor).
+  - `test-driven-development` — Write failing tests first (red → green → refactor).
 - **UI / Pages / Components (Strict Order):**
   1. `impeccable` — Layout, UX copy, loading skeletons, accessibility, polish.
   2. `design-taste-frontend` (`taste-skill`) or `frontend-design` — Anti-slop visual system, responsive grid, zero horizontal overflow.
-  3. `motionsites-web-builder` *(when building cinematic hero/landing sections)*.
   - Also obey [`.agents/rules/responsive-ux-skeletons.md`](.agents/rules/responsive-ux-skeletons.md).
 - **Bugs / Performance Lag / Unexpected Behavior:**
-  - `systematic-debugging` (or `diagnosing-bugs`) — Reproduce and isolate root cause before writing any fix.
+  - `systematic-debugging` — Reproduce and isolate root cause before writing any fix.
 - **Parallel Independent Tasks:**
-  - `dispatching-parallel-agents` or `subagent-driven-development`.
-- **Creating or Editing Agent Docs / Skills:**
-  - `writing-for-agents` (for `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, rules) or `writing-skills` (for `SKILL.md` files).
+  - `dispatching-parallel-agents` — Fan out independent tasks cleanly.
+- **Creating or Editing Agent Docs:**
+  - `writing-for-agents` — Authoring/pruning `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, and rules.
 
 ### Phase 4 — UI Evaluation & Anti-Slop Gate *(Mandatory for All UI Changes)*
 Run after building and starting the UI, before claiming completion:
@@ -55,7 +52,7 @@ Run after building and starting the UI, before claiming completion:
 
 ### Phase 6 — Graph Sync & Delivery *(Mandatory After Any Code Change)*
 1. **`graphify update .`** — Refresh `graphify-out/` (AST-only, zero API cost).
-2. **`finishing-a-development-branch`** / **`pr`** — Commit cleanly, merge to `main`, push `origin/main` and `frontend/next-web` when delivering.
+2. **`finishing-a-development-branch`** / **`archify-pr`** *(optional visual PR walkthroughs for material diffs)* — Commit cleanly, merge to `main`, push `origin/main` and `frontend/next-web` when delivering.
 
 ---
 
@@ -66,8 +63,9 @@ Run after building and starting the UI, before claiming completion:
 | **New Feature (Full-Stack)** | `graphify` → `using-superpowers` → `brainstorming` → `writing-plans` → `test-driven-development` → (`impeccable` + `design-taste-frontend` if UI) → `verification-before-completion` → `code-review` → `graphify update .` |
 | **UI / Page / Component Change** | `graphify` → `using-superpowers` → (`brainstorming` if new) → `impeccable` → `design-taste-frontend` → `impeccable` (`critique` + `audit`) → `design-taste-frontend` (browser gate `1440/768/390/320`) → `verification-before-completion` → `graphify update .` |
 | **Bugfix / Lag / Failing Scrape** | `graphify` → `using-superpowers` → `systematic-debugging` → (`test-driven-development` regression test) → `verification-before-completion` → `graphify update .` |
-| **Architecture / Refactor** | `graphify` → `using-superpowers` → `codebase-design` → `writing-plans` → `verification-before-completion` → `code-review` → `graphify update .` |
-| **Agent Docs / Rules / Skills** | `using-superpowers` → `writing-for-agents` (or `writing-skills`) → `verification-before-completion` → `graphify update .` |
+| **Architecture / Refactor** | `graphify` → `using-superpowers` → `codebase-design` → (`archify` if diagramming) → `writing-plans` → `verification-before-completion` → `code-review` → `graphify update .` |
+| **Diagrams / Visual Explainers** | `graphify` → `using-superpowers` → `archify` (or `archify-pr` for diffs/PRs) |
+| **Agent Docs / Rules** | `using-superpowers` → `writing-for-agents` → `verification-before-completion` → `graphify update .` |
 
 ---
 
@@ -78,19 +76,16 @@ Run after building and starting the UI, before claiming completion:
 | `graphify` | `C:\Users\Taqey\.gemini\config\skills\graphify\SKILL.md` |
 | `impeccable` | `.agent/skills/impeccable/SKILL.md` |
 | `design-taste-frontend` | `.agents/skills/taste-skill/SKILL.md` |
+| `frontend-design` | `.agents/skills/frontend-design/SKILL.md` |
+| `archify` / `archify-pr` | `.agents/skills/archify/SKILL.md`, `.agents/skills/archify-pr/SKILL.md` |
 | `using-superpowers` | `.agents/skills/using-superpowers/SKILL.md` |
 | `brainstorming` | `.agents/skills/brainstorming/SKILL.md` |
-| `grilling` / `grill-me` | `.agents/skills/grilling/SKILL.md`, `.agents/skills/grill-me/SKILL.md` |
 | `writing-plans` | `.agents/skills/writing-plans/SKILL.md` |
 | `codebase-design` | `.agents/skills/codebase-design/SKILL.md` |
-| `domain-modeling` | `.agents/skills/domain-modeling/SKILL.md` |
-| `research` | `.agents/skills/research/SKILL.md` |
-| `test-driven-development` / `tdd` | `.agents/skills/test-driven-development/SKILL.md`, `.agents/skills/tdd/SKILL.md` |
-| `systematic-debugging` / `diagnosing-bugs` | `.agents/skills/systematic-debugging/SKILL.md`, `.agents/skills/diagnosing-bugs/SKILL.md` |
-| `frontend-design` | `.agents/skills/frontend-design/SKILL.md` |
-| `motionsites-web-builder` | `.agents/skills/motionsites-web-builder/SKILL.md` |
+| `test-driven-development` | `.agents/skills/test-driven-development/SKILL.md` |
+| `systematic-debugging` | `.agents/skills/systematic-debugging/SKILL.md` |
 | `dispatching-parallel-agents` | `.agents/skills/dispatching-parallel-agents/SKILL.md` |
-| `writing-for-agents` / `writing-skills` | `.agents/skills/writing-for-agents/SKILL.md`, `.agents/skills/writing-skills/SKILL.md` |
+| `writing-for-agents` | `.agents/skills/writing-for-agents/SKILL.md` |
 | `verification-before-completion` | `.agents/skills/verification-before-completion/SKILL.md` |
 | `requesting-code-review` / `code-review` | `.agents/skills/requesting-code-review/SKILL.md`, `.agents/skills/code-review/SKILL.md` |
-| `finishing-a-development-branch` / `pr` | `.agents/skills/finishing-a-development-branch/SKILL.md`, `.agents/skills/pr/SKILL.md` |
+| `finishing-a-development-branch` | `.agents/skills/finishing-a-development-branch/SKILL.md` |
