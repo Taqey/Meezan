@@ -1,6 +1,7 @@
 import type { BucketKey } from '@/lib/finance-engine';
 
-export type DashTab = 'plan' | 'holdings' | 'financing' | 'realestate' | 'inflation' | 'goal';
+export type DashTab = 'plan' | 'expenses' | 'holdings' | 'calculators';
+export type CalculatorSubTab = 'financing' | 'realestate' | 'inflation' | 'goal';
 
 export interface FundSummary {
   id: number;
