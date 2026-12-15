@@ -5,15 +5,23 @@ import {
   apiFetch,
   getStoredSession,
   saveStoredSession,
+  type AuthSession,
   type AuthUser,
 } from '@/lib/api';
+
+export type LoginResult =
+  | { requiresTwoFactor: false; user: AuthUser }
+  | { requiresTwoFactor: true; challengeToken: string; hasPhone: boolean; hasEmail: boolean };
 
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
   isAdmin: boolean;
-  login: (email: string, password: string) => Promise<AuthUser>;
-  register: (email: string, password: string, fullName: string) => Promise<AuthUser>;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  completeTwoFactorLogin: (challengeToken: string, code: string, method?: 'totp' | 'email' | 'phone') => Promise<AuthUser>;
+  register: (email: string, password: string, fullName: string, phoneNumber?: string) => Promise<AuthUser>;
+  setSession: (session: AuthSession) => AuthUser;
+  refreshUser: () => Promise<AuthUser | null>;
   logout: () => Promise<void>;
 }
 
@@ -31,44 +39,93 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(false);
   }, []);
 
-  const login = useCallback(async (email: string, password: string): Promise<AuthUser> => {
-    const data = await apiFetch<{
-      accessToken: string;
-      refreshToken: string;
-      user: AuthUser;
-    }>('/api/auth/login', {
+  const applySession = useCallback((session: AuthSession): AuthUser => {
+    saveStoredSession(session);
+    setUser(session.user);
+    return session.user;
+  }, []);
+
+  const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
+    const data = await apiFetch<
+      | { requiresTwoFactor: true; challengeToken: string; hasPhone?: boolean; hasEmail?: boolean }
+      | { requiresTwoFactor?: false; accessToken: string; refreshToken: string; user: AuthUser }
+    >('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
-    saveStoredSession({
-      accessToken: data.accessToken,
-      refreshToken: data.refreshToken,
-      user: data.user,
+
+    if ('requiresTwoFactor' in data && data.requiresTwoFactor) {
+      return {
+        requiresTwoFactor: true,
+        challengeToken: data.challengeToken,
+        hasPhone: Boolean(data.hasPhone),
+        hasEmail: data.hasEmail !== false,
+      };
+    }
+
+    const sessionData = data as { accessToken: string; refreshToken: string; user: AuthUser };
+    const u = applySession({
+      accessToken: sessionData.accessToken,
+      refreshToken: sessionData.refreshToken,
+      user: sessionData.user,
     });
-    setUser(data.user);
-    return data.user;
-  }, []);
+    return { requiresTwoFactor: false, user: u };
+  }, [applySession]);
+
+  const completeTwoFactorLogin = useCallback(
+    async (challengeToken: string, code: string, method: 'totp' | 'email' | 'phone' = 'totp'): Promise<AuthUser> => {
+      const data = await apiFetch<{
+        accessToken: string;
+        refreshToken: string;
+        user: AuthUser;
+      }>('/api/auth/2fa/verify-login', {
+        method: 'POST',
+        body: JSON.stringify({ challengeToken, code, method }),
+      });
+      return applySession({
+        accessToken: data.accessToken,
+        refreshToken: data.refreshToken,
+        user: data.user,
+      });
+    },
+    [applySession]
+  );
 
   const register = useCallback(
-    async (email: string, password: string, fullName: string): Promise<AuthUser> => {
+    async (email: string, password: string, fullName: string, phoneNumber?: string): Promise<AuthUser> => {
       const data = await apiFetch<{
         accessToken: string;
         refreshToken: string;
         user: AuthUser;
       }>('/api/auth/register', {
         method: 'POST',
-        body: JSON.stringify({ email, password, fullName }),
+        body: JSON.stringify({
+          email,
+          password,
+          fullName,
+          phoneNumber: phoneNumber?.trim() || null,
+        }),
       });
-      saveStoredSession({
+      return applySession({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
         user: data.user,
       });
-      setUser(data.user);
-      return data.user;
     },
-    []
+    [applySession]
   );
+
+  const refreshUser = useCallback(async (): Promise<AuthUser | null> => {
+    const stored = getStoredSession();
+    if (!stored) return null;
+    try {
+      const me = await apiFetch<AuthUser>('/api/auth/me', { auth: true });
+      applySession({ ...stored, user: me });
+      return me;
+    } catch {
+      return stored.user;
+    }
+  }, [applySession]);
 
   const logout = useCallback(async () => {
     const stored = getStoredSession();
@@ -90,7 +147,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isAdmin = Boolean(user?.roles?.includes('Admin'));
 
   return (
-    <AuthContext.Provider value={{ user, loading, isAdmin, login, register, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        isAdmin,
+        login,
+        completeTwoFactorLogin,
+        register,
+        setSession: applySession,
+        refreshUser,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

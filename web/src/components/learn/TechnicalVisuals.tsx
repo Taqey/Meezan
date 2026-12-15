@@ -49,17 +49,17 @@ export function CandleAnatomyDiagram() {
     <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="p-5 rounded-2xl bg-[#0b1320] text-white">
         <strong className="block text-[14px] mb-2 text-[#10b981]">شمعة صاعدة (المشترون سيطروا)</strong>
-        <svg viewBox="0 0 280 155" className="w-full h-40">
-          <line x1="95" y1="18" x2="95" y2="138" stroke="#10b981" strokeWidth="2.5" />
-          <rect x="75" y="45" width="40" height="65" rx="3" fill="#10b981" />
-          <line x1="95" y1="18" x2="150" y2="18" stroke="#64748b" strokeDasharray="3 2" />
-          <text x="156" y="21" fill="#e2e8f0" fontSize="10">أعلى سعر (High)</text>
-          <line x1="115" y1="45" x2="150" y2="45" stroke="#10b981" strokeDasharray="3 2" />
-          <text x="156" y="48" fill="#10b981" fontSize="10" fontWeight="bold">سعر الإغلاق (Close)</text>
-          <line x1="115" y1="110" x2="150" y2="110" stroke="#94a3b8" strokeDasharray="3 2" />
-          <text x="156" y="113" fill="#cbd5e1" fontSize="10">سعر الافتتاح (Open)</text>
-          <line x1="95" y1="138" x2="150" y2="138" stroke="#64748b" strokeDasharray="3 2" />
-          <text x="156" y="141" fill="#e2e8f0" fontSize="10">أدنى سعر (Low)</text>
+        <svg viewBox="0 0 300 155" style={{ direction: 'ltr' }} className="w-full h-40">
+          <line x1="70" y1="18" x2="70" y2="138" stroke="#10b981" strokeWidth="2.5" />
+          <rect x="50" y="45" width="40" height="65" rx="3" fill="#10b981" />
+          <line x1="70" y1="18" x2="128" y2="18" stroke="#64748b" strokeDasharray="3 2" />
+          <text x="134" y="21" textAnchor="start" fill="#e2e8f0" fontSize="10.5">أعلى سعر (High)</text>
+          <line x1="90" y1="45" x2="128" y2="45" stroke="#10b981" strokeDasharray="3 2" />
+          <text x="134" y="48" textAnchor="start" fill="#10b981" fontSize="10.5" fontWeight="bold">سعر الإغلاق (Close)</text>
+          <line x1="90" y1="110" x2="128" y2="110" stroke="#94a3b8" strokeDasharray="3 2" />
+          <text x="134" y="113" textAnchor="start" fill="#cbd5e1" fontSize="10.5">سعر الافتتاح (Open)</text>
+          <line x1="70" y1="138" x2="128" y2="138" stroke="#64748b" strokeDasharray="3 2" />
+          <text x="134" y="141" textAnchor="start" fill="#e2e8f0" fontSize="10.5">أدنى سعر (Low)</text>
         </svg>
         <p className="text-[12px] text-[#cbd5e1] m-0">
           أغلق السعر أعلى من سعر الافتتاح: الذيل السفلي الطويل يكشف إن المشترين دفعوا السعر لأعلى بقوة.
@@ -68,17 +68,17 @@ export function CandleAnatomyDiagram() {
 
       <div className="p-5 rounded-2xl bg-[#0b1320] text-white">
         <strong className="block text-[14px] mb-2 text-[#f87171]">شمعة هابطة (البائعون سيطروا)</strong>
-        <svg viewBox="0 0 280 155" className="w-full h-40">
-          <line x1="95" y1="18" x2="95" y2="138" stroke="#f87171" strokeWidth="2.5" />
-          <rect x="75" y="45" width="40" height="65" rx="3" fill="#f87171" />
-          <line x1="95" y1="18" x2="150" y2="18" stroke="#64748b" strokeDasharray="3 2" />
-          <text x="156" y="21" fill="#e2e8f0" fontSize="10">أعلى سعر (High)</text>
-          <line x1="115" y1="45" x2="150" y2="45" stroke="#94a3b8" strokeDasharray="3 2" />
-          <text x="156" y="48" fill="#cbd5e1" fontSize="10">سعر الافتتاح (Open)</text>
-          <line x1="115" y1="110" x2="150" y2="110" stroke="#f87171" strokeDasharray="3 2" />
-          <text x="156" y="113" fill="#f87171" fontSize="10" fontWeight="bold">سعر الإغلاق (Close)</text>
-          <line x1="95" y1="138" x2="150" y2="138" stroke="#64748b" strokeDasharray="3 2" />
-          <text x="156" y="141" fill="#e2e8f0" fontSize="10">أدنى سعر (Low)</text>
+        <svg viewBox="0 0 300 155" style={{ direction: 'ltr' }} className="w-full h-40">
+          <line x1="70" y1="18" x2="70" y2="138" stroke="#f87171" strokeWidth="2.5" />
+          <rect x="50" y="45" width="40" height="65" rx="3" fill="#f87171" />
+          <line x1="70" y1="18" x2="128" y2="18" stroke="#64748b" strokeDasharray="3 2" />
+          <text x="134" y="21" textAnchor="start" fill="#e2e8f0" fontSize="10.5">أعلى سعر (High)</text>
+          <line x1="90" y1="45" x2="128" y2="45" stroke="#94a3b8" strokeDasharray="3 2" />
+          <text x="134" y="48" textAnchor="start" fill="#cbd5e1" fontSize="10.5">سعر الافتتاح (Open)</text>
+          <line x1="90" y1="110" x2="128" y2="110" stroke="#f87171" strokeDasharray="3 2" />
+          <text x="134" y="113" textAnchor="start" fill="#f87171" fontSize="10.5" fontWeight="bold">سعر الإغلاق (Close)</text>
+          <line x1="70" y1="138" x2="128" y2="138" stroke="#64748b" strokeDasharray="3 2" />
+          <text x="134" y="141" textAnchor="start" fill="#e2e8f0" fontSize="10.5">أدنى سعر (Low)</text>
         </svg>
         <p className="text-[12px] text-[#cbd5e1] m-0">
           أغلق السعر أقل من الافتتاح: الذيل العلوي الطويل يكشف رفض الأسعار المرتفعة وضغط بيعي.
@@ -179,7 +179,7 @@ export function SupportResistanceDiagram() {
           {breakout ? 'إعادة الوضع الأساسي' : 'اختبر اختراق المقاومة (تبادل الأدوار)'}
         </button>
       </div>
-      <svg viewBox="0 0 400 150" className="w-full h-44">
+      <svg viewBox="0 0 400 150" style={{ direction: 'ltr' }} className="w-full h-44">
         {/* Resistance Zone */}
         <rect x="20" y="42" width="360" height="10" fill={breakout ? 'rgba(16,185,129,0.22)' : 'rgba(248,113,113,0.22)'} />
         <line x1="20" y1="47" x2="380" y2="47" stroke={breakout ? '#10b981' : '#f87171'} strokeDasharray="5 4" strokeWidth="1.5" />
@@ -262,7 +262,7 @@ export function MovingAveragesDiagram() {
         <p className="text-[12px] text-[#94a3b8] m-0 mb-3">
           رقم المتوسط = عدد جلسات التداول السابقة الداخلة في الحساب (مثلاً 55 = متوسط آخر ~55 جلسة تداول ≈ شهرين ونصف).
         </p>
-        <svg viewBox="0 0 420 140" className="w-full h-40">
+        <svg viewBox="0 0 420 140" style={{ direction: 'ltr' }} className="w-full h-40">
           {/* Price */}
           <path d="M 15 118 L 55 104 L 85 112 L 130 82 L 165 92 L 215 58 L 250 70 L 305 34 L 345 46 L 402 18" fill="none" stroke="#e2e8f0" strokeWidth="1.5" opacity="0.65" />
           {/* EMA 9 (fast) */}
@@ -285,7 +285,7 @@ export function MovingAveragesDiagram() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-4 rounded-2xl bg-[#0b1320] text-white">
           <strong className="block text-[13.5px] mb-2">التقاطع الذهبي vs تقاطع الموت (SMA 50 / 200)</strong>
-          <svg viewBox="0 0 280 130" className="w-full h-36">
+          <svg viewBox="0 0 280 130" style={{ direction: 'ltr' }} className="w-full h-36">
             <path d="M 15 88 Q 100 84 150 72 T 265 62" fill="none" stroke="#d4a14a" strokeWidth="2.2" strokeDasharray="5 3" />
             <path d="M 15 106 Q 75 96 112 74 T 195 26 Q 230 34 265 82" fill="none" stroke="#10b981" strokeWidth="2.5" />
             <circle cx="112" cy="76" r="5" fill="#10b981" />
@@ -300,7 +300,7 @@ export function MovingAveragesDiagram() {
 
         <div className="p-4 rounded-2xl bg-[#0b1320] text-white">
           <strong className="block text-[13.5px] mb-2">الارتداد على EMA 20/55 وخط المؤسسات VWAP</strong>
-          <svg viewBox="0 0 280 130" className="w-full h-36">
+          <svg viewBox="0 0 280 130" style={{ direction: 'ltr' }} className="w-full h-36">
             <path d="M 15 96 L 265 44" fill="none" stroke="#8b5cf6" strokeWidth="2" strokeDasharray="4 3" />
             <path d="M 15 92 Q 95 76 155 56 T 265 24" fill="none" stroke="#10b981" strokeWidth="2.2" />
             <path d="M 20 90 L 55 72 L 82 78 L 122 52 L 152 57 L 195 34 L 222 39 L 260 16" fill="none" stroke="#38bdf8" strokeWidth="2.4" />
@@ -324,7 +324,7 @@ export function IndicatorsGallery() {
       desc: 'فوق 70 تشبع شرائي، تحت 30 تشبع بيعي، والانحراف (Divergence) يكشف ضعف الاتجاه.',
       color: '#10b981',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           <line x1="10" y1="18" x2="210" y2="18" stroke="#f87171" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="10" y1="54" x2="210" y2="54" stroke="#10b981" strokeWidth="1" strokeDasharray="3 3" />
           <text x="14" y="15" fill="#f87171" fontSize="8">70</text>
@@ -340,7 +340,7 @@ export function IndicatorsGallery() {
       desc: 'تقاطع خط الماكد مع خط الإشارة + أعمدة الهيستوجرام لقياس الزخم.',
       color: '#d4a14a',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           <line x1="10" y1="40" x2="210" y2="40" stroke="#475569" strokeWidth="1" />
           {[28, 42, 56, 70, 84, 98, 112, 126, 140, 154, 168, 182].map((x, idx) => {
             const h = idx < 4 ? -(10 + idx * 3) : 6 + (idx - 4) * 3.2;
@@ -366,7 +366,7 @@ export function IndicatorsGallery() {
       desc: 'تقاطع %K و %D عند مناطق 20 و 80 لتحديد نقاط الدخول القصيرة.',
       color: '#38bdf8',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           <line x1="10" y1="16" x2="210" y2="16" stroke="#f87171" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="10" y1="56" x2="210" y2="56" stroke="#10b981" strokeWidth="1" strokeDasharray="3 3" />
           <path d="M 20 58 Q 60 62 95 22 T 165 54 T 205 18" fill="none" stroke="#38bdf8" strokeWidth="2" />
@@ -379,7 +379,7 @@ export function IndicatorsGallery() {
       desc: 'تأكيد الاختراق الحقيقي بحجم تداول مرتفع وكشف التجميع الصامت.',
       color: '#8b5cf6',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           {[18, 32, 46, 60, 74, 88, 102, 116, 130, 144, 158, 172, 186].map((x, idx) => {
             const h = idx === 8 || idx === 9 ? 34 : 10 + (idx % 4) * 4;
             return <rect key={x} x={x} y={64 - h} width="8" height={h} fill={idx >= 8 ? '#10b981' : '#64748b'} opacity="0.75" />;
@@ -393,7 +393,7 @@ export function IndicatorsGallery() {
       desc: 'ضيق النطاق (Squeeze) يسبق غالباً حركة سعرية قوية.',
       color: '#10b981',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           <path d="M 15 14 Q 80 28 125 28 T 205 10" fill="none" stroke="#f87171" strokeWidth="1.5" />
           <path d="M 15 58 Q 80 44 125 44 T 205 62" fill="none" stroke="#10b981" strokeWidth="1.5" />
           <path d="M 15 36 L 65 34 L 115 37 L 155 32 L 205 14" fill="none" stroke="#38bdf8" strokeWidth="2.2" />
@@ -406,7 +406,7 @@ export function IndicatorsGallery() {
       desc: 'ATR لتحديد وقف الخسارة بذكاء، وفيبوناتشي لمستويات التصحيح 38.2% و 61.8%.',
       color: '#38bdf8',
       svg: (
-        <svg viewBox="0 0 220 72" className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
+        <svg viewBox="0 0 220 72" style={{ direction: 'ltr' }} className="w-full h-20 rounded-xl bg-[#070d16] mb-2.5">
           <line x1="15" y1="26" x2="205" y2="26" stroke="#10b981" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="15" y1="46" x2="205" y2="46" stroke="#d4a14a" strokeWidth="1" strokeDasharray="3 3" />
           <text x="170" y="23" fill="#10b981" fontSize="8">38.2%</text>
@@ -435,7 +435,7 @@ export function RsiDiagram() {
     <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="p-4 rounded-2xl bg-[#0b1320] text-white">
         <strong className="block text-[13.5px] mb-2 text-[#10b981]">1. مناطق التشبع البيعي (30) والشرائي (70)</strong>
-        <svg viewBox="0 0 280 120" className="w-full h-36">
+        <svg viewBox="0 0 280 120" style={{ direction: 'ltr' }} className="w-full h-36">
           <rect x="10" y="14" width="260" height="22" fill="rgba(248,113,113,0.12)" />
           <rect x="10" y="84" width="260" height="22" fill="rgba(16,185,129,0.12)" />
           <line x1="10" y1="36" x2="270" y2="36" stroke="#f87171" strokeDasharray="4 3" />
@@ -450,7 +450,7 @@ export function RsiDiagram() {
       </div>
       <div className="p-4 rounded-2xl bg-[#0b1320] text-white">
         <strong className="block text-[13.5px] mb-2 text-[#d4a14a]">2. الانحراف الإيجابي (Bullish Divergence)</strong>
-        <svg viewBox="0 0 280 120" className="w-full h-36">
+        <svg viewBox="0 0 280 120" style={{ direction: 'ltr' }} className="w-full h-36">
           {/* Price making lower low */}
           <path d="M 25 22 L 85 48 L 130 30 L 185 60 L 255 24" fill="none" stroke="#e2e8f0" strokeWidth="2" />
           <line x1="85" y1="48" x2="185" y2="60" stroke="#f87171" strokeDasharray="3 2" />
@@ -470,7 +470,7 @@ export function MacdDiagram() {
   return (
     <div className="mt-5 p-5 rounded-2xl bg-[#0b1320] text-white">
       <strong className="block text-[14px] mb-2 text-[#d4a14a]">مؤشر الماكد (MACD): تقاطع الإشارة + خط الصفر + الهيستوجرام</strong>
-      <svg viewBox="0 0 400 130" className="w-full h-36">
+      <svg viewBox="0 0 400 130" style={{ direction: 'ltr' }} className="w-full h-36">
         <line x1="15" y1="70" x2="385" y2="70" stroke="#475569" strokeWidth="1.2" />
         <text x="355" y="66" fill="#94a3b8" fontSize="9">Zero</text>
         {[35, 55, 75, 95, 115, 135, 155, 175, 195, 215, 235, 255, 275, 295, 315, 335].map((x, idx) => {
@@ -542,7 +542,7 @@ export function BollingerDiagram() {
   return (
     <div className="mt-5 p-5 rounded-2xl bg-[#0b1320] text-white">
       <strong className="block text-[14px] mb-2 text-[#10b981]">بولينجر باند (Bollinger Bands): الانضغاط (Squeeze) ثم الانفجار السعري</strong>
-      <svg viewBox="0 0 400 130" className="w-full h-36">
+      <svg viewBox="0 0 400 130" style={{ direction: 'ltr' }} className="w-full h-36">
         <path d="M 15 24 Q 100 48 185 48 T 385 16" fill="none" stroke="#f87171" strokeWidth="1.8" />
         <path d="M 15 64 L 185 64 Q 285 62 385 44" fill="none" stroke="#d4a14a" strokeWidth="1.5" strokeDasharray="4 3" />
         <path d="M 15 104 Q 100 80 185 80 T 385 112" fill="none" stroke="#10b981" strokeWidth="1.8" />
@@ -561,7 +561,7 @@ export function AtrDiagram() {
   return (
     <div className="mt-5 p-5 rounded-2xl bg-[#0b1320] text-white">
       <strong className="block text-[14px] mb-2 text-[#38bdf8]">مؤشر ATR: تحديد وقف الخسارة الذكي بعيداً عن الضوضاء اليومية</strong>
-      <svg viewBox="0 0 400 130" className="w-full h-36">
+      <svg viewBox="0 0 400 130" style={{ direction: 'ltr' }} className="w-full h-36">
         {/* Support line */}
         <line x1="20" y1="68" x2="380" y2="68" stroke="#10b981" strokeWidth="2" />
         <text x="24" y="62" fill="#10b981" fontSize="9" fontWeight="bold">منطقة الدعم (50.00 ج.م)</text>

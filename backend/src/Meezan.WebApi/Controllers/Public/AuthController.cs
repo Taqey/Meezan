@@ -1,14 +1,11 @@
 using System.Security.Claims;
-using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Identity;
-using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -17,20 +14,26 @@ namespace Meezan.WebApi.Controllers.Public;
 public class AuthController : ControllerBase
 {
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly ApplicationDbContext _db;
-    private readonly IJwtTokenService _jwt;
+    private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly IAuthTokenService _tokenService;
+    private readonly ITwoFactorService _twoFactorService;
+    private readonly ILogger<AuthController> _logger;
 
     public AuthController(
         UserManager<ApplicationUser> userManager,
-        ApplicationDbContext db,
-        IJwtTokenService jwt)
+        RoleManager<IdentityRole> roleManager,
+        IAuthTokenService tokenService,
+        ITwoFactorService twoFactorService,
+        ILogger<AuthController> logger)
     {
         _userManager = userManager;
-        _db = db;
-        _jwt = jwt;
+        _roleManager = roleManager;
+        _tokenService = tokenService;
+        _twoFactorService = twoFactorService;
+        _logger = logger;
     }
 
-    public sealed record RegisterRequest(string Email, string Password, string FullName);
+    public sealed record RegisterRequest(string Email, string Password, string FullName, string? PhoneNumber = null);
     public sealed record LoginRequest(string Email, string Password);
     public sealed record RefreshRequest(string RefreshToken);
     public sealed record LogoutRequest(string? RefreshToken);
@@ -46,22 +49,35 @@ public class AuthController : ControllerBase
         if (await _userManager.FindByEmailAsync(email) is not null)
             return Conflict(new { message = "هذا البريد الإلكتروني مسجل بالفعل." });
 
+        var phone = string.IsNullOrWhiteSpace(req.PhoneNumber) ? null : req.PhoneNumber.Trim();
         var user = new ApplicationUser
         {
             UserName = email,
             Email = email,
             EmailConfirmed = true,
+            PhoneNumber = phone,
+            PhoneNumberConfirmed = !string.IsNullOrWhiteSpace(phone),
             FullName = string.IsNullOrWhiteSpace(req.FullName) ? email.Split('@')[0] : req.FullName.Trim()
         };
 
         var create = await _userManager.CreateAsync(user, req.Password);
         if (!create.Succeeded)
-            return BadRequest(new { message = string.Join(" ", create.Errors.Select(e => e.Description)) });
+            return BadRequest(new { message = TranslateIdentityErrors(create.Errors) });
 
-        await _userManager.AddToRoleAsync(user, IdentitySeeder.RoleUser);
-        var roles = await _userManager.GetRolesAsync(user);
+        if (!await _roleManager.RoleExistsAsync(IdentitySeeder.RoleUser))
+        {
+            await _roleManager.CreateAsync(new IdentityRole(IdentitySeeder.RoleUser));
+        }
 
-        return Ok(await IssueTokensAsync(user, roles, ct));
+        var roleRes = await _userManager.AddToRoleAsync(user, IdentitySeeder.RoleUser);
+        if (!roleRes.Succeeded)
+        {
+            _logger.LogWarning("Could not assign User role to {Email}: {Errors}",
+                email, string.Join("; ", roleRes.Errors.Select(e => e.Description)));
+        }
+
+        var session = await _tokenService.IssueSessionAsync(user, ct);
+        return Ok(session);
     }
 
     [HttpPost("login")]
@@ -86,8 +102,21 @@ public class AuthController : ControllerBase
         }
 
         await _userManager.ResetAccessFailedCountAsync(user);
-        var roles = await _userManager.GetRolesAsync(user);
-        return Ok(await IssueTokensAsync(user, roles, ct));
+
+        if (user.TwoFactorEnabled)
+        {
+            var challengeToken = _twoFactorService.CreateLoginChallenge(user);
+            return Ok(new
+            {
+                requiresTwoFactor = true,
+                challengeToken,
+                hasPhone = !string.IsNullOrWhiteSpace(user.PhoneNumber),
+                hasEmail = !string.IsNullOrWhiteSpace(user.Email)
+            });
+        }
+
+        var session = await _tokenService.IssueSessionAsync(user, ct);
+        return Ok(session);
     }
 
     [HttpPost("refresh")]
@@ -97,68 +126,18 @@ public class AuthController : ControllerBase
         if (string.IsNullOrWhiteSpace(req.RefreshToken))
             return BadRequest(new { message = "RefreshToken مطلوب." });
 
-        var hash = _jwt.HashToken(req.RefreshToken);
-        var existing = await _db.RefreshTokens.FirstOrDefaultAsync(t => t.TokenHash == hash, ct);
-        if (existing is null)
-            return Unauthorized(new { message = "رمز التجديد غير صالح." });
+        var (session, error, unauthorized) = await _tokenService.RefreshAsync(req.RefreshToken, ct);
+        if (session is null)
+            return unauthorized ? Unauthorized(new { message = error }) : BadRequest(new { message = error });
 
-        // Reuse detection: if a previously revoked token is replayed, revoke all active tokens for that user.
-        if (existing.IsRevoked)
-        {
-            var userTokens = await _db.RefreshTokens
-                .Where(t => t.UserId == existing.UserId && t.RevokedAtUtc == null)
-                .ToListAsync(ct);
-            foreach (var t in userTokens) t.RevokedAtUtc = DateTime.UtcNow;
-            await _db.SaveChangesAsync(ct);
-            return Unauthorized(new { message = "تم اكتشاف إعادة استخدام رمز منتهي. يرجى تسجيل الدخول مجدداً." });
-        }
-
-        if (existing.IsExpired)
-            return Unauthorized(new { message = "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجدداً." });
-
-        var user = await _userManager.FindByIdAsync(existing.UserId);
-        if (user is null)
-            return Unauthorized(new { message = "الحساب غير موجود." });
-
-        var (plainNew, hashNew, expNew) = _jwt.CreateRefreshToken();
-        existing.RevokedAtUtc = DateTime.UtcNow;
-        existing.ReplacedByTokenHash = hashNew;
-
-        _db.RefreshTokens.Add(new RefreshToken
-        {
-            UserId = user.Id,
-            TokenHash = hashNew,
-            ExpiresAtUtc = expNew
-        });
-        await _db.SaveChangesAsync(ct);
-
-        var roles = await _userManager.GetRolesAsync(user);
-        var (accessToken, accessExp) = _jwt.CreateAccessToken(user, roles);
-
-        return Ok(new
-        {
-            accessToken,
-            expiresAtUtc = accessExp,
-            refreshToken = plainNew,
-            refreshExpiresAtUtc = expNew,
-            user = new { id = user.Id, email = user.Email, fullName = user.FullName, roles }
-        });
+        return Ok(session);
     }
 
     [HttpPost("logout")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
     public async Task<IActionResult> Logout([FromBody] LogoutRequest req, CancellationToken ct)
     {
-        if (!string.IsNullOrWhiteSpace(req.RefreshToken))
-        {
-            var hash = _jwt.HashToken(req.RefreshToken);
-            var token = await _db.RefreshTokens.FirstOrDefaultAsync(t => t.TokenHash == hash, ct);
-            if (token is not null && token.RevokedAtUtc is null)
-            {
-                token.RevokedAtUtc = DateTime.UtcNow;
-                await _db.SaveChangesAsync(ct);
-            }
-        }
+        await _tokenService.RevokeRefreshTokenAsync(req.RefreshToken, ct);
         return NoContent();
     }
 
@@ -172,30 +151,21 @@ public class AuthController : ControllerBase
         var user = await _userManager.FindByIdAsync(userId);
         if (user is null) return Unauthorized();
 
-        var roles = await _userManager.GetRolesAsync(user);
-        return Ok(new { id = user.Id, email = user.Email, fullName = user.FullName, roles });
+        var dto = await _tokenService.BuildUserDtoAsync(user);
+        return Ok(dto);
     }
 
-    private async Task<object> IssueTokensAsync(ApplicationUser user, IList<string> roles, CancellationToken ct)
+    private static string TranslateIdentityErrors(IEnumerable<IdentityError> errors)
     {
-        var (accessToken, accessExp) = _jwt.CreateAccessToken(user, roles);
-        var (plainRefresh, hashRefresh, refreshExp) = _jwt.CreateRefreshToken();
-
-        _db.RefreshTokens.Add(new RefreshToken
+        var mapped = errors.Select(e => e.Code switch
         {
-            UserId = user.Id,
-            TokenHash = hashRefresh,
-            ExpiresAtUtc = refreshExp
+            "DuplicateEmail" or "DuplicateUserName" => "هذا البريد الإلكتروني مسجل بالفعل.",
+            "InvalidEmail" => "صيغة البريد الإلكتروني غير صحيحة.",
+            "PasswordTooShort" => "كلمة المرور يجب أن تكون 8 أحرف على الأقل.",
+            "PasswordRequiresDigit" => "كلمة المرور يجب أن تحتوي على رقم واحد على الأقل.",
+            "PasswordRequiresLower" => "كلمة المرور يجب أن تحتوي على حرف إنجليزي صغير على الأقل.",
+            _ => e.Description
         });
-        await _db.SaveChangesAsync(ct);
-
-        return new
-        {
-            accessToken,
-            expiresAtUtc = accessExp,
-            refreshToken = plainRefresh,
-            refreshExpiresAtUtc = refreshExp,
-            user = new { id = user.Id, email = user.Email, fullName = user.FullName, roles }
-        };
+        return string.Join(" ", mapped);
     }
 }

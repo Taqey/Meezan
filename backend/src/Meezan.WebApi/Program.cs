@@ -71,9 +71,17 @@ builder.Services.AddIdentityCore<ApplicationUser>(opts =>
         opts.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     })
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
 
+builder.Services.AddHttpClient("OAuth");
+builder.Services.AddHttpClient("Sms");
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IAuthTokenService, AuthTokenService>();
+builder.Services.AddScoped<IOtpService, OtpService>();
+builder.Services.AddScoped<IOtpDeliveryService, OtpDeliveryService>();
+builder.Services.AddScoped<ITwoFactorService, TwoFactorService>();
+builder.Services.AddScoped<IOAuthProviderService, OAuthProviderService>();
 
 // Authentication: JWT Bearer (primary for Users & Admins) + legacy AdminApiKey scheme
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "Meezan.Api";

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { AnimatedSearchIcon, HamburgerIcon, ThemeToggleIcon } from './AnimatedIcons';
+import { MobileBottomNav } from './MobileBottomNav';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 
@@ -109,9 +110,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
       {!isFullScreenRoute && (
-        <header className="no-print sticky top-0 z-50 h-[72px] backdrop-blur-md bg-[var(--bg)]/85 border-b border-[var(--border)]">
+        <header className="no-print sticky top-0 z-50 h-[60px] lg:h-[72px] backdrop-blur-md bg-[var(--bg)]/85 border-b border-[var(--border)]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <Link href="/" className="flex-shrink-0 no-underline">
               <BrandMark />
@@ -175,8 +176,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {user ? (
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
-                    href="/assistant"
-                    className="px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[12.5px] font-bold text-[var(--ink)] no-underline"
+                    href="/settings/security"
+                    className="px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[12.5px] font-bold text-[var(--ink)] no-underline hover:border-[var(--accent)]"
                   >
                     {user.fullName}
                   </Link>
@@ -444,6 +445,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
       )}
+      <MobileBottomNav />
     </div>
     </MotionConfig>
   );
