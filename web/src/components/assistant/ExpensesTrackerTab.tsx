@@ -7,6 +7,7 @@ import {
   createSampleExpenses,
   EXPENSE_CATEGORIES,
   EXPENSES_STORAGE_KEY,
+  resolveSubcategoryLabel,
   type ExpenseEntry,
   type ExpensePeriodMode,
 } from '@/lib/expense-tracker-engine';
@@ -14,12 +15,19 @@ import { ExpenseLineChart } from '@/components/assistant/ExpenseLineChart';
 import { ExpenseCategoryChart } from '@/components/assistant/ExpenseCategoryChart';
 import { ExpenseInsightsPanel } from '@/components/assistant/ExpenseInsightsPanel';
 import { ExpenseQuickAddForm } from '@/components/assistant/ExpenseQuickAddForm';
+import { ExpenseBudgetSyncCard } from '@/components/assistant/ExpenseBudgetSyncCard';
 
 interface ExpensesTrackerTabProps {
-  monthlyBudgetEgp: number;
+  estimatedEssentialsEgp: number;
+  estimatedWantsEgp: number;
+  onSyncActualBudget: (essentialsEgp: number, wantsEgp: number) => void;
 }
 
-export function ExpensesTrackerTab({ monthlyBudgetEgp }: ExpensesTrackerTabProps) {
+export function ExpensesTrackerTab({
+  estimatedEssentialsEgp,
+  estimatedWantsEgp,
+  onSyncActualBudget,
+}: ExpensesTrackerTabProps) {
   const [entries, setEntries] = useState<ExpenseEntry[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [mode, setMode] = useState<ExpensePeriodMode>('daily');
@@ -46,6 +54,8 @@ export function ExpensesTrackerTab({ monthlyBudgetEgp }: ExpensesTrackerTabProps
       // ignore storage quota errors
     }
   }, [entries, hydrated]);
+
+  const monthlyBudgetEgp = Math.max(3000, estimatedEssentialsEgp + estimatedWantsEgp);
 
   const analytics = useMemo(
     () => computeExpenseAnalytics(entries, mode, monthlyBudgetEgp),
@@ -80,6 +90,15 @@ export function ExpensesTrackerTab({ monthlyBudgetEgp }: ExpensesTrackerTabProps
         deltaPct={analytics.deltaPct}
         budgetThresholdEgp={analytics.budgetThresholdEgp}
         onChangeMode={setMode}
+      />
+
+      {/* Auto-Calibrate Plan Estimates vs Actual Tracked Expenses */}
+      <ExpenseBudgetSyncCard
+        estimatedEssentialsEgp={estimatedEssentialsEgp}
+        estimatedWantsEgp={estimatedWantsEgp}
+        projectedEssentialsEgp={analytics.projectedMonthEssentialsEgp}
+        projectedWantsEgp={analytics.projectedMonthWantsEgp}
+        onSyncActualBudget={onSyncActualBudget}
       />
 
       {/* Smart Insights + Category Breakdown */}
@@ -118,6 +137,7 @@ export function ExpensesTrackerTab({ monthlyBudgetEgp }: ExpensesTrackerTabProps
             <div className="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1">
               {sortedRecent.map((e) => {
                 const cat = EXPENSE_CATEGORIES[e.category];
+                const subLabel = resolveSubcategoryLabel(e.category, e.subcategory);
                 return (
                   <div
                     key={e.id}
@@ -129,6 +149,7 @@ export function ExpensesTrackerTab({ monthlyBudgetEgp }: ExpensesTrackerTabProps
                         <strong className="block text-[13px] text-[var(--ink)] truncate">{e.note}</strong>
                         <span className="num-ltr text-[11px] text-[var(--ink-muted)]">
                           {e.date} · {cat.labelAr}
+                          {subLabel ? ` ← ${subLabel}` : ''}
                         </span>
                       </div>
                     </div>

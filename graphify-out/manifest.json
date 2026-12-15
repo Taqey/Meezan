@@ -16260,9 +16260,9 @@
     "semantic_hash": ""
   },
   "web/src/app/assistant/page.tsx": {
-    "mtime": 1797315567.8235753,
-    "seen": 1797315908.8647888,
-    "ast_hash": "969d67d55322fb31c2f74a65f94e25a5",
+    "mtime": 1797316460.996454,
+    "seen": 1797316808.4155338,
+    "ast_hash": "05e8d494567943f46ab5bd9f8330bd3f",
     "semantic_hash": ""
   },
   "web/src/app/layout.tsx": {
@@ -23706,8 +23706,8 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/types.ts": {
-    "mtime": 1797315464.5031147,
-    "seen": 1797315908.8749933,
+    "mtime": 1797315938.8583467,
+    "seen": 1797316808.423415,
     "ast_hash": "0036a4b9f2d91a6c4ec32b5e96b3940b",
     "semantic_hash": ""
   },
@@ -23766,9 +23766,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/AllocationStorySection.tsx": {
-    "mtime": 1797315507.2579036,
-    "seen": 1797315908.874295,
-    "ast_hash": "6bc3ad62012ef7790da1f88bdfc8177d",
+    "mtime": 1797315938.853337,
+    "seen": 1797316808.421234,
+    "ast_hash": "acb88fcabb423b3c0a43bb7309162528",
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantStoryTour.tsx": {
@@ -23778,9 +23778,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantTopNav.tsx": {
-    "mtime": 1797315699.704852,
-    "seen": 1797315908.8743012,
-    "ast_hash": "1bbb908f1aa42d65210c0030e95964a8",
+    "mtime": 1797315938.853337,
+    "seen": 1797316808.4214146,
+    "ast_hash": "786d3371334027abdaf894ef60ed2fce",
     "semantic_hash": ""
   },
   "web/src/components/assistant/AssistantWizard.tsx": {
@@ -23826,9 +23826,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/PersonalityHeroCard.tsx": {
-    "mtime": 1797315506.9125013,
-    "seen": 1797315908.874942,
-    "ast_hash": "f4d56e0433fc7bac4f2f34f1e3730d19",
+    "mtime": 1797315938.8563375,
+    "seen": 1797316808.4227018,
+    "ast_hash": "00d36fe23f7188a63bb20fa0169c3b62",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ProInvestorGuideSection.tsx": {
@@ -23850,9 +23850,9 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/SafetyHealthSection.tsx": {
-    "mtime": 1797315507.0851042,
-    "seen": 1797315908.8749807,
-    "ast_hash": "35b578ea89e0f52becf26077211778b8",
+    "mtime": 1797315938.8583467,
+    "seen": 1797316808.4231129,
+    "ast_hash": "696a3e92f8566998228d3bf093a0428c",
     "semantic_hash": ""
   },
   "web/src/components/assistant/methodology-references.test.ts": {
@@ -23874,81 +23874,93 @@
     "semantic_hash": ""
   },
   "web/src/components/assistant/AllocationDonutChart.tsx": {
-    "mtime": 1797315490.3394651,
-    "seen": 1797315908.874291,
-    "ast_hash": "0fdbe7e3793a78bc99c044d8d3d73a01",
+    "mtime": 1797315938.852337,
+    "seen": 1797316808.4212308,
+    "ast_hash": "21cbaf484d1b77bf5020906cc05870b1",
     "semantic_hash": ""
   },
   "web/src/components/assistant/CalculatorsHubTab.tsx": {
-    "mtime": 1797315519.5960379,
-    "seen": 1797315908.8743057,
-    "ast_hash": "36afa939b319614d8c4cf7f9b7ac0ea9",
+    "mtime": 1797315938.8543372,
+    "seen": 1797316808.4215539,
+    "ast_hash": "5cd1f6e8200dda790a76e50907f80b7d",
     "semantic_hash": ""
   },
   "web/src/components/assistant/CashflowStoryChart.tsx": {
-    "mtime": 1797315489.3608313,
-    "seen": 1797315908.8743112,
-    "ast_hash": "b706ea0f1e03b9923c833230edabeb5f",
+    "mtime": 1797315938.8543372,
+    "seen": 1797316808.421557,
+    "ast_hash": "38d04f5f45cc90b877f874d9576888f5",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseCategoryChart.tsx": {
-    "mtime": 1797315541.3220627,
-    "seen": 1797315908.8743143,
-    "ast_hash": "4a2c5c5f050c1dd61d4b768dbc78deb9",
+    "mtime": 1797316455.6091115,
+    "seen": 1797316808.4215617,
+    "ast_hash": "a89a1a4f8fe6eae1d8ad2483dbf21782",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseInsightsPanel.tsx": {
-    "mtime": 1797315541.8570676,
-    "seen": 1797315908.8743165,
-    "ast_hash": "9a281d0d12146e9930809dfcb151675b",
+    "mtime": 1797315938.8553371,
+    "seen": 1797316808.421564,
+    "ast_hash": "4e70e279e4968fa202ad86da042c6907",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseLineChart.tsx": {
-    "mtime": 1797315540.8520124,
-    "seen": 1797315908.8743186,
-    "ast_hash": "2e11b7f6b2e03df4c00ee4187bac217c",
+    "mtime": 1797315938.8553371,
+    "seen": 1797316808.4215667,
+    "ast_hash": "b422754c38aa021064c8391798fc6b1a",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpenseQuickAddForm.tsx": {
-    "mtime": 1797315542.0340772,
-    "seen": 1797315908.874321,
-    "ast_hash": "f3ff8e59821908d3d3ee51e308d41dbd",
+    "mtime": 1797316455.4221003,
+    "seen": 1797316808.421569,
+    "ast_hash": "c841a19855d43906a73d6cc32b2d682f",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ExpensesTrackerTab.tsx": {
-    "mtime": 1797315567.6420288,
-    "seen": 1797315908.8743246,
-    "ast_hash": "8bea634713db8c9ebfa2229aff6c7ce8",
+    "mtime": 1797316455.9636946,
+    "seen": 1797316808.4215713,
+    "ast_hash": "d6b4a2fd6274c61da3fad1fba95c94b7",
     "semantic_hash": ""
   },
   "web/src/components/assistant/ReturnVsInflationChart.tsx": {
-    "mtime": 1797315490.5167027,
-    "seen": 1797315908.8749645,
-    "ast_hash": "332e79806cc8a4d760f01eb01572c4d8",
+    "mtime": 1797315938.857337,
+    "seen": 1797316808.4231071,
+    "ast_hash": "1648c94528086d60aad0d5d116f0903b",
     "semantic_hash": ""
   },
   "web/src/components/assistant/RiskGaugeChart.tsx": {
-    "mtime": 1797315488.8431773,
-    "seen": 1797315908.8749702,
-    "ast_hash": "b8fd6221cc483bf8b02bdb46ef0b4d23",
+    "mtime": 1797315938.857337,
+    "seen": 1797316808.4231093,
+    "ast_hash": "27c104b0d65cba6e8aed1bec3662ee3f",
     "semantic_hash": ""
   },
   "web/src/components/assistant/SafetyGaugesChart.tsx": {
-    "mtime": 1797315489.8400962,
-    "seen": 1797315908.874975,
-    "ast_hash": "b9a9c9b6938370bf610e698902f2764c",
+    "mtime": 1797315938.8583467,
+    "seen": 1797316808.4231114,
+    "ast_hash": "cef7fb9f14c7c414e3a2d82843a93e11",
     "semantic_hash": ""
   },
   "web/src/lib/expense-tracker-engine.test.ts": {
-    "mtime": 1797315464.8878932,
-    "seen": 1797315908.8797827,
-    "ast_hash": "039bd0f85f9fc82c7b1166026a0a0632",
+    "mtime": 1797316427.8342755,
+    "seen": 1797316808.4266894,
+    "ast_hash": "338082370384d786e40aea5ed6abd977",
     "semantic_hash": ""
   },
   "web/src/lib/expense-tracker-engine.ts": {
-    "mtime": 1797315464.7198188,
-    "seen": 1797315908.8797858,
-    "ast_hash": "a3bc662b218bb8cac99f939b6fac8329",
+    "mtime": 1797316427.658544,
+    "seen": 1797316808.4266918,
+    "ast_hash": "c0014593124eced850a17492a27a2de7",
+    "semantic_hash": ""
+  },
+  "web/src/components/assistant/ExpenseBudgetSyncCard.tsx": {
+    "mtime": 1797316455.7850332,
+    "seen": 1797316808.4215596,
+    "ast_hash": "80d910ae57e6159bbc8369117cf3482b",
+    "semantic_hash": ""
+  },
+  "web/src/lib/expense-categories.ts": {
+    "mtime": 1797316427.4577346,
+    "seen": 1797316808.426687,
+    "ast_hash": "1bbcd319a3cdf84dc25bffc9fbac5aeb",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

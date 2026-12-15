@@ -454,7 +454,17 @@ export default function AssistantPage() {
 
             {dashTab === 'expenses' && (
               <ExpensesTrackerTab
-                monthlyBudgetEgp={Math.max(3000, input.monthlyEssentials + input.monthlyWants)}
+                estimatedEssentialsEgp={input.monthlyEssentials}
+                estimatedWantsEgp={input.monthlyWants}
+                onSyncActualBudget={(essentialsEgp, wantsEgp) => {
+                  const next = {
+                    ...input,
+                    monthlyEssentials: essentialsEgp,
+                    monthlyWants: wantsEgp,
+                  };
+                  setInput(next);
+                  void persistProfile(next);
+                }}
               />
             )}
 
