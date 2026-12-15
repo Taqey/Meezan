@@ -5,6 +5,7 @@ using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
 using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
+using Meezan.WebApi.Services.Assistant;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -82,6 +83,7 @@ builder.Services.AddScoped<IOtpService, OtpService>();
 builder.Services.AddScoped<IOtpDeliveryService, OtpDeliveryService>();
 builder.Services.AddScoped<ITwoFactorService, TwoFactorService>();
 builder.Services.AddScoped<IOAuthProviderService, OAuthProviderService>();
+builder.Services.AddScoped<IFundRecommendationService, FundRecommendationService>();
 
 // Authentication: JWT Bearer (primary for Users & Admins) + legacy AdminApiKey scheme
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "Meezan.Api";
