@@ -22,6 +22,9 @@ import {
   selectSimilarFunds,
   type SimilarFundCandidate,
 } from '@/lib/fund-display';
+import { FundPolicySection } from '@/components/markets/fund-detail/FundPolicySection';
+import { FundSimilarSection } from '@/components/markets/fund-detail/FundSimilarSection';
+import { FundMetricBox as MetricBox } from '@/components/markets/fund-detail/FundMetricBox';
 
 interface FundDetail {
   id: number;
@@ -473,261 +476,17 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
 
       {/* Allocation Number-Line & Structured Description Sections */}
       {(parsedDesc.introParagraphs.length > 0 || parsedDesc.allocations.length > 0 || fund?.investmentStrategy) && (
-        <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm flex flex-col gap-6">
-          {parsedDesc.allocations.length > 0 && (() => {
-            const visibleSlices = activeSlices.filter((s) => s.pct > 0);
-            const modeLabel = allocMode === 'defensive' && scenarios.isFlexible ? 'توزيع التقلبات' : 'الوضع الطبيعي';
-            const liveBannerText = scenarios.isFlexible
-              ? allocMode === 'defensive'
-                ? `وضع تقلبات السوق مفعل الآن: ${visibleSlices.map((s) => `${s.label} ${s.pct}%`).join(' • ')}`
-                : `الوضع الطبيعي مفعل الآن: ${visibleSlices.map((s) => `${s.label} ${s.pct}%`).join(' • ')}`
-              : null;
-
-            return (
-              <div>
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                  <div>
-                    <h2 className="text-lg font-extrabold m-0 mb-1">حدود التوزيع الاستثماري</h2>
-                    <p className="text-[13px] text-[var(--ink-muted)] m-0">
-                      {scenarios.isFlexible && allocMode === 'defensive'
-                        ? 'التوزيع الدفاعي المتوقع عند تقلبات السوق ضمن حدود نشرة الاكتتاب.'
-                        : 'التوزيع المستهدف لأصول الصندوق وفق نشرة الاكتتاب والسياسة الاستثمارية.'}
-                    </p>
-                  </div>
-
-                  {scenarios.isFlexible && (
-                    <div className="inline-flex rounded-xl bg-[var(--surface-subtle)] p-1 gap-1 border border-[var(--border)]">
-                      <button
-                        type="button"
-                        onClick={() => setAllocMode('normal')}
-                        className={`px-3 py-1.5 rounded-lg text-[12px] font-bold cursor-pointer border-0 transition-colors ${
-                          allocMode === 'normal'
-                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm'
-                            : 'bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                        }`}
-                      >
-                        الوضع الطبيعي
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAllocMode('defensive')}
-                        className={`px-3 py-1.5 rounded-lg text-[12px] font-bold cursor-pointer border-0 transition-colors ${
-                          allocMode === 'defensive'
-                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm'
-                            : 'bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                        }`}
-                      >
-                        عند تقلبات السوق
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {liveBannerText && (
-                  <div className="mb-4 px-4 py-2.5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--border)] text-[12.5px] font-semibold text-[var(--ink-secondary)] leading-relaxed">
-                    {liveBannerText}
-                  </div>
-                )}
-
-                {/* Compact Legend Pills for Current Mode */}
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {visibleSlices.map((slice, idx) => (
-                    <div
-                      key={`leg-${slice.label}-${idx}`}
-                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[12px]"
-                    >
-                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: slice.color }} />
-                      <span className="font-semibold text-[var(--ink-secondary)]">{slice.label}</span>
-                      <strong className="num-ltr font-extrabold text-[var(--ink)]">{slice.pct}%</strong>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Sleek 0% - 100% Continuous Segmented Number-Line */}
-                <div className="flex h-3.5 rounded-full overflow-hidden bg-[var(--surface-subtle)] border border-[var(--border)]">
-                  {visibleSlices.map((slice, idx) => (
-                    <div
-                      key={`${slice.label}-${idx}`}
-                      style={{
-                        width: `${slice.pct}%`,
-                        backgroundColor: slice.color,
-                      }}
-                      className="h-full transition-all duration-500 border-e border-[var(--surface)]/80 last:border-e-0"
-                      title={`${slice.label}: ${slice.pct}% (${slice.officialLimit})`}
-                    />
-                  ))}
-                </div>
-                <div className="flex justify-between text-[11px] text-[var(--ink-muted)] num-ltr px-0.5 mt-1.5 mb-5">
-                  <span>0%</span>
-                  <span>25%</span>
-                  <span>50%</span>
-                  <span>75%</span>
-                  <span>100%</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {visibleSlices.map((slice, idx) => (
-                    <div key={`${slice.label}-${idx}`} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: slice.color }} />
-                          <strong className="text-[13.5px] leading-snug">{slice.label}</strong>
-                        </div>
-                        <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)] shrink-0">
-                          {slice.pct}%
-                        </span>
-                      </div>
-
-                      {/* Animated Live Allocation Bar */}
-                      <div className="relative h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{
-                            width: `${slice.pct}%`,
-                            backgroundColor: slice.color,
-                          }}
-                        />
-                      </div>
-
-                      {slice.mergedDetails ? (
-                        <div className="flex flex-col gap-1 text-[11.5px] text-[var(--ink-muted)]">
-                          <span>{modeLabel}: <strong className="num-ltr text-[var(--ink)]">{slice.pct}%</strong> موزعة بين:</span>
-                          {slice.mergedDetails.map((d, di) => (
-                            <div key={di} className="flex items-center justify-between gap-2">
-                              <span className="truncate">• {d.label}</span>
-                              <strong className="num-ltr text-[var(--ink-secondary)] shrink-0">{d.officialLimit}</strong>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--ink-muted)]">
-                            <span>{modeLabel}: <strong className="num-ltr text-[var(--ink)]">{slice.pct}%</strong></span>
-                            <span>حد النشرة: <strong className="num-ltr text-[var(--ink-secondary)]">{slice.officialLimit}</strong></span>
-                          </div>
-                          {slice.note && <p className="text-[11.5px] text-[var(--ink-muted)] m-0">{slice.note}</p>}
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })()}
-
-          {parsedDesc.introParagraphs.length > 0 && (
-            <div className={parsedDesc.allocations.length > 0 ? 'pt-5 border-t border-[var(--border)]' : ''}>
-              <h2 className="text-lg font-extrabold m-0 mb-2.5">نبذة عن الصندوق والسياسة الاستثمارية</h2>
-              <div className="flex flex-col gap-2.5 text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
-                {parsedDesc.introParagraphs.map((p, idx) => (
-                  <p key={idx} className="m-0">{p}</p>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {parsedDesc.otherBullets.length > 0 && (
-            <div className="pt-5 border-t border-[var(--border)]">
-              <h3 className="text-[15.5px] font-extrabold m-0 mb-2">ضوابط وتفاصيل إضافية</h3>
-              <ul className="space-y-1.5 pr-5 text-[13.5px] text-[var(--ink-secondary)] m-0">
-                {parsedDesc.otherBullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+        <FundPolicySection
+          parsedDesc={parsedDesc}
+          scenarios={scenarios}
+          activeSlices={activeSlices}
+          allocMode={allocMode}
+          onAllocModeChange={setAllocMode}
+        />
       )}
 
       {/* Similar Funds */}
-      <section className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 shadow-sm">
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <h2 className="text-lg font-extrabold m-0">صناديق مشابهة</h2>
-          <Link href="/markets" className="text-[12.5px] font-bold text-[var(--accent)] no-underline hover:underline">
-            عرض كل الصناديق
-          </Link>
-        </div>
-
-        {!startaLoaded ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {[0, 1, 2, 3].map((idx) => (
-              <div key={`sim-sk-${idx}`} className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-col gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[var(--surface-subtle)] animate-pulse shrink-0" />
-                  <div className="flex flex-col gap-1.5 flex-1">
-                    <div className="h-3.5 w-28 rounded bg-[var(--surface-subtle)] animate-pulse" />
-                    <div className="h-3 w-20 rounded bg-[var(--surface-subtle)] animate-pulse" />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-                  <div className="h-5 w-14 rounded-full bg-[var(--surface-subtle)] animate-pulse" />
-                  <div className="h-4 w-14 rounded bg-[var(--surface-subtle)] animate-pulse" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : similarFundsList.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {similarFundsList.map((item) => {
-              const simTitle = resolveFundShortName(item);
-              const simLogo = resolveFundLogo(item);
-              const simRet = item.returnYtd ?? item.return1Y ?? null;
-              return (
-                <Link
-                  key={item.slug}
-                  href={`/markets/funds/${encodeURIComponent(item.slug)}`}
-                  className="no-underline p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3"
-                >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    {simLogo ? (
-                      <img
-                        src={simLogo}
-                        alt={simTitle}
-                        width={40}
-                        height={40}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-10 h-10 rounded-xl object-cover bg-[var(--surface)] border border-[var(--border)] shrink-0"
-                      />
-                    ) : (
-                      <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-sm grid place-items-center shrink-0">
-                        {(simTitle || 'ص').slice(0, 1)}
-                      </span>
-                    )}
-                    <div className="min-w-0">
-                      <strong className="block text-[13px] font-bold text-[var(--ink)] leading-snug line-clamp-2">
-                        {simTitle}
-                      </strong>
-                      <small className="block text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
-                        {item.assetManagerName || item.assetManagerNameAr || '—'}
-                      </small>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--border)] text-[11.5px]">
-                    <span className={`px-2 py-0.5 rounded-full font-bold ${item.isIslamic ? 'bg-[var(--good-soft)] text-[var(--good)]' : 'bg-[var(--surface-subtle)] text-[var(--ink-muted)]'}`}>
-                      {item.isIslamic ? 'شرعي' : 'تقليدي'}
-                    </span>
-                    <span className={`num-ltr font-extrabold ${simRet != null && simRet < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
-                      {simRet != null ? `${simRet >= 0 ? '+' : ''}${simRet.toFixed(2)}%` : '—'}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="text-[13px] text-[var(--ink-muted)] m-0">لا توجد صناديق مشابهة متاحة حالياً.</p>
-        )}
-      </section>
-    </div>
-  );
-}
-
-function MetricBox({ label, val }: { label: React.ReactNode; val: string }) {
-  return (
-    <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
-      <span className="block text-[12px] text-[var(--ink-muted)] mb-1">{label}</span>
-      <strong className="num-ltr text-[17px] font-extrabold">{val}</strong>
+      <FundSimilarSection startaLoaded={startaLoaded} similarFundsList={similarFundsList} />
     </div>
   );
 }
