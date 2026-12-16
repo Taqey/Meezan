@@ -6,6 +6,7 @@ using Meezan.WebApi.Auth;
 using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
 using Meezan.WebApi.Services.Assistant;
+using Meezan.WebApi.Services.Caching;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -43,6 +44,7 @@ if (!builder.Environment.IsDevelopment() &&
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddWebApiPerformance(builder.Configuration);
+builder.Services.AddSingleton<Meezan.Application.Common.Interfaces.Caching.IMarketCacheInvalidator, OutputCacheMarketInvalidator>();
 
 // Ensure rapid graceful shutdown (<10s)
 builder.Services.Configure<HostOptions>(options =>

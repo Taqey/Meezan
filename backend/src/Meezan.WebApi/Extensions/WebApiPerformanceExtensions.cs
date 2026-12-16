@@ -50,16 +50,20 @@ public static class WebApiPerformanceExtensions
         services.AddOutputCache(options =>
         {
             options.MaximumBodySize = 8 * 1024 * 1024;
-            options.SizeLimit = 128 * 1024 * 1024;
+            options.SizeLimit = 256 * 1024 * 1024;
 
+            // Event-driven persistent cache: stays resident through nights/weekends/holidays
+            // and is evicted immediately via IMarketCacheInvalidator when data changes.
             options.AddPolicy(MarketRead60Policy, policy =>
-                policy.Expire(TimeSpan.FromSeconds(300))
+                policy.Expire(TimeSpan.FromDays(7))
+                      .SetLocking(true)
                       .SetVaryByQuery("*")
                       .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));
 
             options.AddPolicy(MarketRead300Policy, policy =>
-                policy.Expire(TimeSpan.FromSeconds(900))
+                policy.Expire(TimeSpan.FromDays(7))
+                      .SetLocking(true)
                       .SetVaryByQuery("*")
                       .SetVaryByHeader("Accept-Encoding")
                       .Tag(MarketCacheTag));

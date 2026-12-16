@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Features.Shariah.Commands.RefreshShariahData;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -52,6 +53,10 @@ public class ShariahRefreshBackgroundService : BackgroundService
                         result.Value.Success,
                         result.Value.PctUpdatedCount,
                         result.Value.StocksFullyRefreshedCount);
+
+                    var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+                    if (invalidator is not null)
+                        await invalidator.InvalidateMarketAsync(stoppingToken);
                 }
                 else
                 {

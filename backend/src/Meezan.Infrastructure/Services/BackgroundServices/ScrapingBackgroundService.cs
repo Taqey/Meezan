@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Application.Features.Scraping.Commands.RunCombinedScrape;
 using Microsoft.Extensions.DependencyInjection;
@@ -99,6 +100,10 @@ public class ScrapingBackgroundService : BackgroundService
                             _logger.LogError(calcEx, "Failed running daily sector calculation after price scrape.");
                         }
                     }
+
+                    var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+                    if (invalidator is not null)
+                        await invalidator.InvalidateMarketAsync(stoppingToken);
                 }
                 else
                 {

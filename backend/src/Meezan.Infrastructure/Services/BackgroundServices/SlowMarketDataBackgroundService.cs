@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Application.Features.Scraping.Commands.RunCombinedScrape;
 using Microsoft.Extensions.DependencyInjection;
@@ -87,6 +88,10 @@ public class SlowMarketDataBackgroundService : BackgroundService
                         "Quarterly slow scrape completed. Stocks: {Total}, Succeeded: {Succeeded}, Failed: {Failed}, Duration: {Duration}s",
                         result.Value.TotalStocks, result.Value.Succeeded, result.Value.Failed,
                         (int)result.Value.Duration.TotalSeconds);
+
+                    var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+                    if (invalidator is not null)
+                        await invalidator.InvalidateMarketAsync(stoppingToken);
                 }
                 else
                 {

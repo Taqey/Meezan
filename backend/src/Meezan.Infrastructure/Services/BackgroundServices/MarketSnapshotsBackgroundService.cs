@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Application.Features.Market.Commands.RefreshMarketSnapshots;
 using Meezan.Infrastructure.Persistence;
@@ -87,6 +88,10 @@ public class MarketSnapshotsBackgroundService : BackgroundService
                         "Daily market snapshots refresh completed. Succeeded: {Succeeded}, Failed: {Failed}, Total: {Total}, Duration: {Duration}s",
                         result.Value.Succeeded, result.Value.Failed, result.Value.TotalTargets,
                         (int)result.Value.Duration.TotalSeconds);
+
+                    var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+                    if (invalidator is not null)
+                        await invalidator.InvalidateMarketAsync(stoppingToken);
                 }
                 else
                 {
@@ -135,7 +140,13 @@ public class MarketSnapshotsBackgroundService : BackgroundService
 
             _logger.LogInformation("MarketSnapshotsBackgroundService: running missed-schedule startup catch-up.");
             var sender = scope.ServiceProvider.GetRequiredService<ISender>();
-            await sender.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
+            var catchUpResult = await sender.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
+            if (catchUpResult.IsSuccess)
+            {
+                var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+                if (invalidator is not null)
+                    await invalidator.InvalidateMarketAsync(stoppingToken);
+            }
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {

@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -82,6 +83,10 @@ public class FundSyncBackgroundService : BackgroundService
         {
             _logger.LogInformation("Starting scheduled fund price sync");
             var result = await syncService.RunPriceSyncAsync("Scheduled", cancellationToken);
+
+            var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
+            if (invalidator is not null)
+                await invalidator.InvalidateMarketAsync(cancellationToken);
 
             // Retry skipped funds (up to 3 hours, every 30 minutes)
             if (result.MissingFromSndukCount > 0 || result.UpdatedFunds < result.TotalSndukFunds)
