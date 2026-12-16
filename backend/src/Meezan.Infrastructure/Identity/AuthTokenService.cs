@@ -7,30 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Identity;
 
-public sealed record AuthSessionDto(
-    string AccessToken,
-    DateTime ExpiresAtUtc,
-    string RefreshToken,
-    DateTime RefreshExpiresAtUtc,
-    AuthUserDto User);
-
-public sealed record AuthUserDto(
-    string Id,
-    string Email,
-    string FullName,
-    IList<string> Roles,
-    bool TwoFactorEnabled,
-    string? PhoneNumber);
-
-public interface IAuthTokenService
-{
-    Task<AuthSessionDto> IssueSessionAsync(ApplicationUser user, CancellationToken ct);
-    Task<(AuthSessionDto? Session, string? ErrorMessage, bool Unauthorized)> RefreshAsync(string refreshToken, CancellationToken ct);
-    Task RevokeRefreshTokenAsync(string? refreshToken, CancellationToken ct);
-    Task RevokeAllUserTokensAsync(string userId, CancellationToken ct);
-    Task<AuthUserDto> BuildUserDtoAsync(ApplicationUser user);
-}
-
 public sealed class AuthTokenService : IAuthTokenService
 {
     private readonly UserManager<ApplicationUser> _userManager;

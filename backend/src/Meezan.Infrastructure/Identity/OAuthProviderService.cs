@@ -9,20 +9,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Identity;
 
-public sealed record OAuthProviderAvailability(string Provider, bool Configured);
-
-public sealed record OAuthStartResult(bool Ok, string? AuthorizationUrl, string? ErrorMessage, int StatusCode);
-
-public sealed record OAuthCallbackResult(bool Ok, string? RedirectUrl, string? ErrorMessage);
-
-public interface IOAuthProviderService
-{
-    IReadOnlyList<OAuthProviderAvailability> GetProviders();
-    OAuthStartResult Start(string provider, string callbackUrl, string returnUrl);
-    Task<OAuthCallbackResult> HandleCallbackAsync(string provider, string code, string state, string callbackUrl, CancellationToken ct);
-    Task<AuthSessionDto?> ExchangeAsync(string exchangeCode, CancellationToken ct);
-}
-
 public sealed class OAuthProviderService : IOAuthProviderService
 {
     private static readonly string[] SupportedProviders = ["google", "facebook", "twitter"];

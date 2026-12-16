@@ -9,13 +9,6 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Meezan.Infrastructure.Identity;
 
-public interface IJwtTokenService
-{
-    (string AccessToken, DateTime ExpiresAtUtc) CreateAccessToken(ApplicationUser user, IEnumerable<string> roles);
-    (string PlainToken, string TokenHash, DateTime ExpiresAtUtc) CreateRefreshToken();
-    string HashToken(string plainToken);
-}
-
 public sealed class JwtTokenService : IJwtTokenService
 {
     private readonly IConfiguration _config;

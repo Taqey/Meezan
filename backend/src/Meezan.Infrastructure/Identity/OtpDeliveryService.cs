@@ -8,13 +8,6 @@ using System.Text.Json;
 
 namespace Meezan.Infrastructure.Identity;
 
-public sealed record OtpDeliveryResult(bool Delivered, string Channel, string? DevPreviewCode);
-
-public interface IOtpDeliveryService
-{
-    Task<OtpDeliveryResult> SendOtpAsync(string channel, string destination, string code, string purposeLabelAr, CancellationToken ct);
-}
-
 public sealed class OtpDeliveryService : IOtpDeliveryService
 {
     private readonly IConfiguration _config;

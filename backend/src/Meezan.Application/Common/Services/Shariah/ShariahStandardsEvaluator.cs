@@ -13,11 +13,6 @@ namespace Meezan.Application.Common.Services.Shariah;
 /// </summary>
 public static class ShariahStandardsEvaluator
 {
-    public sealed record StandardThresholds(
-        decimal ProhibitedRevenueMax,
-        decimal DebtMax,
-        decimal ProhibitedInvestmentsMax,
-        decimal CashMax);
 
     public static readonly StandardThresholds Egx33 = new(10, 33, 33, 70);
     public static readonly StandardThresholds Dfm = new(10, 30, 30, 70);
