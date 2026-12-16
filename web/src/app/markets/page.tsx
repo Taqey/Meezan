@@ -27,10 +27,11 @@ import {
   type SectorRow,
   type StockRow,
 } from '@/components/markets/types';
-import { FundsTableSkeletonRows, StocksTableSkeletonRows } from '@/components/markets/MarketsTableParts';
 import { MarketsFundsTable } from '@/components/markets/MarketsFundsTable';
 import { MarketsStocksTable } from '@/components/markets/MarketsStocksTable';
 import { MarketsIndicesView, MarketsSectorsView } from '@/components/markets/MarketsIndicesSectorsView';
+import { MarketsActiveFilterChips } from '@/components/markets/MarketsActiveFilterChips';
+import { MarketsInfiniteStatus } from '@/components/markets/MarketsInfiniteStatus';
 import { SearchInput, SortMenu, StockFilterPopover } from '@/components/MarketControls';
 import { isOtcStock, resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
 import { apiFetch, fetchStaticJson } from '@/lib/api';
@@ -39,7 +40,6 @@ import {
   buildFundCategoryTree,
   classifyFundCategoryPath,
   getBankFilterOptions,
-  getFundCategoryLabel,
   getManagerFilterOptions,
   isDroppedStartaDuplicate,
   matchesEntityFilter,
@@ -50,7 +50,7 @@ import {
   type FundCategoryNodeId,
   type FundEntitySelection,
 } from '@/lib/fund-display';
-import { EntityAvatar, FundFilterPopover, FundSortMenu, type ShariahMode } from '@/components/FundEntityPicker';
+import { FundFilterPopover, FundSortMenu, type ShariahMode } from '@/components/FundEntityPicker';
 import { appendUniqueByKey, computeFundsInfiniteState, sliceLocalPages } from '@/lib/infinite-scroll';
 import { useMarketsFavorites } from '@/hooks/markets/useMarketsFavorites';
 import {
@@ -1441,168 +1441,57 @@ export default function MarketsPage() {
             : `عرض ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`}
         </div>
 
-        {tab === 'stocks' && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <AnimatePresence mode="popLayout">
-              {shariahOnly && (
-                <motion.button
-                  key="chip-stk-shariah"
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    setShariahOnly(false);
-                    setPage(1);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                >
-                  <span>متوافق شرعياً فقط</span>
-                  <X className="w-3.5 h-3.5" />
-                </motion.button>
-              )}
-              {stockFilters.sector && (
-                <motion.button
-                  key="chip-stk-sector"
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    startTransition(() => {
-                      setStockFilters((p) => ({ ...p, sector: '' }));
-                      setPage(1);
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                >
-                  <span>القطاع: {stockFilters.sector}</span>
-                  <X className="w-3.5 h-3.5" />
-                </motion.button>
-              )}
-              {stockFilters.indexCode && (
-                <motion.button
-                  key="chip-stk-index"
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    startTransition(() => {
-                      setStockFilters((p) => ({ ...p, indexCode: '' }));
-                      setPage(1);
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                >
-                  <span>المؤشر: {stockFilters.indexCode}</span>
-                  <X className="w-3.5 h-3.5" />
-                </motion.button>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-
-        {tab === 'funds' && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <AnimatePresence mode="popLayout">
-              {fundShariahMode !== 'all' && (
-                <motion.button
-                  key="chip-shariah"
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    startTransition(() => {
-                      setFundShariahMode('all');
-                      setPage(1);
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                >
-                  <span>{fundShariahMode === 'islamic' ? 'شرعي فقط' : 'تقليدي فقط'}</span>
-                  <X className="w-3.5 h-3.5" />
-                </motion.button>
-              )}
-
-              {selectedCategories.map((catId) => (
-                <motion.button
-                  key={`chip-cat-${catId}`}
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    startTransition(() => {
-                      setSelectedCategories((prev) => prev.filter((x) => x !== catId));
-                      setPage(1);
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                >
-                  <span>{getFundCategoryLabel(catId)}</span>
-                  <X className="w-3.5 h-3.5" />
-                </motion.button>
-              ))}
-
-              {selectedEntity && (() => {
-                const list =
-                  selectedEntity.kind === 'bank' ? getBankFilterOptions() : getManagerFilterOptions();
-                const opt = list.find((item) => item.id === selectedEntity.id);
-                if (!opt) return null;
-                return (
-                  <motion.button
-                    key={`chip-ent-${selectedEntity.kind}-${selectedEntity.id}`}
-                    type="button"
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    transition={{ duration: 0.15 }}
-                    onClick={() => {
-                      startTransition(() => {
-                        setSelectedEntity(null);
-                        setPage(1);
-                      });
-                    }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
-                  >
-                    <EntityAvatar logoPath={opt.logoPath} label={opt.label} size={16} />
-                    <span>{opt.label}</span>
-                    <X className="w-3.5 h-3.5" />
-                  </motion.button>
-                );
-              })()}
-
-              {activeFundFilterCount > 0 && (
-                <motion.button
-                  key="chip-clear-all"
-                  type="button"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  onClick={() => {
-                    startTransition(() => {
-                      setFundShariahMode('all');
-                      setSelectedCategories([]);
-                      setSelectedEntity(null);
-                      setPage(1);
-                    });
-                  }}
-                  className="text-[12px] font-bold text-[var(--ink-muted)] hover:text-[var(--bad)] px-2 py-1 cursor-pointer transition-colors"
-                >
-                  مسح الكل
-                </motion.button>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
+        <MarketsActiveFilterChips
+          tab={tab}
+          shariahOnly={shariahOnly}
+          stockFilters={stockFilters}
+          fundShariahMode={fundShariahMode}
+          selectedCategories={selectedCategories}
+          selectedEntity={selectedEntity}
+          activeFundFilterCount={activeFundFilterCount}
+          onClearStockShariah={() => {
+            setShariahOnly(false);
+            setPage(1);
+          }}
+          onClearStockSector={() => {
+            startTransition(() => {
+              setStockFilters((p) => ({ ...p, sector: '' }));
+              setPage(1);
+            });
+          }}
+          onClearStockIndex={() => {
+            startTransition(() => {
+              setStockFilters((p) => ({ ...p, indexCode: '' }));
+              setPage(1);
+            });
+          }}
+          onClearFundShariah={() => {
+            startTransition(() => {
+              setFundShariahMode('all');
+              setPage(1);
+            });
+          }}
+          onRemoveFundCategory={(catId) => {
+            startTransition(() => {
+              setSelectedCategories((prev) => prev.filter((x) => x !== catId));
+              setPage(1);
+            });
+          }}
+          onClearFundEntity={() => {
+            startTransition(() => {
+              setSelectedEntity(null);
+              setPage(1);
+            });
+          }}
+          onClearAllFundFilters={() => {
+            startTransition(() => {
+              setFundShariahMode('all');
+              setSelectedCategories([]);
+              setSelectedEntity(null);
+              setPage(1);
+            });
+          }}
+        />
       </div>
 
       {/* TABLES */}
@@ -1719,36 +1608,19 @@ export default function MarketsPage() {
 
       {/* Infinite scroll sentinel & status */}
       {(tab === 'funds' || tab === 'stocks') && (
-        <div className="mt-5 flex flex-col items-center gap-3">
-          {loadingMore && (
-            <div className="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-              <table className="w-full table-fixed sm:table-auto border-collapse">
-                <tbody>
-                  {tab === 'funds' ? <FundsTableSkeletonRows rows={3} /> : <StocksTableSkeletonRows rows={3} />}
-                </tbody>
-              </table>
-            </div>
-          )}
-          {loadMoreError && (
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[13px]">
-              <span className="text-[var(--ink-secondary)]">تعذر تحميل المزيد من النتائج.</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setLoadMoreError(false);
-                  setRetryToken((t) => t + 1);
-                }}
-                className="px-3 py-1 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer border-0"
-              >
-                إعادة المحاولة
-              </button>
-            </div>
-          )}
-          {!loading && !loadingMore && !hasMore && displayedCount > 20 && (
-            <span className="text-[12.5px] text-[var(--ink-muted)]">تم عرض جميع النتائج</span>
-          )}
-          <div ref={sentinelRef} className="h-2 w-full" aria-hidden="true" />
-        </div>
+        <MarketsInfiniteStatus
+          tab={tab}
+          loading={loading}
+          loadingMore={loadingMore}
+          loadMoreError={loadMoreError}
+          hasMore={hasMore}
+          displayedCount={displayedCount}
+          sentinelRef={sentinelRef}
+          onRetry={() => {
+            setLoadMoreError(false);
+            setRetryToken((t) => t + 1);
+          }}
+        />
       )}
 
       <AnimatePresence>
