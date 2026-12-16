@@ -63,6 +63,12 @@ public static class FundServiceCollectionExtensions
         services.AddHostedService<FundSyncBackgroundService>();
         services.AddSingleton<IFundSyncProgressTracker, FundSyncProgressTracker>();
         services.AddScoped<IFundSyncService, FundSyncService>();
+        services.AddScoped<IFundCatalogSyncService>(sp => sp.GetRequiredService<IFundSyncService>());
+        services.AddScoped<IFundPriceSyncService>(sp => sp.GetRequiredService<IFundSyncService>());
+        services.AddScoped<IFundSyncRunHistory>(sp => sp.GetRequiredService<IFundSyncService>());
+        services.AddScoped<IFundLogoBackfillService>(sp => sp.GetRequiredService<IFundSyncService>());
+        services.AddScoped<IFundHistoricalImportService>(sp => sp.GetRequiredService<IFundSyncService>());
+        services.AddScoped<IFundCompareChartService>(sp => sp.GetRequiredService<IFundSyncService>());
 
         return services;
     }

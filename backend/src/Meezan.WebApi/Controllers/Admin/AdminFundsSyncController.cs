@@ -90,7 +90,7 @@ public class AdminFundsSyncController : ControllerBase
     [HttpPost("sync/check-new")]
     [ProducesResponseType(typeof(CheckNewFundsResultDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> CheckNewFunds(
-        [FromServices] IFundSyncService syncService,
+        [FromServices] IFundCatalogSyncService syncService,
         CancellationToken cancellationToken = default)
     {
         var triggeredBy = User?.Identity?.Name ?? "Manual";

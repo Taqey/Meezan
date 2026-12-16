@@ -8,9 +8,9 @@ namespace Meezan.Application.Features.Funds.Sync.Commands.BackfillFundPriceHisto
 public sealed class BackfillFundPriceHistoryCommandHandler
     : IRequestHandler<BackfillFundPriceHistoryCommand, Result<FundPriceHistoryBackfillResultDto>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundPriceSyncService _syncService;
 
-    public BackfillFundPriceHistoryCommandHandler(IFundSyncService syncService)
+    public BackfillFundPriceHistoryCommandHandler(IFundPriceSyncService syncService)
     {
         _syncService = syncService;
     }
@@ -34,9 +34,9 @@ public sealed class BackfillFundPriceHistoryCommandHandler
 public sealed class FetchFundMissingPricesCommandHandler
     : IRequestHandler<FetchFundMissingPricesCommand, Result<FetchFundMissingPricesResultDto>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundPriceSyncService _syncService;
 
-    public FetchFundMissingPricesCommandHandler(IFundSyncService syncService)
+    public FetchFundMissingPricesCommandHandler(IFundPriceSyncService syncService)
     {
         _syncService = syncService;
     }

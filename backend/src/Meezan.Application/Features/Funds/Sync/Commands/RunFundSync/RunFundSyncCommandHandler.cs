@@ -7,9 +7,9 @@ namespace Meezan.Application.Features.Funds.Sync.Commands.RunFundSync;
 
 public sealed class RunFundSyncCommandHandler : IRequestHandler<RunFundSyncCommand, Result<FundSyncLog>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundCatalogSyncService _syncService;
 
-    public RunFundSyncCommandHandler(IFundSyncService syncService)
+    public RunFundSyncCommandHandler(IFundCatalogSyncService syncService)
     {
         _syncService = syncService;
     }

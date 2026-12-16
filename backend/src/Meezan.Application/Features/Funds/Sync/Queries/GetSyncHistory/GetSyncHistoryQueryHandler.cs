@@ -6,9 +6,9 @@ using Meezan.Application.Common.Results;
 
 public class GetSyncHistoryQueryHandler : IRequestHandler<GetSyncHistoryQuery, Result<SyncHistoryResultDto>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundSyncRunHistory _syncService;
 
-    public GetSyncHistoryQueryHandler(IFundSyncService syncService)
+    public GetSyncHistoryQueryHandler(IFundSyncRunHistory syncService)
     {
         _syncService = syncService;
     }

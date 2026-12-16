@@ -7,9 +7,9 @@ using Meezan.Domain.Entities;
 
 public class GetLatestSyncRunQueryHandler : IRequestHandler<GetLatestSyncRunQuery, Result<FundSyncLog?>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundSyncRunHistory _syncService;
 
-    public GetLatestSyncRunQueryHandler(IFundSyncService syncService)
+    public GetLatestSyncRunQueryHandler(IFundSyncRunHistory syncService)
     {
         _syncService = syncService;
     }

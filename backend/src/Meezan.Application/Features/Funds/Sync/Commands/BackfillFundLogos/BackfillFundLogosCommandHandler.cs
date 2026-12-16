@@ -6,9 +6,9 @@ namespace Meezan.Application.Features.Funds.Sync.Commands.BackfillFundLogos;
 
 public sealed class BackfillFundLogosCommandHandler : IRequestHandler<BackfillFundLogosCommand, Result<BackfillFundLogosResultDto>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundLogoBackfillService _syncService;
 
-    public BackfillFundLogosCommandHandler(IFundSyncService syncService)
+    public BackfillFundLogosCommandHandler(IFundLogoBackfillService syncService)
     {
         _syncService = syncService;
     }

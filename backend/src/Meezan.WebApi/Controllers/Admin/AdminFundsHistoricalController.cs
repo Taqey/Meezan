@@ -10,16 +10,21 @@ namespace Meezan.WebApi.Controllers.Admin;
 [Route("api/admin/funds")]
 public class AdminFundsHistoricalController : ControllerBase
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundHistoricalImportService _historicalImport;
+    private readonly IFundCompareChartService _compareChart;
 
-    public AdminFundsHistoricalController(IFundSyncService syncService) => _syncService = syncService;
+    public AdminFundsHistoricalController(IFundHistoricalImportService historicalImport, IFundCompareChartService compareChart)
+    {
+        _historicalImport = historicalImport;
+        _compareChart = compareChart;
+    }
 
     [HttpGet("sync/historical/preview")]
     [ProducesResponseType(typeof(HistoricalDataPreviewResultDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> PreviewHistorical(
         [FromQuery] int? fundId = null,
         CancellationToken cancellationToken = default)
-        => Ok(await _syncService.PreviewHistoricalDataAsync(fundId, cancellationToken));
+        => Ok(await _historicalImport.PreviewHistoricalDataAsync(fundId, cancellationToken));
 
     [HttpPost("sync/historical/commit")]
     [ProducesResponseType(typeof(HistoricalDataCommitResultDto), StatusCodes.Status200OK)]
@@ -27,7 +32,7 @@ public class AdminFundsHistoricalController : ControllerBase
         [FromQuery] int? fundId = null,
         [FromQuery] bool overwriteDifferent = false,
         CancellationToken cancellationToken = default)
-        => Ok(await _syncService.CommitHistoricalDataAsync(fundId, overwriteDifferent, cancellationToken));
+        => Ok(await _historicalImport.CommitHistoricalDataAsync(fundId, overwriteDifferent, cancellationToken));
 
     [HttpGet("funds/{fundId:int}/compare-chart")]
     [ProducesResponseType(typeof(FundCompareChartDto), StatusCodes.Status200OK)]
@@ -35,5 +40,5 @@ public class AdminFundsHistoricalController : ControllerBase
         int fundId,
         [FromQuery] string timeframe = "1Y",
         CancellationToken cancellationToken = default)
-        => Ok(await _syncService.GetFundCompareChartAsync(fundId, timeframe, cancellationToken));
+        => Ok(await _compareChart.GetFundCompareChartAsync(fundId, timeframe, cancellationToken));
 }

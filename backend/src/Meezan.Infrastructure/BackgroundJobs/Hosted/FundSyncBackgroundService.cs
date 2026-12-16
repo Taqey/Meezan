@@ -75,7 +75,7 @@ public class FundSyncBackgroundService : BackgroundService
     private async Task RunSyncAsync(CancellationToken cancellationToken)
     {
         using var scope = _services.CreateScope();
-        var syncService = scope.ServiceProvider.GetRequiredService<IFundSyncService>();
+        var syncService = scope.ServiceProvider.GetRequiredService<IFundPriceSyncService>();
         var settingsRepo = scope.ServiceProvider.GetRequiredService<IFundSyncSettingsRepository>();
         var settings = await settingsRepo.GetAsync(cancellationToken);
 

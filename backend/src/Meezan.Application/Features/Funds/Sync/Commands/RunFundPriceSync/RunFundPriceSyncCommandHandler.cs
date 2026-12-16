@@ -7,9 +7,9 @@ namespace Meezan.Application.Features.Funds.Sync.Commands.RunFundPriceSync;
 
 public sealed class RunFundPriceSyncCommandHandler : IRequestHandler<RunFundPriceSyncCommand, Result<FundPriceSyncResultDto>>
 {
-    private readonly IFundSyncService _syncService;
+    private readonly IFundPriceSyncService _syncService;
 
-    public RunFundPriceSyncCommandHandler(IFundSyncService syncService)
+    public RunFundPriceSyncCommandHandler(IFundPriceSyncService syncService)
     {
         _syncService = syncService;
     }
