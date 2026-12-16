@@ -31,6 +31,17 @@ Before reading or grepping raw source files to understand architecture, symbols,
   - Also obey [`../.agents/rules/responsive-ux-skeletons.md`](../.agents/rules/responsive-ux-skeletons.md).
 - **Bugs / Performance Lag / Unexpected Behavior:**
   - `systematic-debugging` — Reproduce and isolate root cause before writing any fix.
+- **Backend (.NET / C#) Work:**
+  1. `solid` — SOLID, TDD, clean architecture, single-responsibility files (applies to all new/changed code, front and back).
+  2. `csharp-expert` — router: picks the exact .NET specialist below.
+  3. By sub-task:
+     - Refactor / rename / move / extract → `csharp-refactoring` (+ `dotnet-breaking-changes` when the API is visible outside the assembly).
+     - Endpoints / OpenAPI / error handling → `dotnet-webapi`.
+     - EF Core write side or slow queries → `optimizing-ef-core-queries`.
+     - Hot paths / allocations → `analyzing-dotnet-performance`, then `microbenchmarking` to measure.
+     - Nullable warnings → `migrate-nullable-references`.
+     - NuGet version drift → `convert-to-cpm`.
+  4. Tests (xUnit): `test-authoring` (write) → `dotnet-test-runner` (non-obvious filters/coverage) → `test-review` (audit) → `test-evidence` (prove tests catch a change) → `dotnet-testability` (production seams, only with explicit opt-in).
 - **Parallel Independent Tasks:**
   - `dispatching-parallel-agents` — Fan out independent tasks cleanly.
 - **Creating or Editing Agent Docs:**
@@ -64,6 +75,8 @@ Run after building and starting the UI, before claiming completion:
 | **UI / Page / Component Change** | `graphify` → `using-superpowers` → (`brainstorming` if new) → `impeccable` → `design-taste-frontend` → `impeccable` (`critique` + `audit`) → `design-taste-frontend` (browser gate `1440/768/390/320`) → `verification-before-completion` → `graphify update .` |
 | **Bugfix / Lag / Failing Scrape** | `graphify` → `using-superpowers` → `systematic-debugging` → (`test-driven-development` regression test) → `verification-before-completion` → `graphify update .` |
 | **Architecture / Refactor** | `graphify` → `using-superpowers` → `codebase-design` → (`archify` if diagramming) → `writing-plans` → `verification-before-completion` → `code-review` → `graphify update .` |
+| **Backend Feature / Refactor (.NET)** | `graphify` → `using-superpowers` → `brainstorming` → `writing-plans` → `solid` → `csharp-expert` → (specialist) → `test-authoring` → `dotnet-test-runner` → `verification-before-completion` → `code-review` → `graphify update .` |
+| **Backend Performance / Slow Query** | `graphify` → `systematic-debugging` → `analyzing-dotnet-performance` / `optimizing-ef-core-queries` → `microbenchmarking` → `verification-before-completion` → `graphify update .` |
 | **Diagrams / Visual Explainers** | `graphify` → `using-superpowers` → `archify` (or `archify-pr` for diffs/PRs) |
 | **Agent Docs / Rules** | `using-superpowers` → `writing-for-agents` → `verification-before-completion` → `graphify update .` |
 
@@ -89,3 +102,10 @@ Run after building and starting the UI, before claiming completion:
 | `verification-before-completion` | `.agents/skills/verification-before-completion/SKILL.md` |
 | `requesting-code-review` / `code-review` | `.agents/skills/requesting-code-review/SKILL.md`, `.agents/skills/code-review/SKILL.md` |
 | `finishing-a-development-branch` | `.agents/skills/finishing-a-development-branch/SKILL.md` |
+| `solid` | `.agents/skills/solid/SKILL.md` |
+| `csharp-expert` / `csharp-refactoring` / `dotnet-breaking-changes` | `.agents/skills/csharp-expert/SKILL.md`, `.agents/skills/csharp-refactoring/SKILL.md`, `.agents/skills/dotnet-breaking-changes/SKILL.md` |
+| `dotnet-webapi` / `optimizing-ef-core-queries` | `.agents/skills/dotnet-webapi/SKILL.md`, `.agents/skills/optimizing-ef-core-queries/SKILL.md` |
+| `analyzing-dotnet-performance` / `microbenchmarking` | `.agents/skills/analyzing-dotnet-performance/SKILL.md`, `.agents/skills/microbenchmarking/SKILL.md` |
+| `test-authoring` / `test-review` / `test-evidence` | `.agents/skills/test-authoring/SKILL.md`, `.agents/skills/test-review/SKILL.md`, `.agents/skills/test-evidence/SKILL.md` |
+| `dotnet-test-runner` / `dotnet-testability` | `.agents/skills/dotnet-test-runner/SKILL.md`, `.agents/skills/dotnet-testability/SKILL.md` |
+| `migrate-nullable-references` / `convert-to-cpm` | `.agents/skills/migrate-nullable-references/SKILL.md`, `.agents/skills/convert-to-cpm/SKILL.md` |
