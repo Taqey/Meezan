@@ -112,3 +112,5 @@ web/out/
 graphify-out/cache/
 graphify-out/.rebuild.lock
 .archify/
+
+vids/
