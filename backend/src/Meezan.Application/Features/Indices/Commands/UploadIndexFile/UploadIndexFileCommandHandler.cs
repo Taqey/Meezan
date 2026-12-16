@@ -82,14 +82,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
         // 4. Pre-load all existing stocks for in-memory Arabic-name matching (avoids N+1).
         //    Stocks with no Reuters code / ISIN in the file can only be found by name.
         var allExistingStocks = await _stockRepository.GetAllIncludingInactiveAsync(cancellationToken);
-        // Build normalised-name → Stock lookup (first match wins for duplicates).
-        var byNormalizedAr = new Dictionary<string, Stock>(StringComparer.Ordinal);
-        foreach (var s in allExistingStocks)
-        {
-            var key = ArabicTextNormalizer.Normalize(s.NameAr);
-            if (!string.IsNullOrEmpty(key) && !byNormalizedAr.ContainsKey(key))
-                byNormalizedAr[key] = s;
-        }
+        var stockLookup = new IndexStockLookup(allExistingStocks);
 
         // 5. Pre-resolve and persist all distinct sectors first so they receive valid DB identity IDs (> 0)
         // before any Stock rows are inserted or updated, preventing FK constraint conflicts.
@@ -138,10 +131,6 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
             int updatedStocks = 0;
             int skippedStocks = 0;
 
-            // Track in-session newly created stocks by their normalized Arabic name so that
-            // if the same Arabic name appears twice in the file we don't create two rows.
-            var newStocksByNormalizedAr = new Dictionary<string, Stock>(StringComparer.Ordinal);
-
             foreach (var item in parsedConstituents)
             {
                 // Compute ticker: ReutersCode minus exchange suffix (e.g. .CA), else SymbolCode
@@ -172,24 +161,12 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
                     existingStock = await _stockRepository.GetByTickerIncludingInactiveAsync(ticker, cancellationToken);
                 }
 
-                if (existingStock == null && !string.IsNullOrWhiteSpace(item.NameAr))
+                if (existingStock == null
+                    && stockLookup.TryResolveByArabicName(item.NameAr, out var inSessionStock, out var dbTicker))
                 {
-                    // Secondary lookup: normalised Arabic name against DB + in-session new stocks.
-                    var normKey = ArabicTextNormalizer.Normalize(item.NameAr);
-                    if (!string.IsNullOrEmpty(normKey))
-                    {
-                        // Check in-session first (new stock created earlier in this loop)
-                        if (newStocksByNormalizedAr.TryGetValue(normKey, out var inSessionStock))
-                        {
-                            existingStock = inSessionStock;
-                        }
-                        else if (byNormalizedAr.TryGetValue(normKey, out var dbStock))
-                        {
-                            // Found in DB via name — reload with tracking so we can mutate it.
-                            existingStock = await _stockRepository.GetByTickerIncludingInactiveAsync(
-                                dbStock.Ticker, cancellationToken);
-                        }
-                    }
+                    // Secondary lookup: normalised Arabic name against in-session new stocks, then DB.
+                    existingStock = inSessionStock
+                        ?? await _stockRepository.GetByTickerIncludingInactiveAsync(dbTicker!, cancellationToken);
                 }
 
                 if (existingStock == null)
@@ -231,9 +208,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
                     isNewStock = true;
 
                     // Register in the in-session lookup so duplicate rows in this file don't create a second row.
-                    var normNew = ArabicTextNormalizer.Normalize(item.NameAr);
-                    if (!string.IsNullOrEmpty(normNew) && !newStocksByNormalizedAr.ContainsKey(normNew))
-                        newStocksByNormalizedAr[normNew] = existingStock;
+                    stockLookup.RegisterNew(existingStock);
                 }
                 else if (!isNewStock)
                 {
