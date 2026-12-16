@@ -6,41 +6,13 @@ import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ChevronLeft } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
-
-type SimProfile = 'conservative' | 'balanced' | 'growth';
-
-interface OverviewFund {
-  id: number;
-  slug: string;
-  nameAr: string;
-  displayName?: string;
-  assetManagerName?: string;
-  assetManagerNameAr?: string;
-  managerNameAr?: string;
-  typeNameAr?: string;
-  category?: string;
-  return1Y?: number | null;
-  isIslamic?: boolean;
-  shariahCompliant?: boolean;
-}
-
-interface OverviewIndex {
-  code: string;
-  nameAr: string;
-  lastValue?: number | null;
-  changePct?: number | null;
-}
-
-interface OverviewData {
-  totalFunds: number;
-  totalStocks: number;
-  totalIndices: number;
-  topFunds: OverviewFund[];
-  indices: OverviewIndex[];
-}
-
-const MANIFESTO_WORDS =
-  'الفلوس في مصر مش محتاجة تخمين ولا نصايح عشوائية؛ محتاجة خطة واضحة تحسبلك الكاش والقسط والشقة، وتحمي مدخراتك من التضخم بأفضل الصناديق الشرعية.'.split(' ');
+import {
+  MANIFESTO_WORDS,
+  type OverviewData,
+  type OverviewFund,
+  type OverviewIndex,
+  type SimProfile,
+} from '@/components/landing/landing-types';
 
 export default function LandingPage() {
   const heroRef = useRef<HTMLDivElement>(null);

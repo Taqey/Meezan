@@ -52,6 +52,7 @@ import {
 } from '@/lib/fund-display';
 import { EntityAvatar, FundFilterPopover, FundSortMenu, type ShariahMode } from '@/components/FundEntityPicker';
 import { appendUniqueByKey, computeFundsInfiniteState, sliceLocalPages } from '@/lib/infinite-scroll';
+import { useMarketsFavorites } from '@/hooks/markets/useMarketsFavorites';
 import {
   computeStockValuation,
   countActiveStockFilters,
@@ -65,7 +66,6 @@ import {
   type SwsStockMetrics,
 } from '@/lib/stock-valuation';
 
-const FAV_KEY = 'meezan_fav_symbols';
 const MARKETS_NAV_STATE_KEY = 'meezan_markets_nav_state_v1';
 const MARKETS_NAV_TTL_MS = 30 * 60 * 1000;
 
@@ -97,7 +97,7 @@ export default function MarketsPage() {
   const [indices, setIndices] = useState<IndexRow[]>([]);
   const [sectors, setSectors] = useState<SectorRow[]>([]);
   const [compareIds, setCompareIds] = useState<FundRow[]>([]);
-  const [favs, setFavs] = useState<string[]>([]);
+  const { favs, toggleFav } = useMarketsFavorites();
   const [swsMap, setSwsMap] = useState<Record<string, SwsStockMetrics>>({});
   const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
   const [startaOnly, setStartaOnly] = useState<StartaFundSnapshot[]>([]);
@@ -242,12 +242,6 @@ export default function MarketsPage() {
   }, []);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(FAV_KEY);
-      if (raw) setFavs(JSON.parse(raw));
-    } catch {
-      // ignore
-    }
     fetchStaticJson<{ stocks?: Record<string, SwsStockMetrics> }>('/data/egx-growth-peg.json')
       .then((d) => {
         if (!d?.stocks) return;
@@ -985,14 +979,6 @@ export default function MarketsPage() {
     for (const s of src) set.add(s.sectorNameAr || 'عام');
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'ar'));
   }, [allStocks, stocks]);
-
-  const toggleFav = (ticker: string) => {
-    setFavs((prev) => {
-      const next = prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker];
-      localStorage.setItem(FAV_KEY, JSON.stringify(next));
-      return next;
-    });
-  };
 
   const toggleCompare = (fund: FundRow) => {
     setCompareIds((prev) => {
