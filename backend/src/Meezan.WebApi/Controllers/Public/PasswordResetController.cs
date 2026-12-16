@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.PasswordReset;
 using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Identity;
@@ -30,9 +31,6 @@ public class PasswordResetController : ControllerBase
         _tokenService = tokenService;
     }
 
-    public sealed record ForgotPasswordRequest(string Channel, string Identifier);
-    public sealed record VerifyOtpRequest(string Channel, string Identifier, string Code);
-    public sealed record ResetPasswordRequest(string ResetToken, string NewPassword);
 
     [HttpPost("forgot")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]

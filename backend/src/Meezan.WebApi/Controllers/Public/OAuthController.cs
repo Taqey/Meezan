@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.OAuth;
 using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,6 @@ public class OAuthController : ControllerBase
         _oauth = oauth;
     }
 
-    public sealed record OAuthExchangeRequest(string Code);
 
     [HttpGet("providers")]
     public IActionResult Providers()

@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.TwoFactor;
 using System.Security.Claims;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Identity;
@@ -27,10 +28,6 @@ public class TwoFactorController : ControllerBase
         _tokenService = tokenService;
     }
 
-    public sealed record EnableTwoFactorRequest(string Code);
-    public sealed record DisableTwoFactorRequest(string? Password, string? Code);
-    public sealed record VerifyLoginTwoFactorRequest(string ChallengeToken, string Code, string? Method = "totp");
-    public sealed record SendLoginOtpRequest(string ChallengeToken, string Channel = "email");
 
     [Authorize]
     [HttpGet("status")]

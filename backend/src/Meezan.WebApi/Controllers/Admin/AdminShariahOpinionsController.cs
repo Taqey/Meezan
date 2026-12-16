@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.AdminShariahOpinions;
 using Meezan.Application.Common.Interfaces.Admin;
 using Meezan.WebApi.Common;
 using Microsoft.AspNetCore.Authorization;
@@ -26,7 +27,6 @@ public class AdminShariahOpinionsController : ControllerBase
         return result.ToActionResult();
     }
 
-    public sealed record UpsertOpinionRequest(string SourceKey, string? Status, decimal? Percentage, string? Note);
 
     [HttpPut("{ticker}/opinions")]
     [ProducesResponseType(StatusCodes.Status200OK)]

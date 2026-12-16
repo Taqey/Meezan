@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.Assistant;
 using Meezan.Application.Common.Interfaces.Assistant;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,6 @@ public class AssistantRecommendController : ControllerBase
         _recommender = recommender;
     }
 
-    public sealed record RecommendFundsRequest(List<string> Buckets, bool HalalOnly = true);
 
     [HttpPost("recommend-funds")]
     public async Task<IActionResult> RecommendFunds([FromBody] RecommendFundsRequest req, CancellationToken ct)

@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.AdminSettings;
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Queries.Settings;
@@ -44,7 +45,6 @@ public class AdminSettingsController : ControllerBase
     public async Task<IActionResult> GetAll(CancellationToken ct)
         => Ok(await _readQuery.GetAllAsync(ct));
 
-    public sealed record UpsertSettingRequest(string Key, string Value, string? Description);
 
     [HttpPut("api/admin/settings")]
     [Authorize(Roles = "Admin")]

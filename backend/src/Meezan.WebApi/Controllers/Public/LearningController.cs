@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.Learning;
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Queries.Learning;
@@ -31,20 +32,6 @@ public class LearningController : ControllerBase
         _cache = cache;
     }
 
-    public sealed record UpsertLessonRequest(
-        string Slug,
-        string TrackKey,
-        string TrackTitleAr,
-        int TrackOrder,
-        int LessonOrder,
-        string TitleAr,
-        string SummaryAr,
-        string ContentMarkdown,
-        string? VisualKey,
-        string? QuizJson,
-        string? ActionRoute,
-        string? ActionLabelAr,
-        bool IsPublished = true);
 
     [HttpGet("api/public/learn")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]

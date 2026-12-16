@@ -1,3 +1,7 @@
+using Meezan.WebApi.Contracts.Auth;
+using Meezan.WebApi.Contracts.Me;
+using Meezan.WebApi.Contracts.PasswordReset;
+using Meezan.WebApi.Contracts.TwoFactor;
 using System.Security.Claims;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
@@ -100,35 +104,35 @@ public class AuthFlowTests
         var ctrl = new AuthController(um, rm, tokenService, twoFactor, NullLogger<AuthController>.Instance);
 
         // 1. Register
-        var regRes = await ctrl.Register(new AuthController.RegisterRequest("ali@meezan.eg", "Meezan123", "علي محمد"), CancellationToken.None);
+        var regRes = await ctrl.Register(new RegisterRequest("ali@meezan.eg", "Meezan123", "علي محمد"), CancellationToken.None);
         var okReg = Assert.IsType<OkObjectResult>(regRes);
         var session1 = Assert.IsType<AuthSessionDto>(okReg.Value);
         var refresh1 = session1.RefreshToken;
 
         // 2. Refresh -> rotates refresh1 to refresh2
-        var refRes = await ctrl.Refresh(new AuthController.RefreshRequest(refresh1), CancellationToken.None);
+        var refRes = await ctrl.Refresh(new RefreshRequest(refresh1), CancellationToken.None);
         var okRef = Assert.IsType<OkObjectResult>(refRes);
         var session2 = Assert.IsType<AuthSessionDto>(okRef.Value);
         var refresh2 = session2.RefreshToken;
         Assert.NotEqual(refresh1, refresh2);
 
         // 3. Reuse detection: replaying revoked refresh1 revokes refresh2 as well!
-        var reuseRes = await ctrl.Refresh(new AuthController.RefreshRequest(refresh1), CancellationToken.None);
+        var reuseRes = await ctrl.Refresh(new RefreshRequest(refresh1), CancellationToken.None);
         Assert.IsType<UnauthorizedObjectResult>(reuseRes);
 
-        var refresh2AfterReuse = await ctrl.Refresh(new AuthController.RefreshRequest(refresh2), CancellationToken.None);
+        var refresh2AfterReuse = await ctrl.Refresh(new RefreshRequest(refresh2), CancellationToken.None);
         Assert.IsType<UnauthorizedObjectResult>(refresh2AfterReuse);
 
         // 4. Login issues fresh token and Logout revokes it
-        var loginRes = await ctrl.Login(new AuthController.LoginRequest("ali@meezan.eg", "Meezan123"), CancellationToken.None);
+        var loginRes = await ctrl.Login(new LoginRequest("ali@meezan.eg", "Meezan123"), CancellationToken.None);
         var okLogin = Assert.IsType<OkObjectResult>(loginRes);
         var session3 = Assert.IsType<AuthSessionDto>(okLogin.Value);
         var refresh3 = session3.RefreshToken;
 
-        var logoutRes = await ctrl.Logout(new AuthController.LogoutRequest(refresh3), CancellationToken.None);
+        var logoutRes = await ctrl.Logout(new LogoutRequest(refresh3), CancellationToken.None);
         Assert.IsType<NoContentResult>(logoutRes);
 
-        var afterLogout = await ctrl.Refresh(new AuthController.RefreshRequest(refresh3), CancellationToken.None);
+        var afterLogout = await ctrl.Refresh(new RefreshRequest(refresh3), CancellationToken.None);
         Assert.IsType<UnauthorizedObjectResult>(afterLogout);
     }
 
@@ -185,12 +189,12 @@ public class AuthFlowTests
             }
         };
 
-        var created = await userACtrl.CreateHolding(new MeController.HoldingRequest("gold", "صندوق ذهب", 50000m, null), CancellationToken.None);
+        var created = await userACtrl.CreateHolding(new HoldingRequest("gold", "صندوق ذهب", 50000m, null), CancellationToken.None);
         var okCreated = Assert.IsType<OkObjectResult>(created);
         var holdingId = (int)okCreated.Value!.GetType().GetProperty("Id")!.GetValue(okCreated.Value)!;
 
         // User B cannot update or delete User A's holding
-        var updateByB = await userBCtrl.UpdateHolding(holdingId, new MeController.HoldingRequest("gold", "تعديل غير مصرح", 1m, null), CancellationToken.None);
+        var updateByB = await userBCtrl.UpdateHolding(holdingId, new HoldingRequest("gold", "تعديل غير مصرح", 1m, null), CancellationToken.None);
         Assert.IsType<NotFoundResult>(updateByB);
 
         var deleteByB = await userBCtrl.DeleteHolding(holdingId, CancellationToken.None);

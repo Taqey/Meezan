@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.Me;
 using System.Security.Claims;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Queries.Profile;
@@ -27,8 +28,6 @@ public class MeController : ControllerBase
     private string? GetUserId() =>
         User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
 
-    public sealed record SaveProfileRequest(string? ProfileJson, string? FavoritesJson, string? CompletedLessonsJson);
-    public sealed record HoldingRequest(string Bucket, string AssetName, decimal CurrentValueEgp, string? Notes);
 
     [HttpGet("profile")]
     public async Task<IActionResult> GetProfile(CancellationToken ct)

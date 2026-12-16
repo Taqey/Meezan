@@ -1,3 +1,4 @@
+using Meezan.WebApi.Contracts.Auth;
 using System.Security.Claims;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Identity;
@@ -33,10 +34,6 @@ public class AuthController : ControllerBase
         _logger = logger;
     }
 
-    public sealed record RegisterRequest(string Email, string Password, string FullName, string? PhoneNumber = null);
-    public sealed record LoginRequest(string Email, string Password);
-    public sealed record RefreshRequest(string RefreshToken);
-    public sealed record LogoutRequest(string? RefreshToken);
 
     [HttpPost("register")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]

@@ -168,18 +168,7 @@ public class AdminStocksManagementController : ControllerBase
         return result.ToNoContentResult();
     }
 
-    public sealed record UpdateStockMetadataRequest(
-        string? Ticker,
-        string? NameAr,
-        string? NameEn,
-        bool? IsActive,
-        int? SectorId);
 
-    public sealed record GrowthPegImportRow(
-        string Ticker,
-        decimal? EarningsGrowthRate,
-        decimal? EpsGrowthRate,
-        decimal? PegRatio);
 
     [HttpPatch("{stockId:int}")]
     public async Task<IActionResult> UpdateStockMetadata(
