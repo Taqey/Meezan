@@ -110,7 +110,7 @@ public class RefreshSelectedStocksCommandHandler
             var peers = await _stockRepository.GetAllWithMarketDataAsync(cancellationToken);
             var peerData = peers
                 .Where(s => s.SectorId.HasValue && (s.MarketData?.PeRatio.HasValue == true || s.MarketData?.PbRatio.HasValue == true))
-                .Select(s => new FairValueCalculator.SectorPeerData(
+                .Select(s => new SectorPeerData(
                     s.Id, s.SectorId, s.MarketData!.PeRatio, s.MarketData.PbRatio))
                 .ToList();
             var sectorMedians = FairValueCalculator.ComputeSectorMedians(peerData);
@@ -216,7 +216,7 @@ public class RefreshSelectedStocksCommandHandler
                     {
                         sectorMedians.TryGetValue(stock.SectorId ?? -1, out var medians);
                         var estimates = FairValueCalculator.BuildMethodEstimates(
-                            new FairValueCalculator.ScrapedMarketDataValues(eps, pe, bv, pb),
+                            new ScrapedMarketDataValues(eps, pe, bv, pb),
                             medians, stock.SectorId);
                         var result = FairValueCalculator.Compute(estimates, close);
                         // Persist Unavailable results too (FairValue null) so the frontend

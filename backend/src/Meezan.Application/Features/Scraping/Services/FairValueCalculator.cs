@@ -134,7 +134,7 @@ public static class FairValueCalculator
         {
             // Method 2: Sector-Median PE × this stock's EPS
             // Exclude this stock's own PE from the peer list before computing median.
-            var medianPe = ComputeMedianExcludingSelf(
+            var medianPe = SectorPeerMedianCalculator.ComputeMedianExcludingSelf(
                 sectorMedians.PeValues,
                 v.PeRatio.HasValue && v.PeRatio.Value > 0 && (double)v.PeRatio.Value <= MaxValidPeRatio
                     ? (double?)v.PeRatio.Value
@@ -144,7 +144,7 @@ public static class FairValueCalculator
                 estimates.Add(("SectorPE×EPS", (decimal)medianPe.Value * v.Eps.Value));
 
             // Method 3: Sector-Median PB × this stock's BookValue
-            var medianPb = ComputeMedianExcludingSelf(
+            var medianPb = SectorPeerMedianCalculator.ComputeMedianExcludingSelf(
                 sectorMedians.PbValues,
                 v.PbRatio.HasValue && v.PbRatio.Value > 0 && (double)v.PbRatio.Value <= MaxValidPbRatio
                     ? (double?)v.PbRatio.Value
@@ -233,7 +233,7 @@ public static class FairValueCalculator
         if (sectorMedians is not null && stockSectorId.HasValue)
         {
             // Method 2: Sector-Median PE × this stock's EPS
-            var medianPe = ComputeMedianExcludingSelf(
+            var medianPe = SectorPeerMedianCalculator.ComputeMedianExcludingSelf(
                 sectorMedians.PeValues,
                 v.PeRatio.HasValue && v.PeRatio.Value > 0 && (double)v.PeRatio.Value <= MaxValidPeRatio
                     ? (double?)v.PeRatio.Value
@@ -243,7 +243,7 @@ public static class FairValueCalculator
                 estimates.Add(("SectorPE×EPS", (decimal)medianPe.Value * v.Eps.Value));
 
             // Method 3: Sector-Median PB × this stock's BookValue
-            var medianPb = ComputeMedianExcludingSelf(
+            var medianPb = SectorPeerMedianCalculator.ComputeMedianExcludingSelf(
                 sectorMedians.PbValues,
                 v.PbRatio.HasValue && v.PbRatio.Value > 0 && (double)v.PbRatio.Value <= MaxValidPbRatio
                     ? (double?)v.PbRatio.Value
@@ -285,7 +285,7 @@ public static class FairValueCalculator
         else
         {
             // 2. IQR-based outlier detection (Tukey fences).
-            var (lower, upper) = ComputeIqrBounds(estimates.Select(e => (double)e.Value).ToList());
+            var (lower, upper) = SectorPeerMedianCalculator.ComputeIqrBounds(estimates.Select(e => (double)e.Value).ToList());
 
             included = estimates
                 .Where(e => (double)e.Value >= lower && (double)e.Value <= upper)
@@ -355,124 +355,4 @@ public static class FairValueCalculator
     ///   LowerBound = Q1 − 1.5 × IQR
     ///   UpperBound = Q3 + 1.5 × IQR
     /// </summary>
-    private static (double Lower, double Upper) ComputeIqrBounds(List<double> values)
-    {
-        var sorted = values.OrderBy(v => v).ToList();
-        int n = sorted.Count;
-
-        static double Percentile(List<double> s, double p)
-        {
-            double idx = p * (s.Count - 1);
-            int lo = (int)Math.Floor(idx);
-            int hi = (int)Math.Ceiling(idx);
-            double frac = idx - lo;
-            return lo == hi ? s[lo] : s[lo] + frac * (s[hi] - s[lo]);
-        }
-
-        double q1 = Percentile(sorted, 0.25);
-        double q3 = Percentile(sorted, 0.75);
-        double iqr = q3 - q1;
-
-        return (
-            Lower: q1 - IqrMultiplier * iqr,
-            Upper: q3 + IqrMultiplier * iqr
-        );
-    }
-
-    /// <summary>
-    /// Returns the median of a list of values after optionally removing one
-    /// occurrence of selfValue (the current stock's own ratio).
-    /// Returns null if fewer than 1 valid peer remains.
-    /// </summary>
-
-    private static double? ComputeMedianExcludingSelf(
-        IReadOnlyList<double> allValues,
-        double? selfValue)
-    {
-        var values = allValues.ToList();
-
-        // Remove one occurrence of this stock's own ratio so the peer median
-        // is truly from *other* stocks only.
-        if (selfValue.HasValue)
-        {
-            int idx = values.FindIndex(v => Math.Abs(v - selfValue.Value) < 1e-9);
-            if (idx >= 0) values.RemoveAt(idx);
-        }
-
-        if (values.Count == 0) return null;
-
-        values.Sort();
-        int mid = values.Count / 2;
-        return values.Count % 2 == 1
-            ? values[mid]
-            : (values[mid - 1] + values[mid]) / 2.0;
-    }
-
-    // ── Data-transfer types ───────────────────────────────────────────────────
-
-    /// <summary>
-    /// Per-sector aggregated ratio lists (raw values, not yet a median).
-    /// Computed once per scrape run; passed into BuildMethodEstimates per-stock.
-    /// </summary>
-    public record SectorMedians(
-        List<double> PeValues,
-        List<double> PbValues,
-        List<SectorPeerData> Peers
-    );
-
-    /// <summary>
-    /// Lightweight projection of a scraped stock used for sector-median computation.
-    /// </summary>
-    public record SectorPeerData(
-        int StockId,
-        int? SectorId,
-        decimal? PeRatio,
-        decimal? PbRatio
-    );
-
-    public record ScrapedMarketDataValues(
-        decimal? Eps,
-        decimal? PeRatio,
-        decimal? BookValue,
-        decimal? PbRatio
-    );
-
-    public record FairValueMethodResult(
-        string Name,
-        decimal Value,
-        bool IsOutlier
-    );
-
-    public record FairValueResult(
-        decimal? FairValue,
-        PriceComparison Comparison,
-        decimal? DiffAbs,
-        decimal? DiffPct,
-        int MethodsUsedCount,
-        int MethodsExcludedCount,
-        ValuationConfidence Confidence,
-        List<FairValueMethodResult> Methods
-    )
-    {
-        /// <summary>
-        /// No trustworthy fair value exists. Never returns a Cheap/Expensive/Fair verdict:
-        /// FairValue / DiffAbs / DiffPct are null, Confidence is None, and counts reflect
-        /// whatever was actually attempted (0 when no method was applicable).
-        /// </summary>
-        public static FairValueResult Unavailable(
-            int methodsUsed = 0,
-            int methodsExcluded = 0,
-            List<FairValueMethodResult>? methods = null) => new(
-            FairValue: null,
-            Comparison: PriceComparison.Unavailable,
-            DiffAbs: null,
-            DiffPct: null,
-            MethodsUsedCount: methodsUsed,
-            MethodsExcludedCount: methodsExcluded,
-            Confidence: ValuationConfidence.None,
-            Methods: methods ?? []
-        );
-
-        public static FairValueResult Empty() => Unavailable();
-    }
 }

@@ -26,7 +26,7 @@ public interface IStockRepository
     Task<List<Stock>> GetStocksBySectorIdAsync(int sectorId, CancellationToken cancellationToken = default);
 
     Task<Stock?> GetByTickerWithMarketDataAsync(string ticker, CancellationToken cancellationToken = default);
-    Task<List<Meezan.Application.Features.Scraping.Services.FairValueCalculator.SectorPeerData>> GetSectorPeerDataAsync(int sectorId, int excludeStockId, CancellationToken cancellationToken = default);
+    Task<List<Meezan.Application.Features.Scraping.Services.SectorPeerData>> GetSectorPeerDataAsync(int sectorId, int excludeStockId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Loads one stock with Sector, IndexConstituents→Index, and ShariahCompliance eager-loaded.

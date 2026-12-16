@@ -129,12 +129,12 @@ public sealed class MarketDataAdminService : IMarketDataAdminService
         decimal? calculatedFairValue = null;
         if (marketData.ClosingPrice.HasValue || marketData.Eps.HasValue || marketData.BookValue.HasValue)
         {
-            FairValueCalculator.SectorMedians? sectorMedians = null;
+            SectorMedians? sectorMedians = null;
             if (stock.SectorId.HasValue)
             {
                 var peers = await _context.Stocks
                     .Where(s => s.SectorId == stock.SectorId.Value && s.Id != stock.Id && s.MarketData != null)
-                    .Select(s => new FairValueCalculator.SectorPeerData(
+                    .Select(s => new SectorPeerData(
                         s.Id,
                         s.SectorId,
                         s.MarketData!.PeRatio,
@@ -145,7 +145,7 @@ public sealed class MarketDataAdminService : IMarketDataAdminService
                 mediansDict.TryGetValue(stock.SectorId.Value, out sectorMedians);
             }
 
-            var inputValues = new FairValueCalculator.ScrapedMarketDataValues(
+            var inputValues = new ScrapedMarketDataValues(
                 Eps: marketData.Eps,
                 PeRatio: marketData.PeRatio,
                 BookValue: marketData.BookValue,

@@ -10,7 +10,7 @@ public static class StockScrapeValuationResolver
 {
     public static StockScrapedSnapshot BuildSnapshot(
         RawStockScrape raw,
-        FairValueCalculator.SectorMedians? sectorMedians)
+        SectorMedians? sectorMedians)
     {
         StockFairValue? fvEntity = null;
         List<StockFairValueMethod>? fvMethods = null;
@@ -18,7 +18,7 @@ public static class StockScrapeValuationResolver
         var values = GetValuationSource(raw);
         if (raw.MarketData is not null)
         {
-            var inputValues = new FairValueCalculator.ScrapedMarketDataValues(
+            var inputValues = new ScrapedMarketDataValues(
                 Eps: values.Eps,
                 PeRatio: values.PeRatio,
                 BookValue: values.BookValue,
@@ -80,10 +80,10 @@ public static class StockScrapeValuationResolver
 
     public static bool HasAnyValuationValue(RawStockScrape raw) => GetValuationSource(raw).HasAnyValue;
 
-    public static FairValueCalculator.SectorPeerData ToPeerData(RawStockScrape raw)
+    public static SectorPeerData ToPeerData(RawStockScrape raw)
     {
         var values = GetValuationSource(raw);
-        return new FairValueCalculator.SectorPeerData(
+        return new SectorPeerData(
             StockId: raw.Stock.Id,
             SectorId: raw.Stock.SectorId,
             PeRatio: values.PeRatio,

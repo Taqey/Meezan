@@ -93,12 +93,12 @@ public class StockRepository : IStockRepository
             .FirstOrDefaultAsync(s => s.Ticker.ToUpper() == ticker.Trim().ToUpper(), cancellationToken);
     }
 
-    public async Task<List<Meezan.Application.Features.Scraping.Services.FairValueCalculator.SectorPeerData>> GetSectorPeerDataAsync(
+    public async Task<List<Meezan.Application.Features.Scraping.Services.SectorPeerData>> GetSectorPeerDataAsync(
         int sectorId, int excludeStockId, CancellationToken cancellationToken = default)
     {
         return await _context.Stocks
             .Where(s => s.SectorId == sectorId && s.Id != excludeStockId && s.MarketData != null)
-            .Select(s => new Meezan.Application.Features.Scraping.Services.FairValueCalculator.SectorPeerData(
+            .Select(s => new Meezan.Application.Features.Scraping.Services.SectorPeerData(
                 s.Id,
                 s.SectorId,
                 s.MarketData!.PeRatio,
