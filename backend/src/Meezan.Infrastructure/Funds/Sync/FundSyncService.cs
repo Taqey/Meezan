@@ -11,12 +11,11 @@ using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Funds.Sync;
 
-public partial class FundSyncService : IFundSyncService
+public sealed class FundSyncService : IFundCatalogSyncService
 {
     private readonly IServiceProvider _services;
     private readonly ILogger<FundSyncService> _logger;
     private readonly IFundSyncProgressTracker _tracker;
-    private readonly ISingleFundRunGuard _singleFundGuard;
 
     /// <summary>
     /// A crashed run must never block later runs: a "Running" log row is only
@@ -27,13 +26,11 @@ public partial class FundSyncService : IFundSyncService
     public FundSyncService(
         IServiceProvider services,
         ILogger<FundSyncService> logger,
-        IFundSyncProgressTracker tracker,
-        ISingleFundRunGuard singleFundGuard)
+        IFundSyncProgressTracker tracker)
     {
         _services = services;
         _logger = logger;
         _tracker = tracker;
-        _singleFundGuard = singleFundGuard;
     }
 
     /// <summary>
@@ -460,120 +457,161 @@ public partial class FundSyncService : IFundSyncService
     private Task DownloadLogoAsync(Fund fund, string logoUrl, CancellationToken cancellationToken)
         => new FundLogoBackfillService(_services, _logger).DownloadLogoAsync(fund, logoUrl, cancellationToken);
 
-    public Task<int> BackfillLogosAsync(CancellationToken cancellationToken = default)
-        => new FundLogoBackfillService(_services, _logger).BackfillLogosAsync(cancellationToken);
-
-    public async Task<Meezan.Application.Features.Funds.Sync.Dtos.FundPriceHistoryBackfillResultDto> BackfillPriceHistoryAsync(
-        bool dryRun = true,
-        int? specificFundId = null,
-        CancellationToken cancellationToken = default)
+    public async Task<CheckNewFundsResultDto> CheckNewFundsAsync(string triggeredBy, CancellationToken cancellationToken = default)
     {
         using var scope = _services.CreateScope();
+        var settingsRepo = scope.ServiceProvider.GetRequiredService<IFundSyncSettingsRepository>();
+        var settings = await settingsRepo.GetAsync(cancellationToken);
+        var logRepo = scope.ServiceProvider.GetRequiredService<IFundSyncLogRepository>();
+        var detailRepo = scope.ServiceProvider.GetRequiredService<IFundSyncLogDetailRepository>();
         var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
         var priceRepo = scope.ServiceProvider.GetRequiredService<IFundPriceHistoryRepository>();
-        var sndukClient = scope.ServiceProvider.GetRequiredService<ISndukFundClient>();
+        var analysisRepo = scope.ServiceProvider.GetRequiredService<IFundAnalysisRepository>();
+        var similarRepo = scope.ServiceProvider.GetRequiredService<IFundSimilarRepository>();
+        var categoryRepo = scope.ServiceProvider.GetRequiredService<IFundCategoryRepository>();
+        var overrideRepo = scope.ServiceProvider.GetRequiredService<IFundCategoryOverrideRepository>();
         var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+        var sndukClient = scope.ServiceProvider.GetRequiredService<ISndukFundClient>();
 
-        var allFunds = await fundRepo.GetAllAsync(cancellationToken);
-        if (specificFundId.HasValue)
+        var startUtc = DateTime.UtcNow;
+        var syncLog = new FundSyncLog
         {
-            allFunds = allFunds.Where(f => f.Id == specificFundId.Value).ToList();
-        }
-
-        var result = new Meezan.Application.Features.Funds.Sync.Dtos.FundPriceHistoryBackfillResultDto
-        {
-            IsDryRun = dryRun,
-            TotalFundsInspected = allFunds.Count
+            TriggeredBy = triggeredBy,
+            Mode = "NewFunds",
+            Status = FundSyncStatus.Running,
+            RunAt = startUtc
         };
+        await logRepo.AddAsync(syncLog, cancellationToken);
+        await uow.SaveChangesAsync(cancellationToken);
 
-        int fundsWithGaps = 0;
-        int totalMissingPoints = 0;
-        int totalInserted = 0;
+        var listResponse = await sndukClient.GetFundListAsync(cancellationToken);
+        var sourceFunds = (listResponse?.Funds ?? [])
+            .GroupBy(f => f.Id)
+            .Select(g => g.First())
+            .ToList();
 
-        foreach (var fund in allFunds)
+        var existingFunds = await fundRepo.GetAllAsync(cancellationToken);
+        var existingSndukIds = existingFunds.Select(f => f.SndukId).ToHashSet();
+        var existingCodes = existingFunds.Select(f => f.Code.Trim().ToUpperInvariant()).ToHashSet();
+
+        syncLog.TotalFunds = sourceFunds.Count;
+
+        var newFundsToAdd = sourceFunds
+            .Where(sf => !existingSndukIds.Contains(sf.Id) &&
+                         (string.IsNullOrWhiteSpace(sf.Code) || !existingCodes.Contains(sf.Code.Trim().ToUpperInvariant())))
+            .ToList();
+
+        var addedNames = new List<string>();
+        var failures = new List<string>();
+        var details = new List<FundSyncLogDetail>();
+
+        if (newFundsToAdd.Count > 0)
         {
-            if (cancellationToken.IsCancellationRequested) break;
-            if (fund.SndukId <= 0) continue;
+            var categorySync = new FundAutoCategorySynchronizer(_logger);
+            await categorySync.EnsureDefaultCategoriesAsync(categoryRepo, cancellationToken);
+            await fundRepo.SaveChangesAsync(cancellationToken);
 
-            // Fetch 1M from SNDUK (covers last 30 days)
-            var perfResponse = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "1M", cancellationToken);
-            if (perfResponse == null || perfResponse.Data == null || perfResponse.Data.Length == 0)
+            foreach (var sf in newFundsToAdd)
             {
-                // Fallback to 1Y if 1M returned empty
-                perfResponse = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "1Y", cancellationToken);
-            }
+                if (cancellationToken.IsCancellationRequested) break;
 
-            if (perfResponse?.Data == null || perfResponse.Data.Length == 0)
-            {
-                continue;
-            }
-
-            var existingPoints = await priceRepo.GetByFundIdAsync(fund.Id, cancellationToken);
-            var existingDates = existingPoints.Select(p => p.Date.Date).ToHashSet();
-
-            var missingPoints = new List<FundPriceHistory>();
-            var missingDateStrings = new List<string>();
-
-            foreach (var pt in perfResponse.Data)
-            {
-                if (!DateTime.TryParse(pt.Date, out var date)) continue;
-                if (!decimal.TryParse(pt.Price, out var price) || price <= 0) continue;
-
-                if (!existingDates.Contains(date.Date))
+                try
                 {
-                    missingPoints.Add(new FundPriceHistory
+                    var fund = await UpsertFundAsync(fundRepo, sf, cancellationToken);
+
+                    // Logo download
+                    if (!string.IsNullOrWhiteSpace(sf.LogoUrl) && string.IsNullOrWhiteSpace(fund.LocalLogoPath))
                     {
+                        await DownloadLogoAsync(fund, sf.LogoUrl, cancellationToken);
+                        fundRepo.Update(fund);
+                    }
+
+                    // Price history
+                    await SyncPriceHistoryAsync(fund, priceRepo, sndukClient, settings?.RequestDelaySeconds ?? 2, cancellationToken);
+
+                    // Analysis
+                    await SyncAnalysisAsync(fund, analysisRepo, sndukClient, settings?.RequestDelaySeconds ?? 2, cancellationToken);
+
+                    // Similar funds
+                    await SyncSimilarFundsAsync(fund, similarRepo, fundRepo, sndukClient, settings?.RequestDelaySeconds ?? 2, cancellationToken);
+
+                    // Auto categories
+                    await categorySync.AutoDeriveCategoriesAsync(fund, categoryRepo, overrideRepo, cancellationToken);
+
+                    // Classification tree
+                    try
+                    {
+                        var classification = scope.ServiceProvider.GetRequiredService<IFundClassificationService>();
+                        await classification.SyncFundClassificationAsync(fund.Id, cancellationToken);
+                    }
+                    catch (Exception cex)
+                    {
+                        _logger.LogWarning(cex, "Classification sync skipped for new fund {Code}", sf.Code);
+                    }
+
+                    addedNames.Add(fund.NameAr);
+                    details.Add(new FundSyncLogDetail
+                    {
+                        FundSyncLogId = syncLog.Id,
                         FundId = fund.Id,
-                        Date = date.Date,
-                        Price = price,
-                        Change = ParseDecimal(pt.Change),
-                        Performance = ParseDecimal(pt.Performance),
-                        CreatedAt = DateTime.UtcNow
+                        FundCode = fund.Code,
+                        Status = FundSyncDetailStatus.Success,
+                        ErrorMessage = "New fund added successfully",
+                        AttemptedAt = DateTime.UtcNow
                     });
-                    missingDateStrings.Add(date.ToString("yyyy-MM-dd"));
-                    existingDates.Add(date.Date); // avoid duplicates within the source batch
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Failed to add new fund {Code}", sf.Code);
+                    failures.Add($"{sf.Code}: {ex.Message}");
+                    details.Add(new FundSyncLogDetail
+                    {
+                        FundSyncLogId = syncLog.Id,
+                        FundCode = sf.Code,
+                        Status = FundSyncDetailStatus.Failed,
+                        ErrorMessage = ex.Message,
+                        AttemptedAt = DateTime.UtcNow
+                    });
+                }
+
+                if (settings?.RequestDelaySeconds > 0)
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(settings.RequestDelaySeconds), cancellationToken);
                 }
             }
-
-            if (missingPoints.Count > 0)
-            {
-                fundsWithGaps++;
-                totalMissingPoints += missingPoints.Count;
-
-                result.FundDetails.Add(new Meezan.Application.Features.Funds.Sync.Dtos.FundPriceHistoryBackfillItemDto
-                {
-                    FundId = fund.Id,
-                    FundCode = fund.Code,
-                    SndukId = fund.SndukId,
-                    MissingCount = missingPoints.Count,
-                    MissingDates = missingDateStrings
-                });
-
-                if (!dryRun)
-                {
-                    await priceRepo.AddRangeAsync(missingPoints, cancellationToken);
-                    totalInserted += missingPoints.Count;
-                }
-            }
-
-            // Courteous rate limit delay between external SNDUK calls (300ms)
-            await Task.Delay(300, cancellationToken);
         }
 
-        if (!dryRun && totalInserted > 0)
+        var endUtc = DateTime.UtcNow;
+        syncLog.FinishedAt = endUtc;
+        syncLog.DurationSeconds = (int)Math.Max(0, (endUtc - startUtc).TotalSeconds);
+        syncLog.UpdatedFunds = addedNames.Count;
+        syncLog.FailedFunds = failures.Count;
+        syncLog.SkippedFunds = sourceFunds.Count - newFundsToAdd.Count;
+        syncLog.Status = failures.Count > 0 ? FundSyncStatus.Partial : FundSyncStatus.Success;
+        syncLog.ErrorSummary = failures.Count > 0
+            ? string.Join("; ", failures)
+            : $"Added {addedNames.Count} new funds; skipped {syncLog.SkippedFunds} existing.";
+
+        logRepo.Update(syncLog);
+        if (details.Count > 0) await detailRepo.AddRangeAsync(details, cancellationToken);
+        await uow.SaveChangesAsync(cancellationToken);
+
+        // Invalidate all fund caches if any new fund was added
+        if (addedNames.Count > 0)
         {
-            await uow.SaveChangesAsync(cancellationToken);
+            var invalidator = scope.ServiceProvider.GetService<IFundPriceCacheInvalidator>();
+            if (invalidator != null)
+            {
+                await invalidator.InvalidateAllFundCachesAsync(cancellationToken);
+            }
         }
 
-        result.FundsWithGaps = fundsWithGaps;
-        result.TotalMissingPointsFound = totalMissingPoints;
-        result.TotalPointsInserted = totalInserted;
-        result.Message = dryRun
-            ? $"Dry run completed. Inspected {result.TotalFundsInspected} funds: found {totalMissingPoints} missing points across {fundsWithGaps} funds."
-            : $"Backfill executed. Inspected {result.TotalFundsInspected} funds: inserted {totalInserted} points across {fundsWithGaps} funds.";
-
-        _logger.LogInformation("FundPriceHistoryBackfill: {Message}", result.Message);
-        return result;
+        return new CheckNewFundsResultDto(
+            TotalSourceFunds: sourceFunds.Count,
+            TotalDbFunds: existingFunds.Count,
+            ExistingSkippedCount: sourceFunds.Count - newFundsToAdd.Count,
+            NewFundsFoundCount: addedNames.Count,
+            NewFundNames: addedNames,
+            Failures: failures);
     }
-
 }
