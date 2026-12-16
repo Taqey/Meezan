@@ -16,6 +16,7 @@ public partial class FundSyncService : IFundSyncService
     private readonly IServiceProvider _services;
     private readonly ILogger<FundSyncService> _logger;
     private readonly IFundSyncProgressTracker _tracker;
+    private readonly ISingleFundRunGuard _singleFundGuard;
 
     /// <summary>
     /// A crashed run must never block later runs: a "Running" log row is only
@@ -23,24 +24,16 @@ public partial class FundSyncService : IFundSyncService
     /// </summary>
     public const int RunLeaseMinutes = 30;
 
-    public const int SingleFundCooldownSeconds = 120;
-
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, SemaphoreSlim> SingleFundLocks = new();
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, DateTime> SingleFundLastRunUtc = new();
-
-    public static void ResetSingleFundCooldownsForTesting()
-    {
-        SingleFundLastRunUtc.Clear();
-    }
-
     public FundSyncService(
         IServiceProvider services,
         ILogger<FundSyncService> logger,
-        IFundSyncProgressTracker tracker)
+        IFundSyncProgressTracker tracker,
+        ISingleFundRunGuard singleFundGuard)
     {
         _services = services;
         _logger = logger;
         _tracker = tracker;
+        _singleFundGuard = singleFundGuard;
     }
 
     /// <summary>

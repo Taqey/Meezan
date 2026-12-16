@@ -358,8 +358,7 @@ public partial class FundSyncService : IFundSyncService
         CancellationToken cancellationToken = default)
     {
         var nowUtc = DateTime.UtcNow;
-        var fundLock = SingleFundLocks.GetOrAdd(fundId, _ => new SemaphoreSlim(1, 1));
-        if (!await fundLock.WaitAsync(0, cancellationToken))
+        if (!await _singleFundGuard.TryEnterAsync(fundId, cancellationToken))
         {
             _logger.LogWarning(
                 "SingleFundMissingPrices rejected (already running): FundId={FundId}, User={User}, Time={Time:o}",
@@ -376,25 +375,20 @@ public partial class FundSyncService : IFundSyncService
 
         try
         {
-            if (!bypassCooldown && SingleFundLastRunUtc.TryGetValue(fundId, out var lastRun))
+            if (!bypassCooldown && _singleFundGuard.GetCooldownRemainingSeconds(fundId, nowUtc) is int remaining)
             {
-                var elapsed = (nowUtc - lastRun).TotalSeconds;
-                if (elapsed < SingleFundCooldownSeconds)
+                _logger.LogInformation(
+                    "SingleFundMissingPrices rejected (cooldown {Remaining}s): FundId={FundId}, User={User}, Time={Time:o}",
+                    remaining, fundId, triggeredBy, nowUtc);
+                return new FetchFundMissingPricesResultDto
                 {
-                    var remaining = (int)Math.Ceiling(SingleFundCooldownSeconds - elapsed);
-                    _logger.LogInformation(
-                        "SingleFundMissingPrices rejected (cooldown {Remaining}s): FundId={FundId}, User={User}, Time={Time:o}",
-                        remaining, fundId, triggeredBy, nowUtc);
-                    return new FetchFundMissingPricesResultDto
-                    {
-                        FundId = fundId,
-                        OnCooldown = true,
-                        CooldownRemainingSeconds = remaining,
-                        RanAtUtc = nowUtc,
-                        TriggeredBy = triggeredBy,
-                        Message = $"يرجى الانتظار {remaining} ثانية قبل إعادة المحاولة لهذا الصندوق"
-                    };
-                }
+                    FundId = fundId,
+                    OnCooldown = true,
+                    CooldownRemainingSeconds = remaining,
+                    RanAtUtc = nowUtc,
+                    TriggeredBy = triggeredBy,
+                    Message = $"يرجى الانتظار {remaining} ثانية قبل إعادة المحاولة لهذا الصندوق"
+                };
             }
 
             using var scope = _services.CreateScope();
@@ -489,7 +483,7 @@ public partial class FundSyncService : IFundSyncService
                 }
             }
 
-            SingleFundLastRunUtc[fundId] = DateTime.UtcNow;
+            _singleFundGuard.MarkCompleted(fundId, DateTime.UtcNow);
 
             if (perfResponse?.Data == null || perfResponse.Data.Length == 0)
             {
@@ -601,7 +595,7 @@ public partial class FundSyncService : IFundSyncService
         }
         finally
         {
-            fundLock.Release();
+            _singleFundGuard.Exit(fundId);
         }
     }
 

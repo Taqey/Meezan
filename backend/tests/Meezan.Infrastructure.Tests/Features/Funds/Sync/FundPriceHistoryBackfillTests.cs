@@ -163,7 +163,7 @@ public class FundPriceHistoryBackfillTests
         services.AddSingleton<IUnitOfWork>(uow);
         var serviceProvider = services.BuildServiceProvider();
 
-        var syncService = new FundSyncService(serviceProvider, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker());
+        var syncService = new FundSyncService(serviceProvider, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker(), new SingleFundRunGuard());
 
         // Act - Dry Run
         var dryResult = await syncService.BackfillPriceHistoryAsync(dryRun: true, specificFundId: 5);
@@ -221,7 +221,7 @@ public class FundPriceHistoryBackfillTests
         services.AddSingleton<IUnitOfWork>(uow);
         var serviceProvider = services.BuildServiceProvider();
 
-        var syncService = new FundSyncService(serviceProvider, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker());
+        var syncService = new FundSyncService(serviceProvider, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker(), new SingleFundRunGuard());
 
         // Act 1: Real execution
         var realResult = await syncService.BackfillPriceHistoryAsync(dryRun: false, specificFundId: 5);
@@ -247,7 +247,6 @@ public class FundPriceHistoryBackfillTests
     [Fact]
     public async Task FetchMissingPricesForFundAsync_FillsOnlyGaps_LeavesExistingByteIdentical_AndEnforcesCooldown()
     {
-        FundSyncService.ResetSingleFundCooldownsForTesting();
 
         var fundRepo = new InMemoryFundRepository();
         fundRepo.Funds.Add(new Fund
@@ -320,7 +319,7 @@ public class FundPriceHistoryBackfillTests
         services.AddSingleton<IUnitOfWork>(uow);
         var sp = services.BuildServiceProvider();
 
-        var syncService = new FundSyncService(sp, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker());
+        var syncService = new FundSyncService(sp, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker(), new SingleFundRunGuard());
 
         // 1. First click fills only missing dates (5 dates: 10/18, 10/19, 10/21, 10/22, 10/25)
         var res1 = await syncService.FetchMissingPricesForFundAsync(50, "AdminTester");
@@ -364,7 +363,6 @@ public class FundPriceHistoryBackfillTests
     [Fact]
     public async Task FetchMissingPricesForFundAsync_NoSourceData_ReportsClearly()
     {
-        FundSyncService.ResetSingleFundCooldownsForTesting();
 
         var fundRepo = new InMemoryFundRepository();
         fundRepo.Funds.Add(new Fund
@@ -391,7 +389,7 @@ public class FundPriceHistoryBackfillTests
         services.AddSingleton<IUnitOfWork>(uow);
         var sp = services.BuildServiceProvider();
 
-        var syncService = new FundSyncService(sp, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker());
+        var syncService = new FundSyncService(sp, NullLogger<FundSyncService>.Instance, new FundSyncProgressTracker(), new SingleFundRunGuard());
 
         var res = await syncService.FetchMissingPricesForFundAsync(51, "AdminTester");
         Assert.True(res.NothingMissing);
