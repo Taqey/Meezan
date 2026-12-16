@@ -1,4 +1,4 @@
-﻿using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
@@ -312,7 +312,7 @@ public partial class FundSyncService : IFundSyncService
 
             _logger.LogInformation("Fund price sync completed: {Updated} updated, {Failed} failed, {New} new, {Missing} missing, duration: {Duration}s",
                 updatedFunds, failedFunds, newFundsDetected, missingFundsReported, durationSeconds);
-            _tracker.SetCompleted($"Ø§ÙƒØªÙ…Ù„ ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø£Ø³Ø¹Ø§Ø±: {updatedFunds} ØµÙ†Ø¯ÙˆÙ‚ ÙÙŠ {durationSeconds} Ø«Ø§Ù†ÙŠØ©");
+            _tracker.SetCompleted($"اكتمل تحديث الأسعار: {updatedFunds} صندوق في {durationSeconds} ثانية");
 
             return new FundPriceSyncResultDto(
                 TotalSndukFunds: sndukFunds.Length,
@@ -370,7 +370,7 @@ public partial class FundSyncService : IFundSyncService
                 AlreadyRunning = true,
                 RanAtUtc = nowUtc,
                 TriggeredBy = triggeredBy,
-                Message = "Ø¬Ø§Ø±ÙŠ Ø³Ø­Ø¨ Ø§Ù„Ø£Ø³Ø¹Ø§Ø± Ù„Ù‡Ø°Ø§ Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚ Ø¨Ø§Ù„ÙØ¹Ù„ØŒ ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±"
+                Message = "جاري سحب الأسعار لهذا الصندوق بالفعل، يرجى الانتظار"
             };
         }
 
@@ -392,7 +392,7 @@ public partial class FundSyncService : IFundSyncService
                         CooldownRemainingSeconds = remaining,
                         RanAtUtc = nowUtc,
                         TriggeredBy = triggeredBy,
-                        Message = $"ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø± {remaining} Ø«Ø§Ù†ÙŠØ© Ù‚Ø¨Ù„ Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø© Ù„Ù‡Ø°Ø§ Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚"
+                        Message = $"يرجى الانتظار {remaining} ثانية قبل إعادة المحاولة لهذا الصندوق"
                     };
                 }
             }
@@ -408,7 +408,7 @@ public partial class FundSyncService : IFundSyncService
             var fund = await fundRepo.GetByIdAsync(fundId, cancellationToken);
             if (fund == null)
             {
-                throw new KeyNotFoundException($"Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚ Ø±Ù‚Ù… {fundId} ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯");
+                throw new KeyNotFoundException($"الصندوق رقم {fundId} غير موجود");
             }
 
             var result = new FetchFundMissingPricesResultDto
@@ -424,7 +424,7 @@ public partial class FundSyncService : IFundSyncService
             if (fund.SndukId <= 0)
             {
                 result.NothingMissing = true;
-                result.Message = "Ù‡Ø°Ø§ Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚ ØºÙŠØ± Ù…Ø±ØªØ¨Ø· Ø¨Ù…Ø¹Ø±Ù Ù…ØµØ¯Ø± Ø®Ø§Ø±Ø¬ÙŠ (SNDUK)";
+                result.Message = "هذا الصندوق غير مرتبط بمعرف مصدر خارجي (SNDUK)";
                 _logger.LogWarning(
                     "SingleFundMissingPrices skipped (no SndukId): Fund={Code} ({FundId}), User={User}, Time={Time:o}",
                     fund.Code, fund.Id, triggeredBy, nowUtc);
@@ -494,7 +494,7 @@ public partial class FundSyncService : IFundSyncService
             if (perfResponse?.Data == null || perfResponse.Data.Length == 0)
             {
                 result.NothingMissing = true;
-                result.Message = "Ù„Ø§ ØªØªÙˆÙØ± Ø¨ÙŠØ§Ù†Ø§Øª ØªØ§Ø±ÙŠØ®ÙŠØ© Ù„Ù‡Ø°Ø§ Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚ ÙÙŠ Ø§Ù„Ù…ØµØ¯Ø± Ø­Ø§Ù„ÙŠØ§Ù‹";
+                result.Message = "لا تتوفر بيانات تاريخية لهذا الصندوق في المصدر حالياً";
                 await LogSingleFundRunAsync(logRepo, detailRepo, uow, fund, triggeredBy, nowUtc, result, null, cancellationToken);
                 _logger.LogInformation(
                     "SingleFundMissingPrices no source data: Fund={Code} ({FundId}), User={User}, Time={Time:o}, Ranges={Ranges}, Added=0",
@@ -570,16 +570,16 @@ public partial class FundSyncService : IFundSyncService
                 }
 
                 result.NothingMissing = false;
-                var rangesText = string.Join("ØŒ ", FormatDateRanges(addedDates));
+                var rangesText = string.Join("، ", FormatDateRanges(addedDates));
                 var sourceLackText = result.SourceMissingDates.Count > 0
-                    ? $" (Ø£ÙŠØ§Ù… Ù„Ø§ ØªØªÙˆÙØ± Ù„Ù‡Ø§ Ø£Ø³Ø¹Ø§Ø± ÙÙŠ Ø§Ù„Ù…ØµØ¯Ø±/Ø¹Ø·Ù„Ø§Øª: {string.Join("ØŒ ", result.SourceMissingDates)})"
+                    ? $" (أيام لا تتوفر لها أسعار في المصدر/عطلات: {string.Join("، ", result.SourceMissingDates)})"
                     : string.Empty;
-                result.Message = $"ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© {newPoints.Count} Ø³Ø¹Ø± Ù†Ø§Ù‚Øµ Ø¨Ù†Ø¬Ø§Ø­ Ù„Ù„ÙØªØ±Ø§Øª: {rangesText}{sourceLackText}";
+                result.Message = $"تمت إضافة {newPoints.Count} سعر ناقص بنجاح للفترات: {rangesText}{sourceLackText}";
             }
             else
             {
                 result.NothingMissing = true;
-                result.Message = "Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ø³Ø¹Ø§Ø± Ù†Ø§Ù‚ØµØ©";
+                result.Message = "لا توجد أسعار ناقصة";
             }
 
             await LogSingleFundRunAsync(logRepo, detailRepo, uow, fund, triggeredBy, nowUtc, result, null, cancellationToken);
@@ -605,40 +605,8 @@ public partial class FundSyncService : IFundSyncService
         }
     }
 
-    private static List<string> FormatDateRanges(IReadOnlyList<DateTime> sortedDates)
-    {
-        var ranges = new List<string>();
-        if (sortedDates.Count == 0) return ranges;
+    private static List<string> FormatDateRanges(IReadOnlyList<DateTime> sortedDates) => FundSyncParsers.FormatDateRanges(sortedDates);
 
-        var ordered = sortedDates.Select(d => d.Date).Distinct().OrderBy(d => d).ToList();
-        var rangeStart = ordered[0];
-        var prev = ordered[0];
-
-        for (int i = 1; i < ordered.Count; i++)
-        {
-            var curr = ordered[i];
-            var gapDays = (curr - prev).TotalDays;
-            var isWeekendBridge = gapDays <= 3 && prev.DayOfWeek == DayOfWeek.Thursday && curr.DayOfWeek == DayOfWeek.Sunday;
-            if (gapDays <= 1 || isWeekendBridge)
-            {
-                prev = curr;
-            }
-            else
-            {
-                ranges.Add(rangeStart == prev
-                    ? rangeStart.ToString("yyyy-MM-dd")
-                    : $"{rangeStart:yyyy-MM-dd} Ø¥Ù„Ù‰ {prev:yyyy-MM-dd}");
-                rangeStart = curr;
-                prev = curr;
-            }
-        }
-
-        ranges.Add(rangeStart == prev
-            ? rangeStart.ToString("yyyy-MM-dd")
-            : $"{rangeStart:yyyy-MM-dd} Ø¥Ù„Ù‰ {prev:yyyy-MM-dd}");
-
-        return ranges;
-    }
 
     private static async Task LogSingleFundRunAsync(
         IFundSyncLogRepository logRepo,
@@ -683,262 +651,12 @@ public partial class FundSyncService : IFundSyncService
         await uow.SaveChangesAsync(ct);
     }
 
-    public async Task<HistoricalDataPreviewResultDto> PreviewHistoricalDataAsync(int? fundId = null, CancellationToken cancellationToken = default)
-    {
-        using var scope = _services.CreateScope();
-        var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
-        var priceRepo = scope.ServiceProvider.GetRequiredService<IFundPriceHistoryRepository>();
-        var sndukClient = scope.ServiceProvider.GetRequiredService<ISndukFundClient>();
+    public Task<HistoricalDataPreviewResultDto> PreviewHistoricalDataAsync(int? fundId = null, CancellationToken cancellationToken = default)
+        => new FundHistoricalImportService(_services, _logger).PreviewHistoricalDataAsync(fundId, cancellationToken);
 
-        var allFunds = await fundRepo.GetAllAsync(cancellationToken);
-        if (fundId.HasValue)
-        {
-            allFunds = allFunds.Where(f => f.Id == fundId.Value).ToList();
-        }
+    public Task<HistoricalDataCommitResultDto> CommitHistoricalDataAsync(int? fundId = null, bool overwriteDifferent = false, CancellationToken cancellationToken = default)
+        => new FundHistoricalImportService(_services, _logger).CommitHistoricalDataAsync(fundId, overwriteDifferent, cancellationToken);
 
-        var fundItems = new List<HistoricalDataPreviewFundItemDto>();
-        int totalMissing = 0;
-        int totalDiff = 0;
-        int fundsWithGaps = 0;
-
-        foreach (var fund in allFunds)
-        {
-            if (cancellationToken.IsCancellationRequested) break;
-            if (fund.SndukId <= 0) continue;
-
-            var perf = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "ALL", cancellationToken);
-            if (perf?.Data == null || perf.Data.Length == 0)
-            {
-                // Fallback to 3Y if ALL is empty
-                perf = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "3Y", cancellationToken);
-            }
-
-            var srcData = perf?.Data ?? [];
-            var myHistory = await priceRepo.GetByFundIdAsync(fund.Id, cancellationToken);
-            var myHistoryByDate = myHistory.ToDictionary(p => p.Date.ToString("yyyy-MM-dd"), p => p.Price);
-
-            int matching = 0;
-            var missingDates = new List<string>();
-            var diffPoints = new List<HistoricalDataDiffPointDto>();
-
-            foreach (var pt in srcData)
-            {
-                if (!DateTime.TryParse(pt.Date, out var ptDate)) continue;
-                var d = ptDate.Date;
-                if (d.DayOfWeek == DayOfWeek.Friday || d.DayOfWeek == DayOfWeek.Saturday) continue;
-                var dateStr = d.ToString("yyyy-MM-dd");
-
-                if (!decimal.TryParse(pt.Price, out var srcPrice) || srcPrice <= 0) continue;
-
-                if (myHistoryByDate.TryGetValue(dateStr, out var myPrice))
-                {
-                    if (Math.Abs(myPrice - srcPrice) < 0.0001m)
-                    {
-                        matching++;
-                    }
-                    else
-                    {
-                        var diffPct = myPrice != 0 ? Math.Round(((srcPrice - myPrice) / myPrice) * 100m, 2) : 0m;
-                        diffPoints.Add(new HistoricalDataDiffPointDto(dateStr, myPrice, srcPrice, diffPct));
-                    }
-                }
-                else
-                {
-                    missingDates.Add(dateStr);
-                }
-            }
-
-            if (missingDates.Count > 0 || diffPoints.Count > 0)
-            {
-                fundsWithGaps++;
-            }
-            totalMissing += missingDates.Count;
-            totalDiff += diffPoints.Count;
-
-            fundItems.Add(new HistoricalDataPreviewFundItemDto(
-                FundId: fund.Id,
-                FundCode: fund.Code,
-                FundNameAr: fund.NameAr,
-                SndukId: fund.SndukId,
-                SourcePointsCount: srcData.Length,
-                MyPointsCount: myHistory.Count,
-                MatchingCount: matching,
-                MissingCount: missingDates.Count,
-                DifferentCount: diffPoints.Count,
-                MissingDates: missingDates,
-                DifferentPoints: diffPoints));
-
-            if (allFunds.Count > 1)
-            {
-                await Task.Delay(300, cancellationToken);
-            }
-        }
-
-        return new HistoricalDataPreviewResultDto(
-            TotalFundsInspected: allFunds.Count,
-            FundsWithGaps: fundsWithGaps,
-            TotalMissingPoints: totalMissing,
-            TotalDifferentPoints: totalDiff,
-            Funds: fundItems);
-    }
-
-    public async Task<HistoricalDataCommitResultDto> CommitHistoricalDataAsync(int? fundId = null, bool overwriteDifferent = false, CancellationToken cancellationToken = default)
-    {
-        using var scope = _services.CreateScope();
-        var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
-        var priceRepo = scope.ServiceProvider.GetRequiredService<IFundPriceHistoryRepository>();
-        var sndukClient = scope.ServiceProvider.GetRequiredService<ISndukFundClient>();
-        var logRepo = scope.ServiceProvider.GetRequiredService<IFundSyncLogRepository>();
-        var detailRepo = scope.ServiceProvider.GetRequiredService<IFundSyncLogDetailRepository>();
-        var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-
-        var allFunds = await fundRepo.GetAllAsync(cancellationToken);
-        if (fundId.HasValue)
-        {
-            allFunds = allFunds.Where(f => f.Id == fundId.Value).ToList();
-        }
-
-        var startUtc = DateTime.UtcNow;
-        var syncLog = new FundSyncLog
-        {
-            TriggeredBy = "Admin",
-            Mode = "Historical",
-            Status = FundSyncStatus.Running,
-            TotalFunds = allFunds.Count,
-            RunAt = startUtc
-        };
-        await logRepo.AddAsync(syncLog, cancellationToken);
-        await uow.SaveChangesAsync(cancellationToken);
-
-        int totalInserted = 0;
-        int totalOverwritten = 0;
-        var fundResults = new List<HistoricalDataCommitFundResultDto>();
-        var details = new List<FundSyncLogDetail>();
-
-        foreach (var fund in allFunds)
-        {
-            if (cancellationToken.IsCancellationRequested) break;
-            if (fund.SndukId <= 0) continue;
-
-            int fundInserted = 0;
-            int fundOverwritten = 0;
-            string? fundError = null;
-
-            try
-            {
-                var perf = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "ALL", cancellationToken);
-                if (perf?.Data == null || perf.Data.Length == 0)
-                {
-                    perf = await sndukClient.GetFundPerformanceAsync(fund.SndukId, "3Y", cancellationToken);
-                }
-
-                var srcData = perf?.Data ?? [];
-                var myHistory = await priceRepo.GetByFundIdAsync(fund.Id, cancellationToken);
-                var myHistoryByDate = myHistory.ToDictionary(p => p.Date.Date, p => p);
-
-                var toInsert = new List<FundPriceHistory>();
-                var toUpdate = new List<FundPriceHistory>();
-
-                foreach (var pt in srcData)
-                {
-                    if (!DateTime.TryParse(pt.Date, out var ptDate)) continue;
-                    var d = ptDate.Date;
-                    if (d.DayOfWeek == DayOfWeek.Friday || d.DayOfWeek == DayOfWeek.Saturday) continue;
-                    if (!decimal.TryParse(pt.Price, out var srcPrice) || srcPrice <= 0) continue;
-
-                    if (myHistoryByDate.TryGetValue(d, out var existingRow))
-                    {
-                        if (overwriteDifferent && Math.Abs(existingRow.Price - srcPrice) >= 0.0001m)
-                        {
-                            existingRow.Price = srcPrice;
-                            existingRow.Change = ParseDecimal(pt.Change);
-                            existingRow.Performance = ParseDecimal(pt.Performance);
-                            toUpdate.Add(existingRow);
-                            fundOverwritten++;
-                        }
-                    }
-                    else
-                    {
-                        toInsert.Add(new FundPriceHistory
-                        {
-                            FundId = fund.Id,
-                            Date = d,
-                            Price = srcPrice,
-                            Change = ParseDecimal(pt.Change),
-                            Performance = ParseDecimal(pt.Performance),
-                            CreatedAt = DateTime.UtcNow
-                        });
-                        fundInserted++;
-                        myHistoryByDate[d] = toInsert[^1];
-                    }
-                }
-
-                if (toInsert.Count > 0) await priceRepo.AddRangeAsync(toInsert, cancellationToken);
-                if (toUpdate.Count > 0) priceRepo.UpdateRange(toUpdate);
-                if (toInsert.Count > 0 || toUpdate.Count > 0) await uow.SaveChangesAsync(cancellationToken);
-
-                totalInserted += fundInserted;
-                totalOverwritten += fundOverwritten;
-
-                details.Add(new FundSyncLogDetail
-                {
-                    FundSyncLogId = syncLog.Id,
-                    FundId = fund.Id,
-                    FundCode = fund.Code,
-                    Status = FundSyncDetailStatus.Success,
-                    ErrorMessage = $"Inserted={fundInserted}, Overwritten={fundOverwritten}",
-                    AttemptedAt = DateTime.UtcNow
-                });
-
-                fundResults.Add(new HistoricalDataCommitFundResultDto(fund.Id, fund.Code, fundInserted, fundOverwritten, true, null));
-            }
-            catch (Exception ex)
-            {
-                fundError = ex.Message;
-                _logger.LogError(ex, "Historical commit failed for fund {Code}", fund.Code);
-
-                details.Add(new FundSyncLogDetail
-                {
-                    FundSyncLogId = syncLog.Id,
-                    FundId = fund.Id,
-                    FundCode = fund.Code,
-                    Status = FundSyncDetailStatus.Failed,
-                    ErrorMessage = ex.Message,
-                    AttemptedAt = DateTime.UtcNow
-                });
-
-                fundResults.Add(new HistoricalDataCommitFundResultDto(fund.Id, fund.Code, 0, 0, false, ex.Message));
-            }
-
-            if (allFunds.Count > 1) await Task.Delay(300, cancellationToken);
-        }
-
-        var endUtc = DateTime.UtcNow;
-        syncLog.Status = fundResults.Any(r => !r.Success) ? FundSyncStatus.Partial : FundSyncStatus.Success;
-        syncLog.FinishedAt = endUtc;
-        syncLog.DurationSeconds = (int)Math.Max(0, (endUtc - startUtc).TotalSeconds);
-        syncLog.UpdatedFunds = fundResults.Count(r => r.InsertedCount > 0 || r.OverwrittenCount > 0);
-        syncLog.FailedFunds = fundResults.Count(r => !r.Success);
-        syncLog.SkippedFunds = fundResults.Count(r => r.Success && r.InsertedCount == 0 && r.OverwrittenCount == 0);
-        syncLog.ErrorSummary = $"Inserted={totalInserted}, Overwritten={totalOverwritten}";
-
-        logRepo.Update(syncLog);
-        if (details.Count > 0) await detailRepo.AddRangeAsync(details, cancellationToken);
-        await uow.SaveChangesAsync(cancellationToken);
-
-        // Invalidate price caches
-        var invalidator = scope.ServiceProvider.GetService<IFundPriceCacheInvalidator>();
-        if (invalidator != null)
-        {
-            await invalidator.InvalidatePriceCacheAsync(cancellationToken);
-        }
-
-        return new HistoricalDataCommitResultDto(
-            TotalFundsProcessed: fundResults.Count,
-            TotalInsertedPoints: totalInserted,
-            TotalOverwrittenPoints: totalOverwritten,
-            Funds: fundResults);
-    }
 
     public async Task<CheckNewFundsResultDto> CheckNewFundsAsync(string triggeredBy, CancellationToken cancellationToken = default)
     {
@@ -1097,71 +815,7 @@ public partial class FundSyncService : IFundSyncService
             Failures: failures);
     }
 
-    public async Task<FundCompareChartDto> GetFundCompareChartAsync(int fundId, string timeframe = "1Y", CancellationToken cancellationToken = default)
-    {
-        using var scope = _services.CreateScope();
-        var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
-        var priceRepo = scope.ServiceProvider.GetRequiredService<IFundPriceHistoryRepository>();
-        var sndukClient = scope.ServiceProvider.GetRequiredService<ISndukFundClient>();
-
-        var fund = await fundRepo.GetByIdAsync(fundId, cancellationToken);
-        if (fund == null) throw new KeyNotFoundException($"Ø§Ù„ØµÙ†Ø¯ÙˆÙ‚ Ø±Ù‚Ù… {fundId} ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯");
-
-        var perf = await sndukClient.GetFundPerformanceAsync(fund.SndukId, timeframe, cancellationToken);
-        var srcData = perf?.Data ?? [];
-
-        var myHistory = await priceRepo.GetByFundIdAsync(fund.Id, cancellationToken);
-        var myMap = myHistory.ToDictionary(p => p.Date.ToString("yyyy-MM-dd"), p => p.Price);
-        var srcMap = new Dictionary<string, decimal>();
-
-        foreach (var pt in srcData)
-        {
-            if (DateTime.TryParse(pt.Date, out var d) && decimal.TryParse(pt.Price, out var pr) && pr > 0)
-            {
-                if (d.DayOfWeek != DayOfWeek.Friday && d.DayOfWeek != DayOfWeek.Saturday)
-                {
-                    srcMap[d.ToString("yyyy-MM-dd")] = pr;
-                }
-            }
-        }
-
-        // Union of all dates
-        var allDates = myMap.Keys.Concat(srcMap.Keys).Distinct().OrderBy(d => d).ToList();
-
-        // Filter based on timeframe start
-        if (allDates.Count > 0 && timeframe != "ALL")
-        {
-            var lastDate = DateTime.Parse(allDates[^1]);
-            DateTime startDate = timeframe switch
-            {
-                "1W" => lastDate.AddDays(-7),
-                "1M" => lastDate.AddMonths(-1),
-                "3M" => lastDate.AddMonths(-3),
-                "6M" => lastDate.AddMonths(-6),
-                "1Y" => lastDate.AddYears(-1),
-                "3Y" => lastDate.AddYears(-3),
-                _ => DateTime.MinValue
-            };
-
-            allDates = allDates.Where(d => DateTime.Parse(d) >= startDate).ToList();
-        }
-
-        var points = new List<FundCompareSeriesPointDto>();
-        foreach (var date in allDates)
-        {
-            decimal? myVal = myMap.TryGetValue(date, out var mp) ? mp : null;
-            decimal? srcVal = srcMap.TryGetValue(date, out var sp) ? sp : null;
-            bool isMissing = !myVal.HasValue && srcVal.HasValue;
-            bool isDiff = myVal.HasValue && srcVal.HasValue && Math.Abs(myVal.Value - srcVal.Value) >= 0.0001m;
-
-            points.Add(new FundCompareSeriesPointDto(date, myVal, srcVal, isMissing, isDiff));
-        }
-
-        return new FundCompareChartDto(
-            FundId: fund.Id,
-            FundCode: fund.Code,
-            FundNameAr: fund.NameAr,
-            Currency: fund.Currency,
-            Points: points);
-    }
+    public Task<FundCompareChartDto> GetFundCompareChartAsync(int fundId, string timeframe = "1Y", CancellationToken cancellationToken = default)
+        => new FundCompareChartService(_services).GetFundCompareChartAsync(fundId, timeframe, cancellationToken);
 }
+

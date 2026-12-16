@@ -194,15 +194,7 @@ public class RunCombinedScrapeCommandHandler
 
             var peerData = peerSource
                 .Where(r => r.Stock.SectorId.HasValue)
-                .Select(r =>
-                {
-                    var values = GetValuationSource(r);
-                    return new FairValueCalculator.SectorPeerData(
-                        StockId: r.Stock.Id,
-                        SectorId: r.Stock.SectorId,
-                        PeRatio: values.PeRatio,
-                        PbRatio: values.PbRatio);
-                })
+                .Select(StockScrapeValuationResolver.ToPeerData)
                 .ToList();
 
             var sectorMedians = FairValueCalculator.ComputeSectorMedians(peerData);
@@ -214,8 +206,8 @@ public class RunCombinedScrapeCommandHandler
             // Log sector-median detail at debug level for verification
             foreach (var (sid, med) in sectorMedians)
             {
-                var medPe = ComputeListMedian(med.PeValues);
-                var medPb = ComputeListMedian(med.PbValues);
+                var medPe = StockScrapeValuationResolver.ComputeListMedian(med.PeValues);
+                var medPb = StockScrapeValuationResolver.ComputeListMedian(med.PbValues);
                 _logger.LogDebug(
                     "Sector {SectorId}: {PeCount} PE peers (median={MedianPE:F2}), " +
                     "{PbCount} PB peers (median={MedianPB:F2})",
@@ -229,7 +221,7 @@ public class RunCombinedScrapeCommandHandler
             foreach (var raw in rawScraped)
             {
                 sectorMedians.TryGetValue(raw.Stock.SectorId ?? -1, out var medians);
-                var snapshot = BuildSnapshot(raw, medians);
+                var snapshot = StockScrapeValuationResolver.BuildSnapshot(raw, medians);
                 snapshots.Add(snapshot);
             }
 
@@ -401,8 +393,8 @@ public class RunCombinedScrapeCommandHandler
             else
             {
                 var latestClose = stock.MarketData?.ClosingPrice;
-                var peRatio = CalculateRatio(latestClose, md.Eps);
-                var pbRatio = CalculateRatio(latestClose, md.BookValue);
+                var peRatio = StockScrapeValuationResolver.CalculateRatio(latestClose, md.Eps);
+                var pbRatio = StockScrapeValuationResolver.CalculateRatio(latestClose, md.BookValue);
                 var shares = md.SharesOutstanding ?? stock.MarketData?.SharesOutstanding;
                 decimal? marketVal = (latestClose.HasValue && shares.HasValue && shares.Value > 0)
                     ? latestClose.Value * shares.Value
@@ -471,128 +463,5 @@ public class RunCombinedScrapeCommandHandler
         }
 
         return new RawStockScrape(stock, mdEntity, srEntity, isNotFound, isStale);
-    }
-
-    // ── Phase 3 helper: build the final snapshot with fair-value applied ──────
-
-    private StockScrapedSnapshot BuildSnapshot(
-        RawStockScrape raw,
-        FairValueCalculator.SectorMedians? sectorMedians)
-    {
-        StockFairValue? fvEntity = null;
-        List<StockFairValueMethod>? fvMethods = null;
-
-        var values = GetValuationSource(raw);
-        // Every stock with scraped market data gets a fair-value row — including
-        // "Unavailable" ones (FairValue null, 0 methods) when no valuation input exists.
-        // Skipping these used to leave no row at all, which the UI read as a fake
-        // "قريبة من العادلة — 0.00" verdict. 404 stocks (MarketData null) get no row.
-        if (raw.MarketData is not null)
-        {
-            var inputValues = new FairValueCalculator.ScrapedMarketDataValues(
-                Eps: values.Eps,
-                PeRatio: values.PeRatio,
-                BookValue: values.BookValue,
-                PbRatio: values.PbRatio
-            );
-
-            // Primary fair value: Graham only
-            var grahamResult = FairValueCalculator.ComputeGrahamOnly(inputValues, values.ClosingPrice);
-
-            // Individual methods for detail display (4 methods, no aggregation)
-            var individualMethods = FairValueCalculator.ComputeIndividualMethods(
-                inputValues,
-                sectorMedians,
-                raw.Stock.SectorId);
-
-            // Persist Graham result as primary fair value
-            fvEntity = new StockFairValue
-            {
-                StockId = raw.Stock.Id,
-                FairValue = grahamResult.FairValue,
-                PriceComparison = grahamResult.Comparison,
-                FairValueDiff = grahamResult.DiffAbs,
-                FairValueDiffPct = grahamResult.DiffPct,
-                MethodsUsedCount = grahamResult.MethodsUsedCount,
-                MethodsExcludedCount = grahamResult.MethodsExcludedCount,
-                Confidence = grahamResult.Confidence,
-                ComputedAt = DateTime.UtcNow
-            };
-
-            fvMethods = individualMethods.Select(m => new StockFairValueMethod
-            {
-                MethodName = m.Name,
-                EstimatedValue = m.Value,
-                IsOutlier = m.IsOutlier
-            }).ToList();
-        }
-
-        return new StockScrapedSnapshot(
-            StockId: raw.Stock.Id,
-            Ticker: raw.Stock.Ticker,
-            MarketData: raw.MarketData,
-            FairValue: fvEntity,
-            FairValueMethods: fvMethods,
-            SupportResistance: raw.SupportResistance
-        );
-    }
-
-    // ── Utility: median of a list ─────────────────────────────────────────────
-
-    private static double? ComputeListMedian(IReadOnlyList<double> values)
-    {
-        if (values.Count == 0) return null;
-        var sorted = values.OrderBy(v => v).ToList();
-        int mid = sorted.Count / 2;
-        return sorted.Count % 2 == 1
-            ? sorted[mid]
-            : (sorted[mid - 1] + sorted[mid]) / 2.0;
-    }
-
-    private static decimal? CalculateRatio(decimal? numerator, decimal? denominator)
-    {
-        if (!numerator.HasValue || !denominator.HasValue || denominator.Value <= 0)
-        {
-            return null;
-        }
-
-        return Math.Round(numerator.Value / denominator.Value, 4, MidpointRounding.AwayFromZero);
-    }
-
-    private static ValuationValues GetValuationSource(RawStockScrape raw)
-    {
-        var md = raw.MarketData;
-        var existing = raw.Stock.MarketData;
-        return new ValuationValues(
-            Eps: md?.Eps ?? existing?.Eps,
-            PeRatio: md?.PeRatio ?? existing?.PeRatio,
-            BookValue: md?.BookValue ?? existing?.BookValue,
-            PbRatio: md?.PbRatio ?? existing?.PbRatio,
-            ClosingPrice: md?.ClosingPrice ?? existing?.ClosingPrice);
-    }
-
-    // ── Private intermediate container ────────────────────────────────────────
-
-    private sealed record RawStockScrape(
-        Stock Stock,
-        StockMarketData? MarketData,
-        StockSupportResistance? SupportResistance,
-        bool IsNotFound = false,
-        bool IsStale = false
-    );
-
-    private sealed record ValuationValues(
-        decimal? Eps,
-        decimal? PeRatio,
-        decimal? BookValue,
-        decimal? PbRatio,
-        decimal? ClosingPrice)
-    {
-        public bool HasAnyValue =>
-            Eps.HasValue ||
-            PeRatio.HasValue ||
-            BookValue.HasValue ||
-            PbRatio.HasValue ||
-            ClosingPrice.HasValue;
     }
 }

@@ -1,9 +1,8 @@
 using Meezan.Application.Common.Interfaces.Caching;
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
-using Meezan.Application.Common.Services.Market;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
+using Meezan.Domain.Services;
 using Meezan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,118 +13,29 @@ public class SectorDailyService : ISectorDailyService
 {
     private readonly ApplicationDbContext _db;
     private readonly ILogger<SectorDailyService> _logger;
-
-    public const string UsdEgpRateKey = "USD_EGP_RATE";
-    public const string WeightingMethodKey = "SECTOR_CHANGE_WEIGHTING";
-    public const string ExternalSectorPullKey = "EXTERNAL_SECTOR_PULL_ENABLED";
-
-    public const decimal DefaultUsdEgpRate = 55.35m;
-    public const string DefaultWeightingMethod = "marketCap"; // marketCap | displayedWeight
-
     private readonly IIndexStaticCache? _indexStaticCache;
+    private readonly SectorDailySettingsStore _settings;
+
+    public const string UsdEgpRateKey = SectorDailySettingsStore.UsdEgpRateKey;
+    public const string WeightingMethodKey = SectorDailySettingsStore.WeightingMethodKey;
+    public const string ExternalSectorPullKey = SectorDailySettingsStore.ExternalSectorPullKey;
+    public const decimal DefaultUsdEgpRate = SectorDailySettingsStore.DefaultUsdEgpRate;
+    public const string DefaultWeightingMethod = SectorDailySettingsStore.DefaultWeightingMethod;
 
     public SectorDailyService(ApplicationDbContext db, ILogger<SectorDailyService> logger, IIndexStaticCache? indexStaticCache = null)
     {
         _db = db;
         _logger = logger;
         _indexStaticCache = indexStaticCache;
+        _settings = new SectorDailySettingsStore(db);
     }
 
-    public async Task<decimal> GetUsdEgpRateAsync(CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Key == UsdEgpRateKey, ct);
-        if (setting != null && decimal.TryParse(setting.Value, out var val) && val > 0)
-        {
-            return val;
-        }
-        return DefaultUsdEgpRate;
-    }
-
-    public async Task SetUsdEgpRateAsync(decimal rate, CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.FirstOrDefaultAsync(s => s.Key == UsdEgpRateKey, ct);
-        if (setting == null)
-        {
-            setting = new SystemSetting
-            {
-                Key = UsdEgpRateKey,
-                Value = rate.ToString("F4"),
-                Description = "USD to EGP exchange rate for market cap weighting",
-                UpdatedAt = DateTime.UtcNow
-            };
-            _db.SystemSettings.Add(setting);
-        }
-        else
-        {
-            setting.Value = rate.ToString("F4");
-            setting.UpdatedAt = DateTime.UtcNow;
-        }
-        await _db.SaveChangesAsync(ct);
-    }
-
-    public async Task<string> GetWeightingMethodAsync(CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Key == WeightingMethodKey, ct);
-        if (setting != null && !string.IsNullOrWhiteSpace(setting.Value))
-        {
-            return setting.Value.Trim();
-        }
-        return DefaultWeightingMethod;
-    }
-
-    public async Task SetWeightingMethodAsync(string method, CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.FirstOrDefaultAsync(s => s.Key == WeightingMethodKey, ct);
-        if (setting == null)
-        {
-            setting = new SystemSetting
-            {
-                Key = WeightingMethodKey,
-                Value = method.Trim(),
-                Description = "Sector daily change weighting: marketCap | displayedWeight",
-                UpdatedAt = DateTime.UtcNow
-            };
-            _db.SystemSettings.Add(setting);
-        }
-        else
-        {
-            setting.Value = method.Trim();
-            setting.UpdatedAt = DateTime.UtcNow;
-        }
-        await _db.SaveChangesAsync(ct);
-    }
-
-    public async Task<bool> IsExternalSectorPullEnabledAsync(CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Key == ExternalSectorPullKey, ct);
-        if (setting != null && bool.TryParse(setting.Value, out var enabled))
-        {
-            return enabled;
-        }
-        return false; // Default false as required
-    }
-
-    public async Task SetExternalSectorPullEnabledAsync(bool enabled, CancellationToken ct = default)
-    {
-        var setting = await _db.SystemSettings.FirstOrDefaultAsync(s => s.Key == ExternalSectorPullKey, ct);
-        if (setting == null)
-        {
-            setting = new SystemSetting
-            {
-                Key = ExternalSectorPullKey,
-                Value = enabled.ToString().ToLowerInvariant(),
-                Description = "Flag to enable/disable external Mubasher sector quotes scraping",
-                UpdatedAt = DateTime.UtcNow
-            };
-            _db.SystemSettings.Add(setting);
-        }
-        else
-        {
-            setting.Value = enabled.ToString().ToLowerInvariant();
-            setting.UpdatedAt = DateTime.UtcNow;
-        }
-        await _db.SaveChangesAsync(ct);
-    }
+    public Task<decimal> GetUsdEgpRateAsync(CancellationToken ct = default) => _settings.GetUsdEgpRateAsync(ct);
+    public Task SetUsdEgpRateAsync(decimal rate, CancellationToken ct = default) => _settings.SetUsdEgpRateAsync(rate, ct);
+    public Task<string> GetWeightingMethodAsync(CancellationToken ct = default) => _settings.GetWeightingMethodAsync(ct);
+    public Task SetWeightingMethodAsync(string method, CancellationToken ct = default) => _settings.SetWeightingMethodAsync(method, ct);
+    public Task<bool> IsExternalSectorPullEnabledAsync(CancellationToken ct = default) => _settings.IsExternalSectorPullEnabledAsync(ct);
+    public Task SetExternalSectorPullEnabledAsync(bool enabled, CancellationToken ct = default) => _settings.SetExternalSectorPullEnabledAsync(enabled, ct);
 
     public async Task<List<SectorDaily>> RecalculateSectorsAsync(List<int>? affectedSectorIds, string reason, CancellationToken ct = default)
     {
@@ -419,7 +329,7 @@ public class SectorDailyService : ISectorDailyService
             var sectorStocks = currentStocks.Where(s => s.SectorId == sector.Id).ToList();
             int stocksTotal = sectorStocks.Count;
 
-            var validItems = new List<StockCalcItem>();
+            var validItems = new List<SectorStockCalcItem>();
             decimal totalSectorMarketCap = 0m;
             decimal potentialWeightSum = 0m;
 
@@ -501,7 +411,7 @@ public class SectorDailyService : ISectorDailyService
 
                 potentialWeightSum += rawWeight;
 
-                validItems.Add(new StockCalcItem(
+                validItems.Add(new SectorStockCalcItem(
                     stock.Ticker,
                     rawWeight,
                     r_i,
@@ -510,106 +420,14 @@ public class SectorDailyService : ISectorDailyService
                 ));
             }
 
-            int stocksUsed = validItems.Count;
-            int advancers = validItems.Count(i => i.ChangePct > 0m);
-            int decliners = validItems.Count(i => i.ChangePct < 0m);
-            int unchanged = validItems.Count(i => i.ChangePct == 0m);
-
-            if (stocksUsed == 0 || potentialWeightSum <= 0)
-            {
-                // Store null when no stock has data
-                results.Add(new SectorDaily
-                {
-                    SectorId = sector.Id,
-                    TradingDate = tradingDate,
-                    ChangePct = null,
-                    ChangePctUncapped = null,
-                    TotalMarketCap = totalSectorMarketCap,
-                    Advancers = 0,
-                    Decliners = 0,
-                    Unchanged = 0,
-                    StocksUsed = 0,
-                    StocksTotal = stocksTotal,
-                    CoveragePct = 0m,
-                    Approximate = true,
-                    ShareOfWeightRose = 0m,
-                    TopContributorsJson = "[]",
-                    MethodUsed = weightingMethod,
-                    ComputedAt = DateTime.UtcNow
-                });
-                continue;
-            }
-
-            // Thndr-style Market Value Weighted Calculation:
-            // Sector return is the market-value weighted average change of the stocks:
-            // sector_return = sum(stock_change_% * market_value) / sum(market_value)
-            decimal sumMarketValues = 0m;
-            decimal sumWeightedReturn = 0m;
-            decimal weightRoseSum = 0m;
-            var contributors = new List<TopContributorDto>();
-
-            foreach (var item in validItems)
-            {
-                decimal stockMv = item.RawWeight; // Market value in EGP (with USD conversion)
-                sumMarketValues += stockMv;
-                decimal itemContrib = stockMv * item.ChangePct; // weighted contribution
-                sumWeightedReturn += itemContrib;
-
-                if (item.ChangePct > 0m)
-                {
-                    weightRoseSum += stockMv;
-                }
-
-                // Compute uncapped weight percentage (0 - 100%)
-                decimal weightPct = potentialWeightSum > 0 ? (stockMv / potentialWeightSum) * 100m : 0m;
-
-                contributors.Add(new TopContributorDto(
-                    Stock: item.Ticker,
-                    Weight: Math.Round(weightPct, 2),
-                    Change: Math.Round(item.ChangePct, 2),
-                    Contribution: potentialWeightSum > 0 ? Math.Round(itemContrib / potentialWeightSum, 4) : 0m
-                ));
-            }
-
-            decimal? sectorChange = null;
-            if (sumMarketValues > 0)
-            {
-                sectorChange = Math.Round(sumWeightedReturn / sumMarketValues, 2);
-            }
-
-            // Top 3 contributors sorted descending by absolute contribution
-            var top3 = contributors
-                .OrderByDescending(c => Math.Abs(c.Contribution))
-                .Take(3)
-                .ToList();
-
-            decimal coveragePct = stocksTotal > 0
-                ? Math.Round(((decimal)stocksUsed / stocksTotal) * 100m, 2)
-                : 100m;
-
-            bool approximate = coveragePct < 70m;
-            decimal shareOfWeightRose = sumMarketValues > 0 ? Math.Round((weightRoseSum / sumMarketValues) * 100m, 2) : 0m;
-
-            results.Add(new SectorDaily
-            {
-                SectorId = sector.Id,
-                TradingDate = tradingDate,
-                ChangePct = sectorChange,
-                ChangePctUncapped = sectorChange,
-                TotalMarketCap = Math.Round(totalSectorMarketCap, 2),
-                Advancers = advancers,
-                Decliners = decliners,
-                Unchanged = unchanged,
-                StocksUsed = stocksUsed,
-                StocksTotal = stocksTotal,
-                CoveragePct = coveragePct,
-                Approximate = approximate,
-                ShareOfWeightRose = shareOfWeightRose,
-                TopContributorsJson = JsonSerializer.Serialize(top3),
-                MethodUsed = weightingMethod,
-                ComputedAt = DateTime.UtcNow
-            });
-
+            results.Add(SectorDailyCalculator.ComputeSectorDaily(
+                sector.Id,
+                tradingDate,
+                stocksTotal,
+                totalSectorMarketCap,
+                potentialWeightSum,
+                validItems,
+                weightingMethod));
         }
 
         // 6. Upsert into database
@@ -708,12 +526,4 @@ public class SectorDailyService : ISectorDailyService
             .Take(maxDays)
             .ToListAsync(ct);
     }
-
-    private record StockCalcItem(
-        string Ticker,
-        decimal RawWeight,
-        decimal ReturnRate,
-        decimal ChangePct,
-        decimal Price
-    );
 }

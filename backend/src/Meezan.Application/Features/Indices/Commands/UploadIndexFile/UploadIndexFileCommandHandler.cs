@@ -8,6 +8,7 @@ using Meezan.Application.Common.Interfaces.Repositories.Stocks;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Common.Services.Text;
+using Meezan.Application.Features.Indices.Services;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 
@@ -180,7 +181,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
                 // Compute ticker: ReutersCode minus exchange suffix (e.g. .CA), else SymbolCode
                 var ticker = !string.IsNullOrWhiteSpace(item.Ticker)
                     ? item.Ticker.Trim().ToUpperInvariant()
-                    : ComputeTicker(item.ReutersCode, item.SymbolCode);
+                    : IndexConstituentNormalizer.ComputeTicker(item.ReutersCode, item.SymbolCode);
 
                 // ── Sector resolution from pre-resolved cache ───────────────────
                 Sector? sector = null;
@@ -331,7 +332,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
             // Snapshot current members first when this is the Shariah index, so the
             // membership-driven overall verdict recomputes only added/removed members.
             HashSet<int>? oldMemberIds = null;
-            if (IsShariahIndex(index.Code))
+            if (IndexConstituentNormalizer.IsShariahIndex(index.Code))
                 oldMemberIds = await _indexRepository.GetConstituentStockIdsAsync(index.Id, cancellationToken);
             await _indexRepository.ReplaceConstituentsAsync(index.Id, constituentsToSave, cancellationToken);
 
@@ -371,7 +372,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
             // opinion). Recompute ONLY added/removed members, in this same upload
             // operation, via the shared service. Other indices never change the
             // membership signal, so they trigger no recompute.
-            if (IsShariahIndex(index.Code) && oldMemberIds != null)
+            if (IndexConstituentNormalizer.IsShariahIndex(index.Code) && oldMemberIds != null)
             {
                 var newMemberIds = new HashSet<int>(constituentsToSave
                     .Select(c => c.StockId != 0 ? c.StockId : c.Stock?.Id ?? 0)
@@ -412,40 +413,6 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
             throw;
         }
     }
-
-    private static string ComputeTicker(string? reutersCode, string symbolCode)
-    {
-        if (!string.IsNullOrWhiteSpace(reutersCode))
-        {
-            var trimmed = reutersCode.Trim();
-            trimmed = trimmed.TrimEnd('.');
-            var dotIndex = trimmed.IndexOf('.');
-            if (dotIndex > 0)
-            {
-                var prefix = trimmed.Substring(0, dotIndex).Trim();
-                if (!string.IsNullOrWhiteSpace(prefix))
-                {
-                    return prefix.ToUpperInvariant();
-                }
-            }
-            else if (!string.IsNullOrWhiteSpace(trimmed))
-            {
-                return trimmed.ToUpperInvariant();
-            }
-        }
-
-        return (symbolCode ?? string.Empty).Trim().ToUpperInvariant();
-    }
-
-    /// <summary>
-    /// Returns true when <paramref name="indexCode"/> refers to the EGX 33 Shariah index.
-    /// The seeded code is "Shariah" (Id = 6); guard against any alternate spellings used
-    /// historically in the codebase ("EGX33", "EGX 33").
-    /// </summary>
-    private static bool IsShariahIndex(string indexCode)
-        => string.Equals(indexCode, "Shariah", StringComparison.OrdinalIgnoreCase)
-        || string.Equals(indexCode, "EGX33", StringComparison.OrdinalIgnoreCase)
-        || string.Equals(indexCode, "EGX 33", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Recomputes the stored OVERALL verdict for the given stocks (EGX33 members

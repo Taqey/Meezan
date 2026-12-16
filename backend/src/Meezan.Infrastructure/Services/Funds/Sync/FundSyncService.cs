@@ -604,115 +604,17 @@ public partial class FundSyncService : IFundSyncService
         // They remain deleted unless manually restored
     }
 
-    private static FundType ParseFundType(string? type)
-    {
-        return type?.ToLowerInvariant() switch
-        {
-            "balanced" => FundType.Balanced,
-            "capital_preservation" => FundType.CapitalPreservation,
-            "commodities" => FundType.Commodities,
-            "equity" => FundType.Equity,
-            "fixed_income" => FundType.FixedIncome,
-            "fixed_income_usd" => FundType.FixedIncomeUsd,
-            "gold" => FundType.Gold,
-            "index" => FundType.Index,
-            "money_market" => FundType.MoneyMarket,
-            _ => FundType.Unknown
-        };
-    }
+    private static FundType ParseFundType(string? type) => FundSyncParsers.ParseFundType(type);
+    private static FundRiskLevel ParseRiskLevel(string? risk) => FundSyncParsers.ParseRiskLevel(risk);
+    private static decimal? ParseDecimal(string? value) => FundSyncParsers.ParseDecimal(value);
+    private static DateTime? ParseDateTime(string? value) => FundSyncParsers.ParseDateTime(value);
+    private static decimal? NormalizeScore(decimal? score) => FundSyncParsers.NormalizeScore(score);
 
-    private static FundRiskLevel ParseRiskLevel(string? risk)
-    {
-        return risk?.ToLowerInvariant() switch
-        {
-            "low" => FundRiskLevel.Low,
-            "medium" => FundRiskLevel.Medium,
-            "high" => FundRiskLevel.High,
-            _ => FundRiskLevel.Unknown
-        };
-    }
+    private Task DownloadLogoAsync(Fund fund, string logoUrl, CancellationToken cancellationToken)
+        => new FundLogoBackfillService(_services, _logger).DownloadLogoAsync(fund, logoUrl, cancellationToken);
 
-    private static decimal? ParseDecimal(string? value)
-    {
-        if (string.IsNullOrWhiteSpace(value)) return null;
-        if (decimal.TryParse(value, out var result)) return result;
-        return null;
-    }
-
-    private static DateTime? ParseDateTime(string? value)
-    {
-        if (string.IsNullOrWhiteSpace(value)) return null;
-        if (DateTime.TryParse(value, out var result)) return result;
-        return null;
-    }
-
-    private static decimal? NormalizeScore(decimal? score)
-    {
-        if (!score.HasValue || score.Value < 0) return null; // -1 means not available
-        return score;
-    }
-
-    private async Task DownloadLogoAsync(Fund fund, string logoUrl, CancellationToken cancellationToken)
-    {
-        // LocalLogoPath is ONLY written when a file actually landed on disk; a
-        // disabled/failed storage leaves it empty so the UI falls back to LogoUrl.
-        var storage = _services.GetService<IFundLogoStorage>();
-        if (storage == null) return;
-
-        var stored = await storage.StoreAsync(logoUrl, fund.Slug, cancellationToken);
-        if (!string.IsNullOrWhiteSpace(stored))
-        {
-            fund.LocalLogoPath = stored;
-        }
-    }
-
-    /// <summary>
-    /// One-off backfill for logos stored before the downloader existed. Safe to
-    /// re-run: funds whose file already exists on disk are skipped.
-    /// </summary>
-    public async Task<int> BackfillLogosAsync(CancellationToken cancellationToken = default)
-    {
-        var storage = _services.GetService<IFundLogoStorage>();
-        if (storage == null)
-        {
-            _logger.LogWarning("Logo backfill skipped: IFundLogoStorage is not registered (RootPath not configured).");
-            return 0;
-        }
-
-        using var scope = _services.CreateScope();
-        var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
-        var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-
-        var funds = await fundRepo.GetAllAsync(cancellationToken);
-        var saved = 0;
-        foreach (var fund in funds)
-        {
-            if (string.IsNullOrWhiteSpace(fund.LogoUrl)) continue;
-            if (!string.IsNullOrWhiteSpace(fund.LocalLogoPath) && LogoExists(fund.LocalLogoPath)) continue;
-
-            await DownloadLogoAsync(fund, fund.LogoUrl, cancellationToken);
-            if (!string.IsNullOrWhiteSpace(fund.LocalLogoPath))
-            {
-                fundRepo.Update(fund);
-                saved++;
-            }
-        }
-
-        if (saved > 0) await uow.SaveChangesAsync(cancellationToken);
-        _logger.LogInformation("Logo backfill stored {Count} file(s).", saved);
-        return saved;
-    }
-
-    private static bool LogoExists(string relativePath)
-    {
-        var root = Environment.GetEnvironmentVariable("MEEZAN_LOGO_ROOT");
-        if (string.IsNullOrWhiteSpace(root)) return false;
-        try
-        {
-            return File.Exists(Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar)));
-        }
-        catch { return false; }
-    }
+    public Task<int> BackfillLogosAsync(CancellationToken cancellationToken = default)
+        => new FundLogoBackfillService(_services, _logger).BackfillLogosAsync(cancellationToken);
 
     public async Task<Meezan.Application.Features.Funds.Sync.Dtos.FundPriceHistoryBackfillResultDto> BackfillPriceHistoryAsync(
         bool dryRun = true,
