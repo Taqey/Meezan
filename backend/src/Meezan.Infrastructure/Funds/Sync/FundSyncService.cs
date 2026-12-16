@@ -135,9 +135,11 @@ public partial class FundSyncService : IFundSyncService
             var overrideRepo = scope.ServiceProvider.GetRequiredService<IFundCategoryOverrideRepository>();
             var detailRepo = scope.ServiceProvider.GetRequiredService<IFundSyncLogDetailRepository>();
 
+            var categorySync = new FundAutoCategorySynchronizer(_logger);
+
             // Ensure the baseline auto-derived categories exist (never recreates
             // deleted ones, never renames existing ones).
-            await EnsureDefaultCategoriesAsync(categoryRepo, cancellationToken);
+            await categorySync.EnsureDefaultCategoriesAsync(categoryRepo, cancellationToken);
             await fundRepo.SaveChangesAsync(cancellationToken);
 
             int processedIndex = 0;
@@ -176,7 +178,7 @@ public partial class FundSyncService : IFundSyncService
                     await SyncSimilarFundsAsync(fund, similarRepo, fundRepo, sndukClient, settings.RequestDelaySeconds, cancellationToken);
 
                     // Step 6: Auto-derive categories
-                    await AutoDeriveCategoriesAsync(fund, categoryRepo, overrideRepo, cancellationToken);
+                    await categorySync.AutoDeriveCategoriesAsync(fund, categoryRepo, overrideRepo, cancellationToken);
 
                     // Step 7: Classification tree (manual assignments preserved; auto recalculated)
                     try
@@ -212,10 +214,6 @@ public partial class FundSyncService : IFundSyncService
                     }
                 }
             }
-
-            // Update categories based on auto-rules (for new categories created by auto-derivation)
-            _tracker.UpdateProgress(processedIndex, updatedFunds, failedFunds, null!, "Refreshing categories");
-            await RefreshAutoCategoriesAsync(categoryRepo, fundRepo, overrideRepo, cancellationToken);
 
             // Save all details
             if (details.Any())
@@ -486,116 +484,6 @@ public partial class FundSyncService : IFundSyncService
         }
     }
 
-
-    private async Task EnsureDefaultCategoriesAsync(
-        IFundCategoryRepository categoryRepo,
-        CancellationToken cancellationToken)
-    {
-        var all = await categoryRepo.GetAllAsync(true, cancellationToken);
-        var bySlug = all.ToDictionary(c => c.Slug, StringComparer.OrdinalIgnoreCase);
-        var now = DateTime.UtcNow;
-        var added = 0;
-        foreach (var def in FundAutoClassification.Defaults)
-        {
-            // Never recreate a deleted category and never rename an existing one:
-            // the slug is the stable identity. A renamed category keeps its slug.
-            if (bySlug.ContainsKey(def.Slug))
-                continue;
-            var category = new FundCategory
-            {
-                NameAr = def.NameAr,
-                NameEn = def.NameEn,
-                Slug = def.Slug,
-                Icon = string.Empty,
-                Color = string.Empty,
-                IsAutoDerived = true,
-                AutoRuleJson = def.AutoRuleJson,
-                IsVisible = true,
-                DisplayOrder = def.DisplayOrder,
-                IsDeleted = false,
-                CreatedAt = now,
-                UpdatedAt = now,
-                CreatedBy = "AutoSync",
-                UpdatedBy = "AutoSync"
-            };
-            await categoryRepo.AddAsync(category, cancellationToken);
-            // Provenance is recorded on the row itself (CreatedBy = "AutoSync").
-            // FundCategoryChangeLog requires a real fund row, so category-level
-            // creation is not logged there.
-            bySlug[def.Slug] = category;
-            added++;
-        }
-        if (added > 0)
-            _logger.LogInformation("Seeded {Count} baseline fund categories", added);
-    }
-
-    private async Task AutoDeriveCategoriesAsync(Fund fund, IFundCategoryRepository categoryRepo, IFundCategoryOverrideRepository overrideRepo, CancellationToken cancellationToken)
-    {
-        var categories = await categoryRepo.GetAllAsync(true, cancellationToken);
-        var existingOverrides = await overrideRepo.GetByFundIdAsync(fund.Id, cancellationToken);
-
-        // Only rows created by a human count as manual; rows created by AutoSync
-        // are the recalculable auto-derived part and may be refreshed.
-        var manualIncludes = existingOverrides.Where(o => o.Action == OverrideAction.Include && o.CreatedBy != "AutoSync").Select(o => o.CategoryId).ToHashSet();
-        var manualExcludes = existingOverrides.Where(o => o.Action == OverrideAction.Exclude && o.CreatedBy != "AutoSync").Select(o => o.CategoryId).ToHashSet();
-
-        foreach (var category in categories.Where(c => c.IsVisible && !c.IsDeleted && c.IsAutoDerived))
-        {
-            bool shouldInclude = false;
-            string reason = string.Empty;
-
-            if (manualExcludes.Contains(category.Id))
-            {
-                // Manual exclude wins - don't include
-                continue;
-            }
-
-            if (manualIncludes.Contains(category.Id))
-            {
-                // Manual include wins - include
-                shouldInclude = true;
-                reason = "Manual include override";
-            }
-            else
-            {
-                // Auto-derivation logic (shared evaluator; reason recomputable on demand)
-                shouldInclude = FundAutoClassification.Evaluate(fund, category.AutoRuleJson, out reason);
-            }
-
-            // Create or remove override based on evaluation
-            var existingOverride = existingOverrides.FirstOrDefault(o => o.CategoryId == category.Id);
-
-            if (shouldInclude && existingOverride == null)
-            {
-                await overrideRepo.AddAsync(new FundCategoryOverride
-                {
-                    FundId = fund.Id,
-                    CategoryId = category.Id,
-                    Action = OverrideAction.Include,
-                    CreatedAt = DateTime.UtcNow,
-                    CreatedBy = "AutoSync"
-                }, cancellationToken);
-            }
-            else if (!shouldInclude && existingOverride != null
-                && existingOverride.Action == OverrideAction.Include
-                && existingOverride.CreatedBy == "AutoSync")
-            {
-                // Remove stale auto-include if no longer matches; manual rows are never deleted here
-                overrideRepo.Delete(existingOverride);
-            }
-        }
-    }
-
-    private async Task RefreshAutoCategoriesAsync(IFundCategoryRepository categoryRepo, IFundRepository fundRepo, IFundCategoryOverrideRepository overrideRepo, CancellationToken cancellationToken)
-    {
-        // This would refresh categories based on auto-rules
-        // For now, just ensure deleted auto-categories stay deleted
-        var deletedAutoCategories = await categoryRepo.GetAllAsync(true, cancellationToken)
-            .ContinueWith(t => t.Result.Where(c => c.IsDeleted && c.IsAutoDerived).ToList(), cancellationToken);
-
-        // The sync job should NOT recreate deleted auto-categories
-        // They remain deleted unless manually restored
-    }
 
     private static FundType ParseFundType(string? type) => FundSyncParsers.ParseFundType(type);
     private static FundRiskLevel ParseRiskLevel(string? risk) => FundSyncParsers.ParseRiskLevel(risk);

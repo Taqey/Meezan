@@ -702,7 +702,8 @@ public partial class FundSyncService : IFundSyncService
 
         if (newFundsToAdd.Count > 0)
         {
-            await EnsureDefaultCategoriesAsync(categoryRepo, cancellationToken);
+            var categorySync = new FundAutoCategorySynchronizer(_logger);
+            await categorySync.EnsureDefaultCategoriesAsync(categoryRepo, cancellationToken);
             await fundRepo.SaveChangesAsync(cancellationToken);
 
             foreach (var sf in newFundsToAdd)
@@ -730,7 +731,7 @@ public partial class FundSyncService : IFundSyncService
                     await SyncSimilarFundsAsync(fund, similarRepo, fundRepo, sndukClient, settings?.RequestDelaySeconds ?? 2, cancellationToken);
 
                     // Auto categories
-                    await AutoDeriveCategoriesAsync(fund, categoryRepo, overrideRepo, cancellationToken);
+                    await categorySync.AutoDeriveCategoriesAsync(fund, categoryRepo, overrideRepo, cancellationToken);
 
                     // Classification tree
                     try
