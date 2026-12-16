@@ -40,43 +40,9 @@ public partial class FundSyncService : IFundSyncService
     /// Expires any stale "Running" row first, then takes the lock.
     /// Returns false when another live run holds it.
     /// </summary>
-    private async Task<bool> TryAcquireRunAsync(
+    private Task<bool> TryAcquireRunAsync(
         IFundSyncLogRepository logRepo, string triggeredBy, string mode, CancellationToken ct)
-    {
-        var now = DateTime.UtcNow;
-        var latest = await logRepo.GetLatestAsync(ct);
-
-        if (latest != null && latest.Status == FundSyncStatus.Running)
-        {
-            var age = now - latest.RunAt;
-            if (age < TimeSpan.FromMinutes(RunLeaseMinutes))
-            {
-                return false;
-            }
-
-            // Stale lease from a crashed run â€” release it instead of deadlocking.
-            _logger.LogWarning(
-                "Releasing stale fund sync lock (run {RunId}, started {RunAt:o}, age {Minutes} min)",
-                latest.Id, latest.RunAt, age.TotalMinutes);
-
-            latest.Status = FundSyncStatus.Failed;
-            latest.FinishedAt = now;
-            latest.DurationSeconds = (int)age.TotalSeconds;
-            latest.ErrorSummary = "Stale run lock released: previous run exceeded the "
-                + RunLeaseMinutes + " minute lease (crashed or killed).";
-            logRepo.Update(latest);
-        }
-
-        var log = new FundSyncLog
-        {
-            Status = FundSyncStatus.Running,
-            TriggeredBy = triggeredBy,
-            Mode = mode,
-            RunAt = now
-        };
-        await logRepo.AddAsync(log, ct);
-        return true;
-    }
+        => new FundSyncRunLease(_logger).TryAcquireAsync(logRepo, triggeredBy, mode, DateTime.UtcNow, ct);
 
     public async Task<FundSyncLog> RunSyncAsync(string triggeredBy, CancellationToken cancellationToken = default)
     {
