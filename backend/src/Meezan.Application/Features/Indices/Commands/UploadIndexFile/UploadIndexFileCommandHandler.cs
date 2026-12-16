@@ -74,44 +74,10 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
 
         bool isSectoralUpload = string.Equals(index.Code, "Sectoral-Indices", StringComparison.OrdinalIgnoreCase);
 
-        // Validate weight column sums and warn if they don't add up to ~100% (skip for Sectoral-Indices, where weights are never stored)
-        var weightedItems = parsedConstituents.Where(c => c.Weight.HasValue && c.Weight.Value > 0).ToList();
-        if (!isSectoralUpload && weightedItems.Count > 0)
-        {
-            var sectors = parsedConstituents
-                .Select(c => c.SectorEn ?? c.SectorAr)
-                .Where(s => !string.IsNullOrWhiteSpace(s))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            if (sectors.Count > 1)
-            {
-                var groupAnomalies = new List<string>();
-                var groups = parsedConstituents.GroupBy(c => (c.SectorEn ?? c.SectorAr ?? string.Empty).Trim(), StringComparer.OrdinalIgnoreCase);
-                foreach (var g in groups)
-                {
-                    var gWeights = g.Where(c => c.Weight.HasValue && c.Weight.Value > 0).ToList();
-                    if (gWeights.Count == 0) continue;
-                    var sum = gWeights.Sum(c => c.Weight!.Value);
-                    if (sum < 99.0m || sum > 101.0m)
-                    {
-                        groupAnomalies.Add($"{g.Key}: {sum:F2}%");
-                    }
-                }
-                if (groupAnomalies.Count > 0)
-                {
-                    result.Warning = $"تنبيه: مجموع أوزان بعض القطاعات لا يساوي 100% ({string.Join(", ", groupAnomalies)})";
-                }
-            }
-            else
-            {
-                var totalSum = weightedItems.Sum(c => c.Weight!.Value);
-                if (totalSum < 99.0m || totalSum > 101.0m)
-                {
-                    result.Warning = $"تنبيه: إجمالي أوزان المؤشر لا يساوي 100% (المجموع الفعلي: {totalSum:F2}%)";
-                }
-            }
-        }
+        // Warn if weights don't add up to ~100% (skipped for Sectoral-Indices, where weights are never stored).
+        var weightWarning = IndexWeightValidator.GetWarning(parsedConstituents, isSectoralUpload);
+        if (weightWarning is not null)
+            result.Warning = weightWarning;
 
         // 4. Pre-load all existing stocks for in-memory Arabic-name matching (avoids N+1).
         //    Stocks with no Reuters code / ISIN in the file can only be found by name.
