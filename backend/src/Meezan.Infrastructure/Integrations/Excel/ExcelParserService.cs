@@ -70,7 +70,7 @@ public class ExcelParserService : IExcelParserService
                 }
             }
 
-            if (HasConstituentHeaders(tempMap))
+            if (ExcelHeaderDetector.HasConstituentHeaders(tempMap))
             {
                 headerRow = row;
                 headerMap = tempMap;
@@ -83,13 +83,13 @@ public class ExcelParserService : IExcelParserService
             return results;
         }
 
-        int colSymbol = FindColumn(headerMap, "SYMBOL_CODE", "SYMBOL", "ISIN", "كود الترقيم الدولى", "كود الترقيم الدولي", "كود السهم");
-        int colNameAr = FindColumn(headerMap, "SYMB_NAME_ARB", "NAME_ARB", "اسم الشركة", "الشركة", "اسم السهم");
-        int colNameEn = FindColumn(headerMap, "SYMB_NAME_ENG", "NAME_ENG", "Company Name", "Security Name");
-        int colReuters = FindColumn(headerMap, "REUTERS_CODE", "REUTERS", "كود رويترز", "Ticker");
-        int colSectorAr = FindColumn(headerMap, "SECTOR_ARB", "القطاع");
-        int colSectorEn = FindColumn(headerMap, "SECTOR_ENG", "Sector");
-        int colWeight = FindWeightColumn(headerMap, out DateTime? extractedEffectiveDate);
+        int colSymbol = ExcelHeaderDetector.FindColumn(headerMap, "SYMBOL_CODE", "SYMBOL", "ISIN", "كود الترقيم الدولى", "كود الترقيم الدولي", "كود السهم");
+        int colNameAr = ExcelHeaderDetector.FindColumn(headerMap, "SYMB_NAME_ARB", "NAME_ARB", "اسم الشركة", "الشركة", "اسم السهم");
+        int colNameEn = ExcelHeaderDetector.FindColumn(headerMap, "SYMB_NAME_ENG", "NAME_ENG", "Company Name", "Security Name");
+        int colReuters = ExcelHeaderDetector.FindColumn(headerMap, "REUTERS_CODE", "REUTERS", "كود رويترز", "Ticker");
+        int colSectorAr = ExcelHeaderDetector.FindColumn(headerMap, "SECTOR_ARB", "القطاع");
+        int colSectorEn = ExcelHeaderDetector.FindColumn(headerMap, "SECTOR_ENG", "Sector");
+        int colWeight = ExcelHeaderDetector.FindWeightColumn(headerMap, out DateTime? extractedEffectiveDate);
 
         int startRow = headerRow.RowNumber() + 1;
         int lastRow = worksheet.LastRowUsed()?.RowNumber() ?? startRow;
@@ -113,7 +113,7 @@ public class ExcelParserService : IExcelParserService
             if (colWeight > 0)
             {
                 var cell = row.Cell(colWeight);
-                weight = ParseCellWeight(cell);
+                weight = ExcelCellParser.ParseCellWeight(cell);
             }
 
             // Skip blank or TOTAL rows:
@@ -143,7 +143,7 @@ public class ExcelParserService : IExcelParserService
                 continue;
             }
 
-            var ticker = ComputeTicker(reuters, symbolCode);
+            var ticker = ExcelCellParser.ComputeTicker(reuters, symbolCode);
 
             results.Add(new ParsedConstituentDto
             {
@@ -161,7 +161,7 @@ public class ExcelParserService : IExcelParserService
         }
 
         // Apply column-level convention normalization to ensure weights are consistently in percentage points
-        NormalizeConstituentWeights(results);
+        ExcelCellParser.NormalizeConstituentWeights(results);
 
         return results;
     }
@@ -187,14 +187,14 @@ public class ExcelParserService : IExcelParserService
             var tempMap = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             for (int col = 0; col < cellMatches.Count; col++)
             {
-                var cellText = StripHtml(cellMatches[col].Groups[2].Value);
+                var cellText = ExcelCellParser.StripHtml(cellMatches[col].Groups[2].Value);
                 if (!string.IsNullOrEmpty(cellText))
                 {
                     tempMap[cellText] = col;
                 }
             }
 
-            if (HasConstituentHeaders(tempMap))
+            if (ExcelHeaderDetector.HasConstituentHeaders(tempMap))
             {
                 headerMap = tempMap;
                 headerRowIndex = i;
@@ -204,13 +204,13 @@ public class ExcelParserService : IExcelParserService
 
         if (headerRowIndex == -1) return results;
 
-        int colSymbol = FindColumn(headerMap, "كود الترقيم الدولى", "كود الترقيم الدولي", "SYMBOL_CODE", "SYMBOL", "ISIN");
-        int colReuters = FindColumn(headerMap, "كود رويترز", "REUTERS_CODE", "REUTERS");
-        int colNameAr = FindColumn(headerMap, "اسم الشركة", "SYMB_NAME_ARB", "NAME_ARB");
-        int colNameEn = FindColumn(headerMap, "SYMB_NAME_ENG", "NAME_ENG");
-        int colSectorAr = FindColumn(headerMap, "القطاع", "SECTOR_ARB");
-        int colSectorEn = FindColumn(headerMap, "SECTOR_ENG", "Sector");
-        int colWeight = FindWeightColumn(headerMap, out DateTime? extractedEffectiveDate);
+        int colSymbol = ExcelHeaderDetector.FindColumn(headerMap, "كود الترقيم الدولى", "كود الترقيم الدولي", "SYMBOL_CODE", "SYMBOL", "ISIN");
+        int colReuters = ExcelHeaderDetector.FindColumn(headerMap, "كود رويترز", "REUTERS_CODE", "REUTERS");
+        int colNameAr = ExcelHeaderDetector.FindColumn(headerMap, "اسم الشركة", "SYMB_NAME_ARB", "NAME_ARB");
+        int colNameEn = ExcelHeaderDetector.FindColumn(headerMap, "SYMB_NAME_ENG", "NAME_ENG");
+        int colSectorAr = ExcelHeaderDetector.FindColumn(headerMap, "القطاع", "SECTOR_ARB");
+        int colSectorEn = ExcelHeaderDetector.FindColumn(headerMap, "SECTOR_ENG", "Sector");
+        int colWeight = ExcelHeaderDetector.FindWeightColumn(headerMap, out DateTime? extractedEffectiveDate);
 
         for (int i = headerRowIndex + 1; i < rowMatches.Count; i++)
         {
@@ -219,7 +219,7 @@ public class ExcelParserService : IExcelParserService
             if (cellMatches.Count == 0) continue;
 
             string GetCell(int colIdx) =>
-                colIdx >= 0 && colIdx < cellMatches.Count ? StripHtml(cellMatches[colIdx].Groups[2].Value) : string.Empty;
+                colIdx >= 0 && colIdx < cellMatches.Count ? ExcelCellParser.StripHtml(cellMatches[colIdx].Groups[2].Value) : string.Empty;
 
             var symbolCode = GetCell(colSymbol).Trim();
             var reuters = GetCell(colReuters).Trim();
@@ -257,8 +257,8 @@ public class ExcelParserService : IExcelParserService
             }
 
             // Null (not 0) when the file has no weight column at all.
-            decimal? weight = colWeight >= 0 && !string.IsNullOrWhiteSpace(weightStr) ? ParseDecimal(weightStr) : null;
-            var ticker = ComputeTicker(reuters, symbolCode);
+            decimal? weight = colWeight >= 0 && !string.IsNullOrWhiteSpace(weightStr) ? (ExcelCellParser.ParseTextWeight(weightStr) ?? 0m) : null;
+            var ticker = ExcelCellParser.ComputeTicker(reuters, symbolCode);
 
             results.Add(new ParsedConstituentDto
             {
@@ -276,220 +276,14 @@ public class ExcelParserService : IExcelParserService
         }
 
         // Apply column-level convention normalization
-        NormalizeConstituentWeights(results);
+        ExcelCellParser.NormalizeConstituentWeights(results);
 
         return results;
     }
 
     public static string ComputeTicker(string? reutersCode, string symbolCode)
-    {
-        if (!string.IsNullOrWhiteSpace(reutersCode))
-        {
-            var trimmed = reutersCode.Trim();
-            // Remove any trailing dots or spaces
-            trimmed = trimmed.TrimEnd('.');
-            // If it contains a dot (e.g. AMOC.CA or NDRL.CA), take the prefix
-            var dotIndex = trimmed.IndexOf('.');
-            if (dotIndex > 0)
-            {
-                var prefix = trimmed.Substring(0, dotIndex).Trim();
-                if (!string.IsNullOrWhiteSpace(prefix))
-                {
-                    return prefix.ToUpperInvariant();
-                }
-            }
-            else if (!string.IsNullOrWhiteSpace(trimmed))
-            {
-                return trimmed.ToUpperInvariant();
-            }
-        }
-
-        return (symbolCode ?? string.Empty).Trim().ToUpperInvariant();
-    }
-
-    private static bool HasConstituentHeaders(Dictionary<string, int> map)
-    {
-        return map.Keys.Any(k =>
-            k.Contains("SYMBOL", StringComparison.OrdinalIgnoreCase) ||
-            k.Contains("الترقيم الدول", StringComparison.OrdinalIgnoreCase) ||
-            k.Contains("اسم الشركة", StringComparison.OrdinalIgnoreCase) ||
-            k.Contains("REUTERS", StringComparison.OrdinalIgnoreCase));
-    }
-
-    private static int FindColumn(Dictionary<string, int> map, params string[] candidates)
-    {
-        foreach (var candidate in candidates)
-        {
-            foreach (var kvp in map)
-            {
-                if (string.Equals(kvp.Key, candidate, StringComparison.OrdinalIgnoreCase) ||
-                    kvp.Key.Contains(candidate, StringComparison.OrdinalIgnoreCase))
-                {
-                    return kvp.Value;
-                }
-            }
-        }
-        return -1;
-    }
-
-    private static int FindWeightColumn(Dictionary<string, int> map, out DateTime? effectiveDate)
-    {
-        effectiveDate = null;
-        foreach (var kvp in map)
-        {
-            var key = kvp.Key;
-            if (key.Contains("weight", StringComparison.OrdinalIgnoreCase) ||
-                key.Contains("وزن", StringComparison.OrdinalIgnoreCase))
-            {
-                var match = Regex.Match(key, @"\d{1,2}[/-]\d{1,2}[/-]\d{2,4}");
-                if (match.Success && DateTime.TryParse(match.Value, new CultureInfo("en-GB"), out var parsedDate))
-                {
-                    effectiveDate = parsedDate;
-                }
-                return kvp.Value;
-            }
-        }
-        return -1;
-    }
-
-    private static decimal? ParseCellWeight(IXLCell cell)
-    {
-        if (cell.IsEmpty()) return null;
-
-        bool isPercentFormatted = false;
-        try
-        {
-            var numFormat = cell.Style.NumberFormat.Format;
-            if (!string.IsNullOrEmpty(numFormat) && numFormat.Contains('%'))
-            {
-                isPercentFormatted = true;
-            }
-        }
-        catch
-        {
-            // Ignore format inspection failure
-        }
-
-        // Try getting underlying numeric value first
-        if (cell.TryGetValue<decimal>(out var numVal))
-        {
-            if (isPercentFormatted)
-            {
-                // In Excel, 35% is stored as 0.35 with percent format. Convert to 35.
-                return numVal * 100m;
-            }
-            return numVal;
-        }
-
-        if (cell.TryGetValue<double>(out var dblVal))
-        {
-            var dec = (decimal)dblVal;
-            if (isPercentFormatted)
-            {
-                return dec * 100m;
-            }
-            return dec;
-        }
-
-        // Fall back to string parsing
-        var text = cell.GetString().Trim();
-        if (string.IsNullOrWhiteSpace(text)) return null;
-
-        return ParseTextWeight(text);
-    }
+        => ExcelCellParser.ComputeTicker(reutersCode, symbolCode);
 
     public static decimal? ParseTextWeight(string text)
-    {
-        if (string.IsNullOrWhiteSpace(text)) return null;
-
-        var raw = text.Trim();
-        bool hasPercentSign = raw.Contains('%');
-
-        // Remove percent sign and extra whitespace
-        var cleaned = raw.Replace("%", string.Empty).Trim();
-
-        // Support decimal comma (e.g. "35,5" -> "35.5") if no dot is present, or if comma is decimal separator
-        if (cleaned.Contains(',') && !cleaned.Contains('.'))
-        {
-            cleaned = cleaned.Replace(',', '.');
-        }
-
-        if (decimal.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out var val))
-        {
-            // If text had a "%" symbol (e.g. "35%", "35 %"), val is 35 (already in percentage points)
-            return val;
-        }
-
-        if (double.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out var dbl))
-        {
-            return (decimal)dbl;
-        }
-
-        return null;
-    }
-
-    /// <summary>
-    /// Detects whether weights were supplied as fractions (summing to ~1) vs percentage points (summing to ~100)
-    /// and normalizes them column-wide so all weights are represented as percentage points.
-    /// Handles files with multiple sector columns/groups as well as single-index files.
-    /// </summary>
-    public static void NormalizeConstituentWeights(List<ParsedConstituentDto> constituents)
-    {
-        if (constituents == null || constituents.Count == 0) return;
-
-        var itemsWithWeight = constituents.Where(c => c.Weight.HasValue && c.Weight.Value > 0).ToList();
-        if (itemsWithWeight.Count == 0) return;
-
-        // Check if constituents belong to distinct sectors (e.g. Sectoral-Indices file)
-        var sectors = constituents
-            .Select(c => c.SectorEn ?? c.SectorAr)
-            .Where(s => !string.IsNullOrWhiteSpace(s))
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        if (sectors.Count > 1)
-        {
-            // Group by sector and normalize each sector group independently
-            var groups = constituents.GroupBy(c => (c.SectorEn ?? c.SectorAr ?? string.Empty).Trim(), StringComparer.OrdinalIgnoreCase);
-            foreach (var g in groups)
-            {
-                var groupWeights = g.Where(c => c.Weight.HasValue && c.Weight.Value > 0).ToList();
-                if (groupWeights.Count == 0) continue;
-
-                var groupSum = groupWeights.Sum(c => c.Weight!.Value);
-                // If this sector group sums to about 1 (0.90 to 1.10), it was in fractions
-                if (groupSum >= 0.90m && groupSum <= 1.10m)
-                {
-                    foreach (var item in groupWeights)
-                    {
-                        item.Weight = item.Weight!.Value * 100m;
-                    }
-                }
-            }
-            return;
-        }
-
-        // Single index column
-        var totalSum = itemsWithWeight.Sum(c => c.Weight!.Value);
-        if (totalSum >= 0.90m && totalSum <= 1.10m)
-        {
-            foreach (var item in itemsWithWeight)
-            {
-                item.Weight = item.Weight!.Value * 100m;
-            }
-        }
-    }
-
-    private static decimal ParseDecimal(string text)
-    {
-        var w = ParseTextWeight(text);
-        return w ?? 0m;
-    }
-
-    private static string StripHtml(string input)
-    {
-        if (string.IsNullOrEmpty(input)) return string.Empty;
-        var stripped = Regex.Replace(input, @"<[^>]*>", string.Empty);
-        return System.Net.WebUtility.HtmlDecode(stripped).Trim();
-    }
+        => ExcelCellParser.ParseTextWeight(text);
 }
