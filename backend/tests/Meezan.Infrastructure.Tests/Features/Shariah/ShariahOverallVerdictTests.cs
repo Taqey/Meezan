@@ -48,7 +48,7 @@ public class ShariahOverallVerdictTests
             Op(1, ShariahSourceKey.Kashif, "non_compliant"),
         };
         Assert.Equal(ShariahStatus.Compliant, ShariahStatusResolver.EffectiveStatus(c, m, o));
-        Assert.Equal(ShariahVerdictService.OverallSource.Halal, ShariahStatusResolver.EffectiveSource(c, m, o));
+        Assert.Equal(OverallSource.Halal, ShariahStatusResolver.EffectiveSource(c, m, o));
     }
 
     [Fact]
@@ -64,7 +64,7 @@ public class ShariahOverallVerdictTests
             Op(2, ShariahSourceKey.Kashif, "non_compliant"),
         };
         Assert.Equal(ShariahStatus.Compliant, ShariahStatusResolver.EffectiveStatus(c, m, o));
-        Assert.Equal(ShariahVerdictService.OverallSource.BoardsFallback, ShariahStatusResolver.EffectiveSource(c, m, o));
+        Assert.Equal(OverallSource.BoardsFallback, ShariahStatusResolver.EffectiveSource(c, m, o));
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public class ShariahOverallVerdictTests
             Op(3, ShariahSourceKey.Kashif, "non_compliant"),
         };
         Assert.Equal(ShariahStatus.Pending, ShariahStatusResolver.EffectiveStatus(c, m, o));
-        Assert.Equal(ShariahVerdictService.OverallSource.Insufficient, ShariahStatusResolver.EffectiveSource(c, m, o));
+        Assert.Equal(OverallSource.Insufficient, ShariahStatusResolver.EffectiveSource(c, m, o));
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public class ShariahOverallVerdictTests
         var m = Metrics(6, activity: false);
         var o = new List<ShariahSourceOpinion> { Op(6, ShariahSourceKey.Musaffa, "Compliant") };
         Assert.Equal(ShariahStatus.NonCompliant, ShariahStatusResolver.EffectiveStatus(c, m, o));
-        Assert.Equal(ShariahVerdictService.OverallSource.Activity, ShariahStatusResolver.EffectiveSource(c, m, o));
+        Assert.Equal(OverallSource.Activity, ShariahStatusResolver.EffectiveSource(c, m, o));
     }
 
     // ── FWRY / MIPH Halal results unchanged ───────────────────────────
@@ -138,7 +138,7 @@ public class ShariahOverallVerdictTests
         var m = Metrics(8);
         var o = new List<ShariahSourceOpinion> { Op(8, ShariahSourceKey.Musaffa, "non_compliant") };
         Assert.Equal(ShariahStatus.Compliant, ShariahStatusResolver.EffectiveStatus(c, m, o));
-        Assert.Equal(ShariahVerdictService.OverallSource.HalalScholars, ShariahStatusResolver.EffectiveSource(c, m, o));
+        Assert.Equal(OverallSource.HalalScholars, ShariahStatusResolver.EffectiveSource(c, m, o));
     }
 
     // ── Membership flips ──────────────────────────────────────────────
@@ -151,7 +151,7 @@ public class ShariahOverallVerdictTests
         var none = new List<ShariahSourceOpinion>();
         Assert.Equal(ShariahStatus.Pending, ShariahStatusResolver.EffectiveStatus(c, m, none, isShariahIndexMember: false));
         Assert.Equal(ShariahStatus.Compliant, ShariahStatusResolver.EffectiveStatus(c, m, none, isShariahIndexMember: true));
-        Assert.Equal(ShariahVerdictService.OverallSource.BoardsFallback, ShariahStatusResolver.EffectiveSource(c, m, none, isShariahIndexMember: true));
+        Assert.Equal(OverallSource.BoardsFallback, ShariahStatusResolver.EffectiveSource(c, m, none, isShariahIndexMember: true));
     }
 
     [Fact]

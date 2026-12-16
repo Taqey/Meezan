@@ -209,7 +209,7 @@ public class ShariahVerdictServiceTests
             hasStoredRow: false);
 
         Assert.Equal(ShariahStatus.Compliant, overallStatus);
-        Assert.Equal(ShariahVerdictService.OverallSource.Halal, source);
+        Assert.Equal(OverallSource.Halal, source);
     }
 
     [Fact]
@@ -243,6 +243,6 @@ public class ShariahVerdictServiceTests
             hasStoredRow: true);
 
         Assert.Equal(ShariahStatus.NonCompliant, overallStatus);
-        Assert.Equal(ShariahVerdictService.OverallSource.HalalNonCompliant, source);
+        Assert.Equal(OverallSource.HalalNonCompliant, source);
     }
 }

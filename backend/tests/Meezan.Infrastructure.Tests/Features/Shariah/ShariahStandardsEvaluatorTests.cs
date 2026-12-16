@@ -99,7 +99,7 @@ public class ShariahStandardsEvaluatorTests
             HalalStatus = halalStatus,
             ViaScholarsOnly = viaScholars,
             VerdictSource = halalStatus == ShariahStatus.Compliant
-                ? (viaScholars ? ShariahVerdictService.OverallSource.HalalScholars : ShariahVerdictService.OverallSource.Halal)
+                ? (viaScholars ? OverallSource.HalalScholars : OverallSource.Halal)
                 : null
         };
         var metrics = new StockShariahMetrics

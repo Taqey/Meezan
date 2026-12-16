@@ -54,7 +54,7 @@ public static class ShariahStatusResolver
     {
         var activity = metrics?.EffectiveCoreActivityCompliant;
         if (activity == false)
-            return (ShariahStatus.NonCompliant, ShariahVerdictService.OverallSource.Activity);
+            return (ShariahStatus.NonCompliant, OverallSource.Activity);
 
         var others = (opinions ?? Enumerable.Empty<ShariahSourceOpinion>())
             .Where(o => o.SourceKey != ShariahSourceKey.HalalBourse)

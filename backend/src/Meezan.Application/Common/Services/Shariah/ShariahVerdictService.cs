@@ -27,49 +27,6 @@ public static class ShariahVerdictService
 {
     public const decimal ScholarsDebtMax = 50m;
 
-    /// <summary>Which path produced the overall verdict (stored on VerdictSource).</summary>
-    public static class OverallSource
-    {
-        public const string Activity = "Activity";
-        public const string Boards = "Boards";
-        public const string Halal = "Halal";
-        public const string HalalScholars = "HalalScholars";
-        public const string EGX33 = "EGX33";
-        public const string BoardsFallback = "BoardsFallback";
-        public const string HalalNonCompliant = "HalalNonCompliant";
-        public const string GapFill = "GapFill";
-        public const string Insufficient = "Insufficient";
-        public const string Stored = "Stored";
-        public const string Unknown = "Unknown";
-    }
-
-    public sealed record RatioCheck(
-        string Key,
-        decimal? Value,
-        decimal Max,
-        bool HasData,
-        bool Passed,
-        string Outcome);
-
-    public sealed record CriterionResult(
-        string Id,
-        string NameEn,
-        bool Passed,
-        bool HasData,
-        List<RatioCheck> Ratios);
-
-    public sealed record VerdictResult(
-        ShariahStatus Status,
-        bool ViaScholarsOnly,
-        int PassedCount,
-        int TotalCount,
-        decimal? EffectiveRevenue,
-        decimal? EffectiveDebt,
-        decimal? EffectiveInvestments,
-        decimal? EffectiveCash,
-        List<string> MissingRatios,
-        List<CriterionResult> Criteria);
-
     public static (decimal? revenue, decimal? debt) EffectiveRatios(StockShariahMetrics? metrics, decimal? compliancePctFallback = null)
     {
         if (metrics is null)
@@ -243,15 +200,6 @@ public static class ShariahVerdictService
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true
     };
-
-    public sealed record StoredDetails(
-        [property: JsonPropertyName("passedCount")] int PassedCount,
-        [property: JsonPropertyName("totalCount")] int TotalCount,
-        [property: JsonPropertyName("viaScholarsOnly")] bool ViaScholarsOnly,
-        [property: JsonPropertyName("revenue")] decimal? Revenue,
-        [property: JsonPropertyName("debt")] decimal? Debt,
-        [property: JsonPropertyName("missing")] List<string> Missing,
-        [property: JsonPropertyName("criteria")] List<CriterionResult> Criteria);
 
     public static string Serialize(VerdictResult r)
         => JsonSerializer.Serialize(new StoredDetails(r.PassedCount, r.TotalCount, r.ViaScholarsOnly, r.EffectiveRevenue, r.EffectiveDebt, r.MissingRatios, r.Criteria), JsonOptions);

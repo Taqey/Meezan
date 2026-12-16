@@ -114,7 +114,7 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
                     ViaScholarsOnly = false,
                     VerdictDetailsJson = null,
                     HalalStatus = null,
-                    VerdictSource = Common.Services.Shariah.ShariahVerdictService.OverallSource.Stored,
+                    VerdictSource = Common.Services.Shariah.OverallSource.Stored,
                     LastCheckedAt = now,
                     UpdatedAt = now
                 };
@@ -130,7 +130,7 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
                 compliance.ViaScholarsOnly = false;
                 compliance.VerdictDetailsJson = null;
                 compliance.HalalStatus = null;
-                compliance.VerdictSource = Common.Services.Shariah.ShariahVerdictService.OverallSource.Stored;
+                compliance.VerdictSource = Common.Services.Shariah.OverallSource.Stored;
                 compliance.LastCheckedAt = now;
                 compliance.UpdatedAt = now;
                 _complianceRepository.Update(compliance);
