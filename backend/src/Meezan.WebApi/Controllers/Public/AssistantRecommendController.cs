@@ -1,4 +1,4 @@
-using Meezan.WebApi.Services.Assistant;
+using Meezan.Application.Common.Interfaces.Assistant;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Meezan.WebApi.Controllers.Public;

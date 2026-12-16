@@ -1,8 +1,9 @@
+using Meezan.Domain.Primitives;
+
 namespace Meezan.Domain.Entities;
 
-public class LearningLesson
+public class LearningLesson : AggregateRoot<int>
 {
-    public int Id { get; set; }
     public string Slug { get; set; } = string.Empty;
     public string TrackKey { get; set; } = "basics";
     public string TrackTitleAr { get; set; } = string.Empty;

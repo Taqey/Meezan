@@ -3,6 +3,7 @@ using Meezan.Application.Features.Funds.Classification.Commands.CreateClassifica
 using Meezan.Application.Features.Funds.Classification.Commands.DeleteClassificationNode;
 using Meezan.Application.Features.Funds.Classification.Commands.AssignClassificationFund;
 using Meezan.Domain.Entities;
+using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -42,13 +43,18 @@ public class DynamicClassificationFilterTests
         services.AddScoped<Application.Common.Interfaces.Queries.Funds.IFundDetailQuery, Services.Funds.Queries.FundDetailQuery>();
         services.AddScoped<Application.Common.Interfaces.Repositories.Funds.IFundClassificationService, Services.Funds.Classification.FundClassificationService>();
 
-        services.Configure<Services.Caching.RedisOptions>(o =>
+        services.Configure<RedisOptions>(o =>
         {
             o.Host = "";
             o.KeyPrefix = $"test:{Guid.NewGuid():N}:";
         });
 
-        services.AddSingleton<IFundCacheService, Services.Caching.FundCacheService>();
+        services.AddSingleton<IMarketCacheService, HybridRedisCacheService>();
+        services.AddSingleton<IFundCacheStateStore, FundCacheStateStore>();
+        services.AddSingleton<IFundClassificationCache, FundClassificationCache>();
+        services.AddSingleton<IFundStaticCatalogCache, FundStaticCatalogCache>();
+        services.AddSingleton<IFundPricesCache, FundPricesCache>();
+        services.AddSingleton<IFundCacheService, FundCacheService>();
 
         return services.BuildServiceProvider();
     }

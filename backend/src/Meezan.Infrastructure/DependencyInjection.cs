@@ -3,7 +3,6 @@ using Meezan.Application.Common.Interfaces.NoSql;
 using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Extensions;
 using Meezan.Infrastructure.NoSql;
-using Meezan.Infrastructure.Services.Caching;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;

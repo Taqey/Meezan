@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace Meezan.Infrastructure.Services.Caching;
+namespace Meezan.Infrastructure.Caching;
 
 public class CacheWarmupHostedService : IHostedService
 {

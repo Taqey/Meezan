@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Interfaces.Caching;
 
-namespace Meezan.Infrastructure.Services.Caching;
+namespace Meezan.Infrastructure.Caching;
 
 public class FundPriceCacheInvalidator : IFundPriceCacheInvalidator
 {

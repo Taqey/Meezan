@@ -1,4 +1,4 @@
-namespace Meezan.Infrastructure.Services.Caching;
+namespace Meezan.Infrastructure.Caching;
 
 public class RedisOptions
 {

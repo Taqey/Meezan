@@ -1,8 +1,8 @@
 using System.Text.Json;
 using Meezan.Application.Common.Models.Caching;
 using Meezan.Domain.Entities;
+using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence;
-using Meezan.Infrastructure.Services.Caching;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,6 +53,11 @@ public class FundCacheIntegrationTests
             o.KeyPrefix = $"test:{Guid.NewGuid():N}:";
         });
 
+        services.AddSingleton<Application.Common.Interfaces.Caching.IMarketCacheService, HybridRedisCacheService>();
+        services.AddSingleton<IFundCacheStateStore, FundCacheStateStore>();
+        services.AddSingleton<IFundClassificationCache, FundClassificationCache>();
+        services.AddSingleton<IFundStaticCatalogCache, FundStaticCatalogCache>();
+        services.AddSingleton<IFundPricesCache, FundPricesCache>();
         services.AddSingleton<Application.Common.Interfaces.Caching.IFundCacheService, FundCacheService>();
 
         return services.BuildServiceProvider();

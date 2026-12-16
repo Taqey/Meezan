@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Models.Caching;
@@ -7,98 +6,75 @@ using Meezan.Application.Features.Funds.Listing.Dtos;
 using Meezan.Application.Features.Funds.Types.Dtos;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Meezan.Infrastructure.Services.Caching;
+namespace Meezan.Infrastructure.Caching;
 
-public partial class FundCacheService
+/// <summary>
+/// Builds and caches the fund classification tree, effective classifications, and fund type options.
+/// </summary>
+public sealed class FundClassificationCache : IFundClassificationCache
 {
-    public async Task<CachedClassificationDataset> GetClassificationDatasetAsync(CancellationToken ct = default)
+    private static readonly TimeSpan L1Ttl = TimeSpan.FromMinutes(10);
+
+    private readonly IServiceScopeFactory _scopes;
+    private readonly IFundCacheStateStore _state;
+    private readonly ILogger<FundClassificationCache> _logger;
+    private readonly SemaphoreSlim _lock = new(1, 1);
+
+    public FundClassificationCache(
+        IServiceScopeFactory scopes,
+        IFundCacheStateStore state,
+        ILogger<FundClassificationCache> logger)
+    {
+        _scopes = scopes;
+        _state = state;
+        _logger = logger;
+    }
+
+    public async Task<CachedClassificationDataset> GetAsync(CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
-        var ver = await GetDatasetVersionAsync("catalog", ct);
-        var l1Key = $"{_prefix}:L1:classification:v{ver}";
+        var ver = await _state.GetDatasetVersionAsync("catalog", ct);
+        var key = _state.BuildVersionedKey("classification", ver);
 
-        if (_memoryCache.TryGetValue<CachedClassificationDataset>(l1Key, out var l1Val))
+        var cached = await _state.GetAsync<CachedClassificationDataset>(key, ct);
+        if (cached != null)
         {
-            Interlocked.Increment(ref _l1Hits);
-            return l1Val!;
+            _state.RecordL1Hit();
+            return cached;
         }
 
-        Interlocked.Increment(ref _l1Misses);
+        _state.RecordL1Miss();
+        _state.RecordL2Miss();
 
-        var l2Key = BuildKey("classification", ver);
-        if (IsRedisAvailable())
-        {
-            try
-            {
-                var db = _redis!.GetDatabase();
-                var raw = await db.StringGetAsync(l2Key);
-                if (raw.HasValue)
-                {
-                    Interlocked.Increment(ref _l2Hits);
-                    var cached = JsonSerializer.Deserialize<CachedClassificationDataset>(raw.ToString());
-                    if (cached != null)
-                    {
-                        _memoryCache.Set(l1Key, cached, TimeSpan.FromMinutes(10));
-                        return cached;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                RecordRedisFailure(ex);
-            }
-        }
-
-        Interlocked.Increment(ref _l2Misses);
-
-        await _classificationLock.WaitAsync(ct);
+        await _lock.WaitAsync(ct);
         try
         {
-            if (_memoryCache.TryGetValue<CachedClassificationDataset>(l1Key, out var recheck))
-            {
-                return recheck!;
-            }
+            var recheck = await _state.GetAsync<CachedClassificationDataset>(key, ct);
+            if (recheck != null) return recheck;
 
-            var rebuilt = await RebuildClassificationDatasetAsync(ct);
-
+            var rebuilt = await RebuildAsync(ct);
             if (rebuilt == null || ct.IsCancellationRequested)
             {
                 _logger.LogWarning("Classification dataset build yielded empty or cancelled results. Nothing stored in cache.");
                 return rebuilt ?? new CachedClassificationDataset();
             }
 
-            _memoryCache.Set(l1Key, rebuilt, TimeSpan.FromMinutes(10));
-
-            if (IsRedisAvailable())
-            {
-                try
-                {
-                    var db = _redis!.GetDatabase();
-                    var json = JsonSerializer.Serialize(rebuilt);
-                    await db.StringSetAsync(l2Key, json, TimeSpan.FromDays(7));
-                }
-                catch (Exception ex)
-                {
-                    RecordRedisFailure(ex);
-                }
-            }
-
-            _lastRebuildUtc = DateTime.UtcNow;
+            await _state.SetAsync(key, rebuilt, L1Ttl, ct);
+            _state.RecordRebuild();
             return rebuilt;
         }
         finally
         {
-            _classificationLock.Release();
+            _lock.Release();
         }
     }
 
-    private async Task<CachedClassificationDataset> RebuildClassificationDatasetAsync(CancellationToken ct)
+    private async Task<CachedClassificationDataset> RebuildAsync(CancellationToken ct)
     {
-        using var scope = _services.CreateScope();
+        using var scope = _scopes.CreateScope();
         var nodeRepo = scope.ServiceProvider.GetRequiredService<IFundClassificationNodeRepository>();
         var fundRepo = scope.ServiceProvider.GetRequiredService<IFundRepository>();
         var typeDefRepo = scope.ServiceProvider.GetRequiredService<IFundTypeDefinitionRepository>();
@@ -115,7 +91,7 @@ public partial class FundCacheService
         var effectiveMap = new Dictionary<int, EffectiveClassificationDto>();
         foreach (var fund in activeFunds)
         {
-            var eff = Meezan.Infrastructure.Services.Funds.Classification.FundClassificationService.ResolveEffective(fund, ctx);
+            var eff = Services.Funds.Classification.FundClassificationService.ResolveEffective(fund, ctx);
             if (eff?.NodeId != null && ctx.ById.TryGetValue(eff.NodeId.Value, out FundClassificationNode? mNode) && mNode != null)
             {
                 var pathNodes = FundClassificationTreeEngine.BuildPath(mNode, ctx.ById);

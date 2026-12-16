@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Interfaces.Caching;
 
-namespace Meezan.Infrastructure.Services.Caching;
+namespace Meezan.Infrastructure.Caching;
 
 /// <summary>
 /// Fallback no-op invalidator for headless workers or test hosts without ASP.NET Core OutputCache.

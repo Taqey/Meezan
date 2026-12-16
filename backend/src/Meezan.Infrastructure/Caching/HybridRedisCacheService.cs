@@ -138,6 +138,23 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
         await _fusion.SetAsync(key, value, entryOptions, token: ct);
     }
 
+    public async Task<T> GetOrSetAsync<T>(
+        string key,
+        Func<CancellationToken, Task<T>> factory,
+        TimeSpan? l1Ttl = null,
+        TimeSpan? l2Ttl = null,
+        CancellationToken ct = default)
+    {
+        var entryOptions = CreateDefaultEntryOptions();
+        if (l1Ttl.HasValue) entryOptions.SetDuration(l1Ttl.Value);
+        if (l2Ttl.HasValue) entryOptions.SetDistributedCacheDuration(l2Ttl.Value);
+        return await _fusion.GetOrSetAsync<T>(
+            key,
+            async (ctx, token) => await factory(token),
+            entryOptions,
+            token: ct);
+    }
+
     public async Task RemoveAsync(string key, CancellationToken ct = default)
     {
         await _fusion.RemoveAsync(key, token: ct);

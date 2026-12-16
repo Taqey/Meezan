@@ -1,11 +1,12 @@
 using Meezan.Application;
+using Meezan.Application.Common.Interfaces.Assistant;
+using Meezan.Application.Features.Assistant.Services;
 using Meezan.Infrastructure;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
 using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
-using Meezan.WebApi.Services.Assistant;
 using Meezan.WebApi.Services.Caching;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

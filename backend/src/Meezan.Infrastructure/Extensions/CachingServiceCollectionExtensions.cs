@@ -2,9 +2,9 @@ using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
 using Meezan.Application.Common.Interfaces.Queries.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence.Queries.Funds;
 using Meezan.Infrastructure.Persistence.Queries.Indices;
-using Meezan.Infrastructure.Services.Caching;
 using Meezan.Infrastructure.Services.Funds.Queries;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -57,6 +57,10 @@ public static class CachingServiceCollectionExtensions
             }
         }
 
+        services.AddSingleton<IFundCacheStateStore, FundCacheStateStore>();
+        services.AddSingleton<IFundClassificationCache, FundClassificationCache>();
+        services.AddSingleton<IFundStaticCatalogCache, FundStaticCatalogCache>();
+        services.AddSingleton<IFundPricesCache, FundPricesCache>();
         services.AddSingleton<IFundCacheService, FundCacheService>();
         services.AddSingleton<IIndexStaticCache, IndexStaticCache>();
         services.AddSingleton<ISectorStaticCache, SectorStaticCache>();

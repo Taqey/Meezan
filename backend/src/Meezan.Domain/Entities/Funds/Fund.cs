@@ -1,11 +1,12 @@
+using Meezan.Domain.Primitives;
+
 namespace Meezan.Domain.Entities;
 
 /// <summary>
 /// Egyptian investment fund from SNDUK.
 /// </summary>
-public class Fund
+public class Fund : AggregateRoot<int>
 {
-    public int Id { get; set; }
     public long SndukId { get; set; } // numeric id from SNDUK
     public string PublicId { get; set; } = string.Empty; // publicId from SNDUK
     public string Slug { get; set; } = string.Empty; // slug or customSlug

@@ -6,6 +6,7 @@ using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
 using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Infrastructure.Persistence;
+using Meezan.Infrastructure.Persistence.Dapper;
 using Meezan.Infrastructure.Persistence.Queries.RemovalCandidates;
 using Meezan.Infrastructure.Persistence.Queries.Stocks;
 using Meezan.Infrastructure.Persistence.Repositories.Common;
@@ -28,6 +29,8 @@ public static class PersistenceServiceCollectionExtensions
 
         services.AddDbContextPool<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString), poolSize: 128);
+
+        services.AddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
 
         services.AddScoped<IIndexRepository, IndexRepository>();
         services.AddScoped<IStockRepository, StockRepository>();

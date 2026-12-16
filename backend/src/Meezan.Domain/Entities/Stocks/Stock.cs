@@ -1,10 +1,10 @@
 using Meezan.Domain.Enums;
+using Meezan.Domain.Primitives;
 
 namespace Meezan.Domain.Entities;
 
-public class Stock
+public class Stock : AggregateRoot<int>
 {
-    public int Id { get; set; }
     public string Ticker { get; set; } = string.Empty;
     public string? NameAr { get; set; }
     public string? NameEn { get; set; }
@@ -43,4 +43,27 @@ public class Stock
     public StockMarketData? MarketData { get; set; }
     public StockFairValue? FairValue { get; set; }
     public StockSupportResistance? SupportResistance { get; set; }
+
+    public void AssignSector(int? sectorId, bool isManual)
+    {
+        SectorId = sectorId;
+        IsManual = isManual;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void Deactivate(string reason)
+    {
+        IsActive = false;
+        DeactivatedAt = DateTime.UtcNow;
+        DeactivationReason = reason;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void Reactivate()
+    {
+        IsActive = true;
+        DeactivatedAt = null;
+        DeactivationReason = null;
+        UpdatedAt = DateTime.UtcNow;
+    }
 }

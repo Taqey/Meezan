@@ -3,14 +3,10 @@ using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Features.Funds.Listing.Dtos;
 using Meezan.Application.Features.Funds.Listing.Queries.GetFunds;
 using Meezan.Domain.Entities;
-using Microsoft.Extensions.Caching.Memory;
+using Meezan.Application.Common.Interfaces.Assistant;
+using Meezan.Application.Common.Interfaces.Caching;
 
-namespace Meezan.WebApi.Services.Assistant;
-
-public interface IFundRecommendationService
-{
-    Task<IReadOnlyList<object>> RecommendAsync(IReadOnlyList<string> buckets, bool halalOnly, CancellationToken ct);
-}
+namespace Meezan.Application.Features.Assistant.Services;
 
 public sealed class FundRecommendationService : IFundRecommendationService
 {
@@ -19,12 +15,12 @@ public sealed class FundRecommendationService : IFundRecommendationService
 
     private readonly ISender _sender;
     private readonly IFundPriceHistoryRepository _historyRepo;
-    private readonly IMemoryCache _cache;
+    private readonly IMarketCacheService _cache;
 
     public FundRecommendationService(
         ISender sender,
         IFundPriceHistoryRepository historyRepo,
-        IMemoryCache cache)
+        IMarketCacheService cache)
     {
         _sender = sender;
         _historyRepo = historyRepo;
@@ -67,7 +63,8 @@ public sealed class FundRecommendationService : IFundRecommendationService
             return Array.Empty<object>();
 
         var recCacheKey = $"assistant:rec:{halalOnly}:{string.Join(',', requested)}";
-        if (_cache.TryGetValue(recCacheKey, out IReadOnlyList<object>? cachedRecs) && cachedRecs is not null)
+        var cachedRecs = await _cache.GetAsync<IReadOnlyList<object>>(recCacheKey, ct);
+        if (cachedRecs is not null)
             return cachedRecs;
 
         var allFunds = new List<FundListItemDto>(200);
@@ -134,7 +131,7 @@ public sealed class FundRecommendationService : IFundRecommendationService
             }
         }
 
-        _cache.Set(recCacheKey, (IReadOnlyList<object>)output, TimeSpan.FromMinutes(5));
+        await _cache.SetAsync(recCacheKey, (IReadOnlyList<object>)output, TimeSpan.FromMinutes(5), ct);
         return output;
     }
 
@@ -379,13 +376,16 @@ public sealed class FundRecommendationService : IFundRecommendationService
     private async Task<List<FundPriceHistory>> GetCachedHistoryAsync(int fundId, CancellationToken ct)
     {
         var cacheKey = $"assistant_fund_hist_{fundId}";
-        if (_cache.TryGetValue(cacheKey, out List<FundPriceHistory>? cached) && cached is not null)
-            return cached;
-
-        var list = await _historyRepo.GetByFundIdAsync(fundId, ct);
-        var sorted = list.Where(h => h.Price > 0).OrderBy(h => h.Date).ToList();
-        _cache.Set(cacheKey, sorted, TimeSpan.FromMinutes(15));
-        return sorted;
+        return await _cache.GetOrSetAsync(
+            cacheKey,
+            async token =>
+            {
+                var list = await _historyRepo.GetByFundIdAsync(fundId, token);
+                return list.Where(h => h.Price > 0).OrderBy(h => h.Date).ToList();
+            },
+            TimeSpan.FromMinutes(15),
+            TimeSpan.FromDays(7),
+            ct);
     }
 
     private static decimal? ComputeYtdReturn(List<FundPriceHistory> hist, DateTime? latestDate, decimal? latestPrice)
