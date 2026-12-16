@@ -91,7 +91,7 @@ public sealed class FundClassificationCache : IFundClassificationCache
         var effectiveMap = new Dictionary<int, EffectiveClassificationDto>();
         foreach (var fund in activeFunds)
         {
-            var eff = Services.Funds.Classification.FundClassificationService.ResolveEffective(fund, ctx);
+            var eff = Meezan.Infrastructure.Funds.Classification.FundClassificationService.ResolveEffective(fund, ctx);
             if (eff?.NodeId != null && ctx.ById.TryGetValue(eff.NodeId.Value, out FundClassificationNode? mNode) && mNode != null)
             {
                 var pathNodes = FundClassificationTreeEngine.BuildPath(mNode, ctx.ById);

@@ -1,3 +1,4 @@
+using Meezan.Domain.Events;
 using Meezan.Domain.Primitives;
 
 namespace Meezan.Domain.Entities;
@@ -22,5 +23,6 @@ public class UserPortfolioHolding : AggregateRoot<int>
         CurrentValueEgp = currentValueEgp;
         Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim();
         UpdatedAtUtc = DateTime.UtcNow;
+        RaiseDomainEvent(new HoldingUpdatedDomainEvent(Id, UserId, Bucket, CurrentValueEgp));
     }
 }

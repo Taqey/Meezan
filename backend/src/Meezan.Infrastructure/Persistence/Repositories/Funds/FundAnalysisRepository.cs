@@ -1,7 +1,7 @@
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Models.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Services.Funds.Classification;
+using Meezan.Infrastructure.Funds.Classification;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Repositories.Funds;

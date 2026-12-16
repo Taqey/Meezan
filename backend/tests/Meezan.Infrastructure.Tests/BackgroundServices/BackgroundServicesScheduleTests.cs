@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.Services.BackgroundServices;
-using Meezan.Infrastructure.Services.Scraping.Clients;
+using Meezan.Infrastructure.BackgroundJobs.Hosted;
+using Meezan.Infrastructure.Integrations.Scraping.Clients;
 
 namespace Meezan.Infrastructure.Tests.BackgroundServices;
 

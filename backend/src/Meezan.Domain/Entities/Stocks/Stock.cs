@@ -1,4 +1,5 @@
 using Meezan.Domain.Enums;
+using Meezan.Domain.Events;
 using Meezan.Domain.Primitives;
 
 namespace Meezan.Domain.Entities;
@@ -49,6 +50,7 @@ public class Stock : AggregateRoot<int>
         SectorId = sectorId;
         IsManual = isManual;
         UpdatedAt = DateTime.UtcNow;
+        RaiseDomainEvent(new StockSectorAssignedDomainEvent(Id, Ticker, sectorId, isManual));
     }
 
     public void Deactivate(string reason)
@@ -57,6 +59,7 @@ public class Stock : AggregateRoot<int>
         DeactivatedAt = DateTime.UtcNow;
         DeactivationReason = reason;
         UpdatedAt = DateTime.UtcNow;
+        RaiseDomainEvent(new StockDeactivatedDomainEvent(Id, Ticker, reason));
     }
 
     public void Reactivate()

@@ -1,3 +1,9 @@
+using Meezan.Application.Common.Events;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Models.Caching;
+using Meezan.Application.Features.Stocks.Events;
+using Meezan.Domain.Entities;
+using Meezan.Domain.Events;
 using Meezan.Domain.Services;
 using Meezan.Domain.ValueObjects;
 using Meezan.Infrastructure.Caching;
@@ -157,5 +163,75 @@ public class DddAndCachingUnitTests
         Assert.Null(emptyResult.ChangePct);
         Assert.True(emptyResult.Approximate);
         Assert.Equal(0m, emptyResult.CoveragePct);
+    }
+
+    [Fact]
+    public void Aggregates_RaiseDomainEvents_OnStateTransitions()
+    {
+        var stock = new Stock { Id = 42, Ticker = "COMI" };
+        stock.AssignSector(7, isManual: true);
+        stock.Deactivate("Delisted");
+
+        Assert.Collection(
+            stock.DomainEvents,
+            e =>
+            {
+                var assigned = Assert.IsType<StockSectorAssignedDomainEvent>(e);
+                Assert.Equal(42, assigned.StockId);
+                Assert.Equal("COMI", assigned.Ticker);
+                Assert.Equal(7, assigned.SectorId);
+                Assert.True(assigned.IsManual);
+            },
+            e =>
+            {
+                var deactivated = Assert.IsType<StockDeactivatedDomainEvent>(e);
+                Assert.Equal(42, deactivated.StockId);
+                Assert.Equal("COMI", deactivated.Ticker);
+                Assert.Equal("Delisted", deactivated.Reason);
+            });
+
+        var holding = new UserPortfolioHolding { Id = 9, UserId = "user-1" };
+        holding.UpdatePosition("Gold", "Gold Fund", 15000m, "Long term");
+
+        var holdingEvent = Assert.Single(holding.DomainEvents);
+        var updated = Assert.IsType<HoldingUpdatedDomainEvent>(holdingEvent);
+        Assert.Equal(9, updated.HoldingId);
+        Assert.Equal("user-1", updated.UserId);
+        Assert.Equal("gold", updated.Bucket);
+        Assert.Equal(15000m, updated.CurrentValueEgp);
+    }
+
+    [Fact]
+    public async Task StockSectorAssignedDomainEventHandler_InvalidatesIndexCache_OnlyForMatchingEvent()
+    {
+        var fakeCache = new FakeIndexStaticCache();
+        var handler = new StockSectorAssignedDomainEventHandler(fakeCache);
+
+        await handler.Handle(
+            new DomainEventNotification(new StockDeactivatedDomainEvent(1, "COMI", "Test")),
+            CancellationToken.None);
+        Assert.Equal(0, fakeCache.InvalidateCalls);
+
+        await handler.Handle(
+            new DomainEventNotification(new StockSectorAssignedDomainEvent(1, "COMI", 5, true)),
+            CancellationToken.None);
+        Assert.Equal(1, fakeCache.InvalidateCalls);
+        Assert.Null(fakeCache.LastInvalidatedIndexCode);
+    }
+
+    private sealed class FakeIndexStaticCache : IIndexStaticCache
+    {
+        public int InvalidateCalls { get; private set; }
+        public string? LastInvalidatedIndexCode { get; private set; } = "initial";
+
+        public Task<IndexStaticEntry?> GetAsync(string indexCode, CancellationToken ct = default)
+            => Task.FromResult<IndexStaticEntry?>(null);
+
+        public Task InvalidateAsync(string? indexCode = null, CancellationToken ct = default)
+        {
+            InvalidateCalls++;
+            LastInvalidatedIndexCode = indexCode;
+            return Task.CompletedTask;
+        }
     }
 }

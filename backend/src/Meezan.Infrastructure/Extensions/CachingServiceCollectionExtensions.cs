@@ -5,7 +5,7 @@ using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence.Queries.Funds;
 using Meezan.Infrastructure.Persistence.Queries.Indices;
-using Meezan.Infrastructure.Services.Funds.Queries;
+using Meezan.Infrastructure.Funds.Queries;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

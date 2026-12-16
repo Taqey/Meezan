@@ -24,7 +24,7 @@ using Meezan.Infrastructure.Persistence.Repositories.Profile;
 using Meezan.Infrastructure.Persistence.Repositories.Sectors;
 using Meezan.Infrastructure.Persistence.Repositories.Stocks;
 using Meezan.Infrastructure.Persistence.Repositories.SystemSettings;
-using Meezan.Infrastructure.Services.Admin;
+using Meezan.Infrastructure.Admin;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

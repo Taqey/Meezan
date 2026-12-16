@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
-using Meezan.WebApi.Models.Admin;
+using Meezan.WebApi.Contracts.AdminSectorDaily;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

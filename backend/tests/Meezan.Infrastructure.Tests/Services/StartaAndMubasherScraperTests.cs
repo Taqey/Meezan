@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.Services.Funds.Clients;
-using Meezan.Infrastructure.Services.Scraping.Clients;
+using Meezan.Infrastructure.Funds.Clients;
+using Meezan.Infrastructure.Integrations.Scraping.Clients;
 using Xunit;
 
 namespace Meezan.Infrastructure.Tests.Scraping;

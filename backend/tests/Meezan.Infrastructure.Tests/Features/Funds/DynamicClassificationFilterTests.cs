@@ -39,9 +39,9 @@ public class DynamicClassificationFilterTests
         services.AddScoped<Application.Common.Interfaces.Repositories.Funds.IFundSimilarRepository, Persistence.Repositories.Funds.FundSimilarRepository>();
 
         // Services
-        services.AddScoped<Services.Funds.Queries.FundDetailQuery>();
-        services.AddScoped<Application.Common.Interfaces.Queries.Funds.IFundDetailQuery, Services.Funds.Queries.FundDetailQuery>();
-        services.AddScoped<Application.Common.Interfaces.Repositories.Funds.IFundClassificationService, Services.Funds.Classification.FundClassificationService>();
+        services.AddScoped<Meezan.Infrastructure.Funds.Queries.FundDetailQuery>();
+        services.AddScoped<Application.Common.Interfaces.Queries.Funds.IFundDetailQuery, Meezan.Infrastructure.Funds.Queries.FundDetailQuery>();
+        services.AddScoped<Application.Common.Interfaces.Repositories.Funds.IFundClassificationService, Meezan.Infrastructure.Funds.Classification.FundClassificationService>();
 
         services.Configure<RedisOptions>(o =>
         {

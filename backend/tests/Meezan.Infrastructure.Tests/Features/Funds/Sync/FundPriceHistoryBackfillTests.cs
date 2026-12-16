@@ -8,7 +8,7 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Models.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Services.Funds.Sync;
+using Meezan.Infrastructure.Funds.Sync;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;

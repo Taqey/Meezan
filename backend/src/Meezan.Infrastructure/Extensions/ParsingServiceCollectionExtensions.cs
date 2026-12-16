@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Infrastructure.Services.Excel;
+using Meezan.Infrastructure.Integrations.Excel;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.Extensions;

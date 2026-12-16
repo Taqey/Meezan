@@ -4,12 +4,12 @@ using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Interfaces.Storage;
 using Meezan.Infrastructure.Persistence.Queries.Funds;
 using Meezan.Infrastructure.Persistence.Repositories.Funds;
-using Meezan.Infrastructure.Services.BackgroundServices;
-using Meezan.Infrastructure.Services.Funds.Classification;
-using Meezan.Infrastructure.Services.Funds.Clients;
-using Meezan.Infrastructure.Services.Funds.Queries;
-using Meezan.Infrastructure.Services.Funds.Storage;
-using Meezan.Infrastructure.Services.Funds.Sync;
+using Meezan.Infrastructure.BackgroundJobs.Hosted;
+using Meezan.Infrastructure.Funds.Classification;
+using Meezan.Infrastructure.Funds.Clients;
+using Meezan.Infrastructure.Funds.Queries;
+using Meezan.Infrastructure.Funds.Storage;
+using Meezan.Infrastructure.Funds.Sync;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
