@@ -43,12 +43,7 @@ public class FundSyncCharacterizationTests : IClassFixture<WebApplicationFactory
             }));
             b.ConfigureServices(services =>
             {
-                var toRemove = services.Where(d =>
-                    d.ServiceType == typeof(DbContextOptions<ApplicationDbContext>) ||
-                    d.ServiceType == typeof(ApplicationDbContext) ||
-                    (d.ServiceType.FullName ?? "").Contains("IDbContextOptionsConfiguration"))
-                    .ToList();
-                foreach (var d in toRemove) services.Remove(d);
+                services.RemoveApplicationDbContextRegistrations();
 
                 services.AddDbContext<ApplicationDbContext>(o =>
                 {

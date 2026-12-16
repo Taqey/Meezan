@@ -1,3 +1,4 @@
+using Meezan.Infrastructure.Tests.Testing;
 using System.Data.Common;
 using Meezan.Application.Common.Models.Caching;
 using Meezan.Application.Common.Models.Funds;
@@ -93,13 +94,7 @@ public class TargetDesignVerificationTests : IDisposable
 
             builder.ConfigureServices(services =>
             {
-                var descriptors = services.Where(d =>
-                    d.ServiceType == typeof(DbContextOptions<ApplicationDbContext>) ||
-                    d.ServiceType == typeof(ApplicationDbContext) ||
-                    (d.ServiceType.FullName ?? "").Contains("IDbContextOptionsConfiguration"))
-                    .ToList();
-
-                foreach (var d in descriptors) services.Remove(d);
+                services.RemoveApplicationDbContextRegistrations();
 
                 services.AddDbContext<ApplicationDbContext>(opts =>
                 {

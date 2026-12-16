@@ -63,13 +63,8 @@ public class ShariahSnapshotTests : IAsyncLifetime
             }));
             b.ConfigureServices(services =>
             {
-                var toRemove = services.Where(d =>
-                    d.ServiceType == typeof(DbContextOptions<ApplicationDbContext>) ||
-                    d.ServiceType == typeof(ApplicationDbContext) ||
-                    (d.ServiceType.FullName ?? "").Contains("IDbContextOptionsConfiguration") ||
-                    d.ServiceType == typeof(IShariahSourceClient))
-                    .ToList();
-                foreach (var d in toRemove) services.Remove(d);
+                services.RemoveApplicationDbContextRegistrations();
+                foreach (var d in services.Where(d => d.ServiceType == typeof(IShariahSourceClient)).ToList()) services.Remove(d);
 
                 services.AddDbContext<ApplicationDbContext>(o =>
                 {
