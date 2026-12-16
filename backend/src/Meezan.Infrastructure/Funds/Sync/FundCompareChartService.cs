@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.Funds.Sync;
 
-internal sealed class FundCompareChartService
+public sealed class FundCompareChartService : IFundCompareChartService
 {
     private readonly IServiceProvider _services;
 

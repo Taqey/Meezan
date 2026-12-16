@@ -9,12 +9,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Funds.Sync;
 
-internal sealed class FundHistoricalImportService
+public sealed class FundHistoricalImportService : IFundHistoricalImportService
 {
     private readonly IServiceProvider _services;
     private readonly ILogger _logger;
 
-    public FundHistoricalImportService(IServiceProvider services, ILogger logger)
+    public FundHistoricalImportService(IServiceProvider services, ILogger<FundHistoricalImportService> logger)
+    {
+        _services = services;
+        _logger = logger;
+    }
+
+    internal FundHistoricalImportService(IServiceProvider services, ILogger logger)
     {
         _services = services;
         _logger = logger;

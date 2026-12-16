@@ -7,12 +7,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Funds.Sync;
 
-internal sealed class FundLogoBackfillService
+public sealed class FundLogoBackfillService : IFundLogoBackfillService
 {
     private readonly IServiceProvider _services;
     private readonly ILogger _logger;
 
-    public FundLogoBackfillService(IServiceProvider services, ILogger logger)
+    public FundLogoBackfillService(IServiceProvider services, ILogger<FundLogoBackfillService> logger)
+    {
+        _services = services;
+        _logger = logger;
+    }
+
+    internal FundLogoBackfillService(IServiceProvider services, ILogger logger)
     {
         _services = services;
         _logger = logger;
