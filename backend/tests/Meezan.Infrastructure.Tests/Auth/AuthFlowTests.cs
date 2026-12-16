@@ -67,13 +67,17 @@ public class AuthFlowTests
             .Build();
 
         var jwt = new JwtTokenService(cfg);
-        var cache = new MemoryCache(new MemoryCacheOptions());
+        var memCache = new MemoryCache(new MemoryCacheOptions());
+        var cache = new Meezan.Infrastructure.Caching.HybridRedisCacheService(
+            cfg,
+            memCache,
+            NullLogger<Meezan.Infrastructure.Caching.HybridRedisCacheService>.Instance);
         var otp = new OtpService(cache);
         var tokenService = new AuthTokenService(userManager, db, jwt);
         var delivery = new OtpDeliveryService(cfg, new TestHostEnv(), new DummyHttpClientFactory(), NullLogger<OtpDeliveryService>.Instance);
         var twoFactor = new TwoFactorService(userManager, otp, delivery);
 
-        return (db, userManager, roleManager, jwt, cache, tokenService, otp, twoFactor);
+        return (db, userManager, roleManager, jwt, memCache, tokenService, otp, twoFactor);
     }
 
     private sealed class TestHostEnv : IHostEnvironment
@@ -128,12 +132,38 @@ public class AuthFlowTests
         Assert.IsType<UnauthorizedObjectResult>(afterLogout);
     }
 
+    private sealed class StubUserProfileReadQuery : Meezan.Application.Common.Interfaces.Queries.Profile.IUserProfileReadQuery
+    {
+        private readonly ApplicationDbContext _db;
+        public StubUserProfileReadQuery(ApplicationDbContext db) => _db = db;
+
+        public async Task<Meezan.Application.Common.Interfaces.Queries.Profile.UserProfileDto> GetProfileAsync(string userId, CancellationToken ct = default)
+        {
+            var p = await _db.UserFinancialProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId, ct);
+            return p is null
+                ? new Meezan.Application.Common.Interfaces.Queries.Profile.UserProfileDto(false, "{}", "[]", "[]", null)
+                : new Meezan.Application.Common.Interfaces.Queries.Profile.UserProfileDto(true, p.ProfileJson, p.FavoritesJson, p.CompletedLessonsJson, p.UpdatedAtUtc);
+        }
+
+        public async Task<IReadOnlyList<Meezan.Application.Common.Interfaces.Queries.Profile.UserHoldingDto>> GetHoldingsAsync(string userId, CancellationToken ct = default)
+        {
+            return await _db.UserPortfolioHoldings.AsNoTracking()
+                .Where(h => h.UserId == userId)
+                .OrderByDescending(h => h.CurrentValueEgp)
+                .Select(h => new Meezan.Application.Common.Interfaces.Queries.Profile.UserHoldingDto(h.Id, h.UserId, h.Bucket, h.AssetName, h.CurrentValueEgp, h.Notes, h.UpdatedAtUtc))
+                .ToListAsync(ct);
+        }
+    }
+
     [Fact]
     public async Task MeController_IsolatesHoldingsPerUser_PreventingIDOR()
     {
         var (db, _, _, _, _, _, _, _) = CreateHarness();
+        var readQuery = new StubUserProfileReadQuery(db);
+        var repo = new Meezan.Infrastructure.Persistence.Repositories.Profile.UserProfileRepository(db);
+        var uow = new Meezan.Infrastructure.Persistence.Repositories.Common.UnitOfWork(db);
 
-        var userACtrl = new MeController(db)
+        var userACtrl = new MeController(readQuery, repo, uow)
         {
             ControllerContext = new ControllerContext
             {
@@ -144,7 +174,7 @@ public class AuthFlowTests
             }
         };
 
-        var userBCtrl = new MeController(db)
+        var userBCtrl = new MeController(readQuery, repo, uow)
         {
             ControllerContext = new ControllerContext
             {
@@ -168,7 +198,7 @@ public class AuthFlowTests
 
         // User A still has the untouched holding
         var listA = Assert.IsType<OkObjectResult>(await userACtrl.GetHoldings(CancellationToken.None));
-        var itemsA = Assert.IsAssignableFrom<IEnumerable<Meezan.Domain.Entities.UserPortfolioHolding>>(listA.Value);
+        var itemsA = Assert.IsAssignableFrom<IEnumerable<Meezan.Application.Common.Interfaces.Queries.Profile.UserHoldingDto>>(listA.Value);
         Assert.Single(itemsA);
     }
 }

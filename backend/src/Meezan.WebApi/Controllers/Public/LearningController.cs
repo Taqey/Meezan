@@ -1,21 +1,34 @@
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.Queries.Learning;
+using Meezan.Application.Common.Interfaces.Repositories.Learning;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
 
 [ApiController]
 public class LearningController : ControllerBase
 {
-    private readonly ApplicationDbContext _db;
+    private const string PublishedCacheKey = "v1:learn:published";
+    private readonly ILearningReadQuery _readQuery;
+    private readonly ILearningLessonRepository _repo;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMarketCacheService _cache;
 
-    public LearningController(ApplicationDbContext db)
+    public LearningController(
+        ILearningReadQuery readQuery,
+        ILearningLessonRepository repo,
+        IUnitOfWork unitOfWork,
+        IMarketCacheService cache)
     {
-        _db = db;
+        _readQuery = readQuery;
+        _repo = repo;
+        _unitOfWork = unitOfWork;
+        _cache = cache;
     }
 
     public sealed record UpsertLessonRequest(
@@ -36,40 +49,20 @@ public class LearningController : ControllerBase
     [HttpGet("api/public/learn")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     public async Task<IActionResult> GetPublished(CancellationToken ct)
-    {
-        var items = await _db.LearningLessons
-            .AsNoTracking()
-            .Where(l => l.IsPublished)
-            .OrderBy(l => l.TrackOrder)
-            .ThenBy(l => l.LessonOrder)
-            .ToListAsync(ct);
-
-        return Ok(items);
-    }
+        => Ok(await _readQuery.GetPublishedAsync(ct));
 
     [HttpGet("api/public/learn/{slug}")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     public async Task<IActionResult> GetBySlug(string slug, CancellationToken ct)
     {
-        var item = await _db.LearningLessons
-            .AsNoTracking()
-            .FirstOrDefaultAsync(l => l.Slug == slug && l.IsPublished, ct);
-
+        var item = await _readQuery.GetPublishedBySlugAsync(slug, ct);
         return item is null ? NotFound() : Ok(item);
     }
 
     [Authorize(Roles = "Admin")]
     [HttpGet("api/admin/learn")]
     public async Task<IActionResult> AdminGetAll(CancellationToken ct)
-    {
-        var items = await _db.LearningLessons
-            .AsNoTracking()
-            .OrderBy(l => l.TrackOrder)
-            .ThenBy(l => l.LessonOrder)
-            .ToListAsync(ct);
-
-        return Ok(items);
-    }
+        => Ok(await _readQuery.GetAllAdminAsync(ct));
 
     [Authorize(Roles = "Admin")]
     [HttpPost("api/admin/learn")]
@@ -79,7 +72,7 @@ public class LearningController : ControllerBase
             return BadRequest(new { message = "Slug و TitleAr مطلوبان." });
 
         var slug = req.Slug.Trim().ToLowerInvariant();
-        if (await _db.LearningLessons.AnyAsync(l => l.Slug == slug, ct))
+        if (await _repo.SlugExistsAsync(slug, ct))
             return Conflict(new { message = "هذا الـ Slug مستخدم بالفعل." });
 
         var lesson = new LearningLesson
@@ -100,8 +93,9 @@ public class LearningController : ControllerBase
             UpdatedAtUtc = DateTime.UtcNow
         };
 
-        _db.LearningLessons.Add(lesson);
-        await _db.SaveChangesAsync(ct);
+        _repo.Add(lesson);
+        await _unitOfWork.SaveChangesAsync(ct);
+        await _cache.RemoveAsync(PublishedCacheKey, ct);
         return Ok(lesson);
     }
 
@@ -109,7 +103,7 @@ public class LearningController : ControllerBase
     [HttpPut("api/admin/learn/{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] UpsertLessonRequest req, CancellationToken ct)
     {
-        var lesson = await _db.LearningLessons.FirstOrDefaultAsync(l => l.Id == id, ct);
+        var lesson = await _repo.GetByIdAsync(id, ct);
         if (lesson is null) return NotFound();
 
         lesson.Slug = req.Slug.Trim().ToLowerInvariant();
@@ -127,7 +121,8 @@ public class LearningController : ControllerBase
         lesson.IsPublished = req.IsPublished;
         lesson.UpdatedAtUtc = DateTime.UtcNow;
 
-        await _db.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+        await _cache.RemoveAsync(PublishedCacheKey, ct);
         return Ok(lesson);
     }
 
@@ -135,11 +130,12 @@ public class LearningController : ControllerBase
     [HttpDelete("api/admin/learn/{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
-        var lesson = await _db.LearningLessons.FirstOrDefaultAsync(l => l.Id == id, ct);
+        var lesson = await _repo.GetByIdAsync(id, ct);
         if (lesson is null) return NotFound();
 
-        _db.LearningLessons.Remove(lesson);
-        await _db.SaveChangesAsync(ct);
+        _repo.Remove(lesson);
+        await _unitOfWork.SaveChangesAsync(ct);
+        await _cache.RemoveAsync(PublishedCacheKey, ct);
         return NoContent();
     }
 }

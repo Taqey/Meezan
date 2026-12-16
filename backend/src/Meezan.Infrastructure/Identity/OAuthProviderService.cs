@@ -2,11 +2,12 @@ using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Meezan.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Caching.Memory;
+using Meezan.Application.Common.Interfaces.Caching;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
-namespace Meezan.WebApi.Auth;
+namespace Meezan.Infrastructure.Identity;
 
 public sealed record OAuthProviderAvailability(string Provider, bool Configured);
 
@@ -30,7 +31,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
     private sealed record ExternalUserProfile(string ProviderKey, string Email, string FullName);
 
     private readonly IConfiguration _config;
-    private readonly IMemoryCache _cache;
+    private readonly IMarketCacheService _cache;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IAuthTokenService _tokenService;
@@ -38,7 +39,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
 
     public OAuthProviderService(
         IConfiguration config,
-        IMemoryCache cache,
+        IMarketCacheService cache,
         IHttpClientFactory httpClientFactory,
         UserManager<ApplicationUser> userManager,
         IAuthTokenService tokenService,
@@ -59,7 +60,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
     {
         var norm = provider.Trim().ToLowerInvariant();
         if (!SupportedProviders.Contains(norm))
-            return new OAuthStartResult(false, null, "مزود تسجيل الدخول غير مدعوم.", StatusCodes.Status400BadRequest);
+            return new OAuthStartResult(false, null, "مزود تسجيل الدخول غير مدعوم.", 400);
 
         var (clientId, _) = GetCredentials(norm);
         if (string.IsNullOrWhiteSpace(clientId))
@@ -68,7 +69,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
                 false,
                 null,
                 $"تسجيل الدخول عبر {GetDisplayName(norm)} غير مفعّل بعد على الخادم (ينقص إعداد OAuth:{ToConfigPrefix(norm)}:ClientId).",
-                StatusCodes.Status503ServiceUnavailable);
+                503);
         }
 
         var state = CreateRandomUrlSafe(24);
@@ -81,7 +82,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
                 .Replace('+', '-').Replace('/', '_').TrimEnd('=');
         }
 
-        _cache.Set($"oauth:state:{state}", new OAuthStateEntry(norm, SanitizeReturnUrl(returnUrl), codeVerifier), TimeSpan.FromMinutes(10));
+        _cache.SetAsync($"oauth:state:{state}", new OAuthStateEntry(norm, SanitizeReturnUrl(returnUrl), codeVerifier), TimeSpan.FromMinutes(10)).GetAwaiter().GetResult();
 
         var authUrl = norm switch
         {
@@ -91,7 +92,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
             _ => string.Empty
         };
 
-        return new OAuthStartResult(true, authUrl, null, StatusCodes.Status200OK);
+        return new OAuthStartResult(true, authUrl, null, 200);
     }
 
     public async Task<OAuthCallbackResult> HandleCallbackAsync(
@@ -102,10 +103,13 @@ public sealed class OAuthProviderService : IOAuthProviderService
         CancellationToken ct)
     {
         var norm = provider.Trim().ToLowerInvariant();
-        if (string.IsNullOrWhiteSpace(state) || !_cache.TryGetValue<OAuthStateEntry>($"oauth:state:{state}", out var entry) || entry is null || entry.Provider != norm)
+        var entry = string.IsNullOrWhiteSpace(state)
+            ? null
+            : await _cache.GetAsync<OAuthStateEntry>($"oauth:state:{state}", ct);
+        if (entry is null || entry.Provider != norm)
             return new OAuthCallbackResult(false, null, "انتهت صلاحية جلسة التحقق (State غير صالح).");
 
-        _cache.Remove($"oauth:state:{state}");
+        await _cache.RemoveAsync($"oauth:state:{state}", ct);
         var (clientId, clientSecret) = GetCredentials(norm);
         if (string.IsNullOrWhiteSpace(clientId) || string.IsNullOrWhiteSpace(clientSecret))
             return new OAuthCallbackResult(false, null, "إعدادات مزود OAuth غير مكتملة على الخادم.");
@@ -128,7 +132,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
                 return new OAuthCallbackResult(false, null, "تعذر ربط أو إنشاء الحساب.");
 
             var exchangeCode = CreateRandomUrlSafe(32);
-            _cache.Set($"oauth:exchange:{exchangeCode}", user.Id, TimeSpan.FromMinutes(3));
+            await _cache.SetAsync($"oauth:exchange:{exchangeCode}", user.Id, TimeSpan.FromMinutes(3), ct);
 
             var sep = entry.ReturnUrl.Contains('?') ? "&" : "?";
             return new OAuthCallbackResult(true, $"{entry.ReturnUrl}{sep}code={Uri.EscapeDataString(exchangeCode)}", null);
@@ -144,10 +148,11 @@ public sealed class OAuthProviderService : IOAuthProviderService
     {
         if (string.IsNullOrWhiteSpace(exchangeCode)) return null;
         var key = $"oauth:exchange:{exchangeCode}";
-        if (!_cache.TryGetValue<string>(key, out var userId) || string.IsNullOrWhiteSpace(userId))
+        var userId = await _cache.GetAsync<string>(key, ct);
+        if (string.IsNullOrWhiteSpace(userId))
             return null;
 
-        _cache.Remove(key);
+        await _cache.RemoveAsync(key, ct);
         var user = await _userManager.FindByIdAsync(userId);
         if (user is null) return null;
 

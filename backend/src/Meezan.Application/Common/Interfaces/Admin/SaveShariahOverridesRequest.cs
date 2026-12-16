@@ -1,4 +1,4 @@
-namespace Meezan.WebApi.Models.Admin;
+namespace Meezan.Application.Common.Interfaces.Admin;
 
 /// <summary>Request body for saving Shariah manual overrides. Null values clear the override.</summary>
 public sealed record SaveShariahOverridesRequest(

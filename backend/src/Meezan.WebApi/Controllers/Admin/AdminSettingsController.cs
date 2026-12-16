@@ -1,36 +1,34 @@
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.Queries.Settings;
+using Meezan.Application.Common.Interfaces.Repositories.System;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Admin;
 
 [ApiController]
 public class AdminSettingsController : ControllerBase
 {
-    private static readonly Dictionary<string, string> PublicDefaults = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["ASSISTANT_INFLATION_RATE"] = "14.5",
-        ["ASSISTANT_DEBT_REF_RATE"] = "20.0",
-        ["ASSISTANT_DEBT_MARGIN"] = "3.0",
-        ["ASSISTANT_DTI_GREEN"] = "36",
-        ["ASSISTANT_DTI_YELLOW"] = "43",
-        ["ASSISTANT_DTI_ORANGE"] = "50",
-        ["ASSISTANT_RET_FI"] = "21.0",
-        ["ASSISTANT_RET_INDEX"] = "30.0",
-        ["ASSISTANT_RET_GOLD"] = "15.0",
-        ["PUBLIC_RISK_FREE_RATE_NET"] = "20.0",
-        ["PUBLIC_RISK_FREE_RATE_GROSS"] = "25.0"
-    };
+    private const string PublicCacheKey = "v1:settings:public";
+    private readonly ISiteSettingsReadQuery _readQuery;
+    private readonly ISiteSettingRepository _repo;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMarketCacheService _cache;
 
-    private readonly ApplicationDbContext _context;
-
-    public AdminSettingsController(ApplicationDbContext context)
+    public AdminSettingsController(
+        ISiteSettingsReadQuery readQuery,
+        ISiteSettingRepository repo,
+        IUnitOfWork unitOfWork,
+        IMarketCacheService cache)
     {
-        _context = context;
+        _readQuery = readQuery;
+        _repo = repo;
+        _unitOfWork = unitOfWork;
+        _cache = cache;
     }
 
     [HttpGet("api/settings/public")]
@@ -38,42 +36,13 @@ public class AdminSettingsController : ControllerBase
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead300Policy)]
     [ProducesResponseType(typeof(Dictionary<string, string>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPublic(CancellationToken ct)
-    {
-        var result = new Dictionary<string, string>(PublicDefaults, StringComparer.OrdinalIgnoreCase);
-        var dbSettings = await _context.SystemSettings
-            .AsNoTracking()
-            .Where(s => s.Key.StartsWith("ASSISTANT_")
-                     || s.Key.StartsWith("PUBLIC_")
-                     || s.Key == "USD_EGP_RATE"
-                     || s.Key == "التضخم")
-            .ToListAsync(ct);
-
-        foreach (var s in dbSettings)
-        {
-            result[s.Key] = s.Value;
-        }
-
-        if (result.TryGetValue("التضخم", out var arabicInflation) &&
-            !string.IsNullOrWhiteSpace(arabicInflation) &&
-            !dbSettings.Any(s => string.Equals(s.Key, "ASSISTANT_INFLATION_RATE", StringComparison.OrdinalIgnoreCase)))
-        {
-            result["ASSISTANT_INFLATION_RATE"] = arabicInflation;
-        }
-
-        return Ok(result);
-    }
+        => Ok(await _readQuery.GetPublicSettingsAsync(ct));
 
     [HttpGet("api/admin/settings")]
     [Authorize(Roles = "Admin")]
-    [ProducesResponseType(typeof(List<SystemSetting>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IReadOnlyList<SystemSettingDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken ct)
-    {
-        var items = await _context.SystemSettings
-            .AsNoTracking()
-            .OrderBy(s => s.Key)
-            .ToListAsync(ct);
-        return Ok(items);
-    }
+        => Ok(await _readQuery.GetAllAsync(ct));
 
     public sealed record UpsertSettingRequest(string Key, string Value, string? Description);
 
@@ -89,9 +58,7 @@ public class AdminSettingsController : ControllerBase
             return BadRequest(new { error = "Setting key is required." });
         }
 
-        var existing = await _context.SystemSettings
-            .FirstOrDefaultAsync(s => s.Key == key, ct);
-
+        var existing = await _repo.GetByKeyAsync(key, ct);
         if (existing is null)
         {
             existing = new SystemSetting
@@ -101,7 +68,7 @@ public class AdminSettingsController : ControllerBase
                 Description = request.Description?.Trim(),
                 UpdatedAt = DateTime.UtcNow
             };
-            _context.SystemSettings.Add(existing);
+            _repo.Add(existing);
         }
         else
         {
@@ -113,7 +80,8 @@ public class AdminSettingsController : ControllerBase
             existing.UpdatedAt = DateTime.UtcNow;
         }
 
-        await _context.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+        await _cache.RemoveAsync(PublicCacheKey, ct);
         return Ok(existing);
     }
 
@@ -123,15 +91,12 @@ public class AdminSettingsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(string key, CancellationToken ct)
     {
-        var existing = await _context.SystemSettings
-            .FirstOrDefaultAsync(s => s.Key == key, ct);
-        if (existing is null)
-        {
-            return NotFound();
-        }
+        var existing = await _repo.GetByKeyAsync(key, ct);
+        if (existing is null) return NotFound();
 
-        _context.SystemSettings.Remove(existing);
-        await _context.SaveChangesAsync(ct);
+        _repo.Remove(existing);
+        await _unitOfWork.SaveChangesAsync(ct);
+        await _cache.RemoveAsync(PublicCacheKey, ct);
         return NoContent();
     }
 }

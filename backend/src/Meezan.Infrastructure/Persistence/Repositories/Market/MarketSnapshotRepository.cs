@@ -1,3 +1,5 @@
+using Dapper;
+using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Market;
 using Meezan.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -7,14 +9,28 @@ namespace Meezan.Infrastructure.Persistence.Repositories.Market;
 public class MarketSnapshotRepository : IMarketSnapshotRepository
 {
     private readonly ApplicationDbContext _context;
+    private readonly ISqlConnectionFactory? _sqlFactory;
 
-    public MarketSnapshotRepository(ApplicationDbContext context)
+    public MarketSnapshotRepository(ApplicationDbContext context, ISqlConnectionFactory? sqlFactory = null)
     {
         _context = context;
+        _sqlFactory = sqlFactory;
     }
 
     public async Task<List<MarketIndexSnapshot>> GetLatestAsync(CancellationToken cancellationToken = default)
     {
+        if (_sqlFactory is not null)
+        {
+            using var conn = await _sqlFactory.CreateOpenConnectionAsync(cancellationToken);
+            const string sql = """
+                SELECT Id, Kind, Code, MubasherCode, Value, Change, ChangePct, SourceDateText, Source, FetchedAt
+                FROM MarketIndexSnapshots
+                ORDER BY Kind, Code
+                """;
+            var rows = await conn.QueryAsync<MarketIndexSnapshot>(new CommandDefinition(sql, cancellationToken: cancellationToken));
+            return rows.AsList();
+        }
+
         return await _context.MarketIndexSnapshots
             .AsNoTracking()
             .OrderBy(s => s.Kind)

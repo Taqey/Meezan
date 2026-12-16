@@ -1,9 +1,7 @@
-using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
-using Meezan.Infrastructure.Persistence;
+using Meezan.Application.Common.Interfaces.Admin;
+using Meezan.WebApi.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Admin;
 
@@ -12,11 +10,11 @@ namespace Meezan.WebApi.Controllers.Admin;
 [Authorize(Roles = "Admin")]
 public class AdminShariahOpinionsController : ControllerBase
 {
-    private readonly ApplicationDbContext _context;
+    private readonly IShariahAdminService _service;
 
-    public AdminShariahOpinionsController(ApplicationDbContext context)
+    public AdminShariahOpinionsController(IShariahAdminService service)
     {
-        _context = context;
+        _service = service;
     }
 
     [HttpGet("{ticker}/opinions")]
@@ -24,33 +22,8 @@ public class AdminShariahOpinionsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetOpinions(string ticker, CancellationToken ct)
     {
-        var normalized = ticker.Trim().ToUpperInvariant();
-        var stock = await _context.Stocks
-            .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.Ticker == normalized, ct);
-
-        if (stock is null)
-        {
-            return NotFound(new { error = $"Stock '{normalized}' not found." });
-        }
-
-        var opinions = await _context.ShariahSourceOpinions
-            .AsNoTracking()
-            .Where(o => o.StockId == stock.Id)
-            .OrderBy(o => o.SourceKey)
-            .Select(o => new
-            {
-                o.Id,
-                SourceKey = o.SourceKey.ToString(),
-                o.Status,
-                o.Percentage,
-                o.Note,
-                o.SourceLastUpdated,
-                o.FetchedAt
-            })
-            .ToListAsync(ct);
-
-        return Ok(new { ticker = stock.Ticker, opinions });
+        var result = await _service.GetOpinionsAsync(ticker, ct);
+        return result.ToActionResult();
     }
 
     public sealed record UpsertOpinionRequest(string SourceKey, string? Status, decimal? Percentage, string? Note);
@@ -61,56 +34,7 @@ public class AdminShariahOpinionsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> UpsertOpinion(string ticker, [FromBody] UpsertOpinionRequest request, CancellationToken ct)
     {
-        if (!Enum.TryParse<ShariahSourceKey>(request.SourceKey, true, out var sourceKey))
-        {
-            return BadRequest(new { error = "Invalid ShariahSourceKey." });
-        }
-
-        var normalized = ticker.Trim().ToUpperInvariant();
-        var stock = await _context.Stocks
-            .FirstOrDefaultAsync(s => s.Ticker == normalized, ct);
-
-        if (stock is null)
-        {
-            return NotFound(new { error = $"Stock '{normalized}' not found." });
-        }
-
-        var opinion = await _context.ShariahSourceOpinions
-            .FirstOrDefaultAsync(o => o.StockId == stock.Id && o.SourceKey == sourceKey, ct);
-
-        var now = DateTime.UtcNow;
-        if (opinion is null)
-        {
-            opinion = new ShariahSourceOpinion
-            {
-                StockId = stock.Id,
-                SourceKey = sourceKey,
-                Status = string.IsNullOrWhiteSpace(request.Status) ? null : request.Status.Trim(),
-                Percentage = request.Percentage,
-                Note = request.Note?.Trim(),
-                SourceLastUpdated = now,
-                FetchedAt = now
-            };
-            _context.ShariahSourceOpinions.Add(opinion);
-        }
-        else
-        {
-            opinion.Status = string.IsNullOrWhiteSpace(request.Status) ? null : request.Status.Trim();
-            opinion.Percentage = request.Percentage;
-            opinion.Note = request.Note?.Trim();
-            opinion.SourceLastUpdated = now;
-            opinion.FetchedAt = now;
-        }
-
-        await _context.SaveChangesAsync(ct);
-        return Ok(new
-        {
-            opinion.Id,
-            SourceKey = opinion.SourceKey.ToString(),
-            opinion.Status,
-            opinion.Percentage,
-            opinion.Note,
-            opinion.SourceLastUpdated
-        });
+        var result = await _service.UpsertOpinionAsync(ticker, request.SourceKey, request.Status, request.Percentage, request.Note, ct);
+        return result.ToActionResult();
     }
 }

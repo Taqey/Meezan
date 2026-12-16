@@ -1,4 +1,4 @@
-using Meezan.WebApi.Auth;
+using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;

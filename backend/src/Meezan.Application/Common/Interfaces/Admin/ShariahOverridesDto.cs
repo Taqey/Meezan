@@ -1,4 +1,4 @@
-namespace Meezan.WebApi.Models.Admin;
+namespace Meezan.Application.Common.Interfaces.Admin;
 
 /// <summary>Response DTO for Shariah manual overrides (feed, override, and effective values).</summary>
 public sealed record ShariahOverridesDto(

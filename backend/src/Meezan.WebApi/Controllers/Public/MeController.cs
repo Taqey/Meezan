@@ -1,9 +1,10 @@
 using System.Security.Claims;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.Queries.Profile;
+using Meezan.Application.Common.Interfaces.Repositories.Profile;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -12,11 +13,15 @@ namespace Meezan.WebApi.Controllers.Public;
 [Authorize]
 public class MeController : ControllerBase
 {
-    private readonly ApplicationDbContext _db;
+    private readonly IUserProfileReadQuery _readQuery;
+    private readonly IUserProfileRepository _repo;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public MeController(ApplicationDbContext db)
+    public MeController(IUserProfileReadQuery readQuery, IUserProfileRepository repo, IUnitOfWork unitOfWork)
     {
-        _db = db;
+        _readQuery = readQuery;
+        _repo = repo;
+        _unitOfWork = unitOfWork;
     }
 
     private string? GetUserId() =>
@@ -30,31 +35,7 @@ public class MeController : ControllerBase
     {
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
-
-        var profile = await _db.UserFinancialProfiles
-            .AsNoTracking()
-            .FirstOrDefaultAsync(p => p.UserId == userId, ct);
-
-        if (profile is null)
-        {
-            return Ok(new
-            {
-                hasProfile = false,
-                profileJson = "{}",
-                favoritesJson = "[]",
-                completedLessonsJson = "[]",
-                updatedAtUtc = (DateTime?)null
-            });
-        }
-
-        return Ok(new
-        {
-            hasProfile = true,
-            profile.ProfileJson,
-            profile.FavoritesJson,
-            profile.CompletedLessonsJson,
-            profile.UpdatedAtUtc
-        });
+        return Ok(await _readQuery.GetProfileAsync(userId, ct));
     }
 
     [HttpPut("profile")]
@@ -63,9 +44,7 @@ public class MeController : ControllerBase
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
 
-        var profile = await _db.UserFinancialProfiles
-            .FirstOrDefaultAsync(p => p.UserId == userId, ct);
-
+        var profile = await _repo.GetProfileByUserIdAsync(userId, ct);
         if (profile is null)
         {
             profile = new UserFinancialProfile
@@ -76,17 +55,14 @@ public class MeController : ControllerBase
                 CompletedLessonsJson = req.CompletedLessonsJson ?? "[]",
                 UpdatedAtUtc = DateTime.UtcNow
             };
-            _db.UserFinancialProfiles.Add(profile);
+            _repo.AddProfile(profile);
         }
         else
         {
-            if (req.ProfileJson is not null) profile.ProfileJson = req.ProfileJson;
-            if (req.FavoritesJson is not null) profile.FavoritesJson = req.FavoritesJson;
-            if (req.CompletedLessonsJson is not null) profile.CompletedLessonsJson = req.CompletedLessonsJson;
-            profile.UpdatedAtUtc = DateTime.UtcNow;
+            profile.UpdateSections(req.ProfileJson, req.FavoritesJson, req.CompletedLessonsJson);
         }
 
-        await _db.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return Ok(new
         {
             hasProfile = true,
@@ -102,14 +78,7 @@ public class MeController : ControllerBase
     {
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
-
-        var items = await _db.UserPortfolioHoldings
-            .AsNoTracking()
-            .Where(h => h.UserId == userId)
-            .OrderByDescending(h => h.CurrentValueEgp)
-            .ToListAsync(ct);
-
-        return Ok(items);
+        return Ok(await _readQuery.GetHoldingsAsync(userId, ct));
     }
 
     [HttpPost("holdings")]
@@ -120,18 +89,11 @@ public class MeController : ControllerBase
         if (string.IsNullOrWhiteSpace(req.AssetName) || req.CurrentValueEgp < 0)
             return BadRequest(new { message = "بيانات الأصل غير صالحة." });
 
-        var item = new UserPortfolioHolding
-        {
-            UserId = userId,
-            Bucket = string.IsNullOrWhiteSpace(req.Bucket) ? "core" : req.Bucket.Trim().ToLowerInvariant(),
-            AssetName = req.AssetName.Trim(),
-            CurrentValueEgp = req.CurrentValueEgp,
-            Notes = req.Notes?.Trim(),
-            UpdatedAtUtc = DateTime.UtcNow
-        };
+        var item = new UserPortfolioHolding { UserId = userId };
+        item.UpdatePosition(req.Bucket, req.AssetName, req.CurrentValueEgp, req.Notes);
 
-        _db.UserPortfolioHoldings.Add(item);
-        await _db.SaveChangesAsync(ct);
+        _repo.AddHolding(item);
+        await _unitOfWork.SaveChangesAsync(ct);
         return Ok(item);
     }
 
@@ -141,19 +103,13 @@ public class MeController : ControllerBase
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
 
-        // Ownership check prevents IDOR across users.
-        var item = await _db.UserPortfolioHoldings.FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId, ct);
+        var item = await _repo.GetHoldingByIdAndUserAsync(id, userId, ct);
         if (item is null) return NotFound();
         if (string.IsNullOrWhiteSpace(req.AssetName) || req.CurrentValueEgp < 0)
             return BadRequest(new { message = "بيانات الأصل غير صالحة." });
 
-        item.Bucket = string.IsNullOrWhiteSpace(req.Bucket) ? item.Bucket : req.Bucket.Trim().ToLowerInvariant();
-        item.AssetName = req.AssetName.Trim();
-        item.CurrentValueEgp = req.CurrentValueEgp;
-        item.Notes = req.Notes?.Trim();
-        item.UpdatedAtUtc = DateTime.UtcNow;
-
-        await _db.SaveChangesAsync(ct);
+        item.UpdatePosition(string.IsNullOrWhiteSpace(req.Bucket) ? item.Bucket : req.Bucket, req.AssetName, req.CurrentValueEgp, req.Notes);
+        await _unitOfWork.SaveChangesAsync(ct);
         return Ok(item);
     }
 
@@ -163,11 +119,11 @@ public class MeController : ControllerBase
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
 
-        var item = await _db.UserPortfolioHoldings.FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId, ct);
+        var item = await _repo.GetHoldingByIdAndUserAsync(id, userId, ct);
         if (item is null) return NotFound();
 
-        _db.UserPortfolioHoldings.Remove(item);
-        await _db.SaveChangesAsync(ct);
+        _repo.RemoveHolding(item);
+        await _unitOfWork.SaveChangesAsync(ct);
         return NoContent();
     }
 }

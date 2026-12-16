@@ -1,3 +1,5 @@
+using Dapper;
+using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -8,10 +10,12 @@ namespace Meezan.Infrastructure.Persistence.Repositories.Indices;
 public class IndexRepository : IIndexRepository
 {
     private readonly ApplicationDbContext _context;
+    private readonly ISqlConnectionFactory? _sqlFactory;
 
-    public IndexRepository(ApplicationDbContext context)
+    public IndexRepository(ApplicationDbContext context, ISqlConnectionFactory? sqlFactory = null)
     {
         _context = context;
+        _sqlFactory = sqlFactory;
     }
 
     public async Task<Index?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
@@ -93,6 +97,20 @@ public class IndexRepository : IIndexRepository
 
     public async Task<List<IndexSummaryProjection>> GetAllSummariesAsync(CancellationToken cancellationToken = default)
     {
+        if (_sqlFactory is not null)
+        {
+            using var conn = await _sqlFactory.CreateOpenConnectionAsync(cancellationToken);
+            const string sql = """
+                SELECT i.Code, i.NameAr, i.NameEn, i.Description,
+                       (SELECT COUNT(1) FROM IndexConstituents ic WHERE ic.IndexId = i.Id) AS ConstituentCount,
+                       i.LastUpdated
+                FROM Indices i
+                ORDER BY i.Code
+                """;
+            var rows = await conn.QueryAsync<IndexSummaryProjection>(new CommandDefinition(sql, cancellationToken: cancellationToken));
+            return rows.AsList();
+        }
+
         return await _context.Indices
             .AsNoTracking()
             .OrderBy(i => i.Code)

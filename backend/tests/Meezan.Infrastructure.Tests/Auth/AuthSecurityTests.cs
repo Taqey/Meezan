@@ -93,7 +93,11 @@ public class AuthSecurityTests
             })
             .Build();
 
-        var cache = new MemoryCache(new MemoryCacheOptions());
+        var memCache = new MemoryCache(new MemoryCacheOptions());
+        var cache = new Meezan.Infrastructure.Caching.HybridRedisCacheService(
+            cfg,
+            memCache,
+            NullLogger<Meezan.Infrastructure.Caching.HybridRedisCacheService>.Instance);
         var otp = new OtpService(cache);
         var jwt = new JwtTokenService(cfg);
         var tokenService = new AuthTokenService(um, db, jwt);

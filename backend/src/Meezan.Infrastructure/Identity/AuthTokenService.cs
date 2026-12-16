@@ -1,10 +1,11 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace Meezan.WebApi.Auth;
+namespace Meezan.Infrastructure.Identity;
 
 public sealed record AuthSessionDto(
     string AccessToken,

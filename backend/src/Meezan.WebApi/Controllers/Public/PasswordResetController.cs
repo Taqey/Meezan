@@ -1,10 +1,8 @@
 using Meezan.Infrastructure.Identity;
-using Meezan.WebApi.Auth;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.WebApi.Controllers.Public;
 
@@ -116,8 +114,8 @@ public class PasswordResetController : ControllerBase
         if (channel == "phone")
         {
             var normalized = NormalizePhone(identifier);
-            return await _userManager.Users
-                .FirstOrDefaultAsync(u => u.PhoneNumber != null &&
+            return _userManager.Users
+                .FirstOrDefault(u => u.PhoneNumber != null &&
                     (u.PhoneNumber == identifier || u.PhoneNumber == normalized));
         }
 

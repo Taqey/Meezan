@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using Meezan.Infrastructure.Identity;
-using Meezan.WebApi.Auth;
+using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;

@@ -1,4 +1,4 @@
-namespace Meezan.WebApi.Models.Admin;
+namespace Meezan.Application.Common.Interfaces.Admin;
 
 public sealed record ManualMarketDataUpdateResponse(
     string Ticker,

@@ -1,8 +1,9 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using System.Text;
-using Meezan.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 
-namespace Meezan.WebApi.Auth;
+namespace Meezan.Infrastructure.Identity;
 
 public sealed record TwoFactorSetupDto(string SharedKey, string AuthenticatorUri, bool TwoFactorEnabled);
 

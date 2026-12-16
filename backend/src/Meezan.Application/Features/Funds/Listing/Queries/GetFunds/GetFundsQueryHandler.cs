@@ -202,16 +202,10 @@ public sealed class GetFundsQueryHandler : IRequestHandler<GetFundsQuery, Result
             var dto = new FundListItemDto
             {
                 Id = f.Id,
-                SndukId = f.SndukId,
-                PublicId = f.PublicId,
                 Slug = f.Slug,
                 NameAr = f.NameAr,
                 DisplayName = !string.IsNullOrWhiteSpace(f.DisplayName) ? f.DisplayName : f.NameAr,
-                FullNameAr = f.NameAr,
                 NameEn = f.NameEn,
-                DescriptionAr = f.DescriptionAr,
-                IsNameManuallyEdited = f.IsNameManuallyEdited,
-                IsDescriptionManuallyEdited = f.IsDescriptionManuallyEdited,
                 Code = f.Code,
                 Type = eff != null && !string.IsNullOrWhiteSpace(eff.RootSlug) ? FundTypeCatalog.EnumFor(eff.RootSlug) : f.Type,
                 TypeNameAr = eff != null && !string.IsNullOrWhiteSpace(eff.RootNameAr) ? eff.RootNameAr : f.TypeNameAr,
@@ -237,8 +231,7 @@ public sealed class GetFundsQueryHandler : IRequestHandler<GetFundsQuery, Result
                 AssetManagerName = f.AssetManagerName,
                 AssetManagerNameEn = f.AssetManagerNameEn,
                 LogoUrl = f.LogoUrl,
-                LocalLogoPath = f.LocalLogoPath,
-                LastSyncedAt = f.LastSyncedAt
+                LocalLogoPath = f.LocalLogoPath
             };
             return dto;
         }).ToList();
@@ -287,16 +280,10 @@ public sealed class GetFundsQueryHandler : IRequestHandler<GetFundsQuery, Result
             var dto = new FundListItemDto
             {
                 Id = f.Id,
-                SndukId = f.SndukId,
-                PublicId = f.PublicId,
                 Slug = f.Slug,
                 NameAr = f.NameAr,
                 DisplayName = !string.IsNullOrWhiteSpace(f.DisplayName) ? f.DisplayName : f.NameAr,
-                FullNameAr = f.NameAr,
                 NameEn = f.NameEn,
-                DescriptionAr = f.DescriptionAr,
-                IsNameManuallyEdited = f.IsNameManuallyEdited,
-                IsDescriptionManuallyEdited = f.IsDescriptionManuallyEdited,
                 Code = f.Code,
                 Type = f.Type,
                 TypeNameAr = f.TypeNameAr,
@@ -320,8 +307,7 @@ public sealed class GetFundsQueryHandler : IRequestHandler<GetFundsQuery, Result
                 AssetManagerName = f.AssetManagerName,
                 AssetManagerNameEn = f.AssetManagerNameEn,
                 LogoUrl = f.LogoUrl,
-                LocalLogoPath = f.LocalLogoPath,
-                LastSyncedAt = f.LastSyncedAt
+                LocalLogoPath = f.LocalLogoPath
             };
             FundMappingExtensions.ApplyType(dto, f, overrides, defs);
             FundMappingExtensions.ApplyClassification(dto, f, classEff);
