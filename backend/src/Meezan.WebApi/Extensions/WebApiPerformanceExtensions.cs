@@ -139,6 +139,7 @@ public static class WebApiPerformanceExtensions
     public static WebApplication UseWebApiPerformance(this WebApplication app)
     {
         app.UseMiddleware<SecurityHeadersMiddleware>();
+        app.UseMiddleware<PublicCacheControlMiddleware>();
         app.UseRateLimiter();
         app.UseResponseCompression();
         app.UseOutputCache();

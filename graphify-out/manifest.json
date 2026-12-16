@@ -3576,8 +3576,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797418405.9675367,
-    "seen": 1797418684.1866908,
+    "mtime": 1797418712.9037201,
+    "seen": 1797420319.7117069,
     "ast_hash": "f175e74bdf76139201b19173a1969705",
     "semantic_hash": ""
   },
@@ -4458,32 +4458,32 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/BackgroundServices/FundSyncBackgroundService.cs": {
-    "mtime": 1797418407.805578,
-    "seen": 1797418684.2112098,
+    "mtime": 1797418712.9037201,
+    "seen": 1797420319.7405899,
     "ast_hash": "e3891a117d64aef66a6444d7641d1cc8",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/BackgroundServices/MarketSnapshotsBackgroundService.cs": {
-    "mtime": 1797418407.422824,
-    "seen": 1797418684.2112124,
+    "mtime": 1797418712.9047198,
+    "seen": 1797420319.7405927,
     "ast_hash": "d509d4ebe224d1f9ba11ceac14c38f5d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/BackgroundServices/ScrapingBackgroundService.cs": {
-    "mtime": 1797418406.8902946,
-    "seen": 1797418684.2112143,
+    "mtime": 1797418712.9047198,
+    "seen": 1797420319.7405944,
     "ast_hash": "923715d17dc2f29752e35b5a2ea1bb70",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/BackgroundServices/ShariahRefreshBackgroundService.cs": {
-    "mtime": 1797418408.1879735,
-    "seen": 1797418684.2112172,
+    "mtime": 1797418712.90572,
+    "seen": 1797420319.740597,
     "ast_hash": "f8a67fa33171b88451d16179f3538e56",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/BackgroundServices/SlowMarketDataBackgroundService.cs": {
-    "mtime": 1797418408.5734708,
-    "seen": 1797418684.2112193,
+    "mtime": 1797418712.90572,
+    "seen": 1797420319.7405984,
     "ast_hash": "0e033a9884cd61affe97459ee8a0f01a",
     "semantic_hash": ""
   },
@@ -4494,9 +4494,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/Caching/FundCacheService.cs": {
-    "mtime": 1793873686.888976,
-    "seen": 1796295445.6847231,
-    "ast_hash": "8b05bb18b4cdc0033f20190b56737fcb",
+    "mtime": 1797420103.2340522,
+    "seen": 1797420319.7407837,
+    "ast_hash": "e842e0a6be0efd602cc813720138b65b",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/Caching/FundPriceCacheInvalidator.cs": {
@@ -4986,8 +4986,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Program.cs": {
-    "mtime": 1797418406.31994,
-    "seen": 1797418684.2297456,
+    "mtime": 1797418712.9076378,
+    "seen": 1797420319.7563157,
     "ast_hash": "179c55ea194ae6486978f014b4646981",
     "semantic_hash": ""
   },
@@ -16440,9 +16440,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Extensions/WebApiPerformanceExtensions.cs": {
-    "mtime": 1797418406.4971857,
-    "seen": 1797418684.227513,
-    "ast_hash": "a1d441d1868bd71fdfb18e7df4919610",
+    "mtime": 1797420064.6158829,
+    "seen": 1797420319.7544975,
+    "ast_hash": "84595501a7e220acd4c181748ce26c5c",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Services/StartaAndMubasherScraperTests.cs": {
@@ -16560,9 +16560,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Caching/HybridRedisCacheService.cs": {
-    "mtime": 1796598895.2608137,
-    "seen": 1796650881.09563,
-    "ast_hash": "3dc7b5fddaf4a2e297441b3ecacb17b9",
+    "mtime": 1797420064.1711998,
+    "seen": 1797420319.7117045,
+    "ast_hash": "137af6dcdc4db7d03a49080275294c9d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/NoSql/MongoMarketStore.cs": {
@@ -24000,21 +24000,45 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Common/Interfaces/Caching/IMarketCacheInvalidator.cs": {
-    "mtime": 1797418384.8800192,
-    "seen": 1797418684.094133,
-    "ast_hash": "6e8b1065680dffaf88ce03a53e41e5d5",
+    "mtime": 1797418712.90272,
+    "seen": 1797420319.6154554,
+    "ast_hash": "80c2b3a9444841da9fa13540971a8699",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Services/Caching/NoOpMarketCacheInvalidator.cs": {
-    "mtime": 1797418385.0708423,
-    "seen": 1797418684.2120423,
-    "ast_hash": "8919fe91abfc05a90905563242300b4d",
+    "mtime": 1797418712.9067202,
+    "seen": 1797420319.7412179,
+    "ast_hash": "2f65f02de0143674277520a984b1af4a",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Services/Caching/OutputCacheMarketInvalidator.cs": {
-    "mtime": 1797418385.2451346,
-    "seen": 1797418684.2300422,
-    "ast_hash": "478ecddaac92371033aa4298dc99e9b9",
+    "mtime": 1797418712.9081438,
+    "seen": 1797420319.7566211,
+    "ast_hash": "fa7230bab302f7026fd83ab78bc6cede",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Services/Caching/FundCacheService.Classification.cs": {
+    "mtime": 1797420103.4541306,
+    "seen": 1797420319.740777,
+    "ast_hash": "2dd86285e612285e13641fdfc26328a9",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Services/Caching/FundCacheService.Prices.cs": {
+    "mtime": 1797420103.86951,
+    "seen": 1797420319.7407796,
+    "ast_hash": "df1c03197f73312d4412f77f88a3de34",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Services/Caching/FundCacheService.StaticFunds.cs": {
+    "mtime": 1797420103.6664324,
+    "seen": 1797420319.7407815,
+    "ast_hash": "b00f2b42018f917932f57797af5dbf67",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.WebApi/Middleware/PublicCacheControlMiddleware.cs": {
+    "mtime": 1797420064.3749657,
+    "seen": 1797420319.7549155,
+    "ast_hash": "cb5b4f96003b17542a6eb9dff82f9d3a",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

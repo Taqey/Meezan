@@ -26,6 +26,7 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
     public static FusionCacheEntryOptions CreateDefaultEntryOptions() => new()
     {
         Duration = TimeSpan.FromMinutes(10),
+        DistributedCacheDuration = TimeSpan.FromDays(7),
         IsFailSafeEnabled = true,
         FailSafeMaxDuration = TimeSpan.FromHours(2),
         FailSafeThrottleDuration = TimeSpan.FromSeconds(30),
@@ -131,7 +132,9 @@ public sealed class HybridRedisCacheService : IMarketCacheService, IDisposable
 
     public async Task SetAsync<T>(string key, T value, TimeSpan ttl, CancellationToken ct = default)
     {
-        var entryOptions = CreateDefaultEntryOptions().SetDuration(ttl);
+        var entryOptions = CreateDefaultEntryOptions()
+            .SetDuration(ttl)
+            .SetDistributedCacheDuration(TimeSpan.FromDays(7));
         await _fusion.SetAsync(key, value, entryOptions, token: ct);
     }
 
