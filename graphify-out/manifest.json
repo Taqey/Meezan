@@ -1,7 +1,7 @@
 {
   "backend/Meezan.slnx": {
-    "mtime": 1797423714.6866405,
-    "seen": 1797423955.4070492,
+    "mtime": 1797424005.1996095,
+    "seen": 1797456709.5639458,
     "ast_hash": "0efd7f896b090a76b08604134054ca55",
     "semantic_hash": ""
   },
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundSyncService.cs": {
-    "mtime": 1793878849.6177,
-    "seen": 1796295445.6838136,
-    "ast_hash": "16b6727cbb5639f53db512e5b418e80c",
+    "mtime": 1797455789.5281549,
+    "seen": 1797456709.5643182,
+    "ast_hash": "85650b0e3804659fdd218db43c3bfe8a",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundSyncSettingsRepository.cs": {
@@ -1836,9 +1836,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/BackfillFundLogos/BackfillFundLogosCommandHandler.cs": {
-    "mtime": 1793873686.762075,
-    "seen": 1796295445.684145,
-    "ast_hash": "a7a96f100005d293457c820d7f1579dd",
+    "mtime": 1797455789.6508777,
+    "seen": 1797456709.5652428,
+    "ast_hash": "04d7d68af626d9fa8dbcb9401dc4cfa9",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/BackfillFundLogos/BackfillFundLogosCommandValidator.cs": {
@@ -1860,9 +1860,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/BackfillFundPriceHistory/BackfillFundPriceHistoryCommandHandler.cs": {
-    "mtime": 1793873686.7636445,
-    "seen": 1796295445.6841502,
-    "ast_hash": "30700f7f8302988d81d426c9bbc4374d",
+    "mtime": 1797455789.7765732,
+    "seen": 1797456709.565256,
+    "ast_hash": "f895765551ed473378789e2ae216bc8f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundPriceSync/RunFundPriceSyncCommand.cs": {
@@ -1872,9 +1872,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundPriceSync/RunFundPriceSyncCommandHandler.cs": {
-    "mtime": 1793873686.7651536,
-    "seen": 1796295445.6841526,
-    "ast_hash": "7594b89653bc11f24e29c95de646c14f",
+    "mtime": 1797455789.676658,
+    "seen": 1797456709.5652633,
+    "ast_hash": "5bc0221bec7f6f8db805908efdb42d02",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundPriceSync/RunFundPriceSyncCommandValidator.cs": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundSync/RunFundSyncCommandHandler.cs": {
-    "mtime": 1793873686.7651536,
-    "seen": 1796295445.6841564,
-    "ast_hash": "792e4d9ac8c2aec32e2cc722a1ef21d9",
+    "mtime": 1797455789.7006638,
+    "seen": 1797456709.5652738,
+    "ast_hash": "4809d12082695cd0ac4eb5a08461d4a4",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundSync/RunFundSyncCommandValidator.cs": {
@@ -2016,9 +2016,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Queries/GetLatestSyncRun/GetLatestSyncRunQueryHandler.cs": {
-    "mtime": 1793873686.7683399,
-    "seen": 1796295445.6841822,
-    "ast_hash": "68a99c238726b4e6086edc904a56f7ee",
+    "mtime": 1797455789.727478,
+    "seen": 1797456709.5653467,
+    "ast_hash": "63ca92710aecd5388d9f3845e332394e",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Queries/GetSyncHistory/GetSyncHistoryQuery.cs": {
@@ -2028,9 +2028,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Queries/GetSyncHistory/GetSyncHistoryQueryHandler.cs": {
-    "mtime": 1793873686.7683399,
-    "seen": 1796295445.6841846,
-    "ast_hash": "d04f02c64c4bd3d3903a5a13b9c8f57c",
+    "mtime": 1797455789.752504,
+    "seen": 1797456709.5653524,
+    "ast_hash": "069a609bebc9c917a64b8d1804d5fc6a",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Funds/Sync/Queries/GetSyncHistory/SyncHistoryResultDto.cs": {
@@ -2424,9 +2424,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Indices/Commands/UploadIndexFile/UploadIndexFileCommandHandler.cs": {
-    "mtime": 1797423311.4991162,
-    "seen": 1797423366.7897887,
-    "ast_hash": "b0991cf162a56e3c8b86cec58a715ba2",
+    "mtime": 1797456543.5975213,
+    "seen": 1797456709.5655437,
+    "ast_hash": "7289ddf6d888fced628fa91d65dfdbe1",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Indices/Commands/UploadIndexFile/UploadIndexFileCommandValidator.cs": {
@@ -3378,8 +3378,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Entities/Stocks/Stock.cs": {
-    "mtime": 1797423738.0444849,
-    "seen": 1797423955.4079614,
+    "mtime": 1797424005.202615,
+    "seen": 1797456709.5663364,
     "ast_hash": "f679982518783315af2262ec06d7c31e",
     "semantic_hash": ""
   },
@@ -3582,38 +3582,38 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/CachingServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.1402855,
-    "seen": 1797423955.40809,
+    "mtime": 1797424005.2086146,
+    "seen": 1797456709.5668976,
     "ast_hash": "ee30a6504a9812644058d2bc1334ac4b",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/FundServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.1412861,
-    "seen": 1797423955.4080915,
-    "ast_hash": "5330b33eb001137f7d2c19242c64c4f3",
+    "mtime": 1797455957.9568005,
+    "seen": 1797456709.5669038,
+    "ast_hash": "aacc9db1a4ab5bdb1b3118884f8067d7",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/ParsingServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.1412861,
-    "seen": 1797423955.4080927,
+    "mtime": 1797424005.2086146,
+    "seen": 1797456709.566907,
     "ast_hash": "c6d90fecad67822bfbce3b646206e4ef",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/PersistenceServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.142287,
-    "seen": 1797423955.4080942,
+    "mtime": 1797424005.209615,
+    "seen": 1797456709.5669146,
     "ast_hash": "0a8f5722acbf4ddd7ee7b0b43b1b551c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/ScrapingServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.142287,
-    "seen": 1797423955.4080956,
+    "mtime": 1797424005.209615,
+    "seen": 1797456709.5669215,
     "ast_hash": "0f7a8928f83ae07524b60fef76558022",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Extensions/ShariahServiceCollectionExtensions.cs": {
-    "mtime": 1797423767.143289,
-    "seen": 1797423955.408097,
+    "mtime": 1797424005.2106152,
+    "seen": 1797456709.5669265,
     "ast_hash": "ce2d61b6ef9d9b0c54ce9ee2a6ec669d",
     "semantic_hash": ""
   },
@@ -3972,50 +3972,50 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundAnalysisRepository.cs": {
-    "mtime": 1797423767.2695017,
-    "seen": 1797423955.4083462,
+    "mtime": 1797424005.222647,
+    "seen": 1797456709.5678585,
     "ast_hash": "704ea25bca2a8d5dbf4f37f462306ba1",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundCategoryChangeLogRepository.cs": {
-    "mtime": 1797423767.2695017,
-    "seen": 1797423955.4083474,
+    "mtime": 1797424005.222647,
+    "seen": 1797456709.5678637,
     "ast_hash": "85d4f2651ceec2f6437c839b2e793e7d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundCategoryOverrideRepository.cs": {
-    "mtime": 1797423767.2705019,
-    "seen": 1797423955.4083486,
+    "mtime": 1797424005.2236476,
+    "seen": 1797456709.5678687,
     "ast_hash": "fc9fd1d7dd361c313d345a9b13ba730c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundCategoryRepository.cs": {
-    "mtime": 1797423767.2705019,
-    "seen": 1797423955.4083502,
+    "mtime": 1797424005.224309,
+    "seen": 1797456709.5678742,
     "ast_hash": "a5fb61aad915f50a5b64cb26d39b918c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundClassificationBackupRepository.cs": {
-    "mtime": 1797423767.271502,
-    "seen": 1797423955.4083514,
+    "mtime": 1797424005.224309,
+    "seen": 1797456709.5678785,
     "ast_hash": "8177b1428aec6a4fe8a28d7f89e9137c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundClassificationChangeLogRepository.cs": {
-    "mtime": 1797423767.271502,
-    "seen": 1797423955.4083526,
+    "mtime": 1797424005.224309,
+    "seen": 1797456709.567884,
     "ast_hash": "19d7d1e28b42c88d5235fcef61095629",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundClassificationNodeRepository.cs": {
-    "mtime": 1797423767.2725022,
-    "seen": 1797423955.408354,
+    "mtime": 1797424005.2253168,
+    "seen": 1797456709.56789,
     "ast_hash": "b3d4c1b314d78ad2e6eef5bfbd1b2636",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundClassificationOverrideRepository.cs": {
-    "mtime": 1797423767.2725022,
-    "seen": 1797423955.4083552,
+    "mtime": 1797424005.2253168,
+    "seen": 1797456709.5678937,
     "ast_hash": "194308b5ce7a0fc0feaf32024eb0e67b",
     "semantic_hash": ""
   },
@@ -4026,8 +4026,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundRepository.cs": {
-    "mtime": 1797423767.274503,
-    "seen": 1797423955.4083579,
+    "mtime": 1797424005.2253168,
+    "seen": 1797456709.5679007,
     "ast_hash": "02ec0d14e24c4a05267d40b22d4ffe94",
     "semantic_hash": ""
   },
@@ -4050,26 +4050,26 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundSyncSettingsRepository.cs": {
-    "mtime": 1797423767.276503,
-    "seen": 1797423955.4083636,
+    "mtime": 1797424005.2263165,
+    "seen": 1797456709.56792,
     "ast_hash": "ad7e16d2dfc5ae3429ea2d574f483cf7",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundTypeChangeLogRepository.cs": {
-    "mtime": 1797423767.2775154,
-    "seen": 1797423955.4083648,
+    "mtime": 1797424005.2263165,
+    "seen": 1797456709.5679255,
     "ast_hash": "ef2c68a3d535b6e1fe9bad95d9268f16",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundTypeDefinitionRepository.cs": {
-    "mtime": 1797423767.2775154,
-    "seen": 1797423955.408366,
+    "mtime": 1797424005.2263165,
+    "seen": 1797456709.5679286,
     "ast_hash": "2eb30d8097d13fdebe9bbadeb822c831",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Persistence/Repositories/Funds/FundTypeOverrideRepository.cs": {
-    "mtime": 1797423767.278503,
-    "seen": 1797423955.4083674,
+    "mtime": 1797424005.2273161,
+    "seen": 1797456709.567932,
     "ast_hash": "279c94461e87dafd8d595236a1529426",
     "semantic_hash": ""
   },
@@ -4332,8 +4332,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminSectorDailyController.cs": {
-    "mtime": 1797423775.211236,
-    "seen": 1797423955.408449,
+    "mtime": 1797424005.2273161,
+    "seen": 1797456709.568172,
     "ast_hash": "fcc25df531540efa500e4a6eca34859a",
     "semantic_hash": ""
   },
@@ -4470,8 +4470,8 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/DynamicClassificationFilterTests.cs": {
-    "mtime": 1797423888.3417926,
-    "seen": 1797423955.4085274,
+    "mtime": 1797424005.2303188,
+    "seen": 1797456709.5684361,
     "ast_hash": "354247acae4b6bbfd142cf66ad81df4a",
     "semantic_hash": ""
   },
@@ -4482,8 +4482,8 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/FundCacheIntegrationTests.cs": {
-    "mtime": 1797423888.5095558,
-    "seen": 1797423955.40853,
+    "mtime": 1797424005.2303188,
+    "seen": 1797456709.568443,
     "ast_hash": "4ac02e3fa3bbc90fe17c601d244d3966",
     "semantic_hash": ""
   },
@@ -4554,9 +4554,9 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/Sync/FundPriceHistoryBackfillTests.cs": {
-    "mtime": 1797423767.3132057,
-    "seen": 1797423955.4085476,
-    "ast_hash": "2061509fb62f14b387c56e8a46402138",
+    "mtime": 1797455957.9640708,
+    "seen": 1797456709.5684893,
+    "ast_hash": "6bc62e7273b68314cd42fdcbe92f89c4",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/TargetDesignVerificationTests.cs": {
@@ -4668,8 +4668,8 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/GlobalUsings.cs": {
-    "mtime": 1797423767.2955017,
-    "seen": 1797423955.4085767,
+    "mtime": 1797424005.2313156,
+    "seen": 1797456709.5685594,
     "ast_hash": "2caa3affc8e3b8d0e0a3c3500c0be3be",
     "semantic_hash": ""
   },
@@ -15570,8 +15570,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Entities/Users/UserPortfolioHolding.cs": {
-    "mtime": 1797423738.1990926,
-    "seen": 1797423955.4079845,
+    "mtime": 1797424005.202615,
+    "seen": 1797456709.566425,
     "ast_hash": "6142b57dae00a906bf03256321cc9495",
     "semantic_hash": ""
   },
@@ -15846,8 +15846,8 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Services/StartaAndMubasherScraperTests.cs": {
-    "mtime": 1797423767.3238,
-    "seen": 1797423955.4085813,
+    "mtime": 1797424005.2313156,
+    "seen": 1797456709.5685678,
     "ast_hash": "5df2ba4089116f0dd20129a6d56aa01c",
     "semantic_hash": ""
   },
@@ -16056,8 +16056,8 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/BackgroundServices/BackgroundServicesScheduleTests.cs": {
-    "mtime": 1797423767.3025033,
-    "seen": 1797423955.4085243,
+    "mtime": 1797424005.2293153,
+    "seen": 1797456709.5684304,
     "ast_hash": "62aa33825bde375f7c8de8b5b5f38aa2",
     "semantic_hash": ""
   },
@@ -18102,9 +18102,9 @@
     "semantic_hash": ""
   },
   ".agents/rules/skills-workflow.md": {
-    "mtime": 1797312977.1140902,
-    "seen": 1797312978.8345978,
-    "ast_hash": "025ebdafe1e4bfe193da75e8afd395e5",
+    "mtime": 1797455533.2361894,
+    "seen": 1797456709.5731566,
+    "ast_hash": "aaecba5d9ec90d5a3d0818b4eadf0348",
     "semantic_hash": ""
   },
   "web/public/logos/banks/aaib.png": {
@@ -22842,9 +22842,9 @@
     "semantic_hash": ""
   },
   "docs/SKILLS.md": {
-    "mtime": 1797312977.352911,
-    "seen": 1797312978.8352783,
-    "ast_hash": "a487194459d1e38fd99e7a68259e016a",
+    "mtime": 1797455532.645245,
+    "seen": 1797456709.5746875,
+    "ast_hash": "f29d4fcce19475166bdb53c032bf571d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/OAuthController.cs": {
@@ -23460,9 +23460,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Search/Queries/GlobalSearch/GlobalSearchQuery.cs": {
-    "mtime": 1797423723.5835075,
-    "seen": 1797423955.4078226,
-    "ast_hash": "b1da940a4dea24c0ae6fac5d03c6f8e6",
+    "mtime": 1797424005.2016165,
+    "seen": 1797456709.5658405,
+    "ast_hash": "3fd91ca8e187fb7f78b1a3a5bb578f0c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Primitives/AggregateRoot.cs": {
@@ -23574,8 +23574,8 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Caching/Funds/FundClassificationCache.cs": {
-    "mtime": 1797423806.62863,
-    "seen": 1797423955.4080734,
+    "mtime": 1797424005.2076144,
+    "seen": 1797456709.5668123,
     "ast_hash": "424481e454471387ef6919b0bf4bac39",
     "semantic_hash": ""
   },
@@ -24048,20 +24048,20 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminFundsHistoricalController.cs": {
-    "mtime": 1797423311.5540595,
-    "seen": 1797423366.7911978,
-    "ast_hash": "e32dfc24257a0585e30345e691d58af2",
+    "mtime": 1797455851.9516487,
+    "seen": 1797456709.5681536,
+    "ast_hash": "ae8f273f389c98ebf7c97b7281906860",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Admin/AdminFundsSyncController.cs": {
-    "mtime": 1797423311.5546138,
-    "seen": 1797423366.7912014,
-    "ast_hash": "a045a5162e21b6f258a18465cfec9eae",
+    "mtime": 1797455789.864035,
+    "seen": 1797456709.5681617,
+    "ast_hash": "81826c5675250a8c18c34f619f35f7ed",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Architecture/DddAndCachingUnitTests.cs": {
-    "mtime": 1797423749.2132368,
-    "seen": 1797423955.4085174,
+    "mtime": 1797424005.2293153,
+    "seen": 1797456709.5684133,
     "ast_hash": "f5c157110c7c4384aec6acd17a687301",
     "semantic_hash": ""
   },
@@ -24138,369 +24138,1179 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/ICommand.cs": {
-    "mtime": 1797423722.660952,
-    "seen": 1797423955.4070516,
-    "ast_hash": "51918d4f20efe5344cbbcb9e213c9806",
+    "mtime": 1797424005.1996095,
+    "seen": 1797456709.5639553,
+    "ast_hash": "ea9d44fbb720f3a0b31035336d8d973c",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/ICommandHandler.cs": {
-    "mtime": 1797423723.1174517,
-    "seen": 1797423955.4070532,
-    "ast_hash": "d0c8e9ec3a6c5550d9d55edc0885e2b7",
+    "mtime": 1797424005.1996095,
+    "seen": 1797456709.563959,
+    "ast_hash": "a239acc70c6dccc5b0a56e32b3c0559f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/ICommandHandlerT.cs": {
-    "mtime": 1797423723.275318,
-    "seen": 1797423955.407055,
-    "ast_hash": "19253d22c8f106f0c8847d3e06b538e9",
+    "mtime": 1797424005.2006104,
+    "seen": 1797456709.563964,
+    "ast_hash": "ca1afe631a743fd1824d0b67e8ee8bda",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/ICommandT.cs": {
-    "mtime": 1797423722.827973,
-    "seen": 1797423955.4070566,
-    "ast_hash": "fc238efebc97a2a0ba55ceda8e507ba5",
+    "mtime": 1797424005.2006104,
+    "seen": 1797456709.5639708,
+    "ast_hash": "d6495e32aee628fd5edc248c9cbc895d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/IQuery.cs": {
-    "mtime": 1797423722.9688492,
-    "seen": 1797423955.4070585,
-    "ast_hash": "93f43381d360a818e0d8695164fec7ca",
+    "mtime": 1797424005.2006104,
+    "seen": 1797456709.5639756,
+    "ast_hash": "2fbbbc13f9af41297b4b725a5858d588",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Abstractions/Messaging/IQueryHandler.cs": {
-    "mtime": 1797423723.4241774,
-    "seen": 1797423955.4070597,
-    "ast_hash": "c5f346d90078a365ec93943d3f5df44c",
+    "mtime": 1797424005.2006104,
+    "seen": 1797456709.5639808,
+    "ast_hash": "97fbc03de936bc85e4b55c6ef15118dc",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Search/Queries/GlobalSearch/GlobalSearchQueryHandler.cs": {
-    "mtime": 1797423723.7306716,
-    "seen": 1797423955.4078238,
-    "ast_hash": "e7b267874c870d22a6e867aa72651279",
+    "mtime": 1797424005.2016165,
+    "seen": 1797456709.5658479,
+    "ast_hash": "547e7f9452a31b82555b6c452cf70100",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Stocks/Events/StockSectorAssignedDomainEventHandler.cs": {
-    "mtime": 1797423731.7914639,
-    "seen": 1797423955.4078894,
-    "ast_hash": "0dcf8ed0c4a66243dbcadadc17a15fd4",
+    "mtime": 1797424005.2016165,
+    "seen": 1797456709.566039,
+    "ast_hash": "f6a8460f2bfdbebb2bd0d8313adb6f16",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Events/HoldingUpdatedDomainEvent.cs": {
-    "mtime": 1797423731.64142,
-    "seen": 1797423955.407995,
-    "ast_hash": "68ec07ccb8e08c16ed50a3bb35439022",
+    "mtime": 1797424005.202615,
+    "seen": 1797456709.5664735,
+    "ast_hash": "a38ce631aab85d56ae158d6aeb468b18",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Events/StockDeactivatedDomainEvent.cs": {
-    "mtime": 1797423731.481938,
-    "seen": 1797423955.4079967,
-    "ast_hash": "7f0ad69bf81e4936f6a36bfb806b37a8",
+    "mtime": 1797424005.2036152,
+    "seen": 1797456709.5664806,
+    "ast_hash": "7ab174018ea951eaff7a02c68cae003d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Domain/Events/StockSectorAssignedDomainEvent.cs": {
-    "mtime": 1797423731.3272178,
-    "seen": 1797423955.4079986,
-    "ast_hash": "72e5179b193b77097bfa4faeacf6f5df",
+    "mtime": 1797424005.2036152,
+    "seen": 1797456709.5664878,
+    "ast_hash": "742508fe29513e0985ddaaed8775a661",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Admin/MarketDataAdminService.cs": {
-    "mtime": 1797423767.126289,
-    "seen": 1797423955.4080439,
+    "mtime": 1797424005.2036152,
+    "seen": 1797456709.5666482,
     "ast_hash": "9aa7297e3a44052388e0d033e563ee3b",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Admin/ShariahAdminService.cs": {
-    "mtime": 1797423767.1272898,
-    "seen": 1797423955.4080453,
+    "mtime": 1797424005.2036152,
+    "seen": 1797456709.5666547,
     "ast_hash": "02f20cc4aee9a54494f78f3c24f23043",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Admin/StockAdminService.cs": {
-    "mtime": 1797423767.1272898,
-    "seen": 1797423955.4080465,
+    "mtime": 1797424005.2046146,
+    "seen": 1797456709.5666676,
     "ast_hash": "89f0d81b3b35c095ee82ff8f72c1f1b8",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/CairoTimeHelper.cs": {
-    "mtime": 1797423767.1282885,
-    "seen": 1797423955.4080482,
+    "mtime": 1797424005.2046146,
+    "seen": 1797456709.566678,
     "ast_hash": "2bd54c42d68064722547585cba4742e0",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/FundSyncBackgroundService.cs": {
-    "mtime": 1797423767.1282885,
-    "seen": 1797423955.4080493,
-    "ast_hash": "8c4d1e4edf9a6dc51d9fd1ae090f19c3",
+    "mtime": 1797455851.9526484,
+    "seen": 1797456709.5666897,
+    "ast_hash": "c6c174a5d0d02cc15f8786ecb34beae4",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/MarketSnapshotsBackgroundService.cs": {
-    "mtime": 1797423767.1292896,
-    "seen": 1797423955.4080513,
+    "mtime": 1797424005.205615,
+    "seen": 1797456709.566702,
     "ast_hash": "deaffa6e651607771822cfdfd95f7084",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/ScrapingBackgroundService.cs": {
-    "mtime": 1797423767.1292896,
-    "seen": 1797423955.4080524,
+    "mtime": 1797424005.205615,
+    "seen": 1797456709.5667105,
     "ast_hash": "4c1d493b2444f7644aa24d2fe91b341f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/ShariahRefreshBackgroundService.cs": {
-    "mtime": 1797423767.1292896,
-    "seen": 1797423955.4080544,
+    "mtime": 1797424005.205615,
+    "seen": 1797456709.5667188,
     "ast_hash": "300a33204fb5e119e9108909bac6cf1f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Hosted/SlowMarketDataBackgroundService.cs": {
-    "mtime": 1797423767.1302862,
-    "seen": 1797423955.4080555,
+    "mtime": 1797424005.2066147,
+    "seen": 1797456709.5667245,
     "ast_hash": "d2fcbe1e4bfe19f099678fae5e703973",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Jobs/JobSettingsService.cs": {
-    "mtime": 1797423767.1302862,
-    "seen": 1797423955.4080567,
+    "mtime": 1797424005.2066147,
+    "seen": 1797456709.5667312,
     "ast_hash": "1bebfff6f60506c12918df0632fa05b7",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Jobs/SectorDailyService.cs": {
-    "mtime": 1797423767.131285,
-    "seen": 1797423955.4080582,
+    "mtime": 1797424005.2066147,
+    "seen": 1797456709.566739,
     "ast_hash": "5e1d3a41155244587ee036bb244edaa2",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/BackgroundJobs/Jobs/SectorDailySettingsStore.cs": {
-    "mtime": 1797423767.1322865,
-    "seen": 1797423955.4080594,
+    "mtime": 1797424005.2076144,
+    "seen": 1797456709.5667453,
     "ast_hash": "d88615be0021da89f11682f101e3b264",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundAutoClassification.cs": {
-    "mtime": 1797423767.143289,
-    "seen": 1797423955.4080982,
+    "mtime": 1797424005.2106152,
+    "seen": 1797456709.5669315,
     "ast_hash": "7251a33ff10109770ab4d572c944c282",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundClassificationMigrationRunner.cs": {
-    "mtime": 1797423767.14429,
-    "seen": 1797423955.4081,
+    "mtime": 1797424005.2106152,
+    "seen": 1797456709.566937,
     "ast_hash": "dbdc94665875dfe882216e0e26a3dfad",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundClassificationService.cs": {
-    "mtime": 1797423767.1452892,
-    "seen": 1797423955.4081013,
+    "mtime": 1797424005.2116148,
+    "seen": 1797456709.5669425,
     "ast_hash": "a04d9b2687a00a7eb3b06c3c709a22a1",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundClassificationTypeAliases.cs": {
-    "mtime": 1797423767.1452892,
-    "seen": 1797423955.4081028,
+    "mtime": 1797424005.2116148,
+    "seen": 1797456709.566946,
     "ast_hash": "a13077c4bc098a7a4cde92723571fbba",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundEffectiveTypeEngine.cs": {
-    "mtime": 1797423767.146286,
-    "seen": 1797423955.4081047,
+    "mtime": 1797424005.2116148,
+    "seen": 1797456709.5669525,
     "ast_hash": "27b6a1da87344750924c7379b36fcd21",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Classification/FundTypeCatalog.cs": {
-    "mtime": 1797423767.146286,
-    "seen": 1797423955.408106,
+    "mtime": 1797424005.2126167,
+    "seen": 1797456709.566959,
     "ast_hash": "3baa09e24b6e98818bfea144561735f5",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Clients/SndukFundClient.cs": {
-    "mtime": 1797423767.147288,
-    "seen": 1797423955.4081075,
+    "mtime": 1797424005.2126167,
+    "seen": 1797456709.5669632,
     "ast_hash": "e128f2451da2b079f70dd9b5b3fc76cc",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Clients/StartaFundClient.cs": {
-    "mtime": 1797423767.148286,
-    "seen": 1797423955.4081087,
+    "mtime": 1797424005.2136152,
+    "seen": 1797456709.566967,
     "ast_hash": "dffc7efb21c0ad6f712c4dd0164f9e0d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Queries/CachedFundDetailQueryDecorator.cs": {
-    "mtime": 1797423767.148286,
-    "seen": 1797423955.40811,
+    "mtime": 1797424005.2136152,
+    "seen": 1797456709.566972,
     "ast_hash": "133819261fb9a2395e8a09c053099b37",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Queries/FundDetailQuery.cs": {
-    "mtime": 1797423767.1492858,
-    "seen": 1797423955.408111,
+    "mtime": 1797424005.2136152,
+    "seen": 1797456709.566977,
     "ast_hash": "0665663260c5a621a00cf0f90103f489",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Storage/FundLogoStorage.cs": {
-    "mtime": 1797423767.1492858,
-    "seen": 1797423955.408113,
+    "mtime": 1797424005.2146156,
+    "seen": 1797456709.566986,
     "ast_hash": "2c1ea48a9ed2bc63ea742540f027a816",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundCompareChartService.cs": {
-    "mtime": 1797423767.1502855,
-    "seen": 1797423955.4081142,
+    "mtime": 1797424005.2146156,
+    "seen": 1797456709.5669985,
     "ast_hash": "9e27b91928e255a76034e1cbd5d46805",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundHistoricalImportService.cs": {
-    "mtime": 1797423767.1512864,
-    "seen": 1797423955.4081156,
+    "mtime": 1797424005.2146156,
+    "seen": 1797456709.5670052,
     "ast_hash": "fed7b06fe957a65aaa686c0366d75cc2",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundLogoBackfillService.cs": {
-    "mtime": 1797423767.1512864,
-    "seen": 1797423955.4081168,
+    "mtime": 1797424005.2146156,
+    "seen": 1797456709.5670109,
     "ast_hash": "8d14a057437a915dad25fa6a580bb2a4",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundSyncParsers.cs": {
-    "mtime": 1797423767.1512864,
-    "seen": 1797423955.408118,
+    "mtime": 1797424005.2161217,
+    "seen": 1797456709.567016,
     "ast_hash": "f596b6a7935b3a1d222c42a9df9ccfb7",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundSyncProgressTracker.cs": {
-    "mtime": 1797423767.152285,
-    "seen": 1797423955.4081192,
+    "mtime": 1797424005.2161217,
+    "seen": 1797456709.5670226,
     "ast_hash": "9d49c363d51e461ff96111e57f4973c4",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundSyncService.Prices.cs": {
-    "mtime": 1797423767.1542866,
-    "seen": 1797423955.408121,
-    "ast_hash": "257227f51b3ba0d6112b8e9bdd532001",
+    "mtime": 1797456387.8926885,
+    "seen": 1797456709.5670302,
+    "ast_hash": "8cfff4f754db5e0ec9f71bca8e464b9f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Funds/Sync/FundSyncService.cs": {
-    "mtime": 1797423767.153287,
-    "seen": 1797423955.4081225,
-    "ast_hash": "4806146af4db1d6f3c5f0bfce779fc5f",
+    "mtime": 1797456356.5993955,
+    "seen": 1797456709.5670369,
+    "ast_hash": "18c97f829b55aca1100c424ac06eb716",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Excel/ExcelParserService.cs": {
-    "mtime": 1797423767.160287,
-    "seen": 1797423955.408139,
+    "mtime": 1797424005.2176485,
+    "seen": 1797456709.5671186,
     "ast_hash": "2dbeeaedcdb4eb164b1cc9835786809b",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/InvestingScraperClient.cs": {
-    "mtime": 1797423767.1612854,
-    "seen": 1797423955.4081414,
+    "mtime": 1797424005.2176485,
+    "seen": 1797456709.5671237,
     "ast_hash": "5f0a8e901e035d6e6283483a82c32d43",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/MubasherMarketHtmlParser.cs": {
-    "mtime": 1797423767.1612854,
-    "seen": 1797423955.4081426,
+    "mtime": 1797424005.2186487,
+    "seen": 1797456709.5671282,
     "ast_hash": "d688055bba57f9f8925a067874440319",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/MubasherMarketSnapshotClient.cs": {
-    "mtime": 1797423767.1622877,
-    "seen": 1797423955.4081438,
+    "mtime": 1797424005.2186487,
+    "seen": 1797456709.567132,
     "ast_hash": "5c6163fe9dfe4395047cb8ddf3e48d87",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/MubasherScraperClient.cs": {
-    "mtime": 1797423767.1632862,
-    "seen": 1797423955.4081452,
+    "mtime": 1797424005.2186487,
+    "seen": 1797456709.567137,
     "ast_hash": "1b8f955c3fa8a1dffeefc41694fe8d94",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/MubasherSupportResistanceParser.cs": {
-    "mtime": 1797423767.1632862,
-    "seen": 1797423955.4081461,
+    "mtime": 1797424005.2196474,
+    "seen": 1797456709.5671425,
     "ast_hash": "3c93622ad2dbe9df749bfa66e10e56a2",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/SimplyWallStClient.cs": {
-    "mtime": 1797423767.164286,
-    "seen": 1797423955.4081485,
+    "mtime": 1797424005.2196474,
+    "seen": 1797456709.5671487,
     "ast_hash": "ec8fc8e254ca40a8919c40be219f789d",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/StartaScraperClient.cs": {
-    "mtime": 1797423767.1652863,
-    "seen": 1797423955.40815,
+    "mtime": 1797424005.2196474,
+    "seen": 1797456709.5671563,
     "ast_hash": "c87444a8e20adc1ccf9785d559db67d2",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/SwitchableStockScraperClient.cs": {
-    "mtime": 1797423767.1652863,
-    "seen": 1797423955.4081514,
+    "mtime": 1797424005.2206497,
+    "seen": 1797456709.5671632,
     "ast_hash": "aa2242b2d4f8e820b0ad81ab855ef8e6",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Clients/TradingViewScraperClient.cs": {
-    "mtime": 1797423767.1662867,
-    "seen": 1797423955.4081526,
+    "mtime": 1797424005.2206497,
+    "seen": 1797456709.567169,
     "ast_hash": "4ba519e176beb78099ec30b04df63b67",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Processing/ScrapeBatchCommitter.cs": {
-    "mtime": 1797423767.167286,
-    "seen": 1797423955.4081538,
+    "mtime": 1797424005.2206497,
+    "seen": 1797456709.567172,
     "ast_hash": "cde10f3715e64be388432078f1c37037",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Scraping/Processing/ScrapeProgressTracker.cs": {
-    "mtime": 1797423767.1682868,
-    "seen": 1797423955.408155,
+    "mtime": 1797424005.2216475,
+    "seen": 1797456709.5671747,
     "ast_hash": "22424b6e88e069947a0335b355ba98ed",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Shariah/Clients/ShariahMapLoader.cs": {
-    "mtime": 1797423767.1682868,
-    "seen": 1797423955.4081564,
+    "mtime": 1797424005.2216475,
+    "seen": 1797456709.5671797,
     "ast_hash": "444a32cda2bba678831f0c148c3c7898",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Shariah/Clients/ShariahSourceClient.cs": {
-    "mtime": 1797423767.1692855,
-    "seen": 1797423955.408158,
+    "mtime": 1797424005.2216475,
+    "seen": 1797456709.5672073,
     "ast_hash": "5cdb8053505dc164f0ebcf4195275984",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Integrations/Shariah/Storage/ShariahSourcePdfStorage.cs": {
-    "mtime": 1797423767.1692855,
-    "seen": 1797423955.4081593,
+    "mtime": 1797424005.222647,
+    "seen": 1797456709.5672178,
     "ast_hash": "44dc89ae2296fdee5bcdd3caf4002c4f",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Contracts/AdminSectorDaily/RecomputeRangeRequest.cs": {
-    "mtime": 1797423775.1722062,
-    "seen": 1797423955.4084198,
+    "mtime": 1797424005.2273161,
+    "seen": 1797456709.5680804,
     "ast_hash": "fcb951139d33cbec30c28556a114821b",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Contracts/AdminSectorDaily/UpdateSectorDailyConfigRequest.cs": {
-    "mtime": 1797423775.2086897,
-    "seen": 1797423955.4084213,
+    "mtime": 1797424005.2273161,
+    "seen": 1797456709.5680838,
     "ast_hash": "a2ceb1c1ac283c141ba5208549e5e3d8",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.ArchitectureTests/DomainAndCqrsConventionTests.cs": {
-    "mtime": 1797423714.9833465,
-    "seen": 1797423955.4085038,
-    "ast_hash": "b0e7b11f43b953dbe09e3f6f601cff33",
+    "mtime": 1797424005.2283168,
+    "seen": 1797456709.5683722,
+    "ast_hash": "46aeca8c2ff50f4fc7dee51f3d4bbd42",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.ArchitectureTests/LayerDependencyTests.cs": {
-    "mtime": 1797423857.9345658,
-    "seen": 1797423955.4085052,
-    "ast_hash": "8fbecb7e60d1c3a1539eb1dbd58d1ee9",
+    "mtime": 1797455889.059872,
+    "seen": 1797456709.5683775,
+    "ast_hash": "9d5b3cc3f43c206c131a22ab59c542dc",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj": {
-    "mtime": 1797423714.524489,
-    "seen": 1797423955.4085066,
-    "ast_hash": "5948508a76d7942647335701d4e0242f",
+    "mtime": 1797424005.2283168,
+    "seen": 1797456709.5683825,
+    "ast_hash": "c72c759ab8dd2f79b2ddf28b5dc4d9a2",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundCatalogSyncService.cs": {
+    "mtime": 1797455789.5219114,
+    "seen": 1797456709.5642433,
+    "ast_hash": "28f3ce239068e416d334d4905ee8c58f",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundCompareChartService.cs": {
+    "mtime": 1797455789.527155,
+    "seen": 1797456709.5642803,
+    "ast_hash": "e937d3f3fb8ccb6fe3a5794cdecb37eb",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundHistoricalImportService.cs": {
+    "mtime": 1797455789.527155,
+    "seen": 1797456709.5642853,
+    "ast_hash": "7c81b6e18d210788a8e8875cb21d5392",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundLogoBackfillService.cs": {
+    "mtime": 1797455789.526155,
+    "seen": 1797456709.5642881,
+    "ast_hash": "30053b64b765ed7379e23ee8438accb7",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundPriceSyncService.cs": {
+    "mtime": 1797455789.5229118,
+    "seen": 1797456709.5642958,
+    "ast_hash": "1f900dfd55df427628e3ffccb3c93270",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Common/Interfaces/Repositories/Funds/IFundSyncRunHistory.cs": {
+    "mtime": 1797455789.526155,
+    "seen": 1797456709.5643141,
+    "ast_hash": "b83ad3f5a984eb6b053de33abaa66719",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Indices/Services/IndexStockLookup.cs": {
+    "mtime": 1797456535.2348287,
+    "seen": 1797456709.565593,
+    "ast_hash": "49913b1aa039877f0cf69d3bea495161",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Indices/Services/IndexWeightValidator.cs": {
+    "mtime": 1797455703.8783152,
+    "seen": 1797456709.5655959,
+    "ast_hash": "b90a8a62640e186bf98a73585b67f8f3",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Funds/Sync/FundAutoCategorySynchronizer.cs": {
+    "mtime": 1797456343.4722111,
+    "seen": 1797456709.5669913,
+    "ast_hash": "57382823321218340a6c4e0d0c5d46cf",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Funds/Sync/ISingleFundRunGuard.cs": {
+    "mtime": 1797455940.386253,
+    "seen": 1797456709.5670435,
+    "ast_hash": "e4dff9925ca33598ffab2d3a32a790d7",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Funds/Sync/SingleFundRunGuard.cs": {
+    "mtime": 1797455940.5209231,
+    "seen": 1797456709.5670488,
+    "ast_hash": "3fc7dbe415128cc908aaf8ad69344fec",
+    "semantic_hash": ""
+  },
+  "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/Sync/FundAutoCategorySynchronizerTests.cs": {
+    "mtime": 1797456415.6843443,
+    "seen": 1797456709.568486,
+    "ast_hash": "4ecaee93d9f571d34eedff0765ad401e",
+    "semantic_hash": ""
+  },
+  "backend/tests/Meezan.Infrastructure.Tests/Features/Funds/Sync/SingleFundRunGuardTests.cs": {
+    "mtime": 1797455940.233713,
+    "seen": 1797456709.5684922,
+    "ast_hash": "9c17314edfad315f5fe344377f3759c7",
+    "semantic_hash": ""
+  },
+  "backend/tests/Meezan.Infrastructure.Tests/Features/Indices/IndexStockLookupTests.cs": {
+    "mtime": 1797456535.0908794,
+    "seen": 1797456709.5684988,
+    "ast_hash": "0037ee69c42b58bf42328c7d1a9da9d5",
+    "semantic_hash": ""
+  },
+  "backend/tests/Meezan.Infrastructure.Tests/Features/Indices/IndexWeightValidatorTests.cs": {
+    "mtime": 1797455703.7168548,
+    "seen": 1797456709.568502,
+    "ast_hash": "943d71a49e317fc177beb373238fd9a4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/SKILL.md": {
+    "mtime": 1797455434.60326,
+    "seen": 1797456709.5731628,
+    "ast_hash": "a64c525c36594789439be6977a6b7077",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/async-patterns.md": {
+    "mtime": 1797455434.6042602,
+    "seen": 1797456709.5731661,
+    "ast_hash": "e5ac54e362b1408cd56d043359ae38f5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/collections-and-linq.md": {
+    "mtime": 1797455434.6052618,
+    "seen": 1797456709.5731683,
+    "ast_hash": "9c0b0c833fb4f6b3e506abdb4b88ee3c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/critical-patterns.md": {
+    "mtime": 1797455434.6062617,
+    "seen": 1797456709.573171,
+    "ast_hash": "dbe5235dded835db49abecfe97882314",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/io-and-serialization.md": {
+    "mtime": 1797455434.6062617,
+    "seen": 1797456709.573173,
+    "ast_hash": "ddf19fb1c3d6051a0fffc068a3160c60",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/memory-and-strings.md": {
+    "mtime": 1797455434.60726,
+    "seen": 1797456709.573178,
+    "ast_hash": "d004abc4839ea4a9e6b8d4f325b40179",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/regex-patterns.md": {
+    "mtime": 1797455434.60726,
+    "seen": 1797456709.5731816,
+    "ast_hash": "21dc096ff205ec7a9f24fa1bfdaec75b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/analyzing-dotnet-performance/references/structural-patterns.md": {
+    "mtime": 1797455434.6082594,
+    "seen": 1797456709.5731843,
+    "ast_hash": "737872af44a68c5e91f99d0129ac1d16",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/SKILL.md": {
+    "mtime": 1797455434.7007766,
+    "seen": 1797456709.5734797,
+    "ast_hash": "bc911f5b60c89257b95c998ac60c1a23",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/audit-complexities.md": {
+    "mtime": 1797455434.7017765,
+    "seen": 1797456709.5734847,
+    "ast_hash": "928e51aa5fc83f16f65b359a59ab0070",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/baseline-comparison.md": {
+    "mtime": 1797455434.702777,
+    "seen": 1797456709.5734887,
+    "ast_hash": "cd7593b7ded79befe493b32d325ba921",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/directory-packages-props.md": {
+    "mtime": 1797455434.703776,
+    "seen": 1797456709.573491,
+    "ast_hash": "7a6e48ec1c8fed62f402e4eae68858e3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/msbuild-property-handling.md": {
+    "mtime": 1797455434.703776,
+    "seen": 1797456709.5734942,
+    "ast_hash": "ed6d8dc4c962d79fc39aa769d2ed22e3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/report-template.md": {
+    "mtime": 1797455434.7047815,
+    "seen": 1797456709.5735,
+    "ast_hash": "a0edb0d28ae58c7c28dab887df3d9247",
+    "semantic_hash": ""
+  },
+  ".agents/skills/convert-to-cpm/references/validation-and-errors.md": {
+    "mtime": 1797455434.7057762,
+    "seen": 1797456709.5735037,
+    "ast_hash": "9f7c915b4152ce1ff11a5b888d2e4392",
+    "semantic_hash": ""
+  },
+  ".agents/skills/csharp-expert/SKILL.md": {
+    "mtime": 1797455434.838835,
+    "seen": 1797456709.573506,
+    "ast_hash": "2a5e02b7fdbef4e27c155b247e3b41f9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/csharp-expert/references/dotnet-skills-marketplace.md": {
+    "mtime": 1797455434.839835,
+    "seen": 1797456709.57351,
+    "ast_hash": "c756950c9edbc9b3467bb31ba418bdd1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/csharp-refactoring/SKILL.md": {
+    "mtime": 1797455434.8408458,
+    "seen": 1797456709.5735128,
+    "ast_hash": "676523515f799326863e7ba87ab35b3c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/csharp-refactoring/references/operation-catalog.md": {
+    "mtime": 1797455434.8418472,
+    "seen": 1797456709.573516,
+    "ast_hash": "9a3b96da8bb253181000cdbcd30f00bb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-breaking-changes/SKILL.md": {
+    "mtime": 1797455434.842836,
+    "seen": 1797456709.5735228,
+    "ast_hash": "9d946e71c64a2c70fe9f7d60b5a07ddf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-breaking-changes/references/internals-visible-to.md": {
+    "mtime": 1797455434.8438356,
+    "seen": 1797456709.5735247,
+    "ast_hash": "8de3827e2572d1e70731f5c7b02c6242",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-breaking-changes/references/multi-targeting.md": {
+    "mtime": 1797455434.8438356,
+    "seen": 1797456709.5735269,
+    "ast_hash": "414cef4b5a9fa604e24eefb3b50784e8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-breaking-changes/references/public-api.md": {
+    "mtime": 1797455434.8448372,
+    "seen": 1797456709.5735312,
+    "ast_hash": "313bd98af0db73b0b55f505f84743a33",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-breaking-changes/references/source-generation.md": {
+    "mtime": 1797455434.8448372,
+    "seen": 1797456709.5735335,
+    "ast_hash": "67bb074878b9c76dfd934b8cece1e984",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/SKILL.md": {
+    "mtime": 1797455434.7457852,
+    "seen": 1797456709.573537,
+    "ast_hash": "1037b5cbedb628e8dd6ed112afdcff24",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/command-mode.md": {
+    "mtime": 1797455434.7467763,
+    "seen": 1797456709.5735402,
+    "ast_hash": "55176f95728e41207d31fbc088a7a3af",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/coverage-analysis.md": {
+    "mtime": 1797455434.7477784,
+    "seen": 1797456709.5735445,
+    "ast_hash": "1f37c795eb56f8bcfb23dff3add0e723",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/coverage-guidelines.md": {
+    "mtime": 1797455434.7487762,
+    "seen": 1797456709.573551,
+    "ast_hash": "e896212efde46027becd934fce66d6fe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/coverage-output-format.md": {
+    "mtime": 1797455434.7487762,
+    "seen": 1797456709.573556,
+    "ast_hash": "bc1a18c2e004a40589587b0ec23e33ea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/coverage-report-generation.md": {
+    "mtime": 1797455434.7497766,
+    "seen": 1797456709.5735607,
+    "ast_hash": "6a569d66cb1ffaf200f7d8bff5fb3f98",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/coverage-setup-discovery.md": {
+    "mtime": 1797455434.7497766,
+    "seen": 1797456709.5735693,
+    "ast_hash": "6729e6ac6d024c8d7f36a1901ac01e5a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/crap-score.md": {
+    "mtime": 1797455434.7507758,
+    "seen": 1797456709.5735798,
+    "ast_hash": "858b1e0d3a6a77819a372efb53ee67c3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/filter-syntax.md": {
+    "mtime": 1797455434.7507758,
+    "seen": 1797456709.5735862,
+    "ast_hash": "71df69407bfe6e1a3b75bcc818dc89a8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/mtp-hot-reload.md": {
+    "mtime": 1797455434.751776,
+    "seen": 1797456709.5735903,
+    "ast_hash": "7d6186758da961bf6ebc62bcbd12c5c9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/platform-detection.md": {
+    "mtime": 1797455434.751776,
+    "seen": 1797456709.5735943,
+    "ast_hash": "b4126d2c104622443c43175b15b6c277",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-test-runner/references/run-tests.md": {
+    "mtime": 1797455434.7527766,
+    "seen": 1797456709.5735981,
+    "ast_hash": "b4db2ee5f72276230417327373f26062",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-testability/SKILL.md": {
+    "mtime": 1797455434.755776,
+    "seen": 1797456709.5736022,
+    "ast_hash": "a4ba6593ced03d466fdf7be3954a9cda",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-testability/references/detect-static-dependencies.md": {
+    "mtime": 1797455434.7567756,
+    "seen": 1797456709.5736074,
+    "ast_hash": "2ff780afed43bde1fafccf0583baa362",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-testability/references/generate-testability-wrappers.md": {
+    "mtime": 1797455434.7577767,
+    "seen": 1797456709.5736132,
+    "ast_hash": "1dbb101f1c7b216a146d7c0979de9186",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-testability/references/migrate-static-to-wrapper.md": {
+    "mtime": 1797455434.7577767,
+    "seen": 1797456709.573616,
+    "ast_hash": "a36c624bd768bc5ac514e413d6c7cccb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-testability/references/testability-obstacle.md": {
+    "mtime": 1797455434.758789,
+    "seen": 1797456709.5736213,
+    "ast_hash": "07904918e82b12f565168ecd23e1aa2d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/dotnet-webapi/SKILL.md": {
+    "mtime": 1797455434.5687413,
+    "seen": 1797456709.5736256,
+    "ast_hash": "3738b8f2de188e5995819ec12e92c282",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/SKILL.md": {
+    "mtime": 1797455434.625262,
+    "seen": 1797456709.5736473,
+    "ast_hash": "1c885c1bc6617d82c5acda1b4bdc84b2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/references/bdn-internals-and-tuning.md": {
+    "mtime": 1797455434.6262603,
+    "seen": 1797456709.57365,
+    "ast_hash": "8ab6e08952dcb26b125d7e667836821f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/references/comparison-strategies.md": {
+    "mtime": 1797455434.6272602,
+    "seen": 1797456709.5736535,
+    "ast_hash": "4e3cccdcc3cb69152a852ac58f87db5e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/references/diagnosers-and-exporters.md": {
+    "mtime": 1797455434.6282597,
+    "seen": 1797456709.5736556,
+    "ast_hash": "bd9be0cbc708619180a8ee6049fa12e9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/references/project-setup-and-running.md": {
+    "mtime": 1797455434.6282597,
+    "seen": 1797456709.5736575,
+    "ast_hash": "ab00d5d5149c56597f5302b7ce5fa3c7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/microbenchmarking/references/writing-benchmarks.md": {
+    "mtime": 1797455434.6292617,
+    "seen": 1797456709.5736609,
+    "ast_hash": "775be81aa8f36443ccf3afb2e411af1c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/migrate-nullable-references/SKILL.md": {
+    "mtime": 1797455434.822191,
+    "seen": 1797456709.573663,
+    "ast_hash": "c5ba6c4c063ef1a3032a461c72d32257",
+    "semantic_hash": ""
+  },
+  ".agents/skills/migrate-nullable-references/references/aspnet-core.md": {
+    "mtime": 1797455434.8228314,
+    "seen": 1797456709.5736656,
+    "ast_hash": "5a013219c85df6a94ecd278b1532c953",
+    "semantic_hash": ""
+  },
+  ".agents/skills/migrate-nullable-references/references/breaking-changes.md": {
+    "mtime": 1797455434.8238358,
+    "seen": 1797456709.5736675,
+    "ast_hash": "b7b8d1b9e2160aa420a4e4036414099a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/migrate-nullable-references/references/ef-core.md": {
+    "mtime": 1797455434.824835,
+    "seen": 1797456709.5736723,
+    "ast_hash": "3bc58a7d24928f784ca3d7136b028351",
+    "semantic_hash": ""
+  },
+  ".agents/skills/migrate-nullable-references/references/nullable-attributes.md": {
+    "mtime": 1797455434.8258362,
+    "seen": 1797456709.5736766,
+    "ast_hash": "65dd9b5f62cb0e21aefd91ab1a3fa82c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/optimizing-ef-core-queries/SKILL.md": {
+    "mtime": 1797455434.59726,
+    "seen": 1797456709.5736797,
+    "ast_hash": "d4a8c38f8c4b4c312141385be8564f44",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/SKILL.md": {
+    "mtime": 1797455431.1873188,
+    "seen": 1797456709.5736897,
+    "ast_hash": "583dcffb81aec41fb318147433d24a72",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/architecture.md": {
+    "mtime": 1797455431.1873188,
+    "seen": 1797456709.5736933,
+    "ast_hash": "794802541e044e2c64a55a5ee04b3eaa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/clean-code.md": {
+    "mtime": 1797455431.1873188,
+    "seen": 1797456709.5736973,
+    "ast_hash": "3af9eceb1cbf24c3592d856bc14d6638",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/code-smells.md": {
+    "mtime": 1797455431.1883187,
+    "seen": 1797456709.5737007,
+    "ast_hash": "40ea244e073593c5bfc81b7546505dfe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/complexity.md": {
+    "mtime": 1797455431.1893194,
+    "seen": 1797456709.5737035,
+    "ast_hash": "2339b985c73471b148b7f3899801083a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/design-patterns.md": {
+    "mtime": 1797455431.1893194,
+    "seen": 1797456709.5737057,
+    "ast_hash": "07d5ffbbdb1596dbe3b075fd91315d1a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/object-design.md": {
+    "mtime": 1797455431.1893194,
+    "seen": 1797456709.5737083,
+    "ast_hash": "d68a3b9e0983ea72644622a357c30740",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/solid-principles.md": {
+    "mtime": 1797455431.190319,
+    "seen": 1797456709.5737116,
+    "ast_hash": "069f3fa8841a22c9aa016e7a761508a7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/tdd.md": {
+    "mtime": 1797455431.190319,
+    "seen": 1797456709.5737147,
+    "ast_hash": "40eb684af3a4adacd7a27bd1fb4f7ced",
+    "semantic_hash": ""
+  },
+  ".agents/skills/solid/references/testing.md": {
+    "mtime": 1797455431.1913347,
+    "seen": 1797456709.5737174,
+    "ast_hash": "f799956eb9c0ab145f54237ed307fad1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/SKILL.md": {
+    "mtime": 1797455434.7607758,
+    "seen": 1797456709.5743635,
+    "ast_hash": "61aa89f4eb98583a4d2dc813e8604698",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/advanced-mstest-patterns.md": {
+    "mtime": 1797455434.7617757,
+    "seen": 1797456709.574368,
+    "ast_hash": "a7b51fb726b218d5ff9e7ef523c3574f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/code-testing.md": {
+    "mtime": 1797455434.7617757,
+    "seen": 1797456709.574371,
+    "ast_hash": "cb71d58112e8a593948018426ff90670",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/find-untested-sources.md": {
+    "mtime": 1797455434.7627764,
+    "seen": 1797456709.5743742,
+    "ast_hash": "660588ed1bfb68ce72d1ec165aea3b8c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-cpp-examples.md": {
+    "mtime": 1797455434.7627764,
+    "seen": 1797456709.5743785,
+    "ast_hash": "3c2df62f8dd17a9d7f68ca4186d54f58",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-cpp.md": {
+    "mtime": 1797455434.763777,
+    "seen": 1797456709.5743835,
+    "ast_hash": "608af9e3a58311df960dfaf024e8e5c0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-dotnet-examples.md": {
+    "mtime": 1797455434.763777,
+    "seen": 1797456709.5743864,
+    "ast_hash": "cb99faa4959371186825b34b0d8d56b6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-dotnet.md": {
+    "mtime": 1797455434.7647758,
+    "seen": 1797456709.574389,
+    "ast_hash": "cefccb9cf148b6282a17f78b19b4fc50",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-go-examples.md": {
+    "mtime": 1797455434.765777,
+    "seen": 1797456709.574392,
+    "ast_hash": "459b15ab69bc683acd869741478acbdf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-go.md": {
+    "mtime": 1797455434.7667806,
+    "seen": 1797456709.574395,
+    "ast_hash": "89d52db972709a9573e11126349c4345",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-java-examples.md": {
+    "mtime": 1797455434.7667806,
+    "seen": 1797456709.5743992,
+    "ast_hash": "8722486759f938fa5e095a39b52490ff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-java.md": {
+    "mtime": 1797455434.767778,
+    "seen": 1797456709.574404,
+    "ast_hash": "3865bf832fc3d9517de104a456b327eb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-kotlin-examples.md": {
+    "mtime": 1797455434.768778,
+    "seen": 1797456709.5744088,
+    "ast_hash": "307238f6222025448d5acf3ad91ef36a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-kotlin.md": {
+    "mtime": 1797455434.768778,
+    "seen": 1797456709.5744123,
+    "ast_hash": "3b389d50e5eeeb3de641e19ea0ca6af5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-powershell-examples.md": {
+    "mtime": 1797455434.7697754,
+    "seen": 1797456709.5744157,
+    "ast_hash": "2ff01cb8877aa9ba2006ad5a2129485f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-powershell.md": {
+    "mtime": 1797455434.7697754,
+    "seen": 1797456709.5744193,
+    "ast_hash": "229806fdcec53a04705b665734f42222",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-python-examples.md": {
+    "mtime": 1797455434.770777,
+    "seen": 1797456709.5744243,
+    "ast_hash": "fab9f8b190dd2c23baf81f573ceed8d9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-python.md": {
+    "mtime": 1797455434.771777,
+    "seen": 1797456709.5744283,
+    "ast_hash": "97b17f9740e7dc528a0f16e660a66a6c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-ruby-examples.md": {
+    "mtime": 1797455434.771777,
+    "seen": 1797456709.5744314,
+    "ast_hash": "3c52181dc124f883291fb6a06bce9af0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-ruby.md": {
+    "mtime": 1797455434.7727816,
+    "seen": 1797456709.5744364,
+    "ast_hash": "b672faf506f8c47542f760e6bd57672f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-rust-examples.md": {
+    "mtime": 1797455434.7737823,
+    "seen": 1797456709.5744386,
+    "ast_hash": "18c8fc4b5929fe9bdef8f266bcaa304a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-rust.md": {
+    "mtime": 1797455434.7737823,
+    "seen": 1797456709.5744417,
+    "ast_hash": "6894a9b4109d40c87c890613ba8fefe1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-swift.md": {
+    "mtime": 1797455434.7747822,
+    "seen": 1797456709.574447,
+    "ast_hash": "a319d5c9c53486db743289b65866ca49",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-typescript-examples.md": {
+    "mtime": 1797455434.7747822,
+    "seen": 1797456709.5744534,
+    "ast_hash": "20c574c533111d6f7372f44024e08ac7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/lang-typescript.md": {
+    "mtime": 1797455434.775782,
+    "seen": 1797456709.5744567,
+    "ast_hash": "137114eaa0f66153ef73eb18b3ee5c9e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/scaffold-dotnet-test-project.md": {
+    "mtime": 1797455434.7767823,
+    "seen": 1797456709.5744603,
+    "ast_hash": "66935b1cbdeb35afb6921d9e7a14f038",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/test-code-changes.md": {
+    "mtime": 1797455434.7767823,
+    "seen": 1797456709.574465,
+    "ast_hash": "2c7c1f8e88343a615b2cfa760f99b4f0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/unit-test-generation.md": {
+    "mtime": 1797455434.7777824,
+    "seen": 1797456709.5744686,
+    "ast_hash": "3f211951bca1058f48b23e3d5e1042eb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/web-and-ui-harnesses.md": {
+    "mtime": 1797455434.7777824,
+    "seen": 1797456709.574471,
+    "ast_hash": "58c41ff848c81070e32afdb430464d93",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-authoring/references/writing-mstest-tests.md": {
+    "mtime": 1797455434.7787817,
+    "seen": 1797456709.5744736,
+    "ast_hash": "e8df91b7b9944f4119389560170d74e4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/SKILL.md": {
+    "mtime": 1797455434.7817824,
+    "seen": 1797456709.57449,
+    "ast_hash": "157ce09c4960c0d1c43f873c521004bc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/references/mutation-catalog.md": {
+    "mtime": 1797455434.782781,
+    "seen": 1797456709.5744948,
+    "ast_hash": "98228fab050ad3d13536137443dc2566",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/references/tagging-language-matrix.md": {
+    "mtime": 1797455434.782781,
+    "seen": 1797456709.5745,
+    "ast_hash": "b23896579844a3f5fee24f77c90306ef",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/references/test-gap-verify.md": {
+    "mtime": 1797455434.783781,
+    "seen": 1797456709.5745034,
+    "ast_hash": "2523a9b6bfebbc9d0f66ae55cff802f5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/references/test-tagging.md": {
+    "mtime": 1797455434.783781,
+    "seen": 1797456709.5745058,
+    "ast_hash": "9414f55052e16431ece6a515be0e2356",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-evidence/references/test-value-evidence.md": {
+    "mtime": 1797455434.7847805,
+    "seen": 1797456709.5745082,
+    "ast_hash": "c6a32edf0d8c004eb691d95c832381dc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/SKILL.md": {
+    "mtime": 1797455434.785781,
+    "seen": 1797456709.5745113,
+    "ast_hash": "1fb971e419b177cba1f68062021911d7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/assertion-quality.md": {
+    "mtime": 1797455434.7867806,
+    "seen": 1797456709.5745146,
+    "ast_hash": "c3de336e3fb7ee79d2d27a850104c455",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/grade-tests.md": {
+    "mtime": 1797455434.7867806,
+    "seen": 1797456709.5745208,
+    "ast_hash": "7f07de5961937b57147c52f1c800291f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-cpp.md": {
+    "mtime": 1797455434.7867806,
+    "seen": 1797456709.574525,
+    "ast_hash": "bd376dbf93e42c45811f1c2684033bc5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-dotnet.md": {
+    "mtime": 1797455434.7881918,
+    "seen": 1797456709.5745275,
+    "ast_hash": "f55f1d61ceea18c9791b12fd4eaa8174",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-go.md": {
+    "mtime": 1797455434.7881918,
+    "seen": 1797456709.5745304,
+    "ast_hash": "5d6f772ac7624884307961248fd0f170",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-java.md": {
+    "mtime": 1797455434.7891939,
+    "seen": 1797456709.5745327,
+    "ast_hash": "dbac9fa920f3a175035b113e26a2edb7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-kotlin.md": {
+    "mtime": 1797455434.7891939,
+    "seen": 1797456709.5745368,
+    "ast_hash": "dbf402f6bc5b2eef8626791f1a7776ba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-powershell.md": {
+    "mtime": 1797455434.7891939,
+    "seen": 1797456709.574541,
+    "ast_hash": "456ee93d3951fbde1449d8c2a5609ea1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-python.md": {
+    "mtime": 1797455434.7901905,
+    "seen": 1797456709.5745451,
+    "ast_hash": "79a437b2b7fe8e0a2d35ff176ea6122c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-ruby.md": {
+    "mtime": 1797455434.791191,
+    "seen": 1797456709.5745485,
+    "ast_hash": "098a2d8c6454e4450f100d31073b0037",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-rust.md": {
+    "mtime": 1797455434.791191,
+    "seen": 1797456709.574554,
+    "ast_hash": "35d78fada2813980de82d709ebb36d7d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-swift.md": {
+    "mtime": 1797455434.7921915,
+    "seen": 1797456709.5745566,
+    "ast_hash": "d1b4414a67eb6670c1c4c4511d1c68f3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/lang-typescript.md": {
+    "mtime": 1797455434.7921915,
+    "seen": 1797456709.5745592,
+    "ast_hash": "8afa3764ed355778b7d9e361bcc9f452",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/mutation-catalog.md": {
+    "mtime": 1797455434.7931914,
+    "seen": 1797456709.5745614,
+    "ast_hash": "9f1961e7dd6a8d519cce462e8f7fa39f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/per-test-read-only.md": {
+    "mtime": 1797455434.7931914,
+    "seen": 1797456709.574565,
+    "ast_hash": "6a76afaf010982a24fb36bf27deead81",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/test-anti-patterns.md": {
+    "mtime": 1797455434.7941914,
+    "seen": 1797456709.574569,
+    "ast_hash": "1e75cc0bdfae341c42a3fa047a57a5d7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/test-gap-static.md": {
+    "mtime": 1797455434.7951903,
+    "seen": 1797456709.5745728,
+    "ast_hash": "93d9492e5aa12f2071751f04707399a9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/test-smell-catalog.md": {
+    "mtime": 1797455434.7951903,
+    "seen": 1797456709.5745764,
+    "ast_hash": "c3a7293ee90eb5ecdbfb9e9b27006d76",
+    "semantic_hash": ""
+  },
+  ".agents/skills/test-review/references/test-smell-detection.md": {
+    "mtime": 1797455434.7961912,
+    "seen": 1797456709.5745797,
+    "ast_hash": "c17710fce0f054d05d5b0d2743296613",
     "semantic_hash": ""
   },
   "web/package-lock.json": {
