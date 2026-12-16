@@ -13,14 +13,11 @@ import {
   LogOut,
   PiggyBank,
   RefreshCw,
-  Save,
   SlidersHorizontal,
-  Upload,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch, clearApiGetCache } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
-import { SearchInput } from '@/components/MarketControls';
 import { TablePageSkeleton } from '@/components/PageSkeleton';
 import type {
   ActivityLogItem,
@@ -36,6 +33,8 @@ import type {
 import { JobControlCard } from '@/components/admin/JobControlCard';
 import { AdminSettingsPanel } from '@/components/admin/AdminSettingsPanel';
 import { AdminLearnPanel } from '@/components/admin/AdminLearnPanel';
+import { AdminStocksTab } from '@/components/admin/AdminStocksTab';
+import { AdminFundsTab } from '@/components/admin/AdminFundsTab';
 import {
   formatDateTime,
   formatSyncStatus,
@@ -931,151 +930,36 @@ export default function AdminPage() {
 
         {/* TAB 2: STOCKS */}
         {tab === 'stocks' && (
-          <div className="flex flex-col gap-5">
-            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h1 className="text-xl font-extrabold mb-4">البحث وتعديل أي سهم بالكامل</h1>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <SearchInput
-                  value={stockQ}
-                  onChange={setStockQ}
-                  placeholder="ابحث برمز السهم أو اسمه (مثال: COMI)..."
-                  className="flex-1 min-w-[200px]"
-                />
-                <button
-                  type="button"
-                  onClick={() => void searchStocks()}
-                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer"
-                >
-                  بحث
-                </button>
-              </div>
-
-              {stockResults.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {stockResults.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSelectedStock(s)}
-                      className={`px-3 py-1.5 rounded-xl border text-[12.5px] font-bold cursor-pointer ${
-                        selectedStock?.id === s.id
-                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                          : 'border-[var(--border)] bg-[var(--bg)]'
-                      }`}
-                    >
-                      <span className="num-ltr">{s.ticker}</span> — {s.nameAr}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {selectedStock && (
-                <form onSubmit={saveStockFull} className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[var(--border)]">
-                  <input value={selectedStock.ticker} onChange={(e) => setSelectedStock({ ...selectedStock, ticker: e.target.value })} placeholder="Ticker" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={selectedStock.nameAr || ''} onChange={(e) => setSelectedStock({ ...selectedStock, nameAr: e.target.value })} placeholder="الاسم بالعربي" className="px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={selectedStock.nameEn || ''} onChange={(e) => setSelectedStock({ ...selectedStock, nameEn: e.target.value })} placeholder="الاسم بالإنجليزي" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={marketPatch.closingPrice} onChange={(e) => setMarketPatch({ ...marketPatch, closingPrice: e.target.value })} placeholder="سعر الإغلاق" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={marketPatch.fairValue} onChange={(e) => setMarketPatch({ ...marketPatch, fairValue: e.target.value })} placeholder="القيمة العادلة" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={marketPatch.peRatio} onChange={(e) => setMarketPatch({ ...marketPatch, peRatio: e.target.value })} placeholder="P/E Ratio" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={marketPatch.pbRatio} onChange={(e) => setMarketPatch({ ...marketPatch, pbRatio: e.target.value })} placeholder="P/B Ratio" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <input value={marketPatch.eps} onChange={(e) => setMarketPatch({ ...marketPatch, eps: e.target.value })} placeholder="EPS (ربحية السهم)" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                  <button type="submit" disabled={busyOp === 'save-stock'} className="sm:col-span-2 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                    <Save className="w-4 h-4" />
-                    <span>حفظ كل تعديلات السهم</span>
-                  </button>
-                </form>
-              )}
-            </div>
-
-            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="text-lg font-extrabold mb-2">استيراد بيانات النمو و PEG Ratio دفعة واحدة</h2>
-              <textarea
-                rows={4}
-                value={bulkPegJson}
-                onChange={(e) => setBulkPegJson(e.target.value)}
-                className="num-ltr w-full p-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[13px] mb-3"
-              />
-              <div className="flex flex-wrap gap-2.5">
-                <button type="button" onClick={() => void importGrowthPeg()} className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                  <Upload className="w-4 h-4" />
-                  <span>استيراد وحساب PEG تلقائياً</span>
-                </button>
-                <button type="button" onClick={() => void syncGrowthPegFromSws()} className="px-5 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] font-bold inline-flex items-center gap-1.5 cursor-pointer hover:border-[var(--accent)]">
-                  <RefreshCw className="w-4 h-4 text-[var(--accent)]" />
-                  <span>مزامنة تلقائية من Simply Wall St</span>
-                </button>
-              </div>
-            </div>
-          </div>
+          <AdminStocksTab
+            stockQ={stockQ}
+            setStockQ={setStockQ}
+            onSearchStocks={() => void searchStocks()}
+            stockResults={stockResults}
+            selectedStock={selectedStock}
+            setSelectedStock={setSelectedStock}
+            marketPatch={marketPatch}
+            setMarketPatch={setMarketPatch}
+            onSaveStockFull={saveStockFull}
+            busyOp={busyOp}
+            bulkPegJson={bulkPegJson}
+            setBulkPegJson={setBulkPegJson}
+            onImportGrowthPeg={() => void importGrowthPeg()}
+            onSyncGrowthPegFromSws={() => void syncGrowthPegFromSws()}
+          />
         )}
 
         {/* TAB 3: FUNDS */}
         {tab === 'funds' && (
-          <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-            <h1 className="text-xl font-extrabold mb-4">إدارة الصناديق الاستثمارية</h1>
-            <div className="flex flex-wrap gap-2 mb-4">
-              <SearchInput
-                value={fundQ}
-                onChange={setFundQ}
-                placeholder="ابحث عن صندوق بالاسم..."
-                className="flex-1 min-w-[200px]"
-              />
-              <button type="button" onClick={() => void searchFunds()} className="px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">
-                بحث
-              </button>
-            </div>
-            {fundResults.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-4">
-                {fundResults.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setSelectedFund(f)}
-                    className={`px-3 py-1.5 rounded-xl border text-[12.5px] font-bold cursor-pointer ${
-                      selectedFund?.id === f.id
-                        ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                        : 'border-[var(--border)] bg-[var(--bg)]'
-                    }`}
-                  >
-                    {f.nameAr}
-                  </button>
-                ))}
-              </div>
-            )}
-            {selectedFund && (
-              <form onSubmit={saveFund} className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[var(--border)]">
-                <input value={selectedFund.nameAr} onChange={(e) => setSelectedFund({ ...selectedFund, nameAr: e.target.value })} placeholder="اسم الصندوق بالعربي" className="px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                <input value={selectedFund.nameEn || ''} onChange={(e) => setSelectedFund({ ...selectedFund, nameEn: e.target.value })} placeholder="اسم الصندوق بالإنجليزي" className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                <input
-                  type="number"
-                  step="0.01"
-                  value={selectedFund.managementFee ?? ''}
-                  onChange={(e) =>
-                    setSelectedFund({
-                      ...selectedFund,
-                      managementFee: e.target.value === '' ? null : Number(e.target.value),
-                    })
-                  }
-                  placeholder="المصاريف الإدارية (%)"
-                  className="num-ltr px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]"
-                />
-                <div className="flex flex-wrap items-center gap-4 px-2">
-                  <label className="flex items-center gap-2 text-[13.5px] font-bold cursor-pointer">
-                    <input type="checkbox" checked={Boolean(selectedFund.isIslamic)} onChange={(e) => setSelectedFund({ ...selectedFund, isIslamic: e.target.checked })} />
-                    <span>متوافق شرعياً</span>
-                  </label>
-                  <label className="flex items-center gap-2 text-[13.5px] font-bold cursor-pointer">
-                    <input type="checkbox" checked={Boolean(selectedFund.isFeatured)} onChange={(e) => setSelectedFund({ ...selectedFund, isFeatured: e.target.checked })} />
-                    <span>صندوق مميز</span>
-                  </label>
-                </div>
-                <textarea rows={3} value={selectedFund.descriptionAr || ''} onChange={(e) => setSelectedFund({ ...selectedFund, descriptionAr: e.target.value })} placeholder="الوصف" className="sm:col-span-2 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]" />
-                <button type="submit" disabled={busyOp === 'save-fund'} className="sm:col-span-2 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] font-bold cursor-pointer">
-                  حفظ تعديلات الصندوق
-                </button>
-              </form>
-            )}
-          </div>
+          <AdminFundsTab
+            fundQ={fundQ}
+            setFundQ={setFundQ}
+            onSearchFunds={() => void searchFunds()}
+            fundResults={fundResults}
+            selectedFund={selectedFund}
+            setSelectedFund={setSelectedFund}
+            onSaveFund={saveFund}
+            busyOp={busyOp}
+          />
         )}
 
         {/* TAB 4: ECONOMIC CONSTANTS & SETTINGS */}
