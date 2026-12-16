@@ -45,7 +45,7 @@ public class FundSimilarRepository : IFundSimilarRepository
         var col = _mongo.FundSimilars;
         if (col is null) return new();
 
-        var docs = await col.Find(FilterDefinition<MongoDbContext.FundSimilarDoc>.Empty).ToListAsync(cancellationToken);
+        var docs = await col.Find(FilterDefinition<Meezan.Infrastructure.NoSql.Documents.FundSimilarDoc>.Empty).ToListAsync(cancellationToken);
         return docs.Select(d => (d.FundId, d.SimilarFundId)).ToList();
     }
 
@@ -54,7 +54,7 @@ public class FundSimilarRepository : IFundSimilarRepository
         var col = _mongo.FundSimilars;
         if (col is null) return;
 
-        var docs = similars.Select(s => new MongoDbContext.FundSimilarDoc
+        var docs = similars.Select(s => new Meezan.Infrastructure.NoSql.Documents.FundSimilarDoc
         {
             FundId = s.FundId,
             SimilarFundId = s.SimilarFundId,

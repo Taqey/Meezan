@@ -51,7 +51,7 @@ public sealed class FundReadQuery : IFundReadQuery
         if (fundsNeedingHistory.Count > 0 && _mongo?.FundPriceHistories is not null)
         {
             var histories = await _mongo.FundPriceHistories
-                .Find(Builders<MongoDbContext.FundPriceHistoryDoc>.Filter.In(h => h.FundId, fundsNeedingHistory))
+                .Find(Builders<Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc>.Filter.In(h => h.FundId, fundsNeedingHistory))
                 .SortByDescending(h => h.Date)
                 .ToListAsync(ct);
 

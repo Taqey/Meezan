@@ -19,7 +19,7 @@ public class FundSyncLogDetailRepository : IFundSyncLogDetailRepository
         var col = _mongo.FundSyncLogDetails;
         if (col is null) return;
 
-        var docs = details.Select(d => new MongoDbContext.FundSyncLogDetailDoc
+        var docs = details.Select(d => new Meezan.Infrastructure.NoSql.Documents.FundSyncLogDetailDoc
         {
             FundSyncLogId = d.FundSyncLogId,
             FundId = d.FundId,

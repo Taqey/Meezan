@@ -42,14 +42,14 @@ public class ScrapeRunLogRepository : IScrapeRunLogRepository
             .SortByDescending(x => x.StartedAt)
             .FirstOrDefaultAsync(ct);
 
-        var doc = finished ?? await col.Find(FilterDefinition<MongoDbContext.ScrapeRunLogDoc>.Empty)
+        var doc = finished ?? await col.Find(FilterDefinition<Meezan.Infrastructure.NoSql.Documents.ScrapeRunLogDoc>.Empty)
             .SortByDescending(x => x.StartedAt)
             .FirstOrDefaultAsync(ct);
 
         return doc is null ? null : MapToEntity(doc);
     }
 
-    private static MongoDbContext.ScrapeRunLogDoc MapToDoc(ScrapeRunLog l) => new()
+    private static Meezan.Infrastructure.NoSql.Documents.ScrapeRunLogDoc MapToDoc(ScrapeRunLog l) => new()
     {
         Id = l.Id,
         StartedAt = DateTime.SpecifyKind(l.StartedAt == default ? DateTime.UtcNow : l.StartedAt, DateTimeKind.Utc),
@@ -61,7 +61,7 @@ public class ScrapeRunLogRepository : IScrapeRunLogRepository
         ErrorSummary = l.ErrorSummary
     };
 
-    private static ScrapeRunLog MapToEntity(MongoDbContext.ScrapeRunLogDoc d) => new()
+    private static ScrapeRunLog MapToEntity(Meezan.Infrastructure.NoSql.Documents.ScrapeRunLogDoc d) => new()
     {
         Id = d.Id,
         StartedAt = d.StartedAt,

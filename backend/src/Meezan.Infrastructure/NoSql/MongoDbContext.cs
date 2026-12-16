@@ -1,3 +1,4 @@
+using Meezan.Infrastructure.NoSql.Documents;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using MongoDB.Bson;
@@ -68,76 +69,5 @@ public sealed class MongoDbContext
         };
         var doc = await counters.FindOneAndUpdateAsync(filter, update, opts, ct);
         return doc["seq"].ToInt32();
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class FundPriceHistoryDoc
-    {
-        [BsonElement("fundId")] public int FundId { get; set; }
-        [BsonElement("date")] public DateTime Date { get; set; }
-        [BsonElement("price")] public decimal Price { get; set; }
-        [BsonElement("change")] public decimal? Change { get; set; }
-        [BsonElement("performance")] public decimal? Performance { get; set; }
-        [BsonElement("createdAt")] public DateTime CreatedAt { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class FundSimilarDoc
-    {
-        [BsonElement("fundId")] public int FundId { get; set; }
-        [BsonElement("similarFundId")] public int SimilarFundId { get; set; }
-        [BsonElement("createdAt")] public DateTime CreatedAt { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class FundSyncLogDoc
-    {
-        [BsonElement("id")] public int Id { get; set; }
-        [BsonElement("runAt")] public DateTime RunAt { get; set; }
-        [BsonElement("finishedAt")] public DateTime? FinishedAt { get; set; }
-        [BsonElement("status")] public int Status { get; set; }
-        [BsonElement("totalFunds")] public int TotalFunds { get; set; }
-        [BsonElement("updatedFunds")] public int UpdatedFunds { get; set; }
-        [BsonElement("failedFunds")] public int FailedFunds { get; set; }
-        [BsonElement("skippedFunds")] public int SkippedFunds { get; set; }
-        [BsonElement("errorSummary")] public string? ErrorSummary { get; set; }
-        [BsonElement("triggeredBy")] public string TriggeredBy { get; set; } = "Scheduled";
-        [BsonElement("mode")] public string Mode { get; set; } = "Full";
-        [BsonElement("durationSeconds")] public int DurationSeconds { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class FundSyncLogDetailDoc
-    {
-        [BsonElement("fundSyncLogId")] public int FundSyncLogId { get; set; }
-        [BsonElement("fundId")] public int FundId { get; set; }
-        [BsonElement("fundCode")] public string FundCode { get; set; } = "";
-        [BsonElement("status")] public int Status { get; set; }
-        [BsonElement("errorMessage")] public string? ErrorMessage { get; set; }
-        [BsonElement("attemptedAt")] public DateTime AttemptedAt { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class ScrapeRunLogDoc
-    {
-        [BsonElement("id")] public int Id { get; set; }
-        [BsonElement("startedAt")] public DateTime StartedAt { get; set; }
-        [BsonElement("finishedAt")] public DateTime? FinishedAt { get; set; }
-        [BsonElement("triggeredBy")] public string TriggeredBy { get; set; } = "Scheduled";
-        [BsonElement("totalStocks")] public int TotalStocks { get; set; }
-        [BsonElement("succeededStocks")] public int SucceededStocks { get; set; }
-        [BsonElement("failedStocks")] public int FailedStocks { get; set; }
-        [BsonElement("errorSummary")] public string? ErrorSummary { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    public sealed class ShariahRefreshLogDoc
-    {
-        [BsonElement("runAt")] public DateTime RunAt { get; set; }
-        [BsonElement("pctUpdatedCount")] public int PctUpdatedCount { get; set; }
-        [BsonElement("skippedNoValueCount")] public int SkippedNoValueCount { get; set; }
-        [BsonElement("skippedNotFoundCount")] public int SkippedNotFoundCount { get; set; }
-        [BsonElement("stocksFullyRefreshedCount")] public int StocksFullyRefreshedCount { get; set; }
-        [BsonElement("triggeredBy")] public string TriggeredBy { get; set; } = "Scheduled";
     }
 }

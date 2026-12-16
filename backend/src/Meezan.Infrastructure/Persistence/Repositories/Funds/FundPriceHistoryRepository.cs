@@ -82,7 +82,7 @@ public class FundPriceHistoryRepository : IFundPriceHistoryRepository
         var col = _mongo.FundPriceHistories;
         if (col is null) return;
 
-        var docs = history.Select(h => new MongoDbContext.FundPriceHistoryDoc
+        var docs = history.Select(h => new Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc
         {
             FundId = h.FundId,
             Date = DateTime.SpecifyKind(h.Date, DateTimeKind.Utc),
@@ -101,11 +101,11 @@ public class FundPriceHistoryRepository : IFundPriceHistoryRepository
         var col = _mongo.FundPriceHistories;
         if (col is null) return;
 
-        var writes = new List<WriteModel<MongoDbContext.FundPriceHistoryDoc>>();
+        var writes = new List<WriteModel<Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc>>();
         foreach (var h in history)
         {
             var dt = DateTime.SpecifyKind(h.Date, DateTimeKind.Utc);
-            var doc = new MongoDbContext.FundPriceHistoryDoc
+            var doc = new Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc
             {
                 FundId = h.FundId,
                 Date = dt,
@@ -114,16 +114,16 @@ public class FundPriceHistoryRepository : IFundPriceHistoryRepository
                 Performance = h.Performance,
                 CreatedAt = DateTime.SpecifyKind(h.CreatedAt == default ? DateTime.UtcNow : h.CreatedAt, DateTimeKind.Utc)
             };
-            var filter = Builders<MongoDbContext.FundPriceHistoryDoc>.Filter.Eq(x => x.FundId, h.FundId)
-                       & Builders<MongoDbContext.FundPriceHistoryDoc>.Filter.Eq(x => x.Date, dt);
-            writes.Add(new ReplaceOneModel<MongoDbContext.FundPriceHistoryDoc>(filter, doc) { IsUpsert = true });
+            var filter = Builders<Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc>.Filter.Eq(x => x.FundId, h.FundId)
+                       & Builders<Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc>.Filter.Eq(x => x.Date, dt);
+            writes.Add(new ReplaceOneModel<Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc>(filter, doc) { IsUpsert = true });
         }
 
         if (writes.Count > 0)
             col.BulkWrite(writes);
     }
 
-    private static FundPriceHistory MapToEntity(MongoDbContext.FundPriceHistoryDoc d) => new()
+    private static FundPriceHistory MapToEntity(Meezan.Infrastructure.NoSql.Documents.FundPriceHistoryDoc d) => new()
     {
         FundId = d.FundId,
         Date = d.Date,

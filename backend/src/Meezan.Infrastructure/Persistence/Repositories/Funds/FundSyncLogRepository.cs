@@ -21,7 +21,7 @@ public class FundSyncLogRepository : IFundSyncLogRepository
         var col = _mongo.FundSyncLogs;
         if (col is null) return null;
 
-        var doc = await col.Find(FilterDefinition<MongoDbContext.FundSyncLogDoc>.Empty)
+        var doc = await col.Find(FilterDefinition<Meezan.Infrastructure.NoSql.Documents.FundSyncLogDoc>.Empty)
             .SortByDescending(x => x.RunAt)
             .FirstOrDefaultAsync(cancellationToken);
 
@@ -33,7 +33,7 @@ public class FundSyncLogRepository : IFundSyncLogRepository
         var col = _mongo.FundSyncLogs;
         if (col is null) return (new(), 0);
 
-        var filter = FilterDefinition<MongoDbContext.FundSyncLogDoc>.Empty;
+        var filter = FilterDefinition<Meezan.Infrastructure.NoSql.Documents.FundSyncLogDoc>.Empty;
         var total = (int)await col.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
         var docs = await col.Find(filter)
             .SortByDescending(x => x.RunAt)
@@ -67,7 +67,7 @@ public class FundSyncLogRepository : IFundSyncLogRepository
         col.ReplaceOne(x => x.Id == log.Id, MapToDoc(log), new ReplaceOptions { IsUpsert = true });
     }
 
-    private static MongoDbContext.FundSyncLogDoc MapToDoc(FundSyncLog l) => new()
+    private static Meezan.Infrastructure.NoSql.Documents.FundSyncLogDoc MapToDoc(FundSyncLog l) => new()
     {
         Id = l.Id,
         RunAt = DateTime.SpecifyKind(l.RunAt == default ? DateTime.UtcNow : l.RunAt, DateTimeKind.Utc),
@@ -83,7 +83,7 @@ public class FundSyncLogRepository : IFundSyncLogRepository
         DurationSeconds = l.DurationSeconds
     };
 
-    private static FundSyncLog MapToEntity(MongoDbContext.FundSyncLogDoc d) => new()
+    private static FundSyncLog MapToEntity(Meezan.Infrastructure.NoSql.Documents.FundSyncLogDoc d) => new()
     {
         Id = d.Id,
         RunAt = d.RunAt,

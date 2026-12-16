@@ -19,7 +19,7 @@ public class ShariahRefreshLogRepository : IShariahRefreshLogRepository
         var col = _mongo.ShariahRefreshLogs;
         if (col is null) return;
 
-        await col.InsertOneAsync(new MongoDbContext.ShariahRefreshLogDoc
+        await col.InsertOneAsync(new Meezan.Infrastructure.NoSql.Documents.ShariahRefreshLogDoc
         {
             RunAt = DateTime.SpecifyKind(log.RunAt == default ? DateTime.UtcNow : log.RunAt, DateTimeKind.Utc),
             PctUpdatedCount = log.PctUpdatedCount,
@@ -35,7 +35,7 @@ public class ShariahRefreshLogRepository : IShariahRefreshLogRepository
         var col = _mongo.ShariahRefreshLogs;
         if (col is null) return new();
 
-        var docs = await col.Find(FilterDefinition<MongoDbContext.ShariahRefreshLogDoc>.Empty)
+        var docs = await col.Find(FilterDefinition<Meezan.Infrastructure.NoSql.Documents.ShariahRefreshLogDoc>.Empty)
             .SortByDescending(x => x.RunAt)
             .Limit(count)
             .ToListAsync(cancellationToken);
