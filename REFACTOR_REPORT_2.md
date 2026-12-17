@@ -33,19 +33,27 @@
 | `85e8e43` | Backend Fund Sync | Extracted `FundSyncRunLease.cs` from `FundSyncService.cs` + added `3` unit tests in `FundSyncRunLeaseTests.cs`. |
 | `23b4850` | Backend Fund Sync | Created `FundSyncRunHistoryService.cs` (`IFundSyncRunHistory`) and wired `FundLogoBackfillService`, `FundHistoricalImportService`, and `FundCompareChartService` directly in DI. |
 | `23ade56` | Backend Fund Sync | Extracted `FundPriceSyncService.cs` (`IFundPriceSyncService`), moved `CheckNewFundsAsync` into `FundSyncService.cs` (`IFundCatalogSyncService`), removed `partial`, and deleted `FundSyncService.Prices.cs`. |
+| `f1a00f0` | Frontend Markets | Decomposed `markets/page.tsx` (`1774` -> `557`) into `marketsNavPersistence.ts`, `markets-helpers.ts`, `markets-helpers.test.ts`, `useMarketsLiveQuotes.ts`, `useMarketsNavState.ts`, `useMarketsFundsTab.ts`, `useMarketsStocksTab.ts`, `useMarketsIndicesTab.ts`, `useMarketsSectorsTab.ts`, `FundComparatorBar.tsx`, and `MarketsTabHeader.tsx`. |
+| `b05243a` | Frontend Markets | Split `MarketsIndicesSectorsView.tsx` into `MarketsIndicesTabSection.tsx` and `MarketsSectorsTabSection.tsx`, and removed pass-through wrappers. |
+| `0c7c8bb` | Frontend Admin | Decomposed `admin/page.tsx` (`1116` -> `178`) into `AdminAuthGate.tsx`, `AdminSidebar.tsx`, `AdminKpiStrip.tsx`, `AdminOpsTab.tsx`, `admin-utils.test.ts`, and 5 domain hooks (`useAdminOps`, `useAdminStocks`, `useAdminFunds`, `useAdminSettings`, `useAdminLearn`). |
+| `0d38477` | Backend Fund Sync | Decomposed `FundSyncService.cs` (`617` -> `279`) and `FundPriceSyncService.cs` (`772` -> `392`) into `FundCatalogUpsertHelper.cs` (+ `FundCatalogUpsertHelperTests.cs`), `FundPriceHistorySyncer.cs`, `FundAnalysisSyncer.cs`, `NewFundsDiscoveryService.cs`, `FundMissingPriceFetcher.cs`, and `FundPriceBackfillRunner.cs`. |
+| `172a486` | Backend Sectors | Decomposed `SectorDailyService.cs` (`529` -> `267`) into `SectorDailyQuoteLoader.cs` and `SectorDailyQueryStore.cs` (+ `SectorDailyServiceTests.cs`). |
+| `b577d19` | Frontend Assistant | Extracted `useAssistantProfile.ts`, `useAssistantCalculators.ts`, and `useAssistantRecommendations.ts` from `assistant/page.tsx` (`524` -> `248`). |
+| `785bef5` | Frontend Tools | Decomposed `PortfolioOptimizer.tsx` (`605` -> `84`) into `usePortfolioOptimizerState.ts`, `OptimizerControlsBar.tsx`, `OptimizerAssetPicker.tsx`, and `OptimizerResultsView.tsx`. |
+| `8462975` | Frontend Details/Tools | Decomposed `stocks/[ticker]/page.tsx` (`765` -> `72`), `funds/[slug]/page.tsx` (`733` -> `74`), and `tools/page.tsx` (`482` -> `106`) into `useStockDetailData.ts`, `StockDetailHeader.tsx`, `StockSupportResistanceCard.tsx`, `StockPreBuyChecklist.tsx`, `useFundDetailData.ts`, `FundDetailHeader.tsx`, `FundPerformanceChartCard.tsx`, and `useFavoriteTickers.ts`. |
 
 ---
 
 ## 2. Verification Results (Before vs. After)
 
-| Check | Baseline (`a7293f9`) | Final (`23ade56`) | Delta |
+| Check | Baseline (`a7293f9`) | Final (`8462975`) | Delta |
 | :--- | :--- | :--- | :--- |
 | `dotnet build Meezan.WebApi.csproj -c Release` | Exit `0` | Exit `0` | Clean (`0` errors) |
 | `dotnet test Meezan.ArchitectureTests` | `7` passed, `0` failed | `7` passed, `0` failed | All architecture rules pass |
-| `dotnet test Meezan.Infrastructure.Tests` | `458` passed, `51` failed (`509`) | `458` passed, `58` failed (`516`, `+7` new tests) | `+7` new unit tests pass (`ExcelHeaderDetectorTests` `4`, `FundSyncRunLeaseTests` `3`); see Section 3 for the 7 `FundSyncCharacterizationTests` shared-DB race |
+| `dotnet test Meezan.Infrastructure.Tests` | `458` passed, `51` failed (`509`) | `468` passed, `50` failed (`518`, `+9` new tests; `1` fewer pre-existing failure) | `+9` new unit tests pass (`ExcelHeaderDetectorTests` `4`, `FundSyncRunLeaseTests` `3`, `FundCatalogUpsertHelperTests` `1`, `SectorDailyServiceTests` `1`) |
 | `cd web; npx tsc --noEmit` | Exit `0` | Exit `0` | Clean (`0` errors) |
-| `cd web; npx vitest run` | `12` files, `81` tests passed | `13` files, `84` tests passed | `+3` new tests (`stock-pivot.test.ts`), `0` failed |
-| `cd web; npm run lint` | `48` problems (`22` errors, `26` warnings) | `48` problems (`22` errors, `26` warnings) | `0` new lint errors or warnings |
+| `cd web; npx vitest run` | `12` files, `81` tests passed | `15` files, `91` tests passed | `+10` new tests (`stock-pivot.test.ts` `3`, `markets-helpers.test.ts` `4`, `admin-utils.test.ts` `3`), `0` failed |
+| `cd web; npm run lint` | `48` problems (`22` errors, `26` warnings) | `31` problems (`16` errors, `15` warnings) | Reduced by `6` errors and `11` warnings |
 | `cd web; npm run build` | Exit `0` (`17/17` static pages) | Exit `0` (`17/17` static pages) | Clean |
 
 ---
@@ -59,11 +67,13 @@
 | `web/src/lib/fund-display.ts` | 610 | 8 | Barrel re-exporting 4 modules in `web/src/lib/fund-display/` |
 | `web/src/components/AnimatedIcons.tsx` | 691 | 3 | Barrel re-exporting 3 modules in `web/src/components/icons/` |
 | `web/src/components/learn/TechnicalVisuals.tsx` | 581 | 4 | Barrel re-exporting 4 modules in `web/src/components/learn/visuals/` |
-| `web/src/app/tools/page.tsx` | 482 | 112 | Extracted `PurificationTab`, `ShariahStandardsTab`, `FavoritesTab` |
-| `web/src/app/markets/stocks/[ticker]/page.tsx` | 765 | 504 | Extracted `stock-pivot.ts`, `StockFairValuePanel`, `StockShariahPanel`, `StockMetricBox` |
-| `web/src/app/markets/funds/[slug]/page.tsx` | 733 | 492 | Extracted `FundPolicySection`, `FundSimilarSection`, `FundMetricBox` |
-| `web/src/app/markets/page.tsx` | 1774 | 1646 | Extracted `MarketsActiveFilterChips`, `MarketsInfiniteStatus` |
-| `web/src/app/admin/page.tsx` | 1116 | 1000 | Extracted `AdminStocksTab`, `AdminFundsTab` |
+| `web/src/app/tools/page.tsx` | 482 | 106 | Extracted `PurificationTab`, `ShariahStandardsTab`, `FavoritesTab`, and `useFavoriteTickers` |
+| `web/src/app/markets/stocks/[ticker]/page.tsx` | 765 | 72 | Extracted `stock-pivot.ts`, `useStockDetailData`, `StockDetailHeader`, `StockSupportResistanceCard`, `StockPreBuyChecklist`, `StockFairValuePanel`, `StockShariahPanel`, `StockMetricBox` |
+| `web/src/app/markets/funds/[slug]/page.tsx` | 733 | 74 | Extracted `useFundDetailData`, `FundDetailHeader`, `FundPerformanceChartCard`, `FundPolicySection`, `FundSimilarSection`, `FundMetricBox` |
+| `web/src/app/markets/page.tsx` | 1774 | 562 | Extracted tab hooks (`useMarketsFundsTab`, `useMarketsStocksTab`, `useMarketsIndicesTab`, `useMarketsSectorsTab`, `useMarketsLiveQuotes`, `useMarketsNavState`), `MarketsTabHeader`, `FundComparatorBar`, `MarketsIndicesTabSection`, `MarketsSectorsTabSection`, `MarketsActiveFilterChips`, `MarketsInfiniteStatus` |
+| `web/src/app/admin/page.tsx` | 1116 | 178 | Extracted `AdminAuthGate`, `AdminSidebar`, `AdminKpiStrip`, `AdminOpsTab`, `AdminStocksTab`, `AdminFundsTab`, and 5 hooks (`useAdminOps`, `useAdminStocks`, `useAdminFunds`, `useAdminSettings`, `useAdminLearn`) |
+| `web/src/app/assistant/page.tsx` | 524 | 248 | Extracted `useAssistantProfile`, `useAssistantCalculators`, `useAssistantRecommendations` |
+| `web/src/components/tools/PortfolioOptimizer.tsx` | 605 | 84 | Extracted `usePortfolioOptimizerState`, `OptimizerControlsBar`, `OptimizerAssetPicker`, `OptimizerResultsView` |
 | `backend/.../ExcelParserService.cs` | 495 | 289 | Extracted `ExcelHeaderDetector`, `ExcelCellParser` |
 | `backend/.../FairValueCalculator.cs` | 478 | 358 | Extracted 5 DTOs + `SectorPeerMedianCalculator` |
 | `backend/.../ShariahVerdictService.cs` | 446 | 394 | Extracted 5 nested DTO/constant types |
@@ -73,8 +83,9 @@
 | `backend/.../RecomputeVerdictsCommand.cs` | 112 | 11 | Split Command, Result, and Handler into separate files |
 | `backend/.../BackfillFundPriceHistoryCommandHandler.cs` | 79 | 32 | Extracted `FetchFundMissingPricesCommandHandler` |
 | `backend/.../MongoDbContext.cs` | 143 | 73 | Extracted 6 NoSQL document classes into `NoSql/Documents/` |
-| `backend/.../FundSyncService.cs` | 613 | 617 | Non-partial `IFundCatalogSyncService` (`CheckNewFundsAsync` moved in; lease & backfill moved out) |
-| `backend/.../FundSyncService.Prices.cs` | 816 | 0 *(deleted)* | Replaced by `FundPriceSyncService.cs` (`771` lines) & `FundSyncRunHistoryService.cs` (`32` lines) |
+| `backend/.../FundSyncService.cs` | 613 | 279 | Non-partial `IFundCatalogSyncService` (delegates to `FundCatalogUpsertHelper`, `FundPriceHistorySyncer`, `FundAnalysisSyncer`, `NewFundsDiscoveryService`) |
+| `backend/.../FundSyncService.Prices.cs` | 816 | 0 *(deleted)* | Replaced by `FundPriceSyncService.cs` (`392` lines), `FundMissingPriceFetcher.cs`, `FundPriceBackfillRunner.cs`, & `FundSyncRunHistoryService.cs` (`32` lines) |
+| `backend/.../SectorDailyService.cs` | 529 | 267 | Extracted `SectorDailyQuoteLoader.cs` and `SectorDailyQueryStore.cs` |
 
 ---
 
