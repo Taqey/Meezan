@@ -1,179 +1,23 @@
 'use client';
 
-import React, { use, useEffect, useState } from 'react';
+import { use } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  XCircle,
-} from 'lucide-react';
-import { apiFetch } from '@/lib/api';
-import { SHARIAH_BOARD_FROZEN_TICKERS } from '@/lib/shariah-data';
+import { ArrowRight } from 'lucide-react';
 import { DetailPageSkeleton } from '@/components/PageSkeleton';
-import { StockLogo } from '@/components/StockLogo';
-import { isOtcStock, resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
-import {
-  computeClassicPivot,
-  type StockMarketData,
-  type SupportResistance,
-  type SwsGrowthEntry,
-} from '@/lib/stock-pivot';
-import { StockFairValuePanel } from '@/components/markets/stock-detail/StockFairValuePanel';
-import { StockShariahPanel } from '@/components/markets/stock-detail/StockShariahPanel';
-import { StockMetricBox as Box } from '@/components/markets/stock-detail/StockMetricBox';
+import { useStockDetailData } from '@/hooks/markets/useStockDetailData';
+import { StockDetailHeader } from '@/components/markets/stock-detail/StockDetailHeader';
+import { StockSupportResistanceCard } from '@/components/markets/stock-detail/StockSupportResistanceCard';
+import { StockPreBuyChecklist } from '@/components/markets/stock-detail/StockPreBuyChecklist';
 
 export default function StockDetailPage({ params }: { params: Promise<{ ticker: string }> }) {
   const { ticker } = use(params);
-  const [data, setData] = useState<StockMarketData | null>(null);
-  const [sr, setSr] = useState<SupportResistance | null>(null);
-  const [sws, setSws] = useState<SwsGrowthEntry | null>(null);
-  const [histClose, setHistClose] = useState<number | null>(null);
-  const [tvQuote, setTvQuote] = useState<{
-    open?: number | null;
-    high?: number | null;
-    low?: number | null;
-    price?: number | null;
-    changePct?: number | null;
-    pe?: number | null;
-    pb?: number | null;
-    pivot?: number | null;
-    s1?: number | null;
-    s2?: number | null;
-    r1?: number | null;
-    r2?: number | null;
-    hasLogo?: boolean;
-  } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
+  const s = useStockDetailData(ticker);
 
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const [md, srRes, swsRes, tvRes] = await Promise.all([
-          apiFetch<StockMarketData>(`/api/stocks/${encodeURIComponent(ticker)}/market-data`).catch(() => null),
-          apiFetch<SupportResistance>(`/api/stocks/${encodeURIComponent(ticker)}/support-resistance`).catch(() => null),
-          fetch('/data/egx-growth-peg.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/data/tv-live-quotes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        ]);
-        if (!active) return;
-        setData(md);
-        const tvEntry = (tvRes as { stocks?: Record<string, typeof tvQuote> } | null)?.stocks?.[
-          ticker.toUpperCase()
-        ];
-        if (tvEntry) setTvQuote(tvEntry);
-        const swsStock = (swsRes as { stocks?: Record<string, SwsGrowthEntry> } | null)?.stocks?.[
-          ticker.toUpperCase()
-        ];
-        if (swsStock) setSws(swsStock);
-
-        const normSr: SupportResistance | null = srRes
-          ? {
-              pivot: srRes.pivot ?? srRes.pivotPoint ?? null,
-              support1: srRes.support1 ?? srRes.s1 ?? null,
-              support2: srRes.support2 ?? srRes.s2 ?? null,
-              resistance1: srRes.resistance1 ?? srRes.r1 ?? null,
-              resistance2: srRes.resistance2 ?? srRes.r2 ?? null,
-            }
-          : null;
-
-        const hasApiSr =
-          normSr &&
-          (normSr.support1 != null ||
-            normSr.support2 != null ||
-            normSr.resistance1 != null ||
-            normSr.resistance2 != null);
-
-        if (hasApiSr) {
-          setSr(normSr);
-        } else if (
-          tvEntry?.s1 != null &&
-          tvEntry?.s2 != null &&
-          tvEntry?.r1 != null &&
-          tvEntry?.r2 != null
-        ) {
-          setSr({
-            pivot: tvEntry.pivot ?? null,
-            support1: tvEntry.s1,
-            support2: tvEntry.s2,
-            resistance1: tvEntry.r1,
-            resistance2: tvEntry.r2,
-            isCalculatedFallback: true,
-            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
-          });
-        } else if (
-          tvEntry?.high != null &&
-          tvEntry?.low != null &&
-          tvEntry?.price != null &&
-          tvEntry.high >= tvEntry.low
-        ) {
-          setSr({
-            ...computeClassicPivot(tvEntry.high, tvEntry.low, tvEntry.price),
-            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
-          });
-        } else if (md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low) {
-          setSr({
-            ...computeClassicPivot(md.high, md.low, md.closingPrice),
-            sourceLabel: 'لجلسة الغد (محسوبة يومياً)',
-          });
-        }
-
-        // Load built-in EGX history for price fallback and/or S/R fallback
-        const hasTvSr =
-          (tvEntry?.s1 != null && tvEntry?.r1 != null) ||
-          (tvEntry?.high != null && tvEntry?.low != null && tvEntry?.price != null);
-        if (!hasApiSr && !hasTvSr || md?.closingPrice == null || md.closingPrice <= 0) {
-          try {
-            const histRes = await fetch('/data/egx-history.json');
-            if (histRes.ok) {
-              const hist = (await histRes.json()) as {
-                stocks: Array<{ ticker: string; pairs: Array<[number, number]> }>;
-              };
-              const match = hist.stocks.find(
-                (s) => s.ticker.toUpperCase() === ticker.toUpperCase()
-              );
-              if (match && match.pairs.length >= 1) {
-                const lastHistPrice = match.pairs[match.pairs.length - 1][1];
-                if (active) setHistClose(lastHistPrice);
-
-                if (
-                  !hasApiSr &&
-                  !hasTvSr &&
-                  match.pairs.length >= 3 &&
-                  !(md?.high != null && md?.low != null && md?.closingPrice != null && md.high > md.low)
-                ) {
-                  const recent = match.pairs.slice(-20).map((p) => p[1]);
-                  const high = Math.max(...recent);
-                  const low = Math.min(...recent);
-                  const close = md?.closingPrice ?? lastHistPrice;
-                  if (active && high > low) {
-                    setSr({
-                      ...computeClassicPivot(high, low, close),
-                      sourceLabel: 'محسوبة فنياً (20 جلسة)',
-                    });
-                  }
-                }
-              }
-            }
-          } catch {
-            // ignore
-          }
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [ticker]);
-
-  if (loading) {
+  if (s.loading) {
     return <DetailPageSkeleton />;
   }
 
-  if (!data) {
+  if (!s.data) {
     return (
       <div className="max-w-[1040px] mx-auto px-4 py-16">
         <p className="mb-4">تعذر العثور على بيانات السهم <span className="num-ltr">{ticker}</span>.</p>
@@ -182,141 +26,6 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
     );
   }
 
-  const effectiveClosingPrice =
-    data.closingPrice != null && data.closingPrice > 0
-      ? data.closingPrice
-      : tvQuote?.price != null && tvQuote.price > 0
-      ? tvQuote.price
-      : (histClose ?? sws?.price ?? null);
-
-  const effectivePe = data.peRatio ?? tvQuote?.pe ?? sws?.peRatio ?? null;
-  const effectiveGrowth = data.earningsGrowthRate ?? sws?.earningsGrowthPct ?? null;
-  const effectivePeg =
-    data.pegRatio ??
-    sws?.pegRatio ??
-    (effectivePe != null && effectivePe > 0 && effectiveGrowth != null && effectiveGrowth > 0
-      ? effectivePe / effectiveGrowth
-      : null);
-
-  // Compute Graham Number: sqrt(22.5 * EPS * BVPS)
-  const effectiveEps =
-    data.eps ??
-    (effectiveClosingPrice != null && effectivePe != null && effectivePe > 0
-      ? effectiveClosingPrice / effectivePe
-      : null);
-  const effectiveBvps =
-    data.bookValue ??
-    (effectiveClosingPrice != null && data.pbRatio != null && data.pbRatio > 0
-      ? effectiveClosingPrice / data.pbRatio
-      : null);
-
-  const grahamNumber =
-    effectiveEps != null && effectiveBvps != null && effectiveEps > 0 && effectiveBvps > 0
-      ? Math.sqrt(22.5 * effectiveEps * effectiveBvps)
-      : null;
-
-  // Compute Peter Lynch PEG Fair Value (at PEG = 1): EPS * Earnings Growth %
-  const pegFairValue =
-    effectiveEps != null && effectiveEps > 0 && effectiveGrowth != null && effectiveGrowth > 0
-      ? effectiveEps * effectiveGrowth
-      : null;
-
-  const effectiveGraham =
-    grahamNumber ?? data.fairValue ?? data.shariahMetrics?.fairValueValuation ?? null;
-
-  const effectiveFairValue =
-    effectiveGraham != null && pegFairValue != null
-      ? (effectiveGraham + pegFairValue) / 2
-      : pegFairValue ?? effectiveGraham;
-
-  const fairValueSourceLabel =
-    effectiveGraham != null && pegFairValue != null
-      ? 'متوسط جراهام + PEG'
-      : pegFairValue != null
-      ? 'وفق PEG'
-      : effectiveGraham != null
-      ? 'وفق جراهام'
-      : null;
-
-  const isShariahBoardFrozen = SHARIAH_BOARD_FROZEN_TICKERS.includes(ticker.toUpperCase());
-  const normalizedShariah = (data.shariahStatus || '').toLowerCase().replace(/[-_ ]/g, '');
-  const isCompliant = isShariahBoardFrozen || normalizedShariah === 'compliant';
-  const isExplicitNonCompliant = !isShariahBoardFrozen && (normalizedShariah === 'noncompliant' || normalizedShariah === 'haram');
-  const isActivityHaram =
-    !isShariahBoardFrozen &&
-    (data.activityCompliant === false ||
-      data.shariahMetrics?.coreActivityCompliant === false ||
-      data.shariahMetrics?.isCompliantActivity === false);
-  const activityTypeLabel =
-    data.activityClassification || data.shariahMetrics?.categoryAr || data.sectorNameAr || 'نشاط غير متوافق';
-
-  const undervalued =
-    effectiveFairValue != null && effectiveClosingPrice != null && effectiveFairValue > effectiveClosingPrice;
-  const reasonablePeg = effectivePeg != null && effectivePeg > 0 && effectivePeg <= 1.5;
-  const nearSupport =
-    sr?.support1 != null && effectiveClosingPrice != null && effectiveClosingPrice <= sr.support1 * 1.05;
-
-  const checklist = [
-    {
-      key: 'shariah' as const,
-      expandable: true,
-      label: 'التوافق الشرعي',
-      ok: isCompliant,
-      isBad: isExplicitNonCompliant || isActivityHaram,
-      detail: isShariahBoardFrozen
-        ? 'يوجد لجنة شرعية'
-        : isCompliant
-          ? 'متوافق شرعياً (اضغط للتفاصيل)'
-          : isExplicitNonCompliant || isActivityHaram
-            ? 'غير متوافق (اضغط للتفاصيل)'
-            : 'قيد المراجعة (اضغط للتفاصيل)',
-    },
-    {
-      key: 'fairValue' as const,
-      expandable: true,
-      label: 'القيمة العادلة مقابل السعر',
-      ok: undervalued,
-      isBad: false,
-      detail:
-        effectiveFairValue != null
-          ? `${effectiveFairValue.toFixed(2)} ج.م (${fairValueSourceLabel}) — ${undervalued ? 'أقل من العادلة' : 'أعلى من العادلة'}`
-          : 'اضغط لعرض التقييم',
-    },
-    {
-      key: 'peg' as const,
-      expandable: false,
-      label: 'مؤشر النمو PEG Ratio',
-      ok: reasonablePeg,
-      isBad: false,
-      detail: effectivePeg != null ? `PEG = ${effectivePeg.toFixed(2)}` : 'غير متوفر بعد',
-    },
-    {
-      key: 'support' as const,
-      expandable: false,
-      label: 'القرب من الدعم الفني',
-      ok: nearSupport,
-      isBad: false,
-      detail: sr?.support1 != null ? `أقرب دعم: ${sr.support1.toFixed(2)}` : 'غير محدد',
-    },
-    {
-      key: 'multiples' as const,
-      expandable: false,
-      label: 'اكتمال مضاعفات التقييم',
-      ok: effectivePe != null && data.pbRatio != null,
-      isBad: false,
-      detail: effectivePe != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
-    },
-  ];
-
-  const togglePanel = (key: 'shariah' | 'fairValue') => {
-    setExpandedPanel((prev) => (prev === key ? null : key));
-  };
-
-  const opinions = (data.shariahOpinions || []).filter((o) => o.sourceKeyName);
-  const metrics = data.shariahMetrics;
-  const haramRevenuePct = metrics?.spHaramEarningPercentage ?? metrics?.haramEarningsPercentage;
-  const debtRatioPct = metrics?.loansPercentage ?? metrics?.interestBearingDebtRatio;
-
   return (
     <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
       <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline mb-5 hover:text-[var(--accent)]">
@@ -324,180 +33,39 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         <span>العودة لبوابة الأسواق</span>
       </Link>
 
-      <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm mb-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3.5">
-            <StockLogo
-              ticker={ticker}
-              hasLogo={tvQuote?.hasLogo ?? true}
-              size={52}
-            />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="num-ltr text-[13px] font-extrabold text-[var(--accent)]">{ticker.toUpperCase()}</span>
-                {isOtcStock(ticker) && (
-                  <span
-                    title="خارج المقصورة (OTC) — التداول الإثنين والأربعاء فقط"
-                    className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--warn-soft)] text-[var(--warn)]"
-                  >
-                    خارج المقصورة (OTC)
-                  </span>
-                )}
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold m-0 mt-1">{data.nameAr || data.nameEn || ticker}</h1>
-            </div>
-          </div>
-          {effectiveClosingPrice != null && (() => {
-            const effectiveChangePct = resolveEffectiveStockChangePct(ticker, tvQuote?.changePct);
-            return (
-            <div className="text-end">
-              <span className="block text-[12px] text-[var(--ink-muted)]">
-                {tvQuote?.price != null
-                  ? 'آخر سعر (TradingView)'
-                  : data.closingPrice != null && data.closingPrice > 0
-                  ? 'آخر سعر إغلاق'
-                  : 'سعر الإغلاق (من البيانات التاريخية)'}
-              </span>
-              <div className="flex items-baseline justify-end gap-2">
-                <strong className="num-ltr text-3xl font-extrabold">{effectiveClosingPrice.toFixed(2)} EGP</strong>
-                {effectiveChangePct != null && (
-                  <span
-                    className={`num-ltr text-[14px] font-extrabold ${
-                      effectiveChangePct > 0
-                        ? 'text-[var(--good)]'
-                        : effectiveChangePct < 0
-                        ? 'text-[var(--bad)]'
-                        : 'text-[var(--ink-muted)]'
-                    }`}
-                  >
-                    {effectiveChangePct > 0 ? '+' : ''}
-                    {effectiveChangePct.toFixed(2)}%
-                  </span>
-                )}
-              </div>
-            </div>
-            );
-          })()}
-        </div>
+      <StockDetailHeader
+        ticker={ticker}
+        data={s.data}
+        tvQuote={s.tvQuote}
+        effectiveClosingPrice={s.effectiveClosingPrice}
+        effectiveFairValue={s.effectiveFairValue}
+        fairValueSourceLabel={s.fairValueSourceLabel}
+        effectivePe={s.effectivePe}
+        effectivePeg={s.effectivePeg}
+        effectiveGrowth={s.effectiveGrowth}
+      />
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <Box
-            label="القيمة العادلة"
-            val={effectiveFairValue != null ? effectiveFairValue.toFixed(2) : '—'}
-            sub={fairValueSourceLabel}
-          />
-          <Box label="P/E" val={effectivePe != null ? effectivePe.toFixed(2) : '—'} />
-          <Box label="P/B" val={data.pbRatio != null ? data.pbRatio.toFixed(2) : '—'} />
-          <Box label="PEG Ratio" val={effectivePeg != null ? effectivePeg.toFixed(2) : '—'} />
-          <Box label="نمو الأرباح" val={effectiveGrowth != null ? `${effectiveGrowth.toFixed(1)}%` : '—'} />
-        </div>
-      </div>
-
-      {/* Support & Resistance + Expandable 5-Point Pre-Buy Checklist */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-lg font-extrabold m-0">مستويات الدعم والمقاومة</h2>
-            {sr?.isCalculatedFallback && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                {sr.sourceLabel || 'لجلسة الغد (محسوبة يومياً)'}
-              </span>
-            )}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Box label="الدعم الأول (S1)" val={sr?.support1 != null ? sr.support1.toFixed(2) : '—'} />
-            <Box label="الدعم الثاني (S2)" val={sr?.support2 != null ? sr.support2.toFixed(2) : '—'} />
-            <Box label="المقاومة الأولى (R1)" val={sr?.resistance1 != null ? sr.resistance1.toFixed(2) : '—'} />
-            <Box label="المقاومة الثانية (R2)" val={sr?.resistance2 != null ? sr.resistance2.toFixed(2) : '—'} />
-          </div>
-          {sr?.pivot != null && (
-            <div className="mt-3 p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex justify-between items-center text-[13px]">
-              <span className="text-[var(--ink-muted)] font-bold">نقطة الارتكاز (Pivot)</span>
-              <strong className="num-ltr font-extrabold">{sr.pivot.toFixed(2)}</strong>
-            </div>
-          )}
-        </div>
-
-        <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6">
-          <h2 className="text-lg font-extrabold mb-4">قائمة الفحص قبل الشراء (Pre-Buy Checklist)</h2>
-          <div className="flex flex-col gap-2.5">
-            {checklist.map((item) => {
-              const isOpen =
-                (item.key === 'shariah' && expandedPanel === 'shariah') ||
-                (item.key === 'fairValue' && expandedPanel === 'fairValue');
-
-              return (
-                <div key={item.key} className="rounded-xl bg-[var(--bg)] border border-[var(--border)] overflow-hidden">
-                  {item.expandable ? (
-                    <button
-                      type="button"
-                      onClick={() => togglePanel(item.key as 'shariah' | 'fairValue')}
-                      className="w-full flex items-center justify-between gap-3 p-3 text-start cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        {item.ok ? (
-                          <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
-                        ) : (
-                          <XCircle className={`w-4 h-4 flex-shrink-0 ${item.isBad ? 'text-[var(--bad)]' : 'text-[var(--ink-muted)]'}`} />
-                        )}
-                        <strong className="text-[13.5px]">{item.label}</strong>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className={`text-[11.5px] hidden sm:inline ${item.isBad ? 'text-[var(--bad)] font-bold' : 'text-[var(--ink-muted)]'}`}>
-                          {item.detail}
-                        </span>
-                        <ChevronDown
-                          className={`w-4 h-4 text-[var(--ink-muted)] transition-transform ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </div>
-                    </button>
-                  ) : (
-                    <div className="flex items-center justify-between gap-3 p-3">
-                      <div className="flex items-center gap-2">
-                        {item.ok ? (
-                          <CheckCircle2 className="w-4 h-4 text-[var(--good)] flex-shrink-0" />
-                        ) : (
-                          <XCircle className="w-4 h-4 text-[var(--ink-muted)] flex-shrink-0" />
-                        )}
-                        <strong className="text-[13.5px]">{item.label}</strong>
-                      </div>
-                      <span className="text-[12px] text-[var(--ink-muted)]">{item.detail}</span>
-                    </div>
-                  )}
-
-                  {/* Expandable Graham & PEG Fair Value Panel */}
-                  {item.key === 'fairValue' && isOpen && (
-                    <StockFairValuePanel
-                      data={data}
-                      grahamNumber={grahamNumber}
-                      pegFairValue={pegFairValue}
-                      effectiveEps={effectiveEps}
-                      effectiveBvps={effectiveBvps}
-                      sws={sws}
-                      metrics={metrics}
-                    />
-                  )}
-
-                  {/* Expandable Shariah Details Panel (Opinions + Quantitative Ratios) */}
-                  {item.key === 'shariah' && isOpen && (
-                    <StockShariahPanel
-                      isShariahBoardFrozen={isShariahBoardFrozen}
-                      isActivityHaram={isActivityHaram}
-                      activityTypeLabel={activityTypeLabel}
-                      isExplicitNonCompliant={isExplicitNonCompliant}
-                      opinions={opinions}
-                      metrics={metrics}
-                      haramRevenuePct={haramRevenuePct}
-                      debtRatioPct={debtRatioPct}
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <StockSupportResistanceCard sr={s.sr} />
+        <StockPreBuyChecklist
+          data={s.data}
+          sr={s.sr}
+          sws={s.sws}
+          effectiveClosingPrice={s.effectiveClosingPrice}
+          effectiveFairValue={s.effectiveFairValue}
+          fairValueSourceLabel={s.fairValueSourceLabel}
+          effectivePe={s.effectivePe}
+          effectivePeg={s.effectivePeg}
+          grahamNumber={s.grahamNumber}
+          pegFairValue={s.pegFairValue}
+          effectiveEps={s.effectiveEps}
+          effectiveBvps={s.effectiveBvps}
+          isShariahBoardFrozen={s.isShariahBoardFrozen}
+          isCompliant={s.isCompliant}
+          isExplicitNonCompliant={s.isExplicitNonCompliant}
+          isActivityHaram={s.isActivityHaram}
+          activityTypeLabel={s.activityTypeLabel}
+        />
       </div>
     </div>
   );

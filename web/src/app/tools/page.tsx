@@ -12,6 +12,7 @@ import {
 import { PurificationTab } from '@/components/tools/PurificationTab';
 import { ShariahStandardsTab } from '@/components/tools/ShariahStandardsTab';
 import { FavoritesTab } from '@/components/tools/FavoritesTab';
+import { useFavoriteTickers } from '@/hooks/tools/useFavoriteTickers';
 
 const PortfolioOptimizer = dynamic(
   () => import('@/components/tools/PortfolioOptimizer').then((m) => m.PortfolioOptimizer),
@@ -26,36 +27,29 @@ const PortfolioOptimizer = dynamic(
 );
 
 type ToolsTab = 'purification' | 'optimizer' | 'shariah' | 'favorites';
-const FAV_KEY = 'meezan_fav_symbols';
 
 export default function ToolsPage() {
   const [tab, setTab] = useState<ToolsTab>('purification');
   const [hoveredTab, setHoveredTab] = useState<ToolsTab | null>(null);
-  const [favs, setFavs] = useState<string[]>([]);
+  const { favs, removeFav } = useFavoriteTickers();
 
   useEffect(() => {
-    try {
-      const paramTab = new URLSearchParams(window.location.search).get('tab');
-      if (
-        paramTab === 'purification' ||
-        paramTab === 'optimizer' ||
-        paramTab === 'shariah' ||
-        paramTab === 'favorites'
-      ) {
-        setTab(paramTab);
+    void Promise.resolve().then(() => {
+      try {
+        const paramTab = new URLSearchParams(window.location.search).get('tab');
+        if (
+          paramTab === 'purification' ||
+          paramTab === 'optimizer' ||
+          paramTab === 'shariah' ||
+          paramTab === 'favorites'
+        ) {
+          setTab(paramTab);
+        }
+      } catch {
+        // ignore
       }
-      const raw = localStorage.getItem(FAV_KEY);
-      if (raw) setFavs(JSON.parse(raw));
-    } catch {
-      // ignore
-    }
+    });
   }, []);
-
-  const removeFav = (ticker: string) => {
-    const next = favs.filter((f) => f !== ticker);
-    setFavs(next);
-    localStorage.setItem(FAV_KEY, JSON.stringify(next));
-  };
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
