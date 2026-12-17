@@ -50,7 +50,35 @@
 
 ---
 
-## 3. Remaining Items, Intentionally Unsplit Files & Known Baseline Failures
+## 3. Line Counts (Before vs. After)
+
+| File | Before (`a7293f9`) | After (`HEAD`) | Notes |
+| :--- | :---: | :---: | :--- |
+| `web/src/lib/finance-engine.ts` | 609 | 6 | Barrel re-exporting 6 modules in `web/src/lib/finance/` |
+| `web/src/lib/fund-description.ts` | 814 | 6 | Barrel re-exporting 5 modules in `web/src/lib/fund-description/` |
+| `web/src/lib/fund-display.ts` | 610 | 8 | Barrel re-exporting 4 modules in `web/src/lib/fund-display/` |
+| `web/src/components/AnimatedIcons.tsx` | 691 | 3 | Barrel re-exporting 3 modules in `web/src/components/icons/` |
+| `web/src/components/learn/TechnicalVisuals.tsx` | 581 | 4 | Barrel re-exporting 4 modules in `web/src/components/learn/visuals/` |
+| `web/src/app/tools/page.tsx` | 482 | 112 | Extracted `PurificationTab`, `ShariahStandardsTab`, `FavoritesTab` |
+| `web/src/app/markets/stocks/[ticker]/page.tsx` | 765 | 504 | Extracted `stock-pivot.ts`, `StockFairValuePanel`, `StockShariahPanel`, `StockMetricBox` |
+| `web/src/app/markets/funds/[slug]/page.tsx` | 733 | 492 | Extracted `FundPolicySection`, `FundSimilarSection`, `FundMetricBox` |
+| `web/src/app/markets/page.tsx` | 1774 | 1646 | Extracted `MarketsActiveFilterChips`, `MarketsInfiniteStatus` |
+| `web/src/app/admin/page.tsx` | 1116 | 1000 | Extracted `AdminStocksTab`, `AdminFundsTab` |
+| `backend/.../ExcelParserService.cs` | 495 | 289 | Extracted `ExcelHeaderDetector`, `ExcelCellParser` |
+| `backend/.../FairValueCalculator.cs` | 478 | 358 | Extracted 5 DTOs + `SectorPeerMedianCalculator` |
+| `backend/.../ShariahVerdictService.cs` | 446 | 394 | Extracted 5 nested DTO/constant types |
+| `backend/.../RefreshShariahDataCommand.cs` | 443 | 14 | Split Command, Result, and Handler into separate files |
+| `backend/.../ImportFaisalOsoulOpinionsCommand.cs` | 376 | 37 | Split Command and Handler into separate files |
+| `backend/.../SeedShariahMapCommand.cs` | 159 | 13 | Split Command, Result, and Handler into separate files |
+| `backend/.../RecomputeVerdictsCommand.cs` | 112 | 11 | Split Command, Result, and Handler into separate files |
+| `backend/.../BackfillFundPriceHistoryCommandHandler.cs` | 79 | 32 | Extracted `FetchFundMissingPricesCommandHandler` |
+| `backend/.../MongoDbContext.cs` | 143 | 73 | Extracted 6 NoSQL document classes into `NoSql/Documents/` |
+| `backend/.../FundSyncService.cs` | 613 | 617 | Non-partial `IFundCatalogSyncService` (`CheckNewFundsAsync` moved in; lease & backfill moved out) |
+| `backend/.../FundSyncService.Prices.cs` | 816 | 0 *(deleted)* | Replaced by `FundPriceSyncService.cs` (`771` lines) & `FundSyncRunHistoryService.cs` (`32` lines) |
+
+---
+
+## 4. Remaining Items, Intentionally Unsplit Files & Known Baseline Failures
 
 1. **Zero `BROKEN:` commits:** Every split builds cleanly (`dotnet build` exit `0`, `tsc --noEmit` exit `0`, `next build` exit `0`).
 2. **Pre-existing Backend Test Failures (Unchanged Policy — No Tests Edited/Skipped):**
