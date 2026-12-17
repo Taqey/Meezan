@@ -15,6 +15,8 @@ public class SectorDailyService : ISectorDailyService
     private readonly ILogger<SectorDailyService> _logger;
     private readonly IIndexStaticCache? _indexStaticCache;
     private readonly SectorDailySettingsStore _settings;
+    private readonly SectorDailyQueryStore _queries;
+    private readonly SectorDailyQuoteLoader _quoteLoader;
 
     public const string UsdEgpRateKey = SectorDailySettingsStore.UsdEgpRateKey;
     public const string WeightingMethodKey = SectorDailySettingsStore.WeightingMethodKey;
@@ -28,6 +30,8 @@ public class SectorDailyService : ISectorDailyService
         _logger = logger;
         _indexStaticCache = indexStaticCache;
         _settings = new SectorDailySettingsStore(db);
+        _queries = new SectorDailyQueryStore(db);
+        _quoteLoader = new SectorDailyQuoteLoader(db);
     }
 
     public Task<decimal> GetUsdEgpRateAsync(CancellationToken ct = default) => _settings.GetUsdEgpRateAsync(ct);
@@ -42,141 +46,15 @@ public class SectorDailyService : ISectorDailyService
         _logger.LogInformation("RecalculateSectorsAsync invoked. Reason: {Reason}, AffectedSectors: {Sectors}",
             reason, affectedSectorIds != null ? string.Join(",", affectedSectorIds) : "ALL");
 
-        // 1. Resolve trading date (latest from snapshots or current date)
-        var latestSnapshotDate = await _db.StockDailySnapshots
-            .OrderByDescending(s => s.TradingDate)
-            .Select(s => (DateOnly?)s.TradingDate)
-            .FirstOrDefaultAsync(ct);
+        var tradingDate = await _quoteLoader.ResolveLatestTradingDateOrCairoTodayAsync(ct);
+        await _quoteLoader.SyncMarketValuesAndSnapshotsAsync(tradingDate, affectedSectorIds, ct);
 
-        DateOnly tradingDate;
-        if (latestSnapshotDate.HasValue)
-        {
-            tradingDate = latestSnapshotDate.Value;
-        }
-        else
-        {
-            var nowCairo = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow,
-                TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time"));
-            tradingDate = DateOnly.FromDateTime(nowCairo);
-        }
-
-        // 2. Synchronize MarketValue for active stocks whose MarketValue may be outdated vs ClosingPrice * SharesOutstanding
-        var activeStocksQuery = _db.Stocks
-            .Include(s => s.MarketData)
-            .Where(s => s.IsActive && s.DataStatus == StockDataStatus.Active);
-
-        if (affectedSectorIds != null && affectedSectorIds.Count > 0)
-        {
-            activeStocksQuery = activeStocksQuery.Where(s => s.SectorId != null && affectedSectorIds.Contains(s.SectorId.Value));
-        }
-
-        var activeStocks = await activeStocksQuery.ToListAsync(ct);
-        bool mdChanged = false;
-
-        foreach (var st in activeStocks)
-        {
-            if (st.MarketData != null && st.MarketData.SharesOutstanding.HasValue && st.MarketData.SharesOutstanding.Value > 0)
-            {
-                // If closing price is missing on MarketData, check latest snapshot for price
-                var price = st.MarketData.ClosingPrice;
-                if (!price.HasValue)
-                {
-                    price = _db.StockDailySnapshots
-                        .Where(snap => snap.StockId == st.Id && snap.Price.HasValue && snap.Price.Value > 0)
-                        .OrderByDescending(snap => snap.TradingDate)
-                        .Select(snap => snap.Price)
-                        .FirstOrDefault();
-
-                    if (price.HasValue)
-                    {
-                        st.MarketData.ClosingPrice = price;
-                        mdChanged = true;
-                    }
-                }
-
-                if (price.HasValue && price.Value > 0)
-                {
-                    var expectedMv = price.Value * st.MarketData.SharesOutstanding.Value;
-                    if (st.MarketData.MarketValue != expectedMv)
-                    {
-                        st.MarketData.MarketValue = expectedMv;
-                        mdChanged = true;
-                    }
-                }
-            }
-        }
-
-        if (mdChanged)
-        {
-            await _db.SaveChangesAsync(ct);
-        }
-
-        // 3. Synchronize today's StockDailySnapshots in bulk:
-        // Query active stock IDs across the system once
-        var allActiveStockInfo = await _db.Stocks
-            .AsNoTracking()
-            .Where(s => s.IsActive && s.DataStatus == StockDataStatus.Active)
-            .Select(s => new
-            {
-                s.Id,
-                s.SectorId,
-                Shares = s.MarketData != null ? s.MarketData.SharesOutstanding : null,
-                Price = s.MarketData != null ? s.MarketData.ClosingPrice : null,
-                ChangePct = s.SupportResistance != null ? s.SupportResistance.ChangePct : null
-            })
-            .ToDictionaryAsync(s => s.Id, ct);
-
-        var existingTodaySnaps = await _db.StockDailySnapshots
-            .Where(s => s.TradingDate == tradingDate)
-            .ToListAsync(ct);
-
-        bool snapsChanged = false;
-        foreach (var snap in existingTodaySnaps)
-        {
-            if (allActiveStockInfo.TryGetValue(snap.StockId, out var activeInfo))
-            {
-                if (activeInfo.Shares != null && snap.SharesUsed != activeInfo.Shares)
-                {
-                    snap.SharesUsed = activeInfo.Shares;
-                    snapsChanged = true;
-                }
-                if (snap.SectorId != activeInfo.SectorId)
-                {
-                    snap.SectorId = activeInfo.SectorId;
-                    snapsChanged = true;
-                }
-                if (activeInfo.Price != null && snap.Price != activeInfo.Price)
-                {
-                    snap.Price = activeInfo.Price;
-                    snapsChanged = true;
-                }
-                if (activeInfo.ChangePct != null && snap.ChangePct != activeInfo.ChangePct)
-                {
-                    snap.ChangePct = activeInfo.ChangePct;
-                    snapsChanged = true;
-                }
-            }
-            else
-            {
-                // Stock is no longer active: remove snapshot for this trading date
-                _db.StockDailySnapshots.Remove(snap);
-                snapsChanged = true;
-            }
-        }
-
-        if (snapsChanged)
-        {
-            await _db.SaveChangesAsync(ct);
-        }
-
-        // 4. Run calculation for the affected sectors (or all if null)
         var results = await CalculateAsync(
             targetTradingDate: tradingDate,
             specificSectorIds: affectedSectorIds,
             triggeredBy: reason,
             ct: ct);
 
-        // 5. Invalidate caches (IndexStaticCache covers SECTORAL-INDICES and all index constituents)
         if (_indexStaticCache != null)
         {
             try
@@ -202,90 +80,12 @@ public class SectorDailyService : ISectorDailyService
         _logger.LogInformation("SectorDailyService.CalculateAsync triggered by '{TriggeredBy}' for date: {Date}",
             triggeredBy, targetTradingDate?.ToString("yyyy-MM-dd") ?? "latest");
 
-        // 1. Resolve trading date if not passed
-        DateOnly tradingDate;
-        if (targetTradingDate.HasValue)
-        {
-            tradingDate = targetTradingDate.Value;
-        }
-        else
-        {
-            var dateFromSnapshots = await _db.StockDailySnapshots
-                .OrderByDescending(s => s.TradingDate)
-                .Select(s => (DateOnly?)s.TradingDate)
-                .FirstOrDefaultAsync(ct);
-
-            if (dateFromSnapshots.HasValue)
-            {
-                tradingDate = dateFromSnapshots.Value;
-            }
-            else
-            {
-                tradingDate = Meezan.Infrastructure.BackgroundJobs.Hosted.CairoTimeHelper.TodayCairoDate();
-            }
-        }
-
-        // 2. Load settings
+        var tradingDate = targetTradingDate ?? await _quoteLoader.ResolveLatestTradingDateOrCairoTodayAsync(ct);
         var usdEgpRate = await GetUsdEgpRateAsync(ct);
         var weightingMethod = await GetWeightingMethodAsync(ct);
 
-        // 3. Check if we have snapshots for this trading date
-        var snapshotsForDate = await _db.StockDailySnapshots
-            .AsNoTracking()
-            .Where(s => s.TradingDate == tradingDate)
-            .ToListAsync(ct);
+        var snapshotsForDate = await _quoteLoader.EnsureSnapshotsForDateAsync(tradingDate, ct);
 
-        // If no snapshots exist for trading date, take current stocks state and persist snapshots!
-        if (snapshotsForDate.Count == 0)
-        {
-            var liveStocks = await _db.Stocks
-                .AsNoTracking()
-                .Include(s => s.MarketData)
-                .Include(s => s.SupportResistance)
-                .Where(s => s.IsActive && s.DataStatus == StockDataStatus.Active)
-                .ToListAsync(ct);
-
-            var newSnapshots = new List<StockDailySnapshot>();
-            foreach (var stock in liveStocks)
-            {
-                var md = stock.MarketData;
-                var sr = stock.SupportResistance;
-                var price = md?.ClosingPrice;
-                var chgPct = sr?.ChangePct;
-                decimal? prevClose = null;
-                if (price.HasValue && chgPct.HasValue)
-                {
-                    var denom = 1m + (chgPct.Value / 100m);
-                    if (denom != 0m)
-                    {
-                        prevClose = Math.Round(price.Value / denom, 4);
-                    }
-                }
-
-                newSnapshots.Add(new StockDailySnapshot
-                {
-                    StockId = stock.Id,
-                    Ticker = stock.Ticker,
-                    TradingDate = tradingDate,
-                    Price = price,
-                    PrevClose = prevClose,
-                    ChangePct = chgPct,
-                    SharesUsed = md?.SharesOutstanding,
-                    Currency = md?.Currency,
-                    SectorId = stock.SectorId,
-                    RecordedAt = DateTime.UtcNow
-                });
-            }
-
-            if (newSnapshots.Count > 0)
-            {
-                _db.StockDailySnapshots.AddRange(newSnapshots);
-                await _db.SaveChangesAsync(ct);
-                snapshotsForDate = newSnapshots;
-            }
-        }
-
-        // 4. Load current active sectors & active stocks membership (membership is read dynamically)
         var sectorsQuery = _db.Sectors.AsNoTracking();
         if (specificSectorIds != null && specificSectorIds.Count > 0)
         {
@@ -298,34 +98,17 @@ public class SectorDailyService : ISectorDailyService
             .Include(s => s.MarketData)
             .Include(s => s.SupportResistance)
             .Include(s => s.IndexConstituents)
+                .ThenInclude(c => c.Index)
             .Where(s => s.IsActive && s.DataStatus == StockDataStatus.Active)
             .ToListAsync(ct);
 
         var snapshotMap = snapshotsForDate.ToDictionary(s => s.StockId);
-
-        // 5. Look up previous trading day snapshots to check shares outstanding changes without corporate action
-        var prevTradingDate = await _db.StockDailySnapshots
-            .AsNoTracking()
-            .Where(s => s.TradingDate < tradingDate)
-            .OrderByDescending(s => s.TradingDate)
-            .Select(s => (DateOnly?)s.TradingDate)
-            .FirstOrDefaultAsync(ct);
-
-        Dictionary<int, StockDailySnapshot>? prevSnapshotsMap = null;
-        if (prevTradingDate.HasValue)
-        {
-            var prevList = await _db.StockDailySnapshots
-                .AsNoTracking()
-                .Where(s => s.TradingDate == prevTradingDate.Value)
-                .ToListAsync(ct);
-            prevSnapshotsMap = prevList.ToDictionary(s => s.StockId);
-        }
+        var prevSnapshotsMap = await _quoteLoader.LoadPreviousTradingSnapshotsAsync(tradingDate, ct);
 
         var results = new List<SectorDaily>();
 
         foreach (var sector in sectors)
         {
-            // Read CURRENT membership for this sector
             var sectorStocks = currentStocks.Where(s => s.SectorId == sector.Id).ToList();
             int stocksTotal = sectorStocks.Count;
 
@@ -342,18 +125,15 @@ public class SectorDailyService : ISectorDailyService
                 var shares = stock.MarketData?.SharesOutstanding ?? snap?.SharesUsed;
                 var curr = stock.MarketData?.Currency ?? snap?.Currency;
 
-                // Check USD conversion
                 var isUsd = (curr != null && curr.Contains("دولار", StringComparison.OrdinalIgnoreCase)) ||
                             (stock.MarketData?.Currency != null && stock.MarketData.Currency.Contains("دولار", StringComparison.OrdinalIgnoreCase));
                 var currencyFactor = isUsd ? usdEgpRate : 1.0m;
 
-                // Add to sector total market cap (in EGP)
                 if (price.HasValue && price.Value > 0 && shares.HasValue && shares.Value > 0)
                 {
                     totalSectorMarketCap += price.Value * shares.Value * currencyFactor;
                 }
 
-                // Check corporate action check: shares changed vs previous day without price adjustment
                 if (prevSnapshotsMap != null && prevSnapshotsMap.TryGetValue(stock.Id, out var prevSnap))
                 {
                     if (shares.HasValue && prevSnap.SharesUsed.HasValue &&
@@ -367,37 +147,28 @@ public class SectorDailyService : ISectorDailyService
                     }
                 }
 
-                // Exclude: No price, or no shares, or shares <= 0
                 if (!price.HasValue || price.Value <= 0 || !shares.HasValue || shares.Value <= 0)
                 {
                     continue;
                 }
 
                 decimal r_i;
-                decimal prevClose_i;
-
                 if (chgPct.HasValue)
                 {
                     r_i = chgPct.Value / 100m;
-                    var denom = 1.0m + r_i;
-                    prevClose_i = denom != 0m ? Math.Round(price.Value / denom, 4) : price.Value;
                 }
                 else if (snap?.PrevClose.HasValue == true && snap.PrevClose.Value > 0)
                 {
-                    prevClose_i = snap.PrevClose.Value;
-                    r_i = (price.Value / prevClose_i) - 1.0m;
+                    r_i = (price.Value / snap.PrevClose.Value) - 1.0m;
                 }
                 else
                 {
-                    // Suspended stock (no trade today): r = 0, keep its weight
                     r_i = 0m;
-                    prevClose_i = price.Value;
                 }
 
                 decimal rawWeight;
                 if (weightingMethod.Equals("displayedWeight", StringComparison.OrdinalIgnoreCase))
                 {
-                    // Stored index constituent or sector weight
                     var constituent = stock.IndexConstituents.FirstOrDefault(c =>
                         c.Index != null && (c.Index.Code == "Sectoral-Indices" || c.Index.Code == "SECTORAL-INDICES"));
                     rawWeight = constituent?.Weight ?? 0m;
@@ -405,7 +176,6 @@ public class SectorDailyService : ISectorDailyService
                 }
                 else
                 {
-                    // Thndr-style: Current Market Cap = current price * shares * currencyFactor
                     rawWeight = price.Value * shares.Value * currencyFactor;
                 }
 
@@ -430,7 +200,6 @@ public class SectorDailyService : ISectorDailyService
                 weightingMethod));
         }
 
-        // 6. Upsert into database
         foreach (var row in results)
         {
             var existing = await _db.SectorDailies
@@ -479,7 +248,7 @@ public class SectorDailyService : ISectorDailyService
 
         if (distinctDates.Count == 0)
         {
-            distinctDates = new List<DateOnly> { toDate };
+            distinctDates = [toDate];
         }
 
         int count = 0;
@@ -492,38 +261,7 @@ public class SectorDailyService : ISectorDailyService
         return count;
     }
 
-    public async Task<List<SectorDaily>> GetLatestPerSectorAsync(CancellationToken ct = default)
-    {
-        // One query to get latest row for each sector
-        var latestDate = await _db.SectorDailies
-            .MaxAsync(s => (DateOnly?)s.TradingDate, ct);
-
-        if (!latestDate.HasValue) return new List<SectorDaily>();
-
-        return await _db.SectorDailies
-            .AsNoTracking()
-            .Include(s => s.Sector)
-            .Where(s => s.TradingDate == latestDate.Value)
-            .ToListAsync(ct);
-    }
-
-    public async Task<SectorDaily?> GetLatestForSectorAsync(int sectorId, CancellationToken ct = default)
-    {
-        return await _db.SectorDailies
-            .AsNoTracking()
-            .Include(s => s.Sector)
-            .Where(s => s.SectorId == sectorId)
-            .OrderByDescending(s => s.TradingDate)
-            .FirstOrDefaultAsync(ct);
-    }
-
-    public async Task<List<SectorDaily>> GetHistoryForSectorAsync(int sectorId, int maxDays = 30, CancellationToken ct = default)
-    {
-        return await _db.SectorDailies
-            .AsNoTracking()
-            .Where(s => s.SectorId == sectorId)
-            .OrderByDescending(s => s.TradingDate)
-            .Take(maxDays)
-            .ToListAsync(ct);
-    }
+    public Task<List<SectorDaily>> GetLatestPerSectorAsync(CancellationToken ct = default) => _queries.GetLatestPerSectorAsync(ct);
+    public Task<SectorDaily?> GetLatestForSectorAsync(int sectorId, CancellationToken ct = default) => _queries.GetLatestForSectorAsync(sectorId, ct);
+    public Task<List<SectorDaily>> GetHistoryForSectorAsync(int sectorId, int maxDays = 30, CancellationToken ct = default) => _queries.GetHistoryForSectorAsync(sectorId, maxDays, ct);
 }
