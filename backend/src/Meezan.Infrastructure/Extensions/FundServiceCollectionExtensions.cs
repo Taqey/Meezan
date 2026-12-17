@@ -63,6 +63,12 @@ public static class FundServiceCollectionExtensions
         services.AddHostedService<FundSyncBackgroundService>();
         services.AddSingleton<IFundSyncProgressTracker, FundSyncProgressTracker>();
         services.AddSingleton<ISingleFundRunGuard, SingleFundRunGuard>();
+        services.AddScoped<FundCatalogUpsertHelper>();
+        services.AddScoped<FundPriceHistorySyncer>();
+        services.AddScoped<FundAnalysisSyncer>();
+        services.AddScoped<NewFundsDiscoveryService>();
+        services.AddScoped<FundMissingPriceFetcher>();
+        services.AddScoped<FundPriceBackfillRunner>();
         services.AddScoped<IFundCatalogSyncService, FundSyncService>();
         services.AddScoped<IFundPriceSyncService, FundPriceSyncService>();
         services.AddScoped<IFundSyncRunHistory, FundSyncRunHistoryService>();
