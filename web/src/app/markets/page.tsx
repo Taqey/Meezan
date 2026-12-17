@@ -8,8 +8,8 @@ import { MarketsActiveFilterChips } from '@/components/markets/MarketsActiveFilt
 import { MarketsInfiniteStatus } from '@/components/markets/MarketsInfiniteStatus';
 import { FundComparatorBar } from '@/components/markets/tabs/FundComparatorBar';
 import { MarketsTabHeader } from '@/components/markets/tabs/MarketsTabHeader';
-import { MarketsFundsTabSection } from '@/components/markets/tabs/MarketsFundsTabSection';
-import { MarketsStocksTabSection } from '@/components/markets/tabs/MarketsStocksTabSection';
+import { MarketsFundsTable } from '@/components/markets/MarketsFundsTable';
+import { MarketsStocksTable } from '@/components/markets/MarketsStocksTable';
 import { MarketsIndicesTabSection } from '@/components/markets/tabs/MarketsIndicesTabSection';
 import { MarketsSectorsTabSection } from '@/components/markets/tabs/MarketsSectorsTabSection';
 import { useMarketsFavorites } from '@/hooks/markets/useMarketsFavorites';
@@ -402,15 +402,12 @@ export default function MarketsPage() {
 
         <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm overflow-hidden">
           {tab === 'funds' && (
-            <MarketsFundsTabSection
-              displayedFunds={fundsTab.displayedFunds}
+            <MarketsFundsTable
+              funds={fundsTab.displayedFunds}
               loading={loading}
               isPending={isPending}
-              fundShariahMode={fundsTab.fundShariahMode}
-              selectedCategories={fundsTab.selectedCategories}
-              selectedEntity={fundsTab.selectedEntity}
+              motionKey={`funds-${loading || isPending ? 'sk' : 'data'}-${fundsTab.fundShariahMode}-${fundsTab.selectedCategories.join(',')}-${fundsTab.selectedEntity ? `${fundsTab.selectedEntity.kind}:${fundsTab.selectedEntity.id}` : ''}-${fundsTab.fundSort.field}:${fundsTab.fundSort.dir}-${search.trim()}`}
               fundSort={fundsTab.fundSort}
-              search={search}
               onSortChange={(field, defaultDir) => {
                 fundsTab.setFundSort((p) => ({
                   field,
@@ -425,15 +422,23 @@ export default function MarketsPage() {
           )}
 
           {tab === 'stocks' && (
-            <MarketsStocksTabSection
-              displayedStocks={stocksTab.displayedStocks}
-              loading={loading}
-              isPending={isPending}
-              loadingIndexCode={indicesTab.loadingIndexCode}
-              shariahOnly={shariahOnly}
-              stockFilters={stocksTab.stockFilters}
+            <MarketsStocksTable
+              stocks={stocksTab.displayedStocks}
+              isBusy={
+                loading ||
+                isPending ||
+                (Boolean(stocksTab.stockFilters.indexCode) &&
+                  indicesTab.loadingIndexCode === stocksTab.stockFilters.indexCode)
+              }
+              motionKey={`stocks-${
+                loading ||
+                isPending ||
+                (Boolean(stocksTab.stockFilters.indexCode) &&
+                  indicesTab.loadingIndexCode === stocksTab.stockFilters.indexCode)
+                  ? 'sk'
+                  : 'data'
+              }-${shariahOnly}-${stocksTab.stockSort.field ?? 'def'}:${stocksTab.stockSort.dir}-${JSON.stringify(stocksTab.stockFilters)}-${search.trim()}`}
               stockSort={stocksTab.stockSort}
-              search={search}
               onSortChange={(field, defaultDir) => {
                 stocksTab.setStockSort((p) => ({
                   field,

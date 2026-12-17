@@ -1,9 +1,13 @@
 'use client';
 
-import type { ConstituentLite, IndexRow } from '@/components/markets/types';
-import { MarketsIndicesView } from '@/components/markets/MarketsIndicesSectorsView';
-import type { SortDir } from '@/lib/stock-valuation';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { ChevronLeft } from 'lucide-react';
+import { MarketTreemap } from '@/components/MarketTreemap';
 import type { TreemapItem } from '@/lib/treemap';
+import type { SortDir } from '@/lib/stock-valuation';
+import type { ConstituentLite, IndexRow } from '../types';
+import { IndicesTableSkeletonRows, SortableTh } from '../MarketsTableParts';
 
 interface MarketsIndicesTabSectionProps {
   view: 'treemap' | 'table';
@@ -12,11 +16,11 @@ interface MarketsIndicesTabSectionProps {
   search: string;
   selectedTreemapIndex: IndexRow | null;
   onSelectTreemapIndex: (idx: IndexRow | null) => void;
-  indexTreemapItems: TreemapItem<IndexRow>[];
+  indexTreemapItems: Array<TreemapItem<IndexRow> & { meta?: IndexRow }>;
   indexDrilldownItems: TreemapItem<ConstituentLite>[];
   loadingIndexCode: string | null;
-  onEnsureIndexData: (code: string) => void;
   onOpenIndexInStocks: (code: string) => void;
+  onEnsureIndexData: (code: string) => void;
   sortedIndices: IndexRow[];
   indexSort: { field: 'name' | 'code' | 'value' | 'changePct' | 'count'; dir: SortDir };
   onIndexSortChange: (
@@ -25,6 +29,142 @@ interface MarketsIndicesTabSectionProps {
   ) => void;
 }
 
-export function MarketsIndicesTabSection(props: MarketsIndicesTabSectionProps) {
-  return <MarketsIndicesView {...props} />;
+export function MarketsIndicesTabSection({
+  view,
+  loading,
+  isPending,
+  search,
+  selectedTreemapIndex,
+  onSelectTreemapIndex,
+  indexTreemapItems,
+  indexDrilldownItems,
+  loadingIndexCode,
+  onOpenIndexInStocks,
+  onEnsureIndexData,
+  sortedIndices,
+  indexSort,
+  onIndexSortChange,
+}: MarketsIndicesTabSectionProps) {
+  if (view === 'treemap') {
+    if (selectedTreemapIndex) {
+      return (
+        <MarketTreemap
+          loading={loadingIndexCode === selectedTreemapIndex.code}
+          items={indexDrilldownItems}
+          layoutKey={`idx-drill-${selectedTreemapIndex.code}-${indexDrilldownItems.length}-${search.trim()}`}
+          breadcrumbs={[
+            { label: 'كل المؤشرات', onClick: () => onSelectTreemapIndex(null) },
+            { label: selectedTreemapIndex.nameAr || selectedTreemapIndex.code },
+          ]}
+          title={`خريطة أسهم ${selectedTreemapIndex.nameAr || selectedTreemapIndex.code}`}
+          subtitle="حجم كل مربع يمثل وزن السهم في المؤشر، واللون يمثل نسبة التغير اليومي"
+          emptyMessage="لا توجد أسهم مطابقة داخل هذا المؤشر."
+          headerAction={
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenIndexInStocks(selectedTreemapIndex.code)}
+                className="px-3 py-1.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 text-[12px] font-bold cursor-pointer hover:opacity-90"
+              >
+                عرض في جدول الأسهم
+              </button>
+              <Link
+                href={`/markets/indices/${encodeURIComponent(selectedTreemapIndex.code)}`}
+                className="px-3 py-1.5 rounded-xl bg-[var(--bg)] text-[var(--ink)] border border-[var(--border)] text-[12px] font-bold no-underline hover:border-[var(--accent)]"
+              >
+                صفحة المؤشر
+              </Link>
+            </div>
+          }
+        />
+      );
+    }
+
+    return (
+      <MarketTreemap
+        loading={loading}
+        items={indexTreemapItems}
+        layoutKey={`indices-map-${indexTreemapItems.length}-${search.trim()}`}
+        title="الخريطة الحرارية لمؤشرات البورصة المصرية"
+        subtitle="اضغط على أي مؤشر لعرض الخريطة الحرارية للأسهم المكونة له"
+        onSelectItem={(item) => {
+          const meta = (item as TreemapItem & { meta?: IndexRow }).meta;
+          if (!meta) return;
+          onEnsureIndexData(meta.code);
+          onSelectTreemapIndex(meta);
+        }}
+      />
+    );
+  }
+
+  return (
+    <table className="w-full table-fixed lg:table-auto border-collapse text-[12px] sm:text-[13.5px]">
+      <thead>
+        <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] sm:text-[12px] text-[var(--ink-muted)]">
+          <SortableTh label="المؤشر" active={indexSort.field === 'name'} dir={indexSort.dir} onClick={() => onIndexSortChange('name', 'asc')} />
+          <SortableTh
+            label="الرمز"
+            active={indexSort.field === 'code'}
+            dir={indexSort.dir}
+            className="w-[74px] sm:w-auto"
+            onClick={() => onIndexSortChange('code', 'asc')}
+          />
+          <SortableTh
+            label="القيمة"
+            active={indexSort.field === 'value'}
+            dir={indexSort.dir}
+            className="hidden lg:table-cell"
+            onClick={() => onIndexSortChange('value', 'desc')}
+          />
+          <SortableTh
+            label="التغير %"
+            active={indexSort.field === 'changePct'}
+            dir={indexSort.dir}
+            className="w-[68px] sm:w-auto"
+            onClick={() => onIndexSortChange('changePct', 'desc')}
+          />
+          <SortableTh
+            label="عدد الأسهم"
+            active={indexSort.field === 'count'}
+            dir={indexSort.dir}
+            className="hidden lg:table-cell"
+            onClick={() => onIndexSortChange('count', 'desc')}
+          />
+          <th className="w-[38px] sm:w-auto py-2.5 px-1 sm:py-3 sm:px-4"></th>
+        </tr>
+      </thead>
+      <motion.tbody
+        key={`indices-${loading || isPending ? 'sk' : 'data'}-${indexSort.field ?? 'def'}:${indexSort.dir}-${search.trim()}`}
+        initial={{ opacity: 0, y: 14, scale: 0.995 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {(loading || isPending) && <IndicesTableSkeletonRows rows={6} />}
+        {!loading &&
+          !isPending &&
+          sortedIndices.map((i) => (
+            <tr key={i.code} className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-subtle)]">
+              <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-start font-bold truncate">{i.nameAr}</td>
+              <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-extrabold text-[var(--accent)] truncate">
+                <span className="num-ltr">{i.code}</span>
+              </td>
+              <td className="py-3 px-4 text-start hidden lg:table-cell">
+                <span className="num-ltr">{i.lastValue != null ? i.lastValue.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—'}</span>
+              </td>
+              <td className={`py-2.5 px-1.5 sm:py-3 sm:px-4 text-start font-bold whitespace-nowrap ${(i.changePct ?? 0) >= 0 ? 'text-[var(--good)]' : 'text-[var(--bad)]'}`}>
+                <span className="num-ltr">{i.changePct != null ? `${i.changePct >= 0 ? '+' : ''}${i.changePct.toFixed(2)}%` : '—'}</span>
+              </td>
+              <td className="py-3 px-4 text-start hidden lg:table-cell">
+                <span className="num-ltr">{i.constituentsCount ?? i.constituentCount ?? i.stockCount ?? '—'}</span>
+              </td>
+              <td className="py-2.5 px-1 sm:py-3 sm:px-4 text-end">
+                <Link href={`/markets/indices/${encodeURIComponent(i.code)}`} className="inline-grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[var(--ink-muted)]">
+                  <ChevronLeft className="w-4 h-4" />
+                </Link>
+              </td>
+            </tr>
+          ))}
+      </motion.tbody>
+    </table>
+  );
 }
