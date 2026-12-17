@@ -1,73 +1,25 @@
 'use client';
 
-import React, { useCallback, useDeferredValue, useEffect, useMemo, useState, useTransition } from 'react';
-import Link from 'next/link';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
-import {
-  ArrowUp,
-  LayoutGrid,
-  Table2,
-  X,
-} from 'lucide-react';
-import type { TreemapItem } from '@/lib/treemap';
-import {
-  AnimatedBarChartIcon,
-  AnimatedLayersIcon,
-  AnimatedPieChartIcon,
-  AnimatedTrendingUpIcon,
-} from '@/components/AnimatedIcons';
-import {
-  type ConstituentLite,
-  formatMarketCap,
-  type FundRow,
-  type IndexRow,
-  type MarketSnapshotItem,
-  type MarketsNavSnapshot,
-  type MarketTab,
-  type SectorRow,
-  type StockRow,
-} from '@/components/markets/types';
-import { MarketsFundsTable } from '@/components/markets/MarketsFundsTable';
-import { MarketsStocksTable } from '@/components/markets/MarketsStocksTable';
-import { MarketsIndicesView, MarketsSectorsView } from '@/components/markets/MarketsIndicesSectorsView';
+import { ArrowUp } from 'lucide-react';
+import type { MarketTab } from '@/components/markets/types';
 import { MarketsActiveFilterChips } from '@/components/markets/MarketsActiveFilterChips';
 import { MarketsInfiniteStatus } from '@/components/markets/MarketsInfiniteStatus';
-import { SearchInput, SortMenu, StockFilterPopover } from '@/components/MarketControls';
-import { isOtcStock, resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
-import { apiFetch, fetchStaticJson } from '@/lib/api';
-import { getUnmatchedStartaFunds, inferStartaFundMeta, matchStartaFund, type StartaFundSnapshot } from '@/lib/fund-description';
-import {
-  buildFundCategoryTree,
-  classifyFundCategoryPath,
-  getBankFilterOptions,
-  getManagerFilterOptions,
-  isDroppedStartaDuplicate,
-  matchesEntityFilter,
-  resolveFundBankLabel,
-  resolveFundLogo,
-  resolveFundShortName,
-  resolveFundYtdReturn,
-  type FundCategoryNodeId,
-  type FundEntitySelection,
-} from '@/lib/fund-display';
-import { FundFilterPopover, FundSortMenu, type ShariahMode } from '@/components/FundEntityPicker';
-import { appendUniqueByKey, computeFundsInfiniteState, sliceLocalPages } from '@/lib/infinite-scroll';
+import { FundComparatorBar } from '@/components/markets/tabs/FundComparatorBar';
+import { MarketsTabHeader } from '@/components/markets/tabs/MarketsTabHeader';
+import { MarketsFundsTabSection } from '@/components/markets/tabs/MarketsFundsTabSection';
+import { MarketsStocksTabSection } from '@/components/markets/tabs/MarketsStocksTabSection';
+import { MarketsIndicesTabSection } from '@/components/markets/tabs/MarketsIndicesTabSection';
+import { MarketsSectorsTabSection } from '@/components/markets/tabs/MarketsSectorsTabSection';
 import { useMarketsFavorites } from '@/hooks/markets/useMarketsFavorites';
-import {
-  computeStockValuation,
-  countActiveStockFilters,
-  EMPTY_STOCK_FILTERS,
-  filterStocks,
-  hasActiveStockFilters,
-  sortStocks,
-  type SortDir,
-  type StockFilterState,
-  type StockSortField,
-  type SwsStockMetrics,
-} from '@/lib/stock-valuation';
-
-const MARKETS_NAV_STATE_KEY = 'meezan_markets_nav_state_v1';
-const MARKETS_NAV_TTL_MS = 30 * 60 * 1000;
+import { useMarketsLiveQuotes } from '@/hooks/markets/useMarketsLiveQuotes';
+import { useMarketsNavState } from '@/hooks/markets/useMarketsNavState';
+import { useMarketsFundsTab } from '@/hooks/markets/useMarketsFundsTab';
+import { useMarketsIndicesTab } from '@/hooks/markets/useMarketsIndicesTab';
+import { useMarketsSectorsTab } from '@/hooks/markets/useMarketsSectorsTab';
+import { useMarketsStocksTab } from '@/hooks/markets/useMarketsStocksTab';
+import { EMPTY_STOCK_FILTERS } from '@/lib/stock-valuation';
 
 export default function MarketsPage() {
   const [isPending, startTransition] = useTransition();
@@ -83,229 +35,126 @@ export default function MarketsPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState(false);
   const [retryToken, setRetryToken] = useState(0);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const sentinelRef = React.useRef<HTMLDivElement | null>(null);
-  const [stateHydrated, setStateHydrated] = useState(false);
-  const pendingRestoreScrollYRef = React.useRef<number | null>(null);
-  const initialRestorePagesRef = React.useRef<number>(1);
-  const skipFirstFilterResetRef = React.useRef<boolean>(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
-  const [funds, setFunds] = useState<FundRow[]>([]);
-  const [allFunds, setAllFunds] = useState<FundRow[]>([]);
-  const [stocks, setStocks] = useState<StockRow[]>([]);
-  const [allStocks, setAllStocks] = useState<StockRow[]>([]);
-  const [indices, setIndices] = useState<IndexRow[]>([]);
-  const [sectors, setSectors] = useState<SectorRow[]>([]);
-  const [compareIds, setCompareIds] = useState<FundRow[]>([]);
   const { favs, toggleFav } = useMarketsFavorites();
-  const [swsMap, setSwsMap] = useState<Record<string, SwsStockMetrics>>({});
-  const [startaFunds, setStartaFunds] = useState<StartaFundSnapshot[]>([]);
-  const [startaOnly, setStartaOnly] = useState<StartaFundSnapshot[]>([]);
-  const [fundApiTotal, setFundApiTotal] = useState(0);
-  const fundApiTotalRef = React.useRef(0);
-  const [stockFilters, setStockFilters] = useState<StockFilterState>(EMPTY_STOCK_FILTERS);
-  const [dailyChangeMap, setDailyChangeMap] = useState<Record<string, number>>({});
-  const [tvLiveMap, setTvLiveMap] = useState<
-    Record<
-      string,
-      {
-        price?: number | null;
-        changePct?: number | null;
-        marketCap?: number | null;
-        pe?: number | null;
-        pb?: number | null;
-        hasLogo?: boolean;
-      }
-    >
-  >({});
-  const [tvIndicesMap, setTvIndicesMap] = useState<
-    Record<string, { value?: number | null; changePct?: number | null }>
-  >({});
-  const [sndukLiveMap, setSndukLiveMap] = useState<
-    Record<string, { currentPrice?: number | null; dailyChange?: number | null; return1Y?: number | null }>
-  >({});
+  const liveQuotes = useMarketsLiveQuotes();
 
-  const [fundSort, setFundSort] = useState<{ field: 'name' | 'price' | 'return1Y' | 'dailyChange'; dir: SortDir }>({
-    field: 'return1Y',
-    dir: 'desc',
+  const fundsTab = useMarketsFundsTab({
+    search,
+    deferredSearch,
+    shariahOnly,
+    sortBy,
+    page,
+    startaFunds: liveQuotes.startaFunds,
+    startaOnly: liveQuotes.startaOnly,
+    sndukLiveMap: liveQuotes.sndukLiveMap,
+    setTotalCount,
   });
-  const [fundShariahMode, setFundShariahMode] = useState<ShariahMode>('all');
-  const [selectedCategories, setSelectedCategories] = useState<FundCategoryNodeId[]>([]);
-  const [selectedEntity, setSelectedEntity] = useState<FundEntitySelection>(null);
-  const [stockSort, setStockSort] = useState<{ field: StockSortField; dir: SortDir }>({
-    field: 'changePct',
-    dir: 'desc',
+
+  const indicesTab = useMarketsIndicesTab({
+    search,
+    tvIndicesMap: liveQuotes.tvIndicesMap,
+    setTotalCount,
   });
-  const [indexSort, setIndexSort] = useState<{
-    field: 'name' | 'code' | 'value' | 'changePct' | 'count';
-    dir: SortDir;
-  }>({ field: 'changePct', dir: 'desc' });
-  const [sectorSort, setSectorSort] = useState<{
-    field: 'name' | 'count' | 'compliance';
-    dir: SortDir;
-  }>({ field: 'count', dir: 'desc' });
-  const [indexConstituentsCache, setIndexConstituentsCache] = useState<
-    Record<string, ConstituentLite[]>
-  >({});
-  const [loadingIndexCode, setLoadingIndexCode] = useState<string | null>(null);
-  const [sectorsView, setSectorsView] = useState<'treemap' | 'table'>('treemap');
-  const [selectedTreemapSector, setSelectedTreemapSector] = useState<string | null>(null);
-  const [indicesView, setIndicesView] = useState<'treemap' | 'table'>('treemap');
-  const [selectedTreemapIndex, setSelectedTreemapIndex] = useState<IndexRow | null>(null);
 
-  const ensureAllStocksLoaded = useCallback(async () => {
-    if (allStocks.length > 0) return;
-    const pages = await Promise.all([
-      apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
-      apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
-      apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
-    ]);
-    setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
-  }, [allStocks.length]);
+  const sectorsTab = useMarketsSectorsTab({
+    search,
+    setTotalCount,
+  });
 
-  const ensureIndexConstituents = useCallback(
-    async (code: string) => {
-      if (!code || indexConstituentsCache[code]) return;
-      setLoadingIndexCode(code);
-      try {
-        const res = await apiFetch<{ items?: ConstituentLite[] }>(
-          `/api/indices/${encodeURIComponent(code)}/constituents?page=1&pageSize=100`
-        );
-        setIndexConstituentsCache((prev) => ({
-          ...prev,
-          [code]: Array.isArray(res?.items) ? res.items : [],
-        }));
-      } catch {
-        setIndexConstituentsCache((prev) => ({ ...prev, [code]: [] }));
-      } finally {
-        setLoadingIndexCode((cur) => (cur === code ? null : cur));
-      }
+  const stocksTab = useMarketsStocksTab({
+    search,
+    deferredSearch,
+    shariahOnly,
+    sortBy,
+    page,
+    totalCount,
+    setTotalCount,
+    swsMap: liveQuotes.swsMap,
+    tvLiveMap: liveQuotes.tvLiveMap,
+    sectorContribChangeMap: sectorsTab.sectorContribChangeMap,
+    dailyChangeMap: liveQuotes.dailyChangeMap,
+    indices: indicesTab.indices,
+    indexConstituentsCache: indicesTab.indexConstituentsCache,
+  });
+
+  const effectiveTotalCount =
+    tab === 'stocks' && stocksTab.customStockSortActive
+      ? stocksTab.filteredAllStocks.length
+      : tab === 'funds' && fundsTab.customFundSortActive
+      ? fundsTab.filteredAndSortedFunds.length
+      : tab === 'funds'
+      ? fundsTab.fundApiTotal + fundsTab.startaOnlyRows.length
+      : totalCount;
+
+  const hasMore =
+    tab === 'funds'
+      ? fundsTab.fundsInfinite.hasMore
+      : tab === 'stocks'
+      ? stocksTab.stocksInfinite.hasMore
+      : false;
+
+  const displayedCount =
+    tab === 'funds'
+      ? fundsTab.displayedFunds.length
+      : tab === 'stocks'
+      ? stocksTab.displayedStocks.length
+      : tab === 'indices'
+      ? indicesTab.sortedIndices.length
+      : sectorsTab.sortedSectors.length;
+
+  const navState = useMarketsNavState(
+    {
+      tab,
+      page,
+      search,
+      shariahOnly,
+      sortBy,
+      fundShariahMode: fundsTab.fundShariahMode,
+      selectedCategories: fundsTab.selectedCategories,
+      selectedEntity: fundsTab.selectedEntity,
+      stockFilters: stocksTab.stockFilters,
+      fundSort: fundsTab.fundSort,
+      stockSort: stocksTab.stockSort,
+      indexSort: indicesTab.indexSort,
+      sectorSort: sectorsTab.sectorSort,
+      sectorsView: sectorsTab.sectorsView,
+      indicesView: indicesTab.indicesView,
     },
-    [indexConstituentsCache]
+    displayedCount,
+    loading,
+    {
+      setTab,
+      setPage,
+      setSearch,
+      setShariahOnly,
+      setSortBy,
+      setFundShariahMode: fundsTab.setFundShariahMode,
+      setSelectedCategories: fundsTab.setSelectedCategories,
+      setSelectedEntity: fundsTab.setSelectedEntity,
+      setStockFilters: stocksTab.setStockFilters,
+      setFundSort: fundsTab.setFundSort,
+      setStockSort: stocksTab.setStockSort,
+      setIndexSort: indicesTab.setIndexSort,
+      setSectorSort: sectorsTab.setSectorSort,
+      setSectorsView: sectorsTab.setSectorsView,
+      setIndicesView: indicesTab.setIndicesView,
+    }
   );
 
-  const ensureIndicesList = useCallback(async () => {
-    if (indices.length > 0) return;
-    try {
-      const list = await apiFetch<IndexRow[]>('/api/indices');
-      if (Array.isArray(list)) {
-        setIndices(list.filter((i) => !i.code.toLowerCase().includes('sectoral')));
-      }
-    } catch {
-      // ignore
-    }
-  }, [indices.length]);
-
-  const filtersActive = hasActiveStockFilters(stockFilters);
-  const activeFilterCount = countActiveStockFilters(stockFilters);
-  const activeFundFilterCount =
-    (fundShariahMode !== 'all' ? 1 : 0) + selectedCategories.length + (selectedEntity ? 1 : 0);
-  // Always sort and filter funds client-side across the merged 206-fund dataset so "العام الحالي" and entity filters stay 100% consistent.
-  const customFundSortActive = true;
-  const customStockSortActive = true;
+  const filterKey = `${tab}|${search}|${shariahOnly}|${fundsTab.fundShariahMode}|${fundsTab.selectedCategories.join(',')}|${sortBy}|${fundsTab.selectedEntity ? `${fundsTab.selectedEntity.kind}:${fundsTab.selectedEntity.id}` : ''}|${stocksTab.stockFilters.sector}|${stocksTab.stockFilters.indexCode}|${fundsTab.customFundSortActive}|${stocksTab.customStockSortActive}`;
+  const prevFilterKeyRef = useRef(filterKey);
 
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem(MARKETS_NAV_STATE_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as Partial<MarketsNavSnapshot>;
-        if (saved && typeof saved.savedAt === 'number' && Date.now() - saved.savedAt < MARKETS_NAV_TTL_MS) {
-          if (saved.tab) setTab(saved.tab);
-          if (typeof saved.page === 'number' && saved.page >= 1) {
-            setPage(saved.page);
-            initialRestorePagesRef.current = saved.page;
-          }
-          if (typeof saved.search === 'string') setSearch(saved.search);
-          if (typeof saved.shariahOnly === 'boolean') setShariahOnly(saved.shariahOnly);
-          if (typeof saved.sortBy === 'string') setSortBy(saved.sortBy);
-          if (saved.fundShariahMode) setFundShariahMode(saved.fundShariahMode);
-          if (Array.isArray(saved.selectedCategories)) setSelectedCategories(saved.selectedCategories);
-          if (saved.selectedEntity !== undefined) setSelectedEntity(saved.selectedEntity);
-          if (saved.stockFilters) setStockFilters(saved.stockFilters);
-          if (saved.fundSort) setFundSort(saved.fundSort);
-          if (saved.stockSort) setStockSort(saved.stockSort);
-          if (saved.indexSort) setIndexSort(saved.indexSort);
-          if (saved.sectorSort) setSectorSort(saved.sectorSort);
-          if (saved.sectorsView) setSectorsView(saved.sectorsView);
-          if (saved.indicesView) setIndicesView(saved.indicesView);
-          if (typeof saved.scrollY === 'number' && saved.scrollY > 0) {
-            pendingRestoreScrollYRef.current = saved.scrollY;
-          }
-          skipFirstFilterResetRef.current = true;
-        }
-      }
-    } catch {
-      // ignore
-    } finally {
-      setStateHydrated(true);
-    }
-  }, []);
+    if (!navState.stateHydrated) return;
 
-  useEffect(() => {
-    fetchStaticJson<{ stocks?: Record<string, SwsStockMetrics> }>('/data/egx-growth-peg.json')
-      .then((d) => {
-        if (!d?.stocks) return;
-        const map: Record<string, SwsStockMetrics> = {};
-        for (const [k, v] of Object.entries(d.stocks)) {
-          map[k.toUpperCase()] = v;
-        }
-        setSwsMap(map);
-      })
-      .catch(() => {});
-    fetchStaticJson<{ funds?: StartaFundSnapshot[] }>('/data/starta-only-funds.json').then((d) => {
-      if (Array.isArray(d?.funds)) setStartaOnly(d.funds);
-    });
-    fetchStaticJson<{ funds?: StartaFundSnapshot[] }>('/data/starta-funds.json')
-      .then((d) => {
-        if (Array.isArray(d?.funds)) setStartaFunds(d.funds);
-      })
-      .catch(() => {});
-    fetchStaticJson<{ changes?: Record<string, number> }>('/data/stock-daily-changes.json')
-      .then((d) => {
-        if (d?.changes) setDailyChangeMap(d.changes);
-      })
-      .catch(() => {});
-    fetchStaticJson<{
-      stocks?: Record<
-        string,
-        {
-          price?: number | null;
-          changePct?: number | null;
-          marketCap?: number | null;
-          pe?: number | null;
-          pb?: number | null;
-          hasLogo?: boolean;
-        }
-      >;
-      indices?: Record<string, { value?: number | null; changePct?: number | null }>;
-    }>('/data/tv-live-quotes.json')
-      .then((d) => {
-        if (d?.stocks) setTvLiveMap(d.stocks);
-        if (d?.indices) setTvIndicesMap(d.indices);
-      })
-      .catch(() => {});
-    fetchStaticJson<{
-      funds?: Record<string, { currentPrice?: number | null; dailyChange?: number | null; return1Y?: number | null }>;
-    }>('/data/snduk-live-funds.json')
-      .then((d) => {
-        if (d?.funds) setSndukLiveMap(d.funds);
-      })
-      .catch(() => {});
-  }, []);
-
-  const filterKey = `${tab}|${search}|${shariahOnly}|${fundShariahMode}|${selectedCategories.join(',')}|${sortBy}|${selectedEntity ? `${selectedEntity.kind}:${selectedEntity.id}` : ''}|${stockFilters.sector}|${stockFilters.indexCode}|${customFundSortActive}|${customStockSortActive}`;
-  const prevFilterKeyRef = React.useRef(filterKey);
-
-  useEffect(() => {
-    if (!stateHydrated) return;
-
-    if (skipFirstFilterResetRef.current) {
-      skipFirstFilterResetRef.current = false;
+    if (navState.consumeSkipFirstFilterReset()) {
       prevFilterKeyRef.current = filterKey;
     } else if (prevFilterKeyRef.current !== filterKey) {
       prevFilterKeyRef.current = filterKey;
-      setFunds([]);
-      setStocks([]);
+      fundsTab.setFunds([]);
+      stocksTab.setStocks([]);
       setLoadMoreError(false);
       if (page !== 1) {
         setLoading(true);
@@ -316,174 +165,27 @@ export default function MarketsPage() {
 
     let active = true;
     const isRestoringMultiPage =
-      initialRestorePagesRef.current > 1 && page === initialRestorePagesRef.current;
+      navState.getInitialRestorePages() > 1 && page === navState.getInitialRestorePages();
     const isFirstPage = page === 1 || isRestoringMultiPage;
     (async () => {
-      if (isFirstPage) {
-        setLoading(true);
-      } else {
-        setLoadingMore(true);
-      }
+      if (isFirstPage) setLoading(true);
+      else setLoadingMore(true);
       setLoadMoreError(false);
       try {
         if (tab === 'funds') {
-          if (customFundSortActive) {
-            if (allFunds.length === 0) {
-              const pages = await Promise.all([
-                apiFetch<{ items: FundRow[] }>('/api/funds?page=1&pageSize=100').catch(() => ({ items: [] })),
-                apiFetch<{ items: FundRow[] }>('/api/funds?page=2&pageSize=100').catch(() => ({ items: [] })),
-              ]);
-              if (active) {
-                setAllFunds([...(pages[0].items || []), ...(pages[1].items || [])]);
-              }
-            }
-          } else if (isRestoringMultiPage && funds.length === 0) {
-            const pageNums = Array.from({ length: page }, (_, idx) => idx + 1);
-            const results = await Promise.all(
-              pageNums.map((p) => {
-                const qs = new URLSearchParams({
-                  page: String(p),
-                  pageSize: '20',
-                  sortBy,
-                  sortDir: 'desc',
-                });
-                if (search.trim()) qs.set('search', search.trim());
-                if (shariahOnly) qs.set('isIslamic', 'true');
-                return apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`).catch(() => ({
-                  items: [],
-                  totalCount: 0,
-                }));
-              })
-            );
-            if (active) {
-              let merged: FundRow[] = [];
-              let maxTotal = 0;
-              for (const r of results) {
-                merged = appendUniqueByKey(merged, r.items || [], (f) => f.slug || f.id);
-                if (r.totalCount > maxTotal) maxTotal = r.totalCount;
-              }
-              setFunds(merged);
-              fundApiTotalRef.current = maxTotal;
-              setFundApiTotal(maxTotal);
-              setTotalCount(maxTotal);
-            }
-          } else if (page > 1 && page > Math.ceil(fundApiTotalRef.current / 20)) {
-            // Beyond the backend pages: the remaining pages are Starta-only funds (already local).
-          } else {
-            const qs = new URLSearchParams({
-              page: String(page),
-              pageSize: '20',
-              sortBy,
-              sortDir: 'desc',
-            });
-            if (search.trim()) qs.set('search', search.trim());
-            if (shariahOnly) qs.set('isIslamic', 'true');
-            const res = await apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`);
-            if (active) {
-              const incoming = res.items || [];
-              setFunds((prev) =>
-                isFirstPage ? incoming : appendUniqueByKey(prev, incoming, (f) => f.slug || f.id)
-              );
-              fundApiTotalRef.current = res.totalCount || 0;
-              setFundApiTotal(res.totalCount || 0);
-              setTotalCount(res.totalCount || 0);
-            }
-          }
+          await fundsTab.fetchFundsPage(page, isRestoringMultiPage, isFirstPage, () => active);
         } else if (tab === 'stocks') {
-          if (customStockSortActive) {
-            if (allStocks.length === 0) {
-              const pages = await Promise.all([
-                apiFetch<{ items: StockRow[] }>('/api/stocks?page=1&pageSize=100').catch(() => ({ items: [] })),
-                apiFetch<{ items: StockRow[] }>('/api/stocks?page=2&pageSize=100').catch(() => ({ items: [] })),
-                apiFetch<{ items: StockRow[] }>('/api/stocks?page=3&pageSize=100').catch(() => ({ items: [] })),
-              ]);
-              if (active) {
-                setAllStocks([...(pages[0].items || []), ...(pages[1].items || []), ...(pages[2].items || [])]);
-              }
-            }
-          } else if (isRestoringMultiPage && stocks.length === 0) {
-            const pageNums = Array.from({ length: page }, (_, idx) => idx + 1);
-            const results = await Promise.all(
-              pageNums.map((p) => {
-                const qs = new URLSearchParams({ page: String(p), pageSize: '20' });
-                if (search.trim()) qs.set('search', search.trim());
-                if (shariahOnly) qs.set('shariahStatus', 'Compliant');
-                if (sortBy) qs.set('sortBy', sortBy);
-                return apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`).catch(() => ({
-                  items: [],
-                  totalCount: 0,
-                }));
-              })
-            );
-            if (active) {
-              let merged: StockRow[] = [];
-              let maxTotal = 0;
-              for (const r of results) {
-                merged = appendUniqueByKey(merged, r.items || [], (s) => s.ticker);
-                if (r.totalCount > maxTotal) maxTotal = r.totalCount;
-              }
-              setStocks(merged);
-              setTotalCount(maxTotal);
-            }
-          } else {
-            const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
-            if (search.trim()) qs.set('search', search.trim());
-            if (shariahOnly) qs.set('shariahStatus', 'Compliant');
-            if (sortBy) qs.set('sortBy', sortBy);
-            const res = await apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`);
-            if (active) {
-              const incoming = res.items || [];
-              setStocks((prev) =>
-                isFirstPage ? incoming : appendUniqueByKey(prev, incoming, (s) => s.ticker)
-              );
-              setTotalCount(res.totalCount || 0);
-            }
-          }
+          await stocksTab.fetchStocksPage(page, isRestoringMultiPage, isFirstPage, () => active);
         } else if (tab === 'indices') {
-          const [list, snapshots] = await Promise.all([
-            apiFetch<IndexRow[]>('/api/indices'),
-            apiFetch<MarketSnapshotItem[]>('/api/market-snapshots').catch(() => [] as MarketSnapshotItem[]),
-          ]);
-          if (active) {
-            const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
-            const snapMap = new Map(
-              (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
-            );
-            const enriched = (Array.isArray(list) ? list : [])
-              .filter((idx) => {
-                const code = idx.code.replace(/\s+/g, '').toUpperCase();
-                return !code.includes('SECTORAL') && code !== 'EGX30TR';
-              })
-              .map((idx) => {
-              const snap = snapMap.get(norm(idx.code));
-              const tv = tvIndicesMap[idx.code.replace(/\s+/g, '').toUpperCase()];
-              return {
-                ...idx,
-                lastValue: snap?.value ?? idx.lastValue ?? tv?.value ?? null,
-                changePct: snap?.changePct ?? idx.changePct ?? tv?.changePct ?? null,
-              };
-            });
-            const q = search.trim().toLowerCase();
-            const filtered = q
-              ? enriched.filter((i) => i.code.toLowerCase().includes(q) || (i.nameAr || '').toLowerCase().includes(q))
-              : enriched;
-            setIndices(filtered);
-            setTotalCount(filtered.length);
-          }
+          await indicesTab.fetchIndicesTab(() => active);
         } else {
-          const list = await apiFetch<SectorRow[]>('/api/sectors');
-          if (active) {
-            const q = search.trim().toLowerCase();
-            const filtered = q ? list.filter((s) => (s.nameAr || '').toLowerCase().includes(q)) : list;
-            setSectors(filtered);
-            setTotalCount(filtered.length);
-          }
+          await sectorsTab.fetchSectorsTab(() => active);
         }
       } catch {
         if (active && !isFirstPage) setLoadMoreError(true);
       } finally {
         if (active) {
-          if (isRestoringMultiPage) initialRestorePagesRef.current = 1;
+          if (isRestoringMultiPage) navState.resetInitialRestorePages();
           setLoading(false);
           setLoadingMore(false);
         }
@@ -492,513 +194,30 @@ export default function MarketsPage() {
     return () => {
       active = false;
     };
-  }, [stateHydrated, tab, search, shariahOnly, sortBy, page, filterKey, customFundSortActive, customStockSortActive, allFunds.length, allStocks.length, retryToken]);
-
-  const mergedFunds = useMemo(() => {
-    const base =
-      startaFunds.length === 0
-        ? allFunds
-        : [
-            ...allFunds,
-            ...getUnmatchedStartaFunds(allFunds, startaFunds)
-              .filter((s) => !isDroppedStartaDuplicate(s.slug))
-              .map((s, i): FundRow => {
-                const meta = inferStartaFundMeta(s);
-                return {
-                  id: -(i + 1),
-                  slug: s.slug,
-                  nameAr: s.nameAr,
-                  displayName: s.nameAr,
-                  nameEn: s.nameEn,
-                  assetManagerNameAr: s.managerAr,
-                  typeNameAr: meta.typeNameAr,
-                  logoUrl: s.logoUrl,
-                  currentPrice: s.latestNav,
-                  return1Y: s.return1Y,
-                  isIslamic: meta.isIslamic,
-                };
-              }),
-          ];
-    if (Object.keys(sndukLiveMap).length === 0) return base;
-    return base.map((f) => {
-      const live = sndukLiveMap[f.slug];
-      if (!live) return f;
-      return {
-        ...f,
-        currentPrice: live.currentPrice ?? f.currentPrice,
-        dailyChange: live.dailyChange ?? f.dailyChange,
-        return1Y: live.return1Y ?? f.return1Y,
-      };
-    });
-  }, [allFunds, startaFunds, sndukLiveMap]);
-
-  interface EnrichedFundRow {
-    fund: FundRow;
-    matched: StartaFundSnapshot | null;
-    effPrice: number | null;
-    effReturn: number | null;
-    shortName: string;
-    effLogo: string | null;
-    categoryPath: FundCategoryNodeId[];
-    searchHay: string;
-  }
-
-  const enrichedFunds = useMemo<EnrichedFundRow[]>(() => {
-    return mergedFunds.map((fund) => {
-      const matched = matchStartaFund(fund, startaFunds);
-      const effPrice =
-        matched?.latestNav != null && matched.latestNav > 0
-          ? matched.latestNav
-          : fund.currentPrice != null && fund.currentPrice > 0
-          ? fund.currentPrice
-          : null;
-      const effReturn = resolveFundYtdReturn(fund, matched);
-      const shortName = resolveFundShortName(fund);
-      const effLogo = resolveFundLogo(fund);
-      const bankLabel = resolveFundBankLabel(fund.slug) || '';
-      const categoryPath = classifyFundCategoryPath(fund);
-      const searchHay = `${shortName} ${fund.displayName || ''} ${fund.nameAr || ''} ${fund.nameEn || ''} ${fund.assetManagerName || ''} ${fund.assetManagerNameAr || ''} ${bankLabel}`.toLowerCase();
-      return { fund, matched, effPrice, effReturn, shortName, effLogo, categoryPath, searchHay };
-    });
-  }, [mergedFunds, startaFunds]);
-
-  const enrichedBySlug = useMemo(() => {
-    const map = new Map<string, EnrichedFundRow>();
-    for (const item of enrichedFunds) {
-      map.set(item.fund.slug, item);
-    }
-    return map;
-  }, [enrichedFunds]);
-
-  const fundCategoryTree = useMemo(() => buildFundCategoryTree(mergedFunds), [mergedFunds]);
-
-  const filteredAndSortedFunds = useMemo(() => {
-    if (!customFundSortActive) return [];
-    const q = deferredSearch.trim().toLowerCase();
-    const filtered = enrichedFunds.filter((item) => {
-      const f = item.fund;
-      if (fundShariahMode === 'islamic' && !f.isIslamic) return false;
-      if (fundShariahMode === 'conventional' && f.isIslamic) return false;
-      if (
-        selectedCategories.length > 0 &&
-        !item.categoryPath.some((id) => selectedCategories.includes(id))
-      ) {
-        return false;
-      }
-      if (selectedEntity && !matchesEntityFilter(f, selectedEntity)) return false;
-      if (q && !item.searchHay.includes(q)) return false;
-      return true;
-    });
-    const mult = fundSort.dir === 'asc' ? 1 : -1;
-    return [...filtered]
-      .sort((a, b) => {
-        if (fundSort.field === 'name') {
-          return a.shortName.localeCompare(b.shortName, 'ar') * mult;
-        }
-        const va =
-          fundSort.field === 'price'
-            ? a.effPrice
-            : fundSort.field === 'dailyChange'
-            ? a.fund.dailyChange ?? null
-            : a.effReturn;
-        const vb =
-          fundSort.field === 'price'
-            ? b.effPrice
-            : fundSort.field === 'dailyChange'
-            ? b.fund.dailyChange ?? null
-            : b.effReturn;
-        if (va == null && vb == null) return 0;
-        if (va == null) return 1;
-        if (vb == null) return -1;
-        return (va - vb) * mult;
-      })
-      .map((item) => item.fund);
-  }, [customFundSortActive, enrichedFunds, search, fundShariahMode, selectedCategories, selectedEntity, fundSort]);
-
-  // Starta-only funds (not in the backend), filtered locally and appended after the backend pages.
-  const startaOnlyRows = useMemo(() => {
-    if (customFundSortActive || startaOnly.length === 0) return [] as FundRow[];
-    const q = search.trim().toLowerCase();
-    return startaOnly
-      .filter((s) => !isDroppedStartaDuplicate(s.slug))
-      .map((s, i): FundRow => {
-        const meta = inferStartaFundMeta(s);
-        return {
-          id: -(i + 1),
-          slug: s.slug,
-          nameAr: s.nameAr,
-          displayName: s.nameAr,
-          nameEn: s.nameEn,
-          assetManagerNameAr: s.managerAr,
-          typeNameAr: meta.typeNameAr,
-          logoUrl: s.logoUrl,
-          currentPrice: s.latestNav,
-          return1Y: s.return1Y,
-          isIslamic: meta.isIslamic,
-        };
-      })
-      .filter((f) => {
-        if (shariahOnly && !f.isIslamic) return false;
-        if (q) {
-          const shortName = resolveFundShortName(f);
-          const hay = `${shortName} ${f.nameAr || ''} ${f.nameEn || ''} ${f.assetManagerNameAr || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => (b.return1Y ?? -Infinity) - (a.return1Y ?? -Infinity));
-  }, [customFundSortActive, startaOnly, search, shariahOnly]);
-
-  const fundsInfinite = useMemo(() => {
-    if (!customFundSortActive) {
-      return computeFundsInfiniteState({
-        apiItems: funds,
-        apiTotal: fundApiTotal,
-        startaOnlyItems: startaOnlyRows,
-        page,
-        pageSize: 20,
-      });
-    }
-    const sliced = sliceLocalPages(filteredAndSortedFunds, page, 20);
-    return { ...sliced, totalCount: filteredAndSortedFunds.length };
-  }, [customFundSortActive, funds, fundApiTotal, startaOnlyRows, filteredAndSortedFunds, page]);
-
-  const displayedFunds = fundsInfinite.displayed;
-
-  const ensureSectorsList = useCallback(async () => {
-    if (sectors.length > 0) return;
-    try {
-      const list = await apiFetch<SectorRow[]>('/api/sectors');
-      if (Array.isArray(list)) setSectors(list);
-    } catch {
-      // ignore
-    }
-  }, [sectors.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    navState.stateHydrated,
+    tab,
+    search,
+    shariahOnly,
+    sortBy,
+    page,
+    filterKey,
+    fundsTab.allFunds.length,
+    stocksTab.allStocks.length,
+    retryToken,
+  ]);
 
   useEffect(() => {
     if (tab === 'stocks') {
-      void ensureAllStocksLoaded();
-      void ensureIndicesList();
-      void ensureSectorsList();
+      void stocksTab.ensureAllStocksLoaded();
+      void indicesTab.ensureIndicesList();
+      void sectorsTab.ensureSectorsList();
     } else if (tab === 'sectors') {
-      void ensureAllStocksLoaded();
+      void stocksTab.ensureAllStocksLoaded();
     }
-  }, [tab, ensureAllStocksLoaded, ensureIndicesList, ensureSectorsList]);
-
-  const sectorContribChangeMap = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const sec of sectors) {
-      if (!sec.topContributorsJson) continue;
-      try {
-        const parsed = JSON.parse(sec.topContributorsJson) as Array<{ Stock?: string; Change?: number }>;
-        if (!Array.isArray(parsed)) continue;
-        for (const item of parsed) {
-          if (item.Stock && typeof item.Change === 'number' && Number.isFinite(item.Change)) {
-            map[item.Stock.toUpperCase()] = item.Change;
-          }
-        }
-      } catch {
-        // ignore malformed json
-      }
-    }
-    return map;
-  }, [sectors]);
-
-  const resolveStockChangePct = useCallback(
-    (s: { ticker: string; changePct?: number | null }): number | null => {
-      const key = s.ticker.toUpperCase();
-      const tv = tvLiveMap[key];
-      let raw: number | null = null;
-      if (s.changePct != null && Number.isFinite(s.changePct)) raw = s.changePct;
-      else if (tv?.changePct != null && Number.isFinite(tv.changePct)) raw = tv.changePct;
-      else if (sectorContribChangeMap[key] != null) raw = sectorContribChangeMap[key];
-      else if (dailyChangeMap[key] != null) raw = dailyChangeMap[key];
-      return resolveEffectiveStockChangePct(s.ticker, raw);
-    },
-    [tvLiveMap, sectorContribChangeMap, dailyChangeMap]
-  );
-
-  const enrichedAllStocks = useMemo(
-    () =>
-      allStocks.map((s) => {
-        const tv = tvLiveMap[s.ticker.toUpperCase()];
-        return {
-          ...s,
-          closingPrice: s.closingPrice ?? tv?.price,
-          changePct: resolveStockChangePct(s),
-          marketCap: s.marketCap ?? tv?.marketCap,
-          peRatio: s.peRatio ?? tv?.pe,
-          pbRatio: s.pbRatio ?? tv?.pb,
-        };
-      }),
-    [allStocks, tvLiveMap, resolveStockChangePct]
-  );
-
-  const activeIndexTickers = useMemo(() => {
-    const code = stockFilters.indexCode.trim();
-    if (!code) return null;
-    const list = indexConstituentsCache[code];
-    if (!list) return null;
-    return new Set(list.map((c) => c.ticker.toUpperCase()));
-  }, [stockFilters.indexCode, indexConstituentsCache]);
-
-  const filteredAllStocks = useMemo(() => {
-    if (!customStockSortActive) return [];
-    const filtered = filterStocks(
-      enrichedAllStocks,
-      swsMap,
-      stockFilters,
-      deferredSearch,
-      shariahOnly,
-      activeIndexTickers
-    );
-    return sortStocks(filtered, swsMap, stockSort.field, stockSort.dir);
-  }, [customStockSortActive, enrichedAllStocks, swsMap, stockFilters, deferredSearch, shariahOnly, activeIndexTickers, stockSort]);
-
-  const stocksInfinite = useMemo(() => {
-    if (!customStockSortActive) {
-      return { displayed: stocks, hasMore: stocks.length < totalCount };
-    }
-    return sliceLocalPages(filteredAllStocks, page, 20);
-  }, [customStockSortActive, stocks, totalCount, filteredAllStocks, page]);
-
-  const displayedStocks = stocksInfinite.displayed;
-
-  const sortedIndices = useMemo(() => {
-    if (!indexSort.field) return indices;
-    const mult = indexSort.dir === 'asc' ? 1 : -1;
-    const f = indexSort.field;
-    return [...indices].sort((a, b) => {
-      if (f === 'name') return (a.nameAr || '').localeCompare(b.nameAr || '', 'ar') * mult;
-      if (f === 'code') return a.code.localeCompare(b.code) * mult;
-      const va =
-        f === 'value'
-          ? a.lastValue ?? null
-          : f === 'changePct'
-          ? a.changePct ?? null
-          : a.constituentsCount ?? a.constituentCount ?? a.stockCount ?? null;
-      const vb =
-        f === 'value'
-          ? b.lastValue ?? null
-          : f === 'changePct'
-          ? b.changePct ?? null
-          : b.constituentsCount ?? b.constituentCount ?? b.stockCount ?? null;
-      if (va == null && vb == null) return 0;
-      if (va == null) return 1;
-      if (vb == null) return -1;
-      return (va - vb) * mult;
-    });
-  }, [indices, indexSort]);
-
-  const sortedSectors = useMemo(() => {
-    const mult = sectorSort.dir === 'asc' ? 1 : -1;
-    const f = sectorSort.field;
-    return [...sectors].sort((a, b) => {
-      if (f === 'name') return (a.nameAr || '').localeCompare(b.nameAr || '', 'ar') * mult;
-      const va =
-        f === 'count'
-          ? a.stocksCount ?? a.stockCount ?? null
-          : a.complianceRatePct ?? a.shariahCompliancePct ?? null;
-      const vb =
-        f === 'count'
-          ? b.stocksCount ?? b.stockCount ?? null
-          : b.complianceRatePct ?? b.shariahCompliancePct ?? null;
-      if (va == null && vb == null) return 0;
-      if (va == null) return 1;
-      if (vb == null) return -1;
-      return (va - vb) * mult;
-    });
-  }, [sectors, sectorSort]);
-
-  const effectiveTotalCount =
-    tab === 'stocks' && customStockSortActive
-      ? filteredAllStocks.length
-      : tab === 'funds' && customFundSortActive
-      ? filteredAndSortedFunds.length
-      : tab === 'funds'
-      ? fundApiTotal + startaOnlyRows.length
-      : totalCount;
-
-  const stockByTickerMap = useMemo(() => {
-    const map = new Map<string, StockRow>();
-    const src = enrichedAllStocks.length > 0 ? enrichedAllStocks : stocks;
-    for (const s of src) map.set(s.ticker.toUpperCase(), s);
-    return map;
-  }, [enrichedAllStocks, stocks]);
-
-  const sectorTreemapItems = useMemo<TreemapItem<SectorRow>[]>(() => {
-    const agg = new Map<string, { sum: number; count: number }>();
-    for (const s of enrichedAllStocks) {
-      if (s.changePct == null || !Number.isFinite(s.changePct)) continue;
-      const key = s.sectorNameAr || 'عام';
-      const cur = agg.get(key) ?? { sum: 0, count: 0 };
-      cur.sum += s.changePct;
-      cur.count += 1;
-      agg.set(key, cur);
-    }
-    return sortedSectors.map((sec) => {
-      const count = sec.stocksCount ?? sec.stockCount ?? 0;
-      const compliance = sec.complianceRatePct ?? sec.shariahCompliancePct;
-      const stat = agg.get(sec.nameAr);
-      const avgChange =
-        sec.averageChangePct ?? (stat && stat.count > 0 ? stat.sum / stat.count : null);
-      const capLabel = formatMarketCap(sec.marketCapTotal);
-      return {
-        id: `sec-${sec.id}`,
-        label: sec.nameAr,
-        value:
-          sec.marketCapTotal != null && sec.marketCapTotal > 0
-            ? sec.marketCapTotal
-            : Math.max(1, count),
-        changePct: avgChange,
-        badge: `${capLabel ? `${capLabel} • ` : ''}${count} سهم${compliance != null ? ` • ${compliance}% شرعي` : ''}`,
-        meta: sec,
-      };
-    });
-  }, [sortedSectors, enrichedAllStocks]);
-
-  const sectorDrilldownItems = useMemo<TreemapItem<StockRow>[]>(() => {
-    if (!selectedTreemapSector) return [];
-    const q = search.trim().toLowerCase();
-    return enrichedAllStocks
-      .filter((s) => (s.sectorNameAr || 'عام') === selectedTreemapSector)
-      .filter((s) => {
-        if (!q) return true;
-        return `${s.ticker} ${s.nameAr || ''} ${s.nameEn || ''}`.toLowerCase().includes(q);
-      })
-      .sort((a, b) => (b.changePct ?? -999) - (a.changePct ?? -999))
-      .map((s) => {
-        const price = s.closingPrice ?? s.closePrice ?? s.lastPrice ?? null;
-        const capVal =
-          s.marketCap != null && s.marketCap > 0
-            ? s.marketCap
-            : s.weight != null && s.weight > 0
-            ? s.weight
-            : 1;
-        const capLabel = formatMarketCap(s.marketCap);
-        return {
-          id: `sec-stk-${s.ticker}`,
-          label: s.nameAr || s.nameEn || s.ticker,
-          sublabel: s.ticker,
-          value: capVal,
-          changePct: s.changePct ?? null,
-          badge: capLabel
-            ? `${capLabel}${price != null ? ` • ${price.toFixed(2)} ج.م` : ''}`
-            : price != null
-            ? `${price.toFixed(2)} ج.م`
-            : undefined,
-          href: `/markets/stocks/${s.ticker}`,
-          meta: s,
-        };
-      });
-  }, [selectedTreemapSector, enrichedAllStocks, search]);
-
-  const indexTreemapItems = useMemo<TreemapItem<IndexRow>[]>(() => {
-    return sortedIndices.map((idx) => {
-      const count = idx.constituentsCount ?? idx.constituentCount ?? idx.stockCount ?? 1;
-      return {
-        id: `idx-${idx.code}`,
-        label: idx.nameAr || idx.code,
-        sublabel: idx.code,
-        value: Math.max(1, count),
-        changePct: idx.changePct ?? null,
-        badge: `${count} سهم`,
-        meta: idx,
-      };
-    });
-  }, [sortedIndices]);
-
-  const indexDrilldownItems = useMemo<TreemapItem<ConstituentLite>[]>(() => {
-    if (!selectedTreemapIndex) return [];
-    const list = indexConstituentsCache[selectedTreemapIndex.code] ?? [];
-    const q = search.trim().toLowerCase();
-    return list
-      .filter((c) => {
-        if (!q) return true;
-        return `${c.ticker} ${c.nameAr || ''}`.toLowerCase().includes(q);
-      })
-      .map((c) => {
-        const matched = stockByTickerMap.get(c.ticker.toUpperCase());
-        const changePct = c.changePct ?? resolveStockChangePct({ ticker: c.ticker, changePct: matched?.changePct });
-        const price = c.closingPrice ?? c.closePrice ?? matched?.closingPrice ?? null;
-        const capVal =
-          c.marketCap != null && c.marketCap > 0
-            ? c.marketCap
-            : matched?.marketCap != null && matched.marketCap > 0
-            ? matched.marketCap
-            : c.weight != null && c.weight > 0
-            ? c.weight
-            : 1;
-        const capLabel = formatMarketCap(c.marketCap ?? matched?.marketCap);
-        return {
-          id: `idx-stk-${selectedTreemapIndex.code}-${c.ticker}`,
-          label: c.nameAr || matched?.nameAr || c.ticker,
-          sublabel: c.ticker,
-          value: capVal,
-          changePct,
-          badge:
-            c.weight != null
-              ? `${capLabel ? `${capLabel} • ` : ''}الوزن ${c.weight.toFixed(1)}%`
-              : capLabel
-              ? capLabel
-              : price != null
-              ? `${price.toFixed(2)} ج.م`
-              : undefined,
-          href: `/markets/stocks/${c.ticker}`,
-          meta: c,
-        };
-      })
-      .sort((a, b) => (b.changePct ?? -999) - (a.changePct ?? -999));
-  }, [selectedTreemapIndex, indexConstituentsCache, stockByTickerMap, resolveStockChangePct, search]);
-
-  const stockSectorFilterOptions = useMemo(() => {
-    const counts = new Map<string, number>();
-    const src = enrichedAllStocks.length > 0 ? enrichedAllStocks : stocks;
-    for (const s of src) {
-      const key = s.sectorNameAr || 'عام';
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .map(([label, count]) => ({ label, count }))
-      .sort((a, b) => b.count - a.count);
-  }, [enrichedAllStocks, stocks]);
-
-  const stockIndexFilterOptions = useMemo(
-    () =>
-      indices.map((idx) => ({
-        code: idx.code,
-        label: idx.nameAr || idx.code,
-        count: idx.constituentsCount ?? idx.constituentCount ?? idx.stockCount,
-      })),
-    [indices]
-  );
-
-  const stockSectorOptions = useMemo(() => {
-    const src = allStocks.length > 0 ? allStocks : stocks;
-    const set = new Set<string>();
-    for (const s of src) set.add(s.sectorNameAr || 'عام');
-    return Array.from(set).sort((a, b) => a.localeCompare(b, 'ar'));
-  }, [allStocks, stocks]);
-
-  const toggleCompare = (fund: FundRow) => {
-    setCompareIds((prev) => {
-      if (prev.some((x) => x.id === fund.id)) return prev.filter((x) => x.id !== fund.id);
-      if (prev.length >= 3) return [...prev.slice(1), fund];
-      return [...prev, fund];
-    });
-  };
-
-  const hasMore =
-    tab === 'funds' ? fundsInfinite.hasMore : tab === 'stocks' ? stocksInfinite.hasMore : false;
-
-  const displayedCount =
-    tab === 'funds'
-      ? displayedFunds.length
-      : tab === 'stocks'
-      ? displayedStocks.length
-      : tab === 'indices'
-      ? sortedIndices.length
-      : sortedSectors.length;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, stocksTab.ensureAllStocksLoaded, indicesTab.ensureIndicesList, sectorsTab.ensureSectorsList]);
 
   useEffect(() => {
     if (!hasMore || loading || loadingMore || loadMoreError) return;
@@ -1006,9 +225,7 @@ export default function MarketsPage() {
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setPage((p) => p + 1);
-        }
+        if (entries[0]?.isIntersecting) setPage((p) => p + 1);
       },
       { rootMargin: '400px 0px' }
     );
@@ -1016,631 +233,325 @@ export default function MarketsPage() {
     return () => observer.disconnect();
   }, [hasMore, loading, loadingMore, loadMoreError]);
 
-  const persistMarketsNavState = useCallback(
-    (scrollOverride?: number) => {
-      if (!stateHydrated || typeof window === 'undefined') return;
-      try {
-        const snapshot: MarketsNavSnapshot = {
-          tab,
-          page,
-          scrollY: typeof scrollOverride === 'number' ? scrollOverride : window.scrollY,
-          search,
-          shariahOnly,
-          sortBy,
-          fundShariahMode,
-          selectedCategories,
-          selectedEntity,
-          stockFilters,
-          fundSort,
-          stockSort,
-          indexSort,
-          sectorSort,
-          sectorsView,
-          indicesView,
-          savedAt: Date.now(),
-        };
-        sessionStorage.setItem(MARKETS_NAV_STATE_KEY, JSON.stringify(snapshot));
-      } catch {
-        // ignore
-      }
-    },
-    [
-      stateHydrated,
-      tab,
-      page,
-      search,
-      shariahOnly,
-      sortBy,
-      fundShariahMode,
-      selectedCategories,
-      selectedEntity,
-      stockFilters,
-      fundSort,
-      stockSort,
-      indexSort,
-      sectorSort,
-      sectorsView,
-      indicesView,
-    ]
+  const sectorTreemapItems = useMemo(
+    () => sectorsTab.buildSectorTreemapItems(stocksTab.enrichedAllStocks),
+    [sectorsTab, stocksTab.enrichedAllStocks]
   );
-
-  useEffect(() => {
-    persistMarketsNavState();
-  }, [persistMarketsNavState]);
-
-  useEffect(() => {
-    if (!stateHydrated) return;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const onScroll = () => {
-      setShowScrollTop(window.scrollY > 600 && displayedCount >= 40);
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        persistMarketsNavState(window.scrollY);
-      }, 120);
-    };
-    const onCaptureClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      const anchor = target?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!anchor) return;
-      const href = anchor.getAttribute('href') || '';
-      if (
-        href.startsWith('/markets/funds/') ||
-        href.startsWith('/markets/stocks/') ||
-        href.startsWith('/markets/indices/')
-      ) {
-        persistMarketsNavState(window.scrollY);
-      }
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('click', onCaptureClick, true);
-    return () => {
-      if (timer) clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('click', onCaptureClick, true);
-    };
-  }, [stateHydrated, displayedCount, persistMarketsNavState]);
-
-  useEffect(() => {
-    if (!stateHydrated || loading || displayedCount === 0) return;
-    const targetY = pendingRestoreScrollYRef.current;
-    if (targetY == null) return;
-    let cancelled = false;
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        if (cancelled) return;
-        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
-        pendingRestoreScrollYRef.current = null;
-      });
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf1);
-      if (raf2) cancelAnimationFrame(raf2);
-    };
-  }, [stateHydrated, loading, displayedCount, tab]);
+  const sectorDrilldownItems = useMemo(
+    () => sectorsTab.buildSectorDrilldownItems(stocksTab.enrichedAllStocks),
+    [sectorsTab, stocksTab.enrichedAllStocks]
+  );
+  const indexDrilldownItems = useMemo(
+    () =>
+      indicesTab.buildIndexDrilldownItems(
+        stocksTab.stockByTickerMap,
+        stocksTab.resolveStockChangePct
+      ),
+    [indicesTab, stocksTab.stockByTickerMap, stocksTab.resolveStockChangePct]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
-      <header className="mb-7">
-        <h1 className="text-[clamp(26px,3.2vw,36px)] font-extrabold m-0 mb-2">
-          محطة الأسواق المصرية
-        </h1>
-        <p className="text-[15px] text-[var(--ink-secondary)] m-0">
-          قارن الصناديق جنباً إلى جنب، وتابع الأسهم والقيمة العادلة والتوافق الشرعي والمؤشرات والقطاعات.
-        </p>
-      </header>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
+        <MarketsTabHeader
+          tab={tab}
+          hoveredTab={hoveredTab}
+          onHoverTab={setHoveredTab}
+          onSelectTab={(t) => {
+            if (t !== tab) setLoading(true);
+            setTab(t);
+            setPage(1);
+            setSortBy(t === 'funds' ? 'return1Y' : 'changePct');
+          }}
+          search={search}
+          onSearchChange={setSearch}
+          startTransition={startTransition}
+          setPage={setPage}
+          fundShariahMode={fundsTab.fundShariahMode}
+          onChangeFundShariah={fundsTab.setFundShariahMode}
+          selectedCategories={fundsTab.selectedCategories}
+          onToggleFundCategory={(id) =>
+            fundsTab.setSelectedCategories((prev) =>
+              prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+            )
+          }
+          fundCategoryTree={fundsTab.fundCategoryTree}
+          selectedEntity={fundsTab.selectedEntity}
+          onChangeFundEntity={fundsTab.setSelectedEntity}
+          onResetFundFilters={() => {
+            fundsTab.setFundShariahMode('all');
+            fundsTab.setSelectedCategories([]);
+            fundsTab.setSelectedEntity(null);
+          }}
+          fundSort={fundsTab.fundSort}
+          onChangeFundSortField={(field) => fundsTab.setFundSort((p) => ({ ...p, field }))}
+          onToggleFundSortDir={() =>
+            fundsTab.setFundSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))
+          }
+          shariahOnly={shariahOnly}
+          onToggleShariahOnly={setShariahOnly}
+          stockFilters={stocksTab.stockFilters}
+          onChangeStockFilters={(updater) => {
+            void stocksTab.ensureAllStocksLoaded();
+            stocksTab.setStockFilters((prev) => {
+              const next = updater(prev);
+              if (next.indexCode && next.indexCode !== prev.indexCode) {
+                void indicesTab.ensureIndexConstituents(next.indexCode);
+              }
+              return next;
+            });
+          }}
+          stockSectorFilterOptions={stocksTab.stockSectorFilterOptions}
+          stockIndexFilterOptions={stocksTab.stockIndexFilterOptions}
+          onResetStockFilters={() => setShariahOnly(false)}
+          onOpenStockFilterData={() => {
+            void stocksTab.ensureAllStocksLoaded();
+            void indicesTab.ensureIndicesList();
+            void sectorsTab.ensureSectorsList();
+          }}
+          stockSort={stocksTab.stockSort}
+          onChangeStockSortField={(field) => stocksTab.setStockSort((p) => ({ ...p, field }))}
+          onToggleStockSortDir={() =>
+            stocksTab.setStockSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))
+          }
+          indexSort={indicesTab.indexSort}
+          onChangeIndexSortField={(field) => indicesTab.setIndexSort((p) => ({ ...p, field }))}
+          onToggleIndexSortDir={() =>
+            indicesTab.setIndexSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))
+          }
+          sectorSort={sectorsTab.sectorSort}
+          onChangeSectorSortField={(field) => sectorsTab.setSectorSort((p) => ({ ...p, field }))}
+          onToggleSectorSortDir={() =>
+            sectorsTab.setSectorSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))
+          }
+          sectorsView={sectorsTab.sectorsView}
+          onChangeSectorsView={sectorsTab.setSectorsView}
+          indicesView={indicesTab.indicesView}
+          onChangeIndicesView={indicesTab.setIndicesView}
+        />
 
-      {/* Toolbar */}
-      <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5 mb-3">
-        <div className="grid grid-cols-4 w-full xl:w-auto xl:inline-flex shrink-0 gap-1 p-1 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
-          {(
-            [
-              { id: 'funds', label: 'الصناديق', icon: AnimatedPieChartIcon },
-              { id: 'stocks', label: 'الأسهم', icon: AnimatedTrendingUpIcon },
-              { id: 'indices', label: 'المؤشرات', icon: AnimatedBarChartIcon },
-              { id: 'sectors', label: 'القطاعات', icon: AnimatedLayersIcon },
-            ] as const
-          ).map((t) => {
-            const Icon = t.icon;
-            const active = tab === t.id;
-            const hovered = hoveredTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onMouseEnter={() => setHoveredTab(t.id)}
-                onMouseLeave={() => setHoveredTab(null)}
-                onClick={() => {
-                  if (t.id !== tab) setLoading(true);
-                  setTab(t.id);
-                  setPage(1);
-                  setSortBy(t.id === 'funds' ? 'return1Y' : 'changePct');
-                }}
-                className={`relative inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 md:px-4 py-2 rounded-xl text-[10.5px] min-[375px]:text-[11.5px] sm:text-[13.5px] font-bold whitespace-nowrap cursor-pointer ${
-                  active ? 'text-[var(--accent-fg)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="markets-tab-pill"
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 rounded-xl bg-[var(--accent)]"
-                  />
-                )}
-                <Icon
-                  hovered={hovered}
-                  active={active}
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 relative z-10"
-                />
-                <span className="relative z-10">{t.label}</span>
-              </button>
-            );
-          })}
+        <FundComparatorBar
+          compareIds={fundsTab.compareIds}
+          startaFunds={liveQuotes.startaFunds}
+          onClear={() => fundsTab.setCompareIds([])}
+        />
+
+        <div className="min-h-[40px] mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[12.5px] text-[var(--ink-muted)]">
+            {loading
+              ? 'جاري التحميل...'
+              : displayedCount < effectiveTotalCount
+              ? `عرض ${displayedCount.toLocaleString('en-US')} من ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`
+              : `عرض ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`}
+          </div>
+
+          <MarketsActiveFilterChips
+            tab={tab}
+            shariahOnly={shariahOnly}
+            stockFilters={stocksTab.stockFilters}
+            fundShariahMode={fundsTab.fundShariahMode}
+            selectedCategories={fundsTab.selectedCategories}
+            selectedEntity={fundsTab.selectedEntity}
+            activeFundFilterCount={fundsTab.activeFundFilterCount}
+            onClearStockShariah={() => {
+              startTransition(() => {
+                setShariahOnly(false);
+                setPage(1);
+              });
+            }}
+            onClearStockSector={() => {
+              startTransition(() => {
+                stocksTab.setStockFilters((p) => ({ ...p, sector: '' }));
+                setPage(1);
+              });
+            }}
+            onClearStockIndex={() => {
+              startTransition(() => {
+                stocksTab.setStockFilters((p) => ({ ...p, indexCode: '' }));
+                setPage(1);
+              });
+            }}
+            onClearFundShariah={() => {
+              startTransition(() => {
+                fundsTab.setFundShariahMode('all');
+                setPage(1);
+              });
+            }}
+            onRemoveFundCategory={(catId) => {
+              startTransition(() => {
+                fundsTab.setSelectedCategories((prev) => prev.filter((x) => x !== catId));
+                setPage(1);
+              });
+            }}
+            onClearFundEntity={() => {
+              startTransition(() => {
+                fundsTab.setSelectedEntity(null);
+                setPage(1);
+              });
+            }}
+            onClearAllFundFilters={() => {
+              startTransition(() => {
+                fundsTab.setFundShariahMode('all');
+                fundsTab.setSelectedCategories([]);
+                fundsTab.setSelectedEntity(null);
+                setPage(1);
+              });
+            }}
+          />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto xl:flex-1 xl:justify-end">
-          <SearchInput
-            value={search}
-            onChange={(val) => {
-              setSearch(val);
-              setPage(1);
-            }}
-            placeholder="ابحث بالاسم أو الكود..."
-            className="flex-1 min-w-[200px] xl:flex-initial xl:w-[230px] xl:focus-within:w-[285px]"
-          />
-
-        {tab === 'funds' && (
-            <>
-              <FundFilterPopover
-                shariahMode={fundShariahMode}
-                onChangeShariah={(mode) => {
-                  startTransition(() => {
-                    setFundShariahMode(mode);
-                    setPage(1);
-                  });
-                }}
-                selectedCategories={selectedCategories}
-                onToggleCategory={(id) => {
-                  startTransition(() => {
-                    setSelectedCategories((prev) =>
-                      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-                    );
-                    setPage(1);
-                  });
-                }}
-                categoryTree={fundCategoryTree}
-                selectedEntity={selectedEntity}
-                onChangeEntity={(next) => {
-                  startTransition(() => {
-                    setSelectedEntity(next);
-                    setPage(1);
-                  });
-                }}
-                banks={getBankFilterOptions()}
-                managers={getManagerFilterOptions()}
-                onResetAll={() => {
-                  startTransition(() => {
-                    setFundShariahMode('all');
-                    setSelectedCategories([]);
-                    setSelectedEntity(null);
-                    setPage(1);
-                  });
-                }}
-              />
-
-              <FundSortMenu
-                field={fundSort.field}
-                dir={fundSort.dir}
-                onChangeField={(field) => {
-                  startTransition(() => {
-                    setFundSort((p) => ({ ...p, field }));
-                    setPage(1);
-                  });
-                }}
-                onToggleDir={() => {
-                  startTransition(() => {
-                    setFundSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  });
-                }}
-              />
-            </>
+        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm overflow-hidden">
+          {tab === 'funds' && (
+            <MarketsFundsTabSection
+              displayedFunds={fundsTab.displayedFunds}
+              loading={loading}
+              isPending={isPending}
+              fundShariahMode={fundsTab.fundShariahMode}
+              selectedCategories={fundsTab.selectedCategories}
+              selectedEntity={fundsTab.selectedEntity}
+              fundSort={fundsTab.fundSort}
+              search={search}
+              onSortChange={(field, defaultDir) => {
+                fundsTab.setFundSort((p) => ({
+                  field,
+                  dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+                }));
+                setPage(1);
+              }}
+              compareIds={fundsTab.compareIds}
+              onToggleCompare={fundsTab.toggleCompare}
+              enrichedBySlug={fundsTab.enrichedBySlug}
+            />
           )}
 
           {tab === 'stocks' && (
-            <>
-              <StockFilterPopover
-                shariahOnly={shariahOnly}
-                onToggleShariah={(next) => {
-                  startTransition(() => {
-                    setShariahOnly(next);
-                    setPage(1);
-                  });
-                }}
-                filters={stockFilters}
-                onChangeFilters={(updater) => {
-                  void ensureAllStocksLoaded();
-                  startTransition(() => {
-                    setStockFilters((prev) => {
-                      const next = updater(prev);
-                      if (next.indexCode && next.indexCode !== prev.indexCode) {
-                        void ensureIndexConstituents(next.indexCode);
-                      }
-                      return next;
-                    });
-                    setPage(1);
-                  });
-                }}
-                sectors={stockSectorFilterOptions}
-                indices={stockIndexFilterOptions}
-                onResetAll={() => {
-                  startTransition(() => {
-                    setShariahOnly(false);
-                    setStockFilters(EMPTY_STOCK_FILTERS);
-                    setPage(1);
-                  });
-                }}
-                onOpenLoadData={() => {
-                  void ensureAllStocksLoaded();
-                  void ensureIndicesList();
-                  void ensureSectorsList();
-                }}
-              />
-
-              <SortMenu
-                field={stockSort.field}
-                dir={stockSort.dir}
-                options={[
-                  { value: 'changePct', label: 'الأعلى صعوداً' },
-                  { value: 'fairValue', label: 'القيمة العادلة' },
-                  { value: 'price', label: 'السعر' },
-                  { value: 'pe', label: 'P/E' },
-                  { value: 'peg', label: 'PEG' },
-                  { value: 'earningsGrowth', label: 'نمو الأرباح %' },
-                  { value: 'sector', label: 'القطاع' },
-                  { value: 'name', label: 'الاسم' },
-                ]}
-                onChangeField={(field) => {
-                  startTransition(() => {
-                    setStockSort((p) => ({ ...p, field }));
-                    setPage(1);
-                  });
-                }}
-                onToggleDir={() => {
-                  startTransition(() => {
-                    setStockSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }));
-                    setPage(1);
-                  });
-                }}
-              />
-            </>
-          )}
-
-          {tab === 'indices' && indicesView === 'table' && (
-            <SortMenu
-              field={indexSort.field}
-              dir={indexSort.dir}
-              options={[
-                { value: 'changePct', label: 'الأعلى صعوداً' },
-                { value: 'value', label: 'القيمة' },
-                { value: 'count', label: 'عدد الأسهم' },
-                { value: 'name', label: 'الاسم' },
-                { value: 'code', label: 'الرمز' },
-              ]}
-              onChangeField={(field) => setIndexSort((p) => ({ ...p, field }))}
-              onToggleDir={() => setIndexSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))}
+            <MarketsStocksTabSection
+              displayedStocks={stocksTab.displayedStocks}
+              loading={loading}
+              isPending={isPending}
+              loadingIndexCode={indicesTab.loadingIndexCode}
+              shariahOnly={shariahOnly}
+              stockFilters={stocksTab.stockFilters}
+              stockSort={stocksTab.stockSort}
+              search={search}
+              onSortChange={(field, defaultDir) => {
+                stocksTab.setStockSort((p) => ({
+                  field,
+                  dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+                }));
+                setPage(1);
+              }}
+              swsMap={liveQuotes.swsMap}
+              tvLiveMap={liveQuotes.tvLiveMap}
+              favs={favs}
+              onToggleFav={toggleFav}
             />
           )}
 
-          {tab === 'sectors' && sectorsView === 'table' && (
-            <SortMenu
-              field={sectorSort.field}
-              dir={sectorSort.dir}
-              options={[
-                { value: 'count', label: 'عدد الأسهم' },
-                { value: 'compliance', label: 'نسبة التوافق' },
-                { value: 'name', label: 'الاسم' },
-              ]}
-              onChangeField={(field) => setSectorSort((p) => ({ ...p, field }))}
-              onToggleDir={() => setSectorSort((p) => ({ ...p, dir: p.dir === 'desc' ? 'asc' : 'desc' }))}
+          {tab === 'indices' && (
+            <MarketsIndicesTabSection
+              view={indicesTab.indicesView}
+              loading={loading}
+              isPending={isPending}
+              search={search}
+              selectedTreemapIndex={indicesTab.selectedTreemapIndex}
+              onSelectTreemapIndex={indicesTab.setSelectedTreemapIndex}
+              indexTreemapItems={indicesTab.indexTreemapItems}
+              indexDrilldownItems={indexDrilldownItems}
+              loadingIndexCode={indicesTab.loadingIndexCode}
+              onEnsureIndexData={(code) => {
+                void stocksTab.ensureAllStocksLoaded();
+                void indicesTab.ensureIndexConstituents(code);
+              }}
+              onOpenIndexInStocks={(code) => {
+                void stocksTab.ensureAllStocksLoaded();
+                void indicesTab.ensureIndexConstituents(code);
+                setTab('stocks');
+                stocksTab.setStockFilters({ ...EMPTY_STOCK_FILTERS, indexCode: code });
+                setPage(1);
+              }}
+              sortedIndices={indicesTab.sortedIndices}
+              indexSort={indicesTab.indexSort}
+              onIndexSortChange={(field, defaultDir) => {
+                indicesTab.setIndexSort((p) => ({
+                  field,
+                  dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+                }));
+              }}
             />
           )}
 
-          {(tab === 'sectors' || tab === 'indices') && (
-            <div className="h-[40px] inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-              <button
-                type="button"
-                onClick={() => {
-                  if (tab === 'sectors') setSectorsView('treemap');
-                  else setIndicesView('treemap');
-                }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition-colors ${
-                  (tab === 'sectors' ? sectorsView : indicesView) === 'treemap'
-                    ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>خريطة حرارية</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (tab === 'sectors') setSectorsView('table');
-                  else setIndicesView('table');
-                }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition-colors ${
-                  (tab === 'sectors' ? sectorsView : indicesView) === 'table'
-                    ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <Table2 className="w-3.5 h-3.5" />
-                <span>جدول</span>
-              </button>
-            </div>
+          {tab === 'sectors' && (
+            <MarketsSectorsTabSection
+              view={sectorsTab.sectorsView}
+              loading={loading}
+              isPending={isPending}
+              search={search}
+              selectedTreemapSector={sectorsTab.selectedTreemapSector}
+              onSelectTreemapSector={sectorsTab.setSelectedTreemapSector}
+              allStocksLoaded={stocksTab.allStocks.length > 0}
+              sectorTreemapItems={sectorTreemapItems}
+              sectorDrilldownItems={sectorDrilldownItems}
+              onEnsureAllStocks={() => {
+                void stocksTab.ensureAllStocksLoaded();
+              }}
+              onOpenSectorInStocks={(secName) => {
+                void stocksTab.ensureAllStocksLoaded();
+                setTab('stocks');
+                stocksTab.setStockFilters({ ...EMPTY_STOCK_FILTERS, sector: secName });
+                setPage(1);
+              }}
+              onSwitchToTreemap={(secName) => {
+                void stocksTab.ensureAllStocksLoaded();
+                sectorsTab.setSelectedTreemapSector(secName);
+                sectorsTab.setSectorsView('treemap');
+              }}
+              sortedSectors={sectorsTab.sortedSectors}
+              sectorSort={sectorsTab.sectorSort}
+              onSectorSortChange={(field, defaultDir) => {
+                sectorsTab.setSectorSort((p) => ({
+                  field,
+                  dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
+                }));
+              }}
+            />
           )}
         </div>
-      </div>
 
-      {/* Fund Comparator Bar */}
-      {compareIds.length > 0 && (
-        <div className="mb-5 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <strong className="text-[14.5px] text-[var(--accent)]">
-              مقارنة الصناديق ({compareIds.length} / 3)
-            </strong>
-            <button
+        {(tab === 'funds' || tab === 'stocks') && (
+          <MarketsInfiniteStatus
+            tab={tab}
+            loading={loading}
+            loadingMore={loadingMore}
+            loadMoreError={loadMoreError}
+            hasMore={hasMore}
+            displayedCount={displayedCount}
+            sentinelRef={sentinelRef}
+            onRetry={() => {
+              setLoadMoreError(false);
+              setRetryToken((t) => t + 1);
+            }}
+          />
+        )}
+
+        <AnimatePresence>
+          {navState.showScrollTop && (
+            <motion.button
               type="button"
-              onClick={() => setCompareIds([])}
-              className="text-[12.5px] font-bold text-[var(--bad)] inline-flex items-center gap-1 cursor-pointer"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="العودة لأعلى الصفحة"
+              className="group fixed bottom-6 start-6 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13px] font-bold shadow-lg border-0 cursor-pointer hover:opacity-95"
             >
-              <X className="w-3.5 h-3.5" />
-              <span>مسح المقارنة</span>
-            </button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {compareIds.map((cf) => {
-              const matched = matchStartaFund(cf, startaFunds);
-              const effRet = resolveFundYtdReturn(cf, matched);
-              const shortName = resolveFundShortName(cf);
-              return (
-                <div key={cf.id} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
-                  <strong className="block text-[14px] mb-2">{shortName}</strong>
-                  <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
-                    <span className="text-[var(--ink-muted)]">عائد العام الحالي</span>
-                    <strong className={`num-ltr ${effRet != null && effRet < 0 ? 'text-[var(--bad)]' : 'text-[var(--good)]'}`}>
-                      {effRet != null ? `${effRet.toFixed(2)}%` : '—'}
-                    </strong>
-                  </div>
-                <div className="text-[12.5px] flex justify-between py-1 border-b border-[var(--border)]">
-                  <span className="text-[var(--ink-muted)]">المصاريف الإدارية</span>
-                  <strong className="num-ltr">{cf.managementFee != null ? `${cf.managementFee}%` : '—'}</strong>
-                </div>
-                  <div className="text-[12.5px] flex justify-between py-1">
-                    <span className="text-[var(--ink-muted)]">الشرعية</span>
-                    <strong>{cf.isIslamic ? 'متوافق شرعياً' : 'تقليدي'}</strong>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Zero-CLS Reserved Meta + Active Filter Chips Strip */}
-      <div className="min-h-[40px] mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[12.5px] text-[var(--ink-muted)]">
-          {loading
-            ? 'جاري التحميل...'
-            : displayedCount < effectiveTotalCount
-            ? `عرض ${displayedCount.toLocaleString('en-US')} من ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`
-            : `عرض ${effectiveTotalCount.toLocaleString('en-US')} نتيجة`}
-        </div>
-
-        <MarketsActiveFilterChips
-          tab={tab}
-          shariahOnly={shariahOnly}
-          stockFilters={stockFilters}
-          fundShariahMode={fundShariahMode}
-          selectedCategories={selectedCategories}
-          selectedEntity={selectedEntity}
-          activeFundFilterCount={activeFundFilterCount}
-          onClearStockShariah={() => {
-            setShariahOnly(false);
-            setPage(1);
-          }}
-          onClearStockSector={() => {
-            startTransition(() => {
-              setStockFilters((p) => ({ ...p, sector: '' }));
-              setPage(1);
-            });
-          }}
-          onClearStockIndex={() => {
-            startTransition(() => {
-              setStockFilters((p) => ({ ...p, indexCode: '' }));
-              setPage(1);
-            });
-          }}
-          onClearFundShariah={() => {
-            startTransition(() => {
-              setFundShariahMode('all');
-              setPage(1);
-            });
-          }}
-          onRemoveFundCategory={(catId) => {
-            startTransition(() => {
-              setSelectedCategories((prev) => prev.filter((x) => x !== catId));
-              setPage(1);
-            });
-          }}
-          onClearFundEntity={() => {
-            startTransition(() => {
-              setSelectedEntity(null);
-              setPage(1);
-            });
-          }}
-          onClearAllFundFilters={() => {
-            startTransition(() => {
-              setFundShariahMode('all');
-              setSelectedCategories([]);
-              setSelectedEntity(null);
-              setPage(1);
-            });
-          }}
-        />
+              <ArrowUp className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-1" />
+              <span>لأعلى</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
-
-      {/* TABLES */}
-      <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm overflow-hidden">
-        {tab === 'funds' && (
-          <MarketsFundsTable
-            funds={displayedFunds}
-            loading={loading}
-            isPending={isPending}
-            motionKey={`funds-${loading || isPending ? 'sk' : 'data'}-${fundShariahMode}-${selectedCategories.join(',')}-${selectedEntity ? `${selectedEntity.kind}:${selectedEntity.id}` : ''}-${fundSort.field}:${fundSort.dir}-${search.trim()}`}
-            fundSort={fundSort}
-            onSortChange={(field, defaultDir) => {
-              setFundSort((p) => ({
-                field,
-                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
-              }));
-              setPage(1);
-            }}
-            compareIds={compareIds}
-            onToggleCompare={toggleCompare}
-            enrichedBySlug={enrichedBySlug}
-          />
-        )}
-
-        {tab === 'stocks' && (
-          <MarketsStocksTable
-            stocks={displayedStocks}
-            isBusy={loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode)}
-            motionKey={`stocks-${loading || isPending || (Boolean(stockFilters.indexCode) && loadingIndexCode === stockFilters.indexCode) ? 'sk' : 'data'}-${shariahOnly}-${stockSort.field ?? 'def'}:${stockSort.dir}-${JSON.stringify(stockFilters)}-${search.trim()}`}
-            stockSort={stockSort}
-            onSortChange={(field, defaultDir) => {
-              setStockSort((p) => ({
-                field,
-                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
-              }));
-              setPage(1);
-            }}
-            swsMap={swsMap}
-            tvLiveMap={tvLiveMap}
-            favs={favs}
-            onToggleFav={toggleFav}
-          />
-        )}
-
-        {tab === 'indices' && (
-          <MarketsIndicesView
-            view={indicesView}
-            loading={loading}
-            isPending={isPending}
-            search={search}
-            selectedTreemapIndex={selectedTreemapIndex}
-            onSelectTreemapIndex={setSelectedTreemapIndex}
-            indexTreemapItems={indexTreemapItems}
-            indexDrilldownItems={indexDrilldownItems}
-            loadingIndexCode={loadingIndexCode}
-            onEnsureIndexData={(code) => {
-              void ensureAllStocksLoaded();
-              void ensureIndexConstituents(code);
-            }}
-            onOpenIndexInStocks={(code) => {
-              void ensureAllStocksLoaded();
-              void ensureIndexConstituents(code);
-              setTab('stocks');
-              setStockFilters({ ...EMPTY_STOCK_FILTERS, indexCode: code });
-              setPage(1);
-            }}
-            sortedIndices={sortedIndices}
-            indexSort={indexSort}
-            onIndexSortChange={(field, defaultDir) => {
-              setIndexSort((p) => ({
-                field,
-                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
-              }));
-            }}
-          />
-        )}
-
-        {tab === 'sectors' && (
-          <MarketsSectorsView
-            view={sectorsView}
-            loading={loading}
-            isPending={isPending}
-            search={search}
-            selectedTreemapSector={selectedTreemapSector}
-            onSelectTreemapSector={setSelectedTreemapSector}
-            allStocksLoaded={allStocks.length > 0}
-            sectorTreemapItems={sectorTreemapItems}
-            sectorDrilldownItems={sectorDrilldownItems}
-            onEnsureAllStocks={() => {
-              void ensureAllStocksLoaded();
-            }}
-            onOpenSectorInStocks={(secName) => {
-              void ensureAllStocksLoaded();
-              setTab('stocks');
-              setStockFilters({ ...EMPTY_STOCK_FILTERS, sector: secName });
-              setPage(1);
-            }}
-            onSwitchToTreemap={(secName) => {
-              void ensureAllStocksLoaded();
-              setSelectedTreemapSector(secName);
-              setSectorsView('treemap');
-            }}
-            sortedSectors={sortedSectors}
-            sectorSort={sectorSort}
-            onSectorSortChange={(field, defaultDir) => {
-              setSectorSort((p) => ({
-                field,
-                dir: p.field === field ? (p.dir === 'asc' ? 'desc' : 'asc') : defaultDir,
-              }));
-            }}
-          />
-        )}
-      </div>
-
-      {/* Infinite scroll sentinel & status */}
-      {(tab === 'funds' || tab === 'stocks') && (
-        <MarketsInfiniteStatus
-          tab={tab}
-          loading={loading}
-          loadingMore={loadingMore}
-          loadMoreError={loadMoreError}
-          hasMore={hasMore}
-          displayedCount={displayedCount}
-          sentinelRef={sentinelRef}
-          onRetry={() => {
-            setLoadMoreError(false);
-            setRetryToken((t) => t + 1);
-          }}
-        />
-      )}
-
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="العودة لأعلى الصفحة"
-            className="group fixed bottom-6 start-6 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[13px] font-bold shadow-lg border-0 cursor-pointer hover:opacity-95"
-          >
-            <ArrowUp className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-1" />
-            <span>لأعلى</span>
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
     </MotionConfig>
   );
 }
