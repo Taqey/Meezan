@@ -75,19 +75,19 @@ public class SlowMarketDataBackgroundService : BackgroundService
             try
             {
                 using var scope = _serviceProvider.CreateScope();
-                var sender = scope.ServiceProvider.GetRequiredService<ISender>();
-                var result = await sender.Send(
+                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+                var result = await mediator.Send(
                     new RunCombinedScrapeCommand(
                         TriggeredBy: "Scheduled-SlowQuarterly",
                         Bucket: ScrapeDataBucket.SlowQuarterly),
                     stoppingToken);
 
-                if (result.IsSuccess)
+                if (result.IsSuccess && result.Data is not null)
                 {
                     _logger.LogInformation(
                         "Quarterly slow scrape completed. Stocks: {Total}, Succeeded: {Succeeded}, Failed: {Failed}, Duration: {Duration}s",
-                        result.Value.TotalStocks, result.Value.Succeeded, result.Value.Failed,
-                        (int)result.Value.Duration.TotalSeconds);
+                        result.Data.TotalStocks, result.Data.Succeeded, result.Data.Failed,
+                        (int)result.Data.Duration.TotalSeconds);
 
                     var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
                     if (invalidator is not null)
@@ -95,7 +95,7 @@ public class SlowMarketDataBackgroundService : BackgroundService
                 }
                 else
                 {
-                    _logger.LogWarning("Quarterly slow scrape failed: {Error}", result.Error.Message);
+                    _logger.LogWarning("Quarterly slow scrape failed: {Error}", result.Message);
                 }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

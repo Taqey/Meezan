@@ -1,11 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Sync.Commands.RunFundSync;
 
-public sealed class RunFundSyncCommandHandler : IRequestHandler<RunFundSyncCommand, Result<FundSyncLog>>
+public sealed class RunFundSyncCommandHandler : IRequestHandler<RunFundSyncCommand, ApiResponse<FundSyncLog>>
 {
     private readonly IFundCatalogSyncService _syncService;
 
@@ -14,15 +15,15 @@ public sealed class RunFundSyncCommandHandler : IRequestHandler<RunFundSyncComma
         _syncService = syncService;
     }
 
-    public async Task<Result<FundSyncLog>> Handle(RunFundSyncCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundSyncLog>> Handle(RunFundSyncCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            return await _syncService.RunSyncAsync(request.TriggeredBy, cancellationToken);
+            return ApiResponse<FundSyncLog>.Success(await _syncService.RunSyncAsync(request.TriggeredBy, cancellationToken));
         }
         catch (InvalidOperationException ex)
         {
-            return Error.Validation("FundSyncError", ex.Message);
+            return ApiResponse<FundSyncLog>.Failure(ex.Message, ErrorType.Validation);
         }
     }
 }

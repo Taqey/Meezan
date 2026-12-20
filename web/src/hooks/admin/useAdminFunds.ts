@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, formatApiError } from '@/lib/api';
 import type { FundSearchItem } from '@/components/admin/types';
 
 export function useAdminFunds(params: {
@@ -40,7 +40,7 @@ export function useAdminFunds(params: {
         });
         notify(`تم حفظ تعديلات الصندوق "${selectedFund.nameAr}".`, 'ok', 'تعديل صندوق');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر حفظ الصندوق.', 'err', 'تعديل صندوق');
+        notify(formatApiError(err, 'تعذر حفظ الصندوق.', true), 'err', 'تعديل صندوق');
       } finally {
         setBusyOp(null);
       }

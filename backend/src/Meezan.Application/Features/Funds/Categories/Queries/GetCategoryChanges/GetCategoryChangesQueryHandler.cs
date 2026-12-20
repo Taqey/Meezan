@@ -3,9 +3,9 @@ namespace Meezan.Application.Features.Funds.Categories.Queries.GetCategoryChange
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Models.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
-public class GetCategoryChangesQueryHandler : IRequestHandler<GetCategoryChangesQuery, Result<CategoryChangesResultDto>>
+public class GetCategoryChangesQueryHandler : IRequestHandler<GetCategoryChangesQuery, ApiResponse<CategoryChangesResultDto>>
 {
     private readonly IFundCategoryChangeLogRepository _changeLogRepo;
 
@@ -14,7 +14,7 @@ public class GetCategoryChangesQueryHandler : IRequestHandler<GetCategoryChanges
         _changeLogRepo = changeLogRepo;
     }
 
-    public async Task<Result<CategoryChangesResultDto>> Handle(GetCategoryChangesQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<CategoryChangesResultDto>> Handle(GetCategoryChangesQuery request, CancellationToken cancellationToken)
     {
         var filter = new FundCategoryChangeLogFilter
         {
@@ -27,11 +27,11 @@ public class GetCategoryChangesQueryHandler : IRequestHandler<GetCategoryChanges
             PageSize = request.PageSize
         };
         var (items, totalCount) = await _changeLogRepo.QueryPagedAsync(filter, cancellationToken);
-        return new CategoryChangesResultDto(
+        return ApiResponse<CategoryChangesResultDto>.Success(new CategoryChangesResultDto(
             items,
             totalCount,
             request.Page,
             request.PageSize,
-            (int)Math.Ceiling((double)totalCount / request.PageSize));
+            (int)Math.Ceiling((double)totalCount / request.PageSize)));
     }
 }

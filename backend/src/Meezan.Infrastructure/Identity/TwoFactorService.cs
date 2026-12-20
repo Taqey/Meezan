@@ -1,7 +1,5 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System.Text;
 using Microsoft.AspNetCore.Identity;
+using System.Text;
 
 namespace Meezan.Infrastructure.Identity;
 

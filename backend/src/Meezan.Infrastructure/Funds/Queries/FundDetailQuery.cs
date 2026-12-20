@@ -1,8 +1,8 @@
 using Meezan.Application.Common.Interfaces.Queries.Funds;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Persistence;
 using Meezan.Infrastructure.Funds.Classification;
+using Meezan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

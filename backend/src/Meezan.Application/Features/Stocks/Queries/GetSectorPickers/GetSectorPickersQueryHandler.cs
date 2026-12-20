@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Queries.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Stocks.DTOs;
 
 namespace Meezan.Application.Features.Stocks.Queries.GetSectorPickers;
 
-public sealed class GetSectorPickersQueryHandler : IRequestHandler<GetSectorPickersQuery, Result<List<SectorPickerItemDto>>>
+public sealed class GetSectorPickersQueryHandler : IRequestHandler<GetSectorPickersQuery, ApiResponse<List<SectorPickerItemDto>>>
 {
     private readonly IStockManagementReadQuery _readQuery;
 
@@ -14,8 +14,9 @@ public sealed class GetSectorPickersQueryHandler : IRequestHandler<GetSectorPick
         _readQuery = readQuery;
     }
 
-    public async Task<Result<List<SectorPickerItemDto>>> Handle(GetSectorPickersQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<SectorPickerItemDto>>> Handle(GetSectorPickersQuery request, CancellationToken cancellationToken)
     {
-        return await _readQuery.GetAllSectorsAsync(cancellationToken);
+        var items = await _readQuery.GetAllSectorsAsync(cancellationToken);
+        return ApiResponse<List<SectorPickerItemDto>>.Success(items);
     }
 }

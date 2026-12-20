@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.Tests.Testing;
 using Meezan.Infrastructure.Persistence;
+using Meezan.Infrastructure.Tests.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;

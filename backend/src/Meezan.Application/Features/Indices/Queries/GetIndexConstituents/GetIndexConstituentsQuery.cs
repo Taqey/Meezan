@@ -1,5 +1,5 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Indices.DTOs;
 
 namespace Meezan.Application.Features.Indices.Queries.GetIndexConstituents;
@@ -19,4 +19,4 @@ public record GetIndexConstituentsQuery(
     decimal? MaxPeRatio = null,
     decimal? MinPbRatio = null,
     decimal? MaxPbRatio = null
-) : IRequest<Result<IndexConstituentsPagedResultDto>>;
+) : IRequest<ApiResponse<IndexConstituentsPagedResultDto>>;

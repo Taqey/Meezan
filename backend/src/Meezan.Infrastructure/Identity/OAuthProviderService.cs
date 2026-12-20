@@ -1,9 +1,5 @@
-using System.Net.Http.Headers;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using Microsoft.AspNetCore.Identity;
 using Meezan.Application.Common.Interfaces.Caching;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -13,12 +9,9 @@ public sealed class OAuthProviderService : IOAuthProviderService
 {
     private static readonly string[] SupportedProviders = ["google", "facebook", "twitter"];
 
-    private sealed record OAuthStateEntry(string Provider, string ReturnUrl, string? CodeVerifier);
-    private sealed record ExternalUserProfile(string ProviderKey, string Email, string FullName);
-
     private readonly IConfiguration _config;
     private readonly IMarketCacheService _cache;
-    private readonly IHttpClientFactory _httpClientFactory;
+    private readonly OAuthProviderProfileClient _profileClient;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IAuthTokenService _tokenService;
     private readonly ILogger<OAuthProviderService> _logger;
@@ -33,7 +26,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
     {
         _config = config;
         _cache = cache;
-        _httpClientFactory = httpClientFactory;
+        _profileClient = new OAuthProviderProfileClient(httpClientFactory);
         _userManager = userManager;
         _tokenService = tokenService;
         _logger = logger;
@@ -54,18 +47,17 @@ public sealed class OAuthProviderService : IOAuthProviderService
             return new OAuthStartResult(
                 false,
                 null,
-                $"تسجيل الدخول عبر {GetDisplayName(norm)} غير مفعّل بعد على الخادم (ينقص إعداد OAuth:{ToConfigPrefix(norm)}:ClientId).",
+                $"تسجيل الدخول عبر {OAuthPkceHelper.GetDisplayName(norm)} غير مفعّل بعد على الخادم (ينقص إعداد OAuth:{OAuthPkceHelper.ToConfigPrefix(norm)}:ClientId).",
                 503);
         }
 
-        var state = CreateRandomUrlSafe(24);
+        var state = OAuthPkceHelper.CreateRandomUrlSafe(24);
         string? codeVerifier = null;
         string? codeChallenge = null;
         if (norm == "twitter")
         {
-            codeVerifier = CreateRandomUrlSafe(48);
-            codeChallenge = Convert.ToBase64String(SHA256.HashData(Encoding.ASCII.GetBytes(codeVerifier)))
-                .Replace('+', '-').Replace('/', '_').TrimEnd('=');
+            codeVerifier = OAuthPkceHelper.CreateRandomUrlSafe(48);
+            codeChallenge = OAuthPkceHelper.CreateCodeChallenge(codeVerifier);
         }
 
         _cache.SetAsync($"oauth:state:{state}", new OAuthStateEntry(norm, SanitizeReturnUrl(returnUrl), codeVerifier), TimeSpan.FromMinutes(10)).GetAwaiter().GetResult();
@@ -104,9 +96,9 @@ public sealed class OAuthProviderService : IOAuthProviderService
         {
             var profile = norm switch
             {
-                "google" => await FetchGoogleProfileAsync(clientId, clientSecret, code, callbackUrl, ct),
-                "facebook" => await FetchFacebookProfileAsync(clientId, clientSecret, code, callbackUrl, ct),
-                "twitter" => await FetchTwitterProfileAsync(clientId, clientSecret, code, callbackUrl, entry.CodeVerifier!, ct),
+                "google" => await _profileClient.FetchGoogleAsync(clientId, clientSecret, code, callbackUrl, ct),
+                "facebook" => await _profileClient.FetchFacebookAsync(clientId, clientSecret, code, callbackUrl, ct),
+                "twitter" => await _profileClient.FetchTwitterAsync(clientId, clientSecret, code, callbackUrl, entry.CodeVerifier!, ct),
                 _ => null
             };
 
@@ -117,7 +109,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
             if (user is null)
                 return new OAuthCallbackResult(false, null, "تعذر ربط أو إنشاء الحساب.");
 
-            var exchangeCode = CreateRandomUrlSafe(32);
+            var exchangeCode = OAuthPkceHelper.CreateRandomUrlSafe(32);
             await _cache.SetAsync($"oauth:exchange:{exchangeCode}", user.Id, TimeSpan.FromMinutes(3), ct);
 
             var sep = entry.ReturnUrl.Contains('?') ? "&" : "?";
@@ -147,7 +139,7 @@ public sealed class OAuthProviderService : IOAuthProviderService
 
     private async Task<ApplicationUser?> FindOrCreateExternalUserAsync(string provider, ExternalUserProfile profile)
     {
-        var loginProvider = ToConfigPrefix(provider);
+        var loginProvider = OAuthPkceHelper.ToConfigPrefix(provider);
         var user = await _userManager.FindByLoginAsync(loginProvider, profile.ProviderKey);
         if (user is not null) return user;
 
@@ -167,112 +159,8 @@ public sealed class OAuthProviderService : IOAuthProviderService
             await _userManager.AddToRoleAsync(user, IdentitySeeder.RoleUser);
         }
 
-        await _userManager.AddLoginAsync(user, new UserLoginInfo(loginProvider, profile.ProviderKey, GetDisplayName(provider)));
+        await _userManager.AddLoginAsync(user, new UserLoginInfo(loginProvider, profile.ProviderKey, OAuthPkceHelper.GetDisplayName(provider)));
         return user;
-    }
-
-    private async Task<ExternalUserProfile?> FetchGoogleProfileAsync(
-        string clientId, string clientSecret, string code, string callbackUrl, CancellationToken ct)
-    {
-        var client = _httpClientFactory.CreateClient("OAuth");
-        using var tokenReq = new HttpRequestMessage(HttpMethod.Post, "https://oauth2.googleapis.com/token")
-        {
-            Content = new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["code"] = code,
-                ["client_id"] = clientId,
-                ["client_secret"] = clientSecret,
-                ["redirect_uri"] = callbackUrl,
-                ["grant_type"] = "authorization_code"
-            })
-        };
-        using var tokenResp = await client.SendAsync(tokenReq, ct);
-        if (!tokenResp.IsSuccessStatusCode) return null;
-
-        using var tokenDoc = JsonDocument.Parse(await tokenResp.Content.ReadAsStringAsync(ct));
-        var accessToken = tokenDoc.RootElement.GetProperty("access_token").GetString();
-        if (string.IsNullOrWhiteSpace(accessToken)) return null;
-
-        using var userReq = new HttpRequestMessage(HttpMethod.Get, "https://www.googleapis.com/oauth2/v3/userinfo");
-        userReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-        using var userResp = await client.SendAsync(userReq, ct);
-        if (!userResp.IsSuccessStatusCode) return null;
-
-        using var userDoc = JsonDocument.Parse(await userResp.Content.ReadAsStringAsync(ct));
-        var root = userDoc.RootElement;
-        var sub = root.GetProperty("sub").GetString();
-        var email = root.TryGetProperty("email", out var em) ? em.GetString() : null;
-        var name = root.TryGetProperty("name", out var nm) ? nm.GetString() : null;
-        if (string.IsNullOrWhiteSpace(sub) || string.IsNullOrWhiteSpace(email)) return null;
-
-        return new ExternalUserProfile(sub, email, name ?? email.Split('@')[0]);
-    }
-
-    private async Task<ExternalUserProfile?> FetchFacebookProfileAsync(
-        string clientId, string clientSecret, string code, string callbackUrl, CancellationToken ct)
-    {
-        var client = _httpClientFactory.CreateClient("OAuth");
-        var tokenUrl = $"https://graph.facebook.com/v20.0/oauth/access_token?client_id={Uri.EscapeDataString(clientId)}&redirect_uri={Uri.EscapeDataString(callbackUrl)}&client_secret={Uri.EscapeDataString(clientSecret)}&code={Uri.EscapeDataString(code)}";
-        using var tokenResp = await client.GetAsync(tokenUrl, ct);
-        if (!tokenResp.IsSuccessStatusCode) return null;
-
-        using var tokenDoc = JsonDocument.Parse(await tokenResp.Content.ReadAsStringAsync(ct));
-        var accessToken = tokenDoc.RootElement.GetProperty("access_token").GetString();
-        if (string.IsNullOrWhiteSpace(accessToken)) return null;
-
-        var meUrl = $"https://graph.facebook.com/me?fields=id,name,email&access_token={Uri.EscapeDataString(accessToken)}";
-        using var meResp = await client.GetAsync(meUrl, ct);
-        if (!meResp.IsSuccessStatusCode) return null;
-
-        using var meDoc = JsonDocument.Parse(await meResp.Content.ReadAsStringAsync(ct));
-        var root = meDoc.RootElement;
-        var id = root.GetProperty("id").GetString();
-        var name = root.TryGetProperty("name", out var nm) ? nm.GetString() : null;
-        var email = root.TryGetProperty("email", out var em) ? em.GetString() : null;
-        if (string.IsNullOrWhiteSpace(id)) return null;
-
-        var resolvedEmail = !string.IsNullOrWhiteSpace(email) ? email : $"fb_{id}@users.meezan.local";
-        return new ExternalUserProfile(id, resolvedEmail, name ?? "Facebook User");
-    }
-
-    private async Task<ExternalUserProfile?> FetchTwitterProfileAsync(
-        string clientId, string clientSecret, string code, string callbackUrl, string codeVerifier, CancellationToken ct)
-    {
-        var client = _httpClientFactory.CreateClient("OAuth");
-        using var tokenReq = new HttpRequestMessage(HttpMethod.Post, "https://api.twitter.com/2/oauth2/token")
-        {
-            Content = new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["code"] = code,
-                ["grant_type"] = "authorization_code",
-                ["redirect_uri"] = callbackUrl,
-                ["code_verifier"] = codeVerifier
-            })
-        };
-        var basic = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{clientId}:{clientSecret}"));
-        tokenReq.Headers.Authorization = new AuthenticationHeaderValue("Basic", basic);
-
-        using var tokenResp = await client.SendAsync(tokenReq, ct);
-        if (!tokenResp.IsSuccessStatusCode) return null;
-
-        using var tokenDoc = JsonDocument.Parse(await tokenResp.Content.ReadAsStringAsync(ct));
-        var accessToken = tokenDoc.RootElement.GetProperty("access_token").GetString();
-        if (string.IsNullOrWhiteSpace(accessToken)) return null;
-
-        using var meReq = new HttpRequestMessage(HttpMethod.Get, "https://api.twitter.com/2/users/me");
-        meReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-        using var meResp = await client.SendAsync(meReq, ct);
-        if (!meResp.IsSuccessStatusCode) return null;
-
-        using var meDoc = JsonDocument.Parse(await meResp.Content.ReadAsStringAsync(ct));
-        if (!meDoc.RootElement.TryGetProperty("data", out var data)) return null;
-        var id = data.GetProperty("id").GetString();
-        var name = data.TryGetProperty("name", out var nm) ? nm.GetString() : null;
-        var username = data.TryGetProperty("username", out var un) ? un.GetString() : null;
-        if (string.IsNullOrWhiteSpace(id)) return null;
-
-        var syntheticEmail = $"x_{id}@users.meezan.local";
-        return new ExternalUserProfile(id, syntheticEmail, name ?? username ?? "X User");
     }
 
     private bool IsConfigured(string provider)
@@ -283,29 +171,9 @@ public sealed class OAuthProviderService : IOAuthProviderService
 
     private (string? ClientId, string? ClientSecret) GetCredentials(string provider)
     {
-        var prefix = ToConfigPrefix(provider);
+        var prefix = OAuthPkceHelper.ToConfigPrefix(provider);
         return (_config[$"OAuth:{prefix}:ClientId"], _config[$"OAuth:{prefix}:ClientSecret"]);
     }
-
-    private static string ToConfigPrefix(string provider) => provider.ToLowerInvariant() switch
-    {
-        "google" => "Google",
-        "facebook" => "Facebook",
-        "twitter" => "Twitter",
-        _ => provider
-    };
-
-    private static string GetDisplayName(string provider) => provider.ToLowerInvariant() switch
-    {
-        "google" => "Google",
-        "facebook" => "Facebook",
-        "twitter" => "Twitter (X)",
-        _ => provider
-    };
-
-    private static string CreateRandomUrlSafe(int bytesCount)
-        => Convert.ToBase64String(RandomNumberGenerator.GetBytes(bytesCount))
-            .Replace('+', '-').Replace('/', '_').TrimEnd('=');
 
     private string SanitizeReturnUrl(string returnUrl)
     {

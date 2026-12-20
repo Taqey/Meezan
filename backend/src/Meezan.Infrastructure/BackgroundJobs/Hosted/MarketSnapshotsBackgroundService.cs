@@ -79,15 +79,15 @@ public class MarketSnapshotsBackgroundService : BackgroundService
             try
             {
                 using var scope = _serviceProvider.CreateScope();
-                var sender = scope.ServiceProvider.GetRequiredService<ISender>();
-                var result = await sender.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
+                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+                var result = await mediator.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
 
-                if (result.IsSuccess)
+                if (result.IsSuccess && result.Data is not null)
                 {
                     _logger.LogInformation(
                         "Daily market snapshots refresh completed. Succeeded: {Succeeded}, Failed: {Failed}, Total: {Total}, Duration: {Duration}s",
-                        result.Value.Succeeded, result.Value.Failed, result.Value.TotalTargets,
-                        (int)result.Value.Duration.TotalSeconds);
+                        result.Data.Succeeded, result.Data.Failed, result.Data.TotalTargets,
+                        (int)result.Data.Duration.TotalSeconds);
 
                     var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
                     if (invalidator is not null)
@@ -95,7 +95,7 @@ public class MarketSnapshotsBackgroundService : BackgroundService
                 }
                 else
                 {
-                    _logger.LogWarning("Daily market snapshots refresh failed: {Error}", result.Error.Message);
+                    _logger.LogWarning("Daily market snapshots refresh failed: {Error}", result.Message);
                 }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -139,8 +139,8 @@ public class MarketSnapshotsBackgroundService : BackgroundService
             }
 
             _logger.LogInformation("MarketSnapshotsBackgroundService: running missed-schedule startup catch-up.");
-            var sender = scope.ServiceProvider.GetRequiredService<ISender>();
-            var catchUpResult = await sender.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
+            var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+            var catchUpResult = await mediator.Send(new RefreshMarketSnapshotsCommand(), stoppingToken);
             if (catchUpResult.IsSuccess)
             {
                 var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();

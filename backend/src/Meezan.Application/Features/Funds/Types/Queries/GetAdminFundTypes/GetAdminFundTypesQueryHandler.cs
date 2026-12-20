@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
 
 namespace Meezan.Application.Features.Funds.Types.Queries.GetAdminFundTypes;
 
-public sealed class GetAdminFundTypesQueryHandler : IRequestHandler<GetAdminFundTypesQuery, Result<List<AdminFundTypeItemDto>>>
+public sealed class GetAdminFundTypesQueryHandler : IRequestHandler<GetAdminFundTypesQuery, ApiResponse<List<AdminFundTypeItemDto>>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundTypeOverrideRepository _typeOverrideRepo;
@@ -31,7 +31,7 @@ public sealed class GetAdminFundTypesQueryHandler : IRequestHandler<GetAdminFund
         _syncSettingsRepo = syncSettingsRepo;
     }
 
-    public async Task<Result<List<AdminFundTypeItemDto>>> Handle(GetAdminFundTypesQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<AdminFundTypeItemDto>>> Handle(GetAdminFundTypesQuery request, CancellationToken cancellationToken)
     {
         var items = await _typeDefRepo.GetAllAsync(request.IncludeDeleted, cancellationToken);
         var allFunds = await _fundRepo.GetAllAsync(cancellationToken);
@@ -85,7 +85,7 @@ public sealed class GetAdminFundTypesQueryHandler : IRequestHandler<GetAdminFund
             countsBySlug[eff.Slug] = countsBySlug.GetValueOrDefault(eff.Slug) + 1;
         }
 
-        return items.Select(t => new AdminFundTypeItemDto(
+        return ApiResponse<List<AdminFundTypeItemDto>>.Success(items.Select(t => new AdminFundTypeItemDto(
             t.Id,
             t.Slug,
             t.NameAr,
@@ -102,6 +102,6 @@ public sealed class GetAdminFundTypesQueryHandler : IRequestHandler<GetAdminFund
             t.CreatedBy,
             t.UpdatedBy,
             countsBySlug.GetValueOrDefault(t.Slug, 0)
-        )).ToList();
+        )).ToList());
     }
 }

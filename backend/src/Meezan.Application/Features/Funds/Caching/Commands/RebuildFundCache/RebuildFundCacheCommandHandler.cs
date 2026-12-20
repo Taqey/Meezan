@@ -1,10 +1,10 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Funds.Caching.Commands.RebuildFundCache;
 
-public sealed class RebuildFundCacheCommandHandler : IRequestHandler<RebuildFundCacheCommand, Result<string>>
+public sealed class RebuildFundCacheCommandHandler : IRequestHandler<RebuildFundCacheCommand, ApiResponse<string>>
 {
     private readonly IFundCacheService _cacheService;
 
@@ -13,9 +13,9 @@ public sealed class RebuildFundCacheCommandHandler : IRequestHandler<RebuildFund
         _cacheService = cacheService;
     }
 
-    public async Task<Result<string>> Handle(RebuildFundCacheCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<string>> Handle(RebuildFundCacheCommand request, CancellationToken cancellationToken)
     {
         await _cacheService.RebuildAllAsync(cancellationToken);
-        return Result<string>.Success("Fund cache rebuilt successfully.");
+        return ApiResponse<string>.Success("Fund cache rebuilt successfully.");
     }
 }

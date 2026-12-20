@@ -1,163 +1,137 @@
-using Meezan.Application.Common.Interfaces.Repositories.Sectors;
+using MediatR;
+using Meezan.Application.Features.Sectors.Daily.Commands.RecalculateSectorDailyToday;
+using Meezan.Application.Features.Sectors.Daily.Commands.RecomputeSectorDailyRange;
+using Meezan.Application.Features.Sectors.Daily.Commands.UpdateSectorDailyConfig;
+using Meezan.Application.Features.Sectors.Daily.Dtos;
+using Meezan.Application.Features.Sectors.Daily.Queries.GetSectorDailyStatus;
 using Meezan.WebApi.Contracts.AdminSectorDaily;
+using Meezan.WebApi.Contracts.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Meezan.WebApi.Controllers.Admin;
 
+/// <summary>
+/// Provides admin endpoints for inspecting, recalculating, and configuring daily sector performance calculations.
+/// </summary>
 [ApiController]
 [Route("api/admin/sector-daily")]
 [Authorize(Roles = "Admin")]
 public class AdminSectorDailyController : ControllerBase
 {
-    private readonly ISectorDailyService _sectorDailyService;
+    private readonly IMediator _mediator;
     private readonly ILogger<AdminSectorDailyController> _logger;
 
     public AdminSectorDailyController(
-        ISectorDailyService sectorDailyService,
+        IMediator mediator,
         ILogger<AdminSectorDailyController> logger)
     {
-        _sectorDailyService = sectorDailyService;
+        _mediator = mediator;
         _logger = logger;
     }
 
     /// <summary>
     /// Gets the current status, settings, and latest calculated values for all sectors.
     /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Current daily sector calculation status and rows.</returns>
+    /// <response code="200">Sector daily status retrieved successfully.</response>
     [HttpGet("status")]
-    public async Task<IActionResult> GetStatus(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<SectorDailyStatusDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpResponse<SectorDailyStatusDto>>> GetStatus(CancellationToken cancellationToken)
     {
-        var usdRate = await _sectorDailyService.GetUsdEgpRateAsync(cancellationToken);
-        var weightingMethod = await _sectorDailyService.GetWeightingMethodAsync(cancellationToken);
-        var externalPull = await _sectorDailyService.IsExternalSectorPullEnabledAsync(cancellationToken);
-        var latestRows = await _sectorDailyService.GetLatestPerSectorAsync(cancellationToken);
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new GetSectorDailyStatusQuery(), cancellationToken);
 
-        var latestTradingDate = latestRows.Select(r => (DateOnly?)r.TradingDate).Max();
-        var lastComputedAt = latestRows.Select(r => (DateTime?)r.ComputedAt).Max();
-
-        return Ok(new
-        {
-            UsdEgpRate = usdRate,
-            WeightingMethod = weightingMethod,
-            ExternalSectorPullEnabled = externalPull,
-            ExternalSectorPullStatus = externalPull ? "يعمل" : "متوقف",
-            LatestTradingDate = latestTradingDate,
-            LastComputedAt = lastComputedAt,
-            TotalSectors = latestRows.Count,
-            Sectors = latestRows.Select(s => new
-            {
-                s.SectorId,
-                s.TradingDate,
-                s.ChangePct,
-                MarketCapTotal = s.TotalMarketCap,
-                Coverage = s.CoveragePct,
-                s.Approximate,
-                s.StocksUsed,
-                s.StocksTotal,
-                s.Advancers,
-                s.Decliners,
-                s.Unchanged,
-                WeightShareRose = s.ShareOfWeightRose,
-                Method = s.MethodUsed,
-                s.TopContributorsJson,
-                s.ComputedAt
-            })
-        });
+        return Ok(new ApiHttpResponse<SectorDailyStatusDto>(
+            Message: "Sector daily status retrieved successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
     /// <summary>
     /// Triggers immediate recalculation of all sectors for the latest trading date.
     /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Summary of recalculated sector rows.</returns>
+    /// <response code="200">Daily sector values recalculated successfully.</response>
     [HttpPost("recalculate-today")]
-    public async Task<IActionResult> RecalculateToday(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<RecalculateSectorDailyResultDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpResponse<RecalculateSectorDailyResultDto>>> RecalculateToday(
+        CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Admin requested immediate recalculation of daily sector changes for today/latest trading date.");
-        var rows = await _sectorDailyService.RecalculateSectorsAsync(
-            affectedSectorIds: null,
-            reason: "AdminManualToday",
-            ct: cancellationToken);
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        _logger.LogInformation("Admin requested immediate recalculation of daily sector changes | TraceId={TraceId}", traceId);
+        var result = await _mediator.Send(new RecalculateSectorDailyTodayCommand(), cancellationToken);
 
-        return Ok(new
-        {
-            Success = true,
-            Count = rows.Count,
-            TradingDate = rows.FirstOrDefault()?.TradingDate,
-            ComputedAt = rows.FirstOrDefault()?.ComputedAt
-        });
+        return Ok(new ApiHttpResponse<RecalculateSectorDailyResultDto>(
+            Message: "Daily sector values recalculated successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Recomputes a date range (up to 30 days) using historical snapshots.
+    /// Recomputes a date range (up to 31 days) using historical snapshots.
     /// </summary>
+    /// <param name="request">Start and end dates for recomputation.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Summary of processed days and recomputed rows.</returns>
+    /// <response code="200">Date range recomputed successfully.</response>
+    /// <response code="400">Invalid date range provided.</response>
     [HttpPost("recompute-range")]
-    public async Task<IActionResult> RecomputeRange(
+    [ProducesResponseType(typeof(ApiHttpResponse<RecomputeSectorDailyRangeResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<RecomputeSectorDailyRangeResultDto>>> RecomputeRange(
         [FromBody] RecomputeRangeRequest request,
         CancellationToken cancellationToken)
     {
-        if (request.FromDate > request.ToDate)
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(
+            new RecomputeSectorDailyRangeCommand(request.FromDate, request.ToDate),
+            cancellationToken);
+
+        if (!result.IsSuccess)
         {
-            return BadRequest("fromDate cannot be greater than toDate.");
+            _logger.LogWarning(
+                "Recompute sector daily range failed | From={From} | To={To} | Reason={Reason} | TraceId={TraceId}",
+                request.FromDate,
+                request.ToDate,
+                result.Message,
+                traceId);
+
+            return BadRequest(new ApiErrorResponse(result.Message, traceId));
         }
 
-        var days = request.ToDate.DayNumber - request.FromDate.DayNumber + 1;
-        if (days > 31)
-        {
-            return BadRequest("Range cannot exceed 31 days.");
-        }
-
-        var recomputedCount = await _sectorDailyService.RecomputeDateRangeAsync(request.FromDate, request.ToDate, cancellationToken);
-
-        return Ok(new
-        {
-            Success = true,
-            DaysProcessed = days,
-            RowsRecomputed = recomputedCount
-        });
+        return Ok(new ApiHttpResponse<RecomputeSectorDailyRangeResultDto>(
+            Message: "Sector daily range recomputed successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Updates USD_EGP_RATE, SECTOR_CHANGE_WEIGHTING, or EXTERNAL_SECTOR_PULL_ENABLED.
-    /// Recalculates latest sectors if USD rate or weighting method changes.
+    /// Updates USD/EGP rate, weighting method, or external sector pull configuration.
     /// </summary>
+    /// <param name="request">Updated sector daily configuration values.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Updated configuration and recalculation status.</returns>
+    /// <response code="200">Configuration updated successfully.</response>
     [HttpPut("config")]
-    public async Task<IActionResult> UpdateConfig(
+    [ProducesResponseType(typeof(ApiHttpResponse<UpdateSectorDailyConfigResultDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpResponse<UpdateSectorDailyConfigResultDto>>> UpdateConfig(
         [FromBody] UpdateSectorDailyConfigRequest request,
         CancellationToken cancellationToken)
     {
-        bool needsRecalculate = false;
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(
+            new UpdateSectorDailyConfigCommand(
+                request.UsdEgpRate,
+                request.WeightingMethod,
+                request.ExternalSectorPullEnabled),
+            cancellationToken);
 
-        if (request.UsdEgpRate.HasValue && request.UsdEgpRate.Value > 0)
-        {
-            await _sectorDailyService.SetUsdEgpRateAsync(request.UsdEgpRate.Value, cancellationToken);
-            needsRecalculate = true;
-        }
-
-        if (!string.IsNullOrWhiteSpace(request.WeightingMethod))
-        {
-            await _sectorDailyService.SetWeightingMethodAsync(request.WeightingMethod, cancellationToken);
-            needsRecalculate = true;
-        }
-
-        if (request.ExternalSectorPullEnabled.HasValue)
-        {
-            await _sectorDailyService.SetExternalSectorPullEnabledAsync(request.ExternalSectorPullEnabled.Value, cancellationToken);
-        }
-
-        if (needsRecalculate)
-        {
-            await _sectorDailyService.RecalculateSectorsAsync(
-                affectedSectorIds: null,
-                reason: "AdminConfigUpdate",
-                ct: cancellationToken);
-        }
-
-        return Ok(new
-        {
-            Success = true,
-            Recalculated = needsRecalculate,
-            UsdEgpRate = await _sectorDailyService.GetUsdEgpRateAsync(cancellationToken),
-            WeightingMethod = await _sectorDailyService.GetWeightingMethodAsync(cancellationToken),
-            ExternalSectorPullEnabled = await _sectorDailyService.IsExternalSectorPullEnabledAsync(cancellationToken)
-        });
+        return Ok(new ApiHttpResponse<UpdateSectorDailyConfigResultDto>(
+            Message: "Sector daily configuration updated successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 }

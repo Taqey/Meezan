@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.ReorderFundTypes;
 
-public sealed class ReorderFundTypesCommandHandler : IRequestHandler<ReorderFundTypesCommand, Result<ReorderFundTypesResultDto>>
+public sealed class ReorderFundTypesCommandHandler : IRequestHandler<ReorderFundTypesCommand, ApiResponse<ReorderFundTypesResultDto>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundTypeChangeLogRepository _changeLogRepo;
@@ -22,7 +22,7 @@ public sealed class ReorderFundTypesCommandHandler : IRequestHandler<ReorderFund
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ReorderFundTypesResultDto>> Handle(ReorderFundTypesCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ReorderFundTypesResultDto>> Handle(ReorderFundTypesCommand request, CancellationToken cancellationToken)
     {
         var ids = request.OrderedIds ?? new List<int>();
         var all = await _typeDefRepo.GetByIdsAsync(ids, cancellationToken);
@@ -49,6 +49,6 @@ public sealed class ReorderFundTypesCommandHandler : IRequestHandler<ReorderFund
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ReorderFundTypesResultDto(ids.Count);
+        return ApiResponse<ReorderFundTypesResultDto>.Success(new ReorderFundTypesResultDto(ids.Count));
     }
 }

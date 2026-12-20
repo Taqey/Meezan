@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
+using Meezan.Domain.Services;
 using Meezan.Infrastructure.Funds.Classification;
 using Microsoft.Extensions.Logging;
 

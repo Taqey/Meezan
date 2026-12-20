@@ -4,7 +4,6 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -94,36 +93,7 @@ public sealed class FundPriceSyncService : IFundPriceSyncService
             var matchedSndukIds = new HashSet<long>();
 
             // Hardening check: abort without any write if payload looks broken
-            // (fewer than 50% of our funds found, or more than 50% null prices)
-            int matchedFoundCount = 0;
-            int nullPriceCount = 0;
-            foreach (var sf in sndukFunds)
-            {
-                bool matched = dbFundsBySndukId.ContainsKey(sf.Id) ||
-                    (!string.IsNullOrWhiteSpace(sf.Code) && dbFundsByCode.ContainsKey(sf.Code.Trim().ToUpperInvariant()));
-                if (matched)
-                {
-                    matchedFoundCount++;
-                }
-
-                var p = ParseDecimal(sf.CurrentPrice);
-                if (!p.HasValue || p.Value <= 0)
-                {
-                    nullPriceCount++;
-                }
-            }
-
-            if (allDbFunds.Count > 0 && matchedFoundCount < (allDbFunds.Count / 2))
-            {
-                throw new InvalidOperationException(
-                    $"Price sync payload broken: found only {matchedFoundCount}/{allDbFunds.Count} funds (<50%). Aborting sync with zero writes.");
-            }
-
-            if (sndukFunds.Length > 0 && nullPriceCount > (sndukFunds.Length / 2))
-            {
-                throw new InvalidOperationException(
-                    $"Price sync payload broken: {nullPriceCount}/{sndukFunds.Length} funds have null/missing prices (>50%). Aborting sync with zero writes.");
-            }
+            FundPricePayloadValidator.EnsureValid(allDbFunds, dbFundsBySndukId, dbFundsByCode, sndukFunds);
 
             var tz = Meezan.Infrastructure.BackgroundJobs.Hosted.FundSyncBackgroundService.ResolveCairoTimeZone();
             var nowCairoDate = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz).Date;
@@ -164,117 +134,15 @@ public sealed class FundPriceSyncService : IFundPriceSyncService
 
                 try
                 {
-                    var price = ParseDecimal(sndukFund.CurrentPrice);
-                    if (price.HasValue && price.Value > 0)
-                    {
-                        existingFund.CurrentPrice = price.Value;
-                    }
-
-                    if (sndukFund.DailyChange != null)
-                    {
-                        var dc = ParseDecimal(sndukFund.DailyChange);
-                        if (dc.HasValue)
-                        {
-                            existingFund.DailyChange = dc.Value;
-                        }
-                    }
-
-                    if (sndukFund.Returns != null)
-                    {
-                        var r1m = ParseDecimal(sndukFund.Returns.M1);
-                        if (r1m.HasValue) existingFund.Return1M = r1m.Value;
-
-                        var r3m = ParseDecimal(sndukFund.Returns.M3);
-                        if (r3m.HasValue) existingFund.Return3M = r3m.Value;
-
-                        var r6m = ParseDecimal(sndukFund.Returns.M6);
-                        if (r6m.HasValue) existingFund.Return6M = r6m.Value;
-
-                        var r1y = ParseDecimal(sndukFund.Returns.Y1);
-                        if (r1y.HasValue) existingFund.Return1Y = r1y.Value;
-
-                        var r3y = ParseDecimal(sndukFund.Returns.Y3);
-                        if (r3y.HasValue) existingFund.Return3Y = r3y.Value;
-                    }
-
-                    existingFund.PricesUpdatedAt = DateTime.UtcNow;
-                    fundRepo.Update(existingFund);
-
-
-                    // Upsert today's point in FundPriceHistory using real source date
-                    if (price.HasValue && price.Value > 0)
-                    {
-                        var parsedSourceDate = ParseDateTime(sndukFund.UpdatedAt)?.Date;
-                        // If source has not updated today, we use the parsed real source date (or nowCairoDate only if no date found).
-                        var pointDate = parsedSourceDate ?? nowCairoDate;
-                        var existingPoint = await priceRepo.GetByFundIdAndDateAsync(existingFund.Id, pointDate, cancellationToken);
-                        if (existingPoint == null)
-                        {
-                            await priceRepo.AddRangeAsync(new[]
-                            {
-                                new FundPriceHistory
-                                {
-                                    FundId = existingFund.Id,
-                                    Date = pointDate,
-                                    Price = price.Value,
-                                    Change = existingFund.DailyChange,
-                                    CreatedAt = DateTime.UtcNow
-                                }
-                            }, cancellationToken);
-                        }
-                        else
-                        {
-                            existingPoint.Price = price.Value;
-                            existingPoint.Change = existingFund.DailyChange;
-                            priceRepo.UpdateRange(new[] { existingPoint });
-                        }
-
-                        // Auto-heal: Request last ~14 days (1M) and insert missing dates (insert-only)
-                        try
-                        {
-                            var healPerf = await sndukClient.GetFundPerformanceAsync(existingFund.SndukId, "1M", cancellationToken);
-                            if (healPerf?.Data != null && healPerf.Data.Length > 0)
-                            {
-                                var existingRecent = await priceRepo.GetByFundIdAndDateRangeAsync(
-                                    existingFund.Id,
-                                    pointDate.AddDays(-14),
-                                    pointDate,
-                                    cancellationToken);
-                                var existingDatesSet = existingRecent.Select(p => p.Date.Date).ToHashSet();
-                                var healMissing = new List<FundPriceHistory>();
-
-                                foreach (var pt in healPerf.Data)
-                                {
-                                    if (!DateTime.TryParse(pt.Date, out var ptDate)) continue;
-                                    var d = ptDate.Date;
-                                    if (d < pointDate.AddDays(-14) || d > pointDate) continue;
-                                    if (d.DayOfWeek == DayOfWeek.Friday || d.DayOfWeek == DayOfWeek.Saturday) continue;
-                                    if (existingDatesSet.Contains(d)) continue;
-                                    if (!decimal.TryParse(pt.Price, out var ptPrice) || ptPrice <= 0) continue;
-
-                                    healMissing.Add(new FundPriceHistory
-                                    {
-                                        FundId = existingFund.Id,
-                                        Date = d,
-                                        Price = ptPrice,
-                                        Change = ParseDecimal(pt.Change),
-                                        Performance = ParseDecimal(pt.Performance),
-                                        CreatedAt = DateTime.UtcNow
-                                    });
-                                    existingDatesSet.Add(d);
-                                }
-
-                                if (healMissing.Count > 0)
-                                {
-                                    await priceRepo.AddRangeAsync(healMissing, cancellationToken);
-                                }
-                            }
-                        }
-                        catch (Exception healEx)
-                        {
-                            _logger.LogWarning(healEx, "Auto-heal recent prices failed for fund {Code}", existingFund.Code);
-                        }
-                    }
+                    await FundPricePointUpdater.UpdateFundAndHistoryAsync(
+                        existingFund,
+                        sndukFund,
+                        fundRepo,
+                        priceRepo,
+                        sndukClient,
+                        nowCairoDate,
+                        _logger,
+                        cancellationToken);
 
                     updatedFunds++;
                     detail.Status = FundSyncDetailStatus.Success;
@@ -386,7 +254,4 @@ public sealed class FundPriceSyncService : IFundPriceSyncService
 
         return runner.RunAsync(dryRun, specificFundId, cancellationToken);
     }
-
-    private static decimal? ParseDecimal(string? value) => FundSyncParsers.ParseDecimal(value);
-    private static DateTime? ParseDateTime(string? value) => FundSyncParsers.ParseDateTime(value);
 }

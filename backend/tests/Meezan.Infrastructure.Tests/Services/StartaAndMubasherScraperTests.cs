@@ -1,7 +1,3 @@
-using Meezan.Infrastructure.Funds.Clients;
-using Meezan.Infrastructure.Integrations.Scraping.Clients;
-using Xunit;
-
 namespace Meezan.Infrastructure.Tests.Scraping;
 
 public class StartaAndMubasherScraperTests

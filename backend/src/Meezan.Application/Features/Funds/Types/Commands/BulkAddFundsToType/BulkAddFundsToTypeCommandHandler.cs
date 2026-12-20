@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.BulkAddFundsToType;
 
-public sealed class BulkAddFundsToTypeCommandHandler : IRequestHandler<BulkAddFundsToTypeCommand, Result<BulkAddFundsToTypeResultDto>>
+public sealed class BulkAddFundsToTypeCommandHandler : IRequestHandler<BulkAddFundsToTypeCommand, ApiResponse<BulkAddFundsToTypeResultDto>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundRepository _fundRepo;
@@ -28,10 +28,10 @@ public sealed class BulkAddFundsToTypeCommandHandler : IRequestHandler<BulkAddFu
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<BulkAddFundsToTypeResultDto>> Handle(BulkAddFundsToTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<BulkAddFundsToTypeResultDto>> Handle(BulkAddFundsToTypeCommand request, CancellationToken cancellationToken)
     {
         var targetType = await _typeDefRepo.GetByIdAsync(request.TypeId, cancellationToken);
-        if (targetType == null) return Error.NotFound("FundTypeDefinitionNotFound", "");
+        if (targetType == null) return ApiResponse<BulkAddFundsToTypeResultDto>.NotFound("FundTypeDefinitionNotFound");
 
         var fundIds = request.FundIds ?? new List<int>();
         var allFunds = await _fundRepo.GetAllAsync(cancellationToken);
@@ -75,6 +75,6 @@ public sealed class BulkAddFundsToTypeCommandHandler : IRequestHandler<BulkAddFu
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new BulkAddFundsToTypeResultDto(activeFunds.Count, failed);
+        return ApiResponse<BulkAddFundsToTypeResultDto>.Success(new BulkAddFundsToTypeResultDto(activeFunds.Count, failed));
     }
 }

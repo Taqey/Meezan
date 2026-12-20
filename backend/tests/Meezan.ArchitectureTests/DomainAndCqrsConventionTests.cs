@@ -1,9 +1,9 @@
-using System.Reflection;
 using MediatR;
 using Meezan.Application.Common.Events;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Primitives;
 using NetArchTest.Rules;
+using System.Reflection;
 
 namespace Meezan.ArchitectureTests;
 

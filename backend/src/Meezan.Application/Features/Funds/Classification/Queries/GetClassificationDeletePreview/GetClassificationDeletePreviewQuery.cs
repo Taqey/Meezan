@@ -1,6 +1,6 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetClassificationDeletePreview;
 
-public sealed record GetClassificationDeletePreviewQuery(int Id) : IRequest<Result<ClassificationDeletePreviewDto>>;
+public sealed record GetClassificationDeletePreviewQuery(int Id) : IRequest<ApiResponse<ClassificationDeletePreviewDto>>;

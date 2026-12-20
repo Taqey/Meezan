@@ -3,12 +3,12 @@ using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Stocks.DTOs;
 
 namespace Meezan.Application.Features.Stocks.Commands.RemoveFromSector;
 
-public sealed class RemoveFromSectorCommandHandler : IRequestHandler<RemoveFromSectorCommand, Result<StockManagementItemDto>>
+public sealed class RemoveFromSectorCommandHandler : IRequestHandler<RemoveFromSectorCommand, ApiResponse<StockManagementItemDto>>
 {
     private readonly IStockRepository _stockRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -27,12 +27,12 @@ public sealed class RemoveFromSectorCommandHandler : IRequestHandler<RemoveFromS
         _sectorDailyService = sectorDailyService;
     }
 
-    public async Task<Result<StockManagementItemDto>> Handle(RemoveFromSectorCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<StockManagementItemDto>> Handle(RemoveFromSectorCommand request, CancellationToken cancellationToken)
     {
         var stock = await _stockRepository.GetByIdAsync(request.StockId, cancellationToken);
         if (stock is null)
         {
-            return Error.NotFound("StockNotFound", $"Stock with Id {request.StockId} not found.");
+            return ApiResponse<StockManagementItemDto>.NotFound($"Stock with Id {request.StockId} not found.");
         }
 
         var oldSectorId = stock.SectorId;
@@ -63,8 +63,8 @@ public sealed class RemoveFromSectorCommandHandler : IRequestHandler<RemoveFromS
             }
         }
 
-        return new StockManagementItemDto(
+        return ApiResponse<StockManagementItemDto>.Success(new StockManagementItemDto(
             stock.Id, stock.Ticker, stock.NameAr, stock.NameEn,
-            null, null, null, stock.IsManual, stock.IsActive);
+            null, null, null, stock.IsManual, stock.IsActive));
     }
 }

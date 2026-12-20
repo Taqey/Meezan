@@ -1,6 +1,6 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting;
 
-public record UpdateJobSettingCommand(string JobKey, bool Enabled) : IRequest<Result<UpdateJobSettingResultDto>>;
+public record UpdateJobSettingCommand(string JobKey, bool Enabled) : IRequest<ApiResponse<UpdateJobSettingResultDto>>;

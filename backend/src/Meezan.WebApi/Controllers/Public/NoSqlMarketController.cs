@@ -1,5 +1,10 @@
-using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Application.Common.Interfaces.NoSql;
+using MediatR;
+using Meezan.Application.Features.NoSqlMarket.Dtos;
+using Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlFundHistory;
+using Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlHealth;
+using Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlSimilarFundsGraph;
+using Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlStockSnapshot;
+using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -8,101 +13,161 @@ namespace Meezan.WebApi.Controllers.Public;
 
 /// <summary>
 /// Exposes the 4-layer data pipeline (L1 OutputCache -> L2 Redis -> L3 MongoDB -> L4 SQL Server)
-/// for Time-Series fund NAV history, stock snapshots, and MongoDB $graphLookup fund similarity.
+/// for time-series fund NAV history, stock snapshots, and MongoDB graph similarity queries.
 /// </summary>
 [ApiController]
 [Route("api/nosql")]
 public sealed class NoSqlMarketController : ControllerBase
 {
-    private readonly IMarketCacheService _cache;
-    private readonly IMarketNoSqlStore _mongo;
+    private readonly IMediator _mediator;
+    private readonly ILogger<NoSqlMarketController> _logger;
 
-    public NoSqlMarketController(IMarketCacheService cache, IMarketNoSqlStore mongo)
+    public NoSqlMarketController(
+        IMediator mediator,
+        ILogger<NoSqlMarketController> logger)
     {
-        _cache = cache;
-        _mongo = mongo;
+        _mediator = mediator;
+        _logger = logger;
     }
 
+    /// <summary>
+    /// Returns health and connectivity status for the Redis and MongoDB layers.
+    /// </summary>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>NoSQL pipeline health status.</returns>
+    /// <response code="200">NoSQL health status retrieved successfully.</response>
+    /// <response code="400">Failed to retrieve NoSQL health status.</response>
     [HttpGet("health")]
-    public async Task<IActionResult> GetHealth(CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<NoSqlHealthDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<NoSqlHealthDto>>> GetHealth(CancellationToken ct)
     {
-        var redisPing = await _cache.PingAsync(ct);
-        var mongoHealth = await _mongo.GetHealthAsync(ct);
-        return Ok(new
+        var result = await _mediator.Send(new GetNoSqlHealthQuery(), ct);
+
+        if (!result.IsSuccess)
         {
-            l1OutputCache = "Active",
-            l2Cache = new { provider = _cache.ProviderName, connected = redisPing },
-            l3MongoDb = mongoHealth,
-            l4SqlServer = "Active (ACID)"
-        });
+            _logger.LogWarning(
+                "Get NoSQL health failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return BadRequest(new ApiErrorResponse(result.Message, HttpContext.TraceIdentifier));
+        }
+
+        return Ok(new ApiHttpResponse<NoSqlHealthDto>(
+            Message: "NoSQL health retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Returns time-series NAV history for a mutual fund across the requested range.
+    /// </summary>
+    /// <param name="slug">Unique fund slug identifier.</param>
+    /// <param name="range">Requested time range (defaults to 1Y).</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Historical NAV series for the fund.</returns>
+    /// <response code="200">Fund history retrieved successfully.</response>
+    /// <response code="400">Failed to retrieve fund history.</response>
     [HttpGet("funds/{slug}/history")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
-    public async Task<IActionResult> GetFundHistory(
+    [ProducesResponseType(typeof(ApiHttpResponse<NoSqlFundHistoryDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<NoSqlFundHistoryDto>>> GetFundHistory(
         [FromRoute] string slug,
         [FromQuery] string range = "1Y",
         CancellationToken ct = default)
     {
-        var cacheKey = $"nosql:fund-hist:{slug.ToLowerInvariant()}:{range.ToUpperInvariant()}";
-        var cached = await _cache.GetAsync<List<NoSqlNavPoint>>(cacheKey, ct);
-        if (cached is not null && cached.Count > 0)
-            return Ok(new { source = "L2-Redis", slug, range, count = cached.Count, points = cached });
+        var result = await _mediator.Send(new GetNoSqlFundHistoryQuery(slug, range), ct);
 
-        DateTime? fromUtc = range.ToUpperInvariant() switch
+        if (!result.IsSuccess)
         {
-            "1W" => DateTime.UtcNow.AddDays(-7),
-            "1M" => DateTime.UtcNow.AddMonths(-1),
-            "3M" => DateTime.UtcNow.AddMonths(-3),
-            "6M" => DateTime.UtcNow.AddMonths(-6),
-            "YTD" => new DateTime(DateTime.UtcNow.Year, 1, 1, 0, 0, 0, DateTimeKind.Utc),
-            "1Y" => DateTime.UtcNow.AddYears(-1),
-            "3Y" => DateTime.UtcNow.AddYears(-3),
-            "5Y" => DateTime.UtcNow.AddYears(-5),
-            _ => null
-        };
+            _logger.LogWarning(
+                "Get NoSQL fund history failed | Slug={Slug} | Range={Range} | Reason={Reason} | TraceId={TraceId}",
+                slug,
+                range,
+                result.Message,
+                HttpContext.TraceIdentifier);
 
-        var points = await _mongo.GetFundNavHistoryAsync(slug, fromUtc, ct);
-        if (points.Count > 0)
-            await _cache.SetAsync(cacheKey, points, TimeSpan.FromMinutes(5), ct);
+            return BadRequest(new ApiErrorResponse(result.Message, HttpContext.TraceIdentifier));
+        }
 
-        return Ok(new { source = "L3-MongoDB", slug, range, count = points.Count, points });
+        return Ok(new ApiHttpResponse<NoSqlFundHistoryDto>(
+            Message: "Fund history retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Returns a similarity graph of related mutual funds computed from MongoDB graph lookup.
+    /// </summary>
+    /// <param name="slug">Unique fund slug identifier.</param>
+    /// <param name="depth">Traversal depth for similarity graph lookup (defaults to 2).</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Graph of similar funds and relationships.</returns>
+    /// <response code="200">Similar funds graph retrieved successfully.</response>
+    /// <response code="400">Failed to retrieve similar funds graph.</response>
     [HttpGet("funds/{slug}/similar-graph")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
-    public async Task<IActionResult> GetSimilarFundsGraph(
+    [ProducesResponseType(typeof(ApiHttpResponse<NoSqlSimilarFundsGraphDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<NoSqlSimilarFundsGraphDto>>> GetSimilarFundsGraph(
         [FromRoute] string slug,
         [FromQuery] int depth = 2,
         CancellationToken ct = default)
     {
-        var cacheKey = $"nosql:fund-graph:{slug.ToLowerInvariant()}:d{depth}";
-        var cached = await _cache.GetAsync<List<NoSqlFundGraphNode>>(cacheKey, ct);
-        if (cached is not null && cached.Count > 0)
-            return Ok(new { source = "L2-Redis", slug, depth, count = cached.Count, nodes = cached });
+        var result = await _mediator.Send(new GetNoSqlSimilarFundsGraphQuery(slug, depth), ct);
 
-        var nodes = await _mongo.GetSimilarFundsGraphAsync(slug, depth, ct);
-        if (nodes.Count > 0)
-            await _cache.SetAsync(cacheKey, nodes, TimeSpan.FromMinutes(10), ct);
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Get similar funds graph failed | Slug={Slug} | Depth={Depth} | Reason={Reason} | TraceId={TraceId}",
+                slug,
+                depth,
+                result.Message,
+                HttpContext.TraceIdentifier);
 
-        return Ok(new { source = "L3-MongoDB-$graphLookup", slug, depth, count = nodes.Count, nodes });
+            return BadRequest(new ApiErrorResponse(result.Message, HttpContext.TraceIdentifier));
+        }
+
+        return Ok(new ApiHttpResponse<NoSqlSimilarFundsGraphDto>(
+            Message: "Similar funds graph retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Returns the latest cached or persisted snapshot for a stock ticker.
+    /// </summary>
+    /// <param name="ticker">Stock ticker symbol.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Latest stock snapshot payload.</returns>
+    /// <response code="200">Stock snapshot retrieved successfully.</response>
+    /// <response code="404">Stock snapshot not found.</response>
     [HttpGet("stocks/{ticker}/snapshot")]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
-    public async Task<IActionResult> GetStockSnapshot(
+    [ProducesResponseType(typeof(ApiHttpResponse<NoSqlStockSnapshotResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<NoSqlStockSnapshotResultDto>>> GetStockSnapshot(
         [FromRoute] string ticker,
         CancellationToken ct = default)
     {
-        var cacheKey = $"nosql:stock:{ticker.ToUpperInvariant()}";
-        var cached = await _cache.GetAsync<NoSqlStockSnapshot>(cacheKey, ct);
-        if (cached is not null)
-            return Ok(new { source = "L2-Redis", snapshot = cached });
+        var result = await _mediator.Send(new GetNoSqlStockSnapshotQuery(ticker), ct);
 
-        var snap = await _mongo.GetStockSnapshotAsync(ticker, ct);
-        if (snap is null) return NotFound();
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Get stock snapshot failed | Ticker={Ticker} | Reason={Reason} | TraceId={TraceId}",
+                ticker,
+                result.Message,
+                HttpContext.TraceIdentifier);
 
-        await _cache.SetAsync(cacheKey, snap, TimeSpan.FromMinutes(5), ct);
-        return Ok(new { source = "L3-MongoDB", snapshot = snap });
+            return NotFound(new ApiErrorResponse(result.Message, HttpContext.TraceIdentifier));
+        }
+
+        return Ok(new ApiHttpResponse<NoSqlStockSnapshotResultDto>(
+            Message: "Stock snapshot retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 }

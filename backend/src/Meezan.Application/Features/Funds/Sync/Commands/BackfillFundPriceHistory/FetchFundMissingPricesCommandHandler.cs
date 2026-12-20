@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 
 namespace Meezan.Application.Features.Funds.Sync.Commands.BackfillFundPriceHistory;
 
 public sealed class FetchFundMissingPricesCommandHandler
-    : IRequestHandler<FetchFundMissingPricesCommand, Result<FetchFundMissingPricesResultDto>>
+    : IRequestHandler<FetchFundMissingPricesCommand, ApiResponse<FetchFundMissingPricesResultDto>>
 {
     private readonly IFundPriceSyncService _syncService;
 
@@ -15,7 +16,7 @@ public sealed class FetchFundMissingPricesCommandHandler
         _syncService = syncService;
     }
 
-    public async Task<Result<FetchFundMissingPricesResultDto>> Handle(
+    public async Task<ApiResponse<FetchFundMissingPricesResultDto>> Handle(
         FetchFundMissingPricesCommand request,
         CancellationToken cancellationToken)
     {
@@ -29,23 +30,23 @@ public sealed class FetchFundMissingPricesCommandHandler
 
             if (result.AlreadyRunning)
             {
-                return Error.Conflict("FundMissingPricesAlreadyRunning", result.Message, result);
+                return ApiResponse<FetchFundMissingPricesResultDto>.Conflict(result.Message);
             }
 
             if (result.OnCooldown)
             {
-                return Error.Conflict("FundMissingPricesCooldown", result.Message, result);
+                return ApiResponse<FetchFundMissingPricesResultDto>.Conflict(result.Message);
             }
 
-            return result;
+            return ApiResponse<FetchFundMissingPricesResultDto>.Success(result);
         }
         catch (KeyNotFoundException ex)
         {
-            return Error.NotFound("FundNotFound", ex.Message);
+            return ApiResponse<FetchFundMissingPricesResultDto>.NotFound(ex.Message);
         }
         catch (Exception ex)
         {
-            return Error.Validation("FetchFundMissingPricesError", ex.Message);
+            return ApiResponse<FetchFundMissingPricesResultDto>.Failure(ex.Message, ErrorType.Validation);
         }
     }
 }

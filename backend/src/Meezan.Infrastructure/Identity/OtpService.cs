@@ -1,6 +1,6 @@
+using Meezan.Application.Common.Interfaces.Caching;
 using System.Security.Cryptography;
 using System.Text;
-using Meezan.Application.Common.Interfaces.Caching;
 
 namespace Meezan.Infrastructure.Identity;
 
@@ -9,13 +9,6 @@ public sealed class OtpService : IOtpService
     private const int MaxAttempts = 5;
     private static readonly TimeSpan DefaultOtpTtl = TimeSpan.FromMinutes(10);
     private readonly IMarketCacheService _cache;
-
-    private sealed class OtpEntry
-    {
-        public required byte[] CodeHash { get; init; }
-        public required string UserId { get; init; }
-        public int Attempts { get; set; }
-    }
 
     public OtpService(IMarketCacheService cache)
     {

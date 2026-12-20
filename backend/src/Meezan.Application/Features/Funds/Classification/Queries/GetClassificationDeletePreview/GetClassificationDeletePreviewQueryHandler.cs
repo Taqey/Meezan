@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetClassificationDeletePreview;
 
-public sealed class GetClassificationDeletePreviewQueryHandler : IRequestHandler<GetClassificationDeletePreviewQuery, Result<ClassificationDeletePreviewDto>>
+public sealed class GetClassificationDeletePreviewQueryHandler : IRequestHandler<GetClassificationDeletePreviewQuery, ApiResponse<ClassificationDeletePreviewDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -21,10 +21,10 @@ public sealed class GetClassificationDeletePreviewQueryHandler : IRequestHandler
         _classification = classification;
     }
 
-    public async Task<Result<ClassificationDeletePreviewDto>> Handle(GetClassificationDeletePreviewQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ClassificationDeletePreviewDto>> Handle(GetClassificationDeletePreviewQuery request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
-        if (node == null) return Error.NotFound("NodeNotFound", "");
+        if (node == null) return ApiResponse<ClassificationDeletePreviewDto>.NotFound("NodeNotFound");
 
         var desc = await _classification.GetDescendantIdsAsync(request.Id, cancellationToken);
         var funds = (await _fundRepo.GetAllAsync(cancellationToken)).Where(f => f.IsActive).ToList();
@@ -37,7 +37,7 @@ public sealed class GetClassificationDeletePreviewQueryHandler : IRequestHandler
         var allNodes = await _nodeRepo.GetAllAsync(includeDeleted: true, cancellationToken);
         var childCount = allNodes.Count(n => n.ParentId == request.Id && !n.IsDeleted);
 
-        return new ClassificationDeletePreviewDto
+        return ApiResponse<ClassificationDeletePreviewDto>.Success(new ClassificationDeletePreviewDto
         {
             Node = new AdminNodeBriefDto
             {
@@ -49,6 +49,6 @@ public sealed class GetClassificationDeletePreviewQueryHandler : IRequestHandler
             DirectFunds = direct,
             DescendantFunds = inSubtree,
             ChildNodes = childCount
-        };
+        });
     }
 }

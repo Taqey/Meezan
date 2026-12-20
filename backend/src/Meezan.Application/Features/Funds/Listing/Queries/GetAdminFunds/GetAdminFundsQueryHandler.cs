@@ -3,9 +3,9 @@ namespace Meezan.Application.Features.Funds.Listing.Queries.GetAdminFunds;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Common.Models.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
-public class GetAdminFundsQueryHandler : IRequestHandler<GetAdminFundsQuery, Result<AdminFundsResultDto>>
+public class GetAdminFundsQueryHandler : IRequestHandler<GetAdminFundsQuery, ApiResponse<AdminFundsResultDto>>
 {
     private readonly IFundRepository _fundRepo;
 
@@ -14,7 +14,7 @@ public class GetAdminFundsQueryHandler : IRequestHandler<GetAdminFundsQuery, Res
         _fundRepo = fundRepo;
     }
 
-    public async Task<Result<AdminFundsResultDto>> Handle(GetAdminFundsQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<AdminFundsResultDto>> Handle(GetAdminFundsQuery request, CancellationToken cancellationToken)
     {
         var filter = new FundListFilter
         {
@@ -24,11 +24,11 @@ public class GetAdminFundsQueryHandler : IRequestHandler<GetAdminFundsQuery, Res
             PageSize = request.PageSize
         };
         var (items, totalCount) = await _fundRepo.QueryPagedAsync(filter, cancellationToken);
-        return new AdminFundsResultDto(
+        return ApiResponse<AdminFundsResultDto>.Success(new AdminFundsResultDto(
             items,
             totalCount,
             request.Page,
             request.PageSize,
-            (int)Math.Ceiling((double)totalCount / request.PageSize));
+            (int)Math.Ceiling((double)totalCount / request.PageSize)));
     }
 }

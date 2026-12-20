@@ -1,11 +1,13 @@
-using Meezan.WebApi.Contracts.Auth;
-using Meezan.WebApi.Contracts.Me;
-using Meezan.WebApi.Contracts.PasswordReset;
-using Meezan.WebApi.Contracts.TwoFactor;
-using System.Security.Claims;
+using MediatR;
+using Meezan.Application.Common.Interfaces.Security;
+using Meezan.Application.Features.Auth.Dtos;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
-using Meezan.WebApi.Auth;
+using Microsoft.Extensions.DependencyInjection;
+using Meezan.WebApi.Contracts.Auth;
+using Meezan.WebApi.Contracts.Common;
+using Meezan.WebApi.Contracts.PasswordReset;
+using Meezan.WebApi.Contracts.TwoFactor;
 using Meezan.WebApi.Controllers.Public;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -18,6 +20,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using System.Security.Claims;
 
 namespace Meezan.Infrastructure.Tests.Auth;
 
@@ -134,79 +137,99 @@ public class AuthSecurityTests
     public async Task PasswordReset_Works_Via_Email_And_Phone_Otp()
     {
         var (_, um, rm, tokenService, otp, delivery, twoFactor, _) = CreateHarness();
-        var authCtrl = new AuthController(um, rm, tokenService, twoFactor, NullLogger<AuthController>.Instance);
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, NullLogger<IdentityAuthService>.Instance));
+        services.AddSingleton<IPasswordResetAppService>(new PasswordResetAppService(um, otp, delivery, tokenService));
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Meezan.Application.DependencyInjection).Assembly));
+        using var sp = services.BuildServiceProvider();
+        var mediator = sp.GetRequiredService<IMediator>();
+
+        var authCtrl = new AuthController(mediator, NullLogger<AuthController>.Instance);
         await authCtrl.Register(new RegisterRequest("sara@meezan.eg", "OldPass123", "سارة", "+201001234567"), CancellationToken.None);
 
-        var resetCtrl = new PasswordResetController(um, otp, delivery, tokenService);
+        var resetCtrl = new PasswordResetController(mediator, NullLogger<PasswordResetController>.Instance);
 
         // Phone OTP reset
         var forgotPhone = Assert.IsType<OkObjectResult>(
-            await resetCtrl.Forgot(new ForgotPasswordRequest("phone", "+201001234567"), CancellationToken.None));
-        var previewCode = forgotPhone.Value!.GetType().GetProperty("devPreviewCode")!.GetValue(forgotPhone.Value)!.ToString()!;
+            (await resetCtrl.Forgot(new ForgotPasswordRequest("phone", "+201001234567"), CancellationToken.None)).Result);
+        var forgotDto = Assert.IsType<ApiHttpResponse<ForgotPasswordResponseDto>>(forgotPhone.Value).Data!;
+        var previewCode = forgotDto.DevPreviewCode!;
 
         var verifyRes = Assert.IsType<OkObjectResult>(
-            resetCtrl.VerifyOtp(new VerifyOtpRequest("phone", "+201001234567", previewCode)));
-        var resetToken = verifyRes.Value!.GetType().GetProperty("resetToken")!.GetValue(verifyRes.Value)!.ToString()!;
+            (await resetCtrl.VerifyOtp(new VerifyOtpRequest("phone", "+201001234567", previewCode), CancellationToken.None)).Result);
+        var resetToken = Assert.IsType<ApiHttpResponse<VerifyOtpResponseDto>>(verifyRes.Value).Data!.ResetToken;
 
-        Assert.IsType<OkObjectResult>(
-            await resetCtrl.Reset(new ResetPasswordRequest(resetToken, "NewPass456"), CancellationToken.None));
+        var resetRes = Assert.IsType<OkObjectResult>(
+            (await resetCtrl.Reset(new ResetPasswordRequest(resetToken, "NewPass456"), CancellationToken.None)).Result);
+        Assert.IsType<ApiHttpMessageResponse>(resetRes.Value);
 
         // Old password fails, new password succeeds
-        Assert.IsType<UnauthorizedObjectResult>(
-            await authCtrl.Login(new LoginRequest("sara@meezan.eg", "OldPass123"), CancellationToken.None));
+        var oldLogin = Assert.IsType<ObjectResult>(
+            (await authCtrl.Login(new LoginRequest("sara@meezan.eg", "OldPass123"), CancellationToken.None)).Result);
+        Assert.Equal(401, oldLogin.StatusCode);
         Assert.IsType<OkObjectResult>(
-            await authCtrl.Login(new LoginRequest("sara@meezan.eg", "NewPass456"), CancellationToken.None));
+            (await authCtrl.Login(new LoginRequest("sara@meezan.eg", "NewPass456"), CancellationToken.None)).Result);
+    }
+
+    private sealed class StubCurrentUser : ICurrentUser
+    {
+        public string? UserId { get; set; }
+        public string? UserName => UserId;
+        public bool IsAuthenticated => !string.IsNullOrWhiteSpace(UserId);
     }
 
     [Fact]
     public async Task TwoFactor_Enable_Challenge_Verify_And_Disable_Work()
     {
         var (_, um, rm, tokenService, _, _, twoFactor, _) = CreateHarness();
-        var authCtrl = new AuthController(um, rm, tokenService, twoFactor, NullLogger<AuthController>.Instance);
+        var currentUser = new StubCurrentUser();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton<ICurrentUser>(currentUser);
+        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, NullLogger<IdentityAuthService>.Instance));
+        services.AddSingleton<ITwoFactorAppService>(new TwoFactorAppService(um, twoFactor, tokenService));
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Meezan.Application.DependencyInjection).Assembly));
+        using var sp = services.BuildServiceProvider();
+        var mediator = sp.GetRequiredService<IMediator>();
+
+        var authCtrl = new AuthController(mediator, NullLogger<AuthController>.Instance);
         var regOk = Assert.IsType<OkObjectResult>(
-            await authCtrl.Register(new RegisterRequest("omar@meezan.eg", "OmarPass12", "عمر", "+201112223344"), CancellationToken.None));
-        var session = Assert.IsType<AuthSessionDto>(regOk.Value);
+            (await authCtrl.Register(new RegisterRequest("omar@meezan.eg", "OmarPass12", "عمر", "+201112223344"), CancellationToken.None)).Result);
+        var session = Assert.IsType<ApiHttpResponse<AuthSessionResultDto>>(regOk.Value).Data!;
 
         var user = await um.FindByIdAsync(session.User.Id);
         Assert.NotNull(user);
+        currentUser.UserId = user!.Id;
 
-        var twoCtrl = new TwoFactorController(um, twoFactor, tokenService)
-        {
-            ControllerContext = new ControllerContext
-            {
-                HttpContext = new DefaultHttpContext
-                {
-                    User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, user!.Id) }, "Test"))
-                }
-            }
-        };
+        var twoCtrl = new TwoFactorController(mediator, NullLogger<TwoFactorController>.Instance);
 
-        var setupOk = Assert.IsType<OkObjectResult>(await twoCtrl.Setup());
-        var setupDto = Assert.IsType<TwoFactorSetupDto>(setupOk.Value);
+        var setupOk = Assert.IsType<OkObjectResult>((await twoCtrl.Setup(CancellationToken.None)).Result);
+        var setupDto = Assert.IsType<ApiHttpResponse<TwoFactorSetupResultDto>>(setupOk.Value).Data!;
         Assert.Contains("otpauth://totp/Meezan:", setupDto.AuthenticatorUri);
 
         // Compute real RFC 6238 TOTP code from the authenticator shared key
         var validTotp = ComputeTotp(setupDto.SharedKey);
-        Assert.IsType<OkObjectResult>(await twoCtrl.Enable(new EnableTwoFactorRequest(validTotp)));
+        Assert.IsType<OkObjectResult>((await twoCtrl.Enable(new EnableTwoFactorRequest(validTotp), CancellationToken.None)).Result);
 
         // Login now returns requiresTwoFactor = true
         var loginRes = Assert.IsType<OkObjectResult>(
-            await authCtrl.Login(new LoginRequest("omar@meezan.eg", "OmarPass12"), CancellationToken.None));
-        var req2fa = (bool)loginRes.Value!.GetType().GetProperty("requiresTwoFactor")!.GetValue(loginRes.Value)!;
-        var challenge = loginRes.Value!.GetType().GetProperty("challengeToken")!.GetValue(loginRes.Value)!.ToString()!;
-        Assert.True(req2fa);
+            (await authCtrl.Login(new LoginRequest("omar@meezan.eg", "OmarPass12"), CancellationToken.None)).Result);
+        var loginOutcome = Assert.IsType<ApiHttpResponse<LoginOutcomeDto>>(loginRes.Value).Data!;
+        var challengeDto = loginOutcome.Challenge!;
+        Assert.True(challengeDto.RequiresTwoFactor);
 
         // Send email OTP for 2FA login and verify
         var sendOtpRes = Assert.IsType<OkObjectResult>(
-            await twoCtrl.SendLoginOtp(new SendLoginOtpRequest(challenge, "email"), CancellationToken.None));
-        var emailOtp = sendOtpRes.Value!.GetType().GetProperty("devPreviewCode")!.GetValue(sendOtpRes.Value)!.ToString()!;
+            (await twoCtrl.SendLoginOtp(new SendLoginOtpRequest(challengeDto.ChallengeToken, "email"), CancellationToken.None)).Result);
+        var emailOtp = Assert.IsType<ApiHttpResponse<SendLoginOtpResponseDto>>(sendOtpRes.Value).Data!.DevPreviewCode!;
 
         var verifiedLogin = Assert.IsType<OkObjectResult>(
-            await twoCtrl.VerifyLogin(new VerifyLoginTwoFactorRequest(challenge, emailOtp, "email"), CancellationToken.None));
-        Assert.IsType<AuthSessionDto>(verifiedLogin.Value);
+            (await twoCtrl.VerifyLogin(new VerifyLoginTwoFactorRequest(challengeDto.ChallengeToken, emailOtp, "email"), CancellationToken.None)).Result);
+        Assert.IsType<ApiHttpResponse<AuthSessionResultDto>>(verifiedLogin.Value);
 
         // Disable 2FA with password
-        Assert.IsType<OkObjectResult>(await twoCtrl.Disable(new DisableTwoFactorRequest("OmarPass12", null)));
+        Assert.IsType<OkObjectResult>((await twoCtrl.Disable(new DisableTwoFactorRequest("OmarPass12", null), CancellationToken.None)).Result);
         Assert.False((await um.FindByIdAsync(user.Id))!.TwoFactorEnabled);
     }
 

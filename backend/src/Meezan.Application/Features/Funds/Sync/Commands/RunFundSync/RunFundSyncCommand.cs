@@ -1,7 +1,7 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Sync.Commands.RunFundSync;
 
-public sealed record RunFundSyncCommand(string TriggeredBy = "Manual") : IRequest<Result<FundSyncLog>>;
+public sealed record RunFundSyncCommand(string TriggeredBy = "Manual") : IRequest<ApiResponse<FundSyncLog>>;

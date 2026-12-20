@@ -1,13 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.UpdateClassificationNode;
 
-public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<UpdateClassificationNodeCommand, Result<AdminClassificationNodeDto>>
+public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<UpdateClassificationNodeCommand, ApiResponse<AdminClassificationNodeDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -29,13 +30,13 @@ public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<Upd
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<AdminClassificationNodeDto>> Handle(UpdateClassificationNodeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<AdminClassificationNodeDto>> Handle(UpdateClassificationNodeCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<AdminClassificationNodeDto>.NotFound("Node not found.");
         if (node.IsDeleted)
-            return Error.Validation("NodeDeleted", "العقدة محذوفة. استعدها أولاً.");
+            return ApiResponse<AdminClassificationNodeDto>.Failure("العقدة محذوفة. استعدها أولاً.", ErrorType.Validation);
 
         var now = DateTime.UtcNow;
 
@@ -43,7 +44,7 @@ public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<Upd
         {
             var (ok, err) = await _classification.ValidateSlugAsync(request.Slug, request.Id, cancellationToken);
             if (!ok)
-                return Error.Validation("InvalidSlug", err ?? "Invalid slug.");
+                return ApiResponse<AdminClassificationNodeDto>.Failure(err ?? "Invalid slug.", ErrorType.Validation);
 
             var oldSlug = node.Slug;
             node.Slug = request.Slug.Trim().ToLowerInvariant();
@@ -120,7 +121,7 @@ public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<Upd
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         var directCount = await _overrideRepo.CountByNodeIdAsync(node.Id, cancellationToken);
-        return new AdminClassificationNodeDto
+        return ApiResponse<AdminClassificationNodeDto>.Success(new AdminClassificationNodeDto
         {
             Id = node.Id,
             ParentId = node.ParentId,
@@ -146,6 +147,6 @@ public sealed class UpdateClassificationNodeCommandHandler : IRequestHandler<Upd
             UpdatedBy = node.UpdatedBy,
             DirectCount = directCount,
             TotalCount = directCount
-        };
+        });
     }
 }

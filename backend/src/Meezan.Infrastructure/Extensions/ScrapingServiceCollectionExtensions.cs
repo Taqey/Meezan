@@ -1,16 +1,16 @@
-using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Repositories.Market;
 using Meezan.Application.Common.Interfaces.Repositories.Scraping;
+using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
 using Meezan.Application.Common.Interfaces.Repositories.System;
-using Meezan.Infrastructure.Persistence.Repositories.Market;
-using Meezan.Infrastructure.Persistence.Repositories.Scraping;
-using Meezan.Infrastructure.Persistence.Repositories.Stocks;
 using Meezan.Infrastructure.BackgroundJobs.Hosted;
 using Meezan.Infrastructure.BackgroundJobs.Jobs;
 using Meezan.Infrastructure.Integrations.Scraping.Clients;
 using Meezan.Infrastructure.Integrations.Scraping.Processing;
+using Meezan.Infrastructure.Persistence.Repositories.Market;
+using Meezan.Infrastructure.Persistence.Repositories.Scraping;
+using Meezan.Infrastructure.Persistence.Repositories.Stocks;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.Extensions;

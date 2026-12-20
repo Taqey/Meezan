@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { FinancialInput } from '@/lib/finance-engine';
 import type { PortfolioHolding } from '@/components/assistant/types';
 import {
@@ -26,14 +26,14 @@ export function useAssistantProfile(user: unknown) {
         if (user) {
           const [prof, holds] = await Promise.all([
             apiFetch<{ hasProfile: boolean; profileJson: string }>('/api/me/profile', { auth: true }).catch(() => null),
-            apiFetch<PortfolioHolding[]>('/api/me/holdings', { auth: true }).catch(() => []),
+            apiFetch<PaginatedOrList<PortfolioHolding>>('/api/me/holdings', { auth: true }).catch(() => []),
           ]);
           if (!active) return;
           if (prof?.hasProfile && prof.profileJson && prof.profileJson !== '{}') {
             setInput({ ...DEFAULT_INPUT, ...JSON.parse(prof.profileJson) });
             setHasCompleted(true);
           }
-          if (Array.isArray(holds)) setHoldings(holds);
+          setHoldings(unwrapPaginationItems<PortfolioHolding>(holds));
         } else {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {

@@ -2,13 +2,13 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Shariah;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Shariah;
 using Microsoft.Extensions.Logging;
 
 namespace Meezan.Application.Features.Shariah.Commands.RecomputeVerdicts;
 
-public class RecomputeVerdictsCommandHandler : IRequestHandler<RecomputeVerdictsCommand, Result<RecomputeVerdictsResult>>
+public class RecomputeVerdictsCommandHandler : IRequestHandler<RecomputeVerdictsCommand, ApiResponse<RecomputeVerdictsResult>>
 {
     private readonly IStockRepository _stocks;
     private readonly IShariahComplianceRepository _compliance;
@@ -33,7 +33,7 @@ public class RecomputeVerdictsCommandHandler : IRequestHandler<RecomputeVerdicts
         _logger = logger;
     }
 
-    public async Task<Result<RecomputeVerdictsResult>> Handle(RecomputeVerdictsCommand request, CancellationToken ct)
+    public async Task<ApiResponse<RecomputeVerdictsResult>> Handle(RecomputeVerdictsCommand request, CancellationToken ct)
     {
         // Idempotent full recompute via the ONE shared verdict service: Halal ratio
         // verdict first, then the aggregated overall verdict (boards + EGX33 +
@@ -96,7 +96,7 @@ public class RecomputeVerdictsCommandHandler : IRequestHandler<RecomputeVerdicts
         }
 
         await _uow.SaveChangesAsync(ct);
-        return new RecomputeVerdictsResult(true, all.Count, recomputed, changed, failed,
-            $"أُعيد حساب {recomputed} سهمًا وتغيّرت {changed} أحكامًا (فشل: {failed}).");
+        return ApiResponse<RecomputeVerdictsResult>.Success(new RecomputeVerdictsResult(true, all.Count, recomputed, changed, failed,
+            $"أُعيد حساب {recomputed} سهمًا وتغيّرت {changed} أحكامًا (فشل: {failed})."));
     }
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { API_BASE, apiFetch } from '@/lib/api';
+import { API_BASE, apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import { SNAPPY_SPRING } from '@/components/motion/MeezanMotion';
 
 interface ProviderStatus {
@@ -61,9 +61,11 @@ export function OAuthButtons({ onNotice }: { onNotice?: (msg: string) => void })
 
   useEffect(() => {
     let active = true;
-    apiFetch<ProviderStatus[]>('/api/auth/oauth/providers')
-      .then((list) => {
-        if (!active || !Array.isArray(list)) return;
+    apiFetch<PaginatedOrList<ProviderStatus>>('/api/auth/oauth/providers')
+      .then((res) => {
+        if (!active) return;
+        const list = unwrapPaginationItems<ProviderStatus>(res);
+        if (list.length === 0) return;
         const map: Record<string, boolean> = {};
         for (const p of list) map[p.provider.toLowerCase()] = p.configured;
         setAvailability(map);

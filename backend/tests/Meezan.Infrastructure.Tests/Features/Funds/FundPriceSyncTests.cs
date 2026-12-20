@@ -1,8 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Exceptions;
 using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Interfaces.Storage;
-using Meezan.Application.Common.Models.Funds;
 using Meezan.Application.Features.Funds.Sync.Commands.RunFundPriceSync;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 using Meezan.Domain.Entities;
@@ -117,11 +115,11 @@ public class FundPriceSyncTests : IClassFixture<WebApplicationFactory<Program>>
     {
         using var scope = _factory.Services.CreateScope();
         var result = await scope.ServiceProvider.GetRequiredService<ISender>().Send(new RunFundPriceSyncCommand(by));
-        if (result.IsFailure)
+        if (!result.IsSuccess)
         {
-            throw new BadRequestException(result.Error.Message);
+            throw new BadRequestException(result.Message);
         }
-        return result.Value;
+        return result.Data!;
     }
 
     [Fact]
@@ -242,7 +240,7 @@ public class FundPriceSyncTests : IClassFixture<WebApplicationFactory<Program>>
         var result = await sender.Send(new Meezan.Application.Features.Funds.Sync.Queries.GetFundSyncStatus.GetFundSyncStatusQuery());
 
         Assert.True(result.IsSuccess);
-        var dto = result.Value;
+        var dto = result.Data!;
         Assert.False(dto.IsRunning);
         Assert.Equal("Prices", dto.Mode);
         Assert.Equal("Manual", dto.TriggeredBy);
@@ -262,7 +260,7 @@ public class FundPriceSyncTests : IClassFixture<WebApplicationFactory<Program>>
 
         var statusResult = await sender.Send(new Meezan.Application.Features.Funds.Sync.Queries.GetFundSyncStatus.GetFundSyncStatusQuery());
         Assert.True(statusResult.IsSuccess);
-        var status = statusResult.Value;
+        var status = statusResult.Data!;
         Assert.True(status.IsRunning);
         Assert.Equal("Full", status.Mode);
         Assert.Equal(172, status.TotalFunds);
@@ -274,8 +272,8 @@ public class FundPriceSyncTests : IClassFixture<WebApplicationFactory<Program>>
         tracker.SetCompleted("Done successfully");
         var completedResult = await sender.Send(new Meezan.Application.Features.Funds.Sync.Queries.GetFundSyncStatus.GetFundSyncStatusQuery());
         Assert.True(completedResult.IsSuccess);
-        Assert.False(completedResult.Value.IsRunning);
-        Assert.Equal("Done successfully", completedResult.Value.LastResultSummary);
+        Assert.False(completedResult.Data!.IsRunning);
+        Assert.Equal("Done successfully", completedResult.Data!.LastResultSummary);
     }
 
     [Fact]
@@ -314,7 +312,7 @@ public class FundPriceSyncTests : IClassFixture<WebApplicationFactory<Program>>
         var sender = scope.ServiceProvider.GetRequiredService<ISender>();
         var result = await sender.Send(new RunFundPriceSyncCommand("Manual"));
 
-        Assert.True(result.IsFailure);
-        Assert.Contains("Another sync run is already in progress", result.Error.Message);
+        Assert.False(result.IsSuccess);
+        Assert.Contains("Another sync run is already in progress", result.Message);
     }
 }

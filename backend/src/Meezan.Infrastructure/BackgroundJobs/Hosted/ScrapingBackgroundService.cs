@@ -61,27 +61,27 @@ public class ScrapingBackgroundService : BackgroundService
             try
             {
                 using var scope = _serviceProvider.CreateScope();
-                var sender = scope.ServiceProvider.GetRequiredService<ISender>();
-                var result = await sender.Send(
+                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+                var result = await mediator.Send(
                     new RunCombinedScrapeCommand(
                         TriggeredBy: "Scheduled-LiveDaily",
                         Bucket: ScrapeDataBucket.LiveDaily),
                     stoppingToken);
 
-                if (result.IsSuccess)
+                if (result.IsSuccess && result.Data is not null)
                 {
                     _logger.LogInformation(
                         "Daily scrape completed. Stocks: {Total}, Succeeded: {Succeeded}, Failed: {Failed}, Duration: {Duration}s",
-                        result.Value.TotalStocks, result.Value.Succeeded, result.Value.Failed,
-                        (int)result.Value.Duration.TotalSeconds);
+                        result.Data.TotalStocks, result.Data.Succeeded, result.Data.Failed,
+                        (int)result.Data.Duration.TotalSeconds);
 
                     // Publish guard: if fewer than 80% of all stocks have a price for the new trading date,
                     // do not publish new sector rows, keep showing the last good day, log an error.
-                    if (result.Value.TotalStocks > 0 &&
-                        ((decimal)result.Value.Succeeded / result.Value.TotalStocks) < 0.80m)
+                    if (result.Data.TotalStocks > 0 &&
+                        ((decimal)result.Data.Succeeded / result.Data.TotalStocks) < 0.80m)
                     {
                         _logger.LogError("Publish guard failed: only {Succeeded}/{Total} stocks succeeded (< 80%). Sector daily calculation skipped.",
-                            result.Value.Succeeded, result.Value.TotalStocks);
+                            result.Data.Succeeded, result.Data.TotalStocks);
                     }
                     else
                     {
@@ -107,7 +107,7 @@ public class ScrapingBackgroundService : BackgroundService
                 }
                 else
                 {
-                    _logger.LogWarning("Daily scrape failed: {Error}", result.Error.Message);
+                    _logger.LogWarning("Daily scrape failed: {Error}", result.Message);
                 }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

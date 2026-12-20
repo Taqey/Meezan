@@ -1,8 +1,7 @@
 using MediatR;
-using Meezan.Application.Features.Funds.Listing.Queries.GetFunds;
-using Meezan.Application.Features.Funds.Listing.Queries.GetFundStats;
-using Meezan.Application.Features.Indices.Queries.GetIndicesList;
-using Meezan.Application.Features.Scraping.Queries.GetStocksList;
+using Meezan.Application.Features.Market.DTOs;
+using Meezan.Application.Features.Market.Queries.GetPublicOverview;
+using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -17,48 +16,46 @@ namespace Meezan.WebApi.Controllers.Public;
 [Route("api/public/overview")]
 public class OverviewController : ControllerBase
 {
-    private readonly ISender _sender;
+    private readonly IMediator _mediator;
+    private readonly ILogger<OverviewController> _logger;
 
-    public OverviewController(ISender sender)
+    public OverviewController(
+        IMediator mediator,
+        ILogger<OverviewController> logger)
     {
-        _sender = sender;
+        _mediator = mediator;
+        _logger = logger;
     }
 
+    /// <summary>
+    /// Returns aggregated counts, top-performing funds, and market indices for the public landing page.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Public overview snapshot data.</returns>
+    /// <response code="200">Overview retrieved successfully.</response>
+    /// <response code="400">Failed to retrieve overview data.</response>
     [HttpGet]
     [OutputCache(PolicyName = WebApiPerformanceExtensions.MarketRead60Policy)]
-    public async Task<IActionResult> GetOverview(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<PublicOverviewDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<PublicOverviewDto>>> GetOverview(
+        CancellationToken cancellationToken)
     {
-        var fundStatsRes = await _sender.Send(new GetFundStatsQuery(), cancellationToken);
-        var topFundsRes = await _sender.Send(new GetFundsQuery
-        {
-            Page = 1,
-            PageSize = 6,
-            SortBy = "return1Y",
-            SortDir = "desc"
-        }, cancellationToken);
-        var indicesRes = await _sender.Send(new GetIndicesListQuery(), cancellationToken);
-        var allStocksRes = await _sender.Send(new GetStocksListQuery(
-            1, 1, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null), cancellationToken);
-        var shariahStocksRes = await _sender.Send(new GetStocksListQuery(
-            1, 1, null, null, null, null, null, null,
-            "Compliant", null, null, null, null, null, null, null), cancellationToken);
+        var result = await _mediator.Send(new GetPublicOverviewQuery(), cancellationToken);
 
-        var fundStats = fundStatsRes.IsSuccess ? fundStatsRes.Value : null;
-        var topFunds = topFundsRes.IsSuccess ? topFundsRes.Value.Items : new();
-        var indices = indicesRes.IsSuccess ? indicesRes.Value : new();
-        var totalStocks = allStocksRes.IsSuccess ? allStocksRes.Value.TotalCount : 0;
-        var shariahStocks = shariahStocksRes.IsSuccess ? shariahStocksRes.Value.TotalCount : 0;
-
-        return Ok(new
+        if (!result.IsSuccess)
         {
-            totalFunds = fundStats?.TotalCount ?? 0,
-            shariahFunds = fundStats?.IslamicCount ?? 0,
-            totalStocks,
-            shariahStocks,
-            totalIndices = indices.Count,
-            topFunds,
-            indices
-        });
+            _logger.LogWarning(
+                "Get public overview failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return BadRequest(new ApiErrorResponse(result.Message, HttpContext.TraceIdentifier));
+        }
+
+        return Ok(new ApiHttpResponse<PublicOverviewDto>(
+            Message: "Overview retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 }

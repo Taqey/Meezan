@@ -1,8 +1,6 @@
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
-using Meezan.Application.Common.Models.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Domain.Models;
 
 namespace Meezan.Infrastructure.Funds.Queries;
 

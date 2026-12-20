@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Listing.Dtos;
 
 namespace Meezan.Application.Features.Funds.Listing.Queries.GetFundAssetManagers;
 
-public sealed class GetFundAssetManagersQueryHandler : IRequestHandler<GetFundAssetManagersQuery, Result<List<FundAssetManagerOptionDto>>>
+public sealed class GetFundAssetManagersQueryHandler : IRequestHandler<GetFundAssetManagersQuery, ApiResponse<List<FundAssetManagerOptionDto>>>
 {
     private readonly IFundReadQuery _readQuery;
 
@@ -14,6 +14,6 @@ public sealed class GetFundAssetManagersQueryHandler : IRequestHandler<GetFundAs
         _readQuery = readQuery;
     }
 
-    public async Task<Result<List<FundAssetManagerOptionDto>>> Handle(GetFundAssetManagersQuery request, CancellationToken cancellationToken)
-        => await _readQuery.GetAssetManagersAsync(cancellationToken);
+    public async Task<ApiResponse<List<FundAssetManagerOptionDto>>> Handle(GetFundAssetManagersQuery request, CancellationToken cancellationToken)
+        => ApiResponse<List<FundAssetManagerOptionDto>>.Success(await _readQuery.GetAssetManagersAsync(cancellationToken));
 }

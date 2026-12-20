@@ -1,13 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.BulkAddClassificationFunds;
 
-public sealed class BulkAddClassificationFundsCommandHandler : IRequestHandler<BulkAddClassificationFundsCommand, Result<BulkAddFundsResultDto>>
+public sealed class BulkAddClassificationFundsCommandHandler : IRequestHandler<BulkAddClassificationFundsCommand, ApiResponse<BulkAddFundsResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -29,13 +30,13 @@ public sealed class BulkAddClassificationFundsCommandHandler : IRequestHandler<B
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<BulkAddFundsResultDto>> Handle(BulkAddClassificationFundsCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<BulkAddFundsResultDto>> Handle(BulkAddClassificationFundsCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.NodeId, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<BulkAddFundsResultDto>.NotFound("Node not found.");
         if (node.IsDeleted)
-            return Error.Validation("NodeDeleted", "العقدة محذوفة.");
+            return ApiResponse<BulkAddFundsResultDto>.Failure("العقدة محذوفة.", ErrorType.Validation);
 
         int added = 0, failed = 0;
         var errors = new List<string>();
@@ -109,11 +110,11 @@ public sealed class BulkAddClassificationFundsCommandHandler : IRequestHandler<B
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new BulkAddFundsResultDto
+        return ApiResponse<BulkAddFundsResultDto>.Success(new BulkAddFundsResultDto
         {
             Added = added,
             Failed = failed,
             Errors = errors
-        };
+        });
     }
 }

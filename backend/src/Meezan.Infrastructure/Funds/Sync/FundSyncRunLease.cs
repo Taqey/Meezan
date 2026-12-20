@@ -1,6 +1,5 @@
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
 using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Funds.Sync;

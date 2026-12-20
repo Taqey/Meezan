@@ -1,5 +1,3 @@
-using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
 using Meezan.Infrastructure.Persistence;
 using Meezan.Infrastructure.Tests.Features.Funds;
 using Meezan.Infrastructure.Tests.Testing;
@@ -9,8 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
-using System.Text.Json;
-using Xunit;
 
 namespace Meezan.Infrastructure.Tests.Features.Sectors;
 

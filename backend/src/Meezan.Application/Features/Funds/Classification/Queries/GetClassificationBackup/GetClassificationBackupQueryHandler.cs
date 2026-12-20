@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetClassificationBackup;
 
-public sealed class GetClassificationBackupQueryHandler : IRequestHandler<GetClassificationBackupQuery, Result<List<FundClassificationBackup>>>
+public sealed class GetClassificationBackupQueryHandler : IRequestHandler<GetClassificationBackupQuery, ApiResponse<List<FundClassificationBackup>>>
 {
     private readonly IFundClassificationBackupRepository _repo;
 
@@ -14,8 +14,8 @@ public sealed class GetClassificationBackupQueryHandler : IRequestHandler<GetCla
         _repo = repo;
     }
 
-    public async Task<Result<List<FundClassificationBackup>>> Handle(GetClassificationBackupQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<FundClassificationBackup>>> Handle(GetClassificationBackupQuery request, CancellationToken cancellationToken)
     {
-        return await _repo.GetAllAsync(cancellationToken);
+        return ApiResponse<List<FundClassificationBackup>>.Success(await _repo.GetAllAsync(cancellationToken));
     }
 }

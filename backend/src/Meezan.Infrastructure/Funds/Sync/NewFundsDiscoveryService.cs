@@ -4,8 +4,6 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
-using Meezan.Infrastructure.Funds.Classification;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 

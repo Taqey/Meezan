@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.UpdateFundCategory;
 
-public sealed class UpdateFundCategoryCommandHandler : IRequestHandler<UpdateFundCategoryCommand, Result<FundCategory>>
+public sealed class UpdateFundCategoryCommandHandler : IRequestHandler<UpdateFundCategoryCommand, ApiResponse<FundCategory>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
     private readonly IFundCategoryChangeLogRepository _changeLogRepo;
@@ -22,12 +22,12 @@ public sealed class UpdateFundCategoryCommandHandler : IRequestHandler<UpdateFun
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<FundCategory>> Handle(UpdateFundCategoryCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundCategory>> Handle(UpdateFundCategoryCommand request, CancellationToken cancellationToken)
     {
         var category = await _categoryRepo.GetByIdAsync(request.Id, cancellationToken);
         if (category == null)
         {
-            return Error.NotFound("CategoryNotFound", $"{nameof(FundCategory)} with id '{request.Id}' was not found.");
+            return ApiResponse<FundCategory>.NotFound($"{nameof(FundCategory)} with id '{request.Id}' was not found.");
         }
 
         var oldNameAr = category.NameAr;
@@ -61,6 +61,6 @@ public sealed class UpdateFundCategoryCommandHandler : IRequestHandler<UpdateFun
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return category;
+        return ApiResponse<FundCategory>.Success(category);
     }
 }

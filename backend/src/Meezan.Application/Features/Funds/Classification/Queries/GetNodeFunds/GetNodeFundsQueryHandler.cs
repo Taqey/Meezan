@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetNodeFunds;
 
-public sealed class GetNodeFundsQueryHandler : IRequestHandler<GetNodeFundsQuery, Result<GetNodeFundsResultDto>>
+public sealed class GetNodeFundsQueryHandler : IRequestHandler<GetNodeFundsQuery, ApiResponse<GetNodeFundsResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -21,10 +21,10 @@ public sealed class GetNodeFundsQueryHandler : IRequestHandler<GetNodeFundsQuery
         _classification = classification;
     }
 
-    public async Task<Result<GetNodeFundsResultDto>> Handle(GetNodeFundsQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<GetNodeFundsResultDto>> Handle(GetNodeFundsQuery request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
-        if (node == null) return Error.NotFound("NodeNotFound", "");
+        if (node == null) return ApiResponse<GetNodeFundsResultDto>.NotFound("NodeNotFound");
 
         var funds = (await _fundRepo.GetAllAsync(cancellationToken)).Where(f => f.IsActive).ToList();
         var ctx = await _classification.LoadContextAsync(cancellationToken);
@@ -71,7 +71,7 @@ public sealed class GetNodeFundsQueryHandler : IRequestHandler<GetNodeFundsQuery
         var items = rows.Skip((request.Page - 1) * request.PageSize).Take(request.PageSize).ToList();
         var path = await _classification.GetPathAsync(request.Id, cancellationToken);
 
-        return new GetNodeFundsResultDto
+        return ApiResponse<GetNodeFundsResultDto>.Success(new GetNodeFundsResultDto
         {
             Node = new AdminNodeBriefDto
             {
@@ -92,6 +92,6 @@ public sealed class GetNodeFundsQueryHandler : IRequestHandler<GetNodeFundsQuery
             Page = request.Page,
             PageSize = request.PageSize,
             TotalPages = (int)Math.Ceiling(total / (double)request.PageSize)
-        };
+        });
     }
 }

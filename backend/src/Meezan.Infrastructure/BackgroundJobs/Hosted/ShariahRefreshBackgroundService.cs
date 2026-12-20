@@ -43,16 +43,16 @@ public class ShariahRefreshBackgroundService : BackgroundService
 
                 _logger.LogInformation("ShariahRefreshBackgroundService tick: triggering quarterly refresh");
                 using var scope = _serviceProvider.CreateScope();
-                var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
 
-                var result = await sender.Send(new RefreshShariahDataCommand(TriggeredBy: "Scheduled"), stoppingToken);
-                if (result.IsSuccess)
+                var result = await mediator.Send(new RefreshShariahDataCommand(TriggeredBy: "Scheduled"), stoppingToken);
+                if (result.IsSuccess && result.Data is not null)
                 {
                     _logger.LogInformation(
                         "Quarterly shariah refresh completed. Success: {Success}, PctUpdated: {PctUpdated}, StocksRefreshed: {Refreshed}",
-                        result.Value.Success,
-                        result.Value.PctUpdatedCount,
-                        result.Value.StocksFullyRefreshedCount);
+                        result.Data.Success,
+                        result.Data.PctUpdatedCount,
+                        result.Data.StocksFullyRefreshedCount);
 
                     var invalidator = scope.ServiceProvider.GetService<IMarketCacheInvalidator>();
                     if (invalidator is not null)
@@ -60,7 +60,7 @@ public class ShariahRefreshBackgroundService : BackgroundService
                 }
                 else
                 {
-                    _logger.LogWarning("Quarterly shariah refresh failed: {Error}", result.Error.Message);
+                    _logger.LogWarning("Quarterly shariah refresh failed: {Error}", result.Message);
                 }
 
                 nextRun = DateTime.UtcNow.Add(Interval);

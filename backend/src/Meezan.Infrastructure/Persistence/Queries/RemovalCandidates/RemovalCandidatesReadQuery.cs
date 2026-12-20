@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Interfaces.Queries.RemovalCandidates;
 using Meezan.Application.Common.Services.Market;
-using Meezan.Application.Features.RemovalCandidates.DTOs;
+using Meezan.Application.Features.Stocks.RemovalCandidates.DTOs;
 using Meezan.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 

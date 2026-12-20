@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { apiFetch, clearApiGetCache } from '@/lib/api';
+import { apiFetch, clearApiGetCache, formatApiError } from '@/lib/api';
 import type { FundSyncRunItem, ScrapeStatusResponse } from '@/components/admin/types';
 import type { ScraperProvider } from '@/components/admin/admin-utils';
 
@@ -90,7 +90,7 @@ export function useAdminOps(params: {
         await loadSettings();
         notify(`تم تبديل مزود سحب الأسهم إلى ${provider} بنجاح.`, 'ok', 'تبديل السكرابر');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر تبديل المزود.', 'err', 'تبديل السكرابر');
+        notify(formatApiError(err, 'تعذر تبديل المزود.', true), 'err', 'تبديل السكرابر');
       } finally {
         setBusyOp(null);
       }
@@ -111,7 +111,7 @@ export function useAdminOps(params: {
         setJobSettings((prev) => ({ ...prev, [jobKey]: next }));
         notify(`${next ? 'تم تفعيل' : 'تم إيقاف'} جدولة ${jobKey} بنجاح.`, 'ok', `جدولة ${jobKey}`);
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر تعديل الجدولة.', 'err', `جدولة ${jobKey}`);
+        notify(formatApiError(err, 'تعذر تعديل الجدولة.', true), 'err', `جدولة ${jobKey}`);
       } finally {
         setBusyOp(null);
       }
@@ -131,7 +131,7 @@ export function useAdminOps(params: {
       setFundSyncEnabled(next);
       notify(`${next ? 'تم تفعيل' : 'تم إيقاف'} مزامنة الصناديق التلقائية.`, 'ok', 'جدولة FundSync');
     } catch (err) {
-      notify(err instanceof Error ? err.message : 'تعذر تعديل مزامنة الصناديق.', 'err', 'جدولة FundSync');
+      notify(formatApiError(err, 'تعذر تعديل مزامنة الصناديق.', true), 'err', 'جدولة FundSync');
     } finally {
       setBusyOp(null);
     }
@@ -151,7 +151,7 @@ export function useAdminOps(params: {
         clearApiGetCache();
         await loadTelemetry();
       } catch (err) {
-        notify(err instanceof Error ? err.message : `تعذر تنفيذ ${label}.`, 'err', label);
+        notify(formatApiError(err, `تعذر تنفيذ ${label}.`, true), 'err', label);
       } finally {
         setBusyOp(null);
       }

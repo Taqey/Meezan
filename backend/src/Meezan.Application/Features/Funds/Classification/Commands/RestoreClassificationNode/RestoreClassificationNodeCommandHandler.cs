@@ -1,13 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.RestoreClassificationNode;
 
-public sealed class RestoreClassificationNodeCommandHandler : IRequestHandler<RestoreClassificationNodeCommand, Result<AdminClassificationNodeDto>>
+public sealed class RestoreClassificationNodeCommandHandler : IRequestHandler<RestoreClassificationNodeCommand, ApiResponse<AdminClassificationNodeDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -29,17 +30,17 @@ public sealed class RestoreClassificationNodeCommandHandler : IRequestHandler<Re
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<AdminClassificationNodeDto>> Handle(RestoreClassificationNodeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<AdminClassificationNodeDto>> Handle(RestoreClassificationNodeCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<AdminClassificationNodeDto>.NotFound("Node not found.");
         if (!node.IsDeleted)
-            return Error.Validation("NodeNotDeleted", "العقدة ليست محذوفة.");
+            return ApiResponse<AdminClassificationNodeDto>.Failure("العقدة ليست محذوفة.", ErrorType.Validation);
 
         var (ok, err) = await _classification.ValidateSlugAsync(node.Slug, request.Id, cancellationToken);
         if (!ok)
-            return Error.Validation("RestoreFailed", $"تعذرت الاستعادة: {err}");
+            return ApiResponse<AdminClassificationNodeDto>.Failure($"تعذرت الاستعادة: {err}", ErrorType.Validation);
 
         if (node.ParentId.HasValue)
         {
@@ -69,7 +70,7 @@ public sealed class RestoreClassificationNodeCommandHandler : IRequestHandler<Re
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         var directCount = await _overrideRepo.CountByNodeIdAsync(node.Id, cancellationToken);
-        return new AdminClassificationNodeDto
+        return ApiResponse<AdminClassificationNodeDto>.Success(new AdminClassificationNodeDto
         {
             Id = node.Id,
             ParentId = node.ParentId,
@@ -95,6 +96,6 @@ public sealed class RestoreClassificationNodeCommandHandler : IRequestHandler<Re
             UpdatedBy = node.UpdatedBy,
             DirectCount = directCount,
             TotalCount = directCount
-        };
+        });
     }
 }

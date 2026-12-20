@@ -1,10 +1,10 @@
 using Meezan.Application;
-using Meezan.Application.Common.Interfaces.Assistant;
-using Meezan.Application.Features.Assistant.Services;
 using Meezan.Infrastructure;
+using Meezan.Infrastructure.Extensions;
 using Meezan.Infrastructure.Identity;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
+using Meezan.WebApi.Common;
 using Meezan.WebApi.Extensions;
 using Meezan.WebApi.Middleware;
 using Meezan.WebApi.Services.Caching;
@@ -89,7 +89,7 @@ builder.Services.AddScoped<IOtpService, OtpService>();
 builder.Services.AddScoped<IOtpDeliveryService, OtpDeliveryService>();
 builder.Services.AddScoped<ITwoFactorService, TwoFactorService>();
 builder.Services.AddScoped<IOAuthProviderService, OAuthProviderService>();
-builder.Services.AddScoped<IFundRecommendationService, FundRecommendationService>();
+builder.Services.AddIdentityAppServices();
 
 // Authentication: JWT Bearer (primary for Users & Admins) + legacy AdminApiKey scheme
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "Meezan.Api";
@@ -252,20 +252,3 @@ app.MapControllers();
 app.Run();
 
 public partial class Program { }
-
-/// <summary>Serves ONLY real image types from /fund-logos (never HTML/SVG-executed content).</summary>
-internal sealed class ImageContentTypeProvider : FileExtensionContentTypeProvider
-{
-    public static readonly ImageContentTypeProvider Instance = new();
-
-    public ImageContentTypeProvider()
-    {
-        // Remove every mapping, then allow only the five raster formats we store.
-        foreach (var ext in Mappings.Keys.ToList())
-        {
-            if (ext is ".png" or ".jpg" or ".jpeg" or ".webp" or ".gif") continue;
-            Mappings.Remove(ext);
-        }
-        Mappings[".svg"] = "text/plain";
-    }
-}

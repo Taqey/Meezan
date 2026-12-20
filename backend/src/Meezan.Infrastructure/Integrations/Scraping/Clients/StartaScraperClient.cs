@@ -1,10 +1,6 @@
-using AngleSharp;
-using AngleSharp.Html.Dom;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
-using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace Meezan.Infrastructure.Integrations.Scraping.Clients;
 
@@ -35,17 +31,6 @@ public class StartaScraperClient : IStockScraperClient
         { "NDRL", "NDRL." },
         { "KORA", "KORA..." }
     };
-
-    public record StartaCompanyQuote(
-        string Symbol,
-        string NameEn,
-        string NameAr,
-        string SectorName,
-        decimal? Price,
-        string? Currency,
-        decimal? ChangePct,
-        bool IsStale
-    );
 
     public StartaScraperClient(
         HttpClient httpClient,
@@ -210,110 +195,7 @@ public class StartaScraperClient : IStockScraperClient
         }
     }
 
-    public static async Task<List<StartaCompanyQuote>> ParseStartaCompaniesHtmlAsync(string html, CancellationToken ct)
-    {
-        var config = Configuration.Default;
-        using var context = BrowsingContext.New(config);
-        var doc = await context.OpenAsync(req => req.Content(html), ct) as IHtmlDocument;
-        if (doc is null) return new List<StartaCompanyQuote>();
-
-        var results = new List<StartaCompanyQuote>();
-        var rows = doc.QuerySelectorAll("tbody tr");
-
-        foreach (var row in rows)
-        {
-            var cols = row.QuerySelectorAll("td");
-            if (cols.Length < 6) continue;
-
-            // Starta table layout:
-            // cols[0]: Index / rank (e.g. "1")
-            // cols[1]: Names (English + Arabic)
-            // cols[2]: Symbol (e.g. "COMI")
-            // cols[3]: Sector (e.g. "Banks")
-            // cols[4]: Price & Currency (e.g. "127.31", "2.53 USD", "—")
-            // cols[5]: Change (e.g. "+1.18%", "-0.54%")
-            // cols[6]: Market Cap (e.g. "430.8B")
-
-            // Col 1 (index 1): Names
-            var nameCol = cols[1];
-            var nameArElem = nameCol.QuerySelector("[dir='rtl']");
-            var nameAr = nameArElem?.TextContent?.Trim() ?? string.Empty;
-
-            var fullText = nameCol.TextContent.Trim();
-            var nameEn = !string.IsNullOrEmpty(nameAr)
-                ? fullText.Replace(nameAr, "").Trim()
-                : fullText;
-
-            // Col 2 (index 2): Symbol
-            var symLink = cols[2].QuerySelector("a");
-            var symbol = (symLink?.TextContent ?? cols[2].TextContent).Trim();
-
-            // Col 3 (index 3): Sector
-            var sector = cols[3].TextContent.Trim();
-
-            // Col 4 (index 4): Price & Currency
-            var rawPrice = cols[4].TextContent.Trim();
-            var (price, currency, isStalePrice) = ParsePriceAndCurrency(rawPrice);
-
-            // Col 5 (index 5): Change
-            var rawChange = cols[5].TextContent.Trim();
-            var changePct = ParseChange(rawChange);
-
-            results.Add(new StartaCompanyQuote(
-                Symbol: symbol,
-                NameEn: nameEn,
-                NameAr: nameAr,
-                SectorName: sector,
-                Price: price,
-                Currency: currency,
-                ChangePct: isStalePrice ? 0m : changePct,
-                IsStale: isStalePrice
-            ));
-        }
-
-        return results;
-    }
-
-    private static (decimal? Price, string? Currency, bool IsStale) ParsePriceAndCurrency(string raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw) || raw.Contains("—"))
-            return (null, null, true);
-
-        // Strip unicode formatting marks like \u2066 and \u2069
-        var cleaned = raw.Replace("\u2066", "").Replace("\u2069", "").Replace(",", "").Trim();
-        string? curr = null;
-
-        if (cleaned.EndsWith("USD", StringComparison.OrdinalIgnoreCase))
-        {
-            curr = "USD";
-            cleaned = cleaned.Replace("USD", "", StringComparison.OrdinalIgnoreCase).Trim();
-        }
-        else if (cleaned.EndsWith("EGP", StringComparison.OrdinalIgnoreCase))
-        {
-            curr = "EGP";
-            cleaned = cleaned.Replace("EGP", "", StringComparison.OrdinalIgnoreCase).Trim();
-        }
-
-        if (decimal.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out var price))
-        {
-            return (price, curr, false);
-        }
-
-        return (null, curr, true);
-    }
-
-    private static decimal? ParseChange(string raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw) || raw.Contains("—"))
-            return 0m;
-
-        var cleaned = raw.Replace("\u2066", "").Replace("\u2069", "").Replace("%", "").Replace("+", "").Trim();
-        if (decimal.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out var val))
-        {
-            return val;
-        }
-
-        return 0m;
-    }
+    public static Task<List<StartaCompanyQuote>> ParseStartaCompaniesHtmlAsync(string html, CancellationToken ct)
+        => StartaCompaniesHtmlParser.ParseAsync(html, ct);
 }
 

@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Repositories.Scraping;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Scraping.DTOs;
+using Meezan.Application.Features.Scraping.Queries.GetScrapeStatus.Helpers;
 
 namespace Meezan.Application.Features.Scraping.Queries.GetScrapeStatus;
 
-public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery, Result<ScrapeStatusResponseDto>>
+public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery, ApiResponse<ScrapeStatusResponseDto>>
 {
     private readonly IScrapeProgressTracker _progress;
     private readonly IScrapeRunLogRepository _runLogRepo;
@@ -19,7 +20,7 @@ public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery,
         _runLogRepo = runLogRepo;
     }
 
-    public async Task<Result<ScrapeStatusResponseDto>> Handle(GetScrapeStatusQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ScrapeStatusResponseDto>> Handle(GetScrapeStatusQuery request, CancellationToken cancellationToken)
     {
         var all = _progress.GetAllSnapshots();
 
@@ -40,7 +41,7 @@ public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery,
             kvp => new JobProgressInfoDto(
                 JobKey: kvp.Key,
                 Status: kvp.Value.Status.ToString(),
-                Live: kvp.Value.Status is ScrapeRunStatus.NotRunning ? null : MapLive(kvp.Value),
+                Live: kvp.Value.Status is ScrapeRunStatus.NotRunning ? null : ScrapeStatusSnapshotMapper.MapLive(kvp.Value),
                 FinishedAt: kvp.Value.FinishedAt,
                 ErrorReason: kvp.Value.ErrorReason
             )
@@ -50,12 +51,12 @@ public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery,
         bool isActive = snapshot.Status is ScrapeRunStatus.Running or ScrapeRunStatus.Committing;
         if (isActive)
         {
-            return new ScrapeStatusResponseDto(
+            return ApiResponse<ScrapeStatusResponseDto>.Success(new ScrapeStatusResponseDto(
                 Status: snapshot.Status.ToString(),
-                Live: MapLive(snapshot),
+                Live: ScrapeStatusSnapshotMapper.MapLive(snapshot),
                 LastRun: null,
                 Jobs: jobsDict
-            );
+            ));
         }
 
         // When idle / completed / failed, also pull the last persisted run summary.
@@ -73,25 +74,11 @@ public class GetScrapeStatusQueryHandler : IRequestHandler<GetScrapeStatusQuery,
             HadErrors: lastLog.ErrorSummary is not null
         );
 
-        return new ScrapeStatusResponseDto(
+        return ApiResponse<ScrapeStatusResponseDto>.Success(new ScrapeStatusResponseDto(
             Status: snapshot.Status.ToString(),
-            Live: snapshot.Status is ScrapeRunStatus.NotRunning ? null : MapLive(snapshot),
+            Live: snapshot.Status is ScrapeRunStatus.NotRunning ? null : ScrapeStatusSnapshotMapper.MapLive(snapshot),
             LastRun: lastRun,
             Jobs: jobsDict
-        );
+        ));
     }
-
-    private static LiveProgressInfoDto MapLive(ScrapeProgressSnapshot s) => new(
-        TriggeredBy: s.TriggeredBy,
-        TotalStocks: s.TotalStocks,
-        ProcessedCount: s.ProcessedCount,
-        SucceededCount: s.SucceededCount,
-        FailedCount: s.FailedCount,
-        PercentComplete: s.PercentComplete,
-        CurrentStockTicker: s.CurrentStockTicker,
-        StartedAt: s.StartedAt,
-        ElapsedSeconds: s.ElapsedSeconds,
-        EstimatedSecondsRemaining: s.EstimatedSecondsRemaining,
-        JobKey: s.JobKey
-    );
 }

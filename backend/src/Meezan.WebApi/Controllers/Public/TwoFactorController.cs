@@ -1,125 +1,251 @@
+using MediatR;
+using Meezan.Application.Features.Auth.Commands.DisableTwoFactor;
+using Meezan.Application.Features.Auth.Commands.EnableTwoFactor;
+using Meezan.Application.Features.Auth.Commands.SendTwoFactorLoginOtp;
+using Meezan.Application.Features.Auth.Commands.SetupTwoFactor;
+using Meezan.Application.Features.Auth.Commands.VerifyTwoFactorLogin;
+using Meezan.Application.Features.Auth.Dtos;
+using Meezan.Application.Features.Auth.Queries.GetTwoFactorStatus;
+using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Contracts.TwoFactor;
-using System.Security.Claims;
-using Meezan.Infrastructure.Identity;
-using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Meezan.WebApi.Controllers.Public;
 
+/// <summary>
+/// Manages two-factor authentication setup, activation, deactivation, and login challenge verification.
+/// </summary>
 [ApiController]
 [Route("api/auth/2fa")]
 public class TwoFactorController : ControllerBase
 {
-    private readonly UserManager<ApplicationUser> _userManager;
-    private readonly ITwoFactorService _twoFactorService;
-    private readonly IAuthTokenService _tokenService;
+    private readonly IMediator _mediator;
+    private readonly ILogger<TwoFactorController> _logger;
 
     public TwoFactorController(
-        UserManager<ApplicationUser> userManager,
-        ITwoFactorService twoFactorService,
-        IAuthTokenService tokenService)
+        IMediator mediator,
+        ILogger<TwoFactorController> logger)
     {
-        _userManager = userManager;
-        _twoFactorService = twoFactorService;
-        _tokenService = tokenService;
+        _mediator = mediator;
+        _logger = logger;
     }
 
-
+    /// <summary>
+    /// Returns the authenticated user's current two-factor authentication status.
+    /// </summary>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Two-factor status metadata.</returns>
+    /// <response code="200">Two-factor status retrieved successfully.</response>
+    /// <response code="401">User is not authenticated.</response>
     [Authorize]
     [HttpGet("status")]
-    public async Task<IActionResult> Status()
+    [ProducesResponseType(typeof(ApiHttpResponse<TwoFactorStatusDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<TwoFactorStatusDto>>> Status(CancellationToken ct)
     {
-        var user = await GetCurrentUserAsync();
-        if (user is null) return Unauthorized();
-        return Ok(new
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new GetTwoFactorStatusQuery(), ct);
+
+        if (!result.IsSuccess)
         {
-            twoFactorEnabled = user.TwoFactorEnabled,
-            hasPhone = !string.IsNullOrWhiteSpace(user.PhoneNumber)
-        });
+            _logger.LogWarning("Get 2FA status failed | Reason={Reason} | TraceId={TraceId}", result.ErrorMessage, traceId);
+            return Unauthorized(new ApiErrorResponse(result.ErrorMessage ?? "Unauthorized.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<TwoFactorStatusDto>(
+            Message: "Two-factor status retrieved successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Generates authenticator setup details for enabling two-factor authentication.
+    /// </summary>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Shared key and authenticator URI for TOTP setup.</returns>
+    /// <response code="200">Two-factor setup details generated successfully.</response>
+    /// <response code="401">User is not authenticated.</response>
     [Authorize]
     [HttpPost("setup")]
-    public async Task<IActionResult> Setup()
+    [ProducesResponseType(typeof(ApiHttpResponse<TwoFactorSetupResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<TwoFactorSetupResultDto>>> Setup(CancellationToken ct)
     {
-        var user = await GetCurrentUserAsync();
-        if (user is null) return Unauthorized();
-        var setup = await _twoFactorService.GetOrCreateSetupAsync(user);
-        return Ok(setup);
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new SetupTwoFactorCommand(), ct);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning("Setup 2FA failed | Reason={Reason} | TraceId={TraceId}", result.ErrorMessage, traceId);
+            return Unauthorized(new ApiErrorResponse(result.ErrorMessage ?? "Unauthorized.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<TwoFactorSetupResultDto>(
+            Message: "Two-factor setup generated successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Enables two-factor authentication after verifying a valid TOTP code.
+    /// </summary>
+    /// <param name="req">Authenticator verification code payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Updated two-factor enabled state.</returns>
+    /// <response code="200">Two-factor authentication enabled successfully.</response>
+    /// <response code="400">Verification code is invalid.</response>
+    /// <response code="401">User is not authenticated.</response>
     [Authorize]
     [HttpPost("enable")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Enable([FromBody] EnableTwoFactorRequest req)
+    [ProducesResponseType(typeof(ApiHttpResponse<TwoFactorToggleResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<TwoFactorToggleResponseDto>>> Enable(
+        [FromBody] EnableTwoFactorRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.Code))
-            return BadRequest(new { message = "يرجى إدخال رمز التحقق المكون من 6 أرقام." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new EnableTwoFactorCommand(req.Code), ct);
 
-        var user = await GetCurrentUserAsync();
-        if (user is null) return Unauthorized();
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Enable 2FA failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-        var (ok, err) = await _twoFactorService.EnableAsync(user, req.Code);
-        if (!ok) return BadRequest(new { message = err });
+            return result.StatusCode == 401
+                ? Unauthorized(new ApiErrorResponse(result.ErrorMessage ?? "Unauthorized.", traceId))
+                : StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Failed to enable 2FA.", traceId));
+        }
 
-        return Ok(new { twoFactorEnabled = true, message = "تم تفعيل المصادقة الثنائية (2FA) لحسابك." });
+        return Ok(new ApiHttpResponse<TwoFactorToggleResponseDto>(
+            Message: "Two-factor authentication enabled successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Disables two-factor authentication after verifying the user's password or TOTP code.
+    /// </summary>
+    /// <param name="req">Password and/or TOTP verification code payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Updated two-factor disabled state.</returns>
+    /// <response code="200">Two-factor authentication disabled successfully.</response>
+    /// <response code="400">Verification failed or missing credentials.</response>
+    /// <response code="401">User is not authenticated.</response>
     [Authorize]
     [HttpPost("disable")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Disable([FromBody] DisableTwoFactorRequest req)
+    [ProducesResponseType(typeof(ApiHttpResponse<TwoFactorToggleResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<TwoFactorToggleResponseDto>>> Disable(
+        [FromBody] DisableTwoFactorRequest req,
+        CancellationToken ct)
     {
-        var user = await GetCurrentUserAsync();
-        if (user is null) return Unauthorized();
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new DisableTwoFactorCommand(req.Password, req.Code), ct);
 
-        var (ok, err) = await _twoFactorService.DisableAsync(user, req.Password, req.Code);
-        if (!ok) return BadRequest(new { message = err });
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Disable 2FA failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-        return Ok(new { twoFactorEnabled = false, message = "تم إيقاف المصادقة الثنائية لحسابك." });
+            return result.StatusCode == 401
+                ? Unauthorized(new ApiErrorResponse(result.ErrorMessage ?? "Unauthorized.", traceId))
+                : StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Failed to disable 2FA.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<TwoFactorToggleResponseDto>(
+            Message: "Two-factor authentication disabled successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Verifies a two-factor login challenge using an authenticator or OTP code and issues a session.
+    /// </summary>
+    /// <param name="req">Challenge token, verification code, and method payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Issued authentication session upon successful verification.</returns>
+    /// <response code="200">Two-factor login verified successfully.</response>
+    /// <response code="400">Verification code or method is invalid.</response>
+    /// <response code="401">Challenge token is invalid or expired.</response>
     [HttpPost("verify-login")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> VerifyLogin([FromBody] VerifyLoginTwoFactorRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthSessionResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<AuthSessionResultDto>>> VerifyLogin(
+        [FromBody] VerifyLoginTwoFactorRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.ChallengeToken) || string.IsNullOrWhiteSpace(req.Code))
-            return BadRequest(new { message = "جلسة التحقق ورمز 2FA مطلوبان." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new VerifyTwoFactorLoginCommand(req.ChallengeToken, req.Code, req.Method), ct);
 
-        var (valid, user, err) = await _twoFactorService.VerifyLoginChallengeAsync(req.ChallengeToken, req.Code, req.Method);
-        if (!valid || user is null)
-            return Unauthorized(new { message = err ?? "رمز التحقق غير صحيح." });
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Verify 2FA login failed | Method={Method} | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                req.Method,
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-        var session = await _tokenService.IssueSessionAsync(user, ct);
-        return Ok(session);
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Two-factor verification failed.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<AuthSessionResultDto>(
+            Message: "Two-factor verification succeeded",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Sends a one-time login OTP code for an active two-factor challenge.
+    /// </summary>
+    /// <param name="req">Challenge token and delivery channel payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>OTP delivery confirmation payload.</returns>
+    /// <response code="200">Login OTP sent successfully.</response>
+    /// <response code="400">Unsupported channel or delivery failure.</response>
+    /// <response code="401">Challenge token is invalid or expired.</response>
     [HttpPost("send-login-otp")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> SendLoginOtp([FromBody] SendLoginOtpRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<SendLoginOtpResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<SendLoginOtpResponseDto>>> SendLoginOtp(
+        [FromBody] SendLoginOtpRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.ChallengeToken))
-            return BadRequest(new { message = "ChallengeToken مطلوب." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new SendTwoFactorLoginOtpCommand(req.ChallengeToken, req.Channel), ct);
 
-        var (sent, delivery, err) = await _twoFactorService.SendLoginOtpAsync(req.ChallengeToken, req.Channel, ct);
-        if (!sent) return BadRequest(new { message = err ?? "تعذر إرسال رمز التحقق." });
-
-        // Re-issue fresh challenge token so verify-login can consume it cleanly.
-        return Ok(new
+        if (!result.IsSuccess)
         {
-            sent = true,
-            delivered = delivery?.Delivered ?? false,
-            devPreviewCode = delivery?.DevPreviewCode
-        });
-    }
+            _logger.LogWarning(
+                "Send 2FA login OTP failed | Channel={Channel} | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                req.Channel,
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-    private async Task<ApplicationUser?> GetCurrentUserAsync()
-    {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-        return string.IsNullOrWhiteSpace(userId) ? null : await _userManager.FindByIdAsync(userId);
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Failed to send login OTP.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<SendLoginOtpResponseDto>(
+            Message: "Login OTP sent successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 }

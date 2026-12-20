@@ -1,16 +1,7 @@
 using Meezan.Domain.Entities;
+using Meezan.Domain.Services;
 
 namespace Meezan.Infrastructure.Funds.Classification;
-
-public record EffectiveFundTypeResult(
-    int? TypeId,
-    string Slug,
-    string NameAr,
-    string NameEn,
-    string Source, // "SNDUK" | "يدوي" | "تلقائي - يتبع مؤشر"
-    string? OriginalSndukSlug,
-    string? OriginalSndukNameAr
-);
 
 /// <summary>
 /// Single shared engine for calculating the effective fund type across the system:

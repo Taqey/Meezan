@@ -229,13 +229,4 @@ public sealed class MarketDataAdminService : IMarketDataAdminService
 
         return Math.Round(numerator.Value / denominator.Value, 4, MidpointRounding.AwayFromZero);
     }
-
-    private sealed class DataStatusRow
-    {
-        public string Ticker { get; set; } = string.Empty;
-        public string? NameAr { get; set; }
-        public string? NameEn { get; set; }
-        public int DataStatus { get; set; }
-        public DateTime UpdatedAt { get; set; }
-    }
 }

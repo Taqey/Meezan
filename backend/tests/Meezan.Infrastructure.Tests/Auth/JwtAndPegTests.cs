@@ -1,10 +1,9 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
 using Meezan.Infrastructure.Identity;
-using Meezan.WebApi.Auth;
 using Microsoft.Extensions.Configuration;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
 namespace Meezan.Infrastructure.Tests.Auth;
 

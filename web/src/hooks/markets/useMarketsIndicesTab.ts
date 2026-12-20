@@ -6,7 +6,7 @@ import type {
   StockRow,
 } from '@/components/markets/types';
 import { formatMarketCap } from '@/components/markets/types';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { SortDir } from '@/lib/stock-valuation';
 import type { TreemapItem } from '@/lib/treemap';
 import type { TvIndexQuote } from './markets-helpers';
@@ -31,8 +31,9 @@ export function useMarketsIndicesTab(params: {
   const ensureIndicesList = useCallback(async () => {
     if (indices.length > 0) return;
     try {
-      const list = await apiFetch<IndexRow[]>('/api/indices');
-      if (Array.isArray(list)) {
+      const raw = await apiFetch<PaginatedOrList<IndexRow>>('/api/indices');
+      const list = unwrapPaginationItems<IndexRow>(raw);
+      if (list.length > 0) {
         setIndices(list.filter((i) => !i.code.toLowerCase().includes('sectoral')));
       }
     } catch {
@@ -63,16 +64,16 @@ export function useMarketsIndicesTab(params: {
 
   const fetchIndicesTab = useCallback(
     async (isActive: () => boolean) => {
-      const [list, snapshots] = await Promise.all([
-        apiFetch<IndexRow[]>('/api/indices'),
-        apiFetch<MarketSnapshotItem[]>('/api/market-snapshots').catch(() => [] as MarketSnapshotItem[]),
+      const [rawList, rawSnapshots] = await Promise.all([
+        apiFetch<PaginatedOrList<IndexRow>>('/api/indices'),
+        apiFetch<PaginatedOrList<MarketSnapshotItem>>('/api/market-snapshots').catch(() => [] as MarketSnapshotItem[]),
       ]);
       if (!isActive()) return;
+      const list = unwrapPaginationItems<IndexRow>(rawList);
+      const snapshots = unwrapPaginationItems<MarketSnapshotItem>(rawSnapshots);
       const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
-      const snapMap = new Map(
-        (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
-      );
-      const enriched = (Array.isArray(list) ? list : [])
+      const snapMap = new Map(snapshots.map((s) => [norm(s.code), s]));
+      const enriched = list
         .filter((idx) => {
           const code = idx.code.replace(/\s+/g, '').toUpperCase();
           return !code.includes('SECTORAL') && code !== 'EGX30TR';

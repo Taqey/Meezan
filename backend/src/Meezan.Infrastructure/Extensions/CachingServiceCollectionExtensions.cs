@@ -3,12 +3,11 @@ using Meezan.Application.Common.Interfaces.Queries.Funds;
 using Meezan.Application.Common.Interfaces.Queries.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Infrastructure.Caching;
+using Meezan.Infrastructure.Funds.Queries;
 using Meezan.Infrastructure.Persistence.Queries.Funds;
 using Meezan.Infrastructure.Persistence.Queries.Indices;
-using Meezan.Infrastructure.Funds.Queries;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
 
 namespace Meezan.Infrastructure.Extensions;

@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.ResetFundCategoryOverride;
 
-public sealed class ResetFundCategoryOverrideCommandHandler : IRequestHandler<ResetFundCategoryOverrideCommand, Result>
+public sealed class ResetFundCategoryOverrideCommandHandler : IRequestHandler<ResetFundCategoryOverrideCommand, ApiResponse>
 {
     private readonly IFundCategoryOverrideRepository _overrideRepo;
     private readonly IFundCategoryChangeLogRepository _changeLogRepo;
@@ -22,7 +22,7 @@ public sealed class ResetFundCategoryOverrideCommandHandler : IRequestHandler<Re
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result> Handle(ResetFundCategoryOverrideCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse> Handle(ResetFundCategoryOverrideCommand request, CancellationToken cancellationToken)
     {
         var existing = await _overrideRepo.GetAsync(request.FundId, request.CategoryId, cancellationToken);
         if (existing != null)
@@ -42,6 +42,6 @@ public sealed class ResetFundCategoryOverrideCommandHandler : IRequestHandler<Re
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        return Result.Success();
+        return ApiResponse.Success();
     }
 }

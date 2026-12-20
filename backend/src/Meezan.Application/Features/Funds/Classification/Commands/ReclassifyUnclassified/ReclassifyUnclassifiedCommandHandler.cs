@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Models;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.ReclassifyUnclassified;
 
-public sealed class ReclassifyUnclassifiedCommandHandler : IRequestHandler<ReclassifyUnclassifiedCommand, Result<ReclassifyResult>>
+public sealed class ReclassifyUnclassifiedCommandHandler : IRequestHandler<ReclassifyUnclassifiedCommand, ApiResponse<ReclassifyResult>>
 {
     private readonly IFundClassificationService _classification;
 
@@ -14,8 +14,8 @@ public sealed class ReclassifyUnclassifiedCommandHandler : IRequestHandler<Recla
         _classification = classification;
     }
 
-    public async Task<Result<ReclassifyResult>> Handle(ReclassifyUnclassifiedCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ReclassifyResult>> Handle(ReclassifyUnclassifiedCommand request, CancellationToken cancellationToken)
     {
-        return await _classification.ReclassifyUnclassifiedAsync("admin", cancellationToken);
+        return ApiResponse<ReclassifyResult>.Success(await _classification.ReclassifyUnclassifiedAsync("admin", cancellationToken));
     }
 }

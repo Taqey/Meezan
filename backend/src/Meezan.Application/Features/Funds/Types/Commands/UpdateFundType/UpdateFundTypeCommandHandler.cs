@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.UpdateFundType;
 
-public sealed class UpdateFundTypeCommandHandler : IRequestHandler<UpdateFundTypeCommand, Result<FundTypeDefinition>>
+public sealed class UpdateFundTypeCommandHandler : IRequestHandler<UpdateFundTypeCommand, ApiResponse<FundTypeDefinition>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundTypeChangeLogRepository _changeLogRepo;
@@ -22,12 +22,12 @@ public sealed class UpdateFundTypeCommandHandler : IRequestHandler<UpdateFundTyp
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<FundTypeDefinition>> Handle(UpdateFundTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundTypeDefinition>> Handle(UpdateFundTypeCommand request, CancellationToken cancellationToken)
     {
         var t = await _typeDefRepo.GetByIdAsync(request.Id, cancellationToken);
         if (t == null)
         {
-            return Error.NotFound("FundTypeDefinitionNotFound", "");
+            return ApiResponse<FundTypeDefinition>.NotFound("FundTypeDefinitionNotFound");
         }
 
         var oldNameAr = t.NameAr;
@@ -80,6 +80,6 @@ public sealed class UpdateFundTypeCommandHandler : IRequestHandler<UpdateFundTyp
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return t;
+        return ApiResponse<FundTypeDefinition>.Success(t);
     }
 }

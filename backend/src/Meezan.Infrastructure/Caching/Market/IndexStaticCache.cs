@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Models.Caching;
 using Meezan.Domain.Enums;
@@ -6,6 +5,7 @@ using Meezan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
 
 namespace Meezan.Infrastructure.Caching;
 

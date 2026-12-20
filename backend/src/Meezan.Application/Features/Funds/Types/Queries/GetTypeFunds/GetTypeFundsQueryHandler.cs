@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
 
 namespace Meezan.Application.Features.Funds.Types.Queries.GetTypeFunds;
 
-public sealed class GetTypeFundsQueryHandler : IRequestHandler<GetTypeFundsQuery, Result<TypeFundsResultDto>>
+public sealed class GetTypeFundsQueryHandler : IRequestHandler<GetTypeFundsQuery, ApiResponse<TypeFundsResultDto>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundTypeOverrideRepository _typeOverrideRepo;
@@ -31,10 +31,10 @@ public sealed class GetTypeFundsQueryHandler : IRequestHandler<GetTypeFundsQuery
         _syncSettingsRepo = syncSettingsRepo;
     }
 
-    public async Task<Result<TypeFundsResultDto>> Handle(GetTypeFundsQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<TypeFundsResultDto>> Handle(GetTypeFundsQuery request, CancellationToken cancellationToken)
     {
         var targetType = await _typeDefRepo.GetByIdAsync(request.Id, cancellationToken);
-        if (targetType == null) return Error.NotFound("TypeNotFound", "");
+        if (targetType == null) return ApiResponse<TypeFundsResultDto>.NotFound("TypeNotFound");
 
         var allTypes = await _typeDefRepo.GetAllAsync(includeDeleted: false, cancellationToken);
         var defsById = allTypes.ToDictionary(t => t.Id);
@@ -147,12 +147,12 @@ public sealed class GetTypeFundsQueryHandler : IRequestHandler<GetTypeFundsQuery
             .Take(request.PageSize)
             .ToList();
 
-        return new TypeFundsResultDto(
+        return ApiResponse<TypeFundsResultDto>.Success(new TypeFundsResultDto(
             pagedItems,
             totalCount,
             request.Page,
             request.PageSize,
             (int)Math.Ceiling((double)totalCount / request.PageSize)
-        );
+        ));
     }
 }

@@ -2,12 +2,12 @@ using MediatR;
 using Meezan.Application.Common;
 using Meezan.Application.Common.Interfaces.Queries.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Indices;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Indices.DTOs;
 
 namespace Meezan.Application.Features.Indices.Queries.GetIndexConstituents;
 
-public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstituentsQuery, Result<IndexConstituentsPagedResultDto>>
+public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstituentsQuery, ApiResponse<IndexConstituentsPagedResultDto>>
 {
     private readonly IIndexConstituentReadQuery _query;
 
@@ -16,7 +16,7 @@ public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstitu
         _query = query;
     }
 
-    public async Task<Result<IndexConstituentsPagedResultDto>> Handle(
+    public async Task<ApiResponse<IndexConstituentsPagedResultDto>> Handle(
         GetIndexConstituentsQuery request, CancellationToken cancellationToken)
     {
 
@@ -41,7 +41,7 @@ public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstitu
 
         var page_ = await _query.QueryPageAsync(request.IndexCode, filter, cancellationToken);
         if (page_ == null)
-            return Error.NotFound("IndexNotFound", "");
+            return ApiResponse<IndexConstituentsPagedResultDto>.NotFound("Index not found.");
         var projections = page_.Items;
         var totalCount = page_.TotalCount;
 
@@ -77,7 +77,7 @@ public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstitu
 
         int totalPages = totalCount == 0 ? 0 : (int)Math.Ceiling((double)totalCount / pageSize);
 
-        return new IndexConstituentsPagedResultDto(
+        return ApiResponse<IndexConstituentsPagedResultDto>.Success(new IndexConstituentsPagedResultDto(
             IndexCode: page_.IndexCode,
             IndexNameAr: page_.IndexNameAr,
             IndexNameEn: page_.IndexNameEn,
@@ -87,6 +87,6 @@ public class GetIndexConstituentsQueryHandler : IRequestHandler<GetIndexConstitu
             PageSize: pageSize,
             TotalCount: totalCount,
             TotalPages: totalPages
-        );
+        ));
     }
 }

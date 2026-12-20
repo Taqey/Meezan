@@ -1,8 +1,8 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using AngleSharp;
 using AngleSharp.Html.Dom;
 using Meezan.Application.Common.Interfaces.Integrations;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Meezan.Infrastructure.Integrations.Scraping.Clients;
 

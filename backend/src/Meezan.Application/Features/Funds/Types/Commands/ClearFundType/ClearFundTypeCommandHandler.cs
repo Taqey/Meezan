@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.ClearFundType;
 
-public sealed class ClearFundTypeCommandHandler : IRequestHandler<ClearFundTypeCommand, Result<ClearFundTypeResultDto>>
+public sealed class ClearFundTypeCommandHandler : IRequestHandler<ClearFundTypeCommand, ApiResponse<ClearFundTypeResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundTypeOverrideRepository _typeOverrideRepo;
@@ -25,10 +25,10 @@ public sealed class ClearFundTypeCommandHandler : IRequestHandler<ClearFundTypeC
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ClearFundTypeResultDto>> Handle(ClearFundTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ClearFundTypeResultDto>> Handle(ClearFundTypeCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
-        if (fund == null) return Error.NotFound("FundNotFound", "");
+        if (fund == null) return ApiResponse<ClearFundTypeResultDto>.NotFound("FundNotFound");
 
         var existing = await _typeOverrideRepo.GetByFundIdAsync(request.FundId, cancellationToken);
         if (existing != null)
@@ -48,6 +48,6 @@ public sealed class ClearFundTypeCommandHandler : IRequestHandler<ClearFundTypeC
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ClearFundTypeResultDto("Fund type reset to auto", existing != null);
+        return ApiResponse<ClearFundTypeResultDto>.Success(new ClearFundTypeResultDto("Fund type reset to auto", existing != null));
     }
 }

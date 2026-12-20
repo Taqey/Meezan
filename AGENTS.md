@@ -87,6 +87,8 @@ Run tests and builds after every code change; report only directly observed resu
 | [`docs/PRODUCT.md`](docs/PRODUCT.md) | `/assistant` product behavior and user flows |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Brand colors, typography, light/dark tokens |
 | [`docs/backend/README.md`](docs/backend/README.md) | Backend endpoints, CQRS handlers, and scraping subsystems |
+| [`docs/backend/ARCHITECTURE_STANDARD.md`](docs/backend/ARCHITECTURE_STANDARD.md) | **Authoritative backend standard** (Clean Arch, pure CQRS/MediatR, `ApiResponse`, `PaginationDto`, ReadServices, examples) |
+| [`docs/backend/REFACTOR_PLAN.md`](docs/backend/REFACTOR_PLAN.md) | Master full-project refactor plan (Backend Phases 0–4 + Frontend Phase 5) |
 | [`docs/frontend/README.md`](docs/frontend/README.md) | Frontend subsystem notes |
 
 ---

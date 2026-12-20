@@ -1,10 +1,10 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Listing.Dtos;
 
 namespace Meezan.Application.Features.Funds.Listing.Queries.GetFunds;
 
-public sealed record GetFundsQuery : IRequest<Result<FundListResultDto>>
+public sealed record GetFundsQuery : IRequest<ApiResponse<FundListResultDto>>
 {
     public string? Search { get; init; }
     public string? Type { get; init; }

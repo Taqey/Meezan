@@ -1,128 +1,140 @@
+using MediatR;
+using Meezan.Application.Features.Auth.Commands.ForgotPassword;
+using Meezan.Application.Features.Auth.Commands.ResetPassword;
+using Meezan.Application.Features.Auth.Commands.VerifyPasswordResetOtp;
+using Meezan.Application.Features.Auth.Dtos;
+using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Contracts.PasswordReset;
-using Meezan.Infrastructure.Identity;
 using Meezan.WebApi.Extensions;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Meezan.WebApi.Controllers.Public;
 
+/// <summary>
+/// Handles password reset OTP generation, OTP verification, and final password replacement.
+/// </summary>
 [ApiController]
 [Route("api/auth/password")]
 public class PasswordResetController : ControllerBase
 {
-    private const string OtpPurpose = "password-reset";
-    private const string ResetTokenPurpose = "password-reset-verified";
-
-    private readonly UserManager<ApplicationUser> _userManager;
-    private readonly IOtpService _otpService;
-    private readonly IOtpDeliveryService _delivery;
-    private readonly IAuthTokenService _tokenService;
+    private readonly IMediator _mediator;
+    private readonly ILogger<PasswordResetController> _logger;
 
     public PasswordResetController(
-        UserManager<ApplicationUser> userManager,
-        IOtpService otpService,
-        IOtpDeliveryService delivery,
-        IAuthTokenService tokenService)
+        IMediator mediator,
+        ILogger<PasswordResetController> logger)
     {
-        _userManager = userManager;
-        _otpService = otpService;
-        _delivery = delivery;
-        _tokenService = tokenService;
+        _mediator = mediator;
+        _logger = logger;
     }
 
-
+    /// <summary>
+    /// Initiates a password reset flow by sending an OTP over the requested channel.
+    /// </summary>
+    /// <param name="req">User identifier (email or phone) and delivery channel.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Password reset initiation confirmation.</returns>
+    /// <response code="200">Password reset OTP initiated successfully.</response>
+    /// <response code="400">Invalid request or unsupported channel.</response>
     [HttpPost("forgot")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Forgot([FromBody] ForgotPasswordRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<ForgotPasswordResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<ForgotPasswordResponseDto>>> Forgot(
+        [FromBody] ForgotPasswordRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.Identifier))
-            return BadRequest(new { message = "يرجى إدخال البريد الإلكتروني أو رقم الهاتف." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new ForgotPasswordCommand(req.Identifier, req.Channel), ct);
 
-        var channel = NormalizeChannel(req.Channel);
-        var identifier = req.Identifier.Trim();
-        var user = await FindUserByChannelAsync(channel, identifier);
-
-        string? devPreviewCode = null;
-        var delivered = false;
-
-        if (user is not null)
+        if (!result.IsSuccess)
         {
-            var code = _otpService.GenerateAndStore(OtpPurpose, channel, identifier, user.Id);
-            var dest = channel == "phone" ? (user.PhoneNumber ?? identifier) : (user.Email ?? identifier);
-            var delivery = await _delivery.SendOtpAsync(channel, dest, code, "استعادة كلمة المرور", ct);
-            delivered = delivery.Delivered;
-            devPreviewCode = delivery.DevPreviewCode;
+            _logger.LogWarning(
+                "Forgot password failed | Channel={Channel} | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                req.Channel,
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
+
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Password reset request failed.", traceId));
         }
 
-        // Non-enumerating response: always return 200 whether account exists or not.
-        return Ok(new
-        {
-            message = channel == "phone"
-                ? "إذا كان رقم الهاتف مسجلاً لدينا، فقد تم إرسال رمز التحقق إليه."
-                : "إذا كان البريد الإلكتروني مسجلاً لدينا، فقد تم إرسال رمز التحقق إليه.",
-            channel,
-            delivered,
-            devPreviewCode
-        });
+        return Ok(new ApiHttpResponse<ForgotPasswordResponseDto>(
+            Message: "Password reset OTP sent",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Verifies a password reset OTP code and returns a short-lived reset token.
+    /// </summary>
+    /// <param name="req">Identifier, channel, and OTP code payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Reset token payload for completing password reset.</returns>
+    /// <response code="200">OTP verified successfully.</response>
+    /// <response code="400">OTP is invalid, expired, or locked out.</response>
     [HttpPost("verify-otp")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public IActionResult VerifyOtp([FromBody] VerifyOtpRequest req)
+    [ProducesResponseType(typeof(ApiHttpResponse<VerifyOtpResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<VerifyOtpResponseDto>>> VerifyOtp(
+        [FromBody] VerifyOtpRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.Identifier) || string.IsNullOrWhiteSpace(req.Code))
-            return BadRequest(new { message = "البيانات ورمز التحقق مطلوبان." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new VerifyPasswordResetOtpCommand(req.Identifier, req.Channel, req.Code), ct);
 
-        var channel = NormalizeChannel(req.Channel);
-        var (ok, userId, error) = _otpService.Verify(OtpPurpose, channel, req.Identifier.Trim(), req.Code);
-        if (!ok || string.IsNullOrWhiteSpace(userId))
-            return BadRequest(new { message = error ?? "رمز التحقق غير صالح." });
-
-        var resetToken = _otpService.IssueOneTimeToken(ResetTokenPurpose, userId, TimeSpan.FromMinutes(10));
-        return Ok(new { resetToken });
-    }
-
-    [HttpPost("reset")]
-    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Reset([FromBody] ResetPasswordRequest req, CancellationToken ct)
-    {
-        if (string.IsNullOrWhiteSpace(req.ResetToken) || string.IsNullOrWhiteSpace(req.NewPassword))
-            return BadRequest(new { message = "رمز الاستعادة وكلمة المرور الجديدة مطلوبان." });
-
-        var userId = _otpService.ConsumeOneTimeToken(ResetTokenPurpose, req.ResetToken);
-        if (string.IsNullOrWhiteSpace(userId))
-            return BadRequest(new { message = "انتهت صلاحية جلسة استعادة كلمة المرور. يرجى إعادة المحاولة." });
-
-        var user = await _userManager.FindByIdAsync(userId);
-        if (user is null)
-            return BadRequest(new { message = "الحساب غير موجود." });
-
-        var identityResetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
-        var result = await _userManager.ResetPasswordAsync(user, identityResetToken, req.NewPassword);
-        if (!result.Succeeded)
-            return BadRequest(new { message = string.Join(" ", result.Errors.Select(e => e.Description)) });
-
-        await _tokenService.RevokeAllUserTokensAsync(user.Id, ct);
-        return Ok(new { message = "تم تغيير كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن." });
-    }
-
-    private async Task<ApplicationUser?> FindUserByChannelAsync(string channel, string identifier)
-    {
-        if (channel == "phone")
+        if (!result.IsSuccess)
         {
-            var normalized = NormalizePhone(identifier);
-            return _userManager.Users
-                .FirstOrDefault(u => u.PhoneNumber != null &&
-                    (u.PhoneNumber == identifier || u.PhoneNumber == normalized));
+            _logger.LogWarning(
+                "Verify password reset OTP failed | Channel={Channel} | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                req.Channel,
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
+
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "OTP verification failed.", traceId));
         }
 
-        return await _userManager.FindByEmailAsync(identifier.ToLowerInvariant());
+        return Ok(new ApiHttpResponse<VerifyOtpResponseDto>(
+            Message: "OTP verified successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
-    private static string NormalizeChannel(string? channel)
-        => string.Equals(channel, "phone", StringComparison.OrdinalIgnoreCase) ? "phone" : "email";
+    /// <summary>
+    /// Resets the user's password using a verified reset token.
+    /// </summary>
+    /// <param name="req">Reset token and new password payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Password reset confirmation message.</returns>
+    /// <response code="200">Password reset successfully.</response>
+    /// <response code="400">Reset token is invalid or password violates policy.</response>
+    [HttpPost("reset")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
+    [ProducesResponseType(typeof(ApiHttpMessageResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpMessageResponse>> Reset(
+        [FromBody] ResetPasswordRequest req,
+        CancellationToken ct)
+    {
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new ResetPasswordCommand(req.ResetToken, req.NewPassword), ct);
 
-    private static string NormalizePhone(string phone)
-        => phone.Replace(" ", string.Empty).Replace("-", string.Empty).Trim();
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Password reset failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
+
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Password reset failed.", traceId));
+        }
+
+        return Ok(new ApiHttpMessageResponse(
+            Message: result.Data ?? "Password reset successfully",
+            TraceId: traceId));
+    }
 }

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { ConstituentLite, IndexRow, StockRow } from '@/components/markets/types';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPagination, type PaginatedOrList } from '@/lib/api';
 import { appendUniqueByKey, sliceLocalPages } from '@/lib/infinite-scroll';
 import {
   countActiveStockFilters,
@@ -92,18 +92,21 @@ export function useMarketsStocksTab(params: {
             if (search.trim()) qs.set('search', search.trim());
             if (shariahOnly) qs.set('shariahStatus', 'Compliant');
             if (sortBy) qs.set('sortBy', sortBy);
-            return apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`).catch(() => ({
-              items: [],
-              totalCount: 0,
-            }));
+            return apiFetch<PaginatedOrList<StockRow>>(`/api/stocks?${qs}`)
+              .then((res) => unwrapPagination<StockRow>(res))
+              .catch(() => ({
+                items: [] as StockRow[],
+                totalItems: 0,
+                totalPages: 0,
+              }));
           })
         );
         if (isActive()) {
           let merged: StockRow[] = [];
           let maxTotal = 0;
           for (const r of results) {
-            merged = appendUniqueByKey(merged, r.items || [], (s) => s.ticker);
-            if (r.totalCount > maxTotal) maxTotal = r.totalCount;
+            merged = appendUniqueByKey(merged, r.items, (s) => s.ticker);
+            if (r.totalItems > maxTotal) maxTotal = r.totalItems;
           }
           setStocks(merged);
           setTotalCount(maxTotal);
@@ -113,13 +116,14 @@ export function useMarketsStocksTab(params: {
         if (search.trim()) qs.set('search', search.trim());
         if (shariahOnly) qs.set('shariahStatus', 'Compliant');
         if (sortBy) qs.set('sortBy', sortBy);
-        const res = await apiFetch<{ items: StockRow[]; totalCount: number }>(`/api/stocks?${qs}`);
+        const raw = await apiFetch<PaginatedOrList<StockRow>>(`/api/stocks?${qs}`);
+        const res = unwrapPagination<StockRow>(raw);
         if (isActive()) {
-          const incoming = res.items || [];
+          const incoming = res.items;
           setStocks((prev) =>
             isFirstPage ? incoming : appendUniqueByKey(prev, incoming, (s) => s.ticker)
           );
-          setTotalCount(res.totalCount || 0);
+          setTotalCount(res.totalItems);
         }
       }
     },

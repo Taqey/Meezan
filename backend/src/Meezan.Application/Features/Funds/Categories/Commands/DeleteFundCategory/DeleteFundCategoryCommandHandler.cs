@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.DeleteFundCategory;
 
-public sealed class DeleteFundCategoryCommandHandler : IRequestHandler<DeleteFundCategoryCommand, Result<DeleteFundCategoryResultDto>>
+public sealed class DeleteFundCategoryCommandHandler : IRequestHandler<DeleteFundCategoryCommand, ApiResponse<DeleteFundCategoryResultDto>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
     private readonly IFundCategoryOverrideRepository _overrideRepo;
@@ -25,12 +26,12 @@ public sealed class DeleteFundCategoryCommandHandler : IRequestHandler<DeleteFun
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<DeleteFundCategoryResultDto>> Handle(DeleteFundCategoryCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<DeleteFundCategoryResultDto>> Handle(DeleteFundCategoryCommand request, CancellationToken cancellationToken)
     {
         var category = await _categoryRepo.GetByIdAsync(request.Id, cancellationToken);
         if (category == null)
         {
-            return Error.NotFound("CategoryNotFound", $"{nameof(FundCategory)} with id '{request.Id}' was not found.");
+            return ApiResponse<DeleteFundCategoryResultDto>.NotFound($"{nameof(FundCategory)} with id '{request.Id}' was not found.");
         }
 
         var overrides = await _overrideRepo.GetByCategoryIdAsync(request.Id, cancellationToken);
@@ -38,10 +39,9 @@ public sealed class DeleteFundCategoryCommandHandler : IRequestHandler<DeleteFun
 
         if (!request.Confirm && fundCount > 0)
         {
-            return Error.Validation(
-                "CategoryHasFunds",
+            return ApiResponse<DeleteFundCategoryResultDto>.Failure(
                 $"Category has {fundCount} funds. Pass confirm=true to delete.",
-                new { message = $"Category has {fundCount} funds. Pass confirm=true to delete.", fundCount });
+                ErrorType.Validation);
         }
 
         category.IsDeleted = true;
@@ -66,6 +66,6 @@ public sealed class DeleteFundCategoryCommandHandler : IRequestHandler<DeleteFun
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new DeleteFundCategoryResultDto("Category deleted", fundCount);
+        return ApiResponse<DeleteFundCategoryResultDto>.Success(new DeleteFundCategoryResultDto("Category deleted", fundCount));
     }
 }

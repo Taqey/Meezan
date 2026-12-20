@@ -1,7 +1,7 @@
-using Meezan.Infrastructure.Tests.Testing;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
 using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Persistence;
+using Meezan.Infrastructure.Tests.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;

@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Sync.Queries.GetFundSyncStatus;
 
-public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncStatusQuery, Result<FundSyncStatusDto>>
+public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncStatusQuery, ApiResponse<FundSyncStatusDto>>
 {
     private readonly IFundSyncProgressTracker _tracker;
     private readonly IFundSyncLogRepository _logRepo;
@@ -17,12 +17,12 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
         _logRepo = logRepo;
     }
 
-    public async Task<Result<FundSyncStatusDto>> Handle(GetFundSyncStatusQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundSyncStatusDto>> Handle(GetFundSyncStatusQuery request, CancellationToken cancellationToken)
     {
         var snapshot = _tracker.GetSnapshot();
         if (snapshot.IsRunning)
         {
-            return new FundSyncStatusDto(
+            return ApiResponse<FundSyncStatusDto>.Success(new FundSyncStatusDto(
                 IsRunning: true,
                 Mode: snapshot.Mode,
                 TriggeredBy: snapshot.TriggeredBy,
@@ -35,7 +35,7 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
                 CurrentPhase: snapshot.CurrentPhase,
                 FinishedAtUtc: null,
                 LastResultSummary: null,
-                Error: null);
+                Error: null));
         }
 
         // Idle in memory: inspect DB for any running lease or the last finished run
@@ -45,7 +45,7 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
             var age = DateTime.UtcNow - latest.RunAt;
             if (age < TimeSpan.FromMinutes(30))
             {
-                return new FundSyncStatusDto(
+                return ApiResponse<FundSyncStatusDto>.Success(new FundSyncStatusDto(
                     IsRunning: true,
                     Mode: latest.Mode,
                     TriggeredBy: latest.TriggeredBy,
@@ -58,7 +58,7 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
                     CurrentPhase: "Running",
                     FinishedAtUtc: null,
                     LastResultSummary: null,
-                    Error: null);
+                    Error: null));
             }
         }
 
@@ -71,7 +71,7 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
                 : latest.ErrorSummary ?? latest.Status.ToString();
         }
 
-        return new FundSyncStatusDto(
+        return ApiResponse<FundSyncStatusDto>.Success(new FundSyncStatusDto(
             IsRunning: false,
             Mode: snapshot.Mode ?? latest?.Mode,
             TriggeredBy: snapshot.TriggeredBy ?? latest?.TriggeredBy,
@@ -84,6 +84,6 @@ public sealed class GetFundSyncStatusQueryHandler : IRequestHandler<GetFundSyncS
             CurrentPhase: "Idle",
             FinishedAtUtc: snapshot.FinishedAtUtc ?? latest?.FinishedAt,
             LastResultSummary: lastSummary,
-            Error: snapshot.Error ?? (latest?.Status == FundSyncStatus.Failed ? latest.ErrorSummary : null));
+            Error: snapshot.Error ?? (latest?.Status == FundSyncStatus.Failed ? latest.ErrorSummary : null)));
     }
 }

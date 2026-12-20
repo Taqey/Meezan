@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Meezan.Application.Features.Funds.Types.Queries.GetTypeFunds;
 
 public sealed record AdminTypeFundRowDto(

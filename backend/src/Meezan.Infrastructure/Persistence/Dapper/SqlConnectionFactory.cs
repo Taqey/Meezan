@@ -1,7 +1,7 @@
-using System.Data;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Data;
 
 namespace Meezan.Infrastructure.Persistence.Dapper;
 

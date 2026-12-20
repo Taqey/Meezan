@@ -1,5 +1,6 @@
 using FluentValidation;
 using MediatR;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 
 namespace Meezan.Application.Common.Behaviors;
@@ -29,6 +30,13 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
 
             if (failures.Count != 0)
             {
+                var firstError = failures[0].ErrorMessage;
+
+                if (typeof(IApiResponse).IsAssignableFrom(typeof(TResponse)))
+                {
+                    return ApiResponseFactory.CreateFailure<TResponse>(firstError, ErrorType.Validation);
+                }
+
                 if (typeof(IResult).IsAssignableFrom(typeof(TResponse)))
                 {
                     var payload = new
@@ -38,7 +46,6 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
                         errors = failures.Select(e => new { field = e.PropertyName, message = e.ErrorMessage }).ToList()
                     };
 
-                    var firstError = failures[0].ErrorMessage;
                     var error = Error.Validation("ValidationError", firstError, payload);
                     return ResultFactory.CreateFailure<TResponse>(error);
                 }

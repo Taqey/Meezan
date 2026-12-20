@@ -13,8 +13,6 @@ namespace Meezan.Domain.Services;
 /// </summary>
 public static class FundAutoClassification
 {
-    public sealed record DefaultCategory(string Slug, string NameAr, string NameEn, string AutoRuleJson, int DisplayOrder);
-
     public static readonly IReadOnlyList<DefaultCategory> Defaults = new List<DefaultCategory>
     {
         new("sharia-compliant", "متوافق مع الشريعة", "Sharia-compliant", """{"ruleType":"islamic"}""", 1),
@@ -24,13 +22,6 @@ public static class FundAutoClassification
         new("index-egx100", "يتبع مؤشر EGX100", "Tracks EGX100", """{"keywords":["egx100","egx 100"],"field":"name"}""", 5),
         new("actively-managed", "مدار بنشاط", "Actively managed", """{"ruleType":"active"}""", 6),
     };
-
-    public sealed class AutoCategoryRule
-    {
-        public string[] Keywords { get; set; } = [];
-        public string Field { get; set; } = "name"; // name, description, strategy, type, all
-        public string? RuleType { get; set; }        // "islamic", "active", null for keyword match
-    }
 
     public static bool EvaluateRule(FundCategory category, Fund fund)
     {

@@ -2,7 +2,7 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Market;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Market;
 using Meezan.Application.Features.Market.DTOs;
 using Meezan.Domain.Entities;
@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 namespace Meezan.Application.Features.Market.Commands.RefreshMarketSnapshots;
 
 public class RefreshMarketSnapshotsCommandHandler
-    : IRequestHandler<RefreshMarketSnapshotsCommand, Result<RefreshMarketSnapshotsResultDto>>
+    : IRequestHandler<RefreshMarketSnapshotsCommand, ApiResponse<RefreshMarketSnapshotsResultDto>>
 {
     /// <summary>Politeness gap between page fetches (robots.txt asks crawl-delay 5).</summary>
     private static readonly TimeSpan PolitenessDelay = TimeSpan.FromSeconds(5);
@@ -40,13 +40,13 @@ public class RefreshMarketSnapshotsCommandHandler
         _logger = logger;
     }
 
-    public async Task<Result<RefreshMarketSnapshotsResultDto>> Handle(
+    public async Task<ApiResponse<RefreshMarketSnapshotsResultDto>> Handle(
         RefreshMarketSnapshotsCommand request, CancellationToken cancellationToken)
     {
         if (!await RunLock.WaitAsync(0, cancellationToken))
         {
             _logger.LogWarning("RefreshMarketSnapshotsCommand rejected: another refresh is already running.");
-            return Error.Conflict("AlreadyRunning", "Another market snapshot refresh is already in progress.", new { message = "Another market snapshot refresh is already in progress." });
+            return ApiResponse<RefreshMarketSnapshotsResultDto>.Conflict("Another market snapshot refresh is already in progress.");
         }
 
         try
@@ -141,7 +141,7 @@ public class RefreshMarketSnapshotsCommandHandler
                 _progress.SetCompleted("MarketSnapshots");
             }
 
-            return new RefreshMarketSnapshotsResultDto(succeeded, failed, targets.Count, DateTime.UtcNow - started);
+            return ApiResponse<RefreshMarketSnapshotsResultDto>.Success(new RefreshMarketSnapshotsResultDto(succeeded, failed, targets.Count, DateTime.UtcNow - started));
         }
         catch (Exception ex)
         {

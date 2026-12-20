@@ -80,10 +80,4 @@ public sealed class DapperSiteSettingsReadQuery : ISiteSettingsReadQuery
         var rows = await conn.QueryAsync<SystemSettingDto>(new CommandDefinition(sql, cancellationToken: ct));
         return rows.AsList();
     }
-
-    private sealed class KeyValRow
-    {
-        public string Key { get; set; } = string.Empty;
-        public string Value { get; set; } = string.Empty;
-    }
 }

@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.ResetFundOverrides;
 
-public sealed class ResetFundOverridesCommandHandler : IRequestHandler<ResetFundOverridesCommand, Result<ResetFundOverridesResultDto>>
+public sealed class ResetFundOverridesCommandHandler : IRequestHandler<ResetFundOverridesCommand, ApiResponse<ResetFundOverridesResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundCategoryOverrideRepository _overrideRepo;
@@ -25,12 +25,12 @@ public sealed class ResetFundOverridesCommandHandler : IRequestHandler<ResetFund
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ResetFundOverridesResultDto>> Handle(ResetFundOverridesCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ResetFundOverridesResultDto>> Handle(ResetFundOverridesCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
         if (fund == null)
         {
-            return Error.NotFound("FundNotFound", "");
+            return ApiResponse<ResetFundOverridesResultDto>.NotFound("FundNotFound");
         }
 
         var manual = (await _overrideRepo.GetByFundIdAsync(request.FundId, cancellationToken))
@@ -53,6 +53,6 @@ public sealed class ResetFundOverridesCommandHandler : IRequestHandler<ResetFund
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ResetFundOverridesResultDto("Fund reset to auto", manual.Count);
+        return ApiResponse<ResetFundOverridesResultDto>.Success(new ResetFundOverridesResultDto("Fund reset to auto", manual.Count));
     }
 }

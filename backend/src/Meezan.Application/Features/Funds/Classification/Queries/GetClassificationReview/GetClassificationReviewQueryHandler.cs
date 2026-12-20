@@ -1,10 +1,10 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetClassificationReview;
 
-public sealed class GetClassificationReviewQueryHandler : IRequestHandler<GetClassificationReviewQuery, Result<ClassificationReviewDto>>
+public sealed class GetClassificationReviewQueryHandler : IRequestHandler<GetClassificationReviewQuery, ApiResponse<ClassificationReviewDto>>
 {
     private readonly IFundClassificationService _classification;
 
@@ -13,10 +13,10 @@ public sealed class GetClassificationReviewQueryHandler : IRequestHandler<GetCla
         _classification = classification;
     }
 
-    public async Task<Result<ClassificationReviewDto>> Handle(GetClassificationReviewQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ClassificationReviewDto>> Handle(GetClassificationReviewQuery request, CancellationToken cancellationToken)
     {
         var q = await _classification.GetReviewQueueAsync(cancellationToken);
-        return new ClassificationReviewDto
+        return ApiResponse<ClassificationReviewDto>.Success(new ClassificationReviewDto
         {
             UnclassifiedCount = q.UnclassifiedEquity.Count,
             ConflictingCount = q.Conflicting.Count,
@@ -24,6 +24,6 @@ public sealed class GetClassificationReviewQueryHandler : IRequestHandler<GetCla
             UnclassifiedEquity = q.UnclassifiedEquity,
             Conflicting = q.Conflicting,
             MissingChild = q.MissingChild
-        };
+        });
     }
 }

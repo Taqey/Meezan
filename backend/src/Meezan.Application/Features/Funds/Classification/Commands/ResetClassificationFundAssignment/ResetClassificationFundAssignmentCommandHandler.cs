@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.ResetClassificationFundAssignment;
 
-public sealed class ResetClassificationFundAssignmentCommandHandler : IRequestHandler<ResetClassificationFundAssignmentCommand, Result<ResetClassificationFundAssignmentResultDto>>
+public sealed class ResetClassificationFundAssignmentCommandHandler : IRequestHandler<ResetClassificationFundAssignmentCommand, ApiResponse<ResetClassificationFundAssignmentResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -25,11 +25,11 @@ public sealed class ResetClassificationFundAssignmentCommandHandler : IRequestHa
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ResetClassificationFundAssignmentResultDto>> Handle(ResetClassificationFundAssignmentCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ResetClassificationFundAssignmentResultDto>> Handle(ResetClassificationFundAssignmentCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
         if (fund == null)
-            return Error.NotFound("FundNotFound", "Fund not found.");
+            return ApiResponse<ResetClassificationFundAssignmentResultDto>.NotFound("Fund not found.");
 
         var manual = (await _overrideRepo.GetByFundIdAsync(request.FundId, cancellationToken))
             .Where(o => o.CreatedBy != "AutoSync").ToList();
@@ -48,10 +48,10 @@ public sealed class ResetClassificationFundAssignmentCommandHandler : IRequestHa
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ResetClassificationFundAssignmentResultDto
+        return ApiResponse<ResetClassificationFundAssignmentResultDto>.Success(new ResetClassificationFundAssignmentResultDto
         {
             Message = "Fund reset to auto",
             ClearedCount = manual.Count
-        };
+        });
     }
 }

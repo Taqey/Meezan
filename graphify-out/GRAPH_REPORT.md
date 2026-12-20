@@ -1,389 +1,388 @@
-# Graph Report - Meezan  (2026-12-17)
+# Graph Report - Meezan  (2026-12-20)
 
 ## Corpus Check
-- 2749 files · ~3,282,696 words
+- 3072 files · ~3,313,654 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 110 file(s) not represented in the graph (top: .css 93, (none) 13, .http 1)
 
 ## Summary
-- 34357 nodes · 107749 edges · 935 communities (664 shown, 271 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 7336 edges (avg confidence: 0.85)
+- 35887 nodes · 112218 edges · 1017 communities (711 shown, 306 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 7779 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `23ade567`
+- Built from commit: `1f4a57f4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- FundSyncLog
+- setOriginalNode
 - Meezan.Domain.Entities
 - "node_modules/typescript/lib/typescript.js"
-- getTypeOfSymbol
-- microsoft_aspnetcore_mvc
-- Fact
+- setTextRange
+- visitEachChild
+- Task
+- createCheckBinaryExpression
 - error2
-- StartaFundClient
-- DateTime
-- Token
-- some
-- MongoDbContext
+- createTypeChecker
+- length
+- FundSyncLogDoc
 - FundDetailDto
 - deps.cjs
-- getTypeOfSymbol
-- FundSyncCharacterizationTests
+- transformNodes
+- getSymbolDisplayPartsDocumentationAndSymbolKindWorker
 - PortfolioOptimizer.tsx
 - render-sequence.mjs
-- reference-repair.mjs
-- meezan_application_common_interfaces_integrations
-- LearningLesson
+- createWorkflowRouter
+- getName
+- path-semantics.mjs
 - fund-description.ts
-- createProgram
-- microsoft_extensions_logging
-- microsoft_extensions_configuration
-- createTypeChecker
-- toPath
-- getSymbolDisplayPartsDocumentationAndSymbolKindWorker
-- resolveEntityName
+- getCompletionData
+- state
+- createCacheableExportInfoMap
+- some
+- Meezan.Infrastructure.Integrations.Scraping.Clients
+- createResolutionCache
+- Phase 4A — Completed
 - rectsOverlap
-- ref_node_path
-- isArray
-- setTextRange
-- visitNodes2
-- createWatchProgram
-- skipTrivia
-- three.min.js
-- last
-- setOriginalNode
-- isBinaryExpression
-- visitNode
-- scenes/lib.js
-- asArray
-- IndexWeightValidator.GetWarning
-- writeSpace
-- AuthSecurityTests.CreateHarness
-- tokenizer.ts
-- Kn
-- instantiateType
-- Parser
-- transformModule
+- transformES2017
+- emitDecoratorsAndModifiers
 - ws
-- IEnumerable
+- visitNodes2
+- svg-tags.mjs
+- formatSpanWorker
+- three.min.js
+- PersistenceServiceCollectionExtensions.cs
+- .setAttribute
+- Meezan.Application.Common.Models.Funds
+- transformClassFields
+- scenes/lib.js
+- Token
+- ShariahSourcePdfStorage
+- getSymbolLinks
+- automatic-placement.mjs
+- tokenizer.ts
+- ScrapingServiceCollectionExtensions.AddScrapingServices
+- geometry.mjs
+- Parser
+- transformLegacyDecorators
+- asEmbeddedStatement
+- Kn
 - generated-validators.mjs
 - ref_node_path
 - transformGenerators
-- Result
-- start
+- getDirectoryPath
+- createProgram
 - FundSyncSettingsUpdateRequest
-- bag
-- forEachRelatedSymbol
-- ShariahSourceOpinionDto
+- java/index.mjs
+- getTypeOfSymbol
+- stock-pivot.ts
 - analyze.mjs
-- Fund
+- Stop 13 (Phase 2.1 — Meezan.Infrastructure Repositories Split)
 - FundListItemDto
 - parser.ts
-- nodeIsSynthesized
-- Jt
-- findAncestor
-- CategoryChangeAction
+- bag
+- DbCommandCountInterceptor
+- isIdentifier
+- typescript.cjs
 - html-parser.mjs
 - ExternalStockMergedDto
 - overlay.js
 - dotted-globe/effect.js
 - CachedFundStatic
-- createNodeFactory
+- rng
 - Char
-- createCompletionEntry
+- FakeMediator
+- createSourceMapGenerator
 - transformESNext
-- createLiteralLikeNode
-- SndukFundDto
-- FundAnalysis
+- DateTime
+- chainBundle
 - web/package.json
 - vt
 - MarketControls.tsx
-- compileClass
+- isBindingPattern
 - typeset.md
 - build.js
-- getNodeLinks
-- Diagram
-- render.mjs
+- FundCacheIntegrationTests.CreateServices
+- flattenBindingOrAssignmentElement
+- _peekToken
 - pick.js
 - Result
 - Lt
-- visitEachChild
+- ai
 - createWriter
 - LA
 - CreateFundTypeRequest
-- microsoft_entityframeworkcore
+- GetIndexConstituentsQueryHandler.Handle
 - createRouter
 - Ce
 - facts.ts
 - createPrinter
-- fx.js
-- SndukFundDto
-- sync-tradingview-and-snduk.mjs
+- getTextOfNode2
+- StockShariahMetrics
+- diagrams.mjs
 - assistant/page.tsx
-- replaceModifiers
-- visitNode3
-- createResolutionCache
+- createBaseDeclaration
+- SndukFundDto
+- find
 - fluentvalidation
-- s
-- mountPrint
-- .setAttribute
-- StartaDryRun
+- _scenes/lint-glsl.mjs
+- segmentIntersectsRect
+- route-quality.mjs
+- StartaCompany
 - tn
-- PageSkeleton.tsx
-- arrayFrom
-- yo
-- FundAnalysis
-- svg-tags.mjs
-- schemas/semantics.mjs
+- useFundDetailData.ts
+- compareValues
+- func3
+- concentration.mjs
+- createLanguageService
+- Fund
 - frontend/README.md
 - admin/page.tsx
-- DateTime
-- FundAnalysisDto
-- EEIX5ZYH.js
+- AuthActionResult
+- mountPrint
+- compileClass
 - Ne
-- _addSyntaxError
-- Dictionary
-- isIdentifier
-- func3
+- createWatchProgram
+- component-stage.mjs
+- esc
+- overview.mjs
 - ParseNodeType
 - build.mjs
-- tool.mjs
-- pr/story-svg.mjs
-- emitDecoratorsAndModifiers
+- EffectiveClassificationDto
+- writeLine
+- getEmitFlags
 - story/cli.mjs
 - photo.js
 - live.md
 - bake.mjs
-- getLineAndCharacterOfPosition
-- backgrounds/check.mjs
+- isArray
+- deal.mjs
 - UploadIndexFileResultDto
 - atom
-- 2. Institutional Opinions Engine
+- getReferencesAtLocation
 - story/story-svg.mjs
 - impeccable/SKILL.md
 - ref_node_crypto
 - _callState
 - extract.go
 - explainer/check.mjs
-- fail
+- svg-tags.mjs
 - atomic-output.mjs
-- atLeastOneSepFirstInternal
+- yo
 - ref_node_fs
 - getUnionType
 - Impeccable Asset Producer
 - "node_modules/@xmldom/xmldom/lib/dom.js"
 - ui.js
-- chainBundle
+- build
 - St
-- loop
-- Task
+- schemas/semantics.mjs
+- CancellationToken
 - Meezan.Infrastructure.csproj
 - http
 - duotone-grade/effect.js
-- geometry.mjs
-- EffectiveClassificationDto
-- propagateChildFlags
-- shared.js
+- SndukAnalysisResponse
+- mediatr
+- createCompletionEntry
+- FundClassificationTreeDto
 - attach.mjs
 - vercel.json
 - CreateNodeRequest
 - expense-tracker-engine.ts
 - sn
-- getTextOfNode2
+- reportStatistics
 - fund-display.ts
 - kit.js
-- Analysis
-- ApplicationDbContext
-- change-question.mjs
+- Meezan.Application.Common.Models.Caching
+- FundServiceCollectionExtensions.AddFundServices
+- find2
 - createParenthesizerRules
-- isParenthesizedExpression
+- Result
 - Meezan.Application.csproj
-- yt
-- createWorkflowRouter
+- parseObject
+- CachedFundAnalysis
 - Te
 - createSyntacticTypeNodeBuilder
 - Meezan.Infrastructure.Tests.csproj
 - AnimatedIcons.tsx
-- shared/svg-bake.mjs
+- Meezan.WebApi.Contracts.TwoFactor
 - native-motion.js
 - At
-- parseObject
-- path-semantics.mjs
-- finance-engine.ts
+- SndukFundClient
+- change-question.mjs
+- en
 - Meezan (ميزان)
 - jc
-- fx-feature-card/component.js
-- mountPrint
+- pr/story-svg.mjs
+- ClassificationChangeAction
 - compilerOptions
-- visitExistingNodeTreeSymbolsWorker
+- visitNode
 - moments/lib.js
-- prepare.mjs
+- createScanner
 - ApplicationDbContext
 - steps
 - motion.js
 - _demo/shoot.mjs
-- flattenDestructuringBinding
-- route-quality.mjs
-- Meezan.Application.Common.Models.Caching
+- createCallBinding
+- CategoryChangeAction
+- financial-plan.ts
 - OperatorType
-- List
-- typescript.cjs
-- getPerProjectReferences
-- AGENTS.md — Meezan Operating Manual
+- schemas/semantics.mjs
+- us
+- pythonVersion.ts
+- fx-feature-card/component.js
 - visit
-- TopContributorDto.cs
+- shared.js
 - Test-Driven Development (TDD)
-- bag
-- ClassificationChangeAction
-- spanInNode
+- 3. Full Data Model — As Implemented
+- IZOKQ2GT.js
+- EEIX5ZYH.js
 - createErdRouting
-- Stop 14 (Phase 2.1 — Meezan.Application DTOs, Queries & Contracts Split)
-- arrowhead.mjs
+- StockShariahMetricsDto
+- _addSyntaxError
 - critique.md
-- Code Analysis technical guide: what is behind the code
-- getQuotePreference
+- prepare.mjs
+- SndukReturnsDto
 - Public API surface — the two gates and how not to break it
-- LearningLesson
+- validate111
 - Kotlin Extension
-- brand-marks.mjs
-- parseExplainer
-- AdminNodeFundRowDto
+- make-posters.mjs
+- orb-sphere/effect.js
+- sources.mjs
 - Managing Complexity
-- java/index.mjs
+- spanInNode
 - system.js
-- CachedFundAnalysis
+- 42UTT654.js
 - .attrs
 - missing-fund-allocations.md
-- fill
+- breakIntoSpans
 - Responsive Design
-- flatMap
-- L4LY553T.js
+- FundPriceHistoryBackfillResultDto
+- tool.mjs
 - Meezan.WebApi.csproj
-- 1. Mandatory Execution Order (Phases 0 → 6)
-- isObjectLiteralExpression
+- getLineStartPositionForPosition
+- transformJsx
 - MeezanDbTool.csproj
 - new-work.md
 - missing-fund-prospectus.md
 - Nullable Reference Migration
-- automatic-placement.mjs
+- mount
 - DbQuery.csproj
 - tokenizeInternal
 - UKSIWDDN.js
 - Codebase Design
-- createSourceMapGenerator
-- _getNextToken
+- IZOKQ2GT.js
+- _consumeTokenIfKeyword
 - animate.md
 - onboard.md
-- bind
-- createDiagnosticForNode
+- transformCallbackArgument
+- Refactor verification log
 - diagram.js
 - mount
-- mount
+- rng
 - shared/svg-bake.mjs
 - constructor
 - Nielsen's 10 Heuristics
 - New visual work
 - main.rs
 - The Toolkit
-- StockShariahMetricsDto
+- FundSimilarDto
 - Cards
 - Pt
 - textRange.ts
 - Visual Companion Guide
-- ErrorType
+- LearningLesson
 - soft-light-bars/effect.js
 - KeywordType
-- getDirectoryPath
+- validate164
 - atlas.js
-- function.mjs
-- error2
+- draw
+- Analysis
 - C
 - code-analysis/package.json
-- Meezan.Application.Features.Funds.Sync.Dtos
-- createScanner
-- authoring-contract.md
-- createCallBinding
-- getFormattingScanner
+- FetchFundMissingPricesResultDto
+- Meezan.WebApi.Contracts.Auth
+- Entity-Relationship Renderer
+- AGENTS.md
+- validate28
 - Unblock one deterministic behavior test
 - Handle `generate`
 - ScrapeProgressTracker
 - Root Cause Tracing
 - Systematic Debugging
 - Copy registers
-- FundType
-- line-engraving/effect.js
-- asEmbeddedStatement
+- JsonSerializerOptions
+- createLiteralLikeNode
+- createNodeFactory
 - Finishing a Development Branch
 - public/manifest.json
 - Condition-Based Waiting
-- getEncodedSyntacticClassifications
+- PublicSearchResultDto
 - createEmitHelperFactory
-- mountProduct
+- error2
 - product-render/auto.js
 - stress-runner.mjs
 - IndexReimportTool.csproj
 - ShariahAuditTool.csproj
-- Meezan.Infrastructure.Persistence
+- L4LY553T.js
 - evaluate/index.mjs
-- 42UTT654.js
-- fx-dither-object/component.js
+- SndukAnalysisJson
+- fill
 - ml
-- transformNodes
-- FundAutoClassification
+- 1. Mandatory Execution Order (Phases 0 → 6)
+- Code Analysis technical guide: what is behind the code
 - optimize.md
-- FundTypeChangeAction
+- AdminClassificationNodeDto
 - Dispatching Parallel Agents
-- RefreshSelectedStocksCommandHandler.Handle
+- ScrapingServiceCollectionExtensions.AddScrapingServices
 - 4. Place
 - i
 - "node_modules/ajv/dist/compile/validate/index.js"
 - Critical .NET Performance Anti-Patterns
 - Scan mode (approach C: auto-extract, then confirm descriptive language)
-- subruleInternal
+- Mode placement
 - layout.js
 - Testing Strategy
-- shared/i18n.mjs
+- UPTXNAXN.js
 - writing-for-agents/SKILL.md
-- scan
-- TechnicalVisuals.tsx
+- List
+- learn/page.tsx
 - Simplify the Design
 - Hardening Dimensions
 - Scanner
 - Defense-in-Depth Validation
-- DomainAndCqrsConventionTests.cs
+- meezan_application_features_funds_listing_dtos
 - external.mjs
 - Copy moves
 - Effects beyond backgrounds
-- Android platform
+- FundClassificationTreeDto
 - Writing Plans
-- isKeyword
+- preProcessFile
 - clarify.md
 - polish.md
 - quieter.md
 - Brainstorming
-- FundListFilter
+- SndukPerformanceJson
 - SOLID Principles
-- halftone-screen/effect.js
-- orb-sphere/effect.js
-- painterly-landscape/effect.js
-- pipelineEmitWithHintWorker
-- FetchFundMissingPricesResultDto
-- sources.mjs
+- backgrounds/check.mjs
+- line-engraving/effect.js
+- module.mjs
+- fail
+- loader
+- render.mjs
 - import-cycle.mjs
 - nl
-- SqlConnectionFactory.cs
+- ValueObject
 - bind
-- getEmitFlags
+- emitNodeList
 - Product render (`assets/objects/product-render`)
 - Fixes
-- LearningLessonDto
+- record
 - Photographs
 - tasteskill 2.5
 - Verification Before Completion
-- delayedBindJSDocTypedefTag
+- createTextWriter
 - C++ Extension
 - Swift Extension
 - Design Patterns
@@ -394,16 +393,16 @@
 - Objects (`assets/objects/print-*`)
 - Copy
 - Copy voice
-- Effects usage
+- WebApiPerformanceExtensions.AddWebApiPerformance
 - Features
-- EJ5KOXYD.js
-- ShariahComplianceDto
+- FundListFilter
+- manySepFirstInternal
 - Ruby Extension
-- cloneNode
-- module.mjs
+- Python source analyzer
+- Class and Interface Renderer
 - Clean Code Practices
 - Process
-- deal.mjs
+- createDynamicPriorityPollingWatchFile
 - YAYTP6L5.js
 - Test Anti-Pattern Detection
 - Photo prints
@@ -412,85 +411,85 @@
 - sections-library.md
 - Sections for a kind of content
 - Photographs, rooms, services and people
-- DddAndCachingUnitTests.Aggregates_RaiseDomainEvents_OnStateTransitions
+- propagateChildFlags
 - Gemini CLI Tool Mapping
-- withLoop
+- mountProduct
 - resolveSourceCalls
-- createLanguageService
+- createRuntimeTypeSerializer
 - Impeccable Manual Edit Applier
 - Code Testing
-- decodeMappings
+- Meezan Backend Architecture Standard (Clean Architecture + Pure CQRS / MediatR)
 - AddToIndexRequest
-- FundSimilarDto
-- IDomainEvent
-- page-bundle.mjs
+- halftone-screen/effect.js
+- FundPriceDto
+- acquireOrUpdateDocument
 - Requesting Code Review
-- pick.mjs
+- subruleInternal
 - _emitChars
-- diagrams.mjs
-- ScrapeRunStatus
+- createErdLayout
+- layout/check.mjs
 - Copy tells
 - Icons
 - Hermes Agent Tool Mapping
-- addChildrenRecursively
+- FakeSndukFundClient
 - ts/index.mjs
 - xc
 - Object-Oriented Design
 - Solid Skills: Professional Software Engineering
 - Init flow
-- charCodeUnchecked
-- shader
+- CancellationToken
+- diagrams.mjs
 - C# Refactoring (behavior-preserving)
 - Software Architecture
-- Dictionary
+- getEncodedSyntacticClassifications
 - The Seven Most Common Code Smells
 - Workflow
-- XTDUIGUI.js
+- ValuationValues
 - Test-Driven Development
 - Find Untested Sources
-- build-egx-history.mjs
+- getFormattingScanner
 - PowerShell Extension
 - _print-core/auto.js
 - Scene objects (`assets/objects/<id>`, runtime in `_scenes`)
-- Decision flow
+- test-evidence/SKILL.md
 - Grade Tests
 - Page plans
-- Meezan.Domain.Primitives
-- accentPalette
-- DddAndCachingUnitTests.StockSectorAssignedDomainEventHandler_InvalidatesIndexCache_OnlyForMatchingEvent
-- PublicSearchResultDto
-- Entity
+- FaisalOsoulSourceBlock
+- Code Analysis Architecture
+- pick.mjs
+- ScrapeRunLogDoc
+- IReadOnlyList
 - codex-tools.md
 - Muse Tool Mapping
 - using-superpowers/SKILL.md
-- StartaItem
+- transformJSDocType
 - TypeScript / JavaScript Test Frameworks Reference (Jest, Vitest, Mocha, Jasmine, node:test)
 - markets/page.tsx
-- print-globe/object.js
-- getNameOfDeclaration
+- fx-dither-object/component.js
+- createBinder
 - Unit Test Generation Prompt
-- pythonVersion.ts
+- parseExplainer
 - Generate Report
 - Common Cognitive Load Violations
 - picture-develops/moment.js
 - Price and questions
 - Footers
 - Navigation
-- isAssignmentOperator
+- IndexStaticEntry
 - Python Extension
-- ValueObject
-- MoneyAmount
-- ShariahThresholds
-- EndpointSnapshot
-- TickerSymbol
-- interface
-- interface
-- SourceBindings
-- overview.mjs
 - FreshRow
-- updateOuterExpression
+- FundAnalysisDto
+- FundType
+- shader
+- setParentRecursive
+- interface
+- interface
+- build-index.mjs
+- FairValueResult
+- RedisOptions
+- Meezan.Domain.Services
 - TypeScript Extension
-- tpAdd
+- drift.js
 - k6-stress.js
 - Workflow
 - Performance budget
@@ -498,11 +497,11 @@
 - معمارية البيانات والـ Schemas ذات الـ 4 طبقات — مشروع ميزان (Meezan)
 - Additional Smells (Extended Analysis)
 - Pi Tool Mapping
-- handleDirectImports
+- asArray
 - interface
 - dotnet-test-runner/SKILL.md
-- Workflow
-- log
+- ApplicationExceptionBase
+- isAssignmentOperator
 - MTP Hot Reload for Iterative Test Fixing
 - Benchmark authoring techniques
 - .NET Extension
@@ -519,14 +518,14 @@
 - test-review/SKILL.md
 - builder-check-prompt.md
 - Memory & String Patterns
-- ISiteSettingRepository.GetByKeyAsync
+- ShariahStatusResolver.EffectiveStatus
 - C# Expert
 - reader.js
 - TokenType
 - Coverage Analysis
 - Diagnosers
 - architecture-delta.mjs
-- CachedFundPriceSnapshot
+- StockDoc
 - TypeHint
 - find-polluter.sh
 - word-highlight/moment.js
@@ -541,33 +540,33 @@
 - Ruby Test Frameworks Reference (RSpec, Minitest)
 - Swift Test Frameworks Reference (XCTest, Swift Testing)
 - ParsedConstituentDto
-- internal-leak.mjs
+- ref_node_fs
 - Collections & LINQ Patterns
 - unwrap
-- createTextWriter
+- ScrapeRunLogRepository
 - Workflow
-- gradient-mesh/effect.js
+- Language Reference
 - C++ Test Frameworks Reference (GoogleTest, Catch2, doctest, Boost.Test)
 - { color, normalizePalette, readPalette, GLSL_LIB }
-- Rust Test Framework Reference (built-in `#[test]`, `cargo test`)
-- IZOKQ2GT.js
-- manySepFirstInternal
+- Step 3: Use version-compatible assertion APIs
+- updateOuterExpression
+- EJ5KOXYD.js
 - BenchmarkDotNet Execution and Configuration
 - Comparing benchmark results
 - archify/SKILL.md
 - Benchmark Authoring Guidelines
 - .module
-- ruled-grounds/effect.js
+- Rust Test Framework Reference (built-in `#[test]`, `cargo test`)
 - yc
 - Scaffold or Repair a .NET Test Project
-- Layout: one section per screen, equal edges, heroes, type
+- ShariahSourceOpinionDto
 - "node_modules/@xmldom/xmldom/lib/sax.js"
-- FundCategoryDto
+- microsoft_aspnetcore_mvc
 - I/O, Serialization & General Patterns
-- MongoDbContext.cs
-- reScanSlashToken
+- AGENTS.md — Meezan Operating Manual
+- PR review authoring
 - Code Analysis Quick Start
-- Refactor verification log
+- start
 - getNodeSystem
 - convert-to-cpm/SKILL.md
 - dotnet/skills Marketplace
@@ -579,32 +578,32 @@
 - code-analysis/README.md
 - projects.mjs
 - "node_modules/fast-uri/lib/utils.js"
-- film-light-leak/effect.js
+- ExternalSourceOpinionDto
 - PR workflow
-- init
+- UpdateNodeRequest
 - Async & Concurrency Patterns
 - browser-check.mjs
 - closure
 - "node_modules/ajv/dist/core.js"
-- parenthesizeExpressionForNoAsi
+- UpsertSettingRequest.cs
 - it
 - web/README.md
-- Meezan.Application.Common.Models.Stocks
+- mergeLexicalEnvironment
 - Baseline Comparison
-- FundSyncProgressTracker
+- createBindBinaryExpressionFlow
 - sink
-- createCommaListExpression
+- Sequence Renderer
 - fe
-- Extract Flow
+- placeTree
 - "node_modules/fast-uri/index.js"
 - Regex Patterns
-- ExternalSourceOpinionDto
-- Backend Architecture & CQRS Pipeline
+- SourceBindings
+- Meezan.Application.Features.NoSqlMarket.Dtos
 - 1. Core Architectural Rules
 - extract.py
-- collect_functions
+- ruled-grounds/effect.js
 - "node_modules/ajv/dist/compile/util.js"
-- createCheckBinaryExpression
+- SndukAnalysisData
 - Audit Complexities
 - 真实 TypeScript 项目验收：ts-pattern
 - ErrorExpressionCategory
@@ -617,7 +616,7 @@
 - Authoring contract
 - Go Pipeline Examples
 - Java Pipeline Examples
-- concentration.mjs
+- UpsertOpinionRequest.cs
 - "node_modules/ajv/dist/vocabularies/code.js"
 - Delivery contract
 - stateNumericHex
@@ -635,31 +634,31 @@
 - TypeScript Pipeline Examples
 - archify/package.json
 - scenarios.mjs
-- Test Smell Detection
-- PersistenceServiceCollectionExtensions.cs
+- OpinionRow
+- microsoft_extensions_dependencyinjection
 - web/AGENTS.md
 - localize.ts
-- handleImport
-- Archify JSON IR Schemas
+- createModuleSpecifierCache
+- atLeastOneInternal
 - "node_modules/ajv/dist/compile/codegen/code.js"
 - "node_modules/ajv/dist/compile/codegen/index.js"
 - "node_modules/ajv/dist/compile/errors.js"
 - "node_modules/ajv/dist/compile/resolve.js"
 - "node_modules/fast-uri/lib/schemes.js"
 - "node_modules/@xmldom/xmldom/lib/conventions.js"
-- FundRiskLevel
-- FundLogoStorageOptions
+- createRecoveryBoundary
+- Result
 - Explainer authoring
 - Archify
 - constructor
 - CPM Conversion Report
-- charts.mjs
+- Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting
 - Conversion workflow
 - CRAP Score Analysis
 - Test Filter Syntax Reference
 - Avoid Deep Nesting
 - Motion
-- Step 3: Use version-compatible assertion APIs
+- SimplyWallStClient
 - Static Test Gap Analysis
 - Parameters
 - tokenLabel2
@@ -668,59 +667,63 @@
 - Workflow Renderer
 - Third-party notices
 - Review Tests
-- _print-core/demo.js
+- UpsertLessonRequest.cs
 - "node_modules/ajv/dist/compile/index.js"
 - validateFormat
-- createBindBinaryExpressionFlow
-- isFunctionLikeOrClassStaticBlockDeclaration
+- AuditDoc
+- OAuthExchangeRequest.cs
 - Viewer Runtime reference
-- createRecoveryBoundary
-- createExportDeclaration
-- ScopeError
+- FundSyncLogDetailDoc
+- microsoft_entityframeworkcore
+- ApiResponse
 - Directory.Packages.props Creation
-- EffectiveFundTypeResult
+- ShariahRefreshLogDoc
 - Rust call evidence against pinned rust-analyzer tests
 - setCustomPollingValues
 - Test Platform and Framework Detection
 - Functions & Methods
-- Python source analyzer
+- AdminApiKeyAuthenticationHandler
 - .attr_meta
 - task-command.mjs
 - buildLookaheadForOptional
-- createBaseSemanticVisitorConstructor
+- interfaceInfo
 - getMapping
 - Clean Code Checklist
 - Advanced MSTest Patterns
 - Web and UI test harnesses
 - Test Authoring
-- FundDeletionRules.cs
-- FundSlugValidator.cs
-- SectorStockCalcItem
+- createExportSpecifier
+- convertSignatureParametersToTuple
+- ExceptionHandlingMiddleware
 - serializeProduction
 - "node_modules/@xmldom/xmldom/lib/errors.js"
 - "node_modules/@xmldom/xmldom/lib/grammar.js"
 - createBaseNodeFactory
 - Explicit Risk/CRAP Analysis
 - Coverage Analysis — setup and discovery
-- KeyValRow
+- backend/README.md
 - Data Flow Renderer
-- measure
-- isImplementationExpression
+- build-egx-history.mjs
+- suppressLeadingAndTrailingTrivia
+- sidecar-path.mjs
 - verification.js
 - "node_modules/ajv/dist/compile/validate/subschema.js"
 - "node_modules/ajv/dist/vocabularies/validation/required.js"
 - "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"
+- Test Smell Detection
+- FundLogoStorageOptions
 - story-audio.js
-- DbCommandCountInterceptor
 - "node_modules/ajv/dist/compile/validate/applicability.js"
 - "node_modules/ajv/dist/compile/validate/boolSchema.js"
 - "node_modules/ajv/dist/vocabularies/applicator/contains.js"
 - "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"
 - "node_modules/ajv/dist/vocabularies/applicator/if.js"
 - "node_modules/ajv-formats/dist/limit.js"
-- createModuleSpecifierCache
+- Decision flow
+- visitNode3
 - Structural Patterns
-- _addSyntaxError
+- Execution Waterfall Renderer
+- Modular Architecture
 - "node_modules/ajv/dist/compile/rules.js"
 - "node_modules/ajv/dist/compile/validate/defaults.js"
 - "node_modules/ajv/dist/refs/json-schema-2020-12/index.js"
@@ -884,7 +887,64 @@
 - zeroCaseStatementsFound
 - archify-rust-source
 - .NET Test Runner
-- Meezan.Application.Features.Scraping.DTOs
+- _print-core/demo.js
+- Test Trait Tagging
+- Result
+- FundCategoryDto
+- tpAdd
+- gradient-mesh/effect.js
+- SndukPerformanceSummaryDto
+- Meezan.Application.Common.Models.Stocks
+- createCommaListExpression
+- createBaseSemanticVisitorConstructor
+- Meezan.WebApi.Contracts.Classification
+- FundSimilarDoc
+- Program
+- bc
+- Error
+- optionDependsOnRecursive
+- ShariahComplianceDto
+- painterly-landscape/effect.js
+- Effects usage
+- Android platform
+- Extract Flow
+- HoldingRequest.cs
+- Meezan.Infrastructure.NoSql.Documents
+- ASP.NET Core Web API
+- RecomputeRangeRequest
+- pipelineEmitWithHintWorker
+- RemovalCandidatesSelectionRequest
+- prism-dispersion/effect.js
+- print-globe/object.js
+- ScrapeRunStatus
+- createBinder
+- collect_functions
+- FundShariahReviewNotes.cs
+- Java source analysis
+- Meezan.Application.Common.Interfaces.Persistence
+- Repository-backed authoring
+- Lifecycle Renderer
+- Event Timeline Renderer
+- Hierarchy and Tree Renderer
+- FundCategoryInfoDto
+- BulkRemoveRequest
+- AssignFundRequest
+- MergeNodesRequest
+- transformImpliedNodeFormatDependentModule
+- ScopeError
+- isLineBreak
+- measure
+- CategoryFundsResultDto
+- SavedProfileDto
+- SectorSummaryDto
+- Sectors & Indices Features
+- Shared Design System & Components
+- ShariahPdfUrlNormalizer.cs
+- DeleteFundCategoryResultDto.cs
+- MergeFundCategoriesResultDto.cs
+- ResetCategoryOverridesResultDto.cs
+- ResetFundOverridesResultDto.cs
+- ShariahController.cs
 
 ## God Nodes (most connected - your core abstractions)
 1. `"node_modules/typescript/lib/typescript.js"()` - 5009 edges
@@ -892,76 +952,72 @@
 3. `createNodeFactory()` - 495 edges
 4. `isIdentifier()` - 388 edges
 5. `createPrinter()` - 372 edges
-6. `Result` - 303 edges
-7. `some()` - 288 edges
-8. `Meezan.Domain.Entities` - 281 edges
-9. `visitNode()` - 255 edges
-10. `setTextRange()` - 230 edges
+6. `some()` - 288 edges
+7. `visitNode()` - 255 edges
+8. `setTextRange()` - 230 edges
+9. `isExpression()` - 218 edges
+10. `error2()` - 206 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `1. Security & Authentication` --references--> `AuthController`  [INFERRED]
-  docs/backend/admin-api.md → backend/src/Meezan.WebApi/Controllers/Public/AuthController.cs
-- `3.1 Latency & Query Counts` --references--> `TargetDesignVerificationTests`  [INFERRED]
-  docs/overnight-report.md → backend/tests/Meezan.Infrastructure.Tests/Features/Funds/TargetDesignVerificationTests.cs
 - `Actions and navigation` --references--> `No`  [INFERRED]
   .agent/skills/impeccable/reference/clarify.md → .agents/skills/archify/modules/code-analysis/overlay/vendor/three.min.js
+- `Outlier Detection & Blended Fair Value` --references--> `PriceComparison`  [INFERRED]
+  docs/backend/stocks-and-market.md → backend/src/Meezan.Domain/Enums/Market/PriceComparison.cs
+- `4.3 Fund Prices Sync` --references--> `RunFundPriceSyncCommand`  [INFERRED]
+  docs/backend-pattern.md → backend/src/Meezan.Application/Features/Funds/Sync/Commands/RunFundPriceSync/RunFundPriceSyncCommand.cs
+- `3.1 Latency & Query Counts` --references--> `TargetDesignVerificationTests`  [INFERRED]
+  docs/overnight-report.md → backend/tests/Meezan.Infrastructure.Tests/Features/Funds/TargetDesignVerificationTests.cs
 - `4.2 Additive Schema Migration` --references--> `FundSyncSettings`  [INFERRED]
   docs/overnight-report.md → backend/src/Meezan.Domain/Entities/Funds/FundSyncSettings.cs
-- `Market Data Management (`AdminMarketDataController`)` --references--> `AdminMarketDataController`  [INFERRED]
-  docs/backend/admin-api.md → backend/src/Meezan.WebApi/Controllers/Admin/AdminMarketDataController.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (935 total, 271 thin omitted)
+## Communities (1017 total, 306 thin omitted)
 
-### Community 0 - "FundSyncLog"
-Cohesion: 0.04
-Nodes (42): FundSyncProgressSnapshot, IFundSyncLogDetailRepository, IFundSyncLogRepository, LastAdded, FundSyncStatusDto, GetFundSyncStatusQuery, GetFundSyncStatusQueryHandler, SyncHistoryResultDto (+34 more)
+### Community 0 - "setOriginalNode"
+Cohesion: 0.05
+Nodes (124): classHasClassThisAssignment(), classHasDeclaredOrExplicitlyAssignedName(), classHasExplicitlyAssignedName(), createAccessorPropertyBackingField(), createClassNamedEvaluationHelperBlock(), createClassThisAssignmentBlock(), finishTransformNamedEvaluation(), getAssignedNameOfIdentifier() (+116 more)
 
 ### Community 1 - "Meezan.Domain.Entities"
 Cohesion: 0.01
-Nodes (105): IFundLogoStorage, FundEffectiveTypeEngine, FundReviewQueueEvaluator, PegCalculator, SectorDailyCalculator, Meezan.Application.Features.RemovalCandidates.Queries.GetRemovalCandidates, Meezan.Application.Features.Stocks.Commands.CreateStock, Meezan.Application.Features.Stocks.Commands.AssignSector (+97 more)
+Nodes (182): StockListProjection, IUploadHistoryRepository, CategoryChangesResultDto, AdminFundsResultDto, ClassificationOverrideAction, Exclude, Include, ResetToAuto (+174 more)
 
 ### Community 2 - ""node_modules/typescript/lib/typescript.js""
 Cohesion: 0.00
-Nodes (948): "node_modules/typescript/lib/typescript.js"(), accessKind(), addCodeAction(), addDefiniteAssignmentAssertion(), addEs6Export(), addInitializer(), addMissingMemberInJs(), addMissingNewOperator() (+940 more)
+Nodes (919): kind(), "node_modules/typescript/lib/typescript.js"(), accessPrivateIdentifier(), addCodeAction(), addDefiniteAssignmentAssertion(), addDependency(), addEmitFlagsRecursively(), addIfImplementation() (+911 more)
 
-### Community 3 - "getTypeOfSymbol"
-Cohesion: 0.02
-Nodes (239): getJsxClosingTagAtPosition(), isUnclosedFragment(), isUnclosedTag(), acceptsVoid(), addIntraExpressionInferenceSite(), addOptionality(), applyToParameterTypes(), assignBindingElementTypes() (+231 more)
+### Community 3 - "setTextRange"
+Cohesion: 0.03
+Nodes (223): addDefaultValueAssignmentForBindingPattern(), addDefaultValueAssignmentForInitializer(), addDefaultValueAssignmentIfNeeded(), addDefaultValueAssignmentsIfNeeded(), createExpressionForAccessorDeclaration(), createExpressionForJsxElement(), createExpressionForMethodDeclaration(), createExpressionForObjectLiteralElementLike() (+215 more)
 
-### Community 4 - "microsoft_aspnetcore_mvc"
-Cohesion: 0.02
-Nodes (35): AdminStockLookupItem, GrowthPegImportResultDto, GrowthPegSyncResultDto, SaveShariahOverridesRequest, ShariahOverridesDto, UpdateDataStatusRequest, UpdatedStockMetadataResult, UpdateJobSettingRequest (+27 more)
+### Community 4 - "visitEachChild"
+Cohesion: 0.10
+Nodes (62): containsObjectRestOrSpread(), createForOfBindingStatement(), isAssignmentPattern(), transformES2018(), affectsSubtree(), appendObjectRestAssignmentsIfNeeded(), chunkObjectLiteralElements(), collectParametersWithPrecedingObjectRestOrSpread() (+54 more)
 
-### Community 5 - "Fact"
+### Community 5 - "Task"
 Cohesion: 0.01
-Nodes (46): SectorStockWeightResult, SectorWeightsCalculationResult, DomainAndCqrsConventionTests, LayerDependencyTests, AdminFundClassificationBugFixTests, AdminFundClassificationSnapshotTests, AdminFundsMembershipRouteTests, AdminFundsSnapshotTests (+38 more)
+Nodes (52): RunFundPriceSyncCommand, RunFundPriceSyncCommandHandler, CacheWarmupHostedService, FundLogoStorage, Program, AdminFundClassificationBugFixTests, AdminFundClassificationSnapshotTests, AdminFundsMembershipRouteTests (+44 more)
 
-### Community 6 - "error2"
+### Community 6 - "createCheckBinaryExpression"
+Cohesion: 0.26
+Nodes (15): createCheckBinaryExpression(), foldState(), getLastResult(), getLeftType(), maybeCheckExpression(), onExit(), onLeft(), onOperator() (+7 more)
+
+### Community 7 - "error2"
 Cohesion: 0.01
-Nodes (470): canHaveJSDoc(), clear(), getDisplayName(), createFileDiagnostic(), isTypeParameterSymbolDeclaredInContainer(), resolveNameHelper(), addErrorOrSuggestion(), allowBlockDeclarations() (+462 more)
+Nodes (404): addRelatedInfo(), binaryExpressionMayBeOpenTag(), canHaveDecorators(), canHaveExportModifier(), canHaveIllegalDecorators(), canHaveModifiers(), chainDiagnosticMessages(), classElementOrClassElementParameterIsDecorated() (+396 more)
 
-### Community 7 - "StartaFundClient"
-Cohesion: 0.05
-Nodes (9): FlexibleLongConverter, FlexibleStringConverter, JsonElementExtensions, SndukFundClient, StartaFundClient, ShariahSourceClient, ResultExtensions, StartaAndMubasherScraperTests (+1 more)
+### Community 8 - "createTypeChecker"
+Cohesion: 0.01
+Nodes (600): aggregateChildData(), canHaveFlowNode(), clear(), containsParseError(), createTypeChecker(), addDuplicateDeclarationErrorsForSymbols(), addOptionalTypeMarker(), addTypesToIntersection() (+592 more)
 
-### Community 8 - "DateTime"
+### Community 10 - "length"
 Cohesion: 0.03
-Nodes (40): InitialCreate, AddShariahTables, MakeStockNamesNullable, CollapseStockCodesToTicker, Part4_MarketDataAndScraping, fix, fix2, FixIndex6 (+32 more)
+Nodes (153): arrayToMultiMap(), canUsePropertyAccess(), getDisplayName(), key(), createImportTracker(), createPropertyNameNodeForIdentifierOrLiteral(), checkSpreadPropOverrides(), checkTruncationLengthIfExpanding() (+145 more)
 
-### Community 9 - "Token"
-Cohesion: 0.02
-Nodes (493): fileName(), abortParsingListOrMoveToNextToken(), allowConditionalTypesAnd(), allowInAnd(), attachFileToDiagnostics(), canFollowContextualOfKeyword(), canFollowExportModifier(), canFollowGetOrSetKeyword() (+485 more)
-
-### Community 10 - "some"
-Cohesion: 0.03
-Nodes (218): addEnumMemberDeclaration(), canHaveExportModifier(), canHaveModifiers(), createExistingImportMap(), getHeritageClauseVisibilityError(), getTypeAliasDeclarationVisibilityError(), parenthesizeTypeArguments(), createPropertyNameNodeForIdentifierOrLiteral() (+210 more)
-
-### Community 11 - "MongoDbContext"
-Cohesion: 0.03
-Nodes (61): FundPriceHistoryDoc, Change, CreatedAt, Date, FundId, Performance, Price, FundSimilarDoc (+53 more)
+### Community 11 - "FundSyncLogDoc"
+Cohesion: 0.15
+Nodes (13): FundSyncLogDoc, DurationSeconds, ErrorSummary, FailedFunds, FinishedAt, Id, Mode, RunAt (+5 more)
 
 ### Community 12 - "FundDetailDto"
 Cohesion: 0.04
@@ -971,229 +1027,229 @@ Nodes (53): FundDetailDto, Analysis, AssetManagerCode, AssetManagerId, AssetMana
 Cohesion: 0.01
 Nodes (81): AT_LEAST_ONE(), AT_LEAST_ONE1(), AT_LEAST_ONE2(), AT_LEAST_ONE3(), AT_LEAST_ONE4(), AT_LEAST_ONE5(), AT_LEAST_ONE6(), AT_LEAST_ONE7() (+73 more)
 
-### Community 14 - "getTypeOfSymbol"
-Cohesion: 0.02
-Nodes (344): createDeclarationName(), createSymbolTable(), addDeclarationToLateBoundSymbol(), addDuplicateDeclarationErrorsForSymbols(), areAllOuterTypeParametersApplied(), checkAssignmentDeclaration(), checkExistingMemberForOverrideModifier(), checkExpressionCached() (+336 more)
+### Community 14 - "transformNodes"
+Cohesion: 0.11
+Nodes (10): transformNodes(), addInitializationStatement(), emitNodeWithNotification(), endBlockScope(), endLexicalEnvironment(), hoistFunctionDeclaration(), isEmitNotificationEnabled(), isSubstitutionEnabled() (+2 more)
 
-### Community 15 - "FundSyncCharacterizationTests"
-Cohesion: 0.04
-Nodes (16): RunFundPriceSyncCommand, RunFundSyncCommand, FundPriceSyncResultDto, SectorContributorItem, WebApiPerformanceExtensions, ExceptionHandlingMiddleware, PublicCacheControlMiddleware, SecurityHeadersMiddleware (+8 more)
+### Community 15 - "getSymbolDisplayPartsDocumentationAndSymbolKindWorker"
+Cohesion: 0.05
+Nodes (79): buildLinkParts(), createJSSignatureHelpItems(), createSignatureHelpItems(), createSignatureHelpParameterForParameter(), createSignatureHelpParameterForTypeParameter(), createTypeHelpItems(), displayPart(), findLinkNameEnd() (+71 more)
 
 ### Community 16 - "PortfolioOptimizer.tsx"
-Cohesion: 0.18
-Nodes (25): COLORS, PortfolioOptimizer(), BuiltinHistoryPayload, CatalogStock, loadBuiltinEgxHistory(), parseCsvToRows(), QUICK_PORTFOLIO_TICKERS, readFileToSeries() (+17 more)
+Cohesion: 0.14
+Nodes (32): OptimizerAssetPicker(), OptimizerAssetPickerProps, OptimizerControlsBar(), OptimizerControlsBarProps, COLORS, OptimizerResultsView(), OptimizerResultsViewProps, PortfolioOptimizer() (+24 more)
 
 ### Community 17 - "render-sequence.mjs"
 Cohesion: 0.03
-Nodes (260): automaticComponentSize(), componentCapacitySize(), componentBrandY(), componentTextRows(), connectionLabelTextFit(), minimumArchitectureSourceTextPx(), createArchitectureOutput(), buildLayoutReport() (+252 more)
+Nodes (273): automaticComponentSize(), componentCapacitySize(), componentBrandY(), componentTextRows(), connectionLabelTextFit(), minimumArchitectureSourceTextPx(), createArchitectureOutput(), buildLayoutReport() (+265 more)
 
-### Community 18 - "reference-repair.mjs"
-Cohesion: 0.03
-Nodes (184): er(), error(), capacityFields, validateWithRepairs(), addComponentBoundsRepair(), addComponentSizeRepair(), addDirectLabelGapRepair(), addFixedLegendHeightRepair() (+176 more)
+### Community 18 - "createWorkflowRouter"
+Cohesion: 0.06
+Nodes (117): freeLoopSide(), anchor(), automaticPortSpread(), chosenSide(), defaultFromSide(), defaultToSide(), joinRoutePoints(), polylineBendContacts() (+109 more)
 
-### Community 19 - "meezan_application_common_interfaces_integrations"
-Cohesion: 0.08
-Nodes (12): MubasherMarketMap, ArabicTextNormalizer, Meezan.Infrastructure.Tests.BackgroundServices, Meezan.Application.Common.Services.Market, Meezan.Application.Common.Services.Text, Meezan.Infrastructure.Funds.Storage, Meezan.Application.Common.Interfaces.Queries.RemovalCandidates, Meezan.Infrastructure.Integrations.Scraping.Processing (+4 more)
+### Community 19 - "getName"
+Cohesion: 0.09
+Nodes (29): cloneGeneratedIdentifier(), cloneGeneratedPrivateIdentifier(), cloneIdentifier(), cloneNode(), clonePrivateIdentifier(), cloneRedirectedSourceFile(), cloneSourceFile(), cloneSourceFileWorker() (+21 more)
 
-### Community 20 - "LearningLesson"
-Cohesion: 0.08
-Nodes (22): IUserProfileRepository, UserFinancialProfile, CompletedLessonsJson, FavoritesJson, ProfileJson, UpdatedAtUtc, UserId, UserPortfolioHolding (+14 more)
+### Community 20 - "path-semantics.mjs"
+Cohesion: 0.10
+Nodes (55): authoredOutputDiagnostic(), nativeOutputDiagnostic(), OutputPathError, pathIsInside(), pathsAlias(), rejectWindowsIpcShare(), resolveNativeOutputDirectory(), resolveOutputPath() (+47 more)
 
 ### Community 21 - "fund-description.ts"
-Cohesion: 0.11
-Nodes (33): FundPolicySectionProps, buildScenarioSlices(), computeAllocationScenarios(), distributeTo100(), classifyAssetLabel(), CURATED_FUND_POLICIES, detectOperator(), formatOfficialLimit() (+25 more)
+Cohesion: 0.06
+Nodes (45): FundDetailPage(), FundDetailHeader(), FundDetailHeaderProps, FundMetricBox(), FundPerformanceChartCard(), FundPerformanceChartCardProps, RANGES, FundPolicySection() (+37 more)
 
-### Community 22 - "createProgram"
-Cohesion: 0.02
-Nodes (212): Project SDK and configuration, assertDiagnosticLocation(), canHaveIllegalDecorators(), canIncludeBindAndCheckDiagnostics(), collectFreeIdentifiers(), combineProjects(), createCompilerDiagnosticFromMessageChain(), createCompilerHost() (+204 more)
-
-### Community 23 - "microsoft_extensions_logging"
-Cohesion: 0.02
-Nodes (36): IInvestingScraperService, SimplyWallStGrowthDto, StockListProjection, OverallSource, ShariahPdfUrlNormalizer, FundServiceCollectionExtensions, ScrapingServiceCollectionExtensions, ShariahServiceCollectionExtensions (+28 more)
-
-### Community 24 - "microsoft_extensions_configuration"
+### Community 22 - "getCompletionData"
 Cohesion: 0.03
-Nodes (37): ICurrentUser, IsAuthenticated, UserId, UserName, RedisOptions, Host, KeyPrefix, Password (+29 more)
+Nodes (129): addCommonjsExport(), addEs6Export(), addExport(), addExportToChanges(), addToSeen(), concatenate(), getDeclarationName(), createEvaluator() (+121 more)
 
-### Community 25 - "createTypeChecker"
+### Community 23 - "state"
+Cohesion: 0.03
+Nodes (102): addToAffectedFilesPendingEmit(), arrayToMap(), assertSourceFileOkWithoutNextAffectedCall(), changesAffectingProgramStructure(), changesAffectModuleResolution(), clearAffectedFilesPendingEmit(), compilerOptionsAffectDeclarationPath(), compilerOptionsAffectEmit() (+94 more)
+
+### Community 24 - "createCacheableExportInfoMap"
+Cohesion: 0.04
+Nodes (83): addImportsForMovedSymbols(), arrayIsEqualTo(), codeActionForFix(), codeFixActionToCodeAction(), compareDataObjects(), consumesNodeCoreModules(), createCacheableExportInfoMap(), ambientModuleDeclarationsAreEqual() (+75 more)
+
+### Community 25 - "some"
 Cohesion: 0.01
-Nodes (381): canHaveFlowNode(), countWhere(), createTypeChecker(), addTypesToUnion(), addTypeToUnion(), appendSignatures(), applyStringMapping(), applyTemplateStringMapping() (+373 more)
+Nodes (555): addSyntheticLeadingComment(), appendIfUnique(), containsGlobalScopeAugmentation(), containsNonPublicProperties(), createInterfaceForTypeLiteral(), parenthesizeTypeArguments(), createSignatureFromTypeLiteral(), addNamedUnions() (+547 more)
 
-### Community 26 - "toPath"
+### Community 26 - "Meezan.Infrastructure.Integrations.Scraping.Clients"
 Cohesion: 0.03
-Nodes (127): addCommonjsExport(), addExport(), addExports(), addExportsInOldFile(), addExportToChanges(), addImportsForMovedSymbols(), addTargetFileImports(), addToMultimap() (+119 more)
+Nodes (24): ArabicTextNormalizer, EffectiveFundTypeResult, FundClassificationTypeAliases, SeedNode, JsonElementExtensions, BulkSupportResistanceRow, StartaCompanyQuote, TvStockQuote (+16 more)
 
-### Community 27 - "getSymbolDisplayPartsDocumentationAndSymbolKindWorker"
-Cohesion: 0.03
-Nodes (135): addConstructorReferences(), buildLinkParts(), climbPastPropertyAccess(), climbPastPropertyOrElementAccess(), convertEntryToCallSite(), checkUnreachable(), shouldReportErrorOnModuleDeclaration(), recordCallSite() (+127 more)
+### Community 27 - "createResolutionCache"
+Cohesion: 0.04
+Nodes (77): canWatchAffectedPackageJsonOrNodeModulesOfAtTypes(), canWatchAffectingLocation(), canWatchAtTypes(), canWatchDirectoryOrFile(), canWatchDirectoryOrFilePath(), compilerOptionValueToString(), createCacheWithRedirects(), getMapOfCacheRedirects() (+69 more)
 
-### Community 28 - "resolveEntityName"
-Cohesion: 0.03
-Nodes (150): binaryExpressionMayBeOpenTag(), containsJsx(), couldBeTypeOnlyImportSpecifier(), addImportForModuleSymbol(), createModuleNotFoundChain(), canHaveSyntheticDefault(), checkAndReportErrorForResolvingImportAliasToTypeOnlySymbol(), checkImportCallExpression() (+142 more)
+### Community 28 - "Phase 4A — Completed"
+Cohesion: 0.07
+Nodes (11): FundSlugGenerator, ShariahStatusStringParser, StockTickerListNormalizer, StockIndexOverallRecomputer, CleanArchitectureGuardrailTests, DomainAndCqrsConventionTests, LayerDependencyTests, Meezan.Application.Features.Funds.Services (+3 more)
 
 ### Community 29 - "rectsOverlap"
 Cohesion: 0.05
-Nodes (170): forRouting(), layout, rectContains(), compileArchitecture(), frameRepairSceneFits(), hasValidFixedLegendLayout(), labelRepairDiagnostics(), measureComponent() (+162 more)
+Nodes (181): forRouting(), layout, rectContains(), compileArchitecture(), frameRepairSceneFits(), hasValidFixedLegendLayout(), labelRepairDiagnostics(), measureComponent() (+173 more)
 
-### Community 30 - "ref_node_path"
+### Community 30 - "transformES2017"
+Cohesion: 0.09
+Nodes (55): addEmitHelper(), canDeleteEntireVariableStatement(), createSuperAccessVariableStatement(), insertStatementsAfterCustomPrologue(), insertStatementsAfterPrologue(), insertStatementsAfterStandardPrologue(), isAwaitKeyword(), isForInitializer() (+47 more)
+
+### Community 31 - "emitDecoratorsAndModifiers"
+Cohesion: 0.17
+Nodes (22): emitAccessorDeclaration(), emitArrowFunction(), emitArrowFunctionBody(), emitCallSignature(), emitConstructor(), emitConstructorType(), emitConstructSignature(), emitDecoratorsAndModifiers() (+14 more)
+
+### Community 32 - "ws"
 Cohesion: 0.06
-Nodes (53): createRangeDigest(), findRanges(), rangeDigest(), sha256(), splitLines(), decodeTypeScriptText(), AI tasks and evidence checks, snapshotHost (+45 more)
-
-### Community 31 - "isArray"
-Cohesion: 0.02
-Nodes (219): errors(), addToAffectedFilesPendingEmit(), arrayToMap(), assertSourceFileOkWithoutNextAffectedCall(), changesAffectingProgramStructure(), changesAffectModuleResolution(), clearAffectedFilesPendingEmit(), clone() (+211 more)
-
-### Community 32 - "setTextRange"
-Cohesion: 0.03
-Nodes (216): addDefaultValueAssignmentForBindingPattern(), addDefaultValueAssignmentForInitializer(), addDefaultValueAssignmentIfNeeded(), addDefaultValueAssignmentsIfNeeded(), createRestHelper(), createExpressionForAccessorDeclaration(), createExpressionForJsxElement(), createExpressionForMethodDeclaration() (+208 more)
+Nodes (44): bi(), bs, ei, Ei(), Et, fi(), gi(), mi() (+36 more)
 
 ### Community 33 - "visitNodes2"
 Cohesion: 0.03
-Nodes (200): addRange(), addSyntheticTrailingComment(), childIsDecorated(), classElementOrClassElementParameterIsDecorated(), classOrConstructorParameterIsDecorated(), deepCloneOrReuseNodes(), elideNodes(), getAllDecoratorsOfAccessors() (+192 more)
+Nodes (170): addRange(), addSyntheticTrailingComment(), childIsDecorated(), classOrConstructorParameterIsDecorated(), isIgnorableParen(), visitNodesWithoutCopyingPositions(), deepCloneOrReuseNodes(), findSuperStatementIndexPath() (+162 more)
 
-### Community 34 - "createWatchProgram"
-Cohesion: 0.02
-Nodes (196): addProjToQueue(), afterProgramDone(), assertType(), bindSourceFile(), build(), buildNextInvalidatedProject(), buildNextInvalidatedProjectWorker(), buildWorker() (+188 more)
+### Community 34 - "svg-tags.mjs"
+Cohesion: 0.08
+Nodes (49): ALIGNMENT_FRACTION, ARROWHEAD_POINTS, arrowheadMarkerDefinitions(), clipArrowhead(), CSS_CLOSING_TOKEN, CSS_DECLARATION, CSS_HUE, CSS_NAMED_COLORS (+41 more)
 
-### Community 35 - "skipTrivia"
-Cohesion: 0.02
-Nodes (161): appendCommentRange(), calculateIndent(), childStartsOnTheSameLineWithElseInIfStatement(), createSingleLineStringWriter(), createTextChangeFromStartLength(), deleteDeclaration2(), deleteDefaultImport(), deleteImportBinding() (+153 more)
+### Community 35 - "formatSpanWorker"
+Cohesion: 0.10
+Nodes (42): createTextChangeFromStartLength(), doChanges2(), forEachRight(), formatOnEnter(), formatSpanWorker(), applyRuleEdits(), characterToColumn(), computeIndentation() (+34 more)
 
 ### Community 36 - "three.min.js"
 Cohesion: 0.02
-Nodes (117): Bundled Viewer catalogs, _allocateTargets(), ao(), _applyPMREM(), ar(), as(), Ba, bc (+109 more)
+Nodes (108): _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bind(), bindSkeletons(), _blur() (+100 more)
 
-### Community 37 - "last"
+### Community 37 - "PersistenceServiceCollectionExtensions.cs"
+Cohesion: 0.07
+Nodes (8): Meezan.Application.Features.Sectors.Daily.Commands.RecomputeSectorDailyRange, Meezan.Application.Features.Sectors.Daily.Dtos, Meezan.Application.Features.Sectors.Daily.Commands.RecalculateSectorDailyToday, Meezan.Application.Features.Stocks.RemovalCandidates.Commands.ConfirmStockRemovals, Meezan.Application.Features.Sectors.Daily.Queries.GetSectorDailyStatus, Meezan.Application.Features.Sectors.Daily.Commands.UpdateSectorDailyConfig, Meezan.Application.Features.Stocks.RemovalCandidates.Commands.ReactivateStocks, Meezan.Application.Features.Stocks.RemovalCandidates.Queries.GetStockRemovalCandidates
+
+### Community 38 - ".setAttribute"
 Cohesion: 0.04
-Nodes (104): addDeclaration(), addEmitFlagsRecursively(), addNewNodeForMemberSymbol(), createBody(), createModifiers(), createName(), createTypeNode(), shouldAddOverrideKeyword() (+96 more)
+Nodes (27): Ah, Ao, bo, ci, clone(), Co, Da, fh (+19 more)
 
-### Community 38 - "setOriginalNode"
-Cohesion: 0.06
-Nodes (101): createAccessorPropertyBackingField(), doChange27(), finishTransformNamedEvaluation(), getAssignedNameOfIdentifier(), getAssignedNameOfPropertyName(), isAmbientPropertyDeclaration(), isBlock(), isClassElement() (+93 more)
+### Community 39 - "Meezan.Application.Common.Models.Funds"
+Cohesion: 0.09
+Nodes (14): SndukCompetingData, Json, SndukCompetingJson, Funds, SndukCompetingResult, Data, SndukFundData, Json (+6 more)
 
-### Community 39 - "isBinaryExpression"
-Cohesion: 0.02
-Nodes (224): applyChange(), canHaveSymbol(), chainStartsWith(), chooseBetterSymbol(), contains(), containsTopLevelCommonjs(), convertOccurrences(), bindPotentiallyNewExpandoMemberToNamespace() (+216 more)
-
-### Community 40 - "visitNode"
+### Community 40 - "transformClassFields"
 Cohesion: 0.04
-Nodes (167): accessPrivateIdentifier(), addEmitFlags(), classHasClassThisAssignment(), classHasDeclaredOrExplicitlyAssignedName(), classHasExplicitlyAssignedName(), createAccessorPropertyGetRedirector(), createAccessorPropertySetRedirector(), createPrivateInstanceFieldInitializer() (+159 more)
+Nodes (153): addEmitFlags(), createAccessorPropertyGetRedirector(), createAccessorPropertySetRedirector(), createExternalHelpersImportDeclarationIfNeeded(), flattenCommaElements(), createPrivateInstanceFieldInitializer(), createPrivateInstanceMethodInitializer(), createPrivateStaticFieldInitializer() (+145 more)
 
 ### Community 41 - "scenes/lib.js"
 Cohesion: 0.07
 Nodes (56): destroy(), cloudCanvas(), mount(), mount(), mount(), mount(), mount(), mount() (+48 more)
 
-### Community 42 - "asArray"
+### Community 42 - "Token"
+Cohesion: 0.02
+Nodes (482): fileName(), abortParsingListOrMoveToNextToken(), allowConditionalTypesAnd(), allowInAnd(), attachFileToDiagnostics(), canFollowContextualOfKeyword(), canFollowExportModifier(), canFollowGetOrSetKeyword() (+474 more)
+
+### Community 43 - "ShariahSourcePdfStorage"
 Cohesion: 0.04
-Nodes (159): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+151 more)
+Nodes (20): IShariahSourcePdfStorage, IndexWeightValidator, UploadSourceReportFileCommand, UploadSourceReportFileCommandHandler, SourcePdfFileResultDto, SourcePdfStatusDto, UploadSourceReportFileResultDto, GetSourcePdfQuery (+12 more)
 
-### Community 43 - "IndexWeightValidator.GetWarning"
-Cohesion: 0.07
-Nodes (14): IShariahSourcePdfStorage, IndexWeightValidator, UploadSourceReportFileCommand, UploadSourceReportFileCommandHandler, SourcePdfFileResultDto, UploadSourceReportFileResultDto, GetSourcePdfQuery, GetSourcePdfQueryHandler (+6 more)
+### Community 44 - "getSymbolLinks"
+Cohesion: 0.02
+Nodes (270): arrayFrom(), createSymbolTable(), addDeclarationToLateBoundSymbol(), canHaveSyntheticDefault(), checkAndReportErrorForResolvingImportAliasToTypeOnlySymbol(), checkAndReportErrorForUsingTypeAsNamespace(), checkAndReportErrorForUsingTypeAsValue(), checkExpressionCached() (+262 more)
 
-### Community 44 - "writeSpace"
-Cohesion: 0.09
-Nodes (68): emitArrowFunctionBody(), emitAsExpression(), emitAwaitExpression(), emitBreakStatement(), emitCaseClause(), emitCaseOrDefaultClauseRest(), emitCatchClause(), emitContinueStatement() (+60 more)
-
-### Community 45 - "AuthSecurityTests.CreateHarness"
-Cohesion: 0.03
-Nodes (42): RunCombinedScrapeResult, HybridRedisCacheService, FusionCache, ProviderName, AuthSessionDto, AuthTokenService, AuthUserDto, IdentitySeeder (+34 more)
+### Community 45 - "automatic-placement.mjs"
+Cohesion: 0.06
+Nodes (52): boundaryLabelWidth(), createBoundaryLayout(), autoViewBoxFor(), boundaryRect(), containNestedBoundaryFrames(), expandBoundaryForReadableTitle(), layoutBoundaryTitles(), resolveBoundaryTitles() (+44 more)
 
 ### Community 46 - "tokenizer.ts"
 Cohesion: 0.03
 Nodes (91): _buildIdentifierLookupTable(), _buildIdentifierLookupTableFromSurrogateRangeTable(), _buildIdentifierLookupTableFromUnicodeRangeTable(), CharCategory, IdentifierChar, NotIdentifierChar, StartIdentifierChar, SurrogateChar (+83 more)
 
-### Community 47 - "Kn"
-Cohesion: 0.07
-Nodes (5): fs, Kn, oi(), rt, xs
+### Community 47 - "ScrapingServiceCollectionExtensions.AddScrapingServices"
+Cohesion: 0.01
+Nodes (73): 1. High-level Overview, 2. Architecture — As Implemented, 5. Full API Surface — As Implemented, 6. Scheduling — As Implemented, 7. Gaps and Deviations, Actual Solution & Directory Tree, Background Services & Registration, Flow 3: Market-Data Scrape Run (+65 more)
 
-### Community 48 - "instantiateType"
-Cohesion: 0.03
-Nodes (149): aggregateChildData(), appendIfUnique(), containsParseError(), getLinkedEditingRangeAtPosition(), appendContextualPropertyTypeConstituent(), appendTypeMapping(), appendTypeParameters(), checkTypeArgumentConstraints() (+141 more)
+### Community 48 - "geometry.mjs"
+Cohesion: 0.06
+Nodes (114): er(), componentDiagnosticBox(), createArchitectureValidator(), validateScene(), repairLimits, validateGridPlacement(), createDataflowValidation(), validateDataflow() (+106 more)
 
 ### Community 49 - "Parser"
 Cohesion: 0.09
 Nodes (8): assert(), ErrorNode, ExpressionNode, extendRange(), PatternAtomNode, StatementNode, Parser, _createList()
 
-### Community 50 - "transformModule"
-Cohesion: 0.03
-Nodes (233): addEmitHelpers(), addInternalEmitFlags(), append(), collectExportedVariableInfo(), collectExternalModuleInfo(), addExportedFunctionDeclaration(), addExportedNamesForExportDeclaration(), containsDefaultReference() (+225 more)
+### Community 50 - "transformLegacyDecorators"
+Cohesion: 0.12
+Nodes (34): getAllDecoratorsOfAccessors(), getAllDecoratorsOfClass(), getAllDecoratorsOfClassElement(), getAllDecoratorsOfMethod(), getAllDecoratorsOfProperty(), getDecorators(), getDecoratorsOfParameters(), hasDecorators() (+26 more)
 
-### Community 51 - "ws"
-Cohesion: 0.06
-Nodes (43): bi(), bs, ei, Ei(), Et, fi(), gi(), mi() (+35 more)
+### Community 51 - "asEmbeddedStatement"
+Cohesion: 0.10
+Nodes (20): asEmbeddedStatement(), createDoStatement(), createEmptyStatement(), createForInStatement(), createForOfStatement(), createForStatement(), createIfStatement(), createLabeledStatement() (+12 more)
 
-### Community 52 - "IEnumerable"
-Cohesion: 0.02
-Nodes (44): 8. `ShariahSourceOpinions` (`ShariahSourceOpinionConfiguration.cs`), IShariahSourceOpinionRepository, SectorWeightCalculator, CriterionResult, RatioCheck, ShariahBoardDetector, ShariahStandardsEvaluator, AllThresholds (+36 more)
+### Community 52 - "Kn"
+Cohesion: 0.04
+Nodes (9): fs, Jl, kl, Kn, oi(), Ql, vl(), xs (+1 more)
 
 ### Community 53 - "generated-validators.mjs"
 Cohesion: 0.01
-Nodes (162): pattern10, pattern11, pattern12, pattern13, pattern14, pattern15, pattern150, pattern16 (+154 more)
+Nodes (135): pattern10, pattern11, pattern12, pattern13, pattern14, pattern15, pattern150, pattern16 (+127 more)
 
 ### Community 54 - "ref_node_path"
 Cohesion: 0.05
-Nodes (78): DiagnosticError, receipt(), escape(), globToRegExp(), matcher(), countSources, detect(), extract() (+70 more)
+Nodes (89): DiagnosticError, receipt(), escape(), globToRegExp(), matcher(), countSources, detect(), extract() (+81 more)
 
 ### Community 55 - "transformGenerators"
 Cohesion: 0.06
-Nodes (135): copyCustomPrologue(), getInitializedVariables(), getInstructionName(), isStatement(), isVariableDeclarationList(), transformGenerators(), appendLabel(), beginBlock() (+127 more)
+Nodes (137): getInitializedVariables(), getInstructionName(), isBlockStatement(), isInitializedVariable(), isStatement(), transformGenerators(), appendLabel(), beginBlock() (+129 more)
 
-### Community 56 - "Result"
+### Community 56 - "getDirectoryPath"
 Cohesion: 0.01
-Nodes (64): Step 3: Implement the endpoints, ICommand, ICommandHandler, ICommandHandler, ICommand, IQuery, IQueryHandler, CacheInvalidationBehavior (+56 more)
+Nodes (535): Project SDK and configuration, addCompletionEntriesFromPaths(), addCompletionEntriesFromPathsOrExportsOrImports(), addNewFileToTsconfig(), allKeysStartWithDot(), arePathsEqual(), assign(), bundlerModuleNameResolver() (+527 more)
 
-### Community 57 - "start"
-Cohesion: 0.30
-Nodes (13): start(), appearance(), downloadVideo(), ensurePlayer(), loadFrame(), message(), refresh(), render() (+5 more)
+### Community 57 - "createProgram"
+Cohesion: 0.02
+Nodes (214): options(), assertDiagnosticLocation(), convertConfigFileToObject(), convertToJson(), convertArrayLiteralExpressionToJson(), convertObjectLiteralExpressionToJson(), convertPropertyValueToJson(), isDoubleQuotedString() (+206 more)
 
 ### Community 58 - "FundSyncSettingsUpdateRequest"
 Cohesion: 0.04
 Nodes (40): CreateCategoryRequest, AutoRuleJson, Color, DisplayOrder, Icon, IsAutoDerived, IsIndexTracking, IsVisible (+32 more)
 
-### Community 59 - "bag"
-Cohesion: 0.27
-Nodes (15): init(), PARAMS, init(), ease(), init(), PARAMS, init(), init() (+7 more)
-
-### Community 60 - "forEachRelatedSymbol"
+### Community 59 - "java/index.mjs"
 Cohesion: 0.10
-Nodes (29): forEachRelatedSymbol(), fromRoot(), getPropertySymbolOfObjectBindingPatternWithoutPropertyName(), getImportOrExportReferences(), getLocalSymbolForExportSpecifier(), getMergedAliasedSymbolOfNamespaceExportDeclaration(), getPropertySymbolFromBindingElement(), getPropertySymbolOfDestructuringAssignment() (+21 more)
+Nodes (39): CALL_MODEL, collectFunctionsAndCalls(), fixedArity(), OBJECT_METHOD_ARITIES, resolveQualifiedCalls(), BLOCKS, containsLambda(), FUNCTIONS (+31 more)
 
-### Community 61 - "ShariahSourceOpinionDto"
-Cohesion: 0.05
-Nodes (38): IIndexConstituentReadQuery, ConstituentListFilter, ConstituentProjection, IndexStaticEntry, Code, Complete, IndexId, LastUpdated (+30 more)
+### Community 60 - "getTypeOfSymbol"
+Cohesion: 0.02
+Nodes (312): createDeclarationName(), addOutliningForLeadingCommentsForNode(), getJsxClosingTagAtPosition(), isUnclosedFragment(), acceptsVoid(), addIntraExpressionInferenceSite(), addOptionality(), appendContextualPropertyTypeConstituent() (+304 more)
+
+### Community 61 - "stock-pivot.ts"
+Cohesion: 0.11
+Nodes (33): ConstituentRow, formatMarketCap(), IndexDetailPage(), StockChangeLite, StockDetailPage(), StockDetailHeader(), StockDetailHeaderProps, StockFairValuePanel() (+25 more)
 
 ### Community 62 - "analyze.mjs"
 Cohesion: 0.03
 Nodes (97): addDiagnostic(), addError(), _addLineRange(), _addNextToken(), advance(), analyzeFile(), appendArray(), bind() (+89 more)
 
-### Community 63 - "Fund"
-Cohesion: 0.02
-Nodes (121): IFundClassificationReadOnlyQuery, IFundDetailQuery, FundDetailBundle, Analysis, Categories, Fund, Overrides, PriceHistory (+113 more)
+### Community 63 - "Stop 13 (Phase 2.1 — Meezan.Infrastructure Repositories Split)"
+Cohesion: 0.05
+Nodes (11): IFundClassificationChangeLogRepository, GetClassificationChangesQuery, GetClassificationChangesQueryHandler, FundAnalysisRepository, FundCategoryChangeLogRepository, FundClassificationBackupRepository, FundClassificationChangeLogRepository, FundClassificationOverrideRepository (+3 more)
 
 ### Community 64 - "FundListItemDto"
-Cohesion: 0.03
-Nodes (62): FundListItemDto, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, ClassificationPathAr, ClassificationSlug, ClassificationSource (+54 more)
+Cohesion: 0.04
+Nodes (43): FundListItemDto, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, ClassificationPathAr, ClassificationSlug, ClassificationSource (+35 more)
 
 ### Community 65 - "parser.ts"
 Cohesion: 0.04
 Nodes (121): appendArray(), TextRange, ArgCategory, Simple, UnpackedDictionary, UnpackedList, ArgumentNode, AssertNode (+113 more)
 
-### Community 66 - "nodeIsSynthesized"
-Cohesion: 0.09
-Nodes (44): onOperator(), decreaseIndentIf(), emitArrayLiteralExpression(), emitCommaList(), emitConditionalExpression(), emitDecoratorList(), emitExpressionList(), emitJsxOpeningElementOrFragment() (+36 more)
+### Community 66 - "bag"
+Cohesion: 0.17
+Nodes (27): init(), PARAMS, init(), PARAMS, FILL, init(), DATA, init() (+19 more)
 
-### Community 67 - "Jt"
-Cohesion: 0.04
-Nodes (13): ai, Jl, Jt, kl, Ql, vl(), Yl, Check it (+5 more)
+### Community 67 - "DbCommandCountInterceptor"
+Cohesion: 0.18
+Nodes (3): IMarketCacheInvalidator, NoOpMarketCacheInvalidator, OutputCacheMarketInvalidator
 
-### Community 68 - "findAncestor"
+### Community 68 - "isIdentifier"
 Cohesion: 0.01
-Nodes (518): input(), addClassStaticThisReferences(), addConvertToAsyncFunctionDiagnostics(), addImplementationReferences(), visitNode3(), addReference(), addUndefinedToOptionalProperty(), canBeConvertedToClass() (+510 more)
+Nodes (975): addChildrenRecursively(), addConvertToAsyncFunctionDiagnostics(), addDeclaration(), addEnumMemberDeclaration(), addExports(), addExportsInOldFile(), addFunctionDeclaration(), addImplementationReferences() (+967 more)
 
-### Community 69 - "CategoryChangeAction"
-Cohesion: 0.09
-Nodes (21): FundCategoryChangeLogFilter, Action, CategoryId, FromDate, FundId, Page, PageSize, ToDate (+13 more)
+### Community 69 - "typescript.cjs"
+Cohesion: 0.04
+Nodes (6): bundled, declaredTypeScript(), load, loadSdk(), REQUIRED_API, selectTypeScripts()
 
 ### Community 70 - "html-parser.mjs"
 Cohesion: 0.02
@@ -1208,76 +1264,76 @@ Cohesion: 0.06
 Nodes (119): allFindings(), arrow(), bindingLabel(), boundaryDiagram(), buildStage(), captureReading(), chip(), clearEdges() (+111 more)
 
 ### Community 73 - "dotted-globe/effect.js"
-Cohesion: 0.06
-Nodes (78): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+70 more)
+Cohesion: 0.08
+Nodes (54): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+46 more)
 
 ### Community 74 - "CachedFundStatic"
-Cohesion: 0.05
-Nodes (39): CachedFundStatic, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryIds (+31 more)
+Cohesion: 0.04
+Nodes (44): CachedFundStatic, Analysis, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, CategoryIds (+36 more)
 
-### Community 75 - "createNodeFactory"
-Cohesion: 0.02
-Nodes (191): createNodeFactory(), asVariableDeclaration(), createArrayLiteralExpression(), createArrayTypeNode(), createAssertClause(), createAssertEntry(), createAwaitExpression(), createBaseGeneratedIdentifier() (+183 more)
+### Community 75 - "rng"
+Cohesion: 0.11
+Nodes (31): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+23 more)
 
 ### Community 76 - "Char"
 Cohesion: 0.02
 Nodes (120): Char, _0, _1, _2, _3, _4, _5, _6 (+112 more)
 
-### Community 77 - "createCompletionEntry"
+### Community 77 - "FakeMediator"
+Cohesion: 0.03
+Nodes (38): IFundRecommendationsReadService, PaginationDto, Items, TotalItems, TotalPages, FundRecommendationAlternativeDto, FundRecommendationDto, FundRecommendationBucketParser (+30 more)
+
+### Community 78 - "createSourceMapGenerator"
+Cohesion: 0.13
+Nodes (28): base64FormatDecode(), base64FormatEncode(), checkCircularity(), createSourceMapGenerator(), addMapping(), addName(), addSource(), appendBase64VLQ() (+20 more)
+
+### Community 79 - "transformESNext"
+Cohesion: 0.13
+Nodes (34): countPrologueStatements(), getUsingKind(), getUsingKindOfCaseOrDefaultClauses(), getUsingKindOfStatements(), getUsingKindOfVariableDeclarationList(), getUsingKindOfVariableStatement(), isCaseClause(), isUsingVariableDeclarationList() (+26 more)
+
+### Community 80 - "DateTime"
 Cohesion: 0.02
-Nodes (174): applyChanges(), areIntersectedTypesAvoidingStringReduction(), assignPositionsToNode(), assignPositionsToNodeArray(), canUsePropertyAccess(), charactersFuzzyMatchInString(), compareCompletionEntries(), completionEntryDataIsResolved() (+166 more)
+Nodes (50): IMarketNoSqlStore, NoSqlFundGraphNode, NoSqlHealthStatus, NoSqlNavPoint, NoSqlStockSnapshot, NoSqlSyncAuditLog, INoSqlMarketReadService, IFundCategoryChangeLogRepository (+42 more)
 
-### Community 78 - "transformESNext"
-Cohesion: 0.07
-Nodes (54): countPrologueStatements(), createClassNamedEvaluationHelperBlock(), createClassThisAssignmentBlock(), findSpanEnd(), mergeLexicalEnvironment(), getOrCreateEmitNode(), getUsingKind(), getUsingKindOfCaseOrDefaultClauses() (+46 more)
-
-### Community 79 - "createLiteralLikeNode"
-Cohesion: 0.08
-Nodes (33): checkTemplateLiteralLikeNode(), copyPrologue(), copyStandardPrologue(), createBaseStringLiteral(), createBaseToken(), createBigIntLiteral(), createExpressionStatement(), createIsNotTypeCheck() (+25 more)
-
-### Community 80 - "SndukFundDto"
-Cohesion: 0.03
-Nodes (66): SndukAnalysisData, Json, SndukAnalysisJson, CalculatedAt, Explanations, RawMetrics, Scores, Weights (+58 more)
-
-### Community 81 - "FundAnalysis"
-Cohesion: 0.03
-Nodes (65): ISndukFundClient, SndukCompetingResponse, Funds, Result, SndukFundListResponse, Funds, Result, SndukPerformanceResponse (+57 more)
+### Community 81 - "chainBundle"
+Cohesion: 0.13
+Nodes (35): chainBundle(), transformBundle(), transformSourceFileOrBundle(), getModuleTransformer(), getScriptTransformers(), isOptionalChain(), isSimpleCopiableExpression(), isSyntheticReference() (+27 more)
 
 ### Community 82 - "web/package.json"
 Cohesion: 0.05
-Nodes (47): eslint, eslint-config-next, gsap, react-dom, read-excel-file, tailwindcss, @tailwindcss/turbopack, @types/react (+39 more)
+Nodes (41): eslint, eslint-config-next, gsap, react-dom, read-excel-file, tailwindcss, @tailwindcss/turbopack, @types/react (+33 more)
 
 ### Community 83 - "vt"
 Cohesion: 0.03
-Nodes (8): bl, dc, eh, Ll, Oo, Rs, Vs, vt
+Nodes (10): bl, dc, eh, Ll, No, Oo, Rs, Vs (+2 more)
 
 ### Community 84 - "MarketControls.tsx"
 Cohesion: 0.09
 Nodes (29): CategoryTreeNodeRow(), CategoryTreeNodeRowProps, hasSelectedDescendant(), EntityAvatar(), FundFilterPopover(), FundFilterPopoverProps, ShariahMode, UnifiedFilterTab (+21 more)
 
-### Community 85 - "compileClass"
-Cohesion: 0.03
-Nodes (136): compileClass(), attributeText(), attributeTypeText(), autoRouted(), buildClassRouter(), pathFor(), canVerifyClassRepair(), classEndpointChoices() (+128 more)
+### Community 85 - "isBindingPattern"
+Cohesion: 0.02
+Nodes (209): input(), canHaveLiteralInitializer(), canProduceDiagnostics(), visitor(), createEmptyExports(), createGetSymbolAccessibilityDiagnosticForNode(), createGetSymbolAccessibilityDiagnosticForNodeName(), getAccessorNameVisibilityDiagnosticMessage() (+201 more)
 
 ### Community 86 - "typeset.md"
 Cohesion: 0.04
 Nodes (44): Adaptation Strategies, Assess Adaptation Challenge, Implement & Verify, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app), 1. Accessibility (VoiceOver / TalkBack) (+36 more)
 
 ### Community 87 - "build.js"
-Cohesion: 0.08
-Nodes (49): add(), AXES, axisAngle(), axisOf(), build(), BUILTIN, checkSpec(), colorOf() (+41 more)
+Cohesion: 0.06
+Nodes (56): files, here, glslProblems(), It always shows a picture, add(), AXES, axisAngle(), axisOf() (+48 more)
 
-### Community 88 - "getNodeLinks"
-Cohesion: 0.05
-Nodes (72): createEvaluator(), evaluate(), evaluateTemplateExpression(), addDeprecatedSuggestion(), calculateNodeCheckFlagWorker(), checkBlockScopeBindings(), checkChildIdentifiers(), checkChildSuperExpressions() (+64 more)
+### Community 88 - "FundCacheIntegrationTests.CreateServices"
+Cohesion: 0.03
+Nodes (27): DependencyInjection, GetFundCacheStatusQuery, GetFundCacheStatusQueryHandler, FundStatsDto, BestDailyChange, BestDailyChangeCode, IslamicCount, TotalAum (+19 more)
 
-### Community 89 - "Diagram"
-Cohesion: 0.10
-Nodes (11): axesOf(), Diagram, geo(), kindOf(), kindOther(), Program(), s(), sub() (+3 more)
+### Community 89 - "flattenBindingOrAssignmentElement"
+Cohesion: 0.11
+Nodes (33): bindingOrAssignmentElementAssignsToName(), bindingOrAssignmentElementContainsNonLiteralComputedName(), bindingOrAssignmentPatternAssignsToName(), bindingOrAssignmentPatternContainsNonLiteralComputedName(), createDefaultValueCheck(), createDestructuringPropertyAccess(), ensureIdentifier(), flattenArrayBindingOrAssignmentPattern() (+25 more)
 
-### Community 90 - "render.mjs"
-Cohesion: 0.12
-Nodes (28): parseExplainerDiff(), fail(), finishHunk(), row(), startFile(), sourceLines(), isGuidedPanel(), layoutExplainerPanels() (+20 more)
+### Community 90 - "_peekToken"
+Cohesion: 0.11
+Nodes (77): assert(), _consumeTokenIfKeyword(), _consumeTokenIfType(), _consumeTokensUntilType(), extendRange(), _getKeywordToken(), _getLanguageVersion(), _getTokenIfIdentifier() (+69 more)
 
 ### Community 91 - "pick.js"
 Cohesion: 0.28
@@ -1285,159 +1341,163 @@ Nodes (12): clashes(), dealable(), filterEffects(), fitsKind(), kindOf(), KINDS,
 
 ### Community 92 - "Result"
 Cohesion: 0.01
-Nodes (433): IIndexStaticCache, IInvalidatesFundCatalog, ITransactionalCommand, IUnitOfWork, IFundCategoryChangeLogRepository, IFundCategoryOverrideRepository, IFundCategoryRepository, IFundClassificationChangeLogRepository (+425 more)
+Nodes (293): IFundCategoryOverrideRepository, IFundClassificationOverrideRepository, IFundSyncSettingsRepository, IFundTypeChangeLogRepository, IFundTypeOverrideRepository, ClearFundCacheCommand, ClearFundCacheCommandHandler, RebuildFundCacheCommand (+285 more)
 
 ### Community 93 - "Lt"
 Cohesion: 0.03
 Nodes (9): hs, je, jn(), Lo, Lt, rh, update(), w() (+1 more)
 
-### Community 94 - "visitEachChild"
-Cohesion: 0.05
-Nodes (123): addEmitHelper(), containsObjectRestOrSpread(), createForOfBindingStatement(), createSuperAccessVariableStatement(), createTemplateCooked(), getRawLiteral(), isAssignmentPattern(), isAwaitKeyword() (+115 more)
+### Community 94 - "ai"
+Cohesion: 0.06
+Nodes (9): ai, Jt, Check it, Deal them, never choose by taste, Moments, Put one on the page, Rules, The still rule (every moment, no exception) (+1 more)
 
 ### Community 95 - "createWriter"
-Cohesion: 0.11
-Nodes (16): createWriter(), rawWrite(), setLastNonTriviaPosition(), write(), writeKeyword(), writeLiteral(), writeOperator(), writeParameter() (+8 more)
+Cohesion: 0.10
+Nodes (17): createWriter(), rawWrite(), setLastNonTriviaPosition(), write(), writeKeyword(), writeLiteral(), writeOperator(), writeParameter() (+9 more)
 
 ### Community 96 - "LA"
 Cohesion: 0.04
 Nodes (102): ACTION(), addTerminalToCst(), addToResyncTokens(), areTokenCategoriesNotUsed(), atLeastOneInternalLogic(), atLeastOneSepFirstInternalLogic(), attemptInRepetitionRecovery(), BACKTRACK() (+94 more)
 
 ### Community 97 - "CreateFundTypeRequest"
-Cohesion: 0.08
-Nodes (21): CreateFundTypeRequest, Color, DisplayOrder, Icon, IsVisible, NameAr, NameEn, Slug (+13 more)
+Cohesion: 0.06
+Nodes (25): BulkTypeFundRequest, FundIds, CreateFundTypeRequest, Color, DisplayOrder, Icon, IsVisible, NameAr (+17 more)
 
-### Community 98 - "microsoft_entityframeworkcore"
-Cohesion: 0.05
-Nodes (18): IUploadHistoryRepository, FundClassificationTypeAliases, UploadHistoryRepository, Meezan.Infrastructure.Persistence.Repositories.SystemSettings, Meezan.Application.Common.Interfaces.Repositories.System, Meezan.Infrastructure.Persistence.Configurations.Sectors, Meezan.Infrastructure.Persistence.Repositories.Stocks, Meezan.Infrastructure.Persistence.Configurations.Indices (+10 more)
+### Community 98 - "GetIndexConstituentsQueryHandler.Handle"
+Cohesion: 0.04
+Nodes (23): IIndexConstituentReadQuery, ConstituentListFilter, ConstituentProjection, IndexSummaryProjection, StockListFilter, IndexConstituentsPage, PageSizeHelper, GetFundStatsQuery (+15 more)
 
 ### Community 99 - "createRouter"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (100): createRouter(), alignFacingPorts(), automaticEndpoint(), cachePath(), candidateSidePairs(), collinearBacktrack(), collinearOverlapLength(), computePath() (+92 more)
 
 ### Community 100 - "Ce"
-Cohesion: 0.02
-Nodes (30): Setup, Ce, r(), en, t(), ge, l(), o() (+22 more)
+Cohesion: 0.04
+Nodes (9): Setup, Ce, r(), ge, qn, $s, sh, Vl (+1 more)
 
 ### Community 101 - "facts.ts"
-Cohesion: 0.07
-Nodes (84): append-arrays, append-string, Consent prompt (use this phrasing), CSP detection (first-time only), CP1252_ALIASES, CP1252_HIGH, decodeCp1252(), decodeSource() (+76 more)
+Cohesion: 0.06
+Nodes (87): append-arrays, append-string, Consent prompt (use this phrasing), CSP detection (first-time only), CP1252_ALIASES, CP1252_HIGH, decodeCp1252(), decodeSource() (+79 more)
 
 ### Community 102 - "createPrinter"
-Cohesion: 0.05
-Nodes (93): createPrinter(), afterEmitNode(), beforeEmitNode(), beginPrint(), createEmitBinaryExpression(), maybeEmitExpression(), onEnter(), onExit() (+85 more)
+Cohesion: 0.04
+Nodes (97): createPrinter(), afterEmitNode(), beforeEmitNode(), commentWillEmitNewLine(), createEmitBinaryExpression(), maybeEmitExpression(), onEnter(), onExit() (+89 more)
 
-### Community 103 - "fx.js"
+### Community 103 - "getTextOfNode2"
+Cohesion: 0.09
+Nodes (36): canUseOriginalText(), emitClassExpression(), emitFunctionExpression(), emitIdentifier(), emitPrivateIdentifier(), generateName(), generateNameCached(), generateNameForClassExpression() (+28 more)
+
+### Community 104 - "StockShariahMetrics"
 Cohesion: 0.06
-Nodes (49): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+41 more)
+Nodes (34): StockShariahMetrics, AaoifiHaramEarningPerShare, BookValue, CashLiquidityCompliant, CategoryAr, CategoryArOverride, CategoryEn, CategoryEnOverride (+26 more)
 
-### Community 104 - "SndukFundDto"
-Cohesion: 0.05
-Nodes (41): SndukFundDto, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, Code, CreatedAt (+33 more)
-
-### Community 105 - "sync-tradingview-and-snduk.mjs"
-Cohesion: 0.36
-Nodes (7): computeClassicPivot(), DATA_DIR, downloadLogo(), fetchJson(), LOGOS_DIR, ROOT, run()
+### Community 105 - "diagrams.mjs"
+Cohesion: 0.03
+Nodes (196): error(), capacityFields, validateWithRepairs(), addComponentBoundsRepair(), addComponentSizeRepair(), addDirectLabelGapRepair(), addFixedLegendHeightRepair(), addJointOverlapRepair() (+188 more)
 
 ### Community 106 - "assistant/page.tsx"
-Cohesion: 0.05
-Nodes (77): react, AssistantPage(), AllocationDonutChart(), AllocationDonutChartProps, AllocationStorySection(), AllocationStorySectionProps, AssistantStoryTour(), AssistantStoryTourProps (+69 more)
+Cohesion: 0.04
+Nodes (89): lucide-react, next, react, nextConfig, AssistantPage(), AllocationDonutChart(), AllocationDonutChartProps, AllocationStorySection() (+81 more)
 
-### Community 107 - "replaceModifiers"
+### Community 107 - "createBaseDeclaration"
 Cohesion: 0.06
 Nodes (51): createConstructorTypeNode(), createConstructorTypeNode1(), createConstructorTypeNode2(), createImportDeclaration(), finishUpdateBaseSignatureDeclaration(), finishUpdateConstructorDeclaration(), finishUpdateExportDeclaration(), finishUpdateFunctionDeclaration() (+43 more)
 
-### Community 108 - "visitNode3"
-Cohesion: 0.33
-Nodes (10): adjustIntersectingElement(), markAsIntersectingIncrementalChange(), moveElementEntirelyPastChangeRange(), visitArray2(), visitNode3(), shouldCheckNode(), unsetNodeChildren(), updateTokenPositionsAndMarkElements() (+2 more)
-
-### Community 109 - "createResolutionCache"
+### Community 108 - "SndukFundDto"
 Cohesion: 0.06
-Nodes (61): canWatchAffectedPackageJsonOrNodeModulesOfAtTypes(), canWatchAffectingLocation(), canWatchAtTypes(), canWatchDirectoryOrFile(), canWatchDirectoryOrFilePath(), createModuleResolutionLoaderUsingGlobalCache(), createResolutionCache(), canInvalidatedFailedLookupResolutionWithAffectingLocation() (+53 more)
+Nodes (35): SndukFundDto, AssetManagerCode, AssetManagerId, AssetManagerName, AssetManagerNameEn, Aum, Code, CreatedAt (+27 more)
+
+### Community 109 - "find"
+Cohesion: 0.01
+Nodes (238): addMissingDeclarations(), createMissingIndexSignatureDeclaration(), insertInterfaceMemberNode(), aggregateAllBreakAndContinueStatements(), aggregateOwnedThrowStatements(), and(), applyChange(), argumentStartsOnSameLineAsPreviousArgument() (+230 more)
 
 ### Community 110 - "fluentvalidation"
 Cohesion: 0.01
-Nodes (74): DependencyInjection, CreateFundCategoryCommandValidator, DeleteFundCategoryCommandValidator, ExcludeFundFromCategoryCommandValidator, IncludeFundInCategoryCommandValidator, MergeFundCategoriesCommandValidator, ResetCategoryOverridesCommandValidator, ResetFundCategoryOverrideCommandValidator (+66 more)
+Nodes (122): CreateFundCategoryCommandValidator, DeleteFundCategoryCommandValidator, ExcludeFundFromCategoryCommandValidator, IncludeFundInCategoryCommandValidator, MergeFundCategoriesCommandValidator, ResetCategoryOverridesCommandValidator, ResetFundCategoryOverrideCommandValidator, RestoreFundCategoryCommandValidator (+114 more)
 
-### Community 112 - "mountPrint"
+### Community 111 - "_scenes/lint-glsl.mjs"
+Cohesion: 0.09
+Nodes (10): GLSL_PRINT, glslLint(), header(), s, files, here, literals(), MUST_CATCH (+2 more)
+
+### Community 112 - "segmentIntersectsRect"
 Cohesion: 0.06
-Nodes (57): acquire(), atlas, CELL, clamp(), colMajor(), COMMON_PARAMS, config, cross() (+49 more)
+Nodes (109): improveClassCorridors(), compileAtRows(), attempt(), build(), stageFrame(), buildWithBypass(), compileDataflow(), compileDataflowScene() (+101 more)
 
-### Community 113 - ".setAttribute"
-Cohesion: 0.04
-Nodes (28): Ah, Ao, bo, ci, clone(), Co, Da, v() (+20 more)
+### Community 113 - "route-quality.mjs"
+Cohesion: 0.12
+Nodes (27): boundsForPoints(), boundsForRects(), cleanRouteDetourProblems(), collinearOverlap(), DEFAULTS, emptyControlPointClearance(), expandedRect(), inferredSide() (+19 more)
 
-### Community 114 - "StartaDryRun"
+### Community 114 - "StartaCompany"
 Cohesion: 0.09
 Nodes (20): StartaDryRun, FixStockItem, Action, FileMarketCap, FilePrice, Note, SectorAr, Shares (+12 more)
 
 ### Community 115 - "tn"
-Cohesion: 0.03
-Nodes (16): _a, Do, dt(), $e(), fl, Fo, gl, Ho (+8 more)
+Cohesion: 0.04
+Nodes (15): Ze(), _a, Do, dt(), $e(), fl, Fo, gl (+7 more)
 
-### Community 116 - "PageSkeleton.tsx"
-Cohesion: 0.10
-Nodes (28): Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading() (+20 more)
+### Community 116 - "useFundDetailData.ts"
+Cohesion: 0.15
+Nodes (15): Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading() (+7 more)
 
-### Community 117 - "arrayFrom"
-Cohesion: 0.03
-Nodes (119): applyEdits(), arrayFrom(), arrayToMultiMap(), binarySearch(), binarySearchKey(), compareComparableValues(), compareDiagnosticsSkipRelatedInformation(), compareGeneratedPositions() (+111 more)
+### Community 117 - "compareValues"
+Cohesion: 0.02
+Nodes (184): allEditsBeforePos(), applyChanges(), assignPositionsToNode(), assignPositionsToNodeArray(), binarySearch(), binarySearchKey(), checkChangeRange(), coalesceExportsWorker() (+176 more)
 
-### Community 118 - "yo"
+### Community 118 - "func3"
 Cohesion: 0.09
-Nodes (9): ds(), F(), G(), k(), V(), z(), jo, qo (+1 more)
+Nodes (38): func3(), validate100(), validate102(), validate104(), validate106(), validate109(), validate184(), validate185() (+30 more)
 
-### Community 119 - "FundAnalysis"
-Cohesion: 0.06
-Nodes (32): IFundAnalysisRepository, FundAnalysis, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn (+24 more)
+### Community 119 - "concentration.mjs"
+Cohesion: 0.23
+Nodes (14): code, compareText(), confidence, DEFAULTS, dimension, fileFindings(), invalid(), moduleFindings() (+6 more)
 
-### Community 120 - "svg-tags.mjs"
-Cohesion: 0.05
-Nodes (45): hasExplainerMarker(), ABSOLUTE_LENGTH_SCALES, ALL_HTML_SPECIAL_TAGS, ANNOTATION_NAMED_REFS, attrEntries(), attrMatches(), decodeAnnotationEncoding(), decodeSinglePassRefs() (+37 more)
+### Community 120 - "createLanguageService"
+Cohesion: 0.02
+Nodes (171): addOutliningForLeadingCommentsForPos(), combineAndAddMultipleSingleLineComments(), addRegionOutliningSpans(), addReplacementSpans(), checkForClassificationCancellation(), classifySymbol(), cleanText(), collectElements() (+163 more)
 
-### Community 121 - "schemas/semantics.mjs"
-Cohesion: 0.10
-Nodes (32): CALL_MODELS, callContext(), callErrors(), callModelVersions(), callProvenanceErrors(), callSiteErrors(), callTargetErrors(), closureErrors() (+24 more)
+### Community 121 - "Fund"
+Cohesion: 0.01
+Nodes (166): IFundClassificationReadOnlyQuery, IFundDetailQuery, IFundsListReadService, IFundClassificationNodeRepository, IFundRepository, FundDetailBundle, Analysis, Categories (+158 more)
 
 ### Community 122 - "frontend/README.md"
-Cohesion: 0.04
-Nodes (35): Responsive UX, Zero-Freeze & Exact-Layout Skeletons (Permanent Rule), Mandatory skill workflow (user rule — always apply, in this order), Architectural Principles, Architecture Overview, Backend Documentation (Meezan .NET 10 WebApi), Guides & Deep Dives, ميزان (Meezan) — Nile Midnight, Alabaster & Sovereign Gold Design System, 1. Routed Pages (`features/admin/pages/`) (+27 more)
+Cohesion: 0.10
+Nodes (14): Frontend Architecture & Conventions, Principles, Components, Investment Funds Feature, Favorites Feature (`favorites.component`), Portfolio & Favorites Features, Portfolio Feature (`portfolio.component`), Architecture Overview (+6 more)
 
 ### Community 123 - "admin/page.tsx"
-Cohesion: 0.14
-Nodes (24): AdminPage(), AdminTab, formatDateTime(), formatSyncStatus(), SCRAPER_PROVIDERS, ScraperProvider, AdminFundsTab(), AdminFundsTabProps (+16 more)
+Cohesion: 0.05
+Nodes (76): IFundCatalogSyncService, CriterionResult, OverallSource, RatioCheck, StoredDetails, VerdictResult, FundAnalysisSyncer, Phase 5 — Frontend (`web/`) Alignment Phase *(Completed)* (+68 more)
 
-### Community 124 - "DateTime"
+### Community 124 - "AuthActionResult"
 Cohesion: 0.01
-Nodes (108): AdminShariahOpinionItem, AdminShariahOpinionsResponse, ManualMarketDataUpdateResponse, NoSqlFundGraphNode, NoSqlHealthStatus, NoSqlNavPoint, NoSqlStockSnapshot, NoSqlSyncAuditLog (+100 more)
+Nodes (128): IMarketCacheService, ProviderName, ICurrentUser, IsAuthenticated, UserId, UserName, IIdentityAuthService, IOAuthAppService (+120 more)
 
-### Community 125 - "FundAnalysisDto"
-Cohesion: 0.08
-Nodes (24): FundAnalysisDto, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+16 more)
+### Community 125 - "mountPrint"
+Cohesion: 0.05
+Nodes (83): acquire(), atlas, CELL, clamp(), colMajor(), COMMON_PARAMS, config, cross() (+75 more)
 
-### Community 126 - "EEIX5ZYH.js"
-Cohesion: 0.10
-Nodes (24): addStyleData(), addSubsetData(), addTextData(), color(), Ct(), dt(), et(), gt() (+16 more)
+### Community 126 - "compileClass"
+Cohesion: 0.07
+Nodes (69): pathFor(), compileClass(), addRelationshipRepairs(), attributeText(), attributeTypeText(), autoRouted(), autoViewBox(), buildClassRouter() (+61 more)
 
 ### Community 127 - "Ne"
 Cohesion: 0.04
 Nodes (4): Ea(), ec, Ne, re
 
-### Community 128 - "_addSyntaxError"
-Cohesion: 0.11
-Nodes (77): assert(), _consumeTokenIfKeyword(), _consumeTokenIfType(), _consumeTokensUntilType(), extendRange(), _getKeywordToken(), _getLanguageVersion(), _getTokenIfIdentifier() (+69 more)
+### Community 128 - "createWatchProgram"
+Cohesion: 0.03
+Nodes (185): addProjToQueue(), afterProgramDone(), assertType(), bindSourceFile(), build(), buildNextInvalidatedProject(), buildNextInvalidatedProjectWorker(), buildWorker() (+177 more)
 
-### Community 129 - "Dictionary"
-Cohesion: 0.02
-Nodes (86): IFundCacheService, IInvalidatesFundPrices, IFundReadQuery, CachedClassificationDataset, AssetManagers, EffectiveByFundId, NodeDescendantFundIds, SlugToNodeId (+78 more)
+### Community 129 - "component-stage.mjs"
+Cohesion: 0.17
+Nodes (36): annotateEdgeGroupAst(), annotateEdgesAndChangesAst(), appendAstChild(), applyNodeCalloutsAst(), applyNodeRelabel(), attachNodeMetricMarkup(), attr(), buildSharedTransitionNode() (+28 more)
 
-### Community 130 - "isIdentifier"
-Cohesion: 0.01
-Nodes (278): outputMethod(), aggregateOwnedThrowStatements(), annotate(), annotateJSDocParameters(), annotateJSDocThis(), annotateParameters(), annotateSetAccessor(), annotateThis() (+270 more)
+### Community 130 - "esc"
+Cohesion: 0.18
+Nodes (31): closeSuggestions(), crumbs(), cssVar(), esc(), fileMarkdown(), filePanel(), findingPanel(), findingRows() (+23 more)
 
-### Community 131 - "func3"
-Cohesion: 0.06
-Nodes (59): func3(), validate100(), validate102(), validate104(), validate106(), validate109(), validate164(), validate168() (+51 more)
+### Community 131 - "overview.mjs"
+Cohesion: 0.13
+Nodes (26): code, compareText(), confidence, dimension, enabled(), forbids(), layerCounts(), layerResolver() (+18 more)
 
 ### Community 132 - "ParseNodeType"
 Cohesion: 0.03
@@ -1445,23 +1505,23 @@ Nodes (79): ParseNodeType, Argument, Assert, Assignment, AssignmentExpression, A
 
 ### Community 133 - "build.mjs"
 Cohesion: 0.06
-Nodes (77): createExecutor(), createGhExecutor(), buildPrPack(), exportFailure(), MARKDOWN_FILE, optionFailure(), planPackOutputs(), platformTheme() (+69 more)
+Nodes (74): createGhExecutor(), buildPrPack(), exportFailure(), MARKDOWN_FILE, optionFailure(), planPackOutputs(), platformTheme(), RECEIPT_FILE (+66 more)
 
-### Community 134 - "tool.mjs"
+### Community 134 - "EffectiveClassificationDto"
+Cohesion: 0.06
+Nodes (33): EffectiveClassificationDto, LeafNameAr, LeafNameEn, LeafSlug, NameAr, NameEn, NodeId, Path (+25 more)
+
+### Community 135 - "writeLine"
 Cohesion: 0.12
-Nodes (33): decodeHtmlText(), files, softwareNoticesHtml, withoutDrilldownNavigation(), runLegacyStoryCommand(), attachStory(), here, compileBrief() (+25 more)
+Nodes (29): beginPrint(), emitHelpers(), emitPrologueDirectives(), emitPrologueDirectivesIfNeeded(), emitShebangIfNeeded(), emitSyntheticTripleSlashReferencesIfNeeded(), emitTripleSlashDirectives(), writeDirectives() (+21 more)
 
-### Community 135 - "pr/story-svg.mjs"
-Cohesion: 0.11
-Nodes (32): annotateEdgePaths(), assertCleanRepoPath(), boundsOf(), buildDetailMarkup(), CENTER_FOCUS, compilePrStorySvg(), computeNativeContentBounds(), escapeCssAttr() (+24 more)
-
-### Community 136 - "emitDecoratorsAndModifiers"
-Cohesion: 0.11
-Nodes (35): emitAccessorDeclaration(), emitArrowFunction(), emitArrowFunctionHead(), emitCallSignature(), emitConstructor(), emitConstructorType(), emitConstructSignature(), emitDecoratorsAndModifiers() (+27 more)
+### Community 136 - "getEmitFlags"
+Cohesion: 0.08
+Nodes (53): decreaseIndent(), emitBlock(), emitBlockFunctionBody(), emitBlockFunctionBodyOnSingleLine(), emitBlockFunctionBodyWorker(), emitBlockStatements(), emitBodyWithDetachedComments(), emitClassDeclarationOrExpression() (+45 more)
 
 ### Community 137 - "story/cli.mjs"
-Cohesion: 0.07
-Nodes (66): createOwnedTempDirectory(), remove(), directoryIdentity(), retryable, verifyIdentity(), authoredPreset(), buildBriefShotBeat(), checkTimestamp() (+58 more)
+Cohesion: 0.08
+Nodes (64): authoredPreset(), extractCanonicalSvg(), buildBriefShotBeat(), checkTimestamp(), clipText(), collectNormalizedBuckets(), createInitialBuckets(), estimateStepDuration() (+56 more)
 
 ### Community 138 - "photo.js"
 Cohesion: 0.06
@@ -1475,36 +1535,36 @@ Nodes (28): Apply at system scale, Audit before choosing, Choose a strategy, Con
 Cohesion: 0.07
 Nodes (38): addRing(), area(), args, bb, BOX, chains(), clipLine(), clipRing() (+30 more)
 
-### Community 141 - "getLineAndCharacterOfPosition"
+### Community 141 - "isArray"
 Cohesion: 0.03
-Nodes (116): argumentStartsOnSameLineAsPreviousArgument(), canReportDiagnostics(), canTrace(), clearMarks(), clearMeasures(), clearScreenIfNotWatchingForFileChanges(), comparePathsCaseInsensitive(), compareStringsCaseInsensitive() (+108 more)
+Nodes (99): errors(), base64decode(), clone(), cloneCompilerOptions(), combineProjectOutput(), commandLineOptionsToMap(), convertCompilerOptions(), convertCompilerOptionsForTelemetry() (+91 more)
 
-### Community 142 - "backgrounds/check.mjs"
-Cohesion: 0.03
-Nodes (70): enrichCallsWithJdk(), HELPER, position(), readBindings(), buildQuestion(), questionScope(), WORKFLOW, batchMarkers() (+62 more)
+### Community 142 - "deal.mjs"
+Cohesion: 0.15
+Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 more)
 
 ### Community 143 - "UploadIndexFileResultDto"
 Cohesion: 0.12
-Nodes (16): SkippedRowDetail, Identifier, Reason, RowNumber, UploadIndexFileResultDto, IndexCode, Inserted, Message (+8 more)
+Nodes (15): SkippedRowDetail, Identifier, Reason, RowNumber, UploadIndexFileResultDto, IndexCode, Inserted, Message (+7 more)
 
 ### Community 144 - "atom"
 Cohesion: 0.07
 Nodes (74): addFlag(), addTransition(), alternation(), alternative(), ASSERT_EXISTS(), ASSERT_NEVER_REACH_HERE(), assertion(), atom() (+66 more)
 
-### Community 145 - "2. Institutional Opinions Engine"
-Cohesion: 0.33
-Nodes (5): 1. Quantitative Screening Standards, 2. Institutional Opinions Engine, Core Evaluation Rules, Overall Verdict Hierarchy, Shariah Compliance & Opinions Aggregation Engine
+### Community 145 - "getReferencesAtLocation"
+Cohesion: 0.10
+Nodes (38): addClassStaticThisReferences(), addConstructorReferences(), addReference(), convertEntryToCallSite(), createTextRangeFromNode(), findInheritedConstructorReferences(), findOwnConstructorReferences(), findSuperConstructorAccesses() (+30 more)
 
 ### Community 146 - "story/story-svg.mjs"
 Cohesion: 0.07
-Nodes (66): parseColor(), classifyWord(), highlightSourceLines(), languages, multilineEnd(), profiles, boundsOf(), escapeCssAttr() (+58 more)
+Nodes (64): classifyWord(), highlightSourceLines(), languages, multilineEnd(), profiles, boundsOf(), escapeCssAttr(), escapeXml() (+56 more)
 
 ### Community 147 - "impeccable/SKILL.md"
 Cohesion: 0.06
 Nodes (28): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft (deprecated alias), Craft floor, Refuse (+20 more)
 
 ### Community 148 - "ref_node_crypto"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (58): Subprocess tests, otherLanguageFiles(), selectAdapter(), buildGraph(), clone(), evaluateGraph(), extractFacts(), HERE (+50 more)
 
 ### Community 149 - "_callState"
@@ -1512,32 +1572,32 @@ Cohesion: 0.10
 Nodes (71): ae(), _appendCharToCurrentCharacterToken(), _callState(), _createAttr(), _createCharacterToken(), _createCommentToken(), _createDoctypeToken(), _createStartTagToken() (+63 more)
 
 ### Community 150 - "extract.go"
-Cohesion: 0.05
-Nodes (15): concreteSelection(), declarationCounts(), defColumn(), interfaceSelection(), main(), positionBefore(), positionWithin(), receiverOwner() (+7 more)
+Cohesion: 0.07
+Nodes (4): concreteSelection(), interfaceSelection(), request, sdkPackage
 
 ### Community 151 - "explainer/check.mjs"
-Cohesion: 0.08
-Nodes (60): checkExplainerHtml(), payload(), cleanResourceUrl(), cloneSelectedOptionChild(), collectViewImages(), compactHtmlForDom(), countNewlines(), cspBaseUriAllows() (+52 more)
+Cohesion: 0.07
+Nodes (66): checkExplainerHtml(), payload(), cleanResourceUrl(), cloneSelectedOptionChild(), collectViewImages(), compactHtmlForDom(), countNewlines(), cspBaseUriAllows() (+58 more)
 
-### Community 152 - "fail"
-Cohesion: 0.09
-Nodes (47): fail(), code, confidence, dimension, run(), severity, assertDriftPin(), assertUniquePath() (+39 more)
+### Community 152 - "svg-tags.mjs"
+Cohesion: 0.06
+Nodes (43): ABSOLUTE_LENGTH_SCALES, ALL_HTML_SPECIAL_TAGS, ANNOTATION_NAMED_REFS, attrEntries(), attrMatches(), decodeAnnotationEncoding(), decodeSinglePassRefs(), FOREIGN_BREAKOUT_TAGS (+35 more)
 
 ### Community 153 - "atomic-output.mjs"
 Cohesion: 0.10
-Nodes (65): Atomic output — design and protocol, backupPublicRegularFileBinding(), captureAtomicOutput(), captureRegularFileBinding(), captureRegularFileHandle(), captureRequestedEntry(), captureTarget(), captureWriteSlot() (+57 more)
+Nodes (66): Atomic output — design and protocol, backupPublicRegularFileBinding(), captureAtomicOutput(), captureRegularFileBinding(), captureRegularFileHandle(), captureRequestedEntry(), captureTarget(), captureWriteSlot() (+58 more)
 
-### Community 154 - "atLeastOneSepFirstInternal"
-Cohesion: 0.05
-Nodes (45): buildDuplicateFoundError(), buildEmptyRepetitionError(), checkTerminalAndNoneTerminalsNameSpace(), collectMethods(), computeAllProdsFollows(), computeLookaheadFunc(), disableRecording(), getExtraProductionArgument() (+37 more)
+### Community 154 - "yo"
+Cohesion: 0.09
+Nodes (9): ds(), F(), G(), k(), V(), z(), jo, qo (+1 more)
 
 ### Community 155 - "ref_node_fs"
 Cohesion: 0.05
-Nodes (78): 9. overlay/inject: layering onto Archify's HTML, Diagrams and source excerpts, Indicators and the halo, Mapping components to modules, The Atlas view, The overview, What it does, Where it bites (+70 more)
+Nodes (86): 9. overlay/inject: layering onto Archify's HTML, Diagrams and source excerpts, Indicators and the halo, Mapping components to modules, The Atlas view, The overview, What it does, Where it bites (+78 more)
 
 ### Community 156 - "getUnionType"
 Cohesion: 0.02
-Nodes (361): reference(), addEvolvingArrayElementType(), addNamedUnions(), addOptionalTypeMarker(), addTypesToIntersection(), addTypeToIntersection(), allTypesAssignableToKind(), appendIndexInfo() (+353 more)
+Nodes (247): reference(), contains(), addEvolvingArrayElementType(), allTypesAssignableToKind(), areTypesComparable(), checkAndAggregateReturnExpressionTypes(), checkAsyncFunctionReturnType(), checkAwaitedType() (+239 more)
 
 ### Community 157 - "Impeccable Asset Producer"
 Cohesion: 0.15
@@ -1548,24 +1608,24 @@ Cohesion: 0.06
 Nodes (62): "node_modules/@xmldom/xmldom/lib/dom.js"(), _addNamedNode(), addSerializedAttribute(), assertPreInsertionValidity1to5(), assertPreInsertionValidityInDocument(), assertPreReplacementValidityInDocument(), Attr(), CDATASection() (+54 more)
 
 ### Community 159 - "ui.js"
-Cohesion: 0.08
-Nodes (41): addPause(), AGAIN, bakeDpr(), bakeDraw(), bakeOne(), bakeQueue, BASE, boxes (+33 more)
+Cohesion: 0.04
+Nodes (79): init(), init(), init(), words(), init(), init(), init(), done() (+71 more)
 
-### Community 160 - "chainBundle"
-Cohesion: 0.13
-Nodes (34): chainBundle(), transformBundle(), transformSourceFileOrBundle(), getModuleTransformer(), getScriptTransformers(), isSimpleCopiableExpression(), isSyntheticReference(), transformES2016() (+26 more)
+### Community 160 - "build"
+Cohesion: 0.11
+Nodes (25): isOpen(), build(), applyMarks(), blossom(), curveLines(), directory(), filePanel(), findingPanel() (+17 more)
 
 ### Community 161 - "St"
-Cohesion: 0.04
-Nodes (9): cs, S(), y(), g(), St, Tt, us(), b() (+1 more)
+Cohesion: 0.02
+Nodes (8): Aa, bt, li(), Ra, rt, St, Tt, yt
 
-### Community 162 - "loop"
-Cohesion: 0.09
-Nodes (20): init(), words(), init(), init(), init(), init(), place(), init() (+12 more)
+### Community 162 - "schemas/semantics.mjs"
+Cohesion: 0.11
+Nodes (33): measureFunctions, capturedDefinitions(), buildQuestion(), questionScope(), WORKFLOW, buildPullRequestImpact(), collectDependencies(), collectNewStructuralFindings() (+25 more)
 
-### Community 163 - "Task"
-Cohesion: 0.01
-Nodes (110): Solution Projects and Namespaces, StatusCode, GrowthPegImportRowDto, IMarketDataAdminService, IShariahAdminService, IStockAdminService, ManualMarketDataUpdateRequest, StockDataStatusItem (+102 more)
+### Community 163 - "CancellationToken"
+Cohesion: 0.02
+Nodes (80): StatusCode, DisableTwoFactorCommand, DisableTwoFactorCommandHandler, EnableTwoFactorCommand, EnableTwoFactorCommandHandler, SetupTwoFactorCommand, SetupTwoFactorCommandHandler, GetCurrentUserQuery (+72 more)
 
 ### Community 164 - "Meezan.Infrastructure.csproj"
 Cohesion: 0.09
@@ -1579,33 +1639,33 @@ Nodes (15): ASPNETCORE_ENVIRONMENT, applicationUrl, commandName, dotnetRunMessag
 Cohesion: 0.14
 Nodes (36): calmMax(), clamp01(), coverScale(), finish(), guard(), hueDist(), isMuddy(), isViolet() (+28 more)
 
-### Community 167 - "geometry.mjs"
+### Community 167 - "SndukAnalysisResponse"
+Cohesion: 0.08
+Nodes (23): SndukAnalysisResponse, CalculatedAt, Explanations, RawMetrics, Result, Scores, Weights, SndukExplanationDto (+15 more)
+
+### Community 168 - "mediatr"
+Cohesion: 0.01
+Nodes (94): ICommand, ICommandHandler, ICommand, IQueryHandler, Meezan.Application.Features.Stocks.Commands.SyncGrowthAndPeg, Meezan.Application.Features.Learning.Queries.GetLessons, Meezan.Application.Features.Funds.Classification.Services, Meezan.Application.Features.Stocks.Commands.CreateStock (+86 more)
+
+### Community 169 - "createCompletionEntry"
+Cohesion: 0.02
+Nodes (137): areIntersectedTypesAvoidingStringReduction(), charactersFuzzyMatchInString(), classExpressionToDeclaration(), collectExportRenames(), compareCompletionEntries(), compareNavigateToItems(), compareStringsCaseSensitiveUI(), compilerOptionsIndicateEsModules() (+129 more)
+
+### Community 170 - "FundClassificationTreeDto"
 Cohesion: 0.04
-Nodes (172): componentDiagnosticBox(), createArchitectureValidator(), validateScene(), repairLimits, proposals(), offer(), score(), position() (+164 more)
-
-### Community 168 - "EffectiveClassificationDto"
-Cohesion: 0.06
-Nodes (30): EffectiveClassificationDto, LeafNameAr, LeafNameEn, LeafSlug, NameAr, NameEn, NodeId, Path (+22 more)
-
-### Community 169 - "propagateChildFlags"
-Cohesion: 0.07
-Nodes (85): aggregateChildrenFlags(), asInitializer(), asName(), asNodeArray(), cloneSourceFileWithChanges(), createArrayBindingPattern(), createArrowFunction(), createAssignmentTargetWrapper() (+77 more)
-
-### Community 170 - "shared.js"
-Cohesion: 0.17
-Nodes (16): init(), grab(), hoverable(), markPending(), mqHover, mqReduce, nextFrame(), pendingStills (+8 more)
+Nodes (42): CreateClassificationNodeResultDto, MovedFunds, Node, AdminNodeBriefDto, Id, NameAr, NameEn, Slug (+34 more)
 
 ### Community 171 - "attach.mjs"
-Cohesion: 0.08
-Nodes (61): ATTACH_TARGETS, attachPrPack(), checkAttachments(), checkRepository(), commentId(), fail(), preparePublication(), withStagedAttachments() (+53 more)
+Cohesion: 0.09
+Nodes (59): ATTACH_TARGETS, attachPrPack(), checkAttachments(), checkRepository(), commentId(), createExecutor(), fail(), preparePublication() (+51 more)
 
 ### Community 172 - "vercel.json"
 Cohesion: 0.50
 Nodes (3): framework, headers, $schema
 
 ### Community 173 - "CreateNodeRequest"
-Cohesion: 0.04
-Nodes (41): AssignFundRequest, NodeId, Reason, BulkRemoveRequest, DestinationNodeId, FundIds, ResetToAuto, CreateNodeRequest (+33 more)
+Cohesion: 0.13
+Nodes (15): CreateNodeRequest, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, DisplayOrder, FundDisposition (+7 more)
 
 ### Community 174 - "expense-tracker-engine.ts"
 Cohesion: 0.10
@@ -1615,85 +1675,81 @@ Nodes (35): ExpenseBudgetSyncCard(), ExpenseBudgetSyncCardProps, ExpenseCategory
 Cohesion: 0.04
 Nodes (27): Constraints, Failure modes, Flow, /impeccable hooks, Routing, Triage findings, Current call model and trait impl candidates, Rust source investigation (+19 more)
 
-### Community 176 - "getTextOfNode2"
-Cohesion: 0.12
-Nodes (29): emitPrivateIdentifier(), generateName(), generateNameCached(), generateNameForClassExpression(), generateNameForExportDefault(), generateNameForImportOrExportDeclaration(), generateNameForMethodOrAccessor(), generateNameForModuleOrEnum() (+21 more)
+### Community 176 - "reportStatistics"
+Cohesion: 0.03
+Nodes (119): indent(), applyEdits(), canReportDiagnostics(), canTrace(), clearMarks(), clearMeasures(), clearScreenIfNotWatchingForFileChanges(), computeLineAndCharacterOfPosition() (+111 more)
 
 ### Community 177 - "fund-display.ts"
-Cohesion: 0.07
-Nodes (47): FundDetail, FundDetailPage(), RANGES, FundMetricBox(), FundPolicySection(), FundSimilarSection(), FundSimilarSectionProps, MarketsActiveFilterChips() (+39 more)
+Cohesion: 0.08
+Nodes (40): FundSimilarSectionProps, MarketsActiveFilterChips(), buildFundCategoryTree(), CATEGORY_CHILDREN, CATEGORY_NODE_LABELS, classifyFundCategoryPath(), FundCategoryNodeId, FundCategoryTreeNode (+32 more)
 
 ### Community 178 - "kit.js"
+Cohesion: 0.06
+Nodes (78): DEFAULT_SEQUENCE, mount(), cutOut(), DEFAULT_PHOTO, lin(), LUT, mount(), build() (+70 more)
+
+### Community 179 - "Meezan.Application.Common.Models.Caching"
 Cohesion: 0.05
-Nodes (84): DEFAULT_SEQUENCE, mount(), cutOut(), DEFAULT_PHOTO, lin(), LUT, mount(), build() (+76 more)
+Nodes (32): CachedFundPriceSnapshot, CurrentPrice, DailyChange, FundId, PricesUpdatedAt, Return1M, Return1Y, Return3M (+24 more)
 
-### Community 179 - "Analysis"
-Cohesion: 0.15
-Nodes (8): add_generic_bounds(), Analysis, Function, MacroDef, Scope, Shape, substitute_shape(), unify_shape()
-
-### Community 180 - "ApplicationDbContext"
+### Community 180 - "FundServiceCollectionExtensions.AddFundServices"
 Cohesion: 0.01
-Nodes (83): IFundCatalogSyncService, IFundCompareChartService, IFundHistoricalImportService, IFundLogoBackfillService, IFundPriceSyncService, IFundSyncProgressTracker, IFundSyncRunHistory, IFundSyncService (+75 more)
+Nodes (154): FundSyncProgressSnapshot, IFundAnalysisRepository, IFundCompareChartService, IFundHistoricalImportService, IFundLogoBackfillService, IFundPriceHistoryRepository, IFundPriceSyncService, IFundSimilarRepository (+146 more)
 
-### Community 181 - "change-question.mjs"
-Cohesion: 0.07
-Nodes (64): lineIndex(), rangeText(), validSourceRange(), Complexity, Dependencies, Java source analysis, Method invocation source navigation, Optional JDK method binding (+56 more)
+### Community 181 - "find2"
+Cohesion: 0.39
+Nodes (9): find2(), find2(), findRightmostChildNodeWithTokens(), findRightmostToken(), isNonWhitespaceToken(), isToken(), isTokenKind(), isWhiteSpaceOnlyJsxText() (+1 more)
 
 ### Community 182 - "createParenthesizerRules"
 Cohesion: 0.08
-Nodes (49): createParenthesizerRules(), binaryOperandNeedsParentheses(), getLiteralKindOfBinaryPlusOperand(), getParenthesizeLeftSideOfBinaryForOperator(), getParenthesizeRightSideOfBinaryForOperator(), mixingBinaryOperatorsRequiresParentheses(), operatorHasAssociativeProperty(), parenthesizeBinaryOperand() (+41 more)
+Nodes (48): createParenthesizerRules(), binaryOperandNeedsParentheses(), getLiteralKindOfBinaryPlusOperand(), getParenthesizeLeftSideOfBinaryForOperator(), getParenthesizeRightSideOfBinaryForOperator(), mixingBinaryOperatorsRequiresParentheses(), operatorHasAssociativeProperty(), parenthesizeBinaryOperand() (+40 more)
 
-### Community 183 - "isParenthesizedExpression"
-Cohesion: 0.12
-Nodes (28): createRuntimeTypeSerializer(), createCheckedValue(), equateSerializedTypeNodes(), getAccessorTypeNode(), getGlobalConstructor(), getGlobalConstructorWithFallback(), getParametersOfDecoratedDeclaration(), serializeEntityNameAsExpression() (+20 more)
+### Community 183 - "Result"
+Cohesion: 0.02
+Nodes (48): ICommandHandler, IQuery, CacheInvalidationBehavior, ValidationBehavior, AdminShariahOpinionItem, AdminShariahOpinionsResponse, AdminStockLookupItem, GrowthPegImportResultDto (+40 more)
 
 ### Community 184 - "Meezan.Application.csproj"
 Cohesion: 0.18
 Nodes (9): net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.NET.Sdk, FluentValidation (12.1.1), FluentValidation.DependencyInjectionExtensions (12.1.1), MediatR (14.2.0), Microsoft.Extensions.DependencyInjection.Abstractions (10.0.12) (+1 more)
 
-### Community 185 - "yt"
+### Community 185 - "parseObject"
 Cohesion: 0.05
-Nodes (6): Aa, bt, li(), Ra, vi(), yt
+Nodes (12): fa, gs, $l, la, parseObject(), _s(), tc, Ts (+4 more)
 
-### Community 186 - "createWorkflowRouter"
-Cohesion: 0.06
-Nodes (102): anchor(), forwardCollinearAnalysisSegments(), joinRoutePoints(), segmentRectClearance(), sourceSegmentIndexAtPoint(), hardRouteSegmentMinimum(), workflowEdgeName(), authoredRouteAssertionFields() (+94 more)
+### Community 186 - "CachedFundAnalysis"
+Cohesion: 0.08
+Nodes (25): CachedFundAnalysis, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+17 more)
 
 ### Community 187 - "Te"
 Cohesion: 0.05
 Nodes (59): aa(), Au(), bu(), ca(), Ce(), da(), de(), ea() (+51 more)
 
 ### Community 188 - "createSyntacticTypeNodeBuilder"
-Cohesion: 0.12
-Nodes (51): createSyntacticTypeNodeBuilder(), addUndefinedIfNeeded(), canAddUndefined(), canGetTypeFromArrayLiteral(), canGetTypeFromObjectLiteral(), createReturnFromSignature(), createUndefinedTypeNode(), ensureParameter() (+43 more)
+Cohesion: 0.15
+Nodes (45): createSyntacticTypeNodeBuilder(), addUndefinedIfNeeded(), canAddUndefined(), canGetTypeFromArrayLiteral(), canGetTypeFromObjectLiteral(), createReturnFromSignature(), createUndefinedTypeNode(), ensureParameter() (+37 more)
 
 ### Community 189 - "Meezan.Infrastructure.Tests.csproj"
 Cohesion: 0.16
 Nodes (14): Meezan.Infrastructure.Tests, net10.0, ClosedXML (0.105.1), Microsoft.NET.Sdk, net10.0, coverlet.collector (6.0.4), Microsoft.AspNetCore.Mvc.Testing (10.0.12), Microsoft.EntityFrameworkCore.InMemory (10.0.12) (+6 more)
 
 ### Community 190 - "AnimatedIcons.tsx"
-Cohesion: 0.10
-Nodes (32): PortfolioOptimizer, ToolsPage(), ToolsTab, AnimatedCalculatorIcon(), AnimatedHeartIcon(), AnimatedSearchIcon(), AnimatedShieldCheckIcon(), AnimatedPieChartIcon() (+24 more)
+Cohesion: 0.08
+Nodes (35): PortfolioOptimizer, ToolsPage(), ToolsTab, AnimatedCalculatorIcon(), AnimatedHeartIcon(), AnimatedSearchIcon(), AnimatedShieldCheckIcon(), AnimatedBarChartIcon() (+27 more)
 
-### Community 191 - "shared/svg-bake.mjs"
-Cohesion: 0.17
-Nodes (37): annotateEdgeGroupAst(), annotateEdgesAndChangesAst(), appendAstChild(), applyNodeCalloutsAst(), applyNodeRelabel(), attachNodeMetricMarkup(), attr(), buildSharedTransitionNode() (+29 more)
+### Community 191 - "Meezan.WebApi.Contracts.TwoFactor"
+Cohesion: 0.15
+Nodes (5): DisableTwoFactorRequest, EnableTwoFactorRequest, SendLoginOtpRequest, VerifyLoginTwoFactorRequest, Meezan.WebApi.Contracts.TwoFactor
 
 ### Community 192 - "native-motion.js"
-Cohesion: 0.07
-Nodes (54): anchor(), box(), button(), clearHighlight(), download(), element(), highlight(), literal() (+46 more)
+Cohesion: 0.11
+Nodes (35): addPlayhead(), addWindow(), byStep(), claim(), clearClaim(), createFlows(), addPath(), tagOverlay() (+27 more)
 
-### Community 194 - "parseObject"
-Cohesion: 0.05
-Nodes (12): fa, gs, $l, la, parseObject(), _s(), tc, Ts (+4 more)
+### Community 195 - "change-question.mjs"
+Cohesion: 0.20
+Nodes (25): before(), bounded(), buildChangeQuestion(), callsInRange(), captureChangeQuestion(), captureChangeSide(), changeEntryLanguage(), compareSettings() (+17 more)
 
-### Community 195 - "path-semantics.mjs"
-Cohesion: 0.10
-Nodes (56): authoredOutputDiagnostic(), canonicalFuturePath(), nativeOutputDiagnostic(), OutputPathError, pathIsInside(), pathsAlias(), rejectWindowsIpcShare(), resolveNativeOutputDirectory() (+48 more)
-
-### Community 196 - "finance-engine.ts"
-Cohesion: 0.14
-Nodes (22): BUCKET_META, computeFinancialPlan(), INVESTMENT_RULES, isMediumHorizon(), isVeryShortHorizon(), normalizePercentages(), RuleDef, computeFinancingComparison() (+14 more)
+### Community 196 - "en"
+Cohesion: 0.03
+Nodes (27): Bundled Viewer catalogs, ar(), en, es(), ia, ns(), se, Si() (+19 more)
 
 ### Community 197 - "Meezan (ميزان)"
 Cohesion: 0.18
@@ -1703,193 +1759,197 @@ Nodes (11): Backend Build & Tests, Documentation Index, Frontend Tests & Build, 
 Cohesion: 0.04
 Nodes (5): ct(), Es, jc, qc, setValue()
 
-### Community 199 - "fx-feature-card/component.js"
-Cohesion: 0.26
-Nodes (11): demo(), grainGround(), groundPalette(), GROUNDS, init(), lum(), ok(), read() (+3 more)
+### Community 199 - "pr/story-svg.mjs"
+Cohesion: 0.10
+Nodes (38): annotateEdgePaths(), assertCleanRepoPath(), boundsOf(), buildDetailMarkup(), CENTER_FOCUS, checkNoRiskVerdict(), checkTimestamp(), compilePrStorySvg() (+30 more)
 
-### Community 200 - "mountPrint"
-Cohesion: 0.18
-Nodes (26): isDarkPaper(), mountPrint(), adapt(), advance(), applyNarrow(), ensureGlyphs(), fit(), frameEmpty() (+18 more)
+### Community 200 - "ClassificationChangeAction"
+Cohesion: 0.04
+Nodes (45): ClassificationChangeAction, AutoAdded, AutoRemoved, BulkAssigned, BulkRemoved, FundAssigned, FundOverridden, FundOverrideRemoved (+37 more)
 
 ### Community 201 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 202 - "visitExistingNodeTreeSymbolsWorker"
-Cohesion: 0.12
-Nodes (33): tryReuseExistingTypeNode(), tryVisitIndexedAccess(), tryVisitKeyOf(), tryVisitSimpleTypeNode(), tryVisitTypeQuery(), tryVisitTypeReference(), visitExistingNodeTreeSymbols(), visitExistingNodeTreeSymbolsWorker() (+25 more)
+### Community 202 - "visitNode"
+Cohesion: 0.03
+Nodes (202): addEmitHelpers(), addInternalEmitFlags(), append(), collectExportedVariableInfo(), collectExternalModuleInfo(), addExportedFunctionDeclaration(), addExportedNamesForExportDeclaration(), containsDefaultReference() (+194 more)
 
 ### Community 203 - "moments/lib.js"
-Cohesion: 0.11
-Nodes (16): clamp(), ease, inCard(), phone(), reduced(), scrub(), still(), stillWhy() (+8 more)
+Cohesion: 0.12
+Nodes (15): clamp(), ease, inCard(), phone(), reduced(), scrub(), still(), stillWhy() (+7 more)
 
-### Community 204 - "prepare.mjs"
-Cohesion: 0.20
-Nodes (22): findExplainerMarkup(), embedded(), fail(), matchesLiveDraft(), preparePanelPatch(), preparePanelPatchCandidate(), addVerifiedStepEdgeDeduplication(), assertExplainerSourceBudget() (+14 more)
+### Community 204 - "createScanner"
+Cohesion: 0.08
+Nodes (43): size(), charSize(), createScanner(), appendIfCommentDirective(), checkForIdentifierStartAfterNumericLiteral(), codePointUnchecked(), getDirectiveFromComment(), getIdentifierToken() (+35 more)
 
 ### Community 205 - "ApplicationDbContext"
 Cohesion: 0.01
-Nodes (299): 4. The Data Flows — As Implemented, Flow 1: Index Excel Upload, Flow 2: Shariah Seed and Refresh, StockScrapedSnapshot, IStockFairValueRepository, IStockMarketDataRepository, IStockShariahMetricsRepository, IStockSupportResistanceRepository (+291 more)
+Nodes (173): TransactionBehavior, IFundCategoryRepository, IFundTypeDefinitionRepository, ISectorRepository, TopContributorDto, IStockFairValueRepository, IStockSupportResistanceRepository, IJobSettingRepository (+165 more)
 
 ### Community 206 - "steps"
 Cohesion: 0.05
 Nodes (37): LOAD_TEST_SECRET, MAX_CONCURRENT, OUTPUT_PATH, STAGE_SECONDS, TARGET_URL, max_concurrent, stage_seconds, target_url (+29 more)
 
 ### Community 207 - "motion.js"
-Cohesion: 0.17
-Nodes (20): boxOf(), counts(), enter(), enterSteps(), fontsIn(), hostOf(), init(), jump() (+12 more)
+Cohesion: 0.14
+Nodes (23): boxOf(), counts(), enter(), enterSteps(), fontsIn(), hostOf(), init(), jump() (+15 more)
 
 ### Community 208 - "_demo/shoot.mjs"
 Cohesion: 0.12
 Nodes (31): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+23 more)
 
-### Community 209 - "flattenDestructuringBinding"
-Cohesion: 0.12
-Nodes (31): bindingOrAssignmentElementAssignsToName(), bindingOrAssignmentElementContainsNonLiteralComputedName(), bindingOrAssignmentPatternAssignsToName(), bindingOrAssignmentPatternContainsNonLiteralComputedName(), createDefaultValueCheck(), createDestructuringPropertyAccess(), ensureIdentifier(), flattenArrayBindingOrAssignmentPattern() (+23 more)
+### Community 209 - "createCallBinding"
+Cohesion: 0.05
+Nodes (46): asExpression(), copyPrologue(), copyStandardPrologue(), createArrayConcatCall(), createArraySliceCall(), createBaseElementAccessExpression(), createBaseStringLiteral(), createCallBinding() (+38 more)
 
-### Community 210 - "route-quality.mjs"
-Cohesion: 0.12
-Nodes (27): boundsForPoints(), boundsForRects(), cleanRouteDetourProblems(), collinearOverlap(), DEFAULTS, emptyControlPointClearance(), expandedRect(), inferredSide() (+19 more)
+### Community 210 - "CategoryChangeAction"
+Cohesion: 0.09
+Nodes (21): FundCategoryChangeLogFilter, Action, CategoryId, FromDate, FundId, Page, PageSize, ToDate (+13 more)
 
-### Community 211 - "Meezan.Application.Common.Models.Caching"
-Cohesion: 0.07
-Nodes (18): ISectorStaticCache, CachedTypeDefinition, DisplayOrder, Id, IsDeleted, IsVisible, NameAr, NameEn (+10 more)
+### Community 211 - "financial-plan.ts"
+Cohesion: 0.15
+Nodes (18): BUCKET_META, computeFinancialPlan(), INVESTMENT_RULES, isMediumHorizon(), isVeryShortHorizon(), normalizePercentages(), RuleDef, computePurification() (+10 more)
 
 ### Community 212 - "OperatorType"
 Cohesion: 0.04
 Nodes (50): OperatorFlags, Assignment, Binary, Comparison, Deprecated, Unary, OperatorType, Add (+42 more)
 
-### Community 213 - "List"
-Cohesion: 0.02
-Nodes (82): 6. `ShariahCompliances` (`ShariahComplianceConfiguration.cs`), IFundRecommendationService, IRemovalCandidatesReadQuery, IStockManagementReadQuery, IMarketSnapshotRepository, IShariahComplianceRepository, ShariahListFilter, IStockRepository (+74 more)
+### Community 213 - "schemas/semantics.mjs"
+Cohesion: 0.10
+Nodes (35): lineIndex(), rangeText(), validSourceRange(), CALL_MODELS, callContext(), callErrors(), callModelVersions(), callProvenanceErrors() (+27 more)
 
-### Community 214 - "typescript.cjs"
-Cohesion: 0.04
-Nodes (10): BLOCKED, boundary(), INVALID, NO_MATCH, object(), runtimePackageTarget, runtimePackageTools(), runtimePackageTarget() (+2 more)
+### Community 214 - "us"
+Cohesion: 0.12
+Nodes (11): cs, v(), S(), y(), Jn, g(), ti, us() (+3 more)
 
-### Community 215 - "getPerProjectReferences"
-Cohesion: 0.05
-Nodes (51): kind(), addItemsForProject(), asNormalizedPath(), callbackRefProject(), configFileExistenceInfoForOptimizedLoading(), configFileExistenceInfoForOptimizedReplay(), createDocumentSpanSet(), createQueue() (+43 more)
+### Community 215 - "pythonVersion.ts"
+Cohesion: 0.08
+Nodes (28): create(), fromString(), isEqualTo(), isGreaterOrEqualTo(), isGreaterThan(), isLessOrEqualTo(), isLessThan(), latestStablePythonVersion (+20 more)
 
-### Community 216 - "AGENTS.md — Meezan Operating Manual"
-Cohesion: 0.29
-Nodes (7): 1. Architecture & Directory Map, 2. Critical Safety & Product Invariants, 3. Fast Verification Commands, 4. Git, Vercel Subtree & Backend Deploy Workflow, 5. Context Pointers (Read Before Acting), 6. Communication Style, AGENTS.md — Meezan Operating Manual
+### Community 216 - "fx-feature-card/component.js"
+Cohesion: 0.16
+Nodes (17): demo(), grainGround(), groundPalette(), GROUNDS, init(), lum(), ok(), read() (+9 more)
 
 ### Community 217 - "visit"
 Cohesion: 0.06
 Nodes (47): buildBetweenProdsFollowPrefix(), checkIsTarget(), findCode(), first(), firstForBranching(), firstForTerminal(), isBranchingProd(), isSequenceProd() (+39 more)
 
+### Community 218 - "shared.js"
+Cohesion: 0.10
+Nodes (32): seed(), DATA, FULL, init(), MONTHS, TICKS, init(), PARAMS (+24 more)
+
 ### Community 219 - "Test-Driven Development (TDD)"
 Cohesion: 0.06
 Nodes (29): Common Rationalizations, Debugging Integration, Example: Bug Fix, Final Rule, Good Tests, GREEN - Minimal Code, Overview, Red Flags - STOP and Start Over (+21 more)
 
-### Community 220 - "bag"
-Cohesion: 0.17
-Nodes (20): init(), PARAMS, DATA, init(), el(), init(), draw(), fallback() (+12 more)
+### Community 220 - "3. Full Data Model — As Implemented"
+Cohesion: 0.06
+Nodes (30): 10. `StockMarketData` (`StockMarketDataConfiguration.cs`), 11. `StockFairValues` (`StockFairValueConfiguration.cs`), 12. `StockFairValueMethods` (`StockFairValueConfiguration.cs`), 13. `StockSupportResistance` (`StockSupportResistanceConfiguration.cs`), 14. `ScrapeRunLogs` (`ScrapeRunLogConfiguration.cs`), 1. `Stocks` (`StockConfiguration.cs`), 2. `Sectors` (`SectorConfiguration.cs`), 3. Full Data Model — As Implemented (+22 more)
 
-### Community 221 - "ClassificationChangeAction"
-Cohesion: 0.08
-Nodes (24): ClassificationChangeAction, AutoAdded, AutoRemoved, BulkAssigned, BulkRemoved, FundAssigned, FundOverridden, FundOverrideRemoved (+16 more)
+### Community 221 - "IZOKQ2GT.js"
+Cohesion: 0.09
+Nodes (19): chartFromData(), compileExplainerChart(), csvRecords(), DATA_LABEL_ENTITIES, dataLabel(), jsonRowNumberTokens(), losesPlotPrecision(), NATIVE (+11 more)
 
-### Community 222 - "spanInNode"
-Cohesion: 0.14
-Nodes (32): getModuleInstanceState(), isArrayLiteralOrObjectLiteralDestructuringPattern(), isInstantiatedModule(), spanInSourceFileAtLocation(), spanInNextNode(), spanInNode(), canFunctionHaveSpanInWholeDeclaration(), canHaveSpanInParameterDeclaration() (+24 more)
+### Community 222 - "EEIX5ZYH.js"
+Cohesion: 0.10
+Nodes (23): addStyleData(), addSubsetData(), addTextData(), color(), Ct(), dt(), et(), gt() (+15 more)
 
 ### Community 223 - "createErdRouting"
 Cohesion: 0.10
-Nodes (48): createErdRouting(), buildRelationshipPlan(), bundledRelationshipD(), bundledTrunkPaths(), cardinalityGlyphBox(), channelFallback(), corridorKey(), depthOrderedPorts() (+40 more)
+Nodes (51): createErdRouting(), buildRelationshipPlan(), bundledRelationshipD(), bundledTrunkPaths(), cardinalityGlyphBox(), channelFallback(), corridorKey(), depthOrderedPorts() (+43 more)
 
-### Community 224 - "Stop 14 (Phase 2.1 — Meezan.Application DTOs, Queries & Contracts Split)"
+### Community 224 - "StockShariahMetricsDto"
 Cohesion: 0.08
-Nodes (22): FundCategoryMembershipDto, CategoryId, CategoryNameAr, CategoryNameEn, CategorySlug, Source, FundPricePointDto, Change (+14 more)
+Nodes (25): StockShariahMetricsDto, AaoifiHaramEarningPerShare, ActivityClassification, BookValue, CashLiquidityCompliant, CategoryAr, CategoryEn, CoreActivityCompliant (+17 more)
 
-### Community 225 - "arrowhead.mjs"
-Cohesion: 0.08
-Nodes (49): ALIGNMENT_FRACTION, ARROWHEAD_POINTS, arrowheadMarkerDefinitions(), clipArrowhead(), CSS_CLOSING_TOKEN, CSS_DECLARATION, CSS_HUE, CSS_NAMED_COLORS (+41 more)
+### Community 225 - "_addSyntaxError"
+Cohesion: 0.11
+Nodes (38): _addSyntaxError(), getNextNodeId(), _getPatternTargetNames(), _isNextTokenNeverExpression(), _isPatternIrrefutable(), _isTypingAnnotation(), _makeExpressionOrTuple(), _makeStringNode() (+30 more)
 
 ### Community 226 - "critique.md"
 Cohesion: 0.07
 Nodes (27): Action Summary, All Findings, Ask the User, Assessment A: Design Review, Assessment B: Detector + Browser Evidence, Assessment Orchestration, Deliver the Report, Design Health Score (+19 more)
 
-### Community 227 - "Code Analysis technical guide: what is behind the code"
-Cohesion: 0.04
-Nodes (51): 10. bin/serve: deliver first, analyze on click, 11. Determinism: why "byte-identical" matters so much, 12. Failure is a structured diagnostic, 13. Tests: node:test, fixtures, self-analysis, 14. Cross-platform: what you meet on Windows, 15. Glossary, 16. Further reading, 1. Runtime: Node.js and ES modules (+43 more)
+### Community 227 - "prepare.mjs"
+Cohesion: 0.19
+Nodes (23): validateExplainerDiagramTarget(), unpackPageBundle(), embedded(), fail(), matchesLiveDraft(), preparePanelPatch(), preparePanelPatchCandidate(), addVerifiedStepEdgeDeduplication() (+15 more)
 
-### Community 228 - "getQuotePreference"
-Cohesion: 0.04
-Nodes (85): addFunctionDeclaration(), addImportType(), addJsxAttributes(), addMethodDeclaration(), addMissingConstraint(), addMissingDeclarations(), createMissingIndexSignatureDeclaration(), insertInterfaceMemberNode() (+77 more)
+### Community 228 - "SndukReturnsDto"
+Cohesion: 0.14
+Nodes (12): SndukPricePointDto, Change, Date, Performance, Price, SndukReturnsDto, M1, M3 (+4 more)
 
 ### Community 229 - "Public API surface — the two gates and how not to break it"
 Cohesion: 0.06
 Nodes (31): Contents, Find the friend assemblies, InternalsVisibleTo — `internal` is not private across the solution, Strong-named friends, The hazard, What to do, Contents, Inspect every branch (including inactive ones) (+23 more)
 
-### Community 230 - "LearningLesson"
+### Community 230 - "validate111"
 Cohesion: 0.10
-Nodes (19): ILearningLessonRepository, LearningLesson, ActionLabelAr, ActionRoute, ContentMarkdown, IsPublished, LessonOrder, QuizJson (+11 more)
+Nodes (21): validate111(), validate112(), validate113(), validate117(), validate118(), validate132(), validate133(), validate136() (+13 more)
 
 ### Community 231 - "Kotlin Extension"
 Cohesion: 0.06
 Nodes (31): Build Commands, Build Tool Detection, Common Errors, Dependency Installation (Last Resort), Java Extension, JUnit 5 Template, Lint Command, Mocking Rules (+23 more)
 
-### Community 232 - "brand-marks.mjs"
-Cohesion: 0.08
-Nodes (38): asUrl(), BASIC_HTML_REFERENCES, beforeDeadline(), captureBrandReference(), captureRemoteBrand(), captureTimeoutMilliseconds(), checkedFetch(), COLLECTIONS (+30 more)
+### Community 232 - "make-posters.mjs"
+Cohesion: 0.12
+Nodes (14): args, child, guard, here, kill(), MIME, opt(), portFile (+6 more)
 
-### Community 233 - "parseExplainer"
-Cohesion: 0.21
-Nodes (21): csv(), parseExplainer(), addBlock(), assessment(), attributes(), boolean(), cells(), directive() (+13 more)
+### Community 233 - "orb-sphere/effect.js"
+Cohesion: 0.38
+Nodes (10): clamp(), fallback(), lc(), lin(), mount(), noLavender(), params, placeOrb() (+2 more)
 
-### Community 234 - "AdminNodeFundRowDto"
-Cohesion: 0.17
-Nodes (11): AdminNodeFundRowDto, AssetManagerName, Code, Id, IsManual, NameAr, NameEn, NeedsReview (+3 more)
+### Community 234 - "sources.mjs"
+Cohesion: 0.33
+Nodes (15): deriveRepository(), digest(), fail(), gitBytes(), imageMime(), location(), readContained(), readImage() (+7 more)
 
 ### Community 235 - "Managing Complexity"
 Cohesion: 0.06
 Nodes (31): 1. Change Amplification, 1. Communication, 2. Cognitive Load, 2. Simplicity, 3. Feedback, 3. Unknown Unknowns, 4. Courage, 5. Respect (+23 more)
 
-### Community 236 - "java/index.mjs"
-Cohesion: 0.08
-Nodes (48): CALL_MODEL, collectFunctionsAndCalls(), fixedArity(), OBJECT_METHOD_ARITIES, resolveQualifiedCalls(), BLOCKS, containsLambda(), FUNCTIONS (+40 more)
+### Community 236 - "spanInNode"
+Cohesion: 0.15
+Nodes (32): findPrecedingToken(), getPropertySymbolOfDestructuringAssignment(), isArrayLiteralOrObjectLiteralDestructuringPattern(), spanInSourceFileAtLocation(), spanInNextNode(), spanInNode(), canFunctionHaveSpanInWholeDeclaration(), canHaveSpanInParameterDeclaration() (+24 more)
 
 ### Community 237 - "system.js"
 Cohesion: 0.14
 Nodes (26): actionbar(), DAY_NAMES, DAYS, daySet(), faq(), forms(), glowOnHover(), GROUNDS (+18 more)
 
-### Community 238 - "CachedFundAnalysis"
-Cohesion: 0.08
-Nodes (25): CachedFundAnalysis, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+17 more)
+### Community 238 - "42UTT654.js"
+Cohesion: 0.09
+Nodes (28): addClass(), addPoint(), B(), ct(), Ht(), Kt(), parse(), qt() (+20 more)
 
 ### Community 239 - ".attrs"
 Cohesion: 0.07
 Nodes (7): and(), expr_attrs(), item_attrs(), Metrics, PreserveScan, self_deref_depth(), Local
 
-### Community 241 - "fill"
-Cohesion: 0.22
-Nodes (12): FILL, init(), init(), STILL, init(), PARAMS, init(), PARAMS (+4 more)
+### Community 241 - "breakIntoSpans"
+Cohesion: 0.08
+Nodes (40): betterMatch(), breakIntoCharacterSpans(), breakIntoSpans(), breakIntoWordSpans(), breakPatternIntoTextChunks(), charIsPunctuation(), compareMatches(), createPatternMatch() (+32 more)
 
 ### Community 242 - "Responsive Design"
 Cohesion: 0.08
 Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+17 more)
 
-### Community 243 - "flatMap"
-Cohesion: 0.02
-Nodes (143): addToSeen(), arrayIsEqualTo(), coalesceExportsWorker(), coalesceImportsWorker(), codeActionForFix(), codeFixActionToCodeAction(), compareBooleans(), compareDataObjects() (+135 more)
+### Community 243 - "FundPriceHistoryBackfillResultDto"
+Cohesion: 0.12
+Nodes (14): FundPriceHistoryBackfillItemDto, FundCode, FundId, MissingCount, MissingDates, SndukId, FundPriceHistoryBackfillResultDto, FundDetails (+6 more)
 
-### Community 244 - "L4LY553T.js"
-Cohesion: 0.10
-Nodes (22): c(), l(), mt(), t(), addPlot(), Je(), K(), O() (+14 more)
+### Community 244 - "tool.mjs"
+Cohesion: 0.13
+Nodes (31): files, softwareNotices, softwareNoticesHtml, runLegacyStoryCommand(), attachStory(), here, compileBrief(), draftBrief() (+23 more)
 
 ### Community 245 - "Meezan.WebApi.csproj"
 Cohesion: 0.33
 Nodes (5): net10.0, Microsoft.EntityFrameworkCore.Design (10.0.12), Microsoft.AspNetCore.Authentication.JwtBearer (10.0.12), Swashbuckle.AspNetCore (6.9.0), Microsoft.NET.Sdk.Web
 
-### Community 246 - "1. Mandatory Execution Order (Phases 0 → 6)"
-Cohesion: 0.18
-Nodes (11): 1. Mandatory Execution Order (Phases 0 → 6), 2. Quick Decision Matrix (By Task Type), 3. Workspace Skill Path Index, Phase 0 — Graphify Discovery *(Always First)*, Phase 1 — Entry & Planning, Phase 2 — Architecture & Diagrams *(When Designing Modules, APIs, or Schemas)*, Phase 3 — Implementation *(Select by Task Branch)*, Phase 4 — UI Evaluation & Anti-Slop Gate *(Mandatory for All UI Changes)* (+3 more)
+### Community 246 - "getLineStartPositionForPosition"
+Cohesion: 0.16
+Nodes (17): findEnclosingNode(), find2(), findImmediatelyPrecedingTokenOfKind(), findOutermostNodeWithinListLevel(), formatDocument(), formatNodeLines(), formatOnClosingCurly(), formatOnOpeningCurly() (+9 more)
 
-### Community 247 - "isObjectLiteralExpression"
-Cohesion: 0.04
-Nodes (113): addNewFileToTsconfig(), createExpressionForJsxFragment(), createJsonPropertyAssignment(), createJsxFactoryExpression(), createJsxFactoryExpressionFromEntityName(), createJsxFragmentFactoryExpression(), createDiagnosticForOptionPathKeyValue(), forEachOptionPathsSyntax() (+105 more)
+### Community 247 - "transformJsx"
+Cohesion: 0.11
+Nodes (42): createExpressionForJsxFragment(), createJsxFactoryExpression(), createJsxFactoryExpressionFromEntityName(), createJsxFragmentFactoryExpression(), createReactNamespace(), getJSXRuntimeImport(), spanMap(), transformJsx() (+34 more)
 
 ### Community 248 - "MeezanDbTool.csproj"
 Cohesion: 0.40
@@ -1903,9 +1963,9 @@ Nodes (32): Impeccable Documenter, Input Contract, Output Contract, Workflow, Ch
 Cohesion: 0.06
 Nodes (26): ASP.NET Core Considerations, Breaking Changes from NRT Annotations (Libraries), Entity Framework Core Considerations, Nullable Attributes Reference, ASP.NET Core Considerations, Breaking Changes from NRT Annotations (Libraries), Code review checklist, Common Pitfalls (+18 more)
 
-### Community 253 - "automatic-placement.mjs"
-Cohesion: 0.06
-Nodes (52): boundaryLabelWidth(), createBoundaryLayout(), autoViewBoxFor(), boundaryRect(), containNestedBoundaryFrames(), expandBoundaryForReadableTitle(), layoutBoundaryTitles(), resolveBoundaryTitles() (+44 more)
+### Community 253 - "mount"
+Cohesion: 0.17
+Nodes (25): lifecycle(), loop(), sync(), makeLayer(), mount(), calmAt(), colours(), count() (+17 more)
 
 ### Community 254 - "DbQuery.csproj"
 Cohesion: 0.50
@@ -1916,18 +1976,18 @@ Cohesion: 0.17
 Nodes (10): chopInput(), cloneEmptyGroups(), computeNewColumn(), createTokenInstance(), getTokenToInsert(), handleModes(), tokenize(), tokenizeInternal() (+2 more)
 
 ### Community 257 - "UKSIWDDN.js"
-Cohesion: 0.07
-Nodes (57): D(), H(), j(), S(), U(), Y(), z(), Kt() (+49 more)
+Cohesion: 0.10
+Nodes (37): D(), expect(), fail(), H(), j(), S(), take(), text() (+29 more)
 
 ### Community 258 - "Codebase Design"
 Cohesion: 0.09
 Nodes (21): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer (+13 more)
 
-### Community 259 - "createSourceMapGenerator"
-Cohesion: 0.29
-Nodes (17): base64FormatEncode(), createSourceMapGenerator(), addMapping(), addName(), addSource(), appendBase64VLQ(), appendMappingCharCode(), appendSourceMap() (+9 more)
+### Community 259 - "IZOKQ2GT.js"
+Cohesion: 0.28
+Nodes (14): f(), b(), ft(), j(), lt(), ot(), q(), R() (+6 more)
 
-### Community 260 - "_getNextToken"
+### Community 260 - "_consumeTokenIfKeyword"
 Cohesion: 0.26
 Nodes (18): _atEof(), _consumeTokenIfOperator(), _createBinaryOperationNode(), _createUnaryOperationNode(), _getNextToken(), _parseAndTest(), _parseArithmeticExpression(), _parseArithmeticFactor() (+10 more)
 
@@ -1939,29 +1999,29 @@ Nodes (20): Accessibility and control, Choose material by meaning, Find the job,
 Cohesion: 0.09
 Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Design Onboarding Experiences, Documentation & Help, Empty State Design, Feature Discovery & Adoption, Guided Tours & Walkthroughs (+14 more)
 
-### Community 263 - "bind"
-Cohesion: 0.12
-Nodes (36): bind(), bindAccessExpressionFlow(), bindAssignmentTargetFlow(), bindBindingElementFlow(), bindBreakOrContinueFlow(), bindBreakOrContinueStatement(), bindCallExpressionFlow(), bindCaseClause() (+28 more)
+### Community 263 - "transformCallbackArgument"
+Cohesion: 0.14
+Nodes (30): createSynthIdentifier(), createUniqueSynthName(), createVariableOrAssignmentOrExpressionStatement(), declareSynthBindingName(), declareSynthBindingPattern(), declareSynthIdentifier(), finishCatchOrFinallyTransform(), getExplicitPromisedTypeOfPromiseReturningCallExpression() (+22 more)
 
-### Community 264 - "createDiagnosticForNode"
-Cohesion: 0.05
-Nodes (106): addRelatedInfo(), chainDiagnosticMessages(), compareDiagnostics(), compareRelatedInformation(), getDeclarationName(), createDiagnosticForFileFromMessageChain(), createDiagnosticForNode(), createDiagnosticForNodeArray() (+98 more)
+### Community 264 - "Refactor verification log"
+Cohesion: 0.12
+Nodes (16): Phase 2: Backend (.NET 10 WebApi) Verification Log, Refactor verification log, Stop 11 (Step 1.3 - 1.6 Frontend Completion & Diagnostics Cleanup), Stop 15 (Phase 2.1 — Meezan.Infrastructure EF Configurations Split), Stop 16 (Phase 2.1 — Meezan.WebApi Admin Request DTOs Split), Stop 17 (Phase 2.2 & 2.4 — Verification & Test Suite Parity), Stop 1 - shared components/ (b479d3e), Stop 2 - components/ui (d452021) (+8 more)
 
 ### Community 265 - "diagram.js"
-Cohesion: 0.08
-Nodes (39): api, auto(), CAPS, clamp(), cleanName(), ease(), fallbackList(), h() (+31 more)
+Cohesion: 0.05
+Nodes (46): api, auto(), axesOf(), CAPS, clamp(), cleanName(), Diagram, ease() (+38 more)
 
 ### Community 266 - "mount"
 Cohesion: 0.13
 Nodes (23): abort(), canvas(), captureStage(), encode(), image(), config, makeGL(), makeNoise() (+15 more)
 
-### Community 267 - "mount"
-Cohesion: 0.18
-Nodes (23): makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid(), drawPulse() (+15 more)
+### Community 267 - "rng"
+Cohesion: 0.07
+Nodes (47): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+39 more)
 
 ### Community 268 - "shared/svg-bake.mjs"
-Cohesion: 0.08
-Nodes (49): activeSvgContent(), assertCamoSafeSvg(), BAKE_PRESETS, BAKE_THEMES, bakeBodyStyles(), bakeEmbeddedStylesheet(), bakeInlineStyle(), bakeSvg() (+41 more)
+Cohesion: 0.09
+Nodes (48): activeSvgContent(), bakeBodyStyles(), bakeEmbeddedStylesheet(), bakeInlineStyle(), bakeSvg(), CAMO_MAX_BYTES, collectSvgRules(), compileColorMix() (+40 more)
 
 ### Community 269 - "constructor"
 Cohesion: 0.05
@@ -1983,13 +2043,13 @@ Nodes (20): DefaultMethod, ImplItems, join(), Krate, MACRO_ARGUMENT_SENTINEL, Ma
 Cohesion: 0.10
 Nodes (20): Animate complex properties, Assess What "Extraordinary" Means Here, For data-heavy interfaces, For functional UI, For performance-critical UI, For visual/marketing surfaces, Implement with Discipline, Interact with the device (+12 more)
 
-### Community 274 - "StockShariahMetricsDto"
-Cohesion: 0.08
-Nodes (25): StockShariahMetricsDto, AaoifiHaramEarningPerShare, ActivityClassification, BookValue, CashLiquidityCompliant, CategoryAr, CategoryEn, CoreActivityCompliant (+17 more)
+### Community 274 - "FundSimilarDto"
+Cohesion: 0.06
+Nodes (26): FundCategoryMembershipDto, CategoryId, CategoryNameAr, CategoryNameEn, CategorySlug, Source, FundPricePointDto, Change (+18 more)
 
 ### Community 275 - "Cards"
-Cohesion: 0.14
-Nodes (14): loadAll(), plan(), startAll(), Cards, Edges and fades, Effects that are not backgrounds, Grounds, Motion (+6 more)
+Cohesion: 0.18
+Nodes (10): Cards, Edges and fades, Effects that are not backgrounds, Grounds, Never, The card, The fragment on it, The panel (+2 more)
 
 ### Community 276 - "Pt"
 Cohesion: 0.08
@@ -2003,9 +2063,9 @@ Nodes (20): AnyFunction, cloneStr(), fail(), Diagnostic, DiagnosticCategory, Err
 Cohesion: 0.10
 Nodes (19): Browser Events Format, Cards (visual designs), Cleaning Up, CSS Classes Available, Design Tips, File Naming, How It Works, Mock elements (wireframe building blocks) (+11 more)
 
-### Community 279 - "ErrorType"
-Cohesion: 0.25
-Nodes (7): ErrorType, Conflict, Failure, Forbidden, NotFound, Unauthorized, Validation
+### Community 279 - "LearningLesson"
+Cohesion: 0.03
+Nodes (50): DomainEventNotification, ILearningLessonRepository, IUserProfileRepository, StockSectorAssignedDomainEventHandler, LearningLesson, ActionLabelAr, ActionRoute, ContentMarkdown (+42 more)
 
 ### Community 280 - "soft-light-bars/effect.js"
 Cohesion: 0.24
@@ -2015,21 +2075,21 @@ Nodes (19): alpha(), banned(), blendsClean(), companion(), darkLight(), fallback
 Cohesion: 0.05
 Nodes (41): KeywordType, And, As, Assert, Async, Await, Break, Case (+33 more)
 
-### Community 282 - "getDirectoryPath"
-Cohesion: 0.01
-Nodes (519): options(), moduleName(), addCompletionEntriesFromPaths(), addCompletionEntriesFromPathsOrExportsOrImports(), addDependency(), allKeysStartWithDot(), arePathsEqual(), assign() (+511 more)
+### Community 282 - "validate164"
+Cohesion: 0.14
+Nodes (14): validate121(), validate122(), validate123(), validate127(), validate128(), validate164(), validate165(), validate168() (+6 more)
 
 ### Community 283 - "atlas.js"
-Cohesion: 0.05
-Nodes (102): isOpen(), build(), applyMarks(), blossom(), curveLines(), directory(), filePanel(), findingPanel() (+94 more)
+Cohesion: 0.14
+Nodes (34): along(), changedPath(), changedSource(), close(), curve(), curvePoints(), density(), drawFlow() (+26 more)
 
-### Community 284 - "function.mjs"
-Cohesion: 0.25
-Nodes (10): code, compareText(), confidence, DEFAULTS, dimension, enabled(), run(), severity (+2 more)
+### Community 284 - "draw"
+Cohesion: 0.20
+Nodes (14): changedLabel(), draw(), go(), open(), redrawIfResized(), renderFiles(), renderFindingImports(), renderSide() (+6 more)
 
-### Community 285 - "error2"
-Cohesion: 0.29
-Nodes (24): codePointAt(), charCodeChecked(), error2(), scanRegularExpressionWorker(), isClassContentExit(), scanAlternative(), scanAtomEscape(), scanCharacterClassEscape() (+16 more)
+### Community 285 - "Analysis"
+Cohesion: 0.15
+Nodes (8): add_generic_bounds(), Analysis, Function, MacroDef, Scope, Shape, substitute_shape(), unify_shape()
 
 ### Community 286 - "C"
 Cohesion: 0.09
@@ -2039,25 +2099,25 @@ Nodes (38): _a(), at(), B(), ba(), C(), cu(), du(), Eu() (+30 more)
 Cohesion: 0.06
 Nodes (38): bin, code-analysis, description, devDependencies, ajv@^8.17.1, ajv-draft-04@^1.0.0, ajv-formats@^3.0.1, esbuild@0.28.2 (+30 more)
 
-### Community 288 - "Meezan.Application.Features.Funds.Sync.Dtos"
-Cohesion: 0.10
-Nodes (16): CheckNewFundsResultDto, FundPriceHistoryBackfillItemDto, FundCode, FundId, MissingCount, MissingDates, SndukId, FundPriceHistoryBackfillResultDto (+8 more)
+### Community 288 - "FetchFundMissingPricesResultDto"
+Cohesion: 0.11
+Nodes (17): FetchFundMissingPricesResultDto, AddedCount, AddedDates, AlreadyRunning, CooldownRemainingSeconds, FundCode, FundId, FundNameAr (+9 more)
 
-### Community 289 - "createScanner"
-Cohesion: 0.08
-Nodes (19): createScanner(), appendIfCommentDirective(), getDirectiveFromComment(), lookAhead(), reScanJsxToken(), reScanTemplateHeadOrNoSubstitutionTemplate(), reScanTemplateToken(), resetTokenState() (+11 more)
+### Community 289 - "Meezan.WebApi.Contracts.Auth"
+Cohesion: 0.15
+Nodes (5): LoginRequest, LogoutRequest, RefreshRequest, RegisterRequest, Meezan.WebApi.Contracts.Auth
 
-### Community 290 - "authoring-contract.md"
-Cohesion: 0.06
-Nodes (29): Class and Interface Renderer, Input, Layout, Reader and export, Relationships, Tested size, Cardinality ink, Domain bands (+21 more)
+### Community 290 - "Entity-Relationship Renderer"
+Cohesion: 0.22
+Nodes (8): Cardinality ink, Domain bands, Entity-Relationship Renderer, Input, Layout and routing, Reading a schema, The legend band, Typography
 
-### Community 291 - "createCallBinding"
-Cohesion: 0.06
-Nodes (42): asExpression(), asToken(), createArrayConcatCall(), createArraySliceCall(), createBaseElementAccessExpression(), createBinaryExpression(), createCallBinding(), createConditionalExpression() (+34 more)
-
-### Community 292 - "getFormattingScanner"
+### Community 291 - "AGENTS.md"
 Cohesion: 0.17
-Nodes (18): createTextRangeWithKind(), formatNodeGivenIndentation(), getFormattingScanner(), advance(), fixTokenKind(), getNextToken(), isOnEOF(), isOnToken() (+10 more)
+Nodes (6): Responsive UX, Zero-Freeze & Exact-Layout Skeletons (Permanent Rule), Mandatory skill workflow (user rule — always apply, in this order), ميزان (Meezan) — Nile Midnight, Alabaster & Sovereign Gold Design System, Guided Assistant Mechanism (`/assistant`), Identity & Purpose, ميزان (Meezan) — المساعد الاقتصادي الشخصي
+
+### Community 292 - "validate28"
+Cohesion: 0.15
+Nodes (13): validate20(), validate22(), validate24(), validate27(), validate28(), validate34(), validate42(), validate47() (+5 more)
 
 ### Community 293 - "Unblock one deterministic behavior test"
 Cohesion: 0.07
@@ -2069,7 +2129,7 @@ Nodes (16): 1. Read the screenshot (if present), 2. Wrap the element, 3. Load th
 
 ### Community 295 - "ScrapeProgressTracker"
 Cohesion: 0.09
-Nodes (13): ScrapeProgressTracker, JobRunState, CurrentItem, ErrorReason, FailedCount, FinishedAt, JobKey, ProcessedCount (+5 more)
+Nodes (13): JobRunState, CurrentItem, ErrorReason, FailedCount, FinishedAt, JobKey, ProcessedCount, StartedAt (+5 more)
 
 ### Community 296 - "Root Cause Tracing"
 Cohesion: 0.12
@@ -2083,17 +2143,17 @@ Nodes (15): Common Rationalizations, Overview, Phase 1: Root Cause Investigation
 Cohesion: 0.12
 Nodes (15): 0. The model's default (the one to avoid), 10. Refusal and narrowness, 11. The product as the hero, 12. Hurried and conversational, 1. Facts only, 2. Technical and dry, with proof, 3. The founder's letter, 4. Self-aware and playful (+7 more)
 
-### Community 299 - "FundType"
-Cohesion: 0.09
-Nodes (22): IFundTypeFields, ClassificationPathAr, ClassificationSlug, ClassificationSource, EffectiveClassification, Type, TypeId, TypeIsOverridden (+14 more)
+### Community 299 - "JsonSerializerOptions"
+Cohesion: 0.21
+Nodes (3): FlexibleLongConverter, FlexibleStringConverter, DependencyInjectionComparisonTests
 
-### Community 300 - "line-engraving/effect.js"
-Cohesion: 0.32
-Nodes (12): resolveParams(), clamp(), f1(), fallback(), holdStill(), inkOf(), layout(), lin() (+4 more)
+### Community 300 - "createLiteralLikeNode"
+Cohesion: 0.21
+Nodes (14): checkTemplateLiteralLikeNode(), createBaseToken(), createBigIntLiteral(), createLiteralLikeNode(), createNoSubstitutionTemplateLiteral(), createNumericLiteral(), createRegularExpressionLiteral(), createTemplateHead() (+6 more)
 
-### Community 301 - "asEmbeddedStatement"
-Cohesion: 0.10
-Nodes (20): asEmbeddedStatement(), createDoStatement(), createEmptyStatement(), createForInStatement(), createForOfStatement(), createForStatement(), createIfStatement(), createLabeledStatement() (+12 more)
+### Community 301 - "createNodeFactory"
+Cohesion: 0.02
+Nodes (203): createNodeFactory(), asToken(), asVariableDeclaration(), createArrayBindingPattern(), createArrayLiteralExpression(), createArrayTypeNode(), createAssertClause(), createAssertEntry() (+195 more)
 
 ### Community 302 - "Finishing a Development Branch"
 Cohesion: 0.13
@@ -2107,17 +2167,17 @@ Nodes (11): background_color, description, dir, display, icons, lang, name, orie
 Cohesion: 0.15
 Nodes (12): Common Mistakes, Condition-Based Waiting, Core Pattern, waitForEvent(), waitForEventCount(), waitForEventMatch(), Implementation, Overview (+4 more)
 
-### Community 305 - "getEncodedSyntacticClassifications"
-Cohesion: 0.26
-Nodes (19): couldStartTrivia(), getEncodedSyntacticClassifications2(), getEncodedSyntacticClassifications(), classifyComment(), classifyDisabledCodeToken(), classifyDisabledMergeCode(), classifyJSDocComment(), processJSDocParameterTag() (+11 more)
+### Community 305 - "PublicSearchResultDto"
+Cohesion: 0.18
+Nodes (5): PublicSearchFundItemDto, PublicSearchIndexItemDto, PublicSearchResultDto, PublicSearchStockItemDto, Meezan.Application.Common.Interfaces.Queries.Search
 
 ### Community 306 - "createEmitHelperFactory"
 Cohesion: 0.10
-Nodes (38): createEmitHelperFactory(), createAddDisposableResourceHelper(), createAssignHelper(), createAsyncDelegatorHelper(), createAsyncGeneratorHelper(), createAsyncValuesHelper(), createAwaiterHelper(), createAwaitHelper() (+30 more)
+Nodes (40): createEmitHelperFactory(), createAddDisposableResourceHelper(), createAssignHelper(), createAsyncDelegatorHelper(), createAsyncGeneratorHelper(), createAsyncValuesHelper(), createAwaiterHelper(), createAwaitHelper() (+32 more)
 
-### Community 307 - "mountProduct"
-Cohesion: 0.31
-Nodes (15): mountProduct(), clearInner(), done(), layout(), measureStill(), mountLive(), palette(), renderStill() (+7 more)
+### Community 307 - "error2"
+Cohesion: 0.16
+Nodes (41): characterCodeToRegularExpressionFlag(), codePointAt(), charCodeChecked(), charCodeUnchecked(), checkBigIntSuffix(), checkRegularExpressionFlagAvailability(), codePointChecked(), error2() (+33 more)
 
 ### Community 308 - "product-render/auto.js"
 Cohesion: 0.21
@@ -2127,49 +2187,49 @@ Nodes (14): apply(), ATTRS, cache, claimed, json(), mountAll(), optsOf(), placeO
 Cohesion: 0.10
 Nodes (23): autocannon, dependencies, autocannon@^8.0.0, name, private, scripts, stress, type (+15 more)
 
-### Community 312 - "Meezan.Infrastructure.Persistence"
-Cohesion: 0.04
-Nodes (32): IShariahMapLoader, FundSortBy, Aum, CurrentPrice, ManagementFee, Name, Return1M, Return1Y (+24 more)
+### Community 312 - "L4LY553T.js"
+Cohesion: 0.10
+Nodes (21): l(), mt(), t(), addPlot(), Je(), K(), O(), oe() (+13 more)
 
 ### Community 313 - "evaluate/index.mjs"
-Cohesion: 0.11
-Nodes (31): analysisContext(), assignIds(), attachEvidenceDigests(), canonical(), compareText(), evaluate(), identityOf(), idFor() (+23 more)
+Cohesion: 0.08
+Nodes (41): analysisContext(), assignIds(), attachEvidenceDigests(), canonical(), compareText(), evaluate(), identityOf(), idFor() (+33 more)
 
-### Community 314 - "42UTT654.js"
-Cohesion: 0.09
-Nodes (26): addClass(), addPoint(), B(), ct(), Ht(), parse(), qt(), setQuadrant1Text() (+18 more)
+### Community 314 - "SndukAnalysisJson"
+Cohesion: 0.14
+Nodes (13): SndukAnalysisJson, CalculatedAt, Explanations, RawMetrics, Scores, Weights, SndukScoresDto, Cost (+5 more)
 
-### Community 315 - "fx-dither-object/component.js"
-Cohesion: 0.33
-Nodes (8): DRAW, drawing(), init(), objectEffect(), OBJECTS, SCHEMA, tones(), fx
+### Community 315 - "fill"
+Cohesion: 0.28
+Nodes (10): init(), STILL, init(), PARAMS, init(), PARAMS, fill(), isDark() (+2 more)
 
 ### Community 316 - "ml"
 Cohesion: 0.08
 Nodes (5): Al, el, ml, Rl, Tl()
 
-### Community 317 - "transformNodes"
-Cohesion: 0.10
-Nodes (11): getDeclarationDiagnostics(), transformNodes(), addInitializationStatement(), emitNodeWithNotification(), endBlockScope(), endLexicalEnvironment(), hoistFunctionDeclaration(), isEmitNotificationEnabled() (+3 more)
+### Community 317 - "1. Mandatory Execution Order (Phases 0 → 6)"
+Cohesion: 0.18
+Nodes (11): 1. Mandatory Execution Order (Phases 0 → 6), 2. Quick Decision Matrix (By Task Type), 3. Workspace Skill Path Index, Phase 0 — Graphify Discovery *(Always First)*, Phase 1 — Entry & Planning, Phase 2 — Architecture & Diagrams *(When Designing Modules, APIs, or Schemas)*, Phase 3 — Implementation *(Select by Task Branch)*, Phase 4 — UI Evaluation & Anti-Slop Gate *(Mandatory for All UI Changes)* (+3 more)
 
-### Community 318 - "FundAutoClassification"
-Cohesion: 0.13
-Nodes (12): FundAutoClassification, AutoCategoryRule, Field, Keywords, RuleType, DefaultCategory, FundAutoClassification, AutoCategoryRule (+4 more)
+### Community 318 - "Code Analysis technical guide: what is behind the code"
+Cohesion: 0.04
+Nodes (51): 10. bin/serve: deliver first, analyze on click, 11. Determinism: why "byte-identical" matters so much, 12. Failure is a structured diagnostic, 13. Tests: node:test, fixtures, self-analysis, 14. Cross-platform: what you meet on Windows, 15. Glossary, 16. Further reading, 1. Runtime: Node.js and ES modules (+43 more)
 
 ### Community 319 - "optimize.md"
 Cohesion: 0.14
 Nodes (13): Animation Performance, Assess Performance Issues, Core Web Vitals Optimization, Cumulative Layout Shift (CLS < 0.1), Interaction to Next Paint (INP < 200ms), Largest Contentful Paint (LCP < 2.5s), Loading Performance, Network Optimization (+5 more)
 
-### Community 320 - "FundTypeChangeAction"
-Cohesion: 0.18
-Nodes (10): FundTypeChangeAction, Created, Deleted, FundOverridden, FundOverrideRemoved, Merged, Renamed, Reordered (+2 more)
+### Community 320 - "AdminClassificationNodeDto"
+Cohesion: 0.08
+Nodes (25): AdminClassificationNodeDto, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, CreatedAt, CreatedBy (+17 more)
 
 ### Community 321 - "Dispatching Parallel Agents"
 Cohesion: 0.14
 Nodes (13): 1. Identify Independent Domains, 2. Create Focused Agent Tasks, 3. Dispatch in Parallel, 4. Review and Integrate, Agent Prompt Structure, Common Mistakes, Dispatching Parallel Agents, Overview (+5 more)
 
-### Community 322 - "RefreshSelectedStocksCommandHandler.Handle"
-Cohesion: 0.02
-Nodes (91): 10. `StockMarketData` (`StockMarketDataConfiguration.cs`), 11. `StockFairValues` (`StockFairValueConfiguration.cs`), 12. `StockFairValueMethods` (`StockFairValueConfiguration.cs`), 13. `StockSupportResistance` (`StockSupportResistanceConfiguration.cs`), 14. `ScrapeRunLogs` (`ScrapeRunLogConfiguration.cs`), 1. High-level Overview, 1. `Stocks` (`StockConfiguration.cs`), 2. Architecture — As Implemented (+83 more)
+### Community 322 - "ScrapingServiceCollectionExtensions.AddScrapingServices"
+Cohesion: 0.04
+Nodes (18): ResultFactory, MubasherStaleDetector, InvestingScraperClient, MubasherBulkSupportResistanceParser, MubasherIndexHtmlParser, MubasherMarketHtmlParser, MubasherMarketSnapshotClient, MubasherScraperClient (+10 more)
 
 ### Community 323 - "4. Place"
 Cohesion: 0.14
@@ -2177,7 +2237,7 @@ Nodes (13): 1. Plan in screens, 2. The deal, 3. The plans, 4. Place, 5. Visuals,
 
 ### Community 324 - "i"
 Cohesion: 0.03
-Nodes (39): cl, dl, s(), C(), G(), H(), O(), U() (+31 more)
+Nodes (42): cl, dl, t(), s(), C(), G(), H(), O() (+34 more)
 
 ### Community 325 - ""node_modules/ajv/dist/compile/validate/index.js""
 Cohesion: 0.11
@@ -2191,33 +2251,33 @@ Nodes (26): Async / Tasks, Avoid Boxing Value Types, Avoid LINQ in Hot Paths, Av
 Cohesion: 0.08
 Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
 
-### Community 328 - "subruleInternal"
-Cohesion: 0.15
-Nodes (14): addNoneTerminalToCst(), cstPostNonTerminal(), subrule(), SUBRULE1(), SUBRULE2(), SUBRULE3(), SUBRULE4(), SUBRULE5() (+6 more)
+### Community 328 - "Mode placement"
+Cohesion: 0.17
+Nodes (12): Architecture, Class, Dataflow, ERD, Lifecycle, Mode placement, Sequence, Timeline (+4 more)
 
 ### Community 329 - "layout.js"
-Cohesion: 0.37
-Nodes (12): collage(), film(), init(), letters(), liveWord(), lockLines(), other(), phone() (+4 more)
+Cohesion: 0.15
+Nodes (21): collage(), film(), init(), letters(), liveWord(), lockLines(), other(), phone() (+13 more)
 
 ### Community 330 - "Testing Strategy"
 Cohesion: 0.07
 Nodes (26): Application Layer, Arrange-Act-Assert (AAA), Bad: Abstract, Technical, Common Testing Mistakes, Contract Tests, Domain Layer (Most Tests), Dummy, E2E / Acceptance Tests (+18 more)
 
-### Community 331 - "shared/i18n.mjs"
-Cohesion: 0.12
-Nodes (23): BUNDLED_CATALOGS, bundledCatalog(), bundledLocaleFor(), CANONICAL_KEYS, CANONICAL_PLACEHOLDERS, classifyTranslations(), DEFAULT_LOCALE, DOCUMENT_CATALOGS (+15 more)
+### Community 331 - "UPTXNAXN.js"
+Cohesion: 0.17
+Nodes (18): i(), gt(), be(), de(), $e(), ee(), ge(), he() (+10 more)
 
 ### Community 332 - "writing-for-agents/SKILL.md"
 Cohesion: 0.15
 Nodes (11): Context pointers, Information hierarchy, Leading words, Invocation, Router skills, Skill mechanics, Splitting by invocation, Pruning (+3 more)
 
-### Community 333 - "scan"
-Cohesion: 0.29
-Nodes (18): size(), charSize(), checkForIdentifierStartAfterNumericLiteral(), codePointUnchecked(), getIdentifierToken(), peekExtendedUnicodeEscape(), peekUnicodeEscape(), reScanInvalidIdentifier() (+10 more)
+### Community 333 - "List"
+Cohesion: 0.01
+Nodes (110): ISectorStaticCache, IFundReadQuery, IRemovalCandidatesReadQuery, IStockManagementReadQuery, IFundClassificationService, ISectorDailyService, CachedClassificationDataset, AssetManagers (+102 more)
 
-### Community 334 - "TechnicalVisuals.tsx"
-Cohesion: 0.16
-Nodes (15): CandleAnatomyDiagram(), CandleCat, CandleDef, CANDLES_23, CandlestickAtlas(), IndicatorsGallery(), AtrDiagram(), BollingerDiagram() (+7 more)
+### Community 334 - "learn/page.tsx"
+Cohesion: 0.07
+Nodes (22): CandlestickAtlas, LearnPage(), ConceptVisualCard(), ConceptVisualKey, CandleAnatomyDiagram(), CandleCat, CandleDef, CANDLES_23 (+14 more)
 
 ### Community 335 - "Simplify the Design"
 Cohesion: 0.17
@@ -2235,9 +2295,9 @@ Nodes (3): Caller, path_parts(), Scanner
 Cohesion: 0.17
 Nodes (11): Applying the Pattern, Defense-in-Depth Validation, Example from Session, Key Insight, Layer 1: Entry Point Validation, Layer 2: Business Logic Validation, Layer 3: Environment Guards, Layer 4: Debug Instrumentation (+3 more)
 
-### Community 339 - "DomainAndCqrsConventionTests.cs"
-Cohesion: 0.17
-Nodes (3): Meezan.Domain.Events, Meezan.ArchitectureTests, Meezan.Application.Features.Stocks.Events
+### Community 339 - "meezan_application_features_funds_listing_dtos"
+Cohesion: 0.03
+Nodes (35): FundRecommendationBucket, Balanced, CapitalPreservation, Core, FixedIncome, Gold, Other, Satellite (+27 more)
 
 ### Community 340 - "external.mjs"
 Cohesion: 0.15
@@ -2251,15 +2311,15 @@ Nodes (11): About and story, Buttons and the close, Copy moves, Features and how
 Cohesion: 0.17
 Nodes (11): A photograph with copy (`fx-photo`), Cost: light enough for a laptop's integrated GPU, Effects beyond backgrounds, Feature cards with inset panels (`fx-feature-card`), Objects in dither (`fx-dither-object`), Picking the effect, Street map of the place (`fx-map`), The techniques (`components/shared.js`) (+3 more)
 
-### Community 343 - "Android platform"
-Cohesion: 0.25
-Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
+### Community 343 - "FundClassificationTreeDto"
+Cohesion: 0.15
+Nodes (13): FundClassificationTreeDto, ChildrenLabelAr, ChildrenLabelEn, DirectFundCount, DisplayOrder, HasAutoRule, Id, Level (+5 more)
 
 ### Community 344 - "Writing Plans"
 Cohesion: 0.17
 Nodes (11): Execution Handoff, File Structure, Overview, Plan Document Header, Scope Check, Self-Review, Step Granularity, Task Right-Sizing (+3 more)
 
-### Community 345 - "isKeyword"
+### Community 345 - "preProcessFile"
 Cohesion: 0.50
 Nodes (12): preProcessFile(), getFileReference(), markAsExternalModuleIfTopLevel(), nextToken(), processImports(), recordAmbientExternalModule(), recordModuleName(), tryConsumeDeclare() (+4 more)
 
@@ -2279,37 +2339,37 @@ Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Moti
 Cohesion: 0.18
 Nodes (10): Brainstorming, First: What Do You Actually Know?, Look Before You Ask, Play It Back, Red Flags, Size the Work, The Conversation, The Written Design (+2 more)
 
-### Community 350 - "FundListFilter"
-Cohesion: 0.12
-Nodes (16): FundListFilter, AssetManagerId, CategoryId, IsFeatured, IsIslamic, MaxInvestment, MaxManagementFee, MinInvestment (+8 more)
+### Community 350 - "SndukPerformanceJson"
+Cohesion: 0.17
+Nodes (7): SndukPerformanceData, Json, SndukPerformanceJson, Data, Summary, SndukPerformanceResult, Data
 
 ### Community 351 - "SOLID Principles"
 Cohesion: 0.08
 Nodes (24): Applying SOLID at Architecture Level, Architectural Insight, D - Dependency Inversion Principle (DIP), Detection, Detection Questions, How to Apply, How to Apply, How to Apply (+16 more)
 
-### Community 352 - "halftone-screen/effect.js"
-Cohesion: 0.38
-Nodes (10): clamp(), f1(), fallback(), inks(), layout(), lin(), mount(), params (+2 more)
+### Community 352 - "backgrounds/check.mjs"
+Cohesion: 0.08
+Nodes (21): allIds, args, boxIds, by, child, defaultProfile(), fails, guard (+13 more)
 
-### Community 353 - "orb-sphere/effect.js"
-Cohesion: 0.38
-Nodes (10): clamp(), fallback(), lc(), lin(), mount(), noLavender(), params, placeOrb() (+2 more)
+### Community 353 - "line-engraving/effect.js"
+Cohesion: 0.32
+Nodes (12): resolveParams(), clamp(), f1(), fallback(), holdStill(), inkOf(), layout(), lin() (+4 more)
 
-### Community 354 - "painterly-landscape/effect.js"
-Cohesion: 0.42
-Nodes (8): at(), grainLayer(), L(), mount(), params, sat(), tones(), uniforms()
+### Community 354 - "module.mjs"
+Cohesion: 0.23
+Nodes (15): PACKAGE_MARKERS, addBoundaryDir(), buildModuleGraph(), collectBoundaryDirs(), compareText(), JAVA_BUILD_MARKER_SET, javaModules(), moduleId() (+7 more)
 
-### Community 355 - "pipelineEmitWithHintWorker"
-Cohesion: 0.06
-Nodes (87): emit(), emitArrayBindingPattern(), emitArrayType(), emitBindingElement(), emitCallExpression(), emitCaseBlock(), emitComputedPropertyName(), emitConditionalType() (+79 more)
+### Community 355 - "fail"
+Cohesion: 0.09
+Nodes (47): fail(), code, confidence, dimension, run(), severity, assertDriftPin(), assertUniquePath() (+39 more)
 
-### Community 356 - "FetchFundMissingPricesResultDto"
-Cohesion: 0.12
-Nodes (17): FetchFundMissingPricesResultDto, AddedCount, AddedDates, AlreadyRunning, CooldownRemainingSeconds, FundCode, FundId, FundNameAr (+9 more)
+### Community 356 - "loader"
+Cohesion: 0.15
+Nodes (5): declarationCounts(), main(), receiverOwner(), group, loader
 
-### Community 357 - "sources.mjs"
-Cohesion: 0.33
-Nodes (15): deriveRepository(), digest(), fail(), gitBytes(), imageMime(), location(), readContained(), readImage() (+7 more)
+### Community 357 - "render.mjs"
+Cohesion: 0.08
+Nodes (38): parseExplainerDiff(), fail(), finishHunk(), row(), startFile(), sourceLines(), isGuidedPanel(), layoutExplainerPanels() (+30 more)
 
 ### Community 358 - "import-cycle.mjs"
 Cohesion: 0.09
@@ -2319,13 +2379,17 @@ Nodes (31): 8. evaluate: rules, Tarjan, and the partial-initialisation proof, Ar
 Cohesion: 0.07
 Nodes (5): n(), il(), nl, parseShapes(), zl
 
-### Community 361 - "bind"
-Cohesion: 0.14
-Nodes (39): addAntecedent(), bindCaseBlock(), bindCondition(), bindConditionalExpressionFlow(), bindContainer(), bindDoStatement(), bindForInOrForOfStatement(), bindForStatement() (+31 more)
+### Community 360 - "ValueObject"
+Cohesion: 0.06
+Nodes (13): Entity, Id, ValueObject, MoneyAmount, Amount, Currency, ShariahThresholds, MaxInterestBearingDebtPct (+5 more)
 
-### Community 362 - "getEmitFlags"
-Cohesion: 0.10
-Nodes (41): canUseOriginalText(), decreaseIndent(), emitBlock(), emitBlockFunctionBody(), emitBlockFunctionBodyOnSingleLine(), emitBlockFunctionBodyWorker(), emitBlockStatements(), emitBodyWithDetachedComments() (+33 more)
+### Community 361 - "bind"
+Cohesion: 0.13
+Nodes (49): addAntecedent(), bind(), bindBindingElementFlow(), bindCaseBlock(), bindCaseClause(), bindChildren(), bindCondition(), bindConditionalExpressionFlow() (+41 more)
+
+### Community 362 - "emitNodeList"
+Cohesion: 0.13
+Nodes (18): onOperator(), decreaseIndentIf(), emitArrayLiteralExpression(), emitCommaList(), emitConditionalExpression(), emitExpressionList(), emitLeadingCommentsOfPosition(), emitNodeList() (+10 more)
 
 ### Community 363 - "Product render (`assets/objects/product-render`)"
 Cohesion: 0.07
@@ -2335,9 +2399,9 @@ Nodes (27): resume(), Adding an effect, Commands, Effects, Mount, Random pick, T
 Cohesion: 0.08
 Nodes (23): Add missing indexes, Bound change detection in growing imports, Capture SQL and query counts, Choose tracking for the actual result graph, Common Pitfalls, Compile hot, frequently-executed queries, Control SQL parameterization and database plan reuse, Filter and paginate; prefer keyset over offset (+15 more)
 
-### Community 365 - "LearningLessonDto"
-Cohesion: 0.12
-Nodes (16): LearningLessonDto, ActionLabelAr, ActionRoute, ContentMarkdown, Id, IsPublished, LessonOrder, QuizJson (+8 more)
+### Community 365 - "record"
+Cohesion: 0.22
+Nodes (4): defColumn(), positionBefore(), positionWithin(), record
 
 ### Community 366 - "Photographs"
 Cohesion: 0.20
@@ -2351,9 +2415,9 @@ Nodes (9): 1. The kind of business decides everything, 2. The page plan by kind,
 Cohesion: 0.20
 Nodes (9): Common Failures, Key Patterns, Overview, Rationalization Prevention, Red Flags - STOP, The Gate Function, The Iron Law, Verification Before Completion (+1 more)
 
-### Community 369 - "delayedBindJSDocTypedefTag"
-Cohesion: 0.18
-Nodes (12): addErrorOrSuggestionDiagnostic(), bindInStrictMode(), bindJSDocImports(), bindSourceFile2(), delayedBindJSDocTypedefTag(), errorOrSuggestionOnNode(), errorOrSuggestionOnRange(), getParentOfBinaryExpression() (+4 more)
+### Community 369 - "createTextWriter"
+Cohesion: 0.12
+Nodes (26): calculateIndent(), emitComment(), emitDetachedCommentsAndUpdateCommentsInfo(), emitLeadingComment(), emitLeadingComments(), emitNonTripleSlashLeadingComment(), emitPos(), emitTrailingComment() (+18 more)
 
 ### Community 370 - "C++ Extension"
 Cohesion: 0.08
@@ -2376,16 +2440,16 @@ Cohesion: 0.09
 Nodes (34): createBaseJSDocTag(), createBaseJSDocTagDeclaration(), createIdentifier(), createJSDocAugmentsTag(), createJSDocCallbackTag(), createJSDocEnumTag(), createJSDocImplementsTag(), createJSDocImportTag() (+26 more)
 
 ### Community 377 - "inferTypeFromReferences"
-Cohesion: 0.15
-Nodes (34): inferTypeFromReferences(), addCandidateThisType(), addCandidateType(), allPropertiesAreAssignableToUsage(), calculateUsageOfNode(), combineAnonymousTypes(), combineFromUsage(), combineTypes() (+26 more)
+Cohesion: 0.16
+Nodes (32): inferTypeFromReferences(), addCandidateThisType(), addCandidateType(), allPropertiesAreAssignableToUsage(), calculateUsageOfNode(), combineAnonymousTypes(), combineFromUsage(), combineTypes() (+24 more)
 
 ### Community 378 - "story-stage-runtime.js"
 Cohesion: 0.13
 Nodes (32): applyFrozenStyle(), applyTime(), availableOptions(), bindMenu(), buildFrozenPropertyCss(), closeMenu(), createEncoderDrain(), createStageCapturer() (+24 more)
 
 ### Community 379 - "Objects (`assets/objects/print-*`)"
-Cohesion: 0.15
-Nodes (10): files, here, glslProblems(), A new object, Do and don't, It always shows a picture, Light on a laptop GPU, Objects (`assets/objects/print-*`) (+2 more)
+Cohesion: 0.29
+Nodes (6): A new object, Do and don't, Light on a laptop GPU, Objects (`assets/objects/print-*`), Posters, Put one on a page
 
 ### Community 380 - "Copy"
 Cohesion: 0.22
@@ -2395,33 +2459,29 @@ Nodes (8): Banned, Contacts the brief does not give, Copy, Five rules, Headlines
 Cohesion: 0.22
 Nodes (8): 1. The fact sheet, from the brief, 2. The voice card, 3. Shape from the reader's questions, 4. Draft, 5. The device budget, per page, 6. Check, Copy voice, Why model copy reads as model copy
 
-### Community 382 - "Effects usage"
-Cohesion: 0.20
-Nodes (9): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Motion and cost, Never, Tech budget, The gate (house rule 8), What each kind gets (+1 more)
-
 ### Community 383 - "Features"
 Cohesion: 0.22
 Nodes (9): app-frame, bento, chapter, Features, features-2x2, product-statement, split-text-left, steps (+1 more)
 
-### Community 384 - "EJ5KOXYD.js"
-Cohesion: 0.26
-Nodes (14): A(), b(), d(), E(), indent(), k(), L(), N() (+6 more)
-
-### Community 385 - "ShariahComplianceDto"
+### Community 384 - "FundListFilter"
 Cohesion: 0.12
-Nodes (16): FullStockShariahDto, Compliance, Metrics, Opinions, ShariahComplianceDto, Id, LastCheckedAt, Note (+8 more)
+Nodes (16): FundListFilter, AssetManagerId, CategoryId, IsFeatured, IsIslamic, MaxInvestment, MaxManagementFee, MinInvestment (+8 more)
+
+### Community 385 - "manySepFirstInternal"
+Cohesion: 0.18
+Nodes (11): MANY_SEP(), MANY_SEP1(), MANY_SEP2(), MANY_SEP3(), MANY_SEP4(), MANY_SEP5(), MANY_SEP6(), MANY_SEP7() (+3 more)
 
 ### Community 386 - "Ruby Extension"
 Cohesion: 0.09
 Nodes (22): Build Commands, Common Errors, Dependency Installation (Last Resort), First-Test Sanity Loop, Harness Discovery Check, Lint Command, Minitest, Mocking Rules (Minitest) (+14 more)
 
-### Community 387 - "cloneNode"
-Cohesion: 0.17
-Nodes (15): cloneGeneratedIdentifier(), cloneGeneratedPrivateIdentifier(), cloneIdentifier(), cloneNode(), clonePrivateIdentifier(), cloneRedirectedSourceFile(), cloneSourceFile(), cloneSourceFileWorker() (+7 more)
+### Community 387 - "Python source analyzer"
+Cohesion: 0.29
+Nodes (7): Data flow, Explicit limits, Model and history, Python source analyzer, Runtime and version selection, Source maintenance and license, Supplying dependency declarations
 
-### Community 388 - "module.mjs"
-Cohesion: 0.25
-Nodes (14): addBoundaryDir(), buildModuleGraph(), collectBoundaryDirs(), compareText(), JAVA_BUILD_MARKER_SET, javaModules(), moduleId(), moduleKey() (+6 more)
+### Community 388 - "Class and Interface Renderer"
+Cohesion: 0.29
+Nodes (6): Class and Interface Renderer, Input, Layout, Reader and export, Relationships, Tested size
 
 ### Community 389 - "Clean Code Practices"
 Cohesion: 0.09
@@ -2431,13 +2491,13 @@ Nodes (21): 1. Consistency & Uniqueness (HIGHEST PRIORITY), 2. Understandability
 Cohesion: 0.25
 Nodes (7): 1. Pin the fixed point, 2. Identify the spec source, 3. Identify the standards sources, 4. Spawn both sub-agents in parallel, 5. Aggregate, Process, Why two axes
 
-### Community 391 - "deal.mjs"
-Cohesion: 0.15
-Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 more)
+### Community 391 - "createDynamicPriorityPollingWatchFile"
+Cohesion: 0.42
+Nodes (10): createDynamicPriorityPollingWatchFile(), addChangedFileToLowPollingIntervalQueue(), addToPollingIntervalQueue(), pollingIntervalQueue(), pollLowPollingIntervalQueue(), pollPollingIntervalQueue(), pollQueue(), onWatchFileStat() (+2 more)
 
 ### Community 392 - "YAYTP6L5.js"
 Cohesion: 0.14
-Nodes (33): u(), Ge(), E(), h(), L(), Z(), ae(), be() (+25 more)
+Nodes (32): u(), Ge(), E(), h(), L(), Z(), ae(), be() (+24 more)
 
 ### Community 393 - "Test Anti-Pattern Detection"
 Cohesion: 0.09
@@ -2467,21 +2527,25 @@ Nodes (8): booking-form, calendar-frame, client-slots, integrations-grid, menu-i
 Cohesion: 0.25
 Nodes (8): line-up, peek-list, people-row, photo-band, photo-pair, Photographs, rooms, services and people, rooms-list, services-list
 
+### Community 400 - "propagateChildFlags"
+Cohesion: 0.08
+Nodes (80): aggregateChildrenFlags(), asInitializer(), asName(), asNodeArray(), cloneSourceFileWithChanges(), createArrowFunction(), createAssignmentTargetWrapper(), createBaseCallExpression() (+72 more)
+
 ### Community 401 - "Gemini CLI Tool Mapping"
 Cohesion: 0.25
 Nodes (7): Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file, Parallel dispatch, Personal skills directory, Prompt filling, Subagent support
 
-### Community 402 - "withLoop"
-Cohesion: 0.20
-Nodes (10): init(), init(), DATA, init(), PREV, isStill(), withLoop(), init() (+2 more)
+### Community 402 - "mountProduct"
+Cohesion: 0.33
+Nodes (15): el(), mountProduct(), clearInner(), done(), layout(), measureStill(), mountLive(), palette() (+7 more)
 
 ### Community 403 - "resolveSourceCalls"
 Cohesion: 0.16
 Nodes (35): create(), fail(), fromString(), getItemAt(), length(), literalString(), reachingBindings(), resolveSourceCalls() (+27 more)
 
-### Community 404 - "createLanguageService"
-Cohesion: 0.02
-Nodes (229): addNodeOutliningSpans(), addOutliningForLeadingCommentsForPos(), combineAndAddMultipleSingleLineComments(), addRegionOutliningSpans(), allEditsBeforePos(), checkChangeRange(), cleanText(), collapseTextChangeRangesAcrossMultipleVersions() (+221 more)
+### Community 404 - "createRuntimeTypeSerializer"
+Cohesion: 0.22
+Nodes (17): createRuntimeTypeSerializer(), createCheckedValue(), getAccessorTypeNode(), getGlobalConstructor(), getGlobalConstructorWithFallback(), serializeEntityNameAsExpression(), serializeEntityNameAsExpressionFallback(), serializeLiteralOfLiteralTypeNode() (+9 more)
 
 ### Community 405 - "Impeccable Manual Edit Applier"
 Cohesion: 0.29
@@ -2491,45 +2555,45 @@ Nodes (6): Checks, Entry Atomicity, Impeccable Manual Edit Applier, Input Contra
 Cohesion: 0.10
 Nodes (21): Agent Reference, Broader validation fails, Code Testing, Completion contract, Environment-dependent tests fail, How It Works, Non-negotiable execution contract, Pipeline Overview (+13 more)
 
-### Community 407 - "decodeMappings"
-Cohesion: 0.31
-Nodes (6): base64FormatDecode(), decodeMappings(), base64VLQFormatDecode(), setError(), setErrorAndStopIterating(), stopIterating()
+### Community 407 - "Meezan Backend Architecture Standard (Clean Architecture + Pure CQRS / MediatR)"
+Cohesion: 0.15
+Nodes (13): 1. Clean Architecture Layer Boundaries, 2. Directory & Namespace Blueprint, 3. Non-Negotiable Engineering Rules, 4. Copy-Pasteable Reference Examples, 5. Pre-Merge Verification Checklist, A. Shared Models, B. List / Paginated Query (Live Reference: `Assistant / RecommendFunds`), C. Single-Item Query (Template) (+5 more)
 
 ### Community 408 - "AddToIndexRequest"
 Cohesion: 0.12
 Nodes (6): AddToIndexRequest, AssignSectorRequest, CreateStockRequest, GrowthPegImportRow, UpdateStockMetadataRequest, Meezan.WebApi.Contracts.AdminStocksManagement
 
-### Community 409 - "FundSimilarDto"
-Cohesion: 0.13
-Nodes (14): FundSimilarDto, ClassificationPathAr, Code, DisplayName, EffectiveClassification, FullNameAr, Id, LocalLogoPath (+6 more)
+### Community 409 - "halftone-screen/effect.js"
+Cohesion: 0.38
+Nodes (10): clamp(), f1(), fallback(), inks(), layout(), lin(), mount(), params (+2 more)
 
-### Community 410 - "IDomainEvent"
+### Community 410 - "FundPriceDto"
 Cohesion: 0.18
-Nodes (7): AggregateRoot, DomainEvents, IDomainEvent, EventId, OccurredOnUtc, IHasDomainEvents, DomainEvents
+Nodes (10): FundPriceDto, CurrentPrice, DailyChange, Id, PricesUpdatedAt, Return1M, Return1Y, Return3M (+2 more)
 
-### Community 411 - "page-bundle.mjs"
-Cohesion: 0.21
-Nodes (11): EXPLAINER_EXPORT_OMIT, EXPLAINER_EXPORT_OMIT_SELECTOR, EXPLAINER_PACKAGED_READER_JS, EXPLAINER_READER_WORDS, packDependencies(), packPageBundle(), rawReaderJs, replaceKey() (+3 more)
+### Community 411 - "acquireOrUpdateDocument"
+Cohesion: 0.16
+Nodes (24): createDocumentRegistry(), createDocumentRegistryInternal(), acquireDocument(), acquireDocumentWithKey(), acquireOrUpdateDocument(), setBucketEntry(), getCompilationSettings(), getDocumentRegistryEntry() (+16 more)
 
 ### Community 412 - "Requesting Code Review"
 Cohesion: 0.13
 Nodes (13): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor, Recommendations, Strengths, Common Rationalizations (+5 more)
 
-### Community 413 - "pick.mjs"
-Cohesion: 0.19
-Nodes (11): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+3 more)
+### Community 413 - "subruleInternal"
+Cohesion: 0.15
+Nodes (14): addNoneTerminalToCst(), cstPostNonTerminal(), subrule(), SUBRULE1(), SUBRULE2(), SUBRULE3(), SUBRULE4(), SUBRULE5() (+6 more)
 
 ### Community 414 - "_emitChars"
 Cohesion: 0.12
 Nodes (32): _advanceBy(), Be(), _consume(), _consumeSequenceIfMatch(), _createEndTagToken(), _emitChars(), _ensureHibernation(), handleSpecialEndTag() (+24 more)
 
-### Community 415 - "diagrams.mjs"
-Cohesion: 0.05
-Nodes (80): attrs(), authoredDiagnostic(), automaticLayouts, changesPreview(), compileExplainerDiagram(), decode(), diagramInputContext(), duplicateCheck() (+72 more)
+### Community 415 - "createErdLayout"
+Cohesion: 0.09
+Nodes (44): createErdLayout(), attributeNameFont(), attributeNameX(), attributeTypeText(), autoViewBox(), cardinalityGlyphParts(), cardinalityMarkerId(), cardinalityMarkerMarkup() (+36 more)
 
-### Community 416 - "ScrapeRunStatus"
-Cohesion: 0.29
-Nodes (6): ScrapeRunStatus, Committing, Completed, Failed, NotRunning, Running
+### Community 416 - "layout/check.mjs"
+Cohesion: 0.09
+Nodes (19): args, child, chrome, defaultProfile(), guard, here, { heroes }, kill() (+11 more)
 
 ### Community 417 - "Copy tells"
 Cohesion: 0.29
@@ -2543,17 +2607,13 @@ Nodes (6): Commands, How they sit, Icons, The violet rule (a judgement, stated),
 Cohesion: 0.29
 Nodes (6): Hermes Agent Tool Mapping, Instructions file, Invoking a skill, Subagent dispatch, Task tracking, Tools
 
-### Community 420 - "addChildrenRecursively"
-Cohesion: 0.24
-Nodes (14): addChildrenRecursively(), addLeafNode(), addNodeWithRecursiveChild(), addNodeWithRecursiveInitializer(), addTrackedEs5Class(), endNestedNodes(), endNode(), getInteriorModule() (+6 more)
+### Community 420 - "FakeSndukFundClient"
+Cohesion: 0.04
+Nodes (36): ISndukFundClient, SndukCompetingResponse, Funds, Result, SndukFundListResponse, Funds, Result, ChangedFund (+28 more)
 
 ### Community 421 - "ts/index.mjs"
-Cohesion: 0.07
-Nodes (58): toPosix(), CALL_MODEL, callTools(), callsite(), point(), functionTools(), anonymousName(), bindingName() (+50 more)
-
-### Community 422 - "xc"
-Cohesion: 0.05
-Nodes (3): Ko, nc, xc
+Cohesion: 0.06
+Nodes (65): decodeTypeScriptText(), toPosix(), CALL_MODEL, callTools(), callsite(), point(), functionTools(), anonymousName() (+57 more)
 
 ### Community 423 - "Object-Oriented Design"
 Cohesion: 0.10
@@ -2567,13 +2627,13 @@ Nodes (20): 1. ALWAYS Start with Tests (TDD), 2. Apply SOLID Principles Rigorous
 Cohesion: 0.20
 Nodes (10): Completion gate, Init flow, Step 1: Load current state, Step 2: Explore the project, Step 3: Interview for product truth, Step 4: Write PRODUCT.md, Step 5: Record workflow defaults, Step 6: Wrap up or resume (+2 more)
 
-### Community 426 - "charCodeUnchecked"
-Cohesion: 0.25
-Nodes (14): charCodeUnchecked(), checkBigIntSuffix(), reScanGreaterToken(), reScanJsxAttributeValue(), scanBinaryOrOctalDigits(), scanDigits(), scanEscapeSequence(), scanJsxAttributeValue() (+6 more)
+### Community 426 - "CancellationToken"
+Cohesion: 0.01
+Nodes (133): 4. The Data Flows — As Implemented, 8. `ShariahSourceOpinions` (`ShariahSourceOpinionConfiguration.cs`), Flow 1: Index Excel Upload, Flow 2: Shariah Seed and Refresh, Solution Projects and Namespaces, IFundCacheService, IFundPriceCacheInvalidator, IIndexStaticCache (+125 more)
 
-### Community 427 - "shader"
+### Community 427 - "diagrams.mjs"
 Cohesion: 0.05
-Nodes (78): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+70 more)
+Nodes (77): attrs(), authoredDiagnostic(), automaticLayouts, changesPreview(), compileExplainerDiagram(), decode(), diagramInputContext(), duplicateCheck() (+69 more)
 
 ### Community 428 - "C# Refactoring (behavior-preserving)"
 Cohesion: 0.11
@@ -2583,9 +2643,9 @@ Nodes (16): C# refactoring operation catalog (detail), Contents, "Modernize" is 
 Cohesion: 0.11
 Nodes (19): 1. Vertical Boundaries (Features/Slices), 2. Horizontal Boundaries (Layers), 3. The Dependency Rule, 4. Contracts, 5. Cross-Cutting Concerns, 6. Conway's Law, Architectural Principles, Architecture Decision Records (ADRs) (+11 more)
 
-### Community 430 - "Dictionary"
-Cohesion: 0.02
-Nodes (34): MubasherStaleDetector, GetJobSettingsQuery, GetJobSettingsQueryHandler, ShariahSeedItemDto, Note, Pct, Status, FundCacheService (+26 more)
+### Community 430 - "getEncodedSyntacticClassifications"
+Cohesion: 0.26
+Nodes (19): couldStartTrivia(), getEncodedSyntacticClassifications2(), getEncodedSyntacticClassifications(), classifyComment(), classifyDisabledCodeToken(), classifyDisabledMergeCode(), classifyJSDocComment(), processJSDocParameterTag() (+11 more)
 
 ### Community 431 - "The Seven Most Common Code Smells"
 Cohesion: 0.11
@@ -2595,10 +2655,6 @@ Nodes (18): 1. Bloaters, 1. Long Method, 2. Large Class, 2. Object-Orientation A
 Cohesion: 0.11
 Nodes (19): DataRow for inline values, DynamicData with ValueTuples (preferred for complex data), Execution order, Inputs, MSTest API availability, Repository overlay, Response Guidelines, Step 1: Determine project setup (+11 more)
 
-### Community 433 - "XTDUIGUI.js"
-Cohesion: 0.31
-Nodes (8): I(), k(), M(), O(), P(), R(), v(), width()
-
 ### Community 434 - "Test-Driven Development"
 Cohesion: 0.11
 Nodes (14): Arrange-Act-Assert, Classic vs Mockist TDD, Common Mistakes, GREEN Phase, RED Phase, REFACTOR Phase, Test-Driven Development, Test Naming Principles (+6 more)
@@ -2607,9 +2663,9 @@ Nodes (14): Arrange-Act-Assert, Classic vs Mockist TDD, Common Mistakes, GREEN P
 Cohesion: 0.11
 Nodes (18): Find Untested Sources, How it works, How it works, Limitations (be honest with the agent), Output schema, Output schema, Outputs the agent should consume, Polyglot engine (tree-sitter) (+10 more)
 
-### Community 436 - "build-egx-history.mjs"
-Cohesion: 0.24
-Nodes (10): cleanBidi(), __dirname, EGX_CATALOG, fetchYahooSeries(), INDEX_CSV_PATH, main(), OUTPUT_PATH, parseEgx100Csv() (+2 more)
+### Community 436 - "getFormattingScanner"
+Cohesion: 0.17
+Nodes (18): createTextRangeWithKind(), formatNodeGivenIndentation(), getFormattingScanner(), advance(), fixTokenKind(), getNextToken(), isOnEOF(), isOnToken() (+10 more)
 
 ### Community 437 - "PowerShell Extension"
 Cohesion: 0.11
@@ -2623,9 +2679,9 @@ Nodes (5): claimed, json(), mountAll(), placeOf(), prints
 Cohesion: 0.33
 Nodes (5): Behaviour, Light on a laptop GPU, Put one on a page, Scene objects (`assets/objects/<id>`, runtime in `_scenes`), Where they go: software pages only
 
-### Community 440 - "Decision flow"
-Cohesion: 0.05
-Nodes (37): Capability and syntax by language, Tag-selection filters, Tagging Language Matrix, 1. Set scope, 2. Establish one baseline, 3. Inventory public outcomes, 4. Admit only observable candidates, 5. Rank and classify (+29 more)
+### Community 440 - "test-evidence/SKILL.md"
+Cohesion: 0.13
+Nodes (12): Capability and syntax by language, Tag-selection filters, Tagging Language Matrix, Inputs and boundaries, Test-value evidence, Validation, Workflow, Intent → reference (+4 more)
 
 ### Community 441 - "Grade Tests"
 Cohesion: 0.11
@@ -2635,17 +2691,25 @@ Nodes (18): 1. Summary, 2. Per-test table, Combining sub-grades, Common Pitfalls
 Cohesion: 0.33
 Nodes (6): Gaming, Page plans, Place, Product, Service, Software
 
-### Community 443 - "Meezan.Domain.Primitives"
-Cohesion: 0.18
-Nodes (4): Meezan.Infrastructure.Persistence.Repositories.Common, Meezan.Domain.ValueObjects, Meezan.Domain.Primitives, Meezan.Application.Common.Events
+### Community 443 - "FaisalOsoulSourceBlock"
+Cohesion: 0.20
+Nodes (8): FaisalOsoulOpinionsFile, FaisalBank, Ostoul, FaisalOsoulSourceBlock, Compliant, HasShariahBoard, NonCompliant, ReportDate
 
-### Community 444 - "accentPalette"
-Cohesion: 0.21
-Nodes (12): DATA, FULL, init(), MONTHS, TICKS, init(), PARAMS, accentPalette() (+4 more)
+### Community 444 - "Code Analysis Architecture"
+Cohesion: 0.22
+Nodes (9): Analysis pipeline, Code Analysis Architecture, Current findings and presentation, Entry point and lifecycle, Files and responsibilities, JS/TS call facts, Outputs, Python call facts (+1 more)
 
-### Community 446 - "PublicSearchResultDto"
-Cohesion: 0.18
-Nodes (5): PublicSearchFundItemDto, PublicSearchIndexItemDto, PublicSearchResultDto, PublicSearchStockItemDto, Meezan.Application.Common.Interfaces.Queries.Search
+### Community 445 - "pick.mjs"
+Cohesion: 0.19
+Nodes (11): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+3 more)
+
+### Community 446 - "ScrapeRunLogDoc"
+Cohesion: 0.22
+Nodes (9): ScrapeRunLogDoc, ErrorSummary, FailedStocks, FinishedAt, Id, StartedAt, SucceededStocks, TotalStocks (+1 more)
+
+### Community 447 - "IReadOnlyList"
+Cohesion: 0.02
+Nodes (55): ISqlConnectionFactory, ILearningReadQuery, LearningLessonDto, ActionLabelAr, ActionRoute, ContentMarkdown, Id, IsPublished (+47 more)
 
 ### Community 448 - "codex-tools.md"
 Cohesion: 0.33
@@ -2659,29 +2723,33 @@ Nodes (5): Instructions file, Muse Tool Mapping, Skill invocation, Subagent disp
 Cohesion: 0.33
 Nodes (5): Platform Adaptation, Red Flags, Skill Priority, The Rule, User Instructions
 
-### Community 451 - "StartaItem"
-Cohesion: 0.29
-Nodes (7): StartaItem, nameAr, nameEn, rawChange, rawPrice, rawSector, symbol
+### Community 451 - "transformJSDocType"
+Cohesion: 0.25
+Nodes (9): transformJSDocFunctionType(), transformJSDocIndexSignature(), transformJSDocNullableType(), transformJSDocOptionalType(), transformJSDocParameter(), transformJSDocType(), transformJSDocTypeLiteral(), transformJSDocTypeReference() (+1 more)
 
 ### Community 452 - "TypeScript / JavaScript Test Frameworks Reference (Jest, Vitest, Mocha, Jasmine, node:test)"
 Cohesion: 0.12
 Nodes (15): Rule #1: Investigate the Repo First, Step 2: Gather the test code, Mystery Guest — Common Rust Patterns, Assertion APIs, Capability tags, Exception Handling — Idiomatic Alternatives, Integration Test Markers, Language-specific calibration notes (+7 more)
 
 ### Community 453 - "markets/page.tsx"
-Cohesion: 0.06
-Nodes (64): ConstituentRow, formatMarketCap(), IndexDetailPage(), StockChangeLite, MarketsPage(), AnimatedBarChartIcon(), AnimatedLayersIcon(), AnimatedTrendingUpIcon() (+56 more)
+Cohesion: 0.05
+Nodes (76): MarketsPage(), MarketsActiveFilterChipsProps, MarketsFundsTable(), MarketsInfiniteStatus(), MarketsInfiniteStatusProps, MarketsStocksTable(), FundsTableSkeletonRows(), IndicesTableSkeletonRows() (+68 more)
 
-### Community 455 - "getNameOfDeclaration"
-Cohesion: 0.07
-Nodes (85): canHaveLocals(), createBinder(), addDeclarationToSymbol(), addLateBoundAssignmentDeclarationToSymbol(), addToContainerChain(), bindAnonymousDeclaration(), bindAnonymousTypeWorker(), bindBlockScopedDeclaration() (+77 more)
+### Community 454 - "fx-dither-object/component.js"
+Cohesion: 0.33
+Nodes (8): DRAW, drawing(), init(), objectEffect(), OBJECTS, SCHEMA, tones(), fx
+
+### Community 455 - "createBinder"
+Cohesion: 0.08
+Nodes (63): canHaveLocals(), addDeclarationToSymbol(), addLateBoundAssignmentDeclarationToSymbol(), addToContainerChain(), bindAnonymousDeclaration(), bindAnonymousTypeWorker(), bindBlockScopedDeclaration(), bindCallExpression() (+55 more)
 
 ### Community 456 - "Unit Test Generation Prompt"
 Cohesion: 0.12
 Nodes (17): Analysis Before Generation, Build and Verification, C# (MSTest), Coverage Types, Discover and Follow Conventions, Key Testing Goals, Language-Specific Examples, Output Requirements (+9 more)
 
-### Community 457 - "pythonVersion.ts"
-Cohesion: 0.08
-Nodes (28): create(), fromString(), isEqualTo(), isGreaterOrEqualTo(), isGreaterThan(), isLessOrEqualTo(), isLessThan(), latestStablePythonVersion (+20 more)
+### Community 457 - "parseExplainer"
+Cohesion: 0.21
+Nodes (21): csv(), parseExplainer(), addBlock(), assessment(), attributes(), boolean(), cells(), directive() (+13 more)
 
 ### Community 458 - "Generate Report"
 Cohesion: 0.12
@@ -2703,25 +2771,33 @@ Nodes (5): footer-columns, footer-dark, footer-statement, footer-visit, Footers
 Cohesion: 0.40
 Nodes (5): nav-cards, nav-centre, nav-mega, nav-split, Navigation
 
-### Community 464 - "isAssignmentOperator"
-Cohesion: 0.26
-Nodes (13): checkCircularity(), containsNarrowableReference(), hasNarrowableArgument(), isNarrowableOperand(), isNarrowableReference(), isNarrowingBinaryExpression(), isNarrowingExpression(), isNarrowingTypeofOperands() (+5 more)
+### Community 464 - "IndexStaticEntry"
+Cohesion: 0.11
+Nodes (16): IndexStaticEntry, Code, Complete, IndexId, LastUpdated, NameAr, NameEn, Rows (+8 more)
 
 ### Community 465 - "Python Extension"
 Cohesion: 0.12
 Nodes (15): Build Commands, Common Errors, Dependency Installation (Last Resort), Environment Detection, Finalization: Validate and Report Blockers, Frameworks Beyond Plain Pytest, Heavy or Native Dependencies, Lint Command (+7 more)
 
-### Community 467 - "MoneyAmount"
-Cohesion: 0.29
-Nodes (3): MoneyAmount, Amount, Currency
+### Community 466 - "FreshRow"
+Cohesion: 0.15
+Nodes (12): FreshRow, ChangePct, ClosingPrice, CoreOk, Currency, FairValue, FairValueDiffPct, HasShariahBoard (+4 more)
 
-### Community 468 - "ShariahThresholds"
-Cohesion: 0.29
-Nodes (4): ShariahThresholds, MaxInterestBearingDebtPct, MaxInterestBearingDepositsPct, MaxNonCompliantRevenuePct
+### Community 467 - "FundAnalysisDto"
+Cohesion: 0.08
+Nodes (24): FundAnalysisDto, Alpha, Cagr, CalculatedAt, Consistency, CostExplanationAr, CostExplanationEn, CostScore (+16 more)
 
-### Community 469 - "EndpointSnapshot"
-Cohesion: 0.47
-Nodes (3): EndpointSnapshot, BodyShape, StatusCode
+### Community 468 - "FundType"
+Cohesion: 0.09
+Nodes (22): IFundTypeFields, ClassificationPathAr, ClassificationSlug, ClassificationSource, EffectiveClassification, Type, TypeId, TypeIsOverridden (+14 more)
+
+### Community 469 - "shader"
+Cohesion: 0.05
+Nodes (68): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+60 more)
+
+### Community 470 - "setParentRecursive"
+Cohesion: 0.39
+Nodes (7): bindJSDoc(), forEachChildRecursively(), gatherPossibleChildren(), setParentRecursive(), bindJSDoc(), bindParentToChild(), bindParentToChildIgnoringJSDoc()
 
 ### Community 471 - "interface"
 Cohesion: 0.50
@@ -2731,21 +2807,25 @@ Nodes (3): interface, display_name, short_description
 Cohesion: 0.50
 Nodes (3): interface, display_name, short_description
 
-### Community 474 - "overview.mjs"
+### Community 473 - "build-index.mjs"
 Cohesion: 0.13
-Nodes (26): code, compareText(), confidence, dimension, enabled(), forbids(), layerCounts(), layerResolver() (+18 more)
+Nodes (14): fragments, index, LAST, names, ORDER, prev, UI, computeClassicPivot() (+6 more)
 
-### Community 475 - "FreshRow"
-Cohesion: 0.17
-Nodes (12): FreshRow, ChangePct, ClosingPrice, CoreOk, Currency, FairValue, FairValueDiffPct, HasShariahBoard (+4 more)
+### Community 475 - "RedisOptions"
+Cohesion: 0.25
+Nodes (7): RedisOptions, Host, KeyPrefix, Password, Port, Ssl, User
 
-### Community 476 - "updateOuterExpression"
-Cohesion: 0.11
-Nodes (18): createAsExpression(), createExpressionWithTypeArguments(), createNonNullChain(), createNonNullExpression(), createParenthesizedExpression(), createPartiallyEmittedExpression(), createSatisfiesExpression(), createTypeAssertion() (+10 more)
+### Community 476 - "Meezan.Domain.Services"
+Cohesion: 0.03
+Nodes (42): ClassificationReviewDto, Conflicting, ConflictingCount, MissingChild, MissingChildCount, UnclassifiedCount, UnclassifiedEquity, EffectiveFundTypeResult (+34 more)
 
 ### Community 477 - "TypeScript Extension"
 Cohesion: 0.12
 Nodes (15): Build Commands, Common Errors, Dependency Installation (Last Resort), ESM vs CommonJS, Framework-Specific Notes, Lint Command, Mocking Rules, Package Manager Detection (+7 more)
+
+### Community 478 - "drift.js"
+Cohesion: 0.25
+Nodes (18): anchor(), box(), button(), clearHighlight(), download(), element(), highlight(), literal() (+10 more)
 
 ### Community 479 - "k6-stress.js"
 Cohesion: 0.40
@@ -2764,8 +2844,8 @@ Cohesion: 0.50
 Nodes (4): close-photo, close-type, close-word, Closes
 
 ### Community 483 - "معمارية البيانات والـ Schemas ذات الـ 4 طبقات — مشروع ميزان (Meezan)"
-Cohesion: 0.17
-Nodes (11): 1. النظرة العامة ومخطط التدفق (4-Layer Architecture), 2. Layer 1 — ASP.NET OutputCache (Edge In-Memory Pre-compressed), 3. Layer 2 — Redis Cloud (Distributed Cache & Locks), 4.1 `fund_nav_history` (Time-Series Collection — `115,479` نقطة), 4.2 `stock_snapshots` (Document Collection — `220` سهم), 4.3 `fund_graph_nodes` (Graph Collection via `$graphLookup` — `206` عقدة), 4.4 `sync_audit_logs` (TTL Collection — حذف تلقائي بعد 30 يوم), 4. Layer 3 — MongoDB Atlas (`meezan_nosql` — Primary NoSQL) (+3 more)
+Cohesion: 0.13
+Nodes (14): 1. النظرة العامة ومخطط التدفق (4-Layer Architecture), 2. Layer 1 — ASP.NET OutputCache (Edge In-Memory Pre-compressed), 3. Layer 2 — Redis Cloud (Distributed Cache & Locks), 4.1 `fund_nav_history` (Time-Series Collection — `115,479` نقطة), 4.2 `stock_snapshots` (Document Collection — `220` سهم), 4.3 `fund_graph_nodes` (Graph Collection via `$graphLookup` — `206` عقدة), 4.4 `sync_audit_logs` (TTL Collection — حذف تلقائي بعد 30 يوم), 4. Layer 3 — MongoDB Atlas (`meezan_nosql` — Primary NoSQL) (+6 more)
 
 ### Community 484 - "Additional Smells (Extended Analysis)"
 Cohesion: 0.09
@@ -2775,9 +2855,9 @@ Nodes (21): 2. Choose where the tests go, in this order, Additional Smells (Exte
 Cohesion: 0.50
 Nodes (3): Pi Tool Mapping, Subagents, Task lists
 
-### Community 486 - "handleDirectImports"
-Cohesion: 0.45
-Nodes (11): getContainingModuleSymbol(), getImportersForExport(), addIndirectUser(), getDirectImports(), getIndirectUsers(), handleDirectImports(), handleImportCall(), handleNamespaceImport() (+3 more)
+### Community 486 - "asArray"
+Cohesion: 0.04
+Nodes (139): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+131 more)
 
 ### Community 487 - "interface"
 Cohesion: 0.50
@@ -2787,13 +2867,13 @@ Nodes (3): interface, display_name, short_description
 Cohesion: 0.27
 Nodes (3): `dotnet test` Command Mode, Selection, Output Format
 
-### Community 489 - "Workflow"
-Cohesion: 0.07
-Nodes (21): ASP.NET Core Web API, Common Pitfalls, Inputs / prerequisites, More Info, Step 1: Determine the API style, Step 2: Define request and response types, Step 4: Wire up OpenAPI, Step 5: Set up error handling (+13 more)
+### Community 489 - "ApplicationExceptionBase"
+Cohesion: 0.16
+Nodes (7): Step 5: Set up error handling, ApplicationExceptionBase, Payload, BadRequestException, ConflictException, NotFoundException, Meezan.Application.Common.Exceptions
 
-### Community 490 - "log"
-Cohesion: 0.31
-Nodes (11): getWatchFactory(), createDirectoryWatcherWithLogging(), createExcludeHandlingAddWatch(), createExcludeWatcherWithLogging(), createFileWatcherWithLogging(), createTriggerLoggingAddWatch(), getWatchInfo(), isIgnoredByWatchOptions() (+3 more)
+### Community 490 - "isAssignmentOperator"
+Cohesion: 0.12
+Nodes (26): accessKind(), bindAccessExpressionFlow(), bindAssignmentTargetFlow(), bindCallExpressionFlow(), bindDeleteExpressionFlow(), bindDestructuringTargetFlow(), bindEachChild(), bindInitializedVariableFlow() (+18 more)
 
 ### Community 491 - "MTP Hot Reload for Iterative Test Fixing"
 Cohesion: 0.14
@@ -2825,7 +2905,7 @@ Nodes (29): assertMethodIdxIsValid(), assignCategoriesMapProp(), assignCategorie
 
 ### Community 499 - "story.js"
 Cohesion: 0.16
-Nodes (24): total(), buildAnnotations(), camera(), directionalFigure(), edgePaint(), enter(), figureNode(), layoutBranches() (+16 more)
+Nodes (23): total(), buildAnnotations(), directionalFigure(), edgePaint(), enter(), figureNode(), layoutBranches(), legendMark() (+15 more)
 
 ### Community 503 - "Go Extension"
 Cohesion: 0.14
@@ -2842,6 +2922,10 @@ Nodes (5): Assessment, Examples, Inputs and execution boundary, Per-Test Read-On
 ### Community 507 - "Memory & String Patterns"
 Cohesion: 0.15
 Nodes (12): Avoid Chained String-Returning Operations, Cache char.ToString() for Known Character Sets, Detection, Memory & String Patterns, Patterns Requiring Manual Review, Use params ReadOnlySpan\<T\> to Eliminate Array Allocations, Use ReadOnlySpan\<byte\> for Constant Byte Data, Use ReadOnlySpan\<char\> Pattern Matching with switch (+4 more)
+
+### Community 508 - "ShariahStatusResolver.EffectiveStatus"
+Cohesion: 0.02
+Nodes (35): IMarketDataReadService, MubasherMarketMap, SectorStockWeightInput, SectorStockWeightResult, SectorWeightCalculator, SectorWeightsCalculationResult, ShariahCriteriaSerializer, ShariahOpinionAggregator (+27 more)
 
 ### Community 509 - "C# Expert"
 Cohesion: 0.15
@@ -2867,9 +2951,9 @@ Nodes (13): Adding columns, Default columns, Diagnosers, DisassemblyDiagnoser, E
 Cohesion: 0.07
 Nodes (68): addNodeMarker(), addState(), annotateArchitectureSideSvg(), architectureDeltaChangeRows(), ArchitectureDeltaError, BOUNDARY_FIELDS, boundaryChangeMap(), boundaryElements() (+60 more)
 
-### Community 515 - "CachedFundPriceSnapshot"
-Cohesion: 0.18
-Nodes (10): CachedFundPriceSnapshot, CurrentPrice, DailyChange, FundId, PricesUpdatedAt, Return1M, Return1Y, Return3M (+2 more)
+### Community 515 - "StockDoc"
+Cohesion: 0.25
+Nodes (8): StockDoc, EarningsGrowthPct, PegRatio, PeRatio, Price, RevenueGrowthPct, Ticker, UpdatedAtUtc
 
 ### Community 516 - "TypeHint"
 Cohesion: 0.14
@@ -2915,45 +2999,41 @@ Nodes (12): Assertion APIs, Capability tags, Exception Handling — Idiomatic Al
 Cohesion: 0.18
 Nodes (11): ParsedConstituentDto, EffectiveDate, NameAr, NameEn, ReutersCode, RowNumber, SectorAr, SectorEn (+3 more)
 
-### Community 542 - "internal-leak.mjs"
-Cohesion: 0.27
-Nodes (9): code, compareText(), confidence, dimension, enabled(), parentOf(), run(), severity (+1 more)
+### Community 542 - "ref_node_fs"
+Cohesion: 0.07
+Nodes (51): createRangeDigest(), findRanges(), rangeDigest(), sha256(), splitLines(), AI tasks and evidence checks, code, compareText() (+43 more)
 
 ### Community 543 - "Collections & LINQ Patterns"
 Cohesion: 0.17
 Nodes (11): Add Overloads to Avoid params Array Allocation, Collections & LINQ Patterns, Detection, Hoist Static Data Out of Method Bodies, Patterns Requiring Manual Review, Use Collection Expressions [] for Zero-Allocation Span Creation, Use CollectionsMarshal.GetValueRefOrNullRef for Lookup-and-Update, Use Dictionary Alternate Lookup for Span-Based Keys (+3 more)
 
 ### Community 544 - "unwrap"
-Cohesion: 0.14
-Nodes (15): expect(), fail(), take(), text(), unwrap(), Candidate categories, Equivalence and noise filters, Exhaustive audit procedure (+7 more)
-
-### Community 545 - "createTextWriter"
-Cohesion: 0.31
-Nodes (8): createTextWriter(), rawWrite(), updateLineCountAndPosFor(), write(), writeComment(), writeLiteral(), writeText(), getIndentString()
+Cohesion: 0.17
+Nodes (11): unwrap(), Candidate categories, Equivalence and noise filters, Exhaustive audit procedure, Language-specific error candidates, Mutation Candidate Catalog, Candidate categories, Equivalence and noise filters (+3 more)
 
 ### Community 546 - "Workflow"
 Cohesion: 0.17
 Nodes (12): 1. Locate the tests, 3. Inventory the request before writing tests, 4. Write the tests, 5. Sweep your diff after the fix compiles, 6. Treat ad-hoc checks as drafts, not proof, 7. Treat existing tests as evidence, 8. Verify at the right breadth, Decide whether the change needs a durable test (+4 more)
 
-### Community 547 - "gradient-mesh/effect.js"
-Cohesion: 0.33
-Nodes (9): ADD, at(), DEAL, L(), mount(), params, sat(), tones() (+1 more)
+### Community 547 - "Language Reference"
+Cohesion: 0.25
+Nodes (8): C and C++, Evidence, Go, Java, JavaScript and TypeScript, Language Reference, Python, Rust
 
 ### Community 548 - "C++ Test Frameworks Reference (GoogleTest, Catch2, doctest, Boost.Test)"
 Cohesion: 0.17
 Nodes (11): Assertion APIs, C++ Test Frameworks Reference (GoogleTest, Catch2, doctest, Boost.Test), Capability tags, Exception Handling — Idiomatic Alternatives, Integration Test Markers, Language-specific calibration notes, Setup/Teardown, Skip/Ignore Annotations (+3 more)
 
-### Community 553 - "Rust Test Framework Reference (built-in `#[test]`, `cargo test`)"
-Cohesion: 0.17
-Nodes (11): Assertion APIs, Capability tags, Exception Handling — Idiomatic Alternatives, Integration Test Markers, Language-specific calibration notes, Rust Test Framework Reference (built-in `#[test]`, `cargo test`), Setup/Teardown, Skip/Ignore Annotations (+3 more)
-
-### Community 554 - "IZOKQ2GT.js"
+### Community 553 - "Step 3: Use version-compatible assertion APIs"
 Cohesion: 0.29
-Nodes (11): f(), j(), lt(), ot(), q(), R(), rt(), st() (+3 more)
+Nodes (7): Collection assertions, Comparison assertions, Equality, null, and reference checks, Exception testing, Step 3: Use version-compatible assertion APIs, String assertions, Type assertions
 
-### Community 555 - "manySepFirstInternal"
-Cohesion: 0.18
-Nodes (11): MANY_SEP(), MANY_SEP1(), MANY_SEP2(), MANY_SEP3(), MANY_SEP4(), MANY_SEP5(), MANY_SEP6(), MANY_SEP7() (+3 more)
+### Community 554 - "updateOuterExpression"
+Cohesion: 0.11
+Nodes (18): createAsExpression(), createExpressionWithTypeArguments(), createNonNullChain(), createNonNullExpression(), createParenthesizedExpression(), createPartiallyEmittedExpression(), createSatisfiesExpression(), createTypeAssertion() (+10 more)
+
+### Community 555 - "EJ5KOXYD.js"
+Cohesion: 0.28
+Nodes (13): A(), b(), d(), E(), k(), L(), N(), q() (+5 more)
 
 ### Community 556 - "BenchmarkDotNet Execution and Configuration"
 Cohesion: 0.18
@@ -2964,8 +3044,8 @@ Cohesion: 0.18
 Nodes (11): Apples-to-apples comparison, Comparing benchmark results, How it works, Mann-Whitney equivalence test, Marking a baseline, Strategy 1: Side-by-side methods (preferred), Strategy 2: Comparing runtimes, Strategy 3: Comparing NuGet package versions (+3 more)
 
 ### Community 558 - "archify/SKILL.md"
-Cohesion: 0.05
-Nodes (33): Architecture layout repair, Choose the repair scope, One coherent repair, Agent decision path, Brand marks, 1. Read the real change, 2. Slice by dependency (change stacks), 3. Merged superset with one hop of context (+25 more)
+Cohesion: 0.12
+Nodes (9): Architecture layout repair, Choose the repair scope, One coherent repair, Agent decision path, Brand marks, 1. Viewer attachment (`scan`, `draft`, `attach`), 2. Component choreography (`validate`, `svg`, `stage`, `video`), Story authoring (+1 more)
 
 ### Community 559 - "Benchmark Authoring Guidelines"
 Cohesion: 0.18
@@ -2975,45 +3055,49 @@ Nodes (11): Benchmark Authoring Guidelines, Benchmarks are comparative instrumen
 Cohesion: 0.12
 Nodes (17): Binding, External, Fields, Function, Inherent, LifetimeInherent, Module, Nominal (+9 more)
 
-### Community 561 - "ruled-grounds/effect.js"
-Cohesion: 0.38
-Nodes (10): clean(), fallback(), geometry(), inBand(), lightAt(), mount(), params, step() (+2 more)
+### Community 561 - "Rust Test Framework Reference (built-in `#[test]`, `cargo test`)"
+Cohesion: 0.17
+Nodes (11): Assertion APIs, Capability tags, Exception Handling — Idiomatic Alternatives, Integration Test Markers, Language-specific calibration notes, Rust Test Framework Reference (built-in `#[test]`, `cargo test`), Setup/Teardown, Skip/Ignore Annotations (+3 more)
 
 ### Community 563 - "Scaffold or Repair a .NET Test Project"
 Cohesion: 0.18
 Nodes (11): 1. Establish the repository contract, 2. Create only when the project is absent, 3. Repair only the missing edge when the project exists, 4. Add only the requested smoke behavior, 5. Verify the repaired path, Completion Checks, Output, Repository overlay (+3 more)
 
-### Community 564 - "Layout: one section per screen, equal edges, heroes, type"
-Cohesion: 0.20
-Nodes (9): 1. What the good sites do, 2. One section per screen, 3. The hero, 4. Equal edges and the grid, 5. Type, 6. The check, Layout: one section per screen, equal edges, heroes, type, The eleven heroes (+1 more)
+### Community 564 - "ShariahSourceOpinionDto"
+Cohesion: 0.08
+Nodes (19): IShariahMapLoader, MarketDataDto, ShariahSeedItemDto, Note, Pct, Status, ShariahSourceOpinionDto, ExtraData (+11 more)
 
 ### Community 565 - ""node_modules/@xmldom/xmldom/lib/sax.js""
 Cohesion: 0.13
 Nodes (21): "node_modules/@xmldom/xmldom/lib/sax.js"(), appendElement(), copyLocator(), ElementAttributes(), parse(), appendText(), entityReplacer(), fixedFromCharCode() (+13 more)
 
-### Community 566 - "FundCategoryDto"
-Cohesion: 0.20
-Nodes (9): FundCategoryDto, Color, DisplayOrder, Icon, Id, IsAutoDerived, NameAr, NameEn (+1 more)
+### Community 566 - "microsoft_aspnetcore_mvc"
+Cohesion: 0.02
+Nodes (34): GetIndicesQueryValidator, GetScrapeStatusQueryValidator, ScrapeStatusSnapshotMapper, GetSectorsQueryValidator, ImageContentTypeProvider, Meezan.Application.Features.Profile.Queries.GetUserProfile, Meezan.Application.Features.Profile.Commands.UpdateHolding, Meezan.Application.Features.Profile.Commands.SaveUserProfile (+26 more)
 
 ### Community 567 - "I/O, Serialization & General Patterns"
 Cohesion: 0.20
 Nodes (9): Avoid Explicit Static Constructors — Use Field Initializers, Detection, I/O, Serialization & General Patterns, Patterns Requiring Manual Review, Use Async FileStream Operations, Use HttpCompletionOption.ResponseHeadersRead for Streaming, Use Memory\<byte\> Overloads for Stream.ReadAsync/WriteAsync, Use Span-Based TryFormat for Number Formatting (+1 more)
 
-### Community 569 - "reScanSlashToken"
-Cohesion: 0.31
-Nodes (9): characterCodeToRegularExpressionFlag(), checkRegularExpressionFlagAvailability(), codePointChecked(), reScanSlashToken(), scanPatternModifiers(), generateIdentifierForArbitraryString(), isASCIILetter(), isIdentifierPart() (+1 more)
+### Community 568 - "AGENTS.md — Meezan Operating Manual"
+Cohesion: 0.29
+Nodes (7): 1. Architecture & Directory Map, 2. Critical Safety & Product Invariants, 3. Fast Verification Commands, 4. Git, Vercel Subtree & Backend Deploy Workflow, 5. Context Pointers (Read Before Acting), 6. Communication Style, AGENTS.md — Meezan Operating Manual
+
+### Community 569 - "PR review authoring"
+Cohesion: 0.29
+Nodes (6): 1. Read the real change, 2. Slice by dependency (change stacks), 3. Merged superset with one hop of context, 4. Choose the route, 5. Command loop, PR review authoring
 
 ### Community 570 - "Code Analysis Quick Start"
 Cohesion: 0.08
 Nodes (25): Accepting known findings (baseline), Agent entry and investigation, AI optimization tasks: `code-analysis task`, Architecture boundaries, Atlas view, C and C++ source investigation, Code Analysis Quick Start, Comparing runs (+17 more)
 
-### Community 571 - "Refactor verification log"
-Cohesion: 0.12
-Nodes (16): Phase 2: Backend (.NET 10 WebApi) Verification Log, Refactor verification log, Stop 11 (Step 1.3 - 1.6 Frontend Completion & Diagnostics Cleanup), Stop 15 (Phase 2.1 — Meezan.Infrastructure EF Configurations Split), Stop 16 (Phase 2.1 — Meezan.WebApi Admin Request DTOs Split), Stop 17 (Phase 2.2 & 2.4 — Verification & Test Suite Parity), Stop 1 - shared components/ (b479d3e), Stop 2 - components/ui (d452021) (+8 more)
+### Community 571 - "start"
+Cohesion: 0.30
+Nodes (13): start(), appearance(), downloadVideo(), ensurePlayer(), loadFrame(), message(), refresh(), render() (+5 more)
 
 ### Community 572 - "getNodeSystem"
-Cohesion: 0.06
-Nodes (51): createDynamicPriorityPollingWatchFile(), addChangedFileToLowPollingIntervalQueue(), addToPollingIntervalQueue(), pollingIntervalQueue(), pollLowPollingIntervalQueue(), pollPollingIntervalQueue(), pollQueue(), onWatchFileStat() (+43 more)
+Cohesion: 0.04
+Nodes (77): collectFreeIdentifiers(), combineProjects(), createDirectoryWatcherSupportingRecursive(), closeTargetWatcher(), createDirectoryWatcher(), invokeCallbacks(), isIgnoredPath(), isInPath() (+69 more)
 
 ### Community 573 - "convert-to-cpm/SKILL.md"
 Cohesion: 0.24
@@ -3024,12 +3108,12 @@ Cohesion: 0.20
 Nodes (9): Codex CLI, Common Exact Skill Routes, Copilot CLI and Claude Code, Cursor, dotnet/skills Marketplace, Individual Skill Fallback, Marketplace Identity, Plugin Catalog (+1 more)
 
 ### Community 575 - "react"
-Cohesion: 0.07
-Nodes (63): framer-motion, lucide-react, next, nextConfig, OAuthCallbackPage(), ForgotPasswordPage(), ResetStep, cairo (+55 more)
+Cohesion: 0.09
+Nodes (44): framer-motion, OAuthCallbackPage(), ForgotPasswordPage(), ResetStep, cairo, metadata, RootLayout(), viewport (+36 more)
 
 ### Community 576 - "validatePortablePath"
-Cohesion: 0.15
-Nodes (22): architecture(), classDiagram(), erd(), prPack(), storyChoreography(), timeline(), tree(), waterfall() (+14 more)
+Cohesion: 0.14
+Nodes (23): architecture(), classDiagram(), erd(), explainer(), prPack(), storyChoreography(), timeline(), tree() (+15 more)
 
 ### Community 577 - "Running benchmarks"
 Cohesion: 0.20
@@ -3044,8 +3128,8 @@ Cohesion: 0.15
 Nodes (23): formatControlFlowGraph(), buildGraphEdge(), buildGraphNode(), computeColumnWidths(), computeHeight(), computeLanes(), computeLevel(), fill() (+15 more)
 
 ### Community 580 - "code-analysis/README.md"
-Cohesion: 0.08
-Nodes (28): Analysis pipeline, Code Analysis Architecture, Current findings and presentation, Entry point and lifecycle, Files and responsibilities, JS/TS call facts, Outputs, Python call facts (+20 more)
+Cohesion: 0.18
+Nodes (11): C and C++ source analysis, Evidence and limits, Prerequisites and command, Source questions, Change questions, Explain a function or feature, Build and source coverage, Definitions, dependencies and calls (+3 more)
 
 ### Community 581 - "projects.mjs"
 Cohesion: 0.22
@@ -3055,25 +3139,25 @@ Nodes (20): children(), coordinate(), dependencies(), depKey(), elements(), expa
 Cohesion: 0.17
 Nodes (20): "node_modules/fast-uri/lib/utils.js"(), compressIPv6ZeroRun(), encodeComponent(), encodeFragment(), encodeQuery(), encodeUserinfo(), findToken(), isEscapeSafe() (+12 more)
 
-### Community 584 - "film-light-leak/effect.js"
-Cohesion: 0.50
-Nodes (7): guard(), isWarm(), mount(), params, pickEdge(), tones(), uniforms()
+### Community 584 - "ExternalSourceOpinionDto"
+Cohesion: 0.29
+Nodes (7): ExternalSourceOpinionDto, ExtraDataJson, LastUpdated, Note, PdfUrl, Percentage, Status
 
 ### Community 585 - "PR workflow"
 Cohesion: 0.09
 Nodes (20): 1. Read the real change, 2. Slice by dependency, 3. Merged superset with one hop of context, 4. Manifest and pack, 5. Story walkthrough, 6. Command loop, 7. Repair by diagnostic, 8. Wrap up (+12 more)
 
-### Community 586 - "init"
-Cohesion: 0.25
-Nodes (3): init(), init(), POINTER_SVG
+### Community 586 - "UpdateNodeRequest"
+Cohesion: 0.15
+Nodes (13): UpdateNodeRequest, AutoClassificationEnabled, AutoRuleJson, ChildrenLabelAr, ChildrenLabelEn, Color, DisplayOrder, Icon (+5 more)
 
 ### Community 587 - "Async & Concurrency Patterns"
 Cohesion: 0.22
 Nodes (8): Async & Concurrency Patterns, Avoid False Sharing with Thread-Local State, Detection, Don't Expose Async Wrappers for Sync Methods, Don't Expose Sync Wrappers for Async Methods, Patterns Requiring Manual Review, Use Channels for Producer/Consumer, Use ValueTask for Hot Paths with Frequent Sync Completion
 
 ### Community 588 - "browser-check.mjs"
-Cohesion: 0.19
-Nodes (16): activate(), evaluate(), EXPLAINER_VIEWPORTS, explainerObservationDiagnostics(), expression(), inspectExplainerBrowser(), inspectNativePreviewLayout(), inspectNativeViewer() (+8 more)
+Cohesion: 0.20
+Nodes (15): activate(), evaluate(), EXPLAINER_VIEWPORTS, explainerObservationDiagnostics(), expression(), inspectExplainerBrowser(), inspectNativePreviewLayout(), inspectNativeViewer() (+7 more)
 
 ### Community 589 - "closure"
 Cohesion: 0.11
@@ -3083,10 +3167,6 @@ Nodes (20): adaptivePredict(), add(), addDFAEdge(), addDFAState(), allConfigsInR
 Cohesion: 0.11
 Nodes (3): "node_modules/ajv/dist/core.js"(), keywordMetaschema(), schemaOrData()
 
-### Community 591 - "parenthesizeExpressionForNoAsi"
-Cohesion: 0.40
-Nodes (6): commentWillEmitNewLine(), emitYieldExpression(), parenthesizeExpressionForNoAsi(), parenthesizeExpressionForNoAsiAndDisallowedComma(), willEmitLeadingNewLine(), isPartiallyEmittedExpression()
-
 ### Community 592 - "it"
 Cohesion: 0.14
 Nodes (18): "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(), additionalPropertyCode(), applyAdditionalSchema(), checkAdditionalProperties(), deleteAdditional(), isAdditional(), "node_modules/ajv/dist/vocabularies/applicator/items.js"(), validateTuple() (+10 more)
@@ -3095,25 +3175,29 @@ Nodes (18): "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 594 - "Meezan.Application.Common.Models.Stocks"
-Cohesion: 0.25
-Nodes (3): IExcelParserService, IShariahSourceClient, Meezan.Application.Common.Models.Stocks
+### Community 594 - "mergeLexicalEnvironment"
+Cohesion: 0.38
+Nodes (7): findSpanEnd(), mergeLexicalEnvironment(), isCustomPrologue(), isHoistedFunction(), isHoistedVariable(), isHoistedVariableStatement(), isNodeArray()
 
 ### Community 595 - "Baseline Comparison"
 Cohesion: 0.22
 Nodes (8): Baseline Comparison, Baseline for each target (before conversion), Binlog artifacts, Capturing package lists, Example comparison tables, Post-conversion for each target (after all changes), Producing the comparison, When comparison reveals unexpected differences
 
+### Community 596 - "createBindBinaryExpressionFlow"
+Cohesion: 0.24
+Nodes (10): createBinaryExpressionTrampoline(), createBindBinaryExpressionFlow(), maybeBind2(), onLeft(), onOperator(), onRight(), createFlowCall(), maybeBindExpressionFlowIfCall() (+2 more)
+
 ### Community 597 - "sink"
 Cohesion: 0.18
 Nodes (18): aacFrameSize(), mp4(), add(), finish(), sampleTable(), track(), number(), sink() (+10 more)
 
-### Community 598 - "createCommaListExpression"
+### Community 598 - "Sequence Renderer"
 Cohesion: 0.29
-Nodes (7): createCommaListExpression(), flattenCommaElements(), inlineExpressions(), updateCommaListExpression(), isCommaToken(), isParseTreeNode(), sameFlatMap()
+Nodes (6): Column fit, Design Rules, Input, Layout budget, Legend, Sequence Renderer
 
-### Community 601 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+### Community 601 - "placeTree"
+Cohesion: 0.29
+Nodes (6): automaticCanvasHeight(), chooseTreePlacement(), measureRows(), measureSpan(), placeTree(), place()
 
 ### Community 602 - ""node_modules/fast-uri/index.js""
 Cohesion: 0.27
@@ -3123,33 +3207,29 @@ Nodes (19): "node_modules/fast-uri/index.js"(), canonicalizeHost(), equal(), get
 Cohesion: 0.25
 Nodes (7): Choose the Right Regex Engine Mode, Detection, Patterns Requiring Manual Review, Regex Patterns, Use IsMatch When You Only Need a Boolean Result, Use Regex.Count/EnumerateMatches Instead of Matches, Use Span-Based Regex APIs for Allocation-Free Matching
 
-### Community 604 - "ExternalSourceOpinionDto"
-Cohesion: 0.29
-Nodes (7): ExternalSourceOpinionDto, ExtraDataJson, LastUpdated, Note, PdfUrl, Percentage, Status
-
-### Community 605 - "Backend Architecture & CQRS Pipeline"
-Cohesion: 0.29
-Nodes (6): 1. Clean Architecture Layers, 2. CQRS & Pipeline Behaviors, Backend Architecture & CQRS Pipeline, Layer Constraints Enforced by Automated Tests, Typical Command Pattern, Typical Query Pattern
+### Community 605 - "Meezan.Application.Features.NoSqlMarket.Dtos"
+Cohesion: 0.16
+Nodes (6): Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlSimilarFundsGraph, Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlHealth, Meezan.Application.Features.NoSqlMarket.Dtos, Meezan.Application.Common.Interfaces.ReadServices.Market, Meezan.Infrastructure.Persistence.ReadServices.Market, Meezan.Application.Features.NoSqlMarket.Queries.GetNoSqlFundHistory
 
 ### Community 606 - "1. Core Architectural Rules"
-Cohesion: 0.11
-Nodes (18): 1.1 Controllers (Meezan.WebApi), 1.2 Application Layer & Result Pattern (Meezan.Application), 1.3 Persistence & Writes, 1.4 Reads & Queries, 1.5 Domain & Business Rules, 1.6 Background Services, 1.7 API Contract Preservation, 1. Core Architectural Rules (+10 more)
+Cohesion: 0.08
+Nodes (24): IInvalidatesFundCatalog, IInvalidatesFundPrices, 1.1 Controllers (Meezan.WebApi), 1.2 Application Layer & Result Pattern (Meezan.Application), 1.3 Persistence & Writes, 1.4 Reads & Queries, 1.5 Domain & Business Rules, 1.6 Background Services (+16 more)
 
 ### Community 607 - "extract.py"
 Cohesion: 0.15
 Nodes (6): command_scope(), digest(), fail(), flags(), include_specifier(), main()
 
-### Community 608 - "collect_functions"
-Cohesion: 0.53
-Nodes (6): collect_calls(), collect_functions(), macro_callee(), relative(), source_point(), template_owned()
+### Community 608 - "ruled-grounds/effect.js"
+Cohesion: 0.38
+Nodes (10): clean(), fallback(), geometry(), inBand(), lightAt(), mount(), params, step() (+2 more)
 
 ### Community 609 - ""node_modules/ajv/dist/compile/util.js""
 Cohesion: 0.16
 Nodes (12): "node_modules/ajv/dist/compile/util.js"(), alwaysValidSchema(), checkStrictMode(), checkUnknownRules(), escapeFragment(), escapeJsonPointer(), evaluatedPropsToName(), getErrorPath() (+4 more)
 
-### Community 610 - "createCheckBinaryExpression"
-Cohesion: 0.27
-Nodes (14): createCheckBinaryExpression(), foldState(), getLastResult(), getLeftType(), maybeCheckExpression(), onExit(), onLeft(), onOperator() (+6 more)
+### Community 610 - "SndukAnalysisData"
+Cohesion: 0.29
+Nodes (4): SndukAnalysisData, Json, SndukAnalysisResult, Data
 
 ### Community 611 - "Audit Complexities"
 Cohesion: 0.25
@@ -3188,8 +3268,8 @@ Cohesion: 0.25
 Nodes (7): .NET Pipeline Examples, Sample Final Report, Sample Fix Cycle, Sample Generated Test File, Sample Plan Output, Sample Research Output, Source Under Test
 
 ### Community 620 - "Authoring contract"
-Cohesion: 0.07
-Nodes (29): Architecture, Authoring contract, Class, Composition repair, Dataflow, Engineering profile default, ERD, Executable geometry rules (+21 more)
+Cohesion: 0.12
+Nodes (17): Authoring contract, Composition repair, Engineering profile default, Executable geometry rules, Explicit `via` coordinates, Hand-placed fallback, Label repair, Legend contract (+9 more)
 
 ### Community 621 - "Go Pipeline Examples"
 Cohesion: 0.25
@@ -3198,10 +3278,6 @@ Nodes (7): Go Pipeline Examples, Sample Final Report, Sample Fix Cycle, Sample G
 ### Community 622 - "Java Pipeline Examples"
 Cohesion: 0.25
 Nodes (7): Java Pipeline Examples, Sample Final Report, Sample Fix Cycle, Sample Generated Test File, Sample Plan Output, Sample Research Output, Source Under Test
-
-### Community 623 - "concentration.mjs"
-Cohesion: 0.23
-Nodes (14): code, compareText(), confidence, DEFAULTS, dimension, fileFindings(), invalid(), moduleFindings() (+6 more)
 
 ### Community 624 - ""node_modules/ajv/dist/vocabularies/code.js""
 Cohesion: 0.19
@@ -3271,25 +3347,25 @@ Nodes (12): bin, archify, description, engines, node, license, name, overrides (
 Cohesion: 0.24
 Nodes (10): detectGuideLanguage(), formatScenarioList(), listScenarioRecipes(), localized(), normalized(), publicGuideData(), RAW_RECIPES, recommendScenario() (+2 more)
 
-### Community 641 - "Test Smell Detection"
-Cohesion: 0.25
-Nodes (8): Audit Workflow, Calibration Rules, High-Signal Decisions, Output Contract, Scope, Severity, Test Smell Detection, Validation
+### Community 641 - "OpinionRow"
+Cohesion: 0.22
+Nodes (8): OpinionRow, FetchedAt, Id, Note, Percentage, SourceKey, SourceLastUpdated, Status
 
-### Community 642 - "PersistenceServiceCollectionExtensions.cs"
-Cohesion: 0.04
-Nodes (9): PersistenceServiceCollectionExtensions, Meezan.Application.Common.Interfaces.Queries.Learning, Meezan.Application.Common.Interfaces.Queries.Settings, Meezan.Infrastructure.Persistence.Repositories.Market, Meezan.Infrastructure.Admin, Meezan.Application.Features.Search.Queries.GlobalSearch, Meezan.Application.Abstractions.Messaging, Meezan.Infrastructure.Persistence.Repositories.Indices (+1 more)
+### Community 642 - "microsoft_extensions_dependencyinjection"
+Cohesion: 0.02
+Nodes (48): IMubasherMarketSnapshotClient, SimplyWallStGrowthDto, CheckNewFundsResultDto, FundPriceSyncResultDto, FundSyncStatusDto, HistoricalDataCommitFundResultDto, HistoricalDataCommitResultDto, RunCombinedScrapeResult (+40 more)
 
 ### Community 644 - "localize.ts"
 Cohesion: 0.17
 Nodes (6): LocAddendum, Localizer, Diagnostic, DiagnosticAddendum, LocMessage, ParameterizedString
 
-### Community 645 - "handleImport"
-Cohesion: 0.80
-Nodes (6): getSearchesFromDirectImports(), addSearch(), handleImport(), handleNamespaceImportLike(), isNameMatch(), searchForNamedImport()
+### Community 645 - "createModuleSpecifierCache"
+Cohesion: 0.67
+Nodes (3): createModuleSpecifierCache(), ensureCache(), key()
 
-### Community 646 - "Archify JSON IR Schemas"
-Cohesion: 0.33
-Nodes (6): Archify JSON IR Schemas, Error format, Runtime validation, schema_version policy, Shared definitions (common.schema.json), Visual quality and engineering truth
+### Community 646 - "atLeastOneInternal"
+Cohesion: 0.05
+Nodes (45): buildDuplicateFoundError(), buildEmptyRepetitionError(), checkTerminalAndNoneTerminalsNameSpace(), collectMethods(), computeAllProdsFollows(), computeLookaheadFunc(), disableRecording(), getExtraProductionArgument() (+37 more)
 
 ### Community 647 - ""node_modules/ajv/dist/compile/codegen/code.js""
 Cohesion: 0.27
@@ -3315,13 +3391,9 @@ Nodes (7): "node_modules/fast-uri/lib/schemes.js"(), getSchemeHandler(), urnPars
 Cohesion: 0.27
 Nodes (10): "node_modules/@xmldom/xmldom/lib/conventions.js"(), assign2(), find2(), hasDefaultHTMLNamespace(), hasOwn(), isHTMLBooleanAttribute(), isHTMLEscapableRawTextElement(), isHTMLMimeType() (+2 more)
 
-### Community 653 - "FundRiskLevel"
-Cohesion: 0.33
-Nodes (5): FundRiskLevel, High, Low, Medium, Unknown
-
-### Community 654 - "FundLogoStorageOptions"
-Cohesion: 0.33
-Nodes (6): FundLogoStorageOptions, AllowedContentTypes, AllowedSourceExtensions, MaxBytes, PublicBaseUrl, RootPath
+### Community 654 - "Result"
+Cohesion: 0.31
+Nodes (5): Result, Error, IsFailure, IsSuccess, ResultExtensions
 
 ### Community 655 - "Explainer authoring"
 Cohesion: 0.17
@@ -3339,9 +3411,9 @@ Nodes (12): _addGap(), advance(), _checkForProblematicCharacters(), constructor(
 Cohesion: 0.29
 Nodes (7): 1. Conversion overview, 2. Version conflict resolutions, 3. Package comparison: baseline vs. result, 4. Risk assessment, 5. Follow-up items, 6. Artifacts and usage, CPM Conversion Report
 
-### Community 659 - "charts.mjs"
-Cohesion: 0.16
-Nodes (10): chartFromData(), compileExplainerChart(), csvRecords(), DATA_LABEL_ENTITIES, dataLabel(), jsonRowNumberTokens(), losesPlotPrecision(), NATIVE (+2 more)
+### Community 659 - "Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting"
+Cohesion: 0.29
+Nodes (3): UpdateJobSettingRequest, UpdateJobSettingResultDto, Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting
 
 ### Community 660 - "Conversion workflow"
 Cohesion: 0.29
@@ -3362,10 +3434,6 @@ Nodes (7): 1. Use Guards & Fail Fast, 2. Extract Control Structures into Functio
 ### Community 664 - "Motion"
 Cohesion: 0.18
 Nodes (10): Loops inside a card's visual (tech), Motion, Never, Reduced motion, no script, phones, Scroll, Tech budget, The hero's entrance (every kind), The hover layer (+2 more)
-
-### Community 665 - "Step 3: Use version-compatible assertion APIs"
-Cohesion: 0.29
-Nodes (7): Collection assertions, Comparison assertions, Equality, null, and reference checks, Exception testing, Step 3: Use version-compatible assertion APIs, String assertions, Type assertions
 
 ### Community 666 - "Static Test Gap Analysis"
 Cohesion: 0.29
@@ -3395,10 +3463,6 @@ Nodes (9): Code Analysis Atlas 3D, Code Analysis external diagnostics, JetBrains
 Cohesion: 0.29
 Nodes (7): Language Guides, Review Tests, Strict Read-Only Contract, Validation, When Not to Use, When to Use, Workflow
 
-### Community 674 - "_print-core/demo.js"
-Cohesion: 0.40
-Nodes (3): EFFECT_LABEL, PAPERS, EFFECTS
-
 ### Community 675 - ""node_modules/ajv/dist/compile/index.js""
 Cohesion: 0.25
 Nodes (3): "node_modules/ajv/dist/compile/index.js"(), getCompilingSchema(), sameSchemaEnv()
@@ -3407,25 +3471,33 @@ Nodes (3): "node_modules/ajv/dist/compile/index.js"(), getCompilingSchema(), sam
 Cohesion: 0.22
 Nodes (4): "node_modules/ajv/dist/vocabularies/format/format.js"(), validate$DataFormat(), validateFormat(), unknownFormat()
 
-### Community 677 - "createBindBinaryExpressionFlow"
-Cohesion: 0.27
-Nodes (9): createBinaryExpressionTrampoline(), bindExpressionStatement(), createBindBinaryExpressionFlow(), maybeBind2(), onLeft(), onOperator(), onRight(), maybeBindExpressionFlowIfCall() (+1 more)
-
-### Community 678 - "isFunctionLikeOrClassStaticBlockDeclaration"
-Cohesion: 0.50
-Nodes (4): checkStrictModeFunctionDeclaration(), getStrictModeBlockScopeFunctionDeclarationMessage(), isBlockScopedContainerTopLevel(), isFunctionLikeOrClassStaticBlockDeclaration()
+### Community 677 - "AuditDoc"
+Cohesion: 0.29
+Nodes (7): AuditDoc, Action, CreatedAtUtc, ItemsAffected, Message, Source, Success
 
 ### Community 679 - "Viewer Runtime reference"
 Cohesion: 0.22
 Nodes (8): Canonical exports, Embedded reading addresses, Exploration, Motion and presentation, Reach Share Card, Route Share Card, Truth boundary, Viewer Runtime reference
 
-### Community 681 - "createExportDeclaration"
-Cohesion: 0.40
-Nodes (5): createExportSpecifier(), createExternalModuleExport(), createNamedExports(), updateExportSpecifier(), updateNamedExports()
+### Community 680 - "FundSyncLogDetailDoc"
+Cohesion: 0.29
+Nodes (7): FundSyncLogDetailDoc, AttemptedAt, ErrorMessage, FundCode, FundId, FundSyncLogId, Status
+
+### Community 681 - "microsoft_entityframeworkcore"
+Cohesion: 0.02
+Nodes (52): InitialCreate, AddShariahTables, MakeStockNamesNullable, CollapseStockCodesToTicker, Part4_MarketDataAndScraping, fix, fix2, FixIndex6 (+44 more)
+
+### Community 682 - "ApiResponse"
+Cohesion: 0.12
+Nodes (14): ApiResponse, ErrorType, IsSuccess, Message, ApiResponseFactory, ApiResponse, Data, ErrorType (+6 more)
 
 ### Community 683 - "Directory.Packages.props Creation"
 Cohesion: 0.33
 Nodes (6): Adding PackageVersion entries, Conditional versions, Creating the file, Directory.Packages.props Creation, Placement, VersionOverride
+
+### Community 684 - "ShariahRefreshLogDoc"
+Cohesion: 0.29
+Nodes (7): ShariahRefreshLogDoc, PctUpdatedCount, RunAt, SkippedNotFoundCount, SkippedNoValueCount, StocksFullyRefreshedCount, TriggeredBy
 
 ### Community 685 - "Rust call evidence against pinned rust-analyzer tests"
 Cohesion: 0.25
@@ -3443,10 +3515,6 @@ Nodes (6): Conditional and per-target-framework properties, Detecting the execut
 Cohesion: 0.33
 Nodes (6): Avoid Unexpected Side Effects, Do One Thing (Levels of Abstraction), Functions & Methods, Keep Functions Small, Minimize Parameters, Split Functions Reasonably
 
-### Community 690 - "Python source analyzer"
-Cohesion: 0.29
-Nodes (7): Data flow, Explicit limits, Model and history, Python source analyzer, Runtime and version selection, Source maintenance and license, Supplying dependency declarations
-
 ### Community 692 - "task-command.mjs"
 Cohesion: 0.43
 Nodes (4): analysisStartCommand(), baselineCommand(), nodeCommand(), taskCommand()
@@ -3454,10 +3522,6 @@ Nodes (4): analysisStartCommand(), baselineCommand(), nodeCommand(), taskCommand
 ### Community 693 - "buildLookaheadForOptional"
 Cohesion: 0.09
 Nodes (24): checkAlternativesAmbiguities(), checkPrefixAlternativesAmbiguities(), computeContentAssist(), computeFirstForUnaryExpressionNotPlusMinus(), containsPath(), expandTopLevelRule(), firstForSequence(), getFirstNoneTerminal() (+16 more)
-
-### Community 694 - "createBaseSemanticVisitorConstructor"
-Cohesion: 0.33
-Nodes (7): createBaseSemanticVisitorConstructor(), createBaseVisitorConstructorWithDefaults(), defineNameProp(), getBaseCstVisitorConstructor(), getBaseCstVisitorConstructorWithDefaults(), validateMissingCstMethods(), validateVisitor()
 
 ### Community 695 - "getMapping"
 Cohesion: 0.43
@@ -3479,6 +3543,18 @@ Nodes (6): ASP.NET Core endpoints and pages, Blazor components, Browser fixtures
 Cohesion: 0.33
 Nodes (6): Invariants, Not this skill, Route by intent, Static pairing (non-negotiable), Test Authoring, Workflow
 
+### Community 700 - "createExportSpecifier"
+Cohesion: 0.40
+Nodes (5): createExportSpecifier(), createExternalModuleExport(), createNamedExports(), updateExportSpecifier(), updateNamedExports()
+
+### Community 701 - "convertSignatureParametersToTuple"
+Cohesion: 0.60
+Nodes (5): displayPartsToString(), getRefactorEditsToConvertOverloadsToOneSignature(), convertParameterToNamedTupleMember(), convertSignatureParametersToTuple(), getNewParametersForCombinedSignature()
+
+### Community 702 - "ExceptionHandlingMiddleware"
+Cohesion: 0.12
+Nodes (8): IInvalidatesMarketCache, IPersistenceExceptionDetector, EfPersistenceExceptionDetector, ExceptionHandlingMiddleware, PublicCacheControlMiddleware, SecurityHeadersMiddleware, Meezan.WebApi.Middleware, 1B. WebApi EF Core Leak & Direct `IOutputCacheStore` *(Completed)*
+
 ### Community 703 - "serializeProduction"
 Cohesion: 0.33
 Nodes (5): getSerializedGastProductions(), hasTokenLabel(), serializeGrammar(), serializeProduction(), tokenLabel()
@@ -3495,13 +3571,21 @@ Nodes (5): Compute the risk data, Explicit Risk/CRAP Analysis, Prioritize, Scale
 Cohesion: 0.40
 Nodes (5): Coverage Analysis — setup and discovery, Step 1: Locate the solution or project, Step 2: Discover existing Cobertura XML before creating outputs, Step 3: Create a fresh output directory only when collecting, Step 4: Recommend ignoring `TestResults/`
 
-### Community 709 - "KeyValRow"
-Cohesion: 0.67
-Nodes (3): KeyValRow, Key, Value
+### Community 709 - "backend/README.md"
+Cohesion: 0.14
+Nodes (10): Architectural Principles, Architecture Overview, Backend Documentation (Meezan .NET 10 WebApi), Guides & Deep Dives, 1. Quantitative Screening Standards, 2. Institutional Opinions Engine, Core Evaluation Rules, Overall Verdict Hierarchy (+2 more)
 
 ### Community 710 - "Data Flow Renderer"
 Cohesion: 0.33
 Nodes (5): Data Flow Renderer, Design Rules, Input, Layout budget, Legend
+
+### Community 711 - "build-egx-history.mjs"
+Cohesion: 0.24
+Nodes (10): cleanBidi(), __dirname, EGX_CATALOG, fetchYahooSeries(), INDEX_CSV_PATH, main(), OUTPUT_PATH, parseEgx100Csv() (+2 more)
+
+### Community 712 - "suppressLeadingAndTrailingTrivia"
+Cohesion: 0.05
+Nodes (67): appendCommentRange(), canBeConvertedToExpression(), concatConsecutiveString(), copyComments(), copyExpressionComments(), copyTrailingAsLeadingComments(), copyTrailingComments(), createNewArgument() (+59 more)
 
 ### Community 717 - ""node_modules/ajv/dist/vocabularies/validation/required.js""
 Cohesion: 0.60
@@ -3511,13 +3595,17 @@ Nodes (5): "node_modules/ajv/dist/vocabularies/validation/required.js"(), allErr
 Cohesion: 0.50
 Nodes (3): "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(), canOptimize(), validateUniqueItems()
 
+### Community 719 - "Test Smell Detection"
+Cohesion: 0.25
+Nodes (8): Audit Workflow, Calibration Rules, High-Signal Decisions, Output Contract, Scope, Severity, Test Smell Detection, Validation
+
+### Community 720 - "FundLogoStorageOptions"
+Cohesion: 0.22
+Nodes (7): FundLogoStorageOptions, AllowedContentTypes, AllowedSourceExtensions, MaxBytes, PublicBaseUrl, RootPath, Meezan.Infrastructure.Funds.Storage
+
 ### Community 721 - "story-audio.js"
 Cohesion: 0.60
 Nodes (3): music(), render(), renderer()
-
-### Community 722 - "DbCommandCountInterceptor"
-Cohesion: 0.16
-Nodes (5): IMarketCacheInvalidator, NoOpMarketCacheInvalidator, OutputCacheMarketInvalidator, DbCommandCountInterceptor, CommandCount
 
 ### Community 723 - ""node_modules/ajv/dist/compile/validate/applicability.js""
 Cohesion: 0.83
@@ -3535,13 +3623,21 @@ Nodes (4): "node_modules/ajv/dist/vocabularies/applicator/contains.js"(), checkL
 Cohesion: 0.83
 Nodes (4): "node_modules/ajv-formats/dist/limit.js"(), compareCode(), validate$DataFormat(), validateFormat()
 
-### Community 729 - "createModuleSpecifierCache"
-Cohesion: 0.67
-Nodes (3): createModuleSpecifierCache(), ensureCache(), key()
+### Community 729 - "Decision flow"
+Cohesion: 0.15
+Nodes (13): 1. Set scope, 2. Establish one baseline, 3. Inventory public outcomes, 4. Admit only observable candidates, 5. Rank and classify, 6. Verify without creating false positives, 7. Close gaps only when requested, Decision flow (+5 more)
 
-### Community 733 - "_addSyntaxError"
-Cohesion: 0.11
-Nodes (38): _addSyntaxError(), getNextNodeId(), _getPatternTargetNames(), _isNextTokenNeverExpression(), _isPatternIrrefutable(), _isTypingAnnotation(), _makeExpressionOrTuple(), _makeStringNode() (+30 more)
+### Community 730 - "visitNode3"
+Cohesion: 0.33
+Nodes (10): adjustIntersectingElement(), markAsIntersectingIncrementalChange(), moveElementEntirelyPastChangeRange(), visitArray2(), visitNode3(), shouldCheckNode(), unsetNodeChildren(), updateTokenPositionsAndMarkElements() (+2 more)
+
+### Community 732 - "Execution Waterfall Renderer"
+Cohesion: 0.40
+Nodes (4): Execution Waterfall Renderer, Input, Layout, Tested size
+
+### Community 733 - "Modular Architecture"
+Cohesion: 0.33
+Nodes (5): 1. Routed Pages (`features/admin/pages/`), 2. Specialized Tab Hubs, 3. Domain Services (`features/admin/services/`), Admin Control Panel & Automation, Modular Architecture
 
 ### Community 735 - ""node_modules/ajv/dist/compile/validate/defaults.js""
 Cohesion: 1.00
@@ -3567,29 +3663,181 @@ Nodes (3): Rules, Run .NET Tests, Workflow
 Cohesion: 0.67
 Nodes (3): .NET Test Runner, Route by intent, Workflow
 
-### Community 898 - "Meezan.Application.Features.Scraping.DTOs"
-Cohesion: 0.11
-Nodes (5): RunCombinedScrapeResultDto, Meezan.Application.Features.Scraping.Queries.GetStocksList, Meezan.Application.Features.Scraping.DTOs, Meezan.Application.Common, Meezan.Application.Common.Interfaces.Repositories.Scraping
+### Community 898 - "_print-core/demo.js"
+Cohesion: 0.40
+Nodes (3): EFFECT_LABEL, PAPERS, EFFECTS
+
+### Community 903 - "Test Trait Tagging"
+Cohesion: 0.15
+Nodes (13): Common Pitfalls, Inputs, Step 1: Detect the language, framework, and tagging capability, Step 2: Scan existing traits, Step 3: Classify each test method, Step 4: Apply trait attributes (or report only), Step 5: Generate trait summary, Step 6: Verify edits before reporting (+5 more)
+
+### Community 904 - "Result"
+Cohesion: 0.22
+Nodes (3): Result, Value, ValueOrDefault
+
+### Community 909 - "FundCategoryDto"
+Cohesion: 0.18
+Nodes (10): FundCategoryDto, Color, DisplayOrder, Icon, Id, IsAutoDerived, NameAr, NameEn (+2 more)
+
+### Community 920 - "gradient-mesh/effect.js"
+Cohesion: 0.33
+Nodes (9): ADD, at(), DEAL, L(), mount(), params, sat(), tones() (+1 more)
+
+### Community 921 - "SndukPerformanceSummaryDto"
+Cohesion: 0.40
+Nodes (5): SndukPerformanceSummaryDto, MaxDrawdown, SharpeRatio, TotalReturn, Volatility
+
+### Community 923 - "createCommaListExpression"
+Cohesion: 0.50
+Nodes (4): createCommaListExpression(), inlineExpressions(), updateCommaListExpression(), sameFlatMap()
+
+### Community 924 - "createBaseSemanticVisitorConstructor"
+Cohesion: 0.33
+Nodes (7): createBaseSemanticVisitorConstructor(), createBaseVisitorConstructorWithDefaults(), defineNameProp(), getBaseCstVisitorConstructor(), getBaseCstVisitorConstructorWithDefaults(), validateMissingCstMethods(), validateVisitor()
+
+### Community 925 - "Meezan.WebApi.Contracts.Classification"
+Cohesion: 0.22
+Nodes (5): BulkFundIdsRequest, FundIds, MoveNodeRequest, NewParentId, Meezan.WebApi.Contracts.Classification
+
+### Community 927 - "FundSimilarDoc"
+Cohesion: 0.50
+Nodes (4): FundSimilarDoc, CreatedAt, FundId, SimilarFundId
+
+### Community 930 - "Error"
+Cohesion: 0.09
+Nodes (14): Step 3: Implement the endpoints, Error, ErrorType, Conflict, Failure, Forbidden, NotFound, Unauthorized (+6 more)
+
+### Community 933 - "ShariahComplianceDto"
+Cohesion: 0.08
+Nodes (19): ImportFaisalOsoulOpinionsResult, ImportSourceOpinionsResult, FullStockShariahDto, Compliance, Metrics, Opinions, ShariahComplianceDto, Id (+11 more)
+
+### Community 934 - "painterly-landscape/effect.js"
+Cohesion: 0.42
+Nodes (8): at(), grainLayer(), L(), mount(), params, sat(), tones(), uniforms()
+
+### Community 935 - "Effects usage"
+Cohesion: 0.20
+Nodes (9): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Motion and cost, Never, Tech budget, The gate (house rule 8), What each kind gets (+1 more)
+
+### Community 936 - "Android platform"
+Cohesion: 0.25
+Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
+
+### Community 937 - "Extract Flow"
+Cohesion: 0.25
+Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+
+### Community 940 - "HoldingRequest.cs"
+Cohesion: 0.29
+Nodes (3): HoldingRequest, SaveProfileRequest, Meezan.WebApi.Contracts.Me
+
+### Community 943 - "ASP.NET Core Web API"
+Cohesion: 0.13
+Nodes (14): ASP.NET Core Web API, Common Pitfalls, Inputs / prerequisites, More Info, Step 1: Determine the API style, Step 2: Define request and response types, Step 4: Wire up OpenAPI, Step 6: Use a service layer (+6 more)
+
+### Community 944 - "RecomputeRangeRequest"
+Cohesion: 0.29
+Nodes (3): RecomputeRangeRequest, UpdateSectorDailyConfigRequest, Meezan.WebApi.Contracts.AdminSectorDaily
+
+### Community 945 - "pipelineEmitWithHintWorker"
+Cohesion: 0.06
+Nodes (134): emit(), emitArrayType(), emitArrowFunctionHead(), emitAsExpression(), emitAwaitExpression(), emitBindingElement(), emitBreakStatement(), emitCallExpression() (+126 more)
+
+### Community 947 - "RemovalCandidatesSelectionRequest"
+Cohesion: 0.40
+Nodes (4): RemovalCandidatesSelectionRequest, Reason, Tickers, Meezan.WebApi.Contracts.RemovalCandidates
+
+### Community 948 - "prism-dispersion/effect.js"
+Cohesion: 0.50
+Nodes (7): hd(), layout(), mount(), params, spectrumCentre(), tones(), uniforms()
+
+### Community 950 - "ScrapeRunStatus"
+Cohesion: 0.17
+Nodes (9): ScrapeRunStatus, Committing, Completed, Failed, NotRunning, Running, EndpointSnapshot, BodyShape (+1 more)
+
+### Community 953 - "createBinder"
+Cohesion: 0.08
+Nodes (42): createBinder(), addErrorOrSuggestionDiagnostic(), bindBreakOrContinueFlow(), bindBreakOrContinueStatement(), bindFunctionExpression(), bindInStrictMode(), bindJSDocImports(), bindModuleDeclaration() (+34 more)
+
+### Community 954 - "collect_functions"
+Cohesion: 0.53
+Nodes (6): collect_calls(), collect_functions(), macro_callee(), relative(), source_point(), template_owned()
+
+### Community 959 - "Java source analysis"
+Cohesion: 0.33
+Nodes (6): Complexity, Dependencies, Java source analysis, Method invocation source navigation, Optional JDK method binding, Parser choice and boundaries
+
+### Community 960 - "Meezan.Application.Common.Interfaces.Persistence"
+Cohesion: 0.08
+Nodes (14): ITransactionalCommand, KeyValRow, Key, Value, ProfileRow, CompletedLessonsJson, FavoritesJson, ProfileJson (+6 more)
+
+### Community 961 - "Repository-backed authoring"
+Cohesion: 0.33
+Nodes (6): Author from evidence, Check the reader's answer, Choose an example by structure, Evidence by diagram type, Explore on demand, Repository-backed authoring
+
+### Community 962 - "Lifecycle Renderer"
+Cohesion: 0.33
+Nodes (6): Design rules, Input, Layout, Legend and state marks, Lifecycle Renderer, Validation
+
+### Community 963 - "Event Timeline Renderer"
+Cohesion: 0.33
+Nodes (5): Axis, Cards, Event Timeline Renderer, Input, Tested size
+
+### Community 965 - "Hierarchy and Tree Renderer"
+Cohesion: 0.33
+Nodes (6): Expand and collapse, Hierarchy and Tree Renderer, Input, Layout, Structure checks, Tested size
+
+### Community 968 - "BulkRemoveRequest"
+Cohesion: 0.40
+Nodes (4): BulkRemoveRequest, DestinationNodeId, FundIds, ResetToAuto
+
+### Community 972 - "AssignFundRequest"
+Cohesion: 0.50
+Nodes (3): AssignFundRequest, NodeId, Reason
+
+### Community 973 - "MergeNodesRequest"
+Cohesion: 0.50
+Nodes (3): MergeNodesRequest, SourceId, TargetId
+
+### Community 974 - "transformImpliedNodeFormatDependentModule"
+Cohesion: 0.48
+Nodes (7): transformImpliedNodeFormatDependentModule(), getModuleTransformForFile(), onEmitNode(), onSubstituteNode(), transformBundle(), transformSourceFile(), transformSourceFileOrBundle()
+
+### Community 977 - "isLineBreak"
+Cohesion: 0.70
+Nodes (5): reScanJsxToken(), scanJsxToken(), isConflictMarkerTrivia(), isLineBreak(), scanConflictMarkerTrivia()
+
+### Community 1011 - "Sectors & Indices Features"
+Cohesion: 0.50
+Nodes (3): Indices Feature, Sectors Feature, Sectors & Indices Features
+
+### Community 1012 - "Shared Design System & Components"
+Cohesion: 0.50
+Nodes (3): Atomic UI Kit (`shared/components/ui/`), Core Shared Components, Shared Design System & Components
+
+### Community 1026 - "ShariahController.cs"
+Cohesion: 0.10
+Nodes (10): RecomputeVerdictsResult, RefreshShariahDataResult, SeedShariahMapResult, GetSourcePdfsStatusQueryValidator, Meezan.Application.Features.Shariah.Commands.RecomputeVerdicts, Meezan.Application.Features.Shariah.Queries.GetSourcePdf, Meezan.Application.Features.Shariah.Commands.SeedShariahMap, Meezan.Application.Features.Shariah.Commands.RefreshShariahData (+2 more)
 
 ## Knowledge Gaps
-- **2337 isolated node(s):** `Id`, `Slug`, `TrackKey`, `TrackTitleAr`, `TrackOrder` (+2332 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 8619 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **271 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2364 isolated node(s):** `Items`, `Page`, `PageSize`, `TotalCount`, `TotalPages` (+2359 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 8908 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **306 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `"node_modules/typescript/lib/typescript.js"()` connect `"node_modules/typescript/lib/typescript.js"` to `getTypeOfSymbol`, `error2`, `Token`, `some`, `getTypeOfSymbol`, `reference-repair.mjs`, `createProgram`, `createTypeChecker`, `toPath`, `getSymbolDisplayPartsDocumentationAndSymbolKindWorker`, `resolveEntityName`, `isArray`, `setTextRange`, `visitNodes2`, `createWatchProgram`, `skipTrivia`, `createTextWriter`, `last`, `setOriginalNode`, `isBinaryExpression`, `visitNode`, `instantiateType`, `transformModule`, `transformGenerators`, `reScanSlashToken`, `getNodeSystem`, `forEachRelatedSymbol`, `nodeIsSynthesized`, `formatControlFlowGraph`, `findAncestor`, `overlay.js`, `createNodeFactory`, `createCompletionEntry`, `transformESNext`, `createLiteralLikeNode`, `parenthesizeExpressionForNoAsi`, `createCommaListExpression`, `getNodeLinks`, `visitEachChild`, `createWriter`, `createCheckBinaryExpression`, `createPrinter`, `replaceModifiers`, `visitNode3`, `createResolutionCache`, `arrayFrom`, `getSymbolWalker`, `isIdentifier`, `handleImport`, `getLineAndCharacterOfPosition`, `getUnionType`, `chainBundle`, `createBindBinaryExpressionFlow`, `isFunctionLikeOrClassStaticBlockDeclaration`, `propagateChildFlags`, `setCustomPollingValues`, `getTextOfNode2`, `createParenthesizerRules`, `isParenthesizedExpression`, `createSyntacticTypeNodeBuilder`, `createBaseNodeFactory`, `isImplementationExpression`, `visitExistingNodeTreeSymbolsWorker`, `flattenDestructuringBinding`, `typescript.cjs`, `getPerProjectReferences`, `createModuleSpecifierCache`, `spanInNode`, `getQuotePreference`, `flatMap`, `isObjectLiteralExpression`, `createSourceMapGenerator`, `bind`, `createDiagnosticForNode`, `getDirectoryPath`, `error2`, `createScanner`, `createCallBinding`, `getFormattingScanner`, `asEmbeddedStatement`, `getEncodedSyntacticClassifications`, `createEmitHelperFactory`, `transformNodes`, `scan`, `isKeyword`, `pipelineEmitWithHintWorker`, `bind`, `getEmitFlags`, `delayedBindJSDocTypedefTag`, `createIdentifier`, `inferTypeFromReferences`, `cloneNode`, `createLanguageService`, `decodeMappings`, `addChildrenRecursively`, `charCodeUnchecked`, `getNameOfDeclaration`, `isAssignmentOperator`, `handleDirectImports`, `log`?**
-  _High betweenness centrality (0.441) - this node is a cross-community bridge._
+- **Why does `"node_modules/typescript/lib/typescript.js"()` connect `"node_modules/typescript/lib/typescript.js"` to `setOriginalNode`, `setTextRange`, `visitEachChild`, `createCheckBinaryExpression`, `error2`, `createTypeChecker`, `length`, `transformNodes`, `getSymbolDisplayPartsDocumentationAndSymbolKindWorker`, `getName`, `getCompletionData`, `state`, `createCacheableExportInfoMap`, `some`, `createResolutionCache`, `transformES2017`, `visitNodes2`, `formatSpanWorker`, `transformClassFields`, `Token`, `getSymbolLinks`, `transformLegacyDecorators`, `asEmbeddedStatement`, `transformGenerators`, `getDirectoryPath`, `createProgram`, `getTypeOfSymbol`, `getNodeSystem`, `formatControlFlowGraph`, `isIdentifier`, `typescript.cjs`, `overlay.js`, `createSourceMapGenerator`, `transformESNext`, `chainBundle`, `mergeLexicalEnvironment`, `createBindBinaryExpressionFlow`, `isBindingPattern`, `flattenBindingOrAssignmentElement`, `createWriter`, `facts.ts`, `createPrinter`, `getTextOfNode2`, `diagrams.mjs`, `createBaseDeclaration`, `find`, `compareValues`, `getSymbolWalker`, `createLanguageService`, `createWatchProgram`, `createModuleSpecifierCache`, `writeLine`, `getEmitFlags`, `isArray`, `getReferencesAtLocation`, `getUnionType`, `createCompletionEntry`, `setCustomPollingValues`, `reportStatistics`, `find2`, `createParenthesizerRules`, `createSyntacticTypeNodeBuilder`, `convertSignatureParametersToTuple`, `createBaseNodeFactory`, `suppressLeadingAndTrailingTrivia`, `visitNode`, `createScanner`, `createCallBinding`, `visitNode3`, `spanInNode`, `breakIntoSpans`, `getLineStartPositionForPosition`, `transformJsx`, `transformCallbackArgument`, `createNodeFactory`, `createEmitHelperFactory`, `error2`, `preProcessFile`, `bind`, `emitNodeList`, `createTextWriter`, `createIdentifier`, `inferTypeFromReferences`, `createDynamicPriorityPollingWatchFile`, `propagateChildFlags`, `createRuntimeTypeSerializer`, `acquireOrUpdateDocument`, `createCommaListExpression`, `optionDependsOnRecursive`, `getEncodedSyntacticClassifications`, `getFormattingScanner`, `createBinder`, `transformJSDocType`, `createBinder`, `transformImpliedNodeFormatDependentModule`, `isLineBreak`, `setParentRecursive`, `isAssignmentOperator`?**
+  _High betweenness centrality (0.457) - this node is a cross-community bridge._
 - **Are the 131 inferred relationships involving `"node_modules/typescript/lib/typescript.js"()` (e.g. with `forEachChildInBlock()` and `forEachChildInCallOrConstructSignature()`) actually correct?**
   _`"node_modules/typescript/lib/typescript.js"()` has 131 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Id`, `Slug`, `TrackKey` to the rest of the system?**
-  _2337 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `FundSyncLog` be split into smaller, more focused modules?**
-  _Cohesion score 0.03891449052739376 - nodes in this community are weakly interconnected._
-- **Why does `clearApiGetCache()` connect `admin/page.tsx` to `AGENTS.md — Meezan Operating Manual`, `react`?**
-  _High betweenness centrality (0.213) - this node is a cross-community bridge._
+- **What connects `Items`, `Page`, `PageSize` to the rest of the system?**
+  _2364 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `setOriginalNode` be split into smaller, more focused modules?**
+  _Cohesion score 0.04602675059008655 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `web/package.json` to `markets/page.tsx`, `assistant/page.tsx`, `expense-tracker-engine.ts`, `PortfolioOptimizer.tsx`, `fund-display.ts`, `admin/page.tsx`, `stock-pivot.ts`, `AnimatedIcons.tsx`?**
+  _High betweenness centrality (0.199) - this node is a cross-community bridge._
 - **Are the 124 inferred relationships involving `createTypeChecker()` (e.g. with `canHaveConstantValue()` and `checkAndReportErrorForInvalidInitializer()`) actually correct?**
   _`createTypeChecker()` has 124 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Meezan.Domain.Entities` be split into smaller, more focused modules?**
-  _Cohesion score 0.014250182078025588 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.010330020856336646 - nodes in this community are weakly interconnected._

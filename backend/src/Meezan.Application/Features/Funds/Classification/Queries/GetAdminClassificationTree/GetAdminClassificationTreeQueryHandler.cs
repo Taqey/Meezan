@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetAdminClassificationTree;
 
-public sealed class GetAdminClassificationTreeQueryHandler : IRequestHandler<GetAdminClassificationTreeQuery, Result<List<AdminClassificationNodeDto>>>
+public sealed class GetAdminClassificationTreeQueryHandler : IRequestHandler<GetAdminClassificationTreeQuery, ApiResponse<List<AdminClassificationNodeDto>>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -21,7 +21,7 @@ public sealed class GetAdminClassificationTreeQueryHandler : IRequestHandler<Get
         _classification = classification;
     }
 
-    public async Task<Result<List<AdminClassificationNodeDto>>> Handle(GetAdminClassificationTreeQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<AdminClassificationNodeDto>>> Handle(GetAdminClassificationTreeQuery request, CancellationToken cancellationToken)
     {
         var nodes = await _nodeRepo.GetAllAsync(request.IncludeDeleted, cancellationToken);
         var funds = (await _fundRepo.GetAllAsync(cancellationToken)).Where(f => f.IsActive).ToList();
@@ -48,7 +48,7 @@ public sealed class GetAdminClassificationTreeQueryHandler : IRequestHandler<Get
         }
         foreach (var n in nodes.Where(n => n.ParentId == null)) TotalOf(n.Id);
 
-        return nodes.Select(n => new AdminClassificationNodeDto
+        return ApiResponse<List<AdminClassificationNodeDto>>.Success(nodes.Select(n => new AdminClassificationNodeDto
         {
             Id = n.Id,
             ParentId = n.ParentId,
@@ -74,6 +74,6 @@ public sealed class GetAdminClassificationTreeQueryHandler : IRequestHandler<Get
             UpdatedBy = n.UpdatedBy,
             DirectCount = direct.GetValueOrDefault(n.Id),
             TotalCount = total.GetValueOrDefault(n.Id)
-        }).ToList();
+        }).ToList());
     }
 }

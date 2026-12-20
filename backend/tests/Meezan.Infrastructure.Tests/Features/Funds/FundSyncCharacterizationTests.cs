@@ -101,11 +101,11 @@ public class FundSyncCharacterizationTests : IClassFixture<WebApplicationFactory
     {
         using var scope = _factory.Services.CreateScope();
         var result = await scope.ServiceProvider.GetRequiredService<ISender>().Send(new RunFundSyncCommand(by));
-        if (result.IsFailure)
+        if (!result.IsSuccess)
         {
-            throw new BadRequestException(result.Error.Message);
+            throw new BadRequestException(result.Message);
         }
-        return result.Value;
+        return result.Data!;
     }
 
     private void ScriptThreeFunds()
@@ -373,7 +373,7 @@ public class FundSyncCharacterizationTests : IClassFixture<WebApplicationFactory
 
         BackfillFundLogosResultDto result;
         using (var scope = _factory.Services.CreateScope())
-            result = (await scope.ServiceProvider.GetRequiredService<ISender>().Send(new BackfillFundLogosCommand())).Value;
+            result = (await scope.ServiceProvider.GetRequiredService<ISender>().Send(new BackfillFundLogosCommand())).Data!;
 
         Assert.Equal(1, result.Stored);
         await WithDb(async db =>

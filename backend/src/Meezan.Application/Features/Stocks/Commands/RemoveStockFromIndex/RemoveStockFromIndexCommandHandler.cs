@@ -3,14 +3,15 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Shariah;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Shariah;
+using Meezan.Application.Features.Stocks.Services;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 
 namespace Meezan.Application.Features.Stocks.Commands.RemoveStockFromIndex;
 
-public sealed class RemoveStockFromIndexCommandHandler : IRequestHandler<RemoveStockFromIndexCommand, Result>
+public sealed class RemoveStockFromIndexCommandHandler : IRequestHandler<RemoveStockFromIndexCommand, ApiResponse>
 {
     private readonly IStockRepository _stockRepository;
     private readonly IIndexRepository _indexRepository;
@@ -35,12 +36,12 @@ public sealed class RemoveStockFromIndexCommandHandler : IRequestHandler<RemoveS
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result> Handle(RemoveStockFromIndexCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse> Handle(RemoveStockFromIndexCommand request, CancellationToken cancellationToken)
     {
         var constituent = await _indexRepository.GetConstituentWithIndexAsync(request.StockId, request.IndexId, cancellationToken);
         if (constituent is null)
         {
-            return Error.NotFound("ConstituentNotFound", $"Constituent for stock {request.StockId} and index {request.IndexId} not found.");
+            return ApiResponse.NotFound($"Constituent for stock {request.StockId} and index {request.IndexId} not found.");
         }
 
         var wasShariah = constituent.Index != null
@@ -50,56 +51,16 @@ public sealed class RemoveStockFromIndexCommandHandler : IRequestHandler<RemoveS
 
         if (wasShariah)
         {
-            await RecomputeOverallAsync(request.StockId, cancellationToken);
+            await StockIndexOverallRecomputer.RecomputeOverallAsync(
+                request.StockId,
+                isShariahIndexMember: false,
+                _complianceRepository,
+                _metricsRepository,
+                _opinionRepository,
+                cancellationToken);
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
-        return Result.Success();
-    }
-
-    private async Task RecomputeOverallAsync(int stockId, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var compliance = await _complianceRepository.GetByStockIdAsync(stockId, cancellationToken);
-            var metrics = await _metricsRepository.GetByStockIdAsync(stockId, cancellationToken);
-            bool member = false; // being removed from Shariah index right now
-            if (compliance == null)
-            {
-                if (!member) return;
-                var now = DateTime.UtcNow;
-                compliance = new ShariahCompliance
-                {
-                    StockId = stockId,
-                    Status = ShariahStatus.Pending,
-                    HasShariahBoard = false,
-                    LastCheckedAt = now,
-                    UpdatedAt = now
-                };
-                if (metrics != null)
-                {
-                    var halal = ShariahVerdictService.ComputeForStock(metrics, compliance);
-                    ShariahVerdictService.TryApplyHalal(compliance, halal);
-                }
-                await _complianceRepository.AddAsync(compliance, cancellationToken);
-            }
-            else
-            {
-                if (compliance.HalalStatus == null && metrics != null)
-                {
-                    var halal = ShariahVerdictService.ComputeForStock(metrics, compliance);
-                    ShariahVerdictService.TryApplyHalal(compliance, halal);
-                }
-                _complianceRepository.Update(compliance);
-            }
-
-            var opinions = await _opinionRepository.GetByStockIdAsync(stockId, cancellationToken);
-            ShariahVerdictService.ApplyOverall(
-                compliance, metrics?.EffectiveCoreActivityCompliant, opinions, member);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[Verdict] overall recompute failed for stock {stockId} ({ex.Message}); keeping previous stored value.");
-        }
+        return ApiResponse.Success();
     }
 }

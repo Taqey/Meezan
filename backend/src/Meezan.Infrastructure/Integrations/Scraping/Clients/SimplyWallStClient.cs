@@ -1,11 +1,10 @@
+using Meezan.Application.Common.Interfaces.Integrations;
+using Meezan.Domain.Services;
+using Microsoft.Extensions.Logging;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Domain.Services;
-using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.Integrations.Scraping.Clients;
 

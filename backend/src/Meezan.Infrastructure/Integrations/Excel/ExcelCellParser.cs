@@ -1,7 +1,7 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using ClosedXML.Excel;
 using Meezan.Application.Common.Models.Stocks;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Meezan.Infrastructure.Integrations.Excel;
 

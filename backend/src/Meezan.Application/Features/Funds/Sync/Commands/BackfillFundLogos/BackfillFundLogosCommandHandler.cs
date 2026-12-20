@@ -1,10 +1,10 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Funds.Sync.Commands.BackfillFundLogos;
 
-public sealed class BackfillFundLogosCommandHandler : IRequestHandler<BackfillFundLogosCommand, Result<BackfillFundLogosResultDto>>
+public sealed class BackfillFundLogosCommandHandler : IRequestHandler<BackfillFundLogosCommand, ApiResponse<BackfillFundLogosResultDto>>
 {
     private readonly IFundLogoBackfillService _syncService;
 
@@ -13,9 +13,9 @@ public sealed class BackfillFundLogosCommandHandler : IRequestHandler<BackfillFu
         _syncService = syncService;
     }
 
-    public async Task<Result<BackfillFundLogosResultDto>> Handle(BackfillFundLogosCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<BackfillFundLogosResultDto>> Handle(BackfillFundLogosCommand request, CancellationToken cancellationToken)
     {
         var stored = await _syncService.BackfillLogosAsync(cancellationToken);
-        return new BackfillFundLogosResultDto(stored, $"Downloaded {stored} fund logo(s).");
+        return ApiResponse<BackfillFundLogosResultDto>.Success(new BackfillFundLogosResultDto(stored, $"Downloaded {stored} fund logo(s)."));
     }
 }

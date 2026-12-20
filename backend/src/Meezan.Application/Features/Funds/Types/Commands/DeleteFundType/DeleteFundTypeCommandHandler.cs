@@ -1,13 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.DeleteFundType;
 
-public sealed class DeleteFundTypeCommandHandler : IRequestHandler<DeleteFundTypeCommand, Result<DeleteFundTypeResultDto>>
+public sealed class DeleteFundTypeCommandHandler : IRequestHandler<DeleteFundTypeCommand, ApiResponse<DeleteFundTypeResultDto>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
     private readonly IFundTypeOverrideRepository _typeOverrideRepo;
@@ -29,12 +30,12 @@ public sealed class DeleteFundTypeCommandHandler : IRequestHandler<DeleteFundTyp
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<DeleteFundTypeResultDto>> Handle(DeleteFundTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<DeleteFundTypeResultDto>> Handle(DeleteFundTypeCommand request, CancellationToken cancellationToken)
     {
         var t = await _typeDefRepo.GetByIdAsync(request.Id, cancellationToken);
         if (t == null)
         {
-            return Error.NotFound("FundTypeDefinitionNotFound", "");
+            return ApiResponse<DeleteFundTypeResultDto>.NotFound("FundTypeDefinitionNotFound");
         }
 
         var fundCount = await _typeOverrideRepo.CountByDefinitionIdAsync(request.Id, cancellationToken);
@@ -44,10 +45,9 @@ public sealed class DeleteFundTypeCommandHandler : IRequestHandler<DeleteFundTyp
 
         if (!request.Confirm && fundCount > 0)
         {
-            return Error.Validation(
-                "ConfirmRequired",
+            return ApiResponse<DeleteFundTypeResultDto>.Failure(
                 $"Type has {fundCount} fund(s). Pass confirm=true to delete.",
-                new { message = $"Type has {fundCount} fund(s). Pass confirm=true to delete.", fundCount });
+                ErrorType.Validation);
         }
 
         t.IsDeleted = true;
@@ -73,6 +73,6 @@ public sealed class DeleteFundTypeCommandHandler : IRequestHandler<DeleteFundTyp
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new DeleteFundTypeResultDto("Type deleted", fundCount);
+        return ApiResponse<DeleteFundTypeResultDto>.Success(new DeleteFundTypeResultDto("Type deleted", fundCount));
     }
 }

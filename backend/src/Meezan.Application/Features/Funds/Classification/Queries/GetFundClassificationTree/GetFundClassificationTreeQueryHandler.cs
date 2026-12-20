@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 
 namespace Meezan.Application.Features.Funds.Classification.Queries.GetFundClassificationTree;
 
-public sealed class GetFundClassificationTreeQueryHandler : IRequestHandler<GetFundClassificationTreeQuery, Result<List<FundClassificationTreeDto>>>
+public sealed class GetFundClassificationTreeQueryHandler : IRequestHandler<GetFundClassificationTreeQuery, ApiResponse<List<FundClassificationTreeDto>>>
 {
     private readonly IFundReadQuery _readQuery;
 
@@ -14,8 +14,8 @@ public sealed class GetFundClassificationTreeQueryHandler : IRequestHandler<GetF
         _readQuery = readQuery;
     }
 
-    public async Task<Result<List<FundClassificationTreeDto>>> Handle(GetFundClassificationTreeQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<FundClassificationTreeDto>>> Handle(GetFundClassificationTreeQuery request, CancellationToken cancellationToken)
     {
-        return await _readQuery.GetClassificationTreeAsync(cancellationToken);
+        return ApiResponse<List<FundClassificationTreeDto>>.Success(await _readQuery.GetClassificationTreeAsync(cancellationToken));
     }
 }

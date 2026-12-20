@@ -1,0 +1,26 @@
+using Meezan.Application.Features.Auth.Dtos;
+
+namespace Meezan.Application.Common.Interfaces.Security;
+
+public interface IIdentityAuthService
+{
+    Task<AuthActionResult<AuthSessionResultDto>> RegisterAsync(
+        string? email,
+        string? password,
+        string? fullName,
+        string? phoneNumber,
+        CancellationToken cancellationToken);
+
+    Task<AuthActionResult<LoginOutcomeDto>> LoginAsync(
+        string? email,
+        string? password,
+        CancellationToken cancellationToken);
+
+    Task<AuthActionResult<AuthSessionResultDto>> RefreshAsync(
+        string? refreshToken,
+        CancellationToken cancellationToken);
+
+    Task LogoutAsync(string? refreshToken, CancellationToken cancellationToken);
+
+    Task<AuthActionResult<AuthUserProfileDto>> GetCurrentUserAsync(string? userId);
+}

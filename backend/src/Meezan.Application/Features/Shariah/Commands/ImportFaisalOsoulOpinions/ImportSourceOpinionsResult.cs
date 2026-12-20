@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Meezan.Application.Features.Shariah.Commands.ImportFaisalOsoulOpinions;
 
 public record ImportSourceOpinionsResult(

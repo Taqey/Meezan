@@ -2,10 +2,10 @@ namespace Meezan.Application.Features.Funds.Categories.Queries.GetAllCategories;
 
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
-public class GetAllCategoriesQueryHandler : IRequestHandler<GetAllCategoriesQuery, Result<List<FundCategory>>>
+public class GetAllCategoriesQueryHandler : IRequestHandler<GetAllCategoriesQuery, ApiResponse<List<FundCategory>>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
 
@@ -14,8 +14,8 @@ public class GetAllCategoriesQueryHandler : IRequestHandler<GetAllCategoriesQuer
         _categoryRepo = categoryRepo;
     }
 
-    public async Task<Result<List<FundCategory>>> Handle(GetAllCategoriesQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<FundCategory>>> Handle(GetAllCategoriesQuery request, CancellationToken cancellationToken)
     {
-        return await _categoryRepo.GetAllAsync(request.IncludeDeleted, cancellationToken);
+        return ApiResponse<List<FundCategory>>.Success(await _categoryRepo.GetAllAsync(request.IncludeDeleted, cancellationToken));
     }
 }

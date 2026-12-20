@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { SectorRow, StockRow } from '@/components/markets/types';
 import { formatMarketCap } from '@/components/markets/types';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { SortDir } from '@/lib/stock-valuation';
 import type { TreemapItem } from '@/lib/treemap';
 import { parseSectorContribChangeMap } from './markets-helpers';
@@ -23,8 +23,9 @@ export function useMarketsSectorsTab(params: {
   const ensureSectorsList = useCallback(async () => {
     if (sectors.length > 0) return;
     try {
-      const list = await apiFetch<SectorRow[]>('/api/sectors');
-      if (Array.isArray(list)) setSectors(list);
+      const raw = await apiFetch<PaginatedOrList<SectorRow>>('/api/sectors');
+      const list = unwrapPaginationItems<SectorRow>(raw);
+      if (list.length > 0) setSectors(list);
     } catch {
       // ignore
     }
@@ -32,8 +33,9 @@ export function useMarketsSectorsTab(params: {
 
   const fetchSectorsTab = useCallback(
     async (isActive: () => boolean) => {
-      const list = await apiFetch<SectorRow[]>('/api/sectors');
+      const raw = await apiFetch<PaginatedOrList<SectorRow>>('/api/sectors');
       if (!isActive()) return;
+      const list = unwrapPaginationItems<SectorRow>(raw);
       const q = search.trim().toLowerCase();
       const filtered = q ? list.filter((s) => (s.nameAr || '').toLowerCase().includes(q)) : list;
       setSectors(filtered);

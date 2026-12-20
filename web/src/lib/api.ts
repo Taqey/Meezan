@@ -1,4 +1,20 @@
-﻿export const API_BASE =
+﻿import { ApiError, unwrapApiResponse } from './api/contracts';
+
+export {
+  ApiError,
+  formatApiError,
+  isApiHttpResponse,
+  unwrapApiResponse,
+  unwrapPagination,
+  unwrapPaginationItems,
+  type ApiErrorResponse,
+  type ApiHttpMessageResponse,
+  type ApiHttpResponse,
+  type PaginatedOrList,
+  type PaginationDto,
+} from './api/contracts';
+
+export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || 'https://meezaan.runasp.net';
 
 const ACCESS_KEY = 'meezan_access_token';
@@ -68,7 +84,12 @@ export async function refreshAccessToken(): Promise<AuthSession | null> {
         saveStoredSession(null);
         return null;
       }
-      const data = await res.json();
+      const raw = await res.json();
+      const data = unwrapApiResponse<AuthSession>(raw);
+      if (!data?.accessToken || !data?.refreshToken || !data?.user) {
+        saveStoredSession(null);
+        return null;
+      }
       const next: AuthSession = {
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
@@ -116,17 +137,20 @@ async function apiFetchUncached<T = unknown>(
 
   if (!res.ok) {
     let msg = `HTTP ${res.status}`;
+    let traceId: string | undefined;
     try {
       const err = await res.json();
       if (err?.message) msg = err.message;
+      if (typeof err?.traceId === 'string' && err.traceId) traceId = err.traceId;
     } catch {
       // ignore non-json error body
     }
-    throw new Error(msg);
+    throw new ApiError(msg, res.status, traceId);
   }
 
   if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  const raw = await res.json();
+  return unwrapApiResponse<T>(raw);
 }
 
 

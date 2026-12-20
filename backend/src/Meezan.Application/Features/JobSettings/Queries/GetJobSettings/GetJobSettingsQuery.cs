@@ -1,6 +1,6 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.JobSettings.Queries.GetJobSettings;
 
-public record GetJobSettingsQuery() : IRequest<Result<Dictionary<string, bool>>>;
+public record GetJobSettingsQuery() : IRequest<ApiResponse<Dictionary<string, bool>>>;

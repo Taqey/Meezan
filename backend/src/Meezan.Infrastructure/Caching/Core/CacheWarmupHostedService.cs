@@ -1,6 +1,5 @@
-using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Caching;
-using Microsoft.Extensions.Configuration;
+using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

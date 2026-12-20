@@ -1,5 +1,4 @@
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Models.Funds;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Infrastructure.Funds.Sync;

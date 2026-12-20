@@ -1,168 +1,204 @@
+using MediatR;
+using Meezan.Application.Features.Auth.Commands.Login;
+using Meezan.Application.Features.Auth.Commands.Logout;
+using Meezan.Application.Features.Auth.Commands.RefreshToken;
+using Meezan.Application.Features.Auth.Commands.Register;
+using Meezan.Application.Features.Auth.Dtos;
+using Meezan.Application.Features.Auth.Queries.GetCurrentUser;
 using Meezan.WebApi.Contracts.Auth;
-using System.Security.Claims;
-using Meezan.Infrastructure.Identity;
-using Meezan.Infrastructure.Identity;
+using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Extensions;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Meezan.WebApi.Controllers.Public;
 
+/// <summary>
+/// Handles user registration, login, token refresh rotation, logout, and current user profile retrieval.
+/// </summary>
 [ApiController]
 [Route("api/auth")]
 public class AuthController : ControllerBase
 {
-    private readonly UserManager<ApplicationUser> _userManager;
-    private readonly RoleManager<IdentityRole> _roleManager;
-    private readonly IAuthTokenService _tokenService;
-    private readonly ITwoFactorService _twoFactorService;
+    private readonly IMediator _mediator;
     private readonly ILogger<AuthController> _logger;
 
     public AuthController(
-        UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole> roleManager,
-        IAuthTokenService tokenService,
-        ITwoFactorService twoFactorService,
+        IMediator mediator,
         ILogger<AuthController> logger)
     {
-        _userManager = userManager;
-        _roleManager = roleManager;
-        _tokenService = tokenService;
-        _twoFactorService = twoFactorService;
+        _mediator = mediator;
         _logger = logger;
     }
 
-
+    /// <summary>
+    /// Registers a new user account and issues an initial authentication session.
+    /// </summary>
+    /// <param name="req">Registration details payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>The created authentication session and user profile.</returns>
+    /// <response code="200">User registered successfully.</response>
+    /// <response code="400">Invalid registration payload.</response>
+    /// <response code="409">Email or phone number is already registered.</response>
     [HttpPost("register")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Register([FromBody] RegisterRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthSessionResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ApiHttpResponse<AuthSessionResultDto>>> Register(
+        [FromBody] RegisterRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
-            return BadRequest(new { message = "البريد الإلكتروني وكلمة المرور مطلوبان." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new RegisterCommand(req.Email, req.Password, req.FullName, req.PhoneNumber), ct);
 
-        var email = req.Email.Trim().ToLowerInvariant();
-        if (await _userManager.FindByEmailAsync(email) is not null)
-            return Conflict(new { message = "هذا البريد الإلكتروني مسجل بالفعل." });
-
-        var phone = string.IsNullOrWhiteSpace(req.PhoneNumber) ? null : req.PhoneNumber.Trim();
-        var user = new ApplicationUser
+        if (!result.IsSuccess)
         {
-            UserName = email,
-            Email = email,
-            EmailConfirmed = true,
-            PhoneNumber = phone,
-            PhoneNumberConfirmed = !string.IsNullOrWhiteSpace(phone),
-            FullName = string.IsNullOrWhiteSpace(req.FullName) ? email.Split('@')[0] : req.FullName.Trim()
-        };
+            _logger.LogWarning(
+                "Register failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-        var create = await _userManager.CreateAsync(user, req.Password);
-        if (!create.Succeeded)
-            return BadRequest(new { message = TranslateIdentityErrors(create.Errors) });
-
-        if (!await _roleManager.RoleExistsAsync(IdentitySeeder.RoleUser))
-        {
-            await _roleManager.CreateAsync(new IdentityRole(IdentitySeeder.RoleUser));
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Registration failed.", traceId));
         }
 
-        var roleRes = await _userManager.AddToRoleAsync(user, IdentitySeeder.RoleUser);
-        if (!roleRes.Succeeded)
-        {
-            _logger.LogWarning("Could not assign User role to {Email}: {Errors}",
-                email, string.Join("; ", roleRes.Errors.Select(e => e.Description)));
-        }
-
-        var session = await _tokenService.IssueSessionAsync(user, ct);
-        return Ok(session);
+        return Ok(new ApiHttpResponse<AuthSessionResultDto>(
+            Message: "User registered successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Authenticates a user and returns either an authentication session or a two-factor challenge.
+    /// </summary>
+    /// <param name="req">Login credentials payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Login outcome containing either the session or a 2FA challenge.</returns>
+    /// <response code="200">Login succeeded or requires two-factor verification.</response>
+    /// <response code="400">Invalid login payload.</response>
+    /// <response code="401">Invalid credentials.</response>
     [HttpPost("login")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Login([FromBody] LoginRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<LoginOutcomeDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<LoginOutcomeDto>>> Login(
+        [FromBody] LoginRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
-            return BadRequest(new { message = "البريد الإلكتروني وكلمة المرور مطلوبان." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new LoginCommand(req.Email, req.Password), ct);
 
-        var email = req.Email.Trim().ToLowerInvariant();
-        var user = await _userManager.FindByEmailAsync(email);
-        if (user is null)
-            return Unauthorized(new { message = "بيانات الدخول غير صحيحة." });
-
-        if (await _userManager.IsLockedOutAsync(user))
-            return StatusCode(StatusCodes.Status429TooManyRequests, new { message = "تم قفل الحساب مؤقتاً بسبب محاولات دخول فاشلة متكررة. حاول مرة أخرى بعد 15 دقيقة." });
-
-        if (!await _userManager.CheckPasswordAsync(user, req.Password))
+        if (!result.IsSuccess)
         {
-            await _userManager.AccessFailedAsync(user);
-            return Unauthorized(new { message = "بيانات الدخول غير صحيحة." });
+            _logger.LogWarning(
+                "Login failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
+
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Login failed.", traceId));
         }
 
-        await _userManager.ResetAccessFailedCountAsync(user);
+        var message = result.Data!.Challenge is not null
+            ? "Two-factor authentication required"
+            : "Login successful";
 
-        if (user.TwoFactorEnabled)
-        {
-            var challengeToken = _twoFactorService.CreateLoginChallenge(user);
-            return Ok(new
-            {
-                requiresTwoFactor = true,
-                challengeToken,
-                hasPhone = !string.IsNullOrWhiteSpace(user.PhoneNumber),
-                hasEmail = !string.IsNullOrWhiteSpace(user.Email)
-            });
-        }
-
-        var session = await _tokenService.IssueSessionAsync(user, ct);
-        return Ok(session);
+        return Ok(new ApiHttpResponse<LoginOutcomeDto>(
+            Message: message,
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Rotates a valid refresh token and issues a new authentication session.
+    /// </summary>
+    /// <param name="req">Refresh token payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Refreshed authentication session.</returns>
+    /// <response code="200">Token refreshed successfully.</response>
+    /// <response code="401">Refresh token is invalid, expired, or reused.</response>
     [HttpPost("refresh")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Refresh([FromBody] RefreshRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthSessionResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<AuthSessionResultDto>>> Refresh(
+        [FromBody] RefreshRequest req,
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(req.RefreshToken))
-            return BadRequest(new { message = "RefreshToken مطلوب." });
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new RefreshTokenCommand(req.RefreshToken), ct);
 
-        var (session, error, unauthorized) = await _tokenService.RefreshAsync(req.RefreshToken, ct);
-        if (session is null)
-            return unauthorized ? Unauthorized(new { message = error }) : BadRequest(new { message = error });
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Token refresh failed | StatusCode={StatusCode} | Reason={Reason} | TraceId={TraceId}",
+                result.StatusCode,
+                result.ErrorMessage,
+                traceId);
 
-        return Ok(session);
+            return StatusCode(result.StatusCode, new ApiErrorResponse(result.ErrorMessage ?? "Token refresh failed.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<AuthSessionResultDto>(
+            Message: "Token refreshed successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 
+    /// <summary>
+    /// Revokes the provided refresh token and ends the user session.
+    /// </summary>
+    /// <param name="req">Logout request containing the refresh token to revoke.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Logout confirmation message.</returns>
+    /// <response code="200">Logged out successfully.</response>
     [HttpPost("logout")]
     [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
-    public async Task<IActionResult> Logout([FromBody] LogoutRequest req, CancellationToken ct)
+    [ProducesResponseType(typeof(ApiHttpMessageResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpMessageResponse>> Logout(
+        [FromBody] LogoutRequest req,
+        CancellationToken ct)
     {
-        await _tokenService.RevokeRefreshTokenAsync(req.RefreshToken, ct);
-        return NoContent();
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        await _mediator.Send(new LogoutCommand(req.RefreshToken), ct);
+
+        return Ok(new ApiHttpMessageResponse(
+            Message: "Logged out successfully",
+            TraceId: traceId));
     }
 
+    /// <summary>
+    /// Returns the authenticated user's profile summary.
+    /// </summary>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Current authenticated user profile.</returns>
+    /// <response code="200">User profile retrieved successfully.</response>
+    /// <response code="401">User is not authenticated.</response>
     [Authorize]
     [HttpGet("me")]
-    public async Task<IActionResult> Me()
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthUserProfileDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<AuthUserProfileDto>>> Me(CancellationToken ct)
     {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-        if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new GetCurrentUserQuery(), ct);
 
-        var user = await _userManager.FindByIdAsync(userId);
-        if (user is null) return Unauthorized();
-
-        var dto = await _tokenService.BuildUserDtoAsync(user);
-        return Ok(dto);
-    }
-
-    private static string TranslateIdentityErrors(IEnumerable<IdentityError> errors)
-    {
-        var mapped = errors.Select(e => e.Code switch
+        if (!result.IsSuccess)
         {
-            "DuplicateEmail" or "DuplicateUserName" => "هذا البريد الإلكتروني مسجل بالفعل.",
-            "InvalidEmail" => "صيغة البريد الإلكتروني غير صحيحة.",
-            "PasswordTooShort" => "كلمة المرور يجب أن تكون 8 أحرف على الأقل.",
-            "PasswordRequiresDigit" => "كلمة المرور يجب أن تحتوي على رقم واحد على الأقل.",
-            "PasswordRequiresLower" => "كلمة المرور يجب أن تحتوي على حرف إنجليزي صغير على الأقل.",
-            _ => e.Description
-        });
-        return string.Join(" ", mapped);
+            _logger.LogWarning(
+                "Get current user failed | Reason={Reason} | TraceId={TraceId}",
+                result.ErrorMessage,
+                traceId);
+
+            return Unauthorized(new ApiErrorResponse(result.ErrorMessage ?? "Unauthorized.", traceId));
+        }
+
+        return Ok(new ApiHttpResponse<AuthUserProfileDto>(
+            Message: "User profile retrieved successfully",
+            TraceId: traceId,
+            Data: result.Data));
     }
 }

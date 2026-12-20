@@ -3,12 +3,12 @@ using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Stocks.DTOs;
 
 namespace Meezan.Application.Features.Stocks.Commands.AssignSector;
 
-public sealed class AssignSectorCommandHandler : IRequestHandler<AssignSectorCommand, Result<StockManagementItemDto>>
+public sealed class AssignSectorCommandHandler : IRequestHandler<AssignSectorCommand, ApiResponse<StockManagementItemDto>>
 {
     private readonly IStockRepository _stockRepository;
     private readonly ISectorRepository _sectorRepository;
@@ -30,18 +30,18 @@ public sealed class AssignSectorCommandHandler : IRequestHandler<AssignSectorCom
         _sectorDailyService = sectorDailyService;
     }
 
-    public async Task<Result<StockManagementItemDto>> Handle(AssignSectorCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<StockManagementItemDto>> Handle(AssignSectorCommand request, CancellationToken cancellationToken)
     {
         var stock = await _stockRepository.GetByIdWithSectorAsync(request.StockId, cancellationToken);
         if (stock is null)
         {
-            return Error.NotFound("StockNotFound", $"Stock with Id {request.StockId} not found.");
+            return ApiResponse<StockManagementItemDto>.NotFound($"Stock with Id {request.StockId} not found.");
         }
 
         var sector = await _sectorRepository.GetByIdAsync(request.SectorId, cancellationToken);
         if (sector is null)
         {
-            return Error.Validation("SectorNotFound", $"Sector with Id {request.SectorId} does not exist.");
+            return ApiResponse<StockManagementItemDto>.Failure($"Sector with Id {request.SectorId} does not exist.");
         }
 
         var oldSectorId = stock.SectorId;
@@ -76,9 +76,9 @@ public sealed class AssignSectorCommandHandler : IRequestHandler<AssignSectorCom
             // Non-blocking
         }
 
-        return new StockManagementItemDto(
+        return ApiResponse<StockManagementItemDto>.Success(new StockManagementItemDto(
             stock.Id, stock.Ticker, stock.NameAr, stock.NameEn,
             stock.SectorId, sector.NameAr, sector.NameEn,
-            stock.IsManual, stock.IsActive);
+            stock.IsManual, stock.IsActive));
     }
 }

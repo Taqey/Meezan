@@ -1,15 +1,9 @@
-using System.Text.Json;
-using Meezan.Application.Common.Models.Caching;
 using Meezan.Domain.Entities;
 using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
 using StackExchange.Redis;
-using Xunit;
 
 namespace Meezan.Infrastructure.Tests.Features.Funds;
 

@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Storage;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Shariah.DTOs;
 
 namespace Meezan.Application.Features.Shariah.Queries.GetSourcePdfsStatus;
 
-public sealed class GetSourcePdfsStatusQueryHandler : IRequestHandler<GetSourcePdfsStatusQuery, Result<List<SourcePdfStatusDto>>>
+public sealed class GetSourcePdfsStatusQueryHandler : IRequestHandler<GetSourcePdfsStatusQuery, ApiResponse<List<SourcePdfStatusDto>>>
 {
     private readonly IShariahSourcePdfStorage _storage;
 
@@ -14,8 +14,9 @@ public sealed class GetSourcePdfsStatusQueryHandler : IRequestHandler<GetSourceP
         _storage = storage;
     }
 
-    public async Task<Result<List<SourcePdfStatusDto>>> Handle(GetSourcePdfsStatusQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<List<SourcePdfStatusDto>>> Handle(GetSourcePdfsStatusQuery request, CancellationToken cancellationToken)
     {
-        return await _storage.GetSourcePdfsStatusAsync(cancellationToken);
+        var items = await _storage.GetSourcePdfsStatusAsync(cancellationToken);
+        return ApiResponse<List<SourcePdfStatusDto>>.Success(items);
     }
 }

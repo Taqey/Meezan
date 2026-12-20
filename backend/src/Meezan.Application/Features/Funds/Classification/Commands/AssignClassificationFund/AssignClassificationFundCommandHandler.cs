@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.AssignClassificationFund;
 
-public sealed class AssignClassificationFundCommandHandler : IRequestHandler<AssignClassificationFundCommand, Result<AssignClassificationFundResultDto>>
+public sealed class AssignClassificationFundCommandHandler : IRequestHandler<AssignClassificationFundCommand, ApiResponse<AssignClassificationFundResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundClassificationNodeRepository _nodeRepo;
@@ -28,15 +29,15 @@ public sealed class AssignClassificationFundCommandHandler : IRequestHandler<Ass
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<AssignClassificationFundResultDto>> Handle(AssignClassificationFundCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<AssignClassificationFundResultDto>> Handle(AssignClassificationFundCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
         if (fund == null)
-            return Error.NotFound("FundNotFound", "الصندوق غير موجود.");
+            return ApiResponse<AssignClassificationFundResultDto>.NotFound("الصندوق غير موجود.");
 
         var node = await _nodeRepo.GetByIdAsync(request.NodeId, includeDeleted: true, cancellationToken);
         if (node == null || node.IsDeleted)
-            return Error.Validation("InvalidNode", "العقدة غير صالحة.");
+            return ApiResponse<AssignClassificationFundResultDto>.Failure("العقدة غير صالحة.", ErrorType.Validation);
 
         var manual = await _overrideRepo.GetByFundIdAsync(request.FundId, cancellationToken);
         foreach (var m in manual.Where(m => m.CreatedBy != "AutoSync" && m.Action == ClassificationOverrideAction.Include && m.NodeId != request.NodeId))
@@ -76,11 +77,11 @@ public sealed class AssignClassificationFundCommandHandler : IRequestHandler<Ass
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new AssignClassificationFundResultDto
+        return ApiResponse<AssignClassificationFundResultDto>.Success(new AssignClassificationFundResultDto
         {
             Message = "Fund assigned",
             FundId = request.FundId,
             NodeId = request.NodeId
-        };
+        });
     }
 }

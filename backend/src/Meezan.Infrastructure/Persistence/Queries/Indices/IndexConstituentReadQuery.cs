@@ -4,7 +4,6 @@ using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Application.Common.Models.Caching;
 using Meezan.Application.Common.Models.Indices;
 using Meezan.Application.Features.Shariah.DTOs;
-using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -252,21 +251,6 @@ public sealed class IndexConstituentReadQuery : IIndexConstituentReadQuery
     }
 
     // ── Fresh data: ONE query for market/verdict fields + ONE for stored opinions ───────────────
-
-    private sealed class FreshRow
-    {
-        public int Id { get; init; }
-        public string? ShariahStatus { get; init; }
-        public decimal? ClosingPrice { get; init; }
-        public string? Currency { get; init; }
-        public decimal? ChangePct { get; init; }
-        public decimal? FairValue { get; init; }
-        public string? PriceComparison { get; init; }
-        public decimal? FairValueDiffPct { get; init; }
-        public bool HasShariahBoard { get; init; }
-        public bool CoreOk { get; init; }
-        public decimal? MarketCap { get; init; }
-    }
 
     private async Task<(Dictionary<int, FreshRow> Fresh, Dictionary<int, List<ShariahSourceOpinionDto>> Opinions)> LoadFreshAsync(
         List<int> ids, CancellationToken ct)

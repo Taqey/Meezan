@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.System;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.JobSettings.Commands.UpdateJobSetting;
 
-public class UpdateJobSettingCommandHandler : IRequestHandler<UpdateJobSettingCommand, Result<UpdateJobSettingResultDto>>
+public class UpdateJobSettingCommandHandler : IRequestHandler<UpdateJobSettingCommand, ApiResponse<UpdateJobSettingResultDto>>
 {
     private readonly IJobSettingRepository _repository;
     private readonly IUnitOfWork _unitOfWork;
@@ -17,7 +17,7 @@ public class UpdateJobSettingCommandHandler : IRequestHandler<UpdateJobSettingCo
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<UpdateJobSettingResultDto>> Handle(UpdateJobSettingCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<UpdateJobSettingResultDto>> Handle(UpdateJobSettingCommand request, CancellationToken cancellationToken)
     {
         var row = await _repository.GetByJobKeyAsync(request.JobKey, cancellationToken);
         if (row == null)
@@ -39,7 +39,7 @@ public class UpdateJobSettingCommandHandler : IRequestHandler<UpdateJobSettingCo
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new UpdateJobSettingResultDto(row.JobKey, row.Enabled);
+        return ApiResponse<UpdateJobSettingResultDto>.Success(new UpdateJobSettingResultDto(row.JobKey, row.Enabled));
     }
 }
 

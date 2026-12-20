@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Queries.GetFundTypeById;
 
-public sealed class GetFundTypeByIdQueryHandler : IRequestHandler<GetFundTypeByIdQuery, Result<FundTypeDefinition>>
+public sealed class GetFundTypeByIdQueryHandler : IRequestHandler<GetFundTypeByIdQuery, ApiResponse<FundTypeDefinition>>
 {
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
 
@@ -14,9 +14,11 @@ public sealed class GetFundTypeByIdQueryHandler : IRequestHandler<GetFundTypeByI
         _typeDefRepo = typeDefRepo;
     }
 
-    public async Task<Result<FundTypeDefinition>> Handle(GetFundTypeByIdQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundTypeDefinition>> Handle(GetFundTypeByIdQuery request, CancellationToken cancellationToken)
     {
         var entity = await _typeDefRepo.GetByIdAsync(request.Id, cancellationToken);
-        return entity ?? (Result<FundTypeDefinition>)Error.NotFound("FundTypeDefinitionNotFound", "");
+        return entity is not null
+            ? ApiResponse<FundTypeDefinition>.Success(entity)
+            : ApiResponse<FundTypeDefinition>.NotFound("FundTypeDefinitionNotFound");
     }
 }

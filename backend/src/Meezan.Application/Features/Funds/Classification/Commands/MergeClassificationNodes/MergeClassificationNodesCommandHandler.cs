@@ -1,12 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
+using Meezan.Application.Features.Funds.Classification.Services;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.MergeClassificationNodes;
 
-public sealed class MergeClassificationNodesCommandHandler : IRequestHandler<MergeClassificationNodesCommand, Result<MergeClassificationNodesResultDto>>
+public sealed class MergeClassificationNodesCommandHandler : IRequestHandler<MergeClassificationNodesCommand, ApiResponse<MergeClassificationNodesResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -28,22 +30,22 @@ public sealed class MergeClassificationNodesCommandHandler : IRequestHandler<Mer
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<MergeClassificationNodesResultDto>> Handle(MergeClassificationNodesCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<MergeClassificationNodesResultDto>> Handle(MergeClassificationNodesCommand request, CancellationToken cancellationToken)
     {
         if (request.SourceId == request.TargetId)
-            return Error.Validation("SourceTargetSame", "المصدر والهدف متماثلان.");
+            return ApiResponse<MergeClassificationNodesResultDto>.Failure("المصدر والهدف متماثلان.", ErrorType.Validation);
 
         var source = await _nodeRepo.GetByIdAsync(request.SourceId, includeDeleted: true, cancellationToken);
         var target = await _nodeRepo.GetByIdAsync(request.TargetId, includeDeleted: true, cancellationToken);
         if (source == null || target == null)
-            return Error.NotFound("NodeNotFound", "Source or target node not found.");
+            return ApiResponse<MergeClassificationNodesResultDto>.NotFound("Source or target node not found.");
 
         if (source.IsDeleted || target.IsDeleted)
-            return Error.Validation("CannotMergeDeleted", "لا يمكن دمج عقد محذوفة.");
+            return ApiResponse<MergeClassificationNodesResultDto>.Failure("لا يمكن دمج عقد محذوفة.", ErrorType.Validation);
 
         var desc = await _classification.GetDescendantIdsAsync(source.Id, cancellationToken);
         if (desc.Contains(target.Id))
-            return Error.Validation("CycleDetected", "لا يمكن الدمج في عقدة بنت (دورة).");
+            return ApiResponse<MergeClassificationNodesResultDto>.Failure("لا يمكن الدمج في عقدة بنت (دورة).", ErrorType.Validation);
 
         var allNodes = await _nodeRepo.GetAllAsync(includeDeleted: true, cancellationToken);
         var byParent = allNodes.Where(n => n.ParentId.HasValue).GroupBy(n => n.ParentId!.Value)
@@ -58,7 +60,7 @@ public sealed class MergeClassificationNodesCommandHandler : IRequestHandler<Mer
             c.Level = target.Level + 1;
             c.UpdatedAt = now;
             c.UpdatedBy = "admin";
-            FixSubtreeLevels(c.Id, target.Level + 1, byParent, now);
+            ClassificationSubtreeLevelUpdater.FixSubtreeLevels(c.Id, target.Level + 1, byParent, now);
             _nodeRepo.Update(c);
         }
 
@@ -103,31 +105,11 @@ public sealed class MergeClassificationNodesCommandHandler : IRequestHandler<Mer
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new MergeClassificationNodesResultDto
+        return ApiResponse<MergeClassificationNodesResultDto>.Success(new MergeClassificationNodesResultDto
         {
             Message = "Nodes merged",
             MovedAssignments = moved,
             MovedChildren = children.Count
-        };
-    }
-
-    private static void FixSubtreeLevels(int rootId, int level, Dictionary<int, List<FundClassificationNode>> byParent, DateTime now)
-    {
-        var stack = new Stack<(int Id, int Level)>();
-        stack.Push((rootId, level));
-        while (stack.Count > 0)
-        {
-            var (cur, lv) = stack.Pop();
-            if (byParent.TryGetValue(cur, out var kids))
-            {
-                foreach (var k in kids)
-                {
-                    k.Level = lv + 1;
-                    k.UpdatedAt = now;
-                    k.UpdatedBy = "admin";
-                    stack.Push((k.Id, lv + 1));
-                }
-            }
-        }
+        });
     }
 }

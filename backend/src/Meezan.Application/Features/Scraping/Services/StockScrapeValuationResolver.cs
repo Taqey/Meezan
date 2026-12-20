@@ -101,19 +101,4 @@ public static class StockScrapeValuationResolver
             PbRatio: md?.PbRatio ?? existing?.PbRatio,
             ClosingPrice: md?.ClosingPrice ?? existing?.ClosingPrice);
     }
-
-    private sealed record ValuationValues(
-        decimal? Eps,
-        decimal? PeRatio,
-        decimal? BookValue,
-        decimal? PbRatio,
-        decimal? ClosingPrice)
-    {
-        public bool HasAnyValue =>
-            Eps.HasValue ||
-            PeRatio.HasValue ||
-            BookValue.HasValue ||
-            PbRatio.HasValue ||
-            ClosingPrice.HasValue;
-    }
 }

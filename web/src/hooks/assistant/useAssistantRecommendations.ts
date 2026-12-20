@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { FinancialInput } from '@/lib/finance-engine';
 import type { RecommendedItem } from '@/components/assistant/types';
 
@@ -26,12 +26,21 @@ export function useAssistantRecommendations(
 
     (async () => {
       try {
-        const res = await apiFetch<{ recommendations: RecommendedItem[] }>('/api/public/assistant/recommend-funds', {
+        const res = await apiFetch<
+          PaginatedOrList<RecommendedItem> | { recommendations?: RecommendedItem[] }
+        >('/api/public/assistant/recommend-funds', {
           method: 'POST',
           body: JSON.stringify({ buckets: requestedBuckets, halalOnly }),
         });
-        if (active && Array.isArray(res?.recommendations) && res.recommendations.length > 0) {
-          setRecommendations(res.recommendations);
+        const unwrapped = unwrapPaginationItems<RecommendedItem>(
+          res as PaginatedOrList<RecommendedItem>
+        );
+        const items =
+          unwrapped.length > 0
+            ? unwrapped
+            : (res as { recommendations?: RecommendedItem[] })?.recommendations ?? [];
+        if (active && items.length > 0) {
+          setRecommendations(items);
           setRecsLoading(false);
           return;
         }
@@ -40,15 +49,16 @@ export function useAssistantRecommendations(
       }
 
       try {
-        const fundsRes = await apiFetch<{ items: RecommendedItem['fund'][] }>(
+        const fundsRes = await apiFetch<PaginatedOrList<RecommendedItem['fund']>>(
           `/api/funds?page=1&pageSize=100&sortBy=return1Y&sortDir=desc${halalOnly ? '&isIslamic=true' : ''}`
         );
         if (!active) return;
-        if (fundsRes?.items && fundsRes.items.length > 0) {
+        const funds = unwrapPaginationItems<RecommendedItem['fund']>(fundsRes);
+        if (funds.length > 0) {
           const used = new Set<number>();
           const mapped: RecommendedItem[] = [];
           for (const key of requestedBuckets) {
-            const match = fundsRes.items.find((f) => !used.has(f.id));
+            const match = funds.find((f) => !used.has(f.id));
             if (match) {
               used.add(match.id);
               mapped.push({ bucket: key, fund: match });

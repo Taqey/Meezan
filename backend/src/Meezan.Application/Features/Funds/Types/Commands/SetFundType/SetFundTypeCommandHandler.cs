@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.SetFundType;
 
-public sealed class SetFundTypeCommandHandler : IRequestHandler<SetFundTypeCommand, Result<SetFundTypeResultDto>>
+public sealed class SetFundTypeCommandHandler : IRequestHandler<SetFundTypeCommand, ApiResponse<SetFundTypeResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
@@ -28,13 +28,13 @@ public sealed class SetFundTypeCommandHandler : IRequestHandler<SetFundTypeComma
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<SetFundTypeResultDto>> Handle(SetFundTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<SetFundTypeResultDto>> Handle(SetFundTypeCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
-        if (fund == null) return Error.NotFound("FundNotFound", "");
+        if (fund == null) return ApiResponse<SetFundTypeResultDto>.NotFound("FundNotFound");
 
         var t = await _typeDefRepo.GetByIdAsync(request.TypeId, cancellationToken);
-        if (t == null) return Error.NotFound("FundTypeDefinitionNotFound", "");
+        if (t == null) return ApiResponse<SetFundTypeResultDto>.NotFound("FundTypeDefinitionNotFound");
 
         var existing = await _typeOverrideRepo.GetByFundIdAsync(request.FundId, cancellationToken);
         if (existing == null)
@@ -67,6 +67,6 @@ public sealed class SetFundTypeCommandHandler : IRequestHandler<SetFundTypeComma
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new SetFundTypeResultDto("Fund type overridden", request.FundId, request.TypeId);
+        return ApiResponse<SetFundTypeResultDto>.Success(new SetFundTypeResultDto("Fund type overridden", request.FundId, request.TypeId));
     }
 }

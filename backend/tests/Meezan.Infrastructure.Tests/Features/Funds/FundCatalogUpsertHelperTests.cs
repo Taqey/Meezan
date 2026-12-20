@@ -1,8 +1,5 @@
 using Meezan.Application.Common.Models.Funds;
-using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Funds.Sync;
 using Meezan.Infrastructure.Persistence;
-using Meezan.Infrastructure.Persistence.Repositories.Funds;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Tests.Features.Funds;

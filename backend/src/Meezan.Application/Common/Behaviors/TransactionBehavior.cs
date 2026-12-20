@@ -1,5 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 
 namespace Meezan.Application.Common.Behaviors;
@@ -28,7 +29,8 @@ public class TransactionBehavior<TRequest, TResponse> : IPipelineBehavior<TReque
         {
             var response = await next();
 
-            if (response is IResult result && result.IsFailure)
+            if ((response is IResult result && result.IsFailure)
+                || (response is IApiResponse api && !api.IsSuccess))
             {
                 await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 return response;

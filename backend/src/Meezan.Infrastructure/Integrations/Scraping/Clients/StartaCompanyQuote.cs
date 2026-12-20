@@ -1,0 +1,11 @@
+namespace Meezan.Infrastructure.Integrations.Scraping.Clients;
+
+public record StartaCompanyQuote(
+    string Symbol,
+    string NameEn,
+    string NameAr,
+    string SectorName,
+    decimal? Price,
+    string? Currency,
+    decimal? ChangePct,
+    bool IsStale);

@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
+using Meezan.Application.Features.Funds.Services;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.CreateFundCategory;
 
-public sealed class CreateFundCategoryCommandHandler : IRequestHandler<CreateFundCategoryCommand, Result<FundCategory>>
+public sealed class CreateFundCategoryCommandHandler : IRequestHandler<CreateFundCategoryCommand, ApiResponse<FundCategory>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
     private readonly IFundCategoryChangeLogRepository _changeLogRepo;
@@ -22,13 +23,13 @@ public sealed class CreateFundCategoryCommandHandler : IRequestHandler<CreateFun
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<FundCategory>> Handle(CreateFundCategoryCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundCategory>> Handle(CreateFundCategoryCommand request, CancellationToken cancellationToken)
     {
         var category = new FundCategory
         {
             NameAr = request.NameAr,
             NameEn = request.NameEn,
-            Slug = request.Slug ?? GenerateSlug(request.NameEn ?? request.NameAr),
+            Slug = request.Slug ?? FundSlugGenerator.GenerateForCategory(request.NameEn ?? request.NameAr),
             Icon = request.Icon ?? string.Empty,
             Color = request.Color ?? string.Empty,
             IsAutoDerived = request.IsAutoDerived,
@@ -56,15 +57,6 @@ public sealed class CreateFundCategoryCommandHandler : IRequestHandler<CreateFun
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return category;
-    }
-
-    private static string GenerateSlug(string input)
-    {
-        return input.ToLowerInvariant()
-            .Replace(" ", "-")
-            .Replace("_", "-")
-            .Replace(".", "")
-            .Replace("/", "-");
+        return ApiResponse<FundCategory>.Success(category);
     }
 }

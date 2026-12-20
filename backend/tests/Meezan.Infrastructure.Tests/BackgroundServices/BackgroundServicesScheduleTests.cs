@@ -1,6 +1,3 @@
-using Meezan.Infrastructure.BackgroundJobs.Hosted;
-using Meezan.Infrastructure.Integrations.Scraping.Clients;
-
 namespace Meezan.Infrastructure.Tests.BackgroundServices;
 
 public class BackgroundServicesScheduleTests

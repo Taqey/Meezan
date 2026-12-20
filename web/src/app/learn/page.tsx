@@ -31,7 +31,7 @@ const CandlestickAtlas = dynamic(
     ),
   }
 );
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { SCHOLARS_DEBT_MAX, SHARIAH_STANDARDS } from '@/lib/shariah-data';
 
@@ -54,22 +54,22 @@ export default function LearnPage() {
     }
     (async () => {
       try {
-        const apiLessons = await apiFetch<
-          Array<{
-            slug: string;
-            trackKey: string;
-            trackTitleAr: string;
-            trackOrder: number;
-            lessonOrder: number;
-            titleAr: string;
-            summaryAr: string;
-            contentMarkdown: string;
-            actionRoute?: string;
-            actionLabelAr?: string;
-          }>
-        >('/api/public/learn');
-        if (Array.isArray(apiLessons) && apiLessons.length > 0) {
-          const custom: LearnLessonItem[] = apiLessons
+        type ApiLesson = {
+          slug: string;
+          trackKey: string;
+          trackTitleAr: string;
+          trackOrder: number;
+          lessonOrder: number;
+          titleAr: string;
+          summaryAr: string;
+          contentMarkdown: string;
+          actionRoute?: string;
+          actionLabelAr?: string;
+        };
+        const apiLessons = await apiFetch<PaginatedOrList<ApiLesson>>('/api/public/learn');
+        const list = unwrapPaginationItems<ApiLesson>(apiLessons);
+        if (list.length > 0) {
+          const custom: LearnLessonItem[] = list
             .filter((x) => !BUILTIN_LESSONS.some((b) => b.slug === x.slug))
             .map((x) => ({
               slug: x.slug,

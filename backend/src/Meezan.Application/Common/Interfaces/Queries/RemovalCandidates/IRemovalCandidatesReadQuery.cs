@@ -1,4 +1,4 @@
-using Meezan.Application.Features.RemovalCandidates.DTOs;
+using Meezan.Application.Features.Stocks.RemovalCandidates.DTOs;
 
 namespace Meezan.Application.Common.Interfaces.Queries.RemovalCandidates;
 

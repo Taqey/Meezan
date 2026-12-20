@@ -1,5 +1,3 @@
-using System;
-
 namespace Meezan.Application.Common.Interfaces.Integrations;
 
 /// <summary>

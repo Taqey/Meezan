@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, formatApiError, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { SystemSettingItem } from '@/components/admin/types';
 import type { ScraperProvider } from '@/components/admin/admin-utils';
 
@@ -20,7 +20,8 @@ export function useAdminSettings(params: {
 
   const loadSettings = useCallback(async () => {
     try {
-      const rows = await apiFetch<SystemSettingItem[]>('/api/admin/settings', { auth: true });
+      const res = await apiFetch<PaginatedOrList<SystemSettingItem>>('/api/admin/settings', { auth: true });
+      const rows = unwrapPaginationItems<SystemSettingItem>(res);
       setSettings(rows);
       const drafts: Record<string, string> = {};
       for (const r of rows) drafts[r.key] = r.value;
@@ -60,7 +61,7 @@ export function useAdminSettings(params: {
         await loadSettings();
         notify(`تم حفظ الإعداد ${key} = ${value}`, 'ok', 'تحديث ثابت');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر الحفظ.', 'err', 'تحديث ثابت');
+        notify(formatApiError(err, 'تعذر الحفظ.', true), 'err', 'تحديث ثابت');
       } finally {
         setBusyOp(null);
       }
@@ -79,7 +80,7 @@ export function useAdminSettings(params: {
         await loadSettings();
         notify(`تم حذف الثابت ${key}.`, 'ok', 'حذف ثابت');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر الحذف.', 'err', 'حذف ثابت');
+        notify(formatApiError(err, 'تعذر الحذف.', true), 'err', 'حذف ثابت');
       } finally {
         setBusyOp(null);
       }
@@ -141,7 +142,7 @@ export function useAdminSettings(params: {
           'الثوابت الاقتصادية'
         );
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر حفظ الثوابت.', 'err', 'الثوابت الاقتصادية');
+        notify(formatApiError(err, 'تعذر حفظ الثوابت.', true), 'err', 'الثوابت الاقتصادية');
       } finally {
         setBusyOp(null);
       }

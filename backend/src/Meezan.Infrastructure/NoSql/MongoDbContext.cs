@@ -2,7 +2,6 @@ using Meezan.Infrastructure.NoSql.Documents;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.NoSql;

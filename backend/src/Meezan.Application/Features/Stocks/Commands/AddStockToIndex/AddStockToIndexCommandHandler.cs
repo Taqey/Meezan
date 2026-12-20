@@ -3,15 +3,16 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Shariah;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Shariah;
 using Meezan.Application.Features.Stocks.DTOs;
+using Meezan.Application.Features.Stocks.Services;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 
 namespace Meezan.Application.Features.Stocks.Commands.AddStockToIndex;
 
-public sealed class AddStockToIndexCommandHandler : IRequestHandler<AddStockToIndexCommand, Result<ConstituentManagementItemDto>>
+public sealed class AddStockToIndexCommandHandler : IRequestHandler<AddStockToIndexCommand, ApiResponse<ConstituentManagementItemDto>>
 {
     private readonly IStockRepository _stockRepository;
     private readonly IIndexRepository _indexRepository;
@@ -36,26 +37,26 @@ public sealed class AddStockToIndexCommandHandler : IRequestHandler<AddStockToIn
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ConstituentManagementItemDto>> Handle(AddStockToIndexCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<ConstituentManagementItemDto>> Handle(AddStockToIndexCommand request, CancellationToken cancellationToken)
     {
         var stock = await _stockRepository.GetByIdAsync(request.StockId, cancellationToken);
         if (stock is null)
         {
-            return Error.NotFound("StockNotFound", "Stock not found.");
+            return ApiResponse<ConstituentManagementItemDto>.NotFound("Stock not found.");
         }
 
         var index = await _indexRepository.GetByIdAsync(request.IndexId, cancellationToken);
         if (index is null)
         {
-            return Error.NotFound("IndexNotFound", "Index not found.");
+            return ApiResponse<ConstituentManagementItemDto>.NotFound("Index not found.");
         }
 
         var existing = await _indexRepository.GetConstituentAsync(request.StockId, request.IndexId, cancellationToken);
         if (existing is not null)
         {
-            return new ConstituentManagementItemDto(
+            return ApiResponse<ConstituentManagementItemDto>.Success(new ConstituentManagementItemDto(
                 existing.Id, request.StockId, stock.Ticker,
-                stock.NameAr, request.IndexId, index.Code, existing.Weight, existing.EffectiveDate);
+                stock.NameAr, request.IndexId, index.Code, existing.Weight, existing.EffectiveDate));
         }
 
         // Sector weights are dynamic only — never store weight for sectoral indices.
@@ -75,58 +76,19 @@ public sealed class AddStockToIndexCommandHandler : IRequestHandler<AddStockToIn
         // in the same operation. Other indices never change the signal.
         if (ShariahStatusResolver.IsShariahIndexCode(index.Code))
         {
-            await RecomputeOverallAsync(request.StockId, cancellationToken);
+            await StockIndexOverallRecomputer.RecomputeOverallAsync(
+                request.StockId,
+                isShariahIndexMember: true,
+                _complianceRepository,
+                _metricsRepository,
+                _opinionRepository,
+                cancellationToken);
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ConstituentManagementItemDto(
+        return ApiResponse<ConstituentManagementItemDto>.Success(new ConstituentManagementItemDto(
             constituent.Id, request.StockId, stock.Ticker,
-            stock.NameAr, request.IndexId, index.Code, constituent.Weight, constituent.EffectiveDate);
-    }
-
-    private async Task RecomputeOverallAsync(int stockId, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var compliance = await _complianceRepository.GetByStockIdAsync(stockId, cancellationToken);
-            var metrics = await _metricsRepository.GetByStockIdAsync(stockId, cancellationToken);
-            bool member = true; // being added to Shariah index right now
-            if (compliance == null)
-            {
-                var now = DateTime.UtcNow;
-                compliance = new ShariahCompliance
-                {
-                    StockId = stockId,
-                    Status = ShariahStatus.Pending,
-                    HasShariahBoard = false,
-                    LastCheckedAt = now,
-                    UpdatedAt = now
-                };
-                if (metrics != null)
-                {
-                    var halal = ShariahVerdictService.ComputeForStock(metrics, compliance);
-                    ShariahVerdictService.TryApplyHalal(compliance, halal);
-                }
-                await _complianceRepository.AddAsync(compliance, cancellationToken);
-            }
-            else
-            {
-                if (compliance.HalalStatus == null && metrics != null)
-                {
-                    var halal = ShariahVerdictService.ComputeForStock(metrics, compliance);
-                    ShariahVerdictService.TryApplyHalal(compliance, halal);
-                }
-                _complianceRepository.Update(compliance);
-            }
-
-            var opinions = await _opinionRepository.GetByStockIdAsync(stockId, cancellationToken);
-            ShariahVerdictService.ApplyOverall(
-                compliance, metrics?.EffectiveCoreActivityCompliant, opinions, member);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[Verdict] overall recompute failed for stock {stockId} ({ex.Message}); keeping previous stored value.");
-        }
+            stock.NameAr, request.IndexId, index.Code, constituent.Weight, constituent.EffectiveDate));
     }
 }

@@ -1,11 +1,8 @@
-using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Interfaces.Storage;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Funds.Classification;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -225,40 +222,8 @@ public sealed class FundSyncService : IFundCatalogSyncService
         }
     }
 
-    private async Task SyncSimilarFundsAsync(Fund fund, IFundSimilarRepository similarRepo, IFundRepository fundRepo, ISndukFundClient sndukClient, int delaySeconds, CancellationToken cancellationToken)
-    {
-        var response = await sndukClient.GetFundCompetingAsync(fund.SndukId, cancellationToken);
-
-        if (response != null)
-        {
-            var competingFunds = response.Funds ?? [];
-
-            // Clear existing similar funds
-            similarRepo.ClearByFundId(fund.Id);
-
-            // Add new similar funds
-            var similars = new List<FundSimilar>();
-            foreach (var competing in competingFunds)
-            {
-                // Reuse the same-scope fundRepo â€” avoids creating unmanaged IServiceScope instances
-                var similarFund = await fundRepo.GetBySndukIdAsync(competing.Id, cancellationToken);
-                if (similarFund != null)
-                {
-                    similars.Add(new FundSimilar
-                    {
-                        FundId = fund.Id,
-                        SimilarFundId = similarFund.Id,
-                        CreatedAt = DateTime.UtcNow
-                    });
-                }
-            }
-
-            if (similars.Any())
-            {
-                await similarRepo.AddRangeAsync(similars, cancellationToken);
-            }
-        }
-    }
+    private static Task SyncSimilarFundsAsync(Fund fund, IFundSimilarRepository similarRepo, IFundRepository fundRepo, ISndukFundClient sndukClient, int delaySeconds, CancellationToken cancellationToken)
+        => FundSimilarSyncer.SyncAsync(fund, similarRepo, fundRepo, sndukClient, cancellationToken);
 
 
     private Task DownloadLogoAsync(Fund fund, string logoUrl, CancellationToken cancellationToken)

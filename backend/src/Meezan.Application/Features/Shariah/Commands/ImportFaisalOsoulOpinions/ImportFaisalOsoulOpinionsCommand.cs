@@ -1,13 +1,5 @@
 using MediatR;
-using Meezan.Application.Common.Interfaces.Persistence;
-using Meezan.Application.Common.Interfaces.Repositories.Shariah;
-using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
-using Meezan.Domain.Entities;
-using Meezan.Domain.Enums;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Shariah.Commands.ImportFaisalOsoulOpinions;
 
@@ -34,4 +26,4 @@ namespace Meezan.Application.Features.Shariah.Commands.ImportFaisalOsoulOpinions
 /// </para>
 /// </summary>
 public record ImportFaisalOsoulOpinionsCommand(string? JsonPath = null)
-    : IRequest<Result<ImportFaisalOsoulOpinionsResult>>;
+    : IRequest<ApiResponse<ImportFaisalOsoulOpinionsResult>>;

@@ -1,9 +1,8 @@
-using System.Diagnostics;
 using Meezan.Infrastructure.Caching;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
-using Xunit;
+using System.Diagnostics;
 using ZiggyCreatures.Caching.Fusion;
 
 namespace Meezan.Infrastructure.Tests.Caching;

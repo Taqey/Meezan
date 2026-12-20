@@ -1,7 +1,7 @@
 namespace Meezan.Application.Features.Funds.Categories.Queries.GetFundCategoryOverrides;
 
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
-public record GetFundCategoryOverridesQuery(int FundId) : IRequest<Result<List<FundCategoryOverride>>>;
+public record GetFundCategoryOverridesQuery(int FundId) : IRequest<ApiResponse<List<FundCategoryOverride>>>;

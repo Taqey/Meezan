@@ -1,5 +1,3 @@
-using Meezan.Infrastructure.Funds.Sync;
-
 namespace Meezan.Infrastructure.Tests.Features.Funds.Sync;
 
 public class SingleFundRunGuardTests

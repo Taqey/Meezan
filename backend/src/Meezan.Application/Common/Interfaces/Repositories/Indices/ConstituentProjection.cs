@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Meezan.Application.Common.Interfaces.Repositories.Indices;
 
 public record ConstituentProjection(

@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.IncludeFundInCategory;
 
-public sealed class IncludeFundInCategoryCommandHandler : IRequestHandler<IncludeFundInCategoryCommand, Result>
+public sealed class IncludeFundInCategoryCommandHandler : IRequestHandler<IncludeFundInCategoryCommand, ApiResponse>
 {
     private readonly IFundCategoryOverrideRepository _overrideRepo;
     private readonly IFundCategoryChangeLogRepository _changeLogRepo;
@@ -22,7 +22,7 @@ public sealed class IncludeFundInCategoryCommandHandler : IRequestHandler<Includ
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result> Handle(IncludeFundInCategoryCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse> Handle(IncludeFundInCategoryCommand request, CancellationToken cancellationToken)
     {
         var existing = await _overrideRepo.GetAsync(request.FundId, request.CategoryId, cancellationToken);
         if (existing != null)
@@ -57,6 +57,6 @@ public sealed class IncludeFundInCategoryCommandHandler : IRequestHandler<Includ
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return Result.Success();
+        return ApiResponse.Success();
     }
 }

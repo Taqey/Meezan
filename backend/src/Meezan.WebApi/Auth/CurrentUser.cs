@@ -13,8 +13,8 @@ public class CurrentUser : ICurrentUser
     }
 
     public string? UserId =>
-        _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value
-        ?? UserName;
+        _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier)
+        ?? _httpContextAccessor.HttpContext?.User?.FindFirstValue("sub");
 
     public string? UserName =>
         _httpContextAccessor.HttpContext?.User?.Identity?.Name

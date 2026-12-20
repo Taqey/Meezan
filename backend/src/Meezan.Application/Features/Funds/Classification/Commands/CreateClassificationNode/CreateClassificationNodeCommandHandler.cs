@@ -1,6 +1,7 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Domain.Entities;
@@ -8,7 +9,7 @@ using Meezan.Domain.Services;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.CreateClassificationNode;
 
-public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<CreateClassificationNodeCommand, Result<CreateClassificationNodeResultDto>>
+public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<CreateClassificationNodeCommand, ApiResponse<CreateClassificationNodeResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -33,7 +34,7 @@ public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<Cre
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<CreateClassificationNodeResultDto>> Handle(CreateClassificationNodeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<CreateClassificationNodeResultDto>> Handle(CreateClassificationNodeCommand request, CancellationToken cancellationToken)
     {
         var slug = string.IsNullOrWhiteSpace(request.Slug)
             ? FundClassificationTreeEngine.GenerateSlug(request.NameEn)
@@ -41,7 +42,7 @@ public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<Cre
 
         var (slugOk, slugErr) = await _classification.ValidateSlugAsync(slug, null, cancellationToken);
         if (!slugOk)
-            return Error.Validation("InvalidSlug", slugErr ?? "Invalid slug.");
+            return ApiResponse<CreateClassificationNodeResultDto>.Failure(slugErr ?? "Invalid slug.", ErrorType.Validation);
 
         FundClassificationNode? parent = null;
         int level = 0;
@@ -49,13 +50,13 @@ public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<Cre
         {
             parent = await _nodeRepo.GetByIdAsync(request.ParentId.Value, includeDeleted: true, cancellationToken);
             if (parent == null)
-                return Error.NotFound("ParentNotFound", "الأب غير موجود.");
+                return ApiResponse<CreateClassificationNodeResultDto>.NotFound("الأب غير موجود.");
             if (parent.IsDeleted)
-                return Error.Validation("ParentDeleted", "لا يمكن الإضافة تحت عقدة محذوفة.");
+                return ApiResponse<CreateClassificationNodeResultDto>.Failure("لا يمكن الإضافة تحت عقدة محذوفة.", ErrorType.Validation);
 
             level = parent.Level + 1;
             if (level > FundClassificationNode.MaxDepth - 1)
-                return Error.Validation("MaxDepthExceeded", $"يتجاوز أقصى عمق ({FundClassificationNode.MaxDepth} مستويات).");
+                return ApiResponse<CreateClassificationNodeResultDto>.Failure($"يتجاوز أقصى عمق ({FundClassificationNode.MaxDepth} مستويات).", ErrorType.Validation);
         }
 
         List<Fund> parentFunds = new();
@@ -179,10 +180,10 @@ public sealed class CreateClassificationNodeCommandHandler : IRequestHandler<Cre
             TotalCount = directCount
         };
 
-        return new CreateClassificationNodeResultDto
+        return ApiResponse<CreateClassificationNodeResultDto>.Success(new CreateClassificationNodeResultDto
         {
             Node = dto,
             MovedFunds = movedFunds
-        };
+        });
     }
 }

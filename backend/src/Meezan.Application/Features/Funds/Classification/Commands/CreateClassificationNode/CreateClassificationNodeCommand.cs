@@ -1,11 +1,11 @@
-using Meezan.Application.Common.Interfaces.Caching;
 using MediatR;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.CreateClassificationNode;
 
-public sealed record CreateClassificationNodeCommand : IRequest<Result<CreateClassificationNodeResultDto>>, ITransactionalCommand, IInvalidatesFundCatalog
+public sealed record CreateClassificationNodeCommand : IRequest<ApiResponse<CreateClassificationNodeResultDto>>, ITransactionalCommand, IInvalidatesFundCatalog
 {
     public int? ParentId { get; init; }
     public string? Slug { get; init; }

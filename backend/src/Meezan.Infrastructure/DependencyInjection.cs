@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddShariahServices();
         services.AddScrapingServices();
         services.AddFundServices(configuration);
+        services.AddAssistantServices();
         services.AddCachingServices(configuration);
 
         // 4-Layer Polyglot Persistence: L2 Redis Cloud + L3 MongoDB Atlas (Primary NoSQL)
@@ -25,6 +26,10 @@ public static class DependencyInjection
         services.AddSingleton<IMarketCacheService, HybridRedisCacheService>();
         services.AddSingleton<MongoDbContext>();
         services.AddSingleton<IMarketNoSqlStore, MongoMarketStore>();
+        services.AddScoped<Meezan.Application.Common.Interfaces.ReadServices.Market.INoSqlMarketReadService, Meezan.Infrastructure.Persistence.ReadServices.Market.NoSqlMarketReadService>();
+        services.AddScoped<Meezan.Application.Common.Interfaces.ReadServices.Market.IMarketDataReadService, Meezan.Infrastructure.Persistence.ReadServices.Market.MarketDataReadService>();
+        services.AddScoped<Meezan.Application.Common.Interfaces.ReadServices.Funds.IFundsListReadService, Meezan.Infrastructure.Persistence.ReadServices.Funds.FundsListReadService>();
+        services.AddSingleton<Meezan.Application.Common.Interfaces.Persistence.IPersistenceExceptionDetector, Meezan.Infrastructure.Persistence.EfPersistenceExceptionDetector>();
         services.TryAddSingleton<IMarketCacheInvalidator, NoOpMarketCacheInvalidator>();
 
         return services;

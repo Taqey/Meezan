@@ -3,14 +3,14 @@ using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Shariah;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
-using Meezan.Application.Features.Shariah.DTOs;
+using Meezan.Application.Common.Models.Response;
+using Meezan.Application.Features.Shariah.Commands.SeedShariahMap.Helpers;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 
 namespace Meezan.Application.Features.Shariah.Commands.SeedShariahMap;
 
-public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapCommand, Result<SeedShariahMapResult>>
+public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapCommand, ApiResponse<SeedShariahMapResult>>
 {
     private readonly IStockRepository _stockRepository;
     private readonly IShariahComplianceRepository _complianceRepository;
@@ -32,7 +32,7 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
         _mapLoader = mapLoader;
     }
 
-    public async Task<Result<SeedShariahMapResult>> Handle(SeedShariahMapCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<SeedShariahMapResult>> Handle(SeedShariahMapCommand request, CancellationToken cancellationToken)
     {
         var data = request.Data;
         if (data == null || data.Count == 0)
@@ -42,7 +42,7 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
 
         if (data == null || data.Count == 0)
         {
-            return Error.Validation("NoSeedData", "No seed data found in request body or bundled shariah_map.json resource.", new { message = "No seed data found in request body or bundled shariah_map.json resource." });
+            return ApiResponse<SeedShariahMapResult>.Failure("No seed data found in request body or bundled shariah_map.json resource.");
         }
 
         int inserted = 0;
@@ -70,7 +70,7 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
             }
 
             // 2. Parse status
-            var status = ParseStatus(item.Status);
+            var status = ShariahStatusStringParser.ParseStatus(item.Status);
 
             // Per-stock activity gate (single source of truth): the seed map is keyed by
             // ticker and can carry a "compliant" verdict that predates (or ignores) this
@@ -135,21 +135,6 @@ public class SeedShariahMapCommandHandler : IRequestHandler<SeedShariahMapComman
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
-        return new SeedShariahMapResult(inserted, updated, request.Data.Count);
-    }
-
-    private static ShariahStatus ParseStatus(string? statusStr)
-    {
-        if (string.IsNullOrWhiteSpace(statusStr)) return ShariahStatus.Pending;
-
-        var normalized = statusStr.Trim().ToLowerInvariant().Replace("-", "_").Replace(" ", "_");
-        return normalized switch
-        {
-            "compliant" => ShariahStatus.Compliant,
-            "non_compliant" => ShariahStatus.NonCompliant,
-            "noncompliant" => ShariahStatus.NonCompliant,
-            "blocked" => ShariahStatus.Blocked,
-            _ => ShariahStatus.Pending
-        };
+        return ApiResponse<SeedShariahMapResult>.Success(new SeedShariahMapResult(inserted, updated, request.Data.Count));
     }
 }

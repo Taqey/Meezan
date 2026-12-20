@@ -6,15 +6,16 @@ using Meezan.Application.Common.Interfaces.Repositories.Indices;
 using Meezan.Application.Common.Interfaces.Repositories.Shariah;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
 using Meezan.Application.Common.Interfaces.Repositories.System;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Text;
+using Meezan.Application.Features.Indices.Commands.UploadIndexFile.Helpers;
 using Meezan.Application.Features.Indices.Services;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Enums;
 
 namespace Meezan.Application.Features.Indices.Commands.UploadIndexFile;
 
-public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileCommand, Result<UploadIndexFileResultDto>>
+public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileCommand, ApiResponse<UploadIndexFileResultDto>>
 {
     private readonly IIndexRepository _indexRepository;
     private readonly IStockRepository _stockRepository;
@@ -45,13 +46,13 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<UploadIndexFileResultDto>> Handle(UploadIndexFileCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<UploadIndexFileResultDto>> Handle(UploadIndexFileCommand request, CancellationToken cancellationToken)
     {
         // 1. Validate Index exists
         var index = await _indexRepository.GetByCodeAsync(request.IndexCode, cancellationToken);
         if (index == null)
         {
-            return Error.NotFound("IndexNotFound", $"Index with code '{request.IndexCode}' was not found.");
+            return ApiResponse<UploadIndexFileResultDto>.NotFound($"Index with code '{request.IndexCode}' was not found.");
         }
 
         // 3. Parse Excel
@@ -69,7 +70,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
         {
             result.Status = "Failed";
             result.Message = "No valid constituent rows were found in the uploaded file.";
-            return result;
+            return ApiResponse<UploadIndexFileResultDto>.Success(result);
         }
 
         bool isSectoralUpload = string.Equals(index.Code, "Sectoral-Indices", StringComparison.OrdinalIgnoreCase);
@@ -86,35 +87,8 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
 
         // 5. Pre-resolve and persist all distinct sectors first so they receive valid DB identity IDs (> 0)
         // before any Stock rows are inserted or updated, preventing FK constraint conflicts.
-        var sectorMap = new Dictionary<string, Sector>(StringComparer.OrdinalIgnoreCase);
-        int sectorsAdded = 0;
-
-        foreach (var item in parsedConstituents)
-        {
-            var cleanAr = item.SectorAr?.Trim();
-            var cleanEn = item.SectorEn?.Trim();
-            if (string.IsNullOrWhiteSpace(cleanAr) && string.IsNullOrWhiteSpace(cleanEn))
-                continue;
-
-            var key = !string.IsNullOrEmpty(cleanEn) ? cleanEn : cleanAr!;
-            if (!sectorMap.ContainsKey(key))
-            {
-                var (sec, isNew) = await _stockRepository.GetOrCreateSectorWithFlagAsync(cleanAr, cleanEn, cancellationToken);
-                if (sec != null)
-                {
-                    sectorMap[key] = sec;
-                    if (!string.IsNullOrEmpty(cleanAr) && !sectorMap.ContainsKey(cleanAr))
-                        sectorMap[cleanAr] = sec;
-                    if (!string.IsNullOrEmpty(cleanEn) && !sectorMap.ContainsKey(cleanEn))
-                        sectorMap[cleanEn] = sec;
-
-                    if (isNew)
-                    {
-                        sectorsAdded++;
-                    }
-                }
-            }
-        }
+        var (sectorMap, sectorsAdded) = await IndexSectorResolver.ResolveAndPersistSectorsAsync(
+            _stockRepository, parsedConstituents, cancellationToken);
 
         // 6. Begin transaction for steps: upsert stocks/sectors, replace constituents, update index, log history
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
@@ -139,17 +113,7 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
                     : IndexConstituentNormalizer.ComputeTicker(item.ReutersCode, item.SymbolCode);
 
                 // ── Sector resolution from pre-resolved cache ───────────────────
-                Sector? sector = null;
-                var cleanSecEn = item.SectorEn?.Trim();
-                var cleanSecAr = item.SectorAr?.Trim();
-                if (!string.IsNullOrEmpty(cleanSecEn) && sectorMap.TryGetValue(cleanSecEn, out var sByEn))
-                {
-                    sector = sByEn;
-                }
-                else if (!string.IsNullOrEmpty(cleanSecAr) && sectorMap.TryGetValue(cleanSecAr, out var sByAr))
-                {
-                    sector = sByAr;
-                }
+                var sector = IndexSectorResolver.FindSector(sectorMap, item.SectorEn, item.SectorAr);
 
                 // ── Stock resolution ─────────────────────────────────────────
                 Stock? existingStock = null;
@@ -320,11 +284,17 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
                     .Where(id => id != 0));
                 var affected = new HashSet<int>(newMemberIds);
                 affected.UnionWith(oldMemberIds.Except(newMemberIds));
-                await RecomputeMembersOverallAsync(affected, cancellationToken);
+                await IndexMembersShariahRecomputer.RecomputeMembersOverallAsync(
+                    _complianceRepository,
+                    _metricsRepository,
+                    _opinionRepository,
+                    _stockRepository,
+                    affected,
+                    cancellationToken);
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
             }
 
-            return result;
+            return ApiResponse<UploadIndexFileResultDto>.Success(result);
         }
         catch (Exception ex)
         {
@@ -352,67 +322,6 @@ public class UploadIndexFileCommandHandler : IRequestHandler<UploadIndexFileComm
             }
 
             throw;
-        }
-    }
-
-    /// <summary>
-    /// Recomputes the stored OVERALL verdict for the given stocks (EGX33 members
-    /// added/removed by this upload) via the shared service. The Halal input comes
-    /// from each row's own stored Halal fields (ratios are untouched by uploads);
-    /// rows predating the Halal storage get it backfilled from metrics when present.
-    /// A failed recompute keeps the previous stored value and never breaks the upload.
-    /// </summary>
-    private async Task RecomputeMembersOverallAsync(
-        HashSet<int> affectedStockIds,
-        CancellationToken cancellationToken)
-    {
-        var now = DateTime.UtcNow;
-        foreach (var stockId in affectedStockIds)
-        {
-            try
-            {
-                var compliance = await _complianceRepository.GetByStockIdAsync(stockId, cancellationToken);
-                var metrics = await _metricsRepository.GetByStockIdAsync(stockId, cancellationToken);
-                bool member = await _stockRepository.IsShariahIndexMemberAsync(stockId, cancellationToken);
-                bool isNewRow = false;
-                if (compliance == null)
-                {
-                    if (!member) continue; // removed non-member with no row: nothing to store
-                    compliance = new ShariahCompliance
-                    {
-                        StockId = stockId,
-                        Status = ShariahStatus.Pending,
-                        Pct = null,
-                        Note = null,
-                        HasShariahBoard = false,
-                        ViaScholarsOnly = false,
-                        VerdictDetailsJson = null,
-                        HalalStatus = null,
-                        VerdictSource = null,
-                        LastCheckedAt = now,
-                        UpdatedAt = now
-                    };
-                    isNewRow = true;
-                }
-
-                if (compliance.HalalStatus == null && metrics != null)
-                {
-                    var halal = Common.Services.Shariah.ShariahVerdictService.ComputeForStock(metrics, compliance);
-                    Common.Services.Shariah.ShariahVerdictService.TryApplyHalal(compliance, halal);
-                }
-
-                var opinions = await _opinionRepository.GetByStockIdAsync(stockId, cancellationToken);
-                Common.Services.Shariah.ShariahVerdictService.ApplyOverall(
-                    compliance, metrics?.EffectiveCoreActivityCompliant, opinions, member);
-                if (isNewRow)
-                    await _complianceRepository.AddAsync(compliance, cancellationToken);
-                else
-                    _complianceRepository.Update(compliance);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"[Verdict] overall recompute failed for stock {stockId} ({ex.Message}); keeping previous stored value.");
-            }
         }
     }
 }

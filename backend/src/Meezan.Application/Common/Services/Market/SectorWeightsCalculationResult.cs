@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Meezan.Application.Common.Services.Market;
 
 /// <summary>

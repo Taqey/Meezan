@@ -3,7 +3,7 @@ using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Repositories.Scraping;
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Market;
 using Meezan.Application.Features.Scraping.Services;
 using Meezan.Domain.Entities;
@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 namespace Meezan.Application.Features.Scraping.Commands.RefreshSelectedStocks;
 
 public class RefreshSelectedStocksCommandHandler
-    : IRequestHandler<RefreshSelectedStocksCommand, Result<RefreshSelectedStocksResult>>
+    : IRequestHandler<RefreshSelectedStocksCommand, ApiResponse<RefreshSelectedStocksResult>>
 {
     private const int MaxBatchSize = 50;
 
@@ -42,7 +42,7 @@ public class RefreshSelectedStocksCommandHandler
         _logger = logger;
     }
 
-    public async Task<Result<RefreshSelectedStocksResult>> Handle(
+    public async Task<ApiResponse<RefreshSelectedStocksResult>> Handle(
         RefreshSelectedStocksCommand request,
         CancellationToken cancellationToken)
     {
@@ -57,9 +57,9 @@ public class RefreshSelectedStocksCommandHandler
 
         if (tickers.Count == 0)
         {
-            return new RefreshSelectedStocksResult(
+            return ApiResponse<RefreshSelectedStocksResult>.Success(new RefreshSelectedStocksResult(
                 false, 0, 0, 0, 0, TimeSpan.Zero,
-                "No tickers supplied.", new List<SelectedStockRefreshOutcome>());
+                "No tickers supplied.", new List<SelectedStockRefreshOutcome>()));
         }
 
         // Never interleave with a full run's global-delete commit.
@@ -69,9 +69,9 @@ public class RefreshSelectedStocksCommandHandler
             var busy = $"A full scrape run ('{active.TriggeredBy}') is currently in progress. " +
                 "Wait for it to finish before refreshing selected stocks.";
             _logger.LogWarning("RefreshSelectedStocks rejected: {Reason}", busy);
-            return new RefreshSelectedStocksResult(
+            return ApiResponse<RefreshSelectedStocksResult>.Success(new RefreshSelectedStocksResult(
                 false, tickers.Count, 0, 0, tickers.Count, TimeSpan.Zero,
-                busy, tickers.Select(t => new SelectedStockRefreshOutcome(t, false, busy)).ToList());
+                busy, tickers.Select(t => new SelectedStockRefreshOutcome(t, false, busy)).ToList()));
         }
 
         var rawTriggeredBy = tickers.Count <= 3
@@ -342,7 +342,7 @@ public class RefreshSelectedStocksCommandHandler
         log.ErrorSummary = errorSummary;
         await _runLogRepo.UpdateAsync(log, CancellationToken.None);
 
-        return new RefreshSelectedStocksResult(
+        return ApiResponse<RefreshSelectedStocksResult>.Success(new RefreshSelectedStocksResult(
             Success: errors.Count == 0 && failed == 0,
             TotalRequested: tickers.Count,
             TotalFound: tickers.Count - tickers.Count(t => outcomes.Any(o => o.Ticker == t && o.Message == "Not found in database")),
@@ -350,6 +350,6 @@ public class RefreshSelectedStocksCommandHandler
             Failed: failed,
             Duration: finishedAt - startedAt,
             ErrorSummary: errorSummary,
-            Outcomes: outcomes);
+            Outcomes: outcomes));
     }
 }

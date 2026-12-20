@@ -1,9 +1,9 @@
-using System.Reflection;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Primitives;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Controllers.Public;
 using NetArchTest.Rules;
+using System.Reflection;
 
 namespace Meezan.ArchitectureTests;
 

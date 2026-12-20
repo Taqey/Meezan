@@ -7,8 +7,6 @@ namespace Meezan.Domain.Services;
 /// </summary>
 public static class FundTypeCatalog
 {
-    public sealed record TypeSeed(string Slug, string NameAr, string NameEn, int DisplayOrder);
-
     public static readonly IReadOnlyList<TypeSeed> Seeds = new List<TypeSeed>
     {
         new("equity",              "صندوق أسهم",              "Equity Fund",           1),

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ChevronLeft } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPagination, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import {
   MANIFESTO_WORDS,
   type OverviewData,
@@ -42,17 +42,17 @@ export default function LandingPage() {
         try {
           const [stats, funds, indices, stocks, snapshots] = await Promise.all([
             apiFetch<{ totalCount?: number }>('/api/funds/stats').catch(() => ({})),
-            apiFetch<{ items?: OverviewFund[] }>('/api/funds?page=1&pageSize=6&sortBy=return1Y&sortDir=desc').catch(() => ({ items: [] })),
-            apiFetch<OverviewIndex[]>('/api/indices').catch(() => []),
-            apiFetch<{ totalCount?: number }>('/api/stocks?page=1&pageSize=1').catch(() => ({})),
-            apiFetch<Array<{ code: string; value?: number | null; changePct?: number | null }>>('/api/market-snapshots').catch(() => []),
+            apiFetch<PaginatedOrList<OverviewFund>>('/api/funds?page=1&pageSize=6&sortBy=return1Y&sortDir=desc').catch(() => ({ items: [] })),
+            apiFetch<PaginatedOrList<OverviewIndex>>('/api/indices').catch(() => []),
+            apiFetch<PaginatedOrList<unknown>>('/api/stocks?page=1&pageSize=1').catch(() => ({ items: [] })),
+            apiFetch<PaginatedOrList<{ code: string; value?: number | null; changePct?: number | null }>>('/api/market-snapshots').catch(() => []),
           ]);
           if (!active) return;
           const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
-          const snapMap = new Map(
-            (Array.isArray(snapshots) ? snapshots : []).map((s) => [norm(s.code), s])
-          );
-          const mergedIndices = (Array.isArray(indices) ? indices : []).map((idx) => {
+          const snapList = unwrapPaginationItems<{ code: string; value?: number | null; changePct?: number | null }>(snapshots);
+          const snapMap = new Map(snapList.map((s) => [norm(s.code), s]));
+          const indexList = unwrapPaginationItems<OverviewIndex>(indices);
+          const mergedIndices = indexList.map((idx) => {
             const snap = snapMap.get(norm(idx.code));
             return {
               ...idx,
@@ -62,9 +62,9 @@ export default function LandingPage() {
           });
           setOverview({
             totalFunds: (stats as { totalCount?: number }).totalCount ?? 172,
-            totalStocks: (stocks as { totalCount?: number }).totalCount ?? 261,
+            totalStocks: unwrapPagination(stocks).totalItems || 261,
             totalIndices: mergedIndices.length || 8,
-            topFunds: (funds as { items?: OverviewFund[] }).items ?? [],
+            topFunds: unwrapPagination<OverviewFund>(funds).items,
             indices: mergedIndices,
           });
         } catch {

@@ -39,12 +39,4 @@ public sealed class DapperUserProfileReadQuery : IUserProfileReadQuery
         var rows = await conn.QueryAsync<UserHoldingDto>(new CommandDefinition(sql, new { UserId = userId }, cancellationToken: ct));
         return rows.AsList();
     }
-
-    private sealed class ProfileRow
-    {
-        public string ProfileJson { get; set; } = "{}";
-        public string FavoritesJson { get; set; } = "[]";
-        public string CompletedLessonsJson { get; set; } = "[]";
-        public DateTime? UpdatedAtUtc { get; set; }
-    }
 }

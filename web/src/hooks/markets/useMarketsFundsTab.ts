@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { FundRow } from '@/components/markets/types';
 import type { ShariahMode } from '@/components/FundEntityPicker';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, unwrapPagination, type PaginatedOrList } from '@/lib/api';
 import {
   inferStartaFundMeta,
   matchStartaFund,
@@ -91,18 +91,21 @@ export function useMarketsFundsTab(params: {
             });
             if (search.trim()) qs.set('search', search.trim());
             if (shariahOnly) qs.set('isIslamic', 'true');
-            return apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`).catch(() => ({
-              items: [],
-              totalCount: 0,
-            }));
+            return apiFetch<PaginatedOrList<FundRow>>(`/api/funds?${qs}`)
+              .then((res) => unwrapPagination<FundRow>(res))
+              .catch(() => ({
+                items: [] as FundRow[],
+                totalItems: 0,
+                totalPages: 0,
+              }));
           })
         );
         if (isActive()) {
           let merged: FundRow[] = [];
           let maxTotal = 0;
           for (const r of results) {
-            merged = appendUniqueByKey(merged, r.items || [], (f) => f.slug || f.id);
-            if (r.totalCount > maxTotal) maxTotal = r.totalCount;
+            merged = appendUniqueByKey(merged, r.items, (f) => f.slug || f.id);
+            if (r.totalItems > maxTotal) maxTotal = r.totalItems;
           }
           setFunds(merged);
           fundApiTotalRef.current = maxTotal;
@@ -120,15 +123,16 @@ export function useMarketsFundsTab(params: {
         });
         if (search.trim()) qs.set('search', search.trim());
         if (shariahOnly) qs.set('isIslamic', 'true');
-        const res = await apiFetch<{ items: FundRow[]; totalCount: number }>(`/api/funds?${qs}`);
+        const raw = await apiFetch<PaginatedOrList<FundRow>>(`/api/funds?${qs}`);
+        const res = unwrapPagination<FundRow>(raw);
         if (isActive()) {
-          const incoming = res.items || [];
+          const incoming = res.items;
           setFunds((prev) =>
             isFirstPage ? incoming : appendUniqueByKey(prev, incoming, (f) => f.slug || f.id)
           );
-          fundApiTotalRef.current = res.totalCount || 0;
-          setFundApiTotal(res.totalCount || 0);
-          setTotalCount(res.totalCount || 0);
+          fundApiTotalRef.current = res.totalItems;
+          setFundApiTotal(res.totalItems);
+          setTotalCount(res.totalItems);
         }
       }
     },

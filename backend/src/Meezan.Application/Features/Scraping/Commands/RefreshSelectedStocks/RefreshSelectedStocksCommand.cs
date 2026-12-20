@@ -1,5 +1,5 @@
 using MediatR;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 
 namespace Meezan.Application.Features.Scraping.Commands.RefreshSelectedStocks;
 
@@ -10,4 +10,4 @@ namespace Meezan.Application.Features.Scraping.Commands.RefreshSelectedStocks;
 /// </summary>
 public record RefreshSelectedStocksCommand(
     List<string> Tickers,
-    string TriggeredBy = "Manual-RefreshSelected") : IRequest<Result<RefreshSelectedStocksResult>>;
+    string TriggeredBy = "Manual-RefreshSelected") : IRequest<ApiResponse<RefreshSelectedStocksResult>>;

@@ -1,4 +1,5 @@
 using FluentValidation;
+using Meezan.Application.Common.Interfaces.Persistence;
 using System.Net;
 using System.Text.Json;
 
@@ -8,11 +9,16 @@ public class ExceptionHandlingMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<ExceptionHandlingMiddleware> _logger;
+    private readonly IPersistenceExceptionDetector _persistenceExceptionDetector;
 
-    public ExceptionHandlingMiddleware(RequestDelegate next, ILogger<ExceptionHandlingMiddleware> logger)
+    public ExceptionHandlingMiddleware(
+        RequestDelegate next,
+        ILogger<ExceptionHandlingMiddleware> logger,
+        IPersistenceExceptionDetector persistenceExceptionDetector)
     {
         _next = next;
         _logger = logger;
+        _persistenceExceptionDetector = persistenceExceptionDetector;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -24,11 +30,14 @@ public class ExceptionHandlingMiddleware
         catch (Exception ex)
         {
             _logger.LogError(ex, "An unhandled exception occurred: {Message}", ex.Message);
-            await HandleExceptionAsync(context, ex);
+            await HandleExceptionAsync(context, ex, _persistenceExceptionDetector);
         }
     }
 
-    private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+    private static Task HandleExceptionAsync(
+        HttpContext context,
+        Exception exception,
+        IPersistenceExceptionDetector persistenceExceptionDetector)
     {
         var code = HttpStatusCode.InternalServerError;
         object response;
@@ -75,7 +84,7 @@ public class ExceptionHandlingMiddleware
                 };
                 break;
 
-            case Microsoft.EntityFrameworkCore.DbUpdateException dbUpdateEx:
+            case var _ when persistenceExceptionDetector.IsDatabaseUpdateException(exception):
                 code = HttpStatusCode.InternalServerError;
                 response = new
                 {

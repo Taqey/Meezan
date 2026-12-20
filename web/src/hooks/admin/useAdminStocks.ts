@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, formatApiError, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { StockSearchItem } from '@/components/admin/types';
 
 export function useAdminStocks(params: {
@@ -23,11 +23,11 @@ export function useAdminStocks(params: {
   );
 
   const searchStocks = useCallback(async () => {
-    const res = await apiFetch<StockSearchItem[]>(
+    const res = await apiFetch<PaginatedOrList<StockSearchItem>>(
       `/api/admin/stocks-management/search?q=${encodeURIComponent(stockQ)}`,
       { auth: true }
     );
-    setStockResults(res || []);
+    setStockResults(unwrapPaginationItems<StockSearchItem>(res));
   }, [stockQ]);
 
   const saveStockFull = useCallback(
@@ -61,7 +61,7 @@ export function useAdminStocks(params: {
         }
         notify(`تم حفظ تعديلات السهم ${selectedStock.ticker} بنجاح.`, 'ok', 'تعديل سهم');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر الحفظ.', 'err', 'تعديل سهم');
+        notify(formatApiError(err, 'تعذر الحفظ.', true), 'err', 'تعديل سهم');
       } finally {
         setBusyOp(null);
       }
@@ -80,7 +80,7 @@ export function useAdminStocks(params: {
       });
       notify(`تم تحديث النمو و PEG Ratio لـ ${res.updated} سهم بنجاح.`, 'ok', 'استيراد PEG');
     } catch (err) {
-      notify(err instanceof Error ? err.message : 'تأكد من صحة صيغة JSON.', 'err', 'استيراد PEG');
+      notify(formatApiError(err, 'تأكد من صحة صيغة JSON.', true), 'err', 'استيراد PEG');
     } finally {
       setBusyOp(null);
     }
@@ -95,7 +95,7 @@ export function useAdminStocks(params: {
       );
       notify(`تم سحب ${res.fetched} سهم وتحديث Growth & PEG لـ ${res.updated} سهم.`, 'ok', 'مزامنة SWS');
     } catch (err) {
-      notify(err instanceof Error ? err.message : 'تعذر المزامنة من Simply Wall St.', 'err', 'مزامنة SWS');
+      notify(formatApiError(err, 'تعذر المزامنة من Simply Wall St.', true), 'err', 'مزامنة SWS');
     } finally {
       setBusyOp(null);
     }

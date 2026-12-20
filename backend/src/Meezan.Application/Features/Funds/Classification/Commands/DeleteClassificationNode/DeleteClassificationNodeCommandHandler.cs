@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.DeleteClassificationNode;
 
-public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<DeleteClassificationNodeCommand, Result<DeleteClassificationNodeResultDto>>
+public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<DeleteClassificationNodeCommand, ApiResponse<DeleteClassificationNodeResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundRepository _fundRepo;
@@ -31,13 +32,13 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<DeleteClassificationNodeResultDto>> Handle(DeleteClassificationNodeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<DeleteClassificationNodeResultDto>> Handle(DeleteClassificationNodeCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<DeleteClassificationNodeResultDto>.NotFound("Node not found.");
         if (node.IsDeleted)
-            return Error.Validation("NodeAlreadyDeleted", "العقدة محذوفة بالفعل.");
+            return ApiResponse<DeleteClassificationNodeResultDto>.Failure("العقدة محذوفة بالفعل.", ErrorType.Validation);
 
         var desc = await _classification.GetDescendantIdsAsync(request.Id, cancellationToken);
         var funds = (await _fundRepo.GetAllAsync(cancellationToken)).Where(f => f.IsActive).ToList();
@@ -51,10 +52,9 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
 
         if (!request.Confirm && (affected.Count > 0 || childCount > 0))
         {
-            return Error.Validation(
-                "ConfirmRequired",
+            return ApiResponse<DeleteClassificationNodeResultDto>.Failure(
                 $"العقدة تحوي {affected.Count} صندوق و{childCount} عقد بنت. حدد الوجهة وأعد التأكيد.",
-                new { message = $"العقدة تحوي {affected.Count} صندوق و{childCount} عقد بنت. حدد الوجهة وأعد التأكيد.", directFunds = affected.Count, childNodes = childCount });
+                ErrorType.Validation);
         }
 
         var now = DateTime.UtcNow;
@@ -84,7 +84,7 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
             {
                 var dest = await _nodeRepo.GetByIdAsync(request.MoveFundsToNodeId.Value, includeDeleted: true, cancellationToken);
                 if (dest == null || dest.IsDeleted)
-                    return Error.Validation("InvalidDestinationNode", "عقدة الوجهة غير صالحة.");
+                    return ApiResponse<DeleteClassificationNodeResultDto>.Failure("عقدة الوجهة غير صالحة.", ErrorType.Validation);
 
                 foreach (var fid in affected)
                 {
@@ -126,7 +126,7 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
             }
             else
             {
-                return Error.Validation("MissingFundResolution", "حدد وجهة الصناديق (moveFundsToNodeId) أو resetFundsToAuto=true.");
+                return ApiResponse<DeleteClassificationNodeResultDto>.Failure("حدد وجهة الصناديق (moveFundsToNodeId) أو resetFundsToAuto=true.", ErrorType.Validation);
             }
         }
 
@@ -135,7 +135,7 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
         {
             var (ok, err) = await _classification.ValidateMoveAsync(c.Id, childDest, cancellationToken);
             if (!ok)
-                return Error.Validation("ChildMoveFailed", $"تعذر نقل البنت '{c.NameAr}': {err}");
+                return ApiResponse<DeleteClassificationNodeResultDto>.Failure($"تعذر نقل البنت '{c.NameAr}': {err}", ErrorType.Validation);
 
             c.ParentId = childDest;
             if (childDest.HasValue)
@@ -171,11 +171,11 @@ public sealed class DeleteClassificationNodeCommandHandler : IRequestHandler<Del
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new DeleteClassificationNodeResultDto
+        return ApiResponse<DeleteClassificationNodeResultDto>.Success(new DeleteClassificationNodeResultDto
         {
             Message = "Node deleted",
             MovedFunds = affected.Count,
             MovedChildren = children.Count
-        };
+        });
     }
 }

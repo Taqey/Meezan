@@ -1,10 +1,9 @@
+using Meezan.WebApi.Middleware;
+using Microsoft.AspNetCore.ResponseCompression;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.RateLimiting;
-using Meezan.WebApi.Middleware;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.AspNetCore.ResponseCompression;
 
 namespace Meezan.WebApi.Extensions;
 

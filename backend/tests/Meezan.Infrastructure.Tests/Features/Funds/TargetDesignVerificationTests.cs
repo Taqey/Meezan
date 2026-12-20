@@ -1,19 +1,12 @@
-using Meezan.Infrastructure.Tests.Testing;
-using System.Data.Common;
-using Meezan.Application.Common.Models.Caching;
-using Meezan.Application.Common.Models.Funds;
-using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Persistence;
+using Meezan.Infrastructure.Tests.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
-using Xunit;
+using System.Data.Common;
 
 namespace Meezan.Infrastructure.Tests.Features.Funds;
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, formatApiError, unwrapPaginationItems, type PaginatedOrList } from '@/lib/api';
 import type { LearnRow } from '@/components/admin/types';
 import type { AdminTab } from '@/components/admin/admin-utils';
 
@@ -26,8 +26,8 @@ export function useAdminLearn(params: {
   useEffect(() => {
     if (!isAdmin) return;
     if (tab === 'learn' && learnRows.length === 0) {
-      apiFetch<LearnRow[]>('/api/admin/learn', { auth: true })
-        .then(setLearnRows)
+      apiFetch<PaginatedOrList<LearnRow>>('/api/admin/learn', { auth: true })
+        .then((res) => setLearnRows(unwrapPaginationItems<LearnRow>(res)))
         .catch(() => {});
     }
   }, [tab, isAdmin, learnRows.length]);
@@ -42,11 +42,11 @@ export function useAdminLearn(params: {
           auth: true,
           body: JSON.stringify({ ...newLesson, isPublished: true }),
         });
-        const list = await apiFetch<LearnRow[]>('/api/admin/learn', { auth: true });
-        setLearnRows(list);
+        const res = await apiFetch<PaginatedOrList<LearnRow>>('/api/admin/learn', { auth: true });
+        setLearnRows(unwrapPaginationItems<LearnRow>(res));
         notify('تمت إضافة الدرس بنجاح.', 'ok', 'الأكاديمية');
       } catch (err) {
-        notify(err instanceof Error ? err.message : 'تعذر إضافة الدرس.', 'err', 'الأكاديمية');
+        notify(formatApiError(err, 'تعذر إضافة الدرس.', true), 'err', 'الأكاديمية');
       } finally {
         setBusyOp(null);
       }

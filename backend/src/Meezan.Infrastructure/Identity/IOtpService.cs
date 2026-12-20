@@ -1,7 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
-using Meezan.Application.Common.Interfaces.Caching;
-
 namespace Meezan.Infrastructure.Identity;
 
 public interface IOtpService

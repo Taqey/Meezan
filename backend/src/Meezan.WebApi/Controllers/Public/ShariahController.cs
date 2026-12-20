@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Models.Dto;
 using Meezan.Application.Features.Shariah.Commands.ImportFaisalOsoulOpinions;
 using Meezan.Application.Features.Shariah.Commands.RecomputeVerdicts;
 using Meezan.Application.Features.Shariah.Commands.RefreshShariahData;
@@ -8,120 +9,264 @@ using Meezan.Application.Features.Shariah.DTOs;
 using Meezan.Application.Features.Shariah.Queries.GetSourcePdf;
 using Meezan.Application.Features.Shariah.Queries.GetSourcePdfsStatus;
 using Meezan.WebApi.Common;
+using Meezan.WebApi.Contracts.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Meezan.WebApi.Controllers.Public;
 
+/// <summary>
+/// Provides Shariah compliance data seeding, verdict recomputation, opinion imports, and source PDF management.
+/// </summary>
 [ApiController]
 [Route("api/shariah")]
 public class ShariahController : ControllerBase
 {
-    private readonly ISender _sender;
+    private readonly IMediator _mediator;
+    private readonly ILogger<ShariahController> _logger;
 
-    public ShariahController(ISender sender)
+    public ShariahController(
+        IMediator mediator,
+        ILogger<ShariahController> logger)
     {
-        _sender = sender;
+        _mediator = mediator;
+        _logger = logger;
     }
 
     /// <summary>
-    /// Seeds ShariahCompliance from shariah_map.json (bundled resource or uploaded payload).
-    /// Creates any missing Stock rows by SymbolCode.
+    /// Seeds ShariahCompliance records from shariah_map.json (bundled resource or uploaded payload).
     /// </summary>
+    /// <param name="payload">Optional uploaded Shariah seed dictionary keyed by ticker symbol.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Summary of seeded Shariah records.</returns>
+    /// <response code="200">Shariah map seeded successfully.</response>
+    /// <response code="400">Failed to seed Shariah map.</response>
     [HttpPost("seed")]
     [Authorize(Policy = "AdminOnly")]
-    [ProducesResponseType(typeof(SeedShariahMapResult), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> Seed([FromBody] Dictionary<string, ShariahSeedItemDto>? payload, CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<SeedShariahMapResult>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<SeedShariahMapResult>>> Seed(
+        [FromBody] Dictionary<string, ShariahSeedItemDto>? payload,
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new SeedShariahMapCommand(payload), cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(new SeedShariahMapCommand(payload), cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Seed Shariah map failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        return Ok(new ApiHttpResponse<SeedShariahMapResult>(
+            Message: "Shariah map seeded successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Manually triggers a refresh of external shariah data (from stocks_merged.json).
+    /// Manually triggers a refresh of external Shariah data from stocks_merged.json.
     /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Summary of the Shariah refresh operation.</returns>
+    /// <response code="200">Shariah data refreshed successfully.</response>
+    /// <response code="400">Failed to refresh Shariah data.</response>
     [HttpPost("refresh")]
     [Authorize(Policy = "AdminOnly")]
-    [ProducesResponseType(typeof(RefreshShariahDataResult), StatusCodes.Status200OK)]
-    public async Task<IActionResult> Refresh(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<RefreshShariahDataResult>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<RefreshShariahDataResult>>> Refresh(
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new RefreshShariahDataCommand(TriggeredBy: "Manual"), cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(new RefreshShariahDataCommand(TriggeredBy: "Manual"), cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Refresh Shariah data failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        return Ok(new ApiHttpResponse<RefreshShariahDataResult>(
+            Message: "Shariah data refreshed successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Recomputes and stores the Shariah verdict for ALL stocks with the shared
-    /// verdict service. Idempotent — safe to re-run (used as the one-time backfill
-    /// after deployment and as the admin "إعادة حساب الأحكام الشرعية" button).
+    /// Recomputes and stores the Shariah verdict for all stocks using the shared verdict service.
     /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Summary of recomputed verdicts.</returns>
+    /// <response code="200">Shariah verdicts recomputed successfully.</response>
+    /// <response code="400">Failed to recompute Shariah verdicts.</response>
     [HttpPost("recompute-verdicts")]
     [Authorize(Policy = "AdminOnly")]
-    public async Task<IActionResult> RecomputeVerdicts(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<RecomputeVerdictsResult>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<RecomputeVerdictsResult>>> RecomputeVerdicts(
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new RecomputeVerdictsCommand(), cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(new RecomputeVerdictsCommand(), cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Recompute Shariah verdicts failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        return Ok(new ApiHttpResponse<RecomputeVerdictsResult>(
+            Message: "Shariah verdicts recomputed successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Imports the Faisal Bank and Osoul boards' opinions from shariah_opinions_faisal_osoul.json.
-    /// Each run fully replaces those two SourceKeys' opinion set (the other 5 boards are
-    /// untouched); tickers the file no longer covers resolve to "لا يوجد رأي".
-    /// Optional ?path= points at a specific file.
+    /// Imports Faisal Bank and Osoul boards' opinions from shariah_opinions_faisal_osoul.json.
     /// </summary>
+    /// <param name="path">Optional path pointing to a specific opinions JSON file.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Import summary for both sources.</returns>
+    /// <response code="200">Opinions imported successfully.</response>
+    /// <response code="400">Failed to import opinions.</response>
     [HttpPost("import-faisal-osoul")]
     [Authorize(Policy = "AdminOnly")]
-    [ProducesResponseType(typeof(ImportFaisalOsoulOpinionsResult), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ImportFaisalOsoulOpinionsResult), StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> ImportFaisalOsoul([FromQuery] string? path, CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<ImportFaisalOsoulOpinionsResult>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<ImportFaisalOsoulOpinionsResult>>> ImportFaisalOsoul(
+        [FromQuery] string? path,
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new ImportFaisalOsoulOpinionsCommand(path), cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(new ImportFaisalOsoulOpinionsCommand(path), cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Import Faisal/Osoul opinions failed | Path={Path} | Reason={Reason} | TraceId={TraceId}",
+                path,
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        return Ok(new ApiHttpResponse<ImportFaisalOsoulOpinionsResult>(
+            Message: "Faisal and Osoul opinions imported successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 
     /// <summary>
-    /// Per-source stored-PDF status for the admin "Currently stored files" box.
-    /// Decides "exists" from BOTH the database record (opinion PdfUrl) AND the
-    /// file on disk (URL-decoded path resolution): "exists" when the file is on
-    /// disk, "missing-file" when the DB references a path absent from disk,
-    /// "not-found" when neither exists. Never 404s itself.
+    /// Returns per-source stored-PDF status across both database records and files on disk.
     /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Paginated list of stored PDF statuses.</returns>
+    /// <response code="200">Source PDF statuses retrieved successfully.</response>
+    /// <response code="400">Failed to retrieve source PDF statuses.</response>
     [HttpGet("source-pdfs/status")]
-    [ProducesResponseType(typeof(List<SourcePdfStatusDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetSourcePdfsStatus(CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(ApiHttpResponse<PaginationDto<SourcePdfStatusDto>>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<PaginationDto<SourcePdfStatusDto>>>> GetSourcePdfsStatus(
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new GetSourcePdfsStatusQuery(), cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(new GetSourcePdfsStatusQuery(), cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Get source PDFs status failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        var items = result.Data ?? new List<SourcePdfStatusDto>();
+        var data = new PaginationDto<SourcePdfStatusDto>
+        {
+            TotalItems = items.Count,
+            TotalPages = items.Count == 0 ? 0 : 1,
+            Items = items
+        };
+
+        if (items.Count == 0)
+        {
+            _logger.LogWarning(
+                "Get source PDFs status returned empty | TraceId={TraceId}",
+                HttpContext.TraceIdentifier);
+
+            return Ok(new ApiHttpResponse<PaginationDto<SourcePdfStatusDto>>(
+                Message: "No source PDF statuses found",
+                TraceId: HttpContext.TraceIdentifier,
+                Data: data));
+        }
+
+        return Ok(new ApiHttpResponse<PaginationDto<SourcePdfStatusDto>>(
+            Message: "Source PDF statuses retrieved successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: data));
     }
 
     /// <summary>
-    /// Serves the stored source PDF for Faisal Bank or Ostoul.
-    /// Resolves via the DB-recorded pdfUrl first (URL-decoded), then the
-    /// canonical name, then a folder scan — same resolution as the status check.
+    /// Serves the stored source PDF inline for Faisal Bank or Ostoul.
     /// </summary>
+    /// <param name="sourceKey">Shariah source key identifier.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>PDF file stream opened inline in the browser.</returns>
+    /// <response code="200">Source PDF stream returned successfully.</response>
+    /// <response code="404">Source PDF not found.</response>
     [HttpGet("source-pdf/{sourceKey}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetSourcePdf(string sourceKey, CancellationToken cancellationToken)
+    [ProducesResponseType(typeof(FileStreamResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult> GetSourcePdf(
+        string sourceKey,
+        CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new GetSourcePdfQuery(sourceKey), cancellationToken);
-        if (result.IsFailure) return result.ToActionResult();
+        var result = await _mediator.Send(new GetSourcePdfQuery(sourceKey), cancellationToken);
+        if (!result.IsSuccess || result.Data is null)
+        {
+            _logger.LogWarning(
+                "Get source PDF failed | SourceKey={SourceKey} | Reason={Reason} | TraceId={TraceId}",
+                sourceKey,
+                result.Message,
+                HttpContext.TraceIdentifier);
 
-        // No download file name → inline disposition so the PDF opens in the
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        // No download file name -> inline disposition so the PDF opens in the
         // browser tab instead of forcing a download.
-        return File(result.Value.FileStream, result.Value.ContentType);
+        return File(result.Data.FileStream, result.Data.ContentType);
     }
 
     /// <summary>
     /// Uploads a new PDF report for FaisalBank or Ostoul, replacing the existing file for that source.
     /// </summary>
+    /// <param name="sourceKey">Shariah source key identifier.</param>
+    /// <param name="file">Uploaded PDF report file (max 50 MB).</param>
+    /// <param name="reportDate">Optional report date metadata string.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Upload result metadata for the stored report file.</returns>
+    /// <response code="200">Report file uploaded successfully.</response>
+    /// <response code="400">Invalid report file or request.</response>
+    /// <response code="404">Source key not found.</response>
     [HttpPost("sources/{sourceKey}/report-file")]
     [Authorize(Policy = "AdminOnly")]
-    [ProducesResponseType(typeof(UploadSourceReportFileResultDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ApiHttpResponse<UploadSourceReportFileResultDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
     [RequestSizeLimit(50_000_000)] // 50 MB max
-    public async Task<IActionResult> UploadSourceReportFile(
+    public async Task<ActionResult<ApiHttpResponse<UploadSourceReportFileResultDto>>> UploadSourceReportFile(
         string sourceKey,
         IFormFile file,
         [FromForm] string? reportDate,
@@ -136,7 +281,22 @@ public class ShariahController : ControllerBase
             file?.Length ?? 0,
             reportDate);
 
-        var result = await _sender.Send(command, cancellationToken);
-        return result.ToActionResult();
+        var result = await _mediator.Send(command, cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Upload source report file failed | SourceKey={SourceKey} | Reason={Reason} | TraceId={TraceId}",
+                sourceKey,
+                result.Message,
+                HttpContext.TraceIdentifier);
+
+            return result.ToErrorActionResult(HttpContext.TraceIdentifier);
+        }
+
+        return Ok(new ApiHttpResponse<UploadSourceReportFileResultDto>(
+            Message: "Source report file uploaded successfully",
+            TraceId: HttpContext.TraceIdentifier,
+            Data: result.Data));
     }
 }

@@ -1,13 +1,14 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.BulkRemoveClassificationFunds;
 
-public sealed class BulkRemoveClassificationFundsCommandHandler : IRequestHandler<BulkRemoveClassificationFundsCommand, Result<BulkRemoveFundsResultDto>>
+public sealed class BulkRemoveClassificationFundsCommandHandler : IRequestHandler<BulkRemoveClassificationFundsCommand, ApiResponse<BulkRemoveFundsResultDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -26,11 +27,11 @@ public sealed class BulkRemoveClassificationFundsCommandHandler : IRequestHandle
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<BulkRemoveFundsResultDto>> Handle(BulkRemoveClassificationFundsCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<BulkRemoveFundsResultDto>> Handle(BulkRemoveClassificationFundsCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.NodeId, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<BulkRemoveFundsResultDto>.NotFound("Node not found.");
 
         int moved = 0, reset = 0, failed = 0;
         var errors = new List<string>();
@@ -41,7 +42,7 @@ public sealed class BulkRemoveClassificationFundsCommandHandler : IRequestHandle
         {
             destNode = await _nodeRepo.GetByIdAsync(request.DestinationNodeId.Value, includeDeleted: true, cancellationToken);
             if (destNode == null || destNode.IsDeleted)
-                return Error.Validation("InvalidDestinationNode", "عقدة الوجهة غير صالحة.");
+                return ApiResponse<BulkRemoveFundsResultDto>.Failure("عقدة الوجهة غير صالحة.", ErrorType.Validation);
         }
 
         foreach (var fid in (request.FundIds ?? new List<int>()).Distinct())
@@ -120,12 +121,12 @@ public sealed class BulkRemoveClassificationFundsCommandHandler : IRequestHandle
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new BulkRemoveFundsResultDto
+        return ApiResponse<BulkRemoveFundsResultDto>.Success(new BulkRemoveFundsResultDto
         {
             Moved = moved,
             Reset = reset,
             Failed = failed,
             Errors = errors
-        };
+        });
     }
 }

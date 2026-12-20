@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Queries.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Details.Dtos;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Details.Queries.GetFundById;
 
-public sealed class GetFundByIdQueryHandler : IRequestHandler<GetFundByIdQuery, Result<FundDetailDto>>
+public sealed class GetFundByIdQueryHandler : IRequestHandler<GetFundByIdQuery, ApiResponse<FundDetailDto>>
 {
     private readonly IFundDetailQuery _detailQuery;
 
@@ -15,10 +16,10 @@ public sealed class GetFundByIdQueryHandler : IRequestHandler<GetFundByIdQuery, 
         _detailQuery = detailQuery;
     }
 
-    public async Task<Result<FundDetailDto>> Handle(GetFundByIdQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<FundDetailDto>> Handle(GetFundByIdQuery request, CancellationToken cancellationToken)
     {
         var bundle = await _detailQuery.LoadAsync(request.Id, cancellationToken);
-        if (bundle?.Fund == null) return Error.NotFound("FundNotFound", "");
+        if (bundle?.Fund == null) return ApiResponse<FundDetailDto>.NotFound("FundNotFound");
         var fund = bundle.Fund;
 
         var priceHistory = bundle.PriceHistory;
@@ -204,6 +205,6 @@ public sealed class GetFundByIdQueryHandler : IRequestHandler<GetFundByIdQuery, 
             }
         }
 
-        return result;
+        return ApiResponse<FundDetailDto>.Success(result);
     }
 }

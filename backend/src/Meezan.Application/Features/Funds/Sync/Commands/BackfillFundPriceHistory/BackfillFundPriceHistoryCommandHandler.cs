@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Sync.Dtos;
 
 namespace Meezan.Application.Features.Funds.Sync.Commands.BackfillFundPriceHistory;
 
 public sealed class BackfillFundPriceHistoryCommandHandler
-    : IRequestHandler<BackfillFundPriceHistoryCommand, Result<FundPriceHistoryBackfillResultDto>>
+    : IRequestHandler<BackfillFundPriceHistoryCommand, ApiResponse<FundPriceHistoryBackfillResultDto>>
 {
     private readonly IFundPriceSyncService _syncService;
 
@@ -15,18 +16,18 @@ public sealed class BackfillFundPriceHistoryCommandHandler
         _syncService = syncService;
     }
 
-    public async Task<Result<FundPriceHistoryBackfillResultDto>> Handle(
+    public async Task<ApiResponse<FundPriceHistoryBackfillResultDto>> Handle(
         BackfillFundPriceHistoryCommand request,
         CancellationToken cancellationToken)
     {
         try
         {
             var result = await _syncService.BackfillPriceHistoryAsync(request.DryRun, request.SpecificFundId, cancellationToken);
-            return result;
+            return ApiResponse<FundPriceHistoryBackfillResultDto>.Success(result);
         }
         catch (Exception ex)
         {
-            return Error.Validation("FundPriceBackfillError", ex.Message);
+            return ApiResponse<FundPriceHistoryBackfillResultDto>.Failure(ex.Message, ErrorType.Validation);
         }
     }
 }

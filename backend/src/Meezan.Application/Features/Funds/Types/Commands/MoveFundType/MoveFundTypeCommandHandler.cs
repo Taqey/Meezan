@@ -1,12 +1,13 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Types.Commands.MoveFundType;
 
-public sealed class MoveFundTypeCommandHandler : IRequestHandler<MoveFundTypeCommand, Result<MoveFundTypeResultDto>>
+public sealed class MoveFundTypeCommandHandler : IRequestHandler<MoveFundTypeCommand, ApiResponse<MoveFundTypeResultDto>>
 {
     private readonly IFundRepository _fundRepo;
     private readonly IFundTypeDefinitionRepository _typeDefRepo;
@@ -28,17 +29,17 @@ public sealed class MoveFundTypeCommandHandler : IRequestHandler<MoveFundTypeCom
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<MoveFundTypeResultDto>> Handle(MoveFundTypeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<MoveFundTypeResultDto>> Handle(MoveFundTypeCommand request, CancellationToken cancellationToken)
     {
         var fund = await _fundRepo.GetByIdAsync(request.FundId, cancellationToken);
-        if (fund == null) return Error.NotFound("FundNotFound", "");
+        if (fund == null) return ApiResponse<MoveFundTypeResultDto>.NotFound("FundNotFound");
 
         var existing = await _typeOverrideRepo.GetByFundIdAsync(request.FundId, cancellationToken);
 
         if (request.TargetTypeId.HasValue)
         {
             var targetType = await _typeDefRepo.GetByIdAsync(request.TargetTypeId.Value, cancellationToken);
-            if (targetType == null) return Error.Validation("TargetTypeNotFound", "Target type not found");
+            if (targetType == null) return ApiResponse<MoveFundTypeResultDto>.Failure("Target type not found", ErrorType.Validation);
 
             if (existing == null)
             {
@@ -70,7 +71,7 @@ public sealed class MoveFundTypeCommandHandler : IRequestHandler<MoveFundTypeCom
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return new MoveFundTypeResultDto($"Moved to '{targetType.NameAr}'", request.FundId, TargetTypeId: targetType.Id);
+            return ApiResponse<MoveFundTypeResultDto>.Success(new MoveFundTypeResultDto($"Moved to '{targetType.NameAr}'", request.FundId, TargetTypeId: targetType.Id));
         }
         else
         {
@@ -91,7 +92,7 @@ public sealed class MoveFundTypeCommandHandler : IRequestHandler<MoveFundTypeCom
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return new MoveFundTypeResultDto("Fund reset to default type", request.FundId, Cleared: existing != null);
+            return ApiResponse<MoveFundTypeResultDto>.Success(new MoveFundTypeResultDto("Fund reset to default type", request.FundId, Cleared: existing != null));
         }
     }
 }

@@ -2,11 +2,12 @@ namespace Meezan.Application.Features.Funds.Categories.Queries.GetCategoryFunds;
 
 using MediatR;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Domain.Entities;
 using Meezan.Domain.Services;
 
-public class GetCategoryFundsQueryHandler : IRequestHandler<GetCategoryFundsQuery, Result<CategoryFundsResultDto?>>
+public class GetCategoryFundsQueryHandler : IRequestHandler<GetCategoryFundsQuery, ApiResponse<CategoryFundsResultDto?>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
     private readonly IFundRepository _fundRepo;
@@ -22,11 +23,11 @@ public class GetCategoryFundsQueryHandler : IRequestHandler<GetCategoryFundsQuer
         _overrideRepo = overrideRepo;
     }
 
-    public async Task<Result<CategoryFundsResultDto?>> Handle(GetCategoryFundsQuery request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<CategoryFundsResultDto?>> Handle(GetCategoryFundsQuery request, CancellationToken cancellationToken)
     {
         var category = await _categoryRepo.GetByIdAsync(request.CategoryId, cancellationToken);
-        if (category == null) return Error.NotFound("CategoryNotFound", $"{nameof(FundCategory)} with id '{request.CategoryId}' was not found.");
-        if (category.IsDeleted) return Error.Validation("CategoryDeleted", "Category is deleted.");
+        if (category == null) return ApiResponse<CategoryFundsResultDto?>.NotFound($"{nameof(FundCategory)} with id '{request.CategoryId}' was not found.");
+        if (category.IsDeleted) return ApiResponse<CategoryFundsResultDto?>.Failure("Category is deleted.", ErrorType.Validation);
 
         var funds = await _fundRepo.GetAllAsync(cancellationToken);
         var overrides = await _overrideRepo.GetByCategoryIdAsync(request.CategoryId, cancellationToken);
@@ -82,11 +83,11 @@ public class GetCategoryFundsQueryHandler : IRequestHandler<GetCategoryFundsQuer
             .Take(request.PageSize)
             .ToList();
 
-        return new CategoryFundsResultDto(
+        return ApiResponse<CategoryFundsResultDto?>.Success(new CategoryFundsResultDto(
             items,
             totalCount,
             request.Page,
             request.PageSize,
-            (int)Math.Ceiling((double)totalCount / request.PageSize));
+            (int)Math.Ceiling((double)totalCount / request.PageSize)));
     }
 }

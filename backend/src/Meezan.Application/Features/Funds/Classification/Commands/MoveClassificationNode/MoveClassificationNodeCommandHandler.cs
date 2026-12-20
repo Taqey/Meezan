@@ -1,13 +1,15 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Application.Features.Funds.Classification.Dtos;
+using Meezan.Application.Features.Funds.Classification.Services;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Classification.Commands.MoveClassificationNode;
 
-public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveClassificationNodeCommand, Result<AdminClassificationNodeDto>>
+public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveClassificationNodeCommand, ApiResponse<AdminClassificationNodeDto>>
 {
     private readonly IFundClassificationNodeRepository _nodeRepo;
     private readonly IFundClassificationOverrideRepository _overrideRepo;
@@ -29,17 +31,17 @@ public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveC
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<AdminClassificationNodeDto>> Handle(MoveClassificationNodeCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<AdminClassificationNodeDto>> Handle(MoveClassificationNodeCommand request, CancellationToken cancellationToken)
     {
         var node = await _nodeRepo.GetByIdAsync(request.Id, includeDeleted: true, cancellationToken);
         if (node == null)
-            return Error.NotFound("NodeNotFound", "Node not found.");
+            return ApiResponse<AdminClassificationNodeDto>.NotFound("Node not found.");
         if (node.IsDeleted)
-            return Error.Validation("NodeDeleted", "العقدة محذوفة. استعدها أولاً.");
+            return ApiResponse<AdminClassificationNodeDto>.Failure("العقدة محذوفة. استعدها أولاً.", ErrorType.Validation);
 
         var (ok, err) = await _classification.ValidateMoveAsync(request.Id, request.NewParentId, cancellationToken);
         if (!ok)
-            return Error.Validation("InvalidMove", err ?? "Invalid move.");
+            return ApiResponse<AdminClassificationNodeDto>.Failure(err ?? "Invalid move.", ErrorType.Validation);
 
         var oldParent = node.ParentId;
         node.ParentId = request.NewParentId;
@@ -54,7 +56,7 @@ public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveC
         _nodeRepo.Update(node);
 
         var movedSubtreeIds = new HashSet<int>();
-        Relevel(node.Id, baseLevel, byId, movedSubtreeIds, now);
+        ClassificationSubtreeLevelUpdater.Relevel(node.Id, baseLevel, byId, movedSubtreeIds, now);
 
         foreach (var idToUpdate in movedSubtreeIds)
         {
@@ -77,7 +79,7 @@ public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveC
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         var directCount = await _overrideRepo.CountByNodeIdAsync(node.Id, cancellationToken);
-        return new AdminClassificationNodeDto
+        return ApiResponse<AdminClassificationNodeDto>.Success(new AdminClassificationNodeDto
         {
             Id = node.Id,
             ParentId = node.ParentId,
@@ -103,18 +105,6 @@ public sealed class MoveClassificationNodeCommandHandler : IRequestHandler<MoveC
             UpdatedBy = node.UpdatedBy,
             DirectCount = directCount,
             TotalCount = directCount
-        };
-    }
-
-    private static void Relevel(int rootId, int level, Dictionary<int, FundClassificationNode> byId, HashSet<int> movedSubtreeIds, DateTime now)
-    {
-        if (!byId.TryGetValue(rootId, out var root)) return;
-        root.Level = level;
-        root.UpdatedAt = now;
-        root.UpdatedBy = "admin";
-        movedSubtreeIds.Add(rootId);
-
-        foreach (var k in byId.Values.Where(n => n.ParentId == rootId).ToList())
-            Relevel(k.Id, level + 1, byId, movedSubtreeIds, now);
+        });
     }
 }

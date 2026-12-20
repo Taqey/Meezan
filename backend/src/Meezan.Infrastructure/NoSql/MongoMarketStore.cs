@@ -1,4 +1,5 @@
 using Meezan.Application.Common.Interfaces.NoSql;
+using Meezan.Infrastructure.NoSql.Documents;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using MongoDB.Bson;
@@ -215,36 +216,5 @@ public sealed class MongoMarketStore : IMarketNoSqlStore
             BsonType.Int64 => doc[key].AsInt64,
             _ => null
         };
-    }
-
-    [BsonIgnoreExtraElements]
-    private sealed class NavDoc
-    {
-        [BsonElement("slug")] public string Slug { get; set; } = "";
-        [BsonElement("date")] public DateTime Date { get; set; }
-        [BsonElement("nav")] public decimal Nav { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    private sealed class StockDoc
-    {
-        [BsonElement("ticker")] public string Ticker { get; set; } = "";
-        [BsonElement("price")] public decimal? Price { get; set; }
-        [BsonElement("peRatio")] public decimal? PeRatio { get; set; }
-        [BsonElement("pegRatio")] public decimal? PegRatio { get; set; }
-        [BsonElement("earningsGrowthPct")] public decimal? EarningsGrowthPct { get; set; }
-        [BsonElement("revenueGrowthPct")] public decimal? RevenueGrowthPct { get; set; }
-        [BsonElement("updatedAtUtc")] public DateTime UpdatedAtUtc { get; set; }
-    }
-
-    [BsonIgnoreExtraElements]
-    private sealed class AuditDoc
-    {
-        [BsonElement("source")] public string Source { get; set; } = "";
-        [BsonElement("action")] public string Action { get; set; } = "";
-        [BsonElement("itemsAffected")] public int ItemsAffected { get; set; }
-        [BsonElement("success")] public bool Success { get; set; }
-        [BsonElement("message")] public string? Message { get; set; }
-        [BsonElement("createdAtUtc")] public DateTime CreatedAtUtc { get; set; }
     }
 }

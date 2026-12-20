@@ -1,5 +1,3 @@
-using System;
-
 namespace Meezan.Application.Features.Shariah.DTOs;
 
 public class StockShariahMetricsDto

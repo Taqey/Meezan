@@ -3,8 +3,9 @@ using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Repositories.Scraping;
 using Meezan.Application.Common.Interfaces.Repositories.Sectors;
 using Meezan.Application.Common.Interfaces.Repositories.Stocks;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Services.Market;
+using Meezan.Application.Features.Scraping.Commands.RunCombinedScrape.Helpers;
 using Meezan.Application.Features.Scraping.Services;
 using Meezan.Domain.Entities;
 using Microsoft.Extensions.Logging;
@@ -12,7 +13,7 @@ using Microsoft.Extensions.Logging;
 namespace Meezan.Application.Features.Scraping.Commands.RunCombinedScrape;
 
 public class RunCombinedScrapeCommandHandler
-    : IRequestHandler<RunCombinedScrapeCommand, Result<RunCombinedScrapeResult>>
+    : IRequestHandler<RunCombinedScrapeCommand, ApiResponse<RunCombinedScrapeResult>>
 {
     private readonly IStockRepository _stockRepository;
     private readonly IStockScraperClient _scraperClient;
@@ -40,7 +41,7 @@ public class RunCombinedScrapeCommandHandler
         _logger = logger;
     }
 
-    public async Task<Result<RunCombinedScrapeResult>> Handle(
+    public async Task<ApiResponse<RunCombinedScrapeResult>> Handle(
         RunCombinedScrapeCommand request,
         CancellationToken cancellationToken)
     {
@@ -55,13 +56,13 @@ public class RunCombinedScrapeCommandHandler
                 $"({activeSnapshot.ProcessedCount}/{activeSnapshot.TotalStocks} processed). " +
                 "Wait for it to finish before starting a new one.";
             _logger.LogWarning("Scrape run '{TriggeredBy}' rejected: {Reason}", request.TriggeredBy, busyMsg);
-            return new RunCombinedScrapeResult(
+            return ApiResponse<RunCombinedScrapeResult>.Success(new RunCombinedScrapeResult(
                 Success: false,
                 TotalStocks: activeSnapshot.TotalStocks,
                 Succeeded: activeSnapshot.SucceededCount,
                 Failed: activeSnapshot.FailedCount,
                 Duration: TimeSpan.Zero,
-                ErrorSummary: busyMsg);
+                ErrorSummary: busyMsg));
         }
 
         // Record the run start — the row is FINALISED in the finally block below,
@@ -90,7 +91,7 @@ public class RunCombinedScrapeCommandHandler
             log.FailedStocks = 0;
             log.ErrorSummary = $"Failed to load stock list: {ex.Message}";
             await _runLogRepo.UpdateAsync(log, CancellationToken.None);
-            return new RunCombinedScrapeResult(false, 0, 0, 0, loadFinished - startedAt, log.ErrorSummary);
+            return ApiResponse<RunCombinedScrapeResult>.Success(new RunCombinedScrapeResult(false, 0, 0, 0, loadFinished - startedAt, log.ErrorSummary));
         }
 
         int total = stocks.Count;
@@ -126,7 +127,7 @@ public class RunCombinedScrapeCommandHandler
                 bool stockSucceeded = false;
                 try
                 {
-                    var raw = await ScrapeRawAsync(stock, request.Bucket, cancellationToken);
+                    var raw = await StockRawScrapeExecutor.ScrapeRawAsync(_scraperClient, stock, request.Bucket, cancellationToken);
 
                     // Check 1: 404 Not Found on Mubasher — nothing to stage.
                     // Count as failed for this run; the stock's existing data is left
@@ -289,26 +290,13 @@ public class RunCombinedScrapeCommandHandler
         }
         finally
         {
-            string? staleNote = staleTickers.Count > 0
-                ? $"Stale Mubasher date staged as-is for {staleTickers.Count} stock(s) " +
-                  "(review via removal-candidates checklist, no auto-action taken): " +
-                  string.Join(", ", staleTickers.Take(20)) + (staleTickers.Count > 20 ? "…" : "")
-                : null;
-            errorSummary = errors.Count > 0 ? string.Join("; ", errors) : null;
-            if (staleNote is not null)
-                errorSummary = staleNote + (errorSummary is not null ? "; " + errorSummary : "");
-            if (fatalError is not null)
-                errorSummary = fatalError + (errorSummary is not null ? $"; Scrape errors: {errorSummary}" : "");
+            errorSummary = ScrapeSummaryBuilder.BuildErrorSummary(staleTickers, errors, fatalError);
 
             var finishedAt = DateTime.UtcNow;
             log.FinishedAt = finishedAt;
             log.TotalStocks = total;
             log.SucceededStocks = succeeded;
             log.FailedStocks = failed;
-            if (errorSummary is { Length: > 4000 })
-            {
-                errorSummary = errorSummary.Substring(0, 3997) + "...";
-            }
             log.ErrorSummary = errorSummary;
             await _runLogRepo.UpdateAsync(log, CancellationToken.None); // use None so a cancel doesn't skip the log
 
@@ -317,151 +305,13 @@ public class RunCombinedScrapeCommandHandler
                 total, succeeded, failed, (int)(finishedAt - startedAt).TotalSeconds);
         }
 
-        return new RunCombinedScrapeResult(
+        return ApiResponse<RunCombinedScrapeResult>.Success(new RunCombinedScrapeResult(
             Success: fatalError is null && failed == 0,
             TotalStocks: total,
             Succeeded: succeeded,
             Failed: failed,
             Duration: DateTime.UtcNow - startedAt,
             ErrorSummary: errorSummary
-        );
-    }
-
-    // ── Phase 1 helper: scrape raw data for one stock, no fair-value calc ────
-
-    private async Task<RawStockScrape> ScrapeRawAsync(
-        Stock stock,
-        ScrapeDataBucket bucket,
-        CancellationToken ct)
-    {
-        StockMarketData? mdEntity = null;
-        StockSupportResistance? srEntity = null;
-
-        // Market data
-        var md = await _scraperClient.ScrapeMarketDataAsync(stock.Ticker, ct);
-        bool isNotFound = md?.IsNotFound == true;
-        bool isStale = false;
-
-        if (md is not null && !isNotFound)
-        {
-            var isNonMubasherSource =
-                string.Equals(md.SourceLastUpdateText, "TradingView", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(md.SourceLastUpdateText, "Starta", StringComparison.OrdinalIgnoreCase);
-
-            var updateText = isNonMubasherSource
-                ? null
-                : (stock.MarketData?.SourceLastUpdateText ?? md.SourceLastUpdateText);
-
-            if (!string.IsNullOrWhiteSpace(updateText) && MubasherStaleDetector.IsStale(updateText))
-            {
-                isStale = true;
-            }
-
-            var fetchedAt = DateTime.UtcNow;
-            if (bucket == ScrapeDataBucket.LiveDaily)
-            {
-                var existing = stock.MarketData;
-                var closingPrice = md.ClosingPrice;
-                var shares = existing?.SharesOutstanding;
-                decimal? marketVal = (closingPrice.HasValue && shares.HasValue && shares.Value > 0)
-                    ? closingPrice.Value * shares.Value
-                    : existing?.MarketValue;
-
-                mdEntity = new StockMarketData
-                {
-                    StockId = stock.Id,
-                    NominalValue = existing?.NominalValue,
-                    MarketValue = marketVal,
-                    BookValue = existing?.BookValue,
-                    PbRatio = existing?.PbRatio,
-                    Eps = existing?.Eps,
-                    PeRatio = existing?.PeRatio,
-                    SharesOutstanding = shares,
-                    EarningsGrowthRate = existing?.EarningsGrowthRate,
-                    EpsGrowthRate = existing?.EpsGrowthRate,
-                    FreeCashFlow = existing?.FreeCashFlow,
-                    Currency = existing?.Currency,
-                    High = md.High,
-                    Low = md.Low,
-                    Open = md.Open,
-                    ClosingPrice = closingPrice,
-                    SourceLastUpdateText = md.SourceLastUpdateText,
-                    FetchedAt = fetchedAt,
-                    SlowDataFetchedAt = existing?.SlowDataFetchedAt
-                };
-            }
-            else
-            {
-                var latestClose = stock.MarketData?.ClosingPrice;
-                var peRatio = StockScrapeValuationResolver.CalculateRatio(latestClose, md.Eps);
-                var pbRatio = StockScrapeValuationResolver.CalculateRatio(latestClose, md.BookValue);
-                var shares = md.SharesOutstanding ?? stock.MarketData?.SharesOutstanding;
-                decimal? marketVal = (latestClose.HasValue && shares.HasValue && shares.Value > 0)
-                    ? latestClose.Value * shares.Value
-                    : (md.MarketValue ?? stock.MarketData?.MarketValue);
-
-                mdEntity = new StockMarketData
-                {
-                    StockId = stock.Id,
-                    NominalValue = md.NominalValue,
-                    MarketValue = marketVal,
-                    BookValue = md.BookValue,
-                    PbRatio = pbRatio,
-                    Eps = md.Eps,
-                    PeRatio = peRatio,
-                    SharesOutstanding = shares,
-                    EarningsGrowthRate = stock.MarketData?.EarningsGrowthRate,
-                    EpsGrowthRate = stock.MarketData?.EpsGrowthRate,
-                    FreeCashFlow = stock.MarketData?.FreeCashFlow,
-                    Currency = md.Currency,
-                    High = stock.MarketData?.High,
-                    Low = stock.MarketData?.Low,
-                    Open = stock.MarketData?.Open,
-                    ClosingPrice = latestClose,
-                    SourceLastUpdateText = stock.MarketData?.SourceLastUpdateText,
-                    FetchedAt = stock.MarketData?.FetchedAt ?? fetchedAt,
-                    SlowDataFetchedAt = fetchedAt
-                };
-            }
-        }
-
-        if (bucket == ScrapeDataBucket.LiveDaily)
-        {
-            // Support & resistance
-            var sr = await _scraperClient.ScrapeSupportResistanceAsync(stock.Ticker, ct);
-            if (sr is not null)
-            {
-                var changePct = sr.ChangePct;
-
-                // Rule: If price and changePct are unchanged from the previous session (prior day),
-                // the stock did not trade in the current session; set its daily change to 0%.
-                // (Note: Guarded by FetchedAt < today so multiple scrape runs on the same day don't overwrite valid daily changes with 0).
-                var isPreviousDayData = stock.MarketData?.FetchedAt.Date < DateTime.UtcNow.Date;
-                if (isPreviousDayData &&
-                    stock.MarketData?.ClosingPrice != null &&
-                    mdEntity?.ClosingPrice != null &&
-                    stock.MarketData.ClosingPrice == mdEntity.ClosingPrice &&
-                    stock.SupportResistance?.ChangePct != null &&
-                    stock.SupportResistance.ChangePct == changePct)
-                {
-                    changePct = 0m;
-                }
-
-                srEntity = new StockSupportResistance
-                {
-                    StockId = stock.Id,
-                    LastPrice = sr.LastPrice,
-                    ChangePct = changePct,
-                    Pivot = sr.Pivot,
-                    R1 = sr.R1,
-                    R2 = sr.R2,
-                    S1 = sr.S1,
-                    S2 = sr.S2,
-                    FetchedAt = DateTime.UtcNow
-                };
-            }
-        }
-
-        return new RawStockScrape(stock, mdEntity, srEntity, isNotFound, isStale);
+        ));
     }
 }

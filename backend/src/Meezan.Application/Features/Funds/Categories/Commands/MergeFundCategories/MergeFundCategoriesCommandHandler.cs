@@ -1,12 +1,12 @@
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.Repositories.Funds;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Entities;
 
 namespace Meezan.Application.Features.Funds.Categories.Commands.MergeFundCategories;
 
-public sealed class MergeFundCategoriesCommandHandler : IRequestHandler<MergeFundCategoriesCommand, Result<MergeFundCategoriesResultDto>>
+public sealed class MergeFundCategoriesCommandHandler : IRequestHandler<MergeFundCategoriesCommand, ApiResponse<MergeFundCategoriesResultDto>>
 {
     private readonly IFundCategoryRepository _categoryRepo;
     private readonly IFundCategoryOverrideRepository _overrideRepo;
@@ -25,13 +25,13 @@ public sealed class MergeFundCategoriesCommandHandler : IRequestHandler<MergeFun
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<MergeFundCategoriesResultDto>> Handle(MergeFundCategoriesCommand request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<MergeFundCategoriesResultDto>> Handle(MergeFundCategoriesCommand request, CancellationToken cancellationToken)
     {
         var source = await _categoryRepo.GetByIdAsync(request.SourceCategoryId, cancellationToken);
         var target = await _categoryRepo.GetByIdAsync(request.TargetCategoryId, cancellationToken);
         if (source == null || target == null)
         {
-            return Error.NotFound("CategoryNotFound", "One or both categories not found.");
+            return ApiResponse<MergeFundCategoriesResultDto>.NotFound("One or both categories not found.");
         }
 
         var overrides = await _overrideRepo.GetByCategoryIdAsync(source.Id, cancellationToken);
@@ -71,6 +71,6 @@ public sealed class MergeFundCategoriesCommandHandler : IRequestHandler<MergeFun
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new MergeFundCategoriesResultDto("Categories merged", overrides.Count);
+        return ApiResponse<MergeFundCategoriesResultDto>.Success(new MergeFundCategoriesResultDto("Categories merged", overrides.Count));
     }
 }

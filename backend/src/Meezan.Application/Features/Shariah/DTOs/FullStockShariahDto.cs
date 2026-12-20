@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Meezan.Application.Features.Shariah.DTOs;
 
 public class FullStockShariahDto
