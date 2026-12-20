@@ -1,61 +1,43 @@
-# Frontend Documentation (Meezan Angular 19 SPA)
+# Frontend Documentation (Meezan Next.js 16.5 / React 19)
 
-The Meezan frontend is a modern, standalone-first Angular 19 single-page application tailored for Egyptian Stock Exchange (EGX) investors and Islamic funds research. It provides Shariah compliance screening (across multiple independent scholarly standards), valuation models (Graham formula), quantitative technical levels (support/resistance pivots), and investment fund performance analysis.
+The Meezan frontend (`web/`) is built with **Next.js 16.5 (App Router)**, **React 19**, **Tailwind CSS 4**, **TypeScript**, and **Vitest**.
+
+> **Authoritative Blueprint:** API envelope conventions and cross-layer rules are locked in [`../backend/ARCHITECTURE_STANDARD.md`](../backend/ARCHITECTURE_STANDARD.md). Preserve `web/AGENTS.md` verbatim.
 
 ---
 
-## Architecture Overview
+## Directory Layout
 
-```
-frontend/src/app/
-├── core/                  # Singletons, core routing, auth & base API
-│   ├── api/               # ApiService (HTTP client facade for backend endpoints)
-│   ├── auth/              # Admin authentication & route guards
-│   ├── layouts/           # Shell layouts (Navbar, Footer, App Shell)
-│   └── services/          # Cross-cutting singletons (Theme, Toast, Meta)
-│
-├── shared/                # Universal UI components, models, directives & utilities
-│   ├── components/        # Reusable design system cards, badges, dialogs, charts
-│   │   ├── classification-cascade/
-│   │   ├── stock-picker/
-│   │   ├── stock-header-banner/
-│   │   └── ui/            # Granular atomic UI kit (mz-* components)
-│   ├── directives/        # DOM directives (e.g. appReveal animation)
-│   ├── models/            # Domain interfaces, types, enums & visual helpers
-│   │   ├── api.models.ts  # Facade re-exporting all domain models
-│   │   ├── common.model.ts
-│   │   ├── stocks.model.ts
-│   │   ├── sectors.model.ts
-│   │   ├── indices.model.ts
-│   │   ├── shariah.model.ts
-│   │   ├── funds.model.ts
-│   │   ├── admin.model.ts
-│   │   ├── fund-display.ts
-│   │   └── shariah-standards.ts
-│   └── utils/             # Helper utilities (navigation, math, formatting)
-│
-└── features/              # Routed feature domains
-    ├── home/              # Market overview, trending stocks & top funds
-    ├── stocks/            # Equities listing & in-depth multi-tab stock analysis
-    ├── funds/             # Investment funds directory, manager profiles & detail
-    ├── sectors/           # Market sectors directory & sector constituents
-    ├── indices/           # EGX benchmark indices & constituent listings
-    ├── sharia/            # Purification calculator & Shariah methodology
-    ├── portfolio/         # Client-side investment portfolio tracking
-    ├── favorites/         # LocalStorage watchlists
-    └── admin/             # Admin control panel, scraping, sync & classification
+```text
+web/src/
+├── app/                   # Next.js App Router pages (/, /markets, /assistant, /tools, /learn, /admin, /login, /register, /forgot-password, /settings/security, /auth/callback)
+├── components/            # Shared UI, auth, shell, assistant, markets, tools, and admin components
+├── context/               # AuthContext (session lifecycle + 2FA + OAuth callback)
+├── hooks/                 # Feature hooks (markets/, assistant/, admin/, tools/)
+└── lib/
+    ├── api.ts             # Single HTTP facade (apiFetch, client GET cache, token refresh)
+    ├── api/contracts.ts   # ApiHttpResponse<T>, ApiErrorResponse, PaginationDto<T>, ApiError, unwrap helpers
+    ├── api/contracts.test.ts
+    └── ...                # Finance engine, Shariah data, fund display/description, matchers + Vitest specs
 ```
 
 ---
 
-## Feature Guides
+## API Contract Standard
 
-1. [Architecture & Design Rules](./architecture.md)
-2. [Stocks Feature](./stocks.md)
-3. [Investment Funds Feature](./funds.md)
-4. [Sectors & Indices Features](./sectors-and-indices.md)
-5. [Shariah & Purification Feature](./sharia.md)
-6. [Portfolio & Favorites Features](./portfolio-and-favorites.md)
-7. [Admin Dashboard & Automation](./admin.md)
-8. [Shared Design System & Components](./shared-components.md)
+1. **Always use `apiFetch`** from `@/lib/api` for backend requests — never hardcode ad-hoc `fetch` calls.
+2. **Automatic unwrapping:** `apiFetch` automatically unwraps `ApiHttpResponse<T>` (`{ message, traceId, data }`) into `T` while passing through legacy un-enveloped payloads.
+3. **Pagination & lists:** Type endpoints returning lists/pages as `PaginatedOrList<T>` and unwrap with `unwrapPagination<T>` or `unwrapPaginationItems<T>`.
+4. **Error handling & `TraceId`:** Failed calls throw `ApiError(message, status, traceId)`. In admin hooks, pass `includeTraceId = true` via `formatApiError(err, fallback, true)` so failed operations surface the server `TraceId`.
+5. **Live data priority:** Live API responses always take priority over static fallback JSON under `web/public/data/`.
 
+---
+
+## Verification Commands
+
+```powershell
+cd web
+npx vitest run      # Baseline: 16 files, 98 passed, 0 failed
+npx tsc --noEmit    # Baseline: 0 errors
+npm run build       # Baseline: 0 errors (17/17 static pages generated)
+```

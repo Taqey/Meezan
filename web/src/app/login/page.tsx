@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import {
+  AuthAmbientCard,
   MEEZAN_SPRING,
   MorphActionButton,
   StaggerGroup,
@@ -109,17 +110,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-[calc(100vh-120px)] flex items-center justify-center px-4 py-10 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/2 translate-x-1/2 w-[480px] h-[480px] rounded-full bg-[var(--accent)]/10 blur-3xl"
-      />
-
-      <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={MEEZAN_SPRING}
-        className="relative w-full max-w-[440px] rounded-3xl bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border)] p-6 sm:p-8 shadow-[0_20px_60px_rgba(12,27,42,0.12)]"
-      >
+      <AuthAmbientCard state={btnState} maxWidthClass="max-w-[440px]">
         <div className="flex items-center justify-between gap-3 mb-5">
           <BrandMark />
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)] text-[11.5px] font-bold">
@@ -298,7 +289,7 @@ export default function LoginPage() {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </AuthAmbientCard>
     </div>
   );
 }

@@ -2,9 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { ArrowLeft, LogIn, LogOut, Shield } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { AnimatedSearchIcon, ThemeToggleIcon } from '@/components/AnimatedIcons';
+import { AnimatedTabPill, SNAPPY_SPRING } from '@/components/motion/MeezanMotion';
 import type { AuthUser } from '@/lib/api';
 
 const NAV_LINKS = [
@@ -50,11 +52,12 @@ export function DesktopHeader({
                 href={item.href}
                 className={`relative px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors no-underline ${
                   active
-                    ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-bold'
+                    ? 'text-[var(--accent)] font-bold'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
                 }`}
               >
-                {item.label}
+                {active && <AnimatedTabPill layoutId="desktop-nav-active-pill" />}
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}
@@ -70,8 +73,11 @@ export function DesktopHeader({
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={SNAPPY_SPRING}
             onClick={onOpenSearch}
             onMouseEnter={() => setSearchHovered(true)}
             onMouseLeave={() => setSearchHovered(false)}
@@ -81,7 +87,7 @@ export function DesktopHeader({
             <AnimatedSearchIcon hovered={searchHovered} className="w-3.5 h-3.5" />
             <span>بحث سريع</span>
             <kbd className="num-ltr px-1.5 py-0.5 text-[11px] rounded bg-[var(--surface-subtle)]">Ctrl+K</kbd>
-          </button>
+          </motion.button>
 
           <button
             type="button"

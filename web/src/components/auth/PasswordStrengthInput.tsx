@@ -69,6 +69,7 @@ export function PasswordStrengthInput({
   placeholder = '••••••••',
   showStrength = true,
   verified = false,
+  verifiedLabel = 'تم التحقق من كلمة المرور',
   required = true,
   minLength = 8,
   autoComplete = 'current-password',
@@ -80,12 +81,15 @@ export function PasswordStrengthInput({
   placeholder?: string;
   showStrength?: boolean;
   verified?: boolean;
+  verifiedLabel?: string;
   required?: boolean;
   minLength?: number;
   autoComplete?: string;
 }) {
   const [visible, setVisible] = useState(false);
+  const [focused, setFocused] = useState(false);
   const strength = useMemo(() => evaluatePasswordStrength(value), [value]);
+  const kineticDots = Math.min(value.length, 10);
 
   return (
     <div>
@@ -94,20 +98,24 @@ export function PasswordStrengthInput({
           <Lock className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>{label}</span>
         </label>
-        {showStrength && strength.label && (
-          <motion.span
-            key={strength.label}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-[11.5px] font-bold px-2 py-0.5 rounded-full"
-            style={{
-              color: strength.color,
-              backgroundColor: 'var(--surface-subtle)',
-            }}
-          >
-            {strength.label}
-          </motion.span>
-        )}
+        <AnimatePresence mode="wait">
+          {showStrength && strength.label && (
+            <motion.span
+              key={strength.label}
+              initial={{ opacity: 0, scale: 0.85, y: -3 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={SNAPPY_SPRING}
+              className="text-[11.5px] font-bold px-2 py-0.5 rounded-full"
+              style={{
+                color: strength.color,
+                backgroundColor: 'var(--surface-subtle)',
+              }}
+            >
+              {strength.label}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </div>
 
       <div className="relative">
@@ -115,13 +123,20 @@ export function PasswordStrengthInput({
           {verified ? (
             <motion.div
               key="verified-pill"
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={SNAPPY_SPRING}
-              className="w-full h-[46px] rounded-xl border border-[var(--good)]/50 bg-[var(--good-soft)] flex items-center justify-center gap-2 text-[var(--good)] font-bold text-[13.5px]"
+              className="w-full h-[46px] rounded-xl border border-[var(--good)]/50 bg-[var(--good-soft)] shadow-[0_0_24px_rgba(16,185,129,0.2)] flex items-center justify-center gap-2 text-[var(--good)] font-bold text-[13.5px]"
             >
-              <CheckCircle2 className="w-4 h-4" />
-              <span>تم التحقق من كلمة المرور</span>
+              <motion.span
+                initial={{ scale: 0, rotate: -40 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ ...SNAPPY_SPRING, delay: 0.05 }}
+                className="inline-flex"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+              </motion.span>
+              <span>{verifiedLabel}</span>
             </motion.div>
           ) : (
             <motion.div key="input-box" className="relative">
@@ -132,35 +147,73 @@ export function PasswordStrengthInput({
                 minLength={minLength}
                 autoComplete={autoComplete}
                 value={value}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
                 className="num-ltr w-full pl-11 pr-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] text-[14px] focus:outline-none focus:border-[var(--accent)] transition-colors"
               />
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.88 }}
                 onClick={() => setVisible((v) => !v)}
                 aria-label={visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
                 className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer transition-colors"
               >
                 {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              </motion.button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
+      {/* Kinetic typing dots (inspired by Login Animation) */}
+      <AnimatePresence>
+        {!verified && focused && kineticDots > 0 && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="flex items-center gap-1 mt-1.5 px-1 overflow-hidden"
+            aria-hidden="true"
+          >
+            {Array.from({ length: kineticDots }).map((_, i) => (
+              <motion.span
+                key={i}
+                initial={{ scale: 0, y: 4 }}
+                animate={{ scale: [0.9, 1.25, 1], y: [0, -2, 0] }}
+                transition={{ ...SNAPPY_SPRING, duration: 0.25 }}
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ backgroundColor: showStrength ? strength.color : 'var(--accent)' }}
+              />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {showStrength && !verified && (
         <div className="mt-2">
-          <div className="h-1.5 w-full rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-            <motion.div
-              className="h-full rounded-full"
-              initial={false}
-              animate={{
-                width: strength.widthPct,
-                backgroundColor: strength.color,
-              }}
-              transition={{ duration: 0.28, ease: 'easeOut' }}
-            />
+          <div className="grid grid-cols-3 gap-1.5">
+            {[1, 2, 3].map((seg) => {
+              const active = strength.score >= seg;
+              return (
+                <div
+                  key={seg}
+                  className="h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden"
+                >
+                  <motion.div
+                    className="h-full rounded-full"
+                    initial={false}
+                    animate={{
+                      scaleX: active ? 1 : 0,
+                      backgroundColor: active ? strength.color : 'transparent',
+                    }}
+                    style={{ originX: 1 }}
+                    transition={SNAPPY_SPRING}
+                  />
+                </div>
+              );
+            })}
           </div>
           <p className="mt-1 text-[11.5px] text-[var(--ink-muted)] m-0">{strength.hint}</p>
         </div>

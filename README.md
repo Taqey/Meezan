@@ -72,6 +72,6 @@ dotnet test backend/Meezan.slnx
 | [docs/SKILLS.md](docs/SKILLS.md) | Ordered agent skills playbook (`Phase 0 → 6`) & task-type decision matrix |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | `/assistant` product identity & behavior rules |
 | [docs/DESIGN.md](docs/DESIGN.md) | Visual identity, palette, and typography tokens |
-| [docs/backend/README.md](docs/backend/README.md) | Backend architecture, endpoints, and scrapers |
-| [docs/frontend/README.md](docs/frontend/README.md) | Frontend subsystem documentation |
-| [docs/refactor-verification.md](docs/refactor-verification.md) | Refactor verification log |
+| [docs/backend/ARCHITECTURE_STANDARD.md](docs/backend/ARCHITECTURE_STANDARD.md) | Locked architecture standard (Backend Clean Arch + CQRS + Guardrails + Frontend contracts) |
+| [docs/backend/README.md](docs/backend/README.md) | Backend solution layout, rules, and verification commands |
+| [docs/frontend/README.md](docs/frontend/README.md) | Frontend (`web/`) Next.js 16.5 layout, API contracts, and verification commands |

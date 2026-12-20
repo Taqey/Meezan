@@ -1,7 +1,7 @@
-# Meezan Backend Architecture Standard (Clean Architecture + Pure CQRS / MediatR)
+# Meezan Architecture Standard (Locked — Clean Architecture + Pure CQRS / MediatR + Typed Frontend Contracts)
 
-Authoritative blueprint for every new or refactored backend feature in **Meezan** (`backend/Meezan.slnx`).
-Reference implementation: **`Features/Assistant/` (`RecommendFunds`)**.
+**Status:** Locked & enforced across **100% of Meezan** (Backend Phases 0–4 + Frontend Phase 5). Every new feature or edit MUST follow this blueprint — do not introduce alternate patterns.
+Reference implementation: **`Features/Assistant/` (`RecommendFunds`)** + **`web/src/lib/api/contracts.ts`**.
 
 ---
 
@@ -368,15 +368,43 @@ public sealed class UpdateSettingCommandHandler : IRequestHandler<UpdateSettingC
 
 ---
 
-## 5. Pre-Merge Verification Checklist
+## 5. Automated Architecture Guardrails (`Meezan.ArchitectureTests` — `14/14` Passing)
 
-- [ ] Every new/edited `.cs` file contains **exactly 1 type** and matches its filename & namespace.
-- [ ] Every MediatR handler contains **only constructor + `Handle(...)`**.
-- [ ] Zero `IReadOnlyList<T>`, `object`, or anonymous `new { ... }` return types in new/migrated slices.
-- [ ] Zero `ISender` in new/migrated code — use `IMediator`.
-- [ ] All Controller actions return explicit `ActionResult<ApiHttpResponse<T>>` with XML docs, `[ProducesResponseType]`, `ILogger`, and `TraceId`.
-- [ ] Zero Infrastructure / DB / Cache / File / Identity imports in `Domain`, `Application`, or `WebApi` controllers.
-- [ ] `dotnet build backend/src/Meezan.WebApi/Meezan.WebApi.csproj -c Release --no-restore -m:1 /p:UseSharedCompilation=false /nodeReuse:false` → `0 Error(s)`.
-- [ ] `dotnet test backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj --no-build --no-restore` → all pass.
-- [ ] Relevant unit tests pass.
-- [ ] `graphify update .` executed after code changes.
+These rules are permanently enforced by `backend/tests/Meezan.ArchitectureTests/CleanArchitectureGuardrailTests.cs` (plus existing tests in the same project):
+
+1. `Application_Should_Not_DependOn_DataAccess_Or_CacheDrivers` — zero references in `Meezan.Application` to `Dapper`, `StackExchange.Redis`, `MongoDB`, `Microsoft.EntityFrameworkCore`, `Meezan.Infrastructure`, or `Meezan.WebApi`.
+2. `WebApi_Controllers_Should_Only_DependOn_IMediator_And_ILogger` — controllers inject **only** `IMediator` and `ILogger<T>`.
+3. `No_Source_Code_Should_Use_ISender` — zero `\bISender\b` references in `backend/src/**/*.cs`.
+4. `Handlers_Should_Not_Return_RawObject_Or_IReadOnlyListOfObject` — no raw `object` or `IReadOnlyList<object>` responses.
+5. `MediatR_Handlers_Should_Only_Contain_Handle_Method` — handlers contain **only** constructor + `Handle(...)`; helper logic lives in dedicated classes.
+6. `All_Source_Files_Should_Contain_AtMost_One_Type` — strictly **1 type per `.cs` file** across `backend/src/`.
+7. `All_MediatR_Requests_Should_Not_Return_Legacy_Result` — `0` MediatR handlers return legacy `Result` / `Result<T>`; all `115/115` use `ApiResponse` / `ApiResponse<T>`.
+
+Additional non-negotiable rule:
+- Use **`ICurrentUser`** inside MediatR handlers/services instead of reading `ClaimTypes` / `User.FindFirstValue` in controllers.
+
+---
+
+## 6. Frontend (`web/`) API Contract Standard
+
+- **Single API Facade:** All backend HTTP requests go through `apiFetch` in `web/src/lib/api.ts` (never raw ad-hoc `fetch` calls for API endpoints).
+- **Single Envelope Source:** `web/src/lib/api/contracts.ts` defines `ApiHttpResponse<T>`, `ApiHttpMessageResponse`, `ApiErrorResponse`, `PaginationDto<T>`, and `PaginatedOrList<T>`.
+- **Automatic Unwrapping & Normalization:**
+  - `apiFetchUncached` and `refreshAccessToken` automatically call `unwrapApiResponse<T>` on JSON payloads.
+  - List/paginated callers normalize via `unwrapPagination<T>` or `unwrapPaginationItems<T>` (backward compatible with legacy `{ items, totalCount }` and `T[]`).
+- **Typed Errors & TraceId:** Failed calls throw `ApiError(message, status, traceId)`. Admin error notifications format errors via `formatApiError(err, fallback, true)` so `TraceId` is visible for debugging.
+- **No `web/AGENTS.md` edits:** Preserve generated Next.js rules verbatim.
+
+---
+
+## 7. Adding a New Feature Checklist (Backend + Frontend)
+
+1. **Application:** Add `Commands/<Action>/` or `Queries/<Query>/` with `<Name>Command.cs` / `<Name>Query.cs` returning `ApiResponse` or `ApiResponse<TDto>` (or `ApiResponse<PaginationDto<TDto>>`). One type per file; handler has **constructor + `Handle` only**.
+2. **Infrastructure:** Place DB/Dapper/cache/file/external I/O behind an `Application` interface (`I<Name>ReadService`, repository, or integration service). Keep Dapper SQL aliases **identical** to record constructor parameter names.
+3. **WebApi Controller:** Inject only `IMediator` + `ILogger<T>`. Return explicit `Task<ActionResult<ApiHttpResponse<T>>>` or `Task<ActionResult<ApiHttpMessageResponse>>` with XML docs, `[ProducesResponseType]`, `ApiErrorResponse`, and `TraceId`. Use `ICurrentUser` in handlers, never `ClaimTypes` in controllers.
+4. **Frontend (`web/`):** Call via `apiFetch<T>` from `@/lib/api`. For paginated/list responses use `PaginatedOrList<T>` + `unwrapPagination<T>` / `unwrapPaginationItems<T>`. In admin hooks, display errors with `formatApiError(err, fallback, true)`.
+5. **Verify:**
+   - `dotnet build backend/src/Meezan.WebApi/Meezan.WebApi.csproj -c Release` → `0 Error(s)`
+   - `dotnet test backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj` → `14/14 passed`
+   - `cd web; npx vitest run; npx tsc --noEmit; npm run build` → `0` failures/errors
+6. **Sync Knowledge Graph:** Run `graphify update .` after any code modification.

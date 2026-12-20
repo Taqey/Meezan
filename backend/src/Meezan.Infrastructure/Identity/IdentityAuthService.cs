@@ -1,4 +1,5 @@
 using Meezan.Application.Common.Interfaces.Security;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Auth.Dtos;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
@@ -140,12 +141,102 @@ public sealed class IdentityAuthService : IIdentityAuthService
         return new(true, 200, IdentityDtoMapper.ToProfileDto(dto), null);
     }
 
+    public async Task<ApiResponse<AuthUserProfileDto>> UpdateProfileAsync(
+        string? userId,
+        string? fullName,
+        string? email,
+        string? phoneNumber,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return ApiResponse<AuthUserProfileDto>.Unauthorized("غير مصرح.");
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return ApiResponse<AuthUserProfileDto>.Unauthorized("غير مصرح.");
+
+        if (string.IsNullOrWhiteSpace(fullName))
+            return ApiResponse<AuthUserProfileDto>.Failure("الاسم الكامل مطلوب.");
+
+        user.FullName = fullName.Trim();
+
+        if (!string.IsNullOrWhiteSpace(email))
+        {
+            var normalizedEmail = email.Trim().ToLowerInvariant();
+            if (!normalizedEmail.Contains('@') || !normalizedEmail.Contains('.'))
+                return ApiResponse<AuthUserProfileDto>.Failure("صيغة البريد الإلكتروني غير صحيحة.");
+
+            if (!string.Equals(user.Email, normalizedEmail, StringComparison.OrdinalIgnoreCase))
+            {
+                var existing = await _userManager.FindByEmailAsync(normalizedEmail);
+                if (existing is not null && existing.Id != user.Id)
+                    return ApiResponse<AuthUserProfileDto>.Conflict("هذا البريد الإلكتروني مستخدم بالفعل لحساب آخر.");
+
+                user.Email = normalizedEmail;
+                user.UserName = normalizedEmail;
+                user.NormalizedEmail = _userManager.NormalizeEmail(normalizedEmail);
+                user.NormalizedUserName = _userManager.NormalizeName(normalizedEmail);
+                user.EmailConfirmed = true;
+            }
+        }
+
+        var phone = string.IsNullOrWhiteSpace(phoneNumber) ? null : phoneNumber.Trim();
+        user.PhoneNumber = phone;
+        user.PhoneNumberConfirmed = !string.IsNullOrWhiteSpace(phone);
+
+        var updateRes = await _userManager.UpdateAsync(user);
+        if (!updateRes.Succeeded)
+            return ApiResponse<AuthUserProfileDto>.Failure(TranslateIdentityErrors(updateRes.Errors));
+
+        var dto = await _tokenService.BuildUserDtoAsync(user);
+        return ApiResponse<AuthUserProfileDto>.Success(
+            IdentityDtoMapper.ToProfileDto(dto),
+            "تم تحديث بيانات الحساب بنجاح.");
+    }
+
+    public async Task<ApiResponse> ChangePasswordAsync(
+        string? userId,
+        string? currentPassword,
+        string? newPassword,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return ApiResponse.Unauthorized("غير مصرح.");
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return ApiResponse.Unauthorized("غير مصرح.");
+
+        if (string.IsNullOrWhiteSpace(newPassword))
+            return ApiResponse.Failure("كلمة المرور الجديدة مطلوبة.");
+
+        var hasPassword = await _userManager.HasPasswordAsync(user);
+        IdentityResult result;
+        if (!hasPassword)
+        {
+            result = await _userManager.AddPasswordAsync(user, newPassword);
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(currentPassword))
+                return ApiResponse.Failure("كلمة المرور الحالية مطلوبة.");
+
+            result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+        }
+
+        if (!result.Succeeded)
+            return ApiResponse.Failure(TranslateIdentityErrors(result.Errors));
+
+        return ApiResponse.Success("تم تغيير كلمة المرور بنجاح.");
+    }
+
     private static string TranslateIdentityErrors(IEnumerable<IdentityError> errors)
     {
         var mapped = errors.Select(e => e.Code switch
         {
             "DuplicateEmail" or "DuplicateUserName" => "هذا البريد الإلكتروني مسجل بالفعل.",
             "InvalidEmail" => "صيغة البريد الإلكتروني غير صحيحة.",
+            "PasswordMismatch" => "كلمة المرور الحالية غير صحيحة.",
             "PasswordTooShort" => "كلمة المرور يجب أن تكون 8 أحرف على الأقل.",
             "PasswordRequiresDigit" => "كلمة المرور يجب أن تحتوي على رقم واحد على الأقل.",
             "PasswordRequiresLower" => "كلمة المرور يجب أن تحتوي على حرف إنجليزي صغير على الأقل.",

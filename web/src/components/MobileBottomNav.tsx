@@ -48,10 +48,13 @@ export function MobileBottomNav() {
                   layoutId="mobile-nav-active-pill"
                   transition={SNAPPY_SPRING}
                   className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/25"
-                />
+                >
+                  <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-5 h-1 rounded-full bg-[var(--accent)] shadow-[0_0_8px_rgba(13,122,95,0.5)]" />
+                </motion.span>
               )}
               <motion.span
-                animate={{ scale: active ? 1.08 : 1, y: active ? -1 : 0 }}
+                animate={{ scale: active ? 1.12 : 1, y: active ? -1.5 : 0 }}
+                whileTap={{ scale: 0.88 }}
                 transition={SNAPPY_SPRING}
                 className={`relative z-10 ${active ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)]'}`}
               >

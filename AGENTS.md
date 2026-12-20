@@ -11,17 +11,18 @@ Meezan/
 ├── web/                       # Next.js 16.5 (App Router, React 19, Tailwind CSS 4, Vitest)
 │   ├── src/app/               # Routes (/, /markets, /assistant, /tools, /learn, /admin, /login, /register)
 │   ├── src/components/        # Shared UI components
-│   ├── src/lib/               # API facade, finance engine, Shariah data, matchers + Vitest specs
+│   ├── src/lib/               # API facade + contracts (lib/api/contracts.ts), finance engine, Shariah data, matchers + Vitest specs
+│   ├── src/hooks/             # Feature hooks (markets/, assistant/, admin/, tools/)
 │   ├── public/                # Static fallback JSON (public/data/) & stock/fund logos (public/logos/)
 │   └── AGENTS.md              # Auto-managed Next.js rules — preserve verbatim
 ├── backend/
 │   ├── Meezan.slnx            # .NET 10 solution
 │   └── src/
 │       ├── Meezan.Domain/         # Pure entities, value objects, enums (zero external deps)
-│       ├── Meezan.Application/    # CQRS MediatR handlers, Result<T>, DTOs, interfaces
-│       ├── Meezan.Infrastructure/ # EF Core 10, SQL Server configs, repositories, scrapers
-│       └── Meezan.WebApi/         # Controllers, OutputCache, rate limiting, hosting
-├── docs/                      # Subsystem architecture & domain docs
+│       ├── Meezan.Application/    # Pure CQRS/MediatR handlers (ApiResponse/ApiResponse<T>), DTOs, interfaces
+│       ├── Meezan.Infrastructure/ # EF Core 10, Dapper ReadServices, SQL Server configs, repositories, scrapers
+│       └── Meezan.WebApi/         # Thin controllers (IMediator + ILogger), OutputCache, rate limiting, hosting
+├── docs/                      # Minimal permanent docs (ARCHITECTURE_STANDARD.md, PRODUCT.md, DESIGN.md, SKILLS.md)
 └── .agents/rules/             # Always-loaded rule files (graphify, skills-workflow, responsive-ux)
 ```
 
@@ -41,8 +42,15 @@ Meezan/
    - Scraping runs must evict backend `OutputCache` and clear client GET cache (`clearApiGetCache()`) so fresh quotes appear immediately.
 5. **Preserve Generated Files:**
    - Keep `web/AGENTS.md` (`next dev` managed blocks) untouched.
-6. **Backend Code Rules:**
-   - Single-type files for classes, records, enums, interfaces, and DTOs; MediatR handlers return `Result` / `Result<T>` instead of throwing for expected failures.
+6. **Locked Architecture Rules (Backend + Frontend — Do Not Deviate):**
+   - **Backend (`docs/backend/ARCHITECTURE_STANDARD.md`):**
+     - Strictly **1 type per `.cs` file**; namespaces match folders.
+     - Use **`IMediator` only** (never `ISender`). Controllers inject **only `IMediator` + `ILogger<T>`** and use `ICurrentUser` inside handlers (no `ClaimTypes` in controllers).
+     - All **`115/115`** MediatR handlers are **`Handle`-only** (constructor + `Handle`) and return **`ApiResponse`** / **`ApiResponse<T>`** (never legacy `Result<T>`, `object`, or `IReadOnlyList<object>`).
+     - All controller actions return explicit **`Task<ActionResult<ApiHttpResponse<T>>>`** or **`Task<ActionResult<ApiHttpMessageResponse>>`** with XML docs, `[ProducesResponseType]`, `ApiErrorResponse`, and `TraceId`; list endpoints return `PaginationDto<T>`.
+     - All Dapper SQL aliases must match positional record parameter names verbatim.
+   - **Frontend (`web/src/lib/api/contracts.ts`):**
+     - Route all API calls through `apiFetch` in `web/src/lib/api.ts`; unwrap via `unwrapApiResponse`, `unwrapPagination`, `unwrapPaginationItems`; surface errors as `ApiError(message, status, traceId)` (and use `formatApiError(err, fallback, true)` in admin hooks).
 
 ---
 
@@ -50,10 +58,12 @@ Meezan/
 
 | Component | Command | Success Baseline |
 | :--- | :--- | :--- |
-| **Frontend Tests** | `cd web; npx vitest run` | `10` files, `75` passed, `0` failed |
-| **Frontend Build** | `cd web; npm run build` | `0` errors (`14/14` routes built) |
+| **Frontend Tests** | `cd web; npx vitest run` | `16` files, `98` passed, `0` failed |
+| **Frontend TypeCheck** | `cd web; npx tsc --noEmit` | `0` errors |
+| **Frontend Build** | `cd web; npm run build` | `0` errors (`17/17` static pages generated) |
 | **Backend Build** | `dotnet build backend/src/Meezan.WebApi/Meezan.WebApi.csproj -c Release` | `0` errors |
-| **Backend Tests** | `dotnet test backend/Meezan.slnx` | Unit tests pass (note: `WebApplicationFactory` snapshot tests have a pre-existing `IDbContextPool` DI validation issue in the test host) |
+| **Architecture Tests** | `dotnet test backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj` | `14/14` passed (`0` failed) |
+| **Backend Unit Tests** | `dotnet test backend/tests/Meezan.Infrastructure.Tests/Meezan.Infrastructure.Tests.csproj --filter "FullyQualifiedName~ShariahVerdict|FullyQualifiedName~FairValue|FullyQualifiedName~Valuation|FullyQualifiedName~AuthFlowTests|FullyQualifiedName~AuthSecurityTests|FullyQualifiedName~FundAutoClassificationTests|FullyQualifiedName~FundClassificationRulesTests|FullyQualifiedName~FundAutoCategorySynchronizerTests|FullyQualifiedName~Features.Assistant"` | `102/102` passed (`0` failed) |
 
 Run tests and builds after every code change; report only directly observed results after the final edit.
 
@@ -87,9 +97,8 @@ Run tests and builds after every code change; report only directly observed resu
 | [`docs/PRODUCT.md`](docs/PRODUCT.md) | `/assistant` product behavior and user flows |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Brand colors, typography, light/dark tokens |
 | [`docs/backend/README.md`](docs/backend/README.md) | Backend endpoints, CQRS handlers, and scraping subsystems |
-| [`docs/backend/ARCHITECTURE_STANDARD.md`](docs/backend/ARCHITECTURE_STANDARD.md) | **Authoritative backend standard** (Clean Arch, pure CQRS/MediatR, `ApiResponse`, `PaginationDto`, ReadServices, examples) |
-| [`docs/backend/REFACTOR_PLAN.md`](docs/backend/REFACTOR_PLAN.md) | Master full-project refactor plan (Backend Phases 0–4 + Frontend Phase 5) |
-| [`docs/frontend/README.md`](docs/frontend/README.md) | Frontend subsystem notes |
+| [`docs/backend/ARCHITECTURE_STANDARD.md`](docs/backend/ARCHITECTURE_STANDARD.md) | **Authoritative standard (locked)** — Clean Arch, pure CQRS/MediatR, `ApiResponse`, `PaginationDto`, ReadServices, `14/14` guardrails, frontend contracts, new-feature checklist |
+| [`docs/frontend/README.md`](docs/frontend/README.md) | Next.js 16.5 frontend structure, API contract rules, and verification commands |
 
 ---
 

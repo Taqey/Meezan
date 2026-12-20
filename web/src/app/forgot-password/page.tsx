@@ -8,7 +8,7 @@ import { ArrowRight, KeyRound, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import {
-  MEEZAN_SPRING,
+  AuthAmbientCard,
   MorphActionButton,
   type MorphButtonState,
 } from '@/components/motion/MeezanMotion';
@@ -95,12 +95,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="relative min-h-[calc(100vh-120px)] flex items-center justify-center px-4 py-10 overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={MEEZAN_SPRING}
-        className="relative w-full max-w-[440px] rounded-3xl bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border)] p-6 sm:p-8 shadow-[0_20px_60px_rgba(12,27,42,0.12)]"
-      >
+      <AuthAmbientCard state={btnState} maxWidthClass="max-w-[440px]">
         <div className="flex items-center justify-between gap-3 mb-5">
           <BrandMark />
           <span className="text-[12px] font-bold text-[var(--accent)]">استعادة الحساب</span>
@@ -269,7 +264,7 @@ export default function ForgotPasswordPage() {
             العودة لتسجيل الدخول
           </Link>
         </p>
-      </motion.div>
+      </AuthAmbientCard>
     </div>
   );
 }

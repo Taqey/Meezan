@@ -1,72 +1,50 @@
 # Backend Documentation (Meezan .NET 10 WebApi)
 
-The Meezan backend is a high-performance, modular monolith built on **.NET 10** and **Entity Framework Core 10**, following **Clean Architecture** and **CQRS with MediatR**. It serves real-time market data, technical levels, quantitative Shariah compliance opinions, Graham fair valuations, and investment funds analysis for Egyptian Stock Exchange (EGX) securities.
+The Meezan backend is a modular monolith built on **.NET 10**, **EF Core 10**, **Dapper**, and **SQL Server**, following strict **Clean Architecture** and **Pure CQRS with MediatR**.
+
+> **Authoritative Blueprint:** Always follow [`ARCHITECTURE_STANDARD.md`](./ARCHITECTURE_STANDARD.md) for any new feature or edit. All architectural rules are automatically enforced by `Meezan.ArchitectureTests` (`14/14` passing).
 
 ---
 
-## Architecture Overview
+## Solution Layout
 
-```
+```text
 backend/
+├── Meezan.slnx
 ├── src/
-│   ├── Meezan.Domain/         # Core enterprise entities, value objects & enums (Zero dependencies)
-│   │   ├── Entities/          # Domain models (Funds, Stocks, Indices, Market, Shariah, System)
-│   │   ├── Enums/             # ShariahStatus, PriceComparison, ValuationConfidence, etc.
-│   │   └── Services/          # Domain evaluation heuristics (Pure domain logic)
-│   │
-│   ├── Meezan.Application/    # Use cases, CQRS commands/queries, business workflows & contracts
-│   │   ├── Common/            # Cross-cutting interfaces, MediatR pipeline behaviors, results
-│   │   │   ├── Interfaces/    # Repositories, integrations, storage contracts
-│   │   │   ├── Models/        # DTO projections, external API schemas
-│   │   │   └── Services/      # Business domain engines (Shariah, Market, FairValue)
-│   │   └── Features/          # Vertical sliced CQRS commands and queries
-│   │       ├── Funds/         # Categories, classification, details, listing, sync, types
-│   │       ├── Indices/       # Index files upload, constituent management
-│   │       ├── Market/        # Snapshot refresh, quotes
-│   │       ├── Scraping/      # Web scraping handlers, valuation pipeline
-│   │       ├── Sectors/       # Sector queries, daily performance recalculations
-│   │       ├── Shariah/       # Opinion imports, verdict recomputation, map seeding
-│   │       ├── Stocks/        # Stock listing, detail projections, market data
-│   │       └── System/        # Job settings, background worker management
-│   │
-│   ├── Meezan.Infrastructure/ # Data access, EF Core, database migrations & external integrations
-│   │   ├── Persistence/       # ApplicationDbContext, entity type configurations, repositories
-│   │   │   ├── Configurations/# Fluent API mappings for all entities
-│   │   │   └── Repositories/  # Domain repository implementations (Funds, Stocks, Indices, Shariah)
-│   │   └── Services/          # Concrete external integrations (Mubasher scraper, Snduk client, LocalStorage)
-│   │
-│   └── Meezan.WebApi/         # REST API endpoints, ASP.NET Core controllers, middleware & hosting
-│       ├── Controllers/       # Public (read-only) & Admin (JWT-protected) controllers
-│       ├── Middleware/        # Exception handling, request timing, security headers
-│       └── Models/Admin/      # Admin API request/response contracts
-│
+│   ├── Meezan.Domain/              # Pure entities, enums, domain services (zero external deps)
+│   ├── Meezan.Application/         # Pure CQRS/MediatR (115/115 ApiResponse handlers), DTOs, ReadService/Repo interfaces
+│   │   ├── Common/
+│   │   │   ├── Behaviors/          # ValidationBehavior, TransactionBehavior, CacheInvalidationBehavior
+│   │   │   ├── Interfaces/         # Repositories, ReadServices, Caching, Integrations, Security, Storage
+│   │   │   └── Models/             # PaginationDto<T>, ApiResponse, ApiResponse<T>, IApiResponse
+│   │   └── Features/               # Assistant, Auth, Funds, Indices, JobSettings, Learning, Market, Scraping, Search, Sectors, Shariah, Stocks
+│   ├── Meezan.Infrastructure/      # EF Core 10, Dapper ReadServices, SQL Server configs, Identity, Scrapers, NoSql
+│   │   ├── Identity/               # OAuth, 2FA, PasswordReset, Auth tokens
+│   │   ├── Integrations/           # TradingView, Mubasher, Starta, Excel, Shariah PDF storage
+│   │   └── Persistence/            # ApplicationDbContext, Repositories, ReadServices
+│   └── Meezan.WebApi/              # 30 thin controllers (IMediator + ILogger only), ApiHttpResponse<T>, OutputCache, rate limiting
 └── tests/
-    └── Meezan.Infrastructure.Tests/ # Architecture boundary verification, unit & integration tests
+    ├── Meezan.ArchitectureTests/   # 14/14 NetArchTest & source-level guardrails
+    └── Meezan.Infrastructure.Tests/# Unit & integration tests (102/102 core unit suite passing)
 ```
 
 ---
 
-## Architectural Principles
+## Non-Negotiable Rules
 
-1. **Explicit Boundaries**:
-   - `Meezan.Domain` has **zero dependencies** on other projects, EF Core, or external libraries.
-   - `Meezan.Application` depends only on `Domain` and core abstractions (`MediatR`, `FluentValidation`). It has **zero references** to `Infrastructure`, `WebApi`, or `Microsoft.EntityFrameworkCore`.
-   - `Meezan.Infrastructure` implements Application interfaces.
-   - `Meezan.WebApi` serves as the entry point and composition root.
-2. **CQRS & MediatR**:
-   - All write operations use MediatR Commands returning `Result` or `Result<T>`.
-   - All read operations use MediatR Queries returning structured DTOs.
-3. **Single Responsibility**:
-   - Every entity, enum, DTO, and repository interface lives in its own dedicated source file.
-4. **Safety & Zero Disruption**:
-   - Database schemas, table columns, migrations, and existing public HTTP routes remain strictly preserved.
+1. **Dependencies point inward:** `Domain` has zero deps; `Application` never references EF Core, Dapper, Redis, MongoDB, `Infrastructure`, or `WebApi`.
+2. **Pure CQRS with `IMediator`:** Zero `ISender` anywhere. Controllers inject only `IMediator` + `ILogger<T>` and never read `ClaimTypes` (use `ICurrentUser` in handlers).
+3. **`Handle`-only handlers & `ApiResponse`:** All `115/115` handlers contain only constructor + `Handle(...)` and return `ApiResponse` / `ApiResponse<T>` (zero legacy `Result<T>` in MediatR handlers, zero `object` / `IReadOnlyList<object>`).
+4. **Explicit HTTP envelopes:** Controllers return `Task<ActionResult<ApiHttpResponse<T>>>` or `Task<ActionResult<ApiHttpMessageResponse>>` with XML docs, `[ProducesResponseType]`, `ApiErrorResponse`, and `TraceId`. List responses use `PaginationDto<T>`.
+5. **One type per file:** Every `.cs` file in `backend/src/` declares at most one type.
+6. **Exact Dapper aliases:** SQL column aliases must match positional record parameter names verbatim (e.g., `AS ConstituentsCount` for `IndexSummaryProjection.ConstituentsCount`).
 
 ---
 
-## Guides & Deep Dives
+## Verification Commands
 
-1. [Architecture & CQRS](./architecture.md)
-2. [Funds System & Sync Pipeline](./funds.md)
-3. [Stocks, Scraping & Valuation Models](./stocks-and-market.md)
-4. [Shariah Screening & Opinions Engine](./shariah.md)
-5. [Admin API & Operations](./admin-api.md)
+```powershell
+dotnet build backend/src/Meezan.WebApi/Meezan.WebApi.csproj -c Release
+dotnet test backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj
+```

@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Features.Auth.Dtos;
 
 namespace Meezan.Application.Common.Interfaces.Security;
@@ -23,4 +24,17 @@ public interface IIdentityAuthService
     Task LogoutAsync(string? refreshToken, CancellationToken cancellationToken);
 
     Task<AuthActionResult<AuthUserProfileDto>> GetCurrentUserAsync(string? userId);
+
+    Task<ApiResponse<AuthUserProfileDto>> UpdateProfileAsync(
+        string? userId,
+        string? fullName,
+        string? email,
+        string? phoneNumber,
+        CancellationToken cancellationToken);
+
+    Task<ApiResponse> ChangePasswordAsync(
+        string? userId,
+        string? currentPassword,
+        string? newPassword,
+        CancellationToken cancellationToken);
 }

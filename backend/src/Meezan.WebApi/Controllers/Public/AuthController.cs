@@ -1,10 +1,13 @@
 using MediatR;
+using Meezan.Application.Features.Auth.Commands.ChangePassword;
 using Meezan.Application.Features.Auth.Commands.Login;
 using Meezan.Application.Features.Auth.Commands.Logout;
 using Meezan.Application.Features.Auth.Commands.RefreshToken;
 using Meezan.Application.Features.Auth.Commands.Register;
+using Meezan.Application.Features.Auth.Commands.UpdateProfile;
 using Meezan.Application.Features.Auth.Dtos;
 using Meezan.Application.Features.Auth.Queries.GetCurrentUser;
+using Meezan.WebApi.Common;
 using Meezan.WebApi.Contracts.Auth;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Extensions;
@@ -200,5 +203,85 @@ public class AuthController : ControllerBase
             Message: "User profile retrieved successfully",
             TraceId: traceId,
             Data: result.Data));
+    }
+
+    /// <summary>
+    /// Updates the authenticated user's profile information (full name, email, and phone number).
+    /// </summary>
+    /// <param name="req">Updated profile payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>The updated user profile.</returns>
+    /// <response code="200">Profile updated successfully.</response>
+    /// <response code="400">Invalid profile details.</response>
+    /// <response code="401">User is not authenticated.</response>
+    /// <response code="409">Email address is already in use by another account.</response>
+    [Authorize]
+    [HttpPut("me")]
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthUserProfileDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ApiHttpResponse<AuthUserProfileDto>>> UpdateProfile(
+        [FromBody] UpdateProfileRequest req,
+        CancellationToken ct)
+    {
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(
+            new UpdateProfileCommand(req.FullName, req.Email, req.PhoneNumber),
+            ct);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Update profile failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                traceId);
+
+            return result.ToErrorActionResult(traceId);
+        }
+
+        return Ok(new ApiHttpResponse<AuthUserProfileDto>(
+            Message: "Profile updated successfully",
+            TraceId: traceId,
+            Data: result.Data));
+    }
+
+    /// <summary>
+    /// Changes the authenticated user's password (or sets an initial password for OAuth-only accounts).
+    /// </summary>
+    /// <param name="req">Current and new password payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Password change confirmation message.</returns>
+    /// <response code="200">Password updated successfully.</response>
+    /// <response code="400">Current password is incorrect or new password does not meet requirements.</response>
+    /// <response code="401">User is not authenticated.</response>
+    [Authorize]
+    [HttpPost("change-password")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
+    [ProducesResponseType(typeof(ApiHttpMessageResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpMessageResponse>> ChangePassword(
+        [FromBody] ChangePasswordRequest req,
+        CancellationToken ct)
+    {
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(
+            new ChangePasswordCommand(req.CurrentPassword, req.NewPassword),
+            ct);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Change password failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                traceId);
+
+            return result.ToErrorActionResult(traceId);
+        }
+
+        return Ok(new ApiHttpMessageResponse(
+            Message: result.Message,
+            TraceId: traceId));
     }
 }
