@@ -102,7 +102,7 @@ public class IndexRepository : IIndexRepository
             using var conn = await _sqlFactory.CreateOpenConnectionAsync(cancellationToken);
             const string sql = """
                 SELECT i.Code, i.NameAr, i.NameEn, i.Description,
-                       (SELECT COUNT(1) FROM IndexConstituents ic WHERE ic.IndexId = i.Id) AS ConstituentCount,
+                       (SELECT COUNT(1) FROM IndexConstituents ic WHERE ic.IndexId = i.Id) AS ConstituentsCount,
                        i.LastUpdated
                 FROM Indices i
                 ORDER BY i.Code
