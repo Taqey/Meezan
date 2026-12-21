@@ -4,14 +4,18 @@ export {
   ApiError,
   formatApiError,
   isApiHttpResponse,
+  parseLoginOutcome,
   unwrapApiResponse,
   unwrapPagination,
   unwrapPaginationItems,
   type ApiErrorResponse,
   type ApiHttpMessageResponse,
   type ApiHttpResponse,
+  type LoginChallengePayload,
+  type LoginOutcomePayload,
   type PaginatedOrList,
   type PaginationDto,
+  type ParsedLoginOutcome,
 } from './api/contracts';
 
 export const API_BASE =

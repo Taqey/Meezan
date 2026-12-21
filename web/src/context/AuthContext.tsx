@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import {
   apiFetch,
   getStoredSession,
+  parseLoginOutcome,
   saveStoredSession,
   type AuthSession,
   type AuthUser,
@@ -46,28 +47,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
-    const data = await apiFetch<
-      | { requiresTwoFactor: true; challengeToken: string; hasPhone?: boolean; hasEmail?: boolean }
-      | { requiresTwoFactor?: false; accessToken: string; refreshToken: string; user: AuthUser }
-    >('/api/auth/login', {
+    const raw = await apiFetch<unknown>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
 
-    if ('requiresTwoFactor' in data && data.requiresTwoFactor) {
+    const parsed = parseLoginOutcome<AuthSession>(raw);
+
+    if (parsed.kind === 'challenge') {
       return {
         requiresTwoFactor: true,
-        challengeToken: data.challengeToken,
-        hasPhone: Boolean(data.hasPhone),
-        hasEmail: data.hasEmail !== false,
+        challengeToken: parsed.challengeToken,
+        hasPhone: parsed.hasPhone,
+        hasEmail: parsed.hasEmail,
       };
     }
 
-    const sessionData = data as { accessToken: string; refreshToken: string; user: AuthUser };
     const u = applySession({
-      accessToken: sessionData.accessToken,
-      refreshToken: sessionData.refreshToken,
-      user: sessionData.user,
+      accessToken: parsed.session.accessToken,
+      refreshToken: parsed.session.refreshToken,
+      user: parsed.session.user,
     });
     return { requiresTwoFactor: false, user: u };
   }, [applySession]);

@@ -58,7 +58,7 @@ export default function LoginPage() {
         return;
       }
       setBtnState('success');
-      routeAfterAuth(res.user.roles);
+      routeAfterAuth(res.user?.roles);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'تعذر تسجيل الدخول.');
       setBtnState('error');
@@ -74,7 +74,7 @@ export default function LoginPage() {
     try {
       const user = await completeTwoFactorLogin(challengeToken, twoFactorCode, twoFactorMethod);
       setBtnState('success');
-      routeAfterAuth(user.roles);
+      routeAfterAuth(user?.roles);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'رمز التحقق غير صحيح.');
       setBtnState('error');

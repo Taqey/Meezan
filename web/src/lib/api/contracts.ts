@@ -108,3 +108,90 @@ export function unwrapPagination<T>(payload: PaginatedOrList<T>): PaginationDto<
 export function unwrapPaginationItems<T>(payload: PaginatedOrList<T>): T[] {
   return unwrapPagination<T>(payload).items;
 }
+
+/** 2FA login challenge payload matching TwoFactorLoginChallengeDto. */
+export interface LoginChallengePayload {
+  requiresTwoFactor?: boolean;
+  challengeToken: string;
+  hasPhone?: boolean;
+  hasEmail?: boolean;
+}
+
+/** Login payload matching LoginOutcomeDto ({ session, challenge }) or legacy flat shape. */
+export interface LoginOutcomePayload<TSession = unknown> {
+  session?: TSession | null;
+  challenge?: LoginChallengePayload | null;
+  requiresTwoFactor?: boolean;
+  challengeToken?: string;
+  hasPhone?: boolean;
+  hasEmail?: boolean;
+  accessToken?: string;
+  refreshToken?: string;
+  user?: unknown;
+}
+
+export type ParsedLoginOutcome<TSession> =
+  | {
+      kind: 'challenge';
+      challengeToken: string;
+      hasPhone: boolean;
+      hasEmail: boolean;
+    }
+  | {
+      kind: 'session';
+      session: TSession;
+    };
+
+function isValidSessionShape<TSession extends { accessToken: string; refreshToken: string; user: unknown }>(
+  value: unknown
+): value is TSession {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.accessToken === 'string' &&
+    candidate.accessToken.length > 0 &&
+    typeof candidate.refreshToken === 'string' &&
+    candidate.refreshToken.length > 0 &&
+    candidate.user !== null &&
+    typeof candidate.user === 'object'
+  );
+}
+
+/** Normalizes /api/auth/login response from LoginOutcomeDto or legacy flat payloads. */
+export function parseLoginOutcome<
+  TSession extends { accessToken: string; refreshToken: string; user: unknown }
+>(payload: unknown): ParsedLoginOutcome<TSession> {
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('استجابة تسجيل الدخول غير مكتملة من الخادم.');
+  }
+
+  const data = payload as LoginOutcomePayload<TSession>;
+
+  if (data.challenge && typeof data.challenge.challengeToken === 'string' && data.challenge.challengeToken.length > 0) {
+    return {
+      kind: 'challenge',
+      challengeToken: data.challenge.challengeToken,
+      hasPhone: Boolean(data.challenge.hasPhone),
+      hasEmail: data.challenge.hasEmail !== false,
+    };
+  }
+
+  if (isValidSessionShape<TSession>(data.session)) {
+    return { kind: 'session', session: data.session };
+  }
+
+  if (data.requiresTwoFactor && typeof data.challengeToken === 'string' && data.challengeToken.length > 0) {
+    return {
+      kind: 'challenge',
+      challengeToken: data.challengeToken,
+      hasPhone: Boolean(data.hasPhone),
+      hasEmail: data.hasEmail !== false,
+    };
+  }
+
+  if (isValidSessionShape<TSession>(data)) {
+    return { kind: 'session', session: data };
+  }
+
+  throw new Error('استجابة تسجيل الدخول غير مكتملة من الخادم.');
+}
