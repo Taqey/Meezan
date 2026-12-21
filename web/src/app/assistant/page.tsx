@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
+import { PageTransition } from '@/components/motion/MeezanMotion';
 import { apiFetch } from '@/lib/api';
 import { type BucketKey } from '@/lib/finance-engine';
 import type {
@@ -102,7 +104,7 @@ export default function AssistantPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex flex-col min-w-0">
+    <PageTransition className="min-h-screen bg-[var(--bg)] flex flex-col min-w-0">
       {!profile.hasCompleted ? (
         <AssistantWizard
           input={profile.input}
@@ -147,8 +149,16 @@ export default function AssistantPage() {
           <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1160px] w-full mx-auto pb-24 lg:pb-10 flex flex-col gap-5">
             {!user && <GuestSaveBanner />}
 
+            <AnimatePresence mode="wait">
             {dashTab === 'plan' && (
-              <div className="flex flex-col gap-5">
+              <motion.div
+                key="dash-plan"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col gap-5"
+              >
                 <PersonalityHeroCard input={profile.input} plan={calcs.plan} onExplain={setActiveExplainKey} />
                 <SafetyHealthSection plan={calcs.plan} onExplain={setActiveExplainKey} />
                 <AllocationStorySection
@@ -173,10 +183,17 @@ export default function AssistantPage() {
                   onOpenAlternatives={setAltsModalRec}
                   onExplain={setActiveExplainKey}
                 />
-              </div>
+              </motion.div>
             )}
 
             {dashTab === 'expenses' && (
+              <motion.div
+                key="dash-expenses"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
               <ExpensesTrackerTab
                 estimatedEssentialsEgp={profile.input.monthlyEssentials}
                 estimatedWantsEgp={profile.input.monthlyWants}
@@ -190,9 +207,17 @@ export default function AssistantPage() {
                   void profile.persistProfile(next);
                 }}
               />
+              </motion.div>
             )}
 
             {dashTab === 'holdings' && (
+              <motion.div
+                key="dash-holdings"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
               <HoldingsRebalanceTab
                 isAuthenticated={Boolean(user)}
                 holdings={profile.holdings}
@@ -206,9 +231,17 @@ export default function AssistantPage() {
                 onAddHolding={addHolding}
                 onDeleteHolding={deleteHolding}
               />
+              </motion.div>
             )}
 
             {dashTab === 'calculators' && (
+              <motion.div
+                key="dash-calculators"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
               <CalculatorsHubTab
                 fin={calcs.fin}
                 finResult={calcs.finResult}
@@ -224,7 +257,9 @@ export default function AssistantPage() {
                 onChangeGoal={calcs.setGoal}
                 platformInflationPct={calcs.platformInflationPct}
               />
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       )}
@@ -243,6 +278,6 @@ export default function AssistantPage() {
         }
         onClose={() => setAltsModalRec(null)}
       />
-    </div>
+    </PageTransition>
   );
 }

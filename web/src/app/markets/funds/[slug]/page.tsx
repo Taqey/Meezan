@@ -4,6 +4,7 @@ import { use } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { DetailPageSkeleton } from '@/components/PageSkeleton';
+import { PageTransition, ScrollReveal } from '@/components/motion/MeezanMotion';
 import { useFundDetailData } from '@/hooks/markets/useFundDetailData';
 import { FundDetailHeader } from '@/components/markets/fund-detail/FundDetailHeader';
 import { FundPerformanceChartCard } from '@/components/markets/fund-detail/FundPerformanceChartCard';
@@ -28,7 +29,7 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
   }
 
   return (
-    <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9 flex flex-col gap-6">
+    <PageTransition className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9 flex flex-col gap-6">
       <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline hover:text-[var(--accent)]">
         <ArrowRight className="w-4 h-4" />
         <span>العودة لبوابة الأسواق</span>
@@ -50,25 +51,31 @@ export default function FundDetailPage({ params }: { params: Promise<{ slug: str
         ret6M={f.ret6M}
       />
 
-      <FundPerformanceChartCard
-        range={f.range}
-        onRangeChange={f.setRange}
-        displayRangeReturn={f.displayRangeReturn}
-        chartPoints={f.chartData.points}
-        svgGeometry={f.svgGeometry}
-      />
+      <ScrollReveal>
+        <FundPerformanceChartCard
+          range={f.range}
+          onRangeChange={f.setRange}
+          displayRangeReturn={f.displayRangeReturn}
+          chartPoints={f.chartData.points}
+          svgGeometry={f.svgGeometry}
+        />
+      </ScrollReveal>
 
       {(f.parsedDesc.introParagraphs.length > 0 || f.parsedDesc.allocations.length > 0 || f.fund?.investmentStrategy) && (
-        <FundPolicySection
-          parsedDesc={f.parsedDesc}
-          scenarios={f.scenarios}
-          activeSlices={f.activeSlices}
-          allocMode={f.allocMode}
-          onAllocModeChange={f.setAllocMode}
-        />
+        <ScrollReveal delay={0.05}>
+          <FundPolicySection
+            parsedDesc={f.parsedDesc}
+            scenarios={f.scenarios}
+            activeSlices={f.activeSlices}
+            allocMode={f.allocMode}
+            onAllocModeChange={f.setAllocMode}
+          />
+        </ScrollReveal>
       )}
 
-      <FundSimilarSection startaLoaded={f.startaLoaded} similarFundsList={f.similarFundsList} />
-    </div>
+      <ScrollReveal delay={0.08}>
+        <FundSimilarSection startaLoaded={f.startaLoaded} similarFundsList={f.similarFundsList} />
+      </ScrollReveal>
+    </PageTransition>
   );
 }

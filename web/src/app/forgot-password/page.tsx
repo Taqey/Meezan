@@ -13,6 +13,7 @@ import {
   type MorphButtonState,
 } from '@/components/motion/MeezanMotion';
 import { PasswordStrengthInput } from '@/components/auth/PasswordStrengthInput';
+import { OtpCodeInput } from '@/components/auth/OtpCodeInput';
 
 type ResetStep = 'request' | 'otp' | 'reset';
 
@@ -194,19 +195,15 @@ export default function ForgotPasswordPage() {
               className="flex flex-col gap-4"
             >
               <div>
-                <label htmlFor="forgot-otp" className="block text-[13px] font-bold mb-1.5">
+                <span className="block text-[13px] font-bold mb-2">
                   أدخل رمز التحقق (6 أرقام)
-                </label>
-                <input
-                  id="forgot-otp"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  required
+                </span>
+                <OtpCodeInput
                   value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-                  placeholder="000000"
-                  className="num-ltr text-center tracking-[0.4em] text-lg font-extrabold w-full px-3.5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
+                  onChange={setCode}
+                  error={btnState === 'error'}
+                  verified={btnState === 'success'}
+                  autoFocus
                 />
               </div>
 

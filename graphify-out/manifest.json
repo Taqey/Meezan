@@ -5376,14 +5376,14 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797805955.3468103,
-    "seen": 1797806017.3927987,
+    "mtime": 1797807167.7064106,
+    "seen": 1797808454.0661955,
     "ast_hash": "0dd269fcc3950d66f8510b8fdcdda8ed",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797805956.0368185,
-    "seen": 1797806017.3928022,
+    "mtime": 1797807167.7064106,
+    "seen": 1797808454.0661986,
     "ast_hash": "b2ab2059ba79f7405485b5adba6836f4",
     "semantic_hash": ""
   },
@@ -5400,15 +5400,15 @@
     "semantic_hash": ""
   },
   "docs/backend/README.md": {
-    "mtime": 1797805955.5828578,
-    "seen": 1797806017.393706,
-    "ast_hash": "24a65f38d765bc68db8bd64df1cd2ce4",
+    "mtime": 1797807167.7138412,
+    "seen": 1797808454.0671396,
+    "ast_hash": "42abbca3f09015d40346b5132c431285",
     "semantic_hash": ""
   },
   "docs/frontend/README.md": {
-    "mtime": 1797805955.7866728,
-    "seen": 1797806017.3937085,
-    "ast_hash": "4ed30e9788832e73224bee5ba7d11915",
+    "mtime": 1797807167.7143655,
+    "seen": 1797808454.0671422,
+    "ast_hash": "70fc786e3c4d3d85f480f5fa7c66ea7c",
     "semantic_hash": ""
   },
   "docs/reference/code.html": {
@@ -15234,9 +15234,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/AuthController.cs": {
-    "mtime": 1797806836.6134818,
-    "seen": 1797807069.723112,
-    "ast_hash": "cb45055e5258a334f67658cf12f43e99",
+    "mtime": 1797807870.4112897,
+    "seen": 1797808453.8421445,
+    "ast_hash": "3702f6097cffaaece03c61183df81b78",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Controllers/Public/LearningController.cs": {
@@ -15258,9 +15258,9 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Auth/AuthFlowTests.cs": {
-    "mtime": 1797803955.8174942,
-    "seen": 1797805337.5426793,
-    "ast_hash": "c9852144060e99806a4e890d7b659766",
+    "mtime": 1797808183.6151767,
+    "seen": 1797808453.8489213,
+    "ast_hash": "e2b61e548ebdb35a790955656136fe42",
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Auth/JwtAndPegTests.cs": {
@@ -15300,15 +15300,15 @@
     "semantic_hash": ""
   },
   "web/src/app/admin/page.tsx": {
-    "mtime": 1797803956.2414289,
-    "seen": 1797805337.6358492,
-    "ast_hash": "fecd8afa759e6fc287d788ba09fd2a43",
+    "mtime": 1797807973.017382,
+    "seen": 1797808453.9505548,
+    "ast_hash": "92f966c3b7b21f284e4f1566d4f4e409",
     "semantic_hash": ""
   },
   "web/src/app/assistant/page.tsx": {
-    "mtime": 1797803956.2414289,
-    "seen": 1797805337.6360278,
-    "ast_hash": "3a18fb2c6c0b955ce6b0e1178c052f61",
+    "mtime": 1797807972.8173952,
+    "seen": 1797808453.950741,
+    "ast_hash": "ca3de42d90cf73f04f36d31e7c511b08",
     "semantic_hash": ""
   },
   "web/src/app/layout.tsx": {
@@ -15318,27 +15318,27 @@
     "semantic_hash": ""
   },
   "web/src/app/learn/page.tsx": {
-    "mtime": 1797803956.2424386,
-    "seen": 1797805337.6369154,
-    "ast_hash": "1feb06343049d278fd08268ffe61fee0",
+    "mtime": 1797807972.6124306,
+    "seen": 1797808453.9512987,
+    "ast_hash": "6e3ad3ebf760e2195c447823178cb935",
     "semantic_hash": ""
   },
   "web/src/app/login/page.tsx": {
-    "mtime": 1797806903.2454886,
-    "seen": 1797807069.837458,
-    "ast_hash": "fb45d29d9960fb647d2ed8e236e9cdba",
+    "mtime": 1797807906.7327783,
+    "seen": 1797808453.9516892,
+    "ast_hash": "c4e46f6d816a593ee5b66136026733b8",
     "semantic_hash": ""
   },
   "web/src/app/markets/funds/[slug]/page.tsx": {
-    "mtime": 1797803956.243436,
-    "seen": 1797805337.6376293,
-    "ast_hash": "aac0644565f6aa78fdbee3ad30078908",
+    "mtime": 1797807973.9104946,
+    "seen": 1797808453.9518807,
+    "ast_hash": "0ecb0dec2a9e69d6d701913d5a6c2122",
     "semantic_hash": ""
   },
   "web/src/app/markets/indices/[code]/page.tsx": {
-    "mtime": 1796652717.4193273,
-    "seen": 1796652734.24893,
-    "ast_hash": "0b77a6fd6ce867d9d02035b95d304319",
+    "mtime": 1797808013.7201955,
+    "seen": 1797808453.9520776,
+    "ast_hash": "8430db5346c402a8f801a402986dc2a5",
     "semantic_hash": ""
   },
   "web/src/app/markets/page.tsx": {
@@ -15348,9 +15348,9 @@
     "semantic_hash": ""
   },
   "web/src/app/markets/stocks/[ticker]/page.tsx": {
-    "mtime": 1797803956.2454355,
-    "seen": 1797805337.638373,
-    "ast_hash": "ef9fbd62732ddba411b991e6f62965a4",
+    "mtime": 1797807973.6971104,
+    "seen": 1797808453.952619,
+    "ast_hash": "0b83af12cb25299b2d64d330823968e1",
     "semantic_hash": ""
   },
   "web/src/app/page.tsx": {
@@ -15360,15 +15360,15 @@
     "semantic_hash": ""
   },
   "web/src/app/register/page.tsx": {
-    "mtime": 1797806903.4466965,
-    "seen": 1797807069.839443,
-    "ast_hash": "f8be0a9ed16b6c0cd6489d8d150f223e",
+    "mtime": 1797807907.6976979,
+    "seen": 1797808453.9531577,
+    "ast_hash": "03f4f8e407d0653d7e74e79d118218ad",
     "semantic_hash": ""
   },
   "web/src/app/tools/page.tsx": {
-    "mtime": 1797803956.2464378,
-    "seen": 1797805337.6395996,
-    "ast_hash": "78c835060c39daf6309ffd6d1d87ac00",
+    "mtime": 1797807973.4721816,
+    "seen": 1797808453.9535165,
+    "ast_hash": "e18ca4921f4d24875025fb3b818b93c6",
     "semantic_hash": ""
   },
   "web/src/components/AppShell.tsx": {
@@ -15402,9 +15402,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/api.ts": {
-    "mtime": 1797803956.274269,
-    "seen": 1797805337.6533296,
-    "ast_hash": "273c12a4dbc7895968d5aa6270a0c577",
+    "mtime": 1797807870.6303005,
+    "seen": 1797808453.9781263,
+    "ast_hash": "e5d934cadb20133c509d3028b78ae44b",
     "semantic_hash": ""
   },
   "web/src/lib/finance-engine.test.ts": {
@@ -22476,9 +22476,9 @@
     "semantic_hash": ""
   },
   "backend/tests/Meezan.Infrastructure.Tests/Auth/AuthSecurityTests.cs": {
-    "mtime": 1797803955.8174942,
-    "seen": 1797805337.5426822,
-    "ast_hash": "bf815cc31f068c6aff15fd5ddf6534ba",
+    "mtime": 1797808183.817883,
+    "seen": 1797808453.8489237,
+    "ast_hash": "98948ac031d2134e5c94532dbb2f298e",
     "semantic_hash": ""
   },
   "web/public/manifest.json": {
@@ -22488,9 +22488,9 @@
     "semantic_hash": ""
   },
   "web/src/app/auth/callback/page.tsx": {
-    "mtime": 1797312977.3669136,
-    "seen": 1797312978.834176,
-    "ast_hash": "61119073e4c5c8e8184d446c7edba160",
+    "mtime": 1797807972.3959563,
+    "seen": 1797808453.9507442,
+    "ast_hash": "aa68596f7c27fcef3bab5c2268138b0d",
     "semantic_hash": ""
   },
   "web/src/app/forgot-password/loading.tsx": {
@@ -22500,9 +22500,9 @@
     "semantic_hash": ""
   },
   "web/src/app/forgot-password/page.tsx": {
-    "mtime": 1797806903.6350787,
-    "seen": 1797807069.836586,
-    "ast_hash": "3266b0bcbc6f711be470f87b9c9ba2db",
+    "mtime": 1797807907.0034766,
+    "seen": 1797808453.950929,
+    "ast_hash": "1cf85ff78c2153db6ff16352fc11ed11",
     "semantic_hash": ""
   },
   "web/src/app/settings/security/loading.tsx": {
@@ -22512,14 +22512,14 @@
     "semantic_hash": ""
   },
   "web/src/app/settings/security/page.tsx": {
-    "mtime": 1797806884.8741314,
-    "seen": 1797807069.8396342,
-    "ast_hash": "219c7f2580c5748401c9991211a15988",
+    "mtime": 1797807168.0139132,
+    "seen": 1797808453.9533408,
+    "ast_hash": "936f81d9bec31d82695d89bee191e15d",
     "semantic_hash": ""
   },
   "web/src/components/MobileBottomNav.tsx": {
-    "mtime": 1797806904.076583,
-    "seen": 1797807069.8410308,
+    "mtime": 1797807168.0149126,
+    "seen": 1797808453.9546893,
     "ast_hash": "08262c795e4d144a20be0effae6e2ed5",
     "semantic_hash": ""
   },
@@ -22530,15 +22530,15 @@
     "semantic_hash": ""
   },
   "web/src/components/auth/PasswordStrengthInput.tsx": {
-    "mtime": 1797806861.2561712,
-    "seen": 1797807069.8507204,
-    "ast_hash": "d391e961b29968b117385eebbe97aa43",
+    "mtime": 1797807168.0159116,
+    "seen": 1797808453.9641879,
+    "ast_hash": "1486c7d3bd718c553c9d23a9c4e57e85",
     "semantic_hash": ""
   },
   "web/src/components/auth/TwoFactorSettingsCard.tsx": {
-    "mtime": 1797312977.3719163,
-    "seen": 1797312978.8342676,
-    "ast_hash": "5791ad79194f2f8721fc02aa554e0f6e",
+    "mtime": 1797807907.267747,
+    "seen": 1797808453.9641922,
+    "ast_hash": "29a3262460a52d3ca3443c5881c0ae97",
     "semantic_hash": ""
   },
   "web/src/components/learn/ConceptVisuals.tsx": {
@@ -22548,9 +22548,9 @@
     "semantic_hash": ""
   },
   "web/src/components/motion/MeezanMotion.tsx": {
-    "mtime": 1797806861.0187235,
-    "seen": 1797807069.857882,
-    "ast_hash": "7cbabd3e96c08d8eb9f73b4d25b08d72",
+    "mtime": 1797807168.016912,
+    "seen": 1797808453.9712908,
+    "ast_hash": "0f66988f6401ff4e2f40c96cb0e5ff0f",
     "semantic_hash": ""
   },
   "web/public/learn/emergency-fund.jpg": {
@@ -22656,8 +22656,8 @@
     "semantic_hash": ""
   },
   "web/src/components/shell/DesktopHeader.tsx": {
-    "mtime": 1797806903.8287396,
-    "seen": 1797807069.8582344,
+    "mtime": 1797807168.017912,
+    "seen": 1797808453.9717298,
     "ast_hash": "c82be9bce6c6d5cf7a6ee8677fc29910",
     "semantic_hash": ""
   },
@@ -23220,9 +23220,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/AuthTokenService.cs": {
-    "mtime": 1797803955.7022262,
-    "seen": 1797805337.5108676,
-    "ast_hash": "eb1209acc17613b8d35f4bb518e1a7fd",
+    "mtime": 1797807842.252409,
+    "seen": 1797808453.78325,
+    "ast_hash": "2b28e4c2edd03ee8bca3725b342ad7c9",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/JwtTokenService.cs": {
@@ -25176,9 +25176,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/AuthUserDto.cs": {
-    "mtime": 1797803955.7027566,
-    "seen": 1797805337.5108705,
-    "ast_hash": "f19d69b5f991a1cd37381dabf22c7029",
+    "mtime": 1797807841.6414,
+    "seen": 1797808453.7832525,
+    "ast_hash": "ff57cf03744b506e2838b2619ced941a",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/IAuthTokenService.cs": {
@@ -25734,9 +25734,9 @@
     "semantic_hash": ""
   },
   "web/src/components/admin/AdminSidebar.tsx": {
-    "mtime": 1797803956.2494357,
-    "seen": 1797805337.6418595,
-    "ast_hash": "f188f3d390b8a02eb149a17214daacac",
+    "mtime": 1797807973.2315342,
+    "seen": 1797808453.9569094,
+    "ast_hash": "bb35cb4e3aa1ca682ffc813cf5fc2f27",
     "semantic_hash": ""
   },
   "web/src/components/admin/admin-utils.test.ts": {
@@ -26136,8 +26136,8 @@
     "semantic_hash": ""
   },
   "docs/backend/ARCHITECTURE_STANDARD.md": {
-    "mtime": 1797805955.1260927,
-    "seen": 1797806017.393703,
+    "mtime": 1797807167.7133288,
+    "seen": 1797808454.0671368,
     "ast_hash": "02b4ce82f1e80335e817984a3320d9b2",
     "semantic_hash": ""
   },
@@ -26424,9 +26424,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Common/Interfaces/Security/IIdentityAuthService.cs": {
-    "mtime": 1797806834.9616714,
-    "seen": 1797807069.499532,
-    "ast_hash": "26e95d36c19c7ab6581346e2ebb097e8",
+    "mtime": 1797807842.4641223,
+    "seen": 1797808453.6245415,
+    "ast_hash": "cbaa6d3765127f5bac40d2d3be1f6238",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Common/Interfaces/Security/IOAuthAppService.cs": {
@@ -26640,9 +26640,9 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Dtos/AuthUserProfileDto.cs": {
-    "mtime": 1797803955.4508069,
-    "seen": 1797805337.458348,
-    "ast_hash": "1174a84a69bc2cb294bfdee62a8d8606",
+    "mtime": 1797807841.8508756,
+    "seen": 1797808453.6490483,
+    "ast_hash": "49184bc69f610c686075f6086bd899ed",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Dtos/ForgotPasswordResponseDto.cs": {
@@ -26754,15 +26754,15 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/IdentityAuthService.cs": {
-    "mtime": 1797806835.1398995,
-    "seen": 1797807069.6678858,
-    "ast_hash": "d125ddb8f7f9b9f4847442a6ea841eed",
+    "mtime": 1797807870.1809857,
+    "seen": 1797808453.7844822,
+    "ast_hash": "ea68154c2dcd593a57333bdaa9fd7f27",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/IdentityDtoMapper.cs": {
-    "mtime": 1797803955.705929,
-    "seen": 1797805337.510891,
-    "ast_hash": "0967d5835c68b17bcd6c25b974c4d093",
+    "mtime": 1797807842.0485015,
+    "seen": 1797808453.7844856,
+    "ast_hash": "453587d3eb20427b53c9a6236e51e9fb",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Infrastructure/Identity/OAuthAppService.cs": {
@@ -27870,51 +27870,105 @@
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Commands/ChangePassword/ChangePasswordCommand.cs": {
-    "mtime": 1797806835.7284296,
-    "seen": 1797807069.5193996,
-    "ast_hash": "d0748db0728f4c9cc73ac67f4c1b7ed0",
+    "mtime": 1797807167.708413,
+    "seen": 1797808453.6430469,
+    "ast_hash": "c1ceb2e39d24cc6bbb5c86c2ed9d20df",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Commands/ChangePassword/ChangePasswordCommandHandler.cs": {
-    "mtime": 1797806835.9221687,
-    "seen": 1797807069.5194025,
-    "ast_hash": "b020520dff47e51f51ef1aa1f4fddb0f",
+    "mtime": 1797807167.7094128,
+    "seen": 1797808453.64305,
+    "ast_hash": "f3e56a2d8dfe2ec4143136729b1a6706",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Commands/UpdateProfile/UpdateProfileCommand.cs": {
-    "mtime": 1797806835.3227181,
-    "seen": 1797807069.5253565,
-    "ast_hash": "5814f75b7ac494b0f45679a385200b09",
+    "mtime": 1797807167.7101657,
+    "seen": 1797808453.6479394,
+    "ast_hash": "f51c232c447e35dc24273f5c1bed1e29",
     "semantic_hash": ""
   },
   "backend/src/Meezan.Application/Features/Auth/Commands/UpdateProfile/UpdateProfileCommandHandler.cs": {
-    "mtime": 1797806835.5229604,
-    "seen": 1797807069.5253592,
-    "ast_hash": "182b2044d6f34d26a13735b4508f4e3b",
+    "mtime": 1797807167.7106721,
+    "seen": 1797808453.6479418,
+    "ast_hash": "3cd31f72222b3dbc5a5e7ce4b063bcb0",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Contracts/Auth/ChangePasswordRequest.cs": {
-    "mtime": 1797806836.3536222,
-    "seen": 1797807069.7157722,
-    "ast_hash": "a2cace78a68de99046fd976d40136e78",
+    "mtime": 1797807167.711788,
+    "seen": 1797808453.831029,
+    "ast_hash": "2d4d38f125e315dbfabc908540d020e0",
     "semantic_hash": ""
   },
   "backend/src/Meezan.WebApi/Contracts/Auth/UpdateProfileRequest.cs": {
-    "mtime": 1797806836.1212525,
-    "seen": 1797807069.7164938,
-    "ast_hash": "94c646cf64a692f9b66b06701962d829",
+    "mtime": 1797807167.7123034,
+    "seen": 1797808453.8319285,
+    "ast_hash": "98bf1628bb64e229ace8adca6101db38",
     "semantic_hash": ""
   },
   "web/src/components/auth/ChangePasswordCard.tsx": {
-    "mtime": 1797806884.65651,
-    "seen": 1797807069.8505309,
-    "ast_hash": "70faff44fb0a88446836e0370b52e71a",
+    "mtime": 1797807168.0149126,
+    "seen": 1797808453.9639943,
+    "ast_hash": "44232370a87b8f61ce0a33c71c3a3e00",
     "semantic_hash": ""
   },
   "web/src/components/auth/ProfileEditCard.tsx": {
-    "mtime": 1797806884.4234457,
-    "seen": 1797807069.8507223,
-    "ast_hash": "299ead4eb897f8a46473b5663a1d8c1c",
+    "mtime": 1797807907.4949963,
+    "seen": 1797808453.9641905,
+    "ast_hash": "3e213e5875cdc689ed75f4448a889fb4",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Auth/Commands/SendEmailVerification/SendEmailVerificationCommand.cs": {
+    "mtime": 1797807842.9524128,
+    "seen": 1797808453.6468334,
+    "ast_hash": "804a195118f7e554fa5cb0b53ad09467",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Auth/Commands/SendEmailVerification/SendEmailVerificationCommandHandler.cs": {
+    "mtime": 1797807843.1781502,
+    "seen": 1797808453.6468358,
+    "ast_hash": "37da65fa459e24f6aae6b012770b2ae6",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Auth/Commands/VerifyEmail/VerifyEmailCommand.cs": {
+    "mtime": 1797807843.3904977,
+    "seen": 1797808453.6479445,
+    "ast_hash": "55d333a570797a5b0c2731f657baeb67",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Auth/Commands/VerifyEmail/VerifyEmailCommandHandler.cs": {
+    "mtime": 1797807843.5935953,
+    "seen": 1797808453.6479468,
+    "ast_hash": "b03d2bd98782ffbec526406b8e49d390",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Application/Features/Auth/Dtos/SendEmailVerificationResponseDto.cs": {
+    "mtime": 1797807842.7242138,
+    "seen": 1797808453.6499386,
+    "ast_hash": "7bc48a63c942de9606946ddf3b878a61",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.Infrastructure/Identity/EmailAddressValidator.cs": {
+    "mtime": 1797807840.9777122,
+    "seen": 1797808453.7832546,
+    "ast_hash": "c259405bfbbceed7e8194f9d541ff5a5",
+    "semantic_hash": ""
+  },
+  "backend/src/Meezan.WebApi/Contracts/Auth/VerifyEmailRequest.cs": {
+    "mtime": 1797807843.7985358,
+    "seen": 1797808453.8319318,
+    "ast_hash": "097f0fc22f7213e1c8cd3c6082459c83",
+    "semantic_hash": ""
+  },
+  "web/src/components/auth/EmailVerificationBanner.tsx": {
+    "mtime": 1797807871.0515096,
+    "seen": 1797808453.9639971,
+    "ast_hash": "7a6ed2e26337a450c5f1779ac857feea",
+    "semantic_hash": ""
+  },
+  "web/src/components/auth/OtpCodeInput.tsx": {
+    "mtime": 1797807870.842377,
+    "seen": 1797808453.964185,
+    "ast_hash": "500319639c077565ee28a434b35bf71c",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

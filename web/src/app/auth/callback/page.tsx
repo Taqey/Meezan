@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Loader2, ShieldAlert } from 'lucide-react';
+import { AuthAmbientCard } from '@/components/motion/MeezanMotion';
 import { apiFetch, type AuthUser } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 
@@ -39,8 +40,8 @@ export default function OAuthCallbackPage() {
   }, [searchParams, router, setSession]);
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center px-4">
-      <div className="max-w-sm w-full rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 text-center">
+    <div className="min-h-[60vh] flex items-center justify-center px-4 py-10 overflow-hidden">
+      <AuthAmbientCard state={error ? 'error' : 'loading'} maxWidthClass="max-w-sm" className="text-center">
         {error ? (
           <>
             <ShieldAlert className="w-10 h-10 text-[var(--bad)] mx-auto mb-3" />
@@ -62,7 +63,7 @@ export default function OAuthCallbackPage() {
             </p>
           </>
         )}
-      </div>
+      </AuthAmbientCard>
     </div>
   );
 }

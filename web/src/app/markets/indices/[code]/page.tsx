@@ -8,6 +8,7 @@ import { apiFetch, fetchStaticJson } from '@/lib/api';
 import { MarketTreemap } from '@/components/MarketTreemap';
 import { SortMenu } from '@/components/MarketControls';
 import { StockLogo } from '@/components/StockLogo';
+import { PageTransition, ScrollReveal } from '@/components/motion/MeezanMotion';
 import { resolveEffectiveStockChangePct } from '@/lib/otc-stocks';
 import type { TreemapItem } from '@/lib/treemap';
 import type { SortDir } from '@/lib/stock-valuation';
@@ -156,7 +157,7 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
   }, [enrichedItems, stockMap]);
 
   return (
-    <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
+    <PageTransition className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
       <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline mb-5 hover:text-[var(--accent)]">
         <ArrowRight className="w-4 h-4" />
         <span>العودة لبوابة الأسواق</span>
@@ -188,7 +189,7 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
         />
       </div>
 
-      <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-x-auto">
+      <ScrollReveal className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-x-auto">
         <table className="w-full border-collapse text-[13.5px]">
           <thead>
             <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[12px] text-[var(--ink-muted)]">
@@ -261,7 +262,7 @@ export default function IndexDetailPage({ params }: { params: Promise<{ code: st
             )}
           </motion.tbody>
         </table>
-      </div>
-    </div>
+      </ScrollReveal>
+    </PageTransition>
   );
 }

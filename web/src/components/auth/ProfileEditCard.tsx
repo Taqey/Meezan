@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Mail, Phone, Save, User } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch, formatApiError, type AuthUser } from '@/lib/api';
+import { EmailVerificationBanner } from '@/components/auth/EmailVerificationBanner';
 import {
   MEEZAN_SPRING,
   MorphActionButton,
@@ -95,6 +96,10 @@ export function ProfileEditCard() {
         )}
       </AnimatePresence>
 
+      {user?.emailConfirmed === false && (
+        <EmailVerificationBanner email={user.email} onVerified={refreshUser} />
+      )}
+
       <form onSubmit={handleSave}>
         <StaggerGroup className="flex flex-col gap-4">
           <StaggerItem>
@@ -115,10 +120,22 @@ export function ProfileEditCard() {
           </StaggerItem>
 
           <StaggerItem>
-            <label htmlFor="profile-email" className="text-[13px] font-bold mb-1.5 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
-              <span>البريد الإلكتروني</span>
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label htmlFor="profile-email" className="text-[13px] font-bold flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+                <span>البريد الإلكتروني</span>
+              </label>
+              {user?.emailConfirmed !== false ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--good-soft)] text-[var(--good)] text-[11px] font-bold">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>موثّق</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--warn-soft)] text-[var(--warn)] text-[11px] font-bold">
+                  غير موثّق
+                </span>
+              )}
+            </div>
             <input
               id="profile-email"
               type="email"

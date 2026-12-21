@@ -28,6 +28,7 @@ export interface AuthUser {
   roles: string[];
   twoFactorEnabled?: boolean;
   phoneNumber?: string | null;
+  emailConfirmed?: boolean;
 }
 
 export interface AuthSession {

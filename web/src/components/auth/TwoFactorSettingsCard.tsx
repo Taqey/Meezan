@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, Copy, KeyRound, Shield, ShieldCheck, ShieldOff } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import { OtpCodeInput } from '@/components/auth/OtpCodeInput';
 import { MorphActionButton, type MorphButtonState } from '@/components/motion/MeezanMotion';
 
 export function TwoFactorSettingsCard() {
@@ -196,19 +197,14 @@ export function TwoFactorSettingsCard() {
           </div>
 
           <div>
-            <label htmlFor="enable-2fa-code" className="block text-[13px] font-bold mb-1.5">
+            <span className="block text-[13px] font-bold mb-2">
               2. أدخل الرمز المكون من 6 أرقام لتأكيد التفعيل
-            </label>
-            <input
-              id="enable-2fa-code"
-              type="text"
-              inputMode="numeric"
-              maxLength={6}
-              required
+            </span>
+            <OtpCodeInput
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              placeholder="000000"
-              className="num-ltr text-center tracking-[0.4em] text-lg font-extrabold w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]"
+              onChange={setCode}
+              error={btnState === 'error'}
+              verified={btnState === 'success'}
             />
           </div>
 

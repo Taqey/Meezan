@@ -3,7 +3,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft } from 'lucide-react';
+import { PageTransition, SNAPPY_SPRING } from '@/components/motion/MeezanMotion';
 import { BUILTIN_LESSONS, type LearnLessonItem } from '@/data/learn-curriculum';
 import {
   AtrDiagram,
@@ -152,7 +154,7 @@ export default function LearnPage() {
   }, [lessons]);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
+    <PageTransition className="max-w-[1240px] mx-auto px-4 sm:px-6 py-9">
       <header className="flex flex-wrap items-end justify-between gap-4 mb-7">
         <div>
           <h1 className="text-[clamp(26px,3.2vw,36px)] font-extrabold m-0 mb-2">أكاديمية ميزان التعليمية</h1>
@@ -250,6 +252,14 @@ export default function LearnPage() {
 
         {/* Lesson Content */}
         <article className="lg:col-span-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 shadow-sm">
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={current.slug}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
           <span className="text-[12.5px] font-bold text-[var(--accent)]">{current.trackTitleAr}</span>
           <h2 className="text-2xl font-extrabold mt-1 mb-2">{current.titleAr}</h2>
           <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-5">{current.summaryAr}</p>
@@ -349,23 +359,26 @@ export default function LearnPage() {
                 const picked = quizChoice === idx;
                 const correct = idx === current.quiz.correctIndex;
                 return (
-                  <button
+                  <motion.button
                     key={idx}
                     type="button"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.985 }}
+                    transition={SNAPPY_SPRING}
                     onClick={() => {
                       setQuizChoice(idx);
                       if (correct) markComplete(current.slug);
                     }}
-                    className={`text-start px-4 py-2.5 rounded-xl border text-[13.5px] font-semibold cursor-pointer ${
+                    className={`text-start px-4 py-2.5 rounded-xl border text-[13.5px] font-semibold cursor-pointer transition-colors ${
                       picked
                         ? correct
                           ? 'border-[var(--good)] bg-[var(--good-soft)] text-[var(--good)]'
                           : 'border-[var(--bad)] bg-[var(--bad-soft)] text-[var(--bad)]'
-                        : 'border-[var(--border)] bg-[var(--surface)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/40'
                     }`}
                   >
                     {opt}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -391,8 +404,10 @@ export default function LearnPage() {
               </Link>
             )}
           </div>
+          </motion.div>
+          </AnimatePresence>
         </article>
       </div>
-    </div>
+    </PageTransition>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AnimatedCalculatorIcon,
   AnimatedHeartIcon,
@@ -97,10 +97,20 @@ export default function ToolsPage() {
         })}
       </div>
 
-      {tab === 'purification' && <PurificationTab />}
-      {tab === 'optimizer' && <PortfolioOptimizer />}
-      {tab === 'shariah' && <ShariahStandardsTab />}
-      {tab === 'favorites' && <FavoritesTab favs={favs} onRemoveFav={removeFav} />}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={tab}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {tab === 'purification' && <PurificationTab />}
+          {tab === 'optimizer' && <PortfolioOptimizer />}
+          {tab === 'shariah' && <ShariahStandardsTab />}
+          {tab === 'favorites' && <FavoritesTab favs={favs} onRemoveFav={removeFav} />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -41,7 +41,8 @@ public sealed class AuthTokenService : IAuthTokenService
             user.FullName,
             roles,
             user.TwoFactorEnabled,
-            user.PhoneNumber);
+            user.PhoneNumber,
+            user.EmailConfirmed);
 
         return new AuthSessionDto(accessToken, accessExp, plainRefresh, refreshExp, dto);
     }
@@ -86,7 +87,8 @@ public sealed class AuthTokenService : IAuthTokenService
             user.FullName,
             roles,
             user.TwoFactorEnabled,
-            user.PhoneNumber);
+            user.PhoneNumber,
+            user.EmailConfirmed);
 
         return (new AuthSessionDto(accessToken, accessExp, plainNew, expNew, dto), null, false);
     }
@@ -124,6 +126,7 @@ public sealed class AuthTokenService : IAuthTokenService
             user.FullName,
             roles,
             user.TwoFactorEnabled,
-            user.PhoneNumber);
+            user.PhoneNumber,
+            user.EmailConfirmed);
     }
 }

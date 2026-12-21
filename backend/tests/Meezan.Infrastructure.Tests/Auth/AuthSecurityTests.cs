@@ -119,16 +119,16 @@ public class AuthSecurityTests
     public void OtpService_LocksOut_AfterMaxAttempts()
     {
         var (_, _, _, _, otp, _, _, _) = CreateHarness();
-        var code = otp.GenerateAndStore("password-reset", "email", "u@meezan.eg", "user-1");
+        var code = otp.GenerateAndStore("password-reset", "email", "u@example.com", "user-1");
 
         for (var i = 0; i < 5; i++)
         {
-            var (ok, _, _) = otp.Verify("password-reset", "email", "u@meezan.eg", "000000");
+            var (ok, _, _) = otp.Verify("password-reset", "email", "u@example.com", "000000");
             Assert.False(ok);
         }
 
         // 6th attempt even with valid code must fail because entry was evicted
-        var (afterLock, _, err) = otp.Verify("password-reset", "email", "u@meezan.eg", code);
+        var (afterLock, _, err) = otp.Verify("password-reset", "email", "u@example.com", code);
         Assert.False(afterLock);
         Assert.NotNull(err);
     }
@@ -139,14 +139,14 @@ public class AuthSecurityTests
         var (_, um, rm, tokenService, otp, delivery, twoFactor, _) = CreateHarness();
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, NullLogger<IdentityAuthService>.Instance));
+        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, otp, delivery, NullLogger<IdentityAuthService>.Instance));
         services.AddSingleton<IPasswordResetAppService>(new PasswordResetAppService(um, otp, delivery, tokenService));
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Meezan.Application.DependencyInjection).Assembly));
         using var sp = services.BuildServiceProvider();
         var mediator = sp.GetRequiredService<IMediator>();
 
         var authCtrl = new AuthController(mediator, NullLogger<AuthController>.Instance);
-        await authCtrl.Register(new RegisterRequest("sara@meezan.eg", "OldPass123", "سارة", "+201001234567"), CancellationToken.None);
+        await authCtrl.Register(new RegisterRequest("sara@example.com", "OldPass123", "سارة", "+201001234567"), CancellationToken.None);
 
         var resetCtrl = new PasswordResetController(mediator, NullLogger<PasswordResetController>.Instance);
 
@@ -166,10 +166,10 @@ public class AuthSecurityTests
 
         // Old password fails, new password succeeds
         var oldLogin = Assert.IsType<ObjectResult>(
-            (await authCtrl.Login(new LoginRequest("sara@meezan.eg", "OldPass123"), CancellationToken.None)).Result);
+            (await authCtrl.Login(new LoginRequest("sara@example.com", "OldPass123"), CancellationToken.None)).Result);
         Assert.Equal(401, oldLogin.StatusCode);
         Assert.IsType<OkObjectResult>(
-            (await authCtrl.Login(new LoginRequest("sara@meezan.eg", "NewPass456"), CancellationToken.None)).Result);
+            (await authCtrl.Login(new LoginRequest("sara@example.com", "NewPass456"), CancellationToken.None)).Result);
     }
 
     private sealed class StubCurrentUser : ICurrentUser
@@ -182,12 +182,12 @@ public class AuthSecurityTests
     [Fact]
     public async Task TwoFactor_Enable_Challenge_Verify_And_Disable_Work()
     {
-        var (_, um, rm, tokenService, _, _, twoFactor, _) = CreateHarness();
+        var (_, um, rm, tokenService, otp, delivery, twoFactor, _) = CreateHarness();
         var currentUser = new StubCurrentUser();
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddSingleton<ICurrentUser>(currentUser);
-        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, NullLogger<IdentityAuthService>.Instance));
+        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, otp, delivery, NullLogger<IdentityAuthService>.Instance));
         services.AddSingleton<ITwoFactorAppService>(new TwoFactorAppService(um, twoFactor, tokenService));
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Meezan.Application.DependencyInjection).Assembly));
         using var sp = services.BuildServiceProvider();
@@ -195,7 +195,7 @@ public class AuthSecurityTests
 
         var authCtrl = new AuthController(mediator, NullLogger<AuthController>.Instance);
         var regOk = Assert.IsType<OkObjectResult>(
-            (await authCtrl.Register(new RegisterRequest("omar@meezan.eg", "OmarPass12", "عمر", "+201112223344"), CancellationToken.None)).Result);
+            (await authCtrl.Register(new RegisterRequest("omar@example.com", "OmarPass12", "عمر", "+201112223344"), CancellationToken.None)).Result);
         var session = Assert.IsType<ApiHttpResponse<AuthSessionResultDto>>(regOk.Value).Data!;
 
         var user = await um.FindByIdAsync(session.User.Id);
@@ -214,7 +214,7 @@ public class AuthSecurityTests
 
         // Login now returns requiresTwoFactor = true
         var loginRes = Assert.IsType<OkObjectResult>(
-            (await authCtrl.Login(new LoginRequest("omar@meezan.eg", "OmarPass12"), CancellationToken.None)).Result);
+            (await authCtrl.Login(new LoginRequest("omar@example.com", "OmarPass12"), CancellationToken.None)).Result);
         var loginOutcome = Assert.IsType<ApiHttpResponse<LoginOutcomeDto>>(loginRes.Value).Data!;
         var challengeDto = loginOutcome.Challenge!;
         Assert.True(challengeDto.RequiresTwoFactor);

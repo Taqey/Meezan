@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   Activity,
   BookOpen,
@@ -10,6 +11,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
+import { SNAPPY_SPRING } from '@/components/motion/MeezanMotion';
 import type { AdminTab } from '@/components/admin/admin-utils';
 
 const ADMIN_TABS = [
@@ -42,17 +44,26 @@ export function AdminSidebar({ tab, onSelectTab, onLogout }: AdminSidebarProps) 
             const Icon = item.icon;
             const active = tab === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                whileTap={{ scale: 0.97 }}
+                transition={SNAPPY_SPRING}
                 onClick={() => onSelectTab(item.id)}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-bold text-start cursor-pointer transition-colors ${
-                  active ? 'bg-[#10b981]/20 text-[#34d399]' : 'text-[#cbd5e1] hover:bg-white/[0.06]'
+                className={`relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-bold text-start cursor-pointer transition-colors ${
+                  active ? 'text-[#34d399]' : 'text-[#cbd5e1] hover:bg-white/[0.06]'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </button>
+                {active && (
+                  <motion.span
+                    layoutId="admin-active-tab-pill"
+                    transition={SNAPPY_SPRING}
+                    className="absolute inset-0 rounded-xl bg-[#10b981]/20 border border-[#34d399]/25"
+                  />
+                )}
+                <Icon className="relative z-10 w-4 h-4 shrink-0" />
+                <span className="relative z-10 truncate">{item.label}</span>
+              </motion.button>
             );
           })}
         </nav>

@@ -37,4 +37,13 @@ public interface IIdentityAuthService
         string? currentPassword,
         string? newPassword,
         CancellationToken cancellationToken);
+
+    Task<ApiResponse<SendEmailVerificationResponseDto>> SendEmailVerificationAsync(
+        string? userId,
+        CancellationToken cancellationToken);
+
+    Task<ApiResponse<AuthUserProfileDto>> VerifyEmailAsync(
+        string? userId,
+        string? code,
+        CancellationToken cancellationToken);
 }

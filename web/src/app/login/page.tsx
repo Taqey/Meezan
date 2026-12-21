@@ -18,6 +18,7 @@ import {
 } from '@/components/motion/MeezanMotion';
 import { PasswordStrengthInput } from '@/components/auth/PasswordStrengthInput';
 import { OAuthButtons } from '@/components/auth/OAuthButtons';
+import { OtpCodeInput } from '@/components/auth/OtpCodeInput';
 
 export default function LoginPage() {
   const { login, completeTwoFactorLogin } = useAuth();
@@ -228,19 +229,15 @@ export default function LoginPage() {
 
               <form onSubmit={onVerify2Fa} className="flex flex-col gap-4">
                 <div>
-                  <label htmlFor="twofa-code" className="block text-[13px] font-bold mb-1.5">
+                  <span className="block text-[13px] font-bold mb-2">
                     رمز التحقق (6 أرقام)
-                  </label>
-                  <input
-                    id="twofa-code"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    required
+                  </span>
+                  <OtpCodeInput
                     value={twoFactorCode}
-                    onChange={(e) => setTwoFactorCode(e.target.value.replace(/\D/g, ''))}
-                    placeholder="000000"
-                    className="num-ltr text-center tracking-[0.4em] text-lg font-extrabold w-full px-3.5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
+                    onChange={setTwoFactorCode}
+                    error={btnState === 'error'}
+                    verified={btnState === 'success'}
+                    autoFocus
                   />
                 </div>
 

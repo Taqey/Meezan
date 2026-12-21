@@ -4,6 +4,7 @@ import { use } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { DetailPageSkeleton } from '@/components/PageSkeleton';
+import { PageTransition, ScrollReveal } from '@/components/motion/MeezanMotion';
 import { useStockDetailData } from '@/hooks/markets/useStockDetailData';
 import { StockDetailHeader } from '@/components/markets/stock-detail/StockDetailHeader';
 import { StockSupportResistanceCard } from '@/components/markets/stock-detail/StockSupportResistanceCard';
@@ -27,7 +28,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
   }
 
   return (
-    <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
+    <PageTransition className="max-w-[1040px] mx-auto px-4 sm:px-6 py-9">
       <Link href="/markets" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-muted)] no-underline mb-5 hover:text-[var(--accent)]">
         <ArrowRight className="w-4 h-4" />
         <span>العودة لبوابة الأسواق</span>
@@ -45,7 +46,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
         effectiveGrowth={s.effectiveGrowth}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <ScrollReveal className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <StockSupportResistanceCard sr={s.sr} />
         <StockPreBuyChecklist
           data={s.data}
@@ -66,7 +67,7 @@ export default function StockDetailPage({ params }: { params: Promise<{ ticker: 
           isActivityHaram={s.isActivityHaram}
           activityTypeLabel={s.activityTypeLabel}
         />
-      </div>
-    </div>
+      </ScrollReveal>
+    </PageTransition>
   );
 }

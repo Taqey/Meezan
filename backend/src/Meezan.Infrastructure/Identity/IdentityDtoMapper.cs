@@ -10,7 +10,8 @@ internal static class IdentityDtoMapper
         dto.FullName,
         dto.Roles,
         dto.TwoFactorEnabled,
-        dto.PhoneNumber);
+        dto.PhoneNumber,
+        dto.EmailConfirmed);
 
     public static AuthSessionResultDto ToSessionResultDto(AuthSessionDto dto) => new(
         dto.AccessToken,

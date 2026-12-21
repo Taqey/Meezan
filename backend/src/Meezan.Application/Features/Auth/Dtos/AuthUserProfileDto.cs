@@ -6,4 +6,5 @@ public sealed record AuthUserProfileDto(
     string FullName,
     IList<string> Roles,
     bool TwoFactorEnabled,
-    string? PhoneNumber);
+    string? PhoneNumber,
+    bool EmailConfirmed = true);

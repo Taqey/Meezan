@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
+import { PageTransition } from '@/components/motion/MeezanMotion';
 import type { ActivityLogItem } from '@/components/admin/types';
 import type { AdminTab } from '@/components/admin/admin-utils';
 import { AdminAuthGate } from '@/components/admin/AdminAuthGate';
@@ -58,7 +60,7 @@ export default function AdminPage() {
 
   return (
     <AdminAuthGate loading={loading} isAuthorized={Boolean(user && isAdmin)}>
-      <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg)] text-[var(--ink)]">
+      <PageTransition className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg)] text-[var(--ink)]">
         <AdminSidebar tab={tab} onSelectTab={setTab} onLogout={logout} />
 
         <main className="flex-1 min-w-0 p-4 sm:p-7 max-w-6xl">
@@ -90,6 +92,14 @@ export default function AdminPage() {
             </div>
           )}
 
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
           {tab === 'ops' && (
             <AdminOpsTab
               activeProvider={settingsHook.activeProvider}
@@ -171,8 +181,10 @@ export default function AdminPage() {
               learnRows={learnHook.learnRows}
             />
           )}
+          </motion.div>
+          </AnimatePresence>
         </main>
-      </div>
+      </PageTransition>
     </AdminAuthGate>
   );
 }

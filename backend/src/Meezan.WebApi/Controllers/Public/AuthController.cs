@@ -4,7 +4,9 @@ using Meezan.Application.Features.Auth.Commands.Login;
 using Meezan.Application.Features.Auth.Commands.Logout;
 using Meezan.Application.Features.Auth.Commands.RefreshToken;
 using Meezan.Application.Features.Auth.Commands.Register;
+using Meezan.Application.Features.Auth.Commands.SendEmailVerification;
 using Meezan.Application.Features.Auth.Commands.UpdateProfile;
+using Meezan.Application.Features.Auth.Commands.VerifyEmail;
 using Meezan.Application.Features.Auth.Dtos;
 using Meezan.Application.Features.Auth.Queries.GetCurrentUser;
 using Meezan.WebApi.Common;
@@ -283,5 +285,77 @@ public class AuthController : ControllerBase
         return Ok(new ApiHttpMessageResponse(
             Message: result.Message,
             TraceId: traceId));
+    }
+
+    /// <summary>
+    /// Sends a 6-digit verification OTP code to the authenticated user's email address.
+    /// </summary>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Verification email delivery status.</returns>
+    /// <response code="200">Verification code sent or email already confirmed.</response>
+    /// <response code="401">User is not authenticated.</response>
+    [Authorize]
+    [HttpPost("email/send-verification")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
+    [ProducesResponseType(typeof(ApiHttpResponse<SendEmailVerificationResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<SendEmailVerificationResponseDto>>> SendEmailVerification(
+        CancellationToken ct)
+    {
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new SendEmailVerificationCommand(), ct);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Send email verification failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                traceId);
+
+            return result.ToErrorActionResult(traceId);
+        }
+
+        return Ok(new ApiHttpResponse<SendEmailVerificationResponseDto>(
+            Message: result.Message,
+            TraceId: traceId,
+            Data: result.Data));
+    }
+
+    /// <summary>
+    /// Verifies the authenticated user's email address using a 6-digit OTP code.
+    /// </summary>
+    /// <param name="req">Verification code payload.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>Updated authenticated user profile with confirmed email flag.</returns>
+    /// <response code="200">Email verified successfully.</response>
+    /// <response code="400">Verification code is missing, invalid, or expired.</response>
+    /// <response code="401">User is not authenticated.</response>
+    [Authorize]
+    [HttpPost("email/verify")]
+    [EnableRateLimiting(WebApiPerformanceExtensions.AuthStrictRateLimitPolicy)]
+    [ProducesResponseType(typeof(ApiHttpResponse<AuthUserProfileDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<AuthUserProfileDto>>> VerifyEmail(
+        [FromBody] VerifyEmailRequest req,
+        CancellationToken ct)
+    {
+        var traceId = HttpContext?.TraceIdentifier ?? string.Empty;
+        var result = await _mediator.Send(new VerifyEmailCommand(req.Code), ct);
+
+        if (!result.IsSuccess)
+        {
+            _logger.LogWarning(
+                "Verify email failed | Reason={Reason} | TraceId={TraceId}",
+                result.Message,
+                traceId);
+
+            return result.ToErrorActionResult(traceId);
+        }
+
+        return Ok(new ApiHttpResponse<AuthUserProfileDto>(
+            Message: result.Message,
+            TraceId: traceId,
+            Data: result.Data));
     }
 }

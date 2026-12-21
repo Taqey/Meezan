@@ -26,7 +26,7 @@ namespace Meezan.Infrastructure.Tests.Auth;
 
 public class AuthFlowTests
 {
-    private static (ApplicationDbContext Db, UserManager<ApplicationUser> UserManager, RoleManager<IdentityRole> RoleManager, IJwtTokenService Jwt, IMemoryCache Cache, IAuthTokenService TokenService, IOtpService OtpService, ITwoFactorService TwoFactorService) CreateHarness()
+    private static (ApplicationDbContext Db, UserManager<ApplicationUser> UserManager, RoleManager<IdentityRole> RoleManager, IJwtTokenService Jwt, IMemoryCache Cache, IAuthTokenService TokenService, IOtpService OtpService, IOtpDeliveryService OtpDeliveryService, ITwoFactorService TwoFactorService) CreateHarness()
     {
         var opts = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase($"AuthFlowTests_{Guid.NewGuid():N}")
@@ -85,7 +85,7 @@ public class AuthFlowTests
         var delivery = new OtpDeliveryService(cfg, new TestHostEnv(), new DummyHttpClientFactory(), NullLogger<OtpDeliveryService>.Instance);
         var twoFactor = new TwoFactorService(userManager, otp, delivery);
 
-        return (db, userManager, roleManager, jwt, memCache, tokenService, otp, twoFactor);
+        return (db, userManager, roleManager, jwt, memCache, tokenService, otp, delivery, twoFactor);
     }
 
     private sealed class TestHostEnv : IHostEnvironment
@@ -104,16 +104,16 @@ public class AuthFlowTests
     [Fact]
     public async Task Register_Login_RefreshRotation_ReuseRevocation_And_Logout_WorkEndToEnd()
     {
-        var (db, um, rm, _, _, tokenService, _, twoFactor) = CreateHarness();
+        var (db, um, rm, _, _, tokenService, otp, delivery, twoFactor) = CreateHarness();
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, NullLogger<IdentityAuthService>.Instance));
+        services.AddSingleton<IIdentityAuthService>(new IdentityAuthService(um, rm, tokenService, twoFactor, otp, delivery, NullLogger<IdentityAuthService>.Instance));
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Meezan.Application.DependencyInjection).Assembly));
         using var sp = services.BuildServiceProvider();
         var ctrl = new AuthController(sp.GetRequiredService<IMediator>(), NullLogger<AuthController>.Instance);
 
         // 1. Register
-        var regRes = await ctrl.Register(new RegisterRequest("ali@meezan.eg", "Meezan123", "علي محمد"), CancellationToken.None);
+        var regRes = await ctrl.Register(new RegisterRequest("ali@example.com", "Meezan123", "علي محمد"), CancellationToken.None);
         var okReg = Assert.IsType<OkObjectResult>(regRes.Result);
         var regEnvelope = Assert.IsType<Meezan.WebApi.Contracts.Common.ApiHttpResponse<AuthSessionResultDto>>(okReg.Value);
         var refresh1 = regEnvelope.Data!.RefreshToken;
@@ -135,7 +135,7 @@ public class AuthFlowTests
         Assert.Equal(401, reuse2Obj.StatusCode);
 
         // 4. Login issues fresh token and Logout revokes it
-        var loginRes = await ctrl.Login(new LoginRequest("ali@meezan.eg", "Meezan123"), CancellationToken.None);
+        var loginRes = await ctrl.Login(new LoginRequest("ali@example.com", "Meezan123"), CancellationToken.None);
         var okLogin = Assert.IsType<OkObjectResult>(loginRes.Result);
         var loginEnvelope = Assert.IsType<Meezan.WebApi.Contracts.Common.ApiHttpResponse<LoginOutcomeDto>>(okLogin.Value);
         var refresh3 = loginEnvelope.Data!.Session!.RefreshToken;
@@ -182,7 +182,7 @@ public class AuthFlowTests
     [Fact]
     public async Task MeController_IsolatesHoldingsPerUser_PreventingIDOR()
     {
-        var (db, _, _, _, _, _, _, _) = CreateHarness();
+        var (db, _, _, _, _, _, _, _, _) = CreateHarness();
         var readQuery = new StubUserProfileReadQuery(db);
         var repo = new Meezan.Infrastructure.Persistence.Repositories.Profile.UserProfileRepository(db);
         var uow = new Meezan.Infrastructure.Persistence.Repositories.Common.UnitOfWork(db);
