@@ -14,7 +14,7 @@ namespace Meezan.Infrastructure.Caching;
 /// </summary>
 public sealed class IndexStaticCache : IIndexStaticCache
 {
-    private const string SchemaVersion = "v1";
+    private const string SchemaVersion = "v2";
     private static readonly TimeSpan L1Ttl = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan L2Ttl = TimeSpan.FromDays(7);
     private static readonly TimeSpan FailureCooldown = TimeSpan.FromSeconds(30);
@@ -121,7 +121,7 @@ public sealed class IndexStaticCache : IIndexStaticCache
                 })
                 .ToListAsync(ct)
             : await db.IndexConstituents.AsNoTracking()
-                .Where(ic => ic.IndexId == idx.Id && ic.Stock != null && ic.Stock.DataStatus == StockDataStatus.Active)
+                .Where(ic => ic.IndexId == idx.Id && ic.Stock != null && ic.Stock.DataStatus == StockDataStatus.Active && ic.Stock.IsActive)
                 .Select(ic => new IndexStaticRow
                 {
                     StockId = ic.StockId,
