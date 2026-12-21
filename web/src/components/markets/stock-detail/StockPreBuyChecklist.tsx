@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, ChevronDown, XCircle } from 'lucide-react';
 import type { StockMarketData, SupportResistance, SwsGrowthEntry } from '@/lib/stock-pivot';
 import { StockFairValuePanel } from './StockFairValuePanel';
+import { StockMultiplesPanel } from './StockMultiplesPanel';
 import { StockShariahPanel } from './StockShariahPanel';
 
 interface StockPreBuyChecklistProps {
@@ -45,7 +47,19 @@ export function StockPreBuyChecklist({
   isActivityHaram,
   activityTypeLabel,
 }: StockPreBuyChecklistProps) {
-  const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | null>(null);
+  const [expandedPanel, setExpandedPanel] = useState<'shariah' | 'fairValue' | 'multiples' | null>(null);
+
+  const hasPe = effectivePe != null;
+  const hasPb = data.pbRatio != null;
+  const hasAnyMultiple = hasPe || hasPb;
+  const multiplesDetail =
+    hasPe && hasPb
+      ? 'P/E و P/B متاحان (اضغط للعرض)'
+      : hasPe
+      ? 'P/E متاح فقط (اضغط للعرض)'
+      : hasPb
+      ? 'P/B متاح فقط (اضغط للعرض)'
+      : 'غير متاح';
 
   const undervalued =
     effectiveFairValue != null && effectiveClosingPrice != null && effectiveFairValue > effectiveClosingPrice;
@@ -97,11 +111,11 @@ export function StockPreBuyChecklist({
     },
     {
       key: 'multiples' as const,
-      expandable: false,
+      expandable: hasAnyMultiple,
       label: 'اكتمال مضاعفات التقييم',
-      ok: effectivePe != null && data.pbRatio != null,
+      ok: hasPe && hasPb,
       isBad: false,
-      detail: effectivePe != null && data.pbRatio != null ? 'P/E و P/B متاحان' : 'أحد المضاعفات غير متاح',
+      detail: multiplesDetail,
     },
   ];
 
@@ -117,14 +131,19 @@ export function StockPreBuyChecklist({
         {checklist.map((item) => {
           const isOpen =
             (item.key === 'shariah' && expandedPanel === 'shariah') ||
-            (item.key === 'fairValue' && expandedPanel === 'fairValue');
+            (item.key === 'fairValue' && expandedPanel === 'fairValue') ||
+            (item.key === 'multiples' && expandedPanel === 'multiples');
 
           return (
             <div key={item.key} className="rounded-xl bg-[var(--bg)] border border-[var(--border)] overflow-hidden">
               {item.expandable ? (
                 <button
                   type="button"
-                  onClick={() => setExpandedPanel((prev) => (prev === item.key ? null : (item.key as 'shariah' | 'fairValue')))}
+                  onClick={() =>
+                    setExpandedPanel((prev) =>
+                      prev === item.key ? null : (item.key as 'shariah' | 'fairValue' | 'multiples')
+                    )
+                  }
                   className="w-full flex items-center justify-between gap-3 p-3 text-start cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors"
                 >
                   <div className="flex items-center gap-2 min-w-0">
@@ -160,30 +179,53 @@ export function StockPreBuyChecklist({
                 </div>
               )}
 
-              {item.key === 'fairValue' && isOpen && (
-                <StockFairValuePanel
-                  data={data}
-                  grahamNumber={grahamNumber}
-                  pegFairValue={pegFairValue}
-                  effectiveEps={effectiveEps}
-                  effectiveBvps={effectiveBvps}
-                  sws={sws}
-                  metrics={metrics}
-                />
-              )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.22 }}
+                    className="overflow-hidden"
+                  >
+                    {item.key === 'fairValue' && (
+                      <StockFairValuePanel
+                        data={data}
+                        grahamNumber={grahamNumber}
+                        pegFairValue={pegFairValue}
+                        effectiveEps={effectiveEps}
+                        effectiveBvps={effectiveBvps}
+                        sws={sws}
+                        metrics={metrics}
+                      />
+                    )}
 
-              {item.key === 'shariah' && isOpen && (
-                <StockShariahPanel
-                  isShariahBoardFrozen={isShariahBoardFrozen}
-                  isActivityHaram={isActivityHaram}
-                  activityTypeLabel={activityTypeLabel}
-                  isExplicitNonCompliant={isExplicitNonCompliant}
-                  opinions={opinions}
-                  metrics={metrics}
-                  haramRevenuePct={haramRevenuePct}
-                  debtRatioPct={debtRatioPct}
-                />
-              )}
+                    {item.key === 'shariah' && (
+                      <StockShariahPanel
+                        isShariahBoardFrozen={isShariahBoardFrozen}
+                        isActivityHaram={isActivityHaram}
+                        activityTypeLabel={activityTypeLabel}
+                        isExplicitNonCompliant={isExplicitNonCompliant}
+                        opinions={opinions}
+                        metrics={metrics}
+                        haramRevenuePct={haramRevenuePct}
+                        debtRatioPct={debtRatioPct}
+                      />
+                    )}
+
+                    {item.key === 'multiples' && (
+                      <StockMultiplesPanel
+                        effectivePe={effectivePe}
+                        pbRatio={data.pbRatio}
+                        effectivePeg={effectivePeg}
+                        effectiveEps={effectiveEps}
+                        effectiveBvps={effectiveBvps}
+                        effectiveClosingPrice={effectiveClosingPrice}
+                      />
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}
