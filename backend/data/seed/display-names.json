@@ -1,0 +1,2168 @@
+{
+ "approvedBy": "owner",
+ "approvedOn": "2026-12-23",
+ "stocks": [
+  {
+   "ticker": "AALR",
+   "displayName": "العامة لاستصلاح الأراضي",
+   "displayNameEn": "General Company For Land Reclamation, Development & Reconstru"
+  },
+  {
+   "ticker": "ABUK",
+   "displayName": "أبو قير للأسمدة",
+   "displayNameEn": "Abou Kir Fertilizers"
+  },
+  {
+   "ticker": "ACAMD",
+   "displayName": "العربية لإدارة الأصول",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ACAP",
+   "displayName": "اية كابيتال القابضة",
+   "displayNameEn": "A Capital Holding"
+  },
+  {
+   "ticker": "ACFR",
+   "displayName": "ACFR",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ACGC",
+   "displayName": "العربية لحليج الأقطان",
+   "displayNameEn": "Arab Cotton Ginning"
+  },
+  {
+   "ticker": "ACRO",
+   "displayName": "اكرو مصر",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ACTF",
+   "displayName": "اكت فاينانشال للاستشارات",
+   "displayNameEn": "Act Financial"
+  },
+  {
+   "ticker": "ADCI",
+   "displayName": "العربية للأدوية",
+   "displayNameEn": "Arab Pharmaceuticals"
+  },
+  {
+   "ticker": "ADIB",
+   "displayName": "مصرف أبو ظبي الإسلامي",
+   "displayNameEn": "Abu Dhabi Islamic Bank"
+  },
+  {
+   "ticker": "ADPC",
+   "displayName": "آراب ديرى",
+   "displayNameEn": "The Arab Dairy Products Co. Arab Dairy"
+  },
+  {
+   "ticker": "ADRI",
+   "displayName": "اراب للتنمية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "AFDI",
+   "displayName": "الأهلي للتنمية والاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "AFMC",
+   "displayName": "مطاحن الإسكندرية",
+   "displayNameEn": "Alexandria Flour Mills"
+  },
+  {
+   "ticker": "AIDC",
+   "displayName": "ارابيا للاستثمار",
+   "displayNameEn": "Arabia for Investment and Development"
+  },
+  {
+   "ticker": "AIFI",
+   "displayName": "اطلس للاستثمار",
+   "displayNameEn": "Atlas For Investment and Food Industries"
+  },
+  {
+   "ticker": "AIHC",
+   "displayName": "ارابيا انفستمنتس",
+   "displayNameEn": "Arabia Investments Holding"
+  },
+  {
+   "ticker": "AJWA",
+   "displayName": "اجواء للصناعات الغذائية",
+   "displayNameEn": "AJWA for Food Industries company Egypt"
+  },
+  {
+   "ticker": "ALCN",
+   "displayName": "الإسكندرية للحاويات والبضائع",
+   "displayNameEn": "Alexandria Containers and goods"
+  },
+  {
+   "ticker": "ALUM",
+   "displayName": "الألومنيوم العربية",
+   "displayNameEn": "Arab Aluminum"
+  },
+  {
+   "ticker": "AMER",
+   "displayName": "عامر جروب",
+   "displayNameEn": "Amer Group Holding"
+  },
+  {
+   "ticker": "AMES",
+   "displayName": "المركز الطبي الجديد",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "AMIA",
+   "displayName": "الملتقى العربي للاستثمارات",
+   "displayNameEn": "Arab Moltaka Investments"
+  },
+  {
+   "ticker": "AMII",
+   "displayName": "العربية للصناعات المعدنية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "AMOC",
+   "displayName": "أموك",
+   "displayNameEn": "Alexandria Mineral Oils"
+  },
+  {
+   "ticker": "AMPI",
+   "displayName": "نوفيدا للاستثمار والتكنولوجيا",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "APPC",
+   "displayName": "العبوات الدوائية المتطورة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "APSW",
+   "displayName": "العربية وبولفارا للغزل والنسيج",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ARAB",
+   "displayName": "المطورون العرب القابضة",
+   "displayNameEn": "Arab Developers Holding"
+  },
+  {
+   "ticker": "ARCC",
+   "displayName": "العربية للأسمنت",
+   "displayNameEn": "Arabian Cement"
+  },
+  {
+   "ticker": "AREH",
+   "displayName": "المجموعة المصرية العقارية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ASCM",
+   "displayName": "اسيك للتعدين",
+   "displayNameEn": "ASEC Company For Mining"
+  },
+  {
+   "ticker": "ASPI",
+   "displayName": "اسباير كابيتال القابضة",
+   "displayNameEn": "Aspire Capital Holding For Financial Investments"
+  },
+  {
+   "ticker": "ATLC",
+   "displayName": "التوفيق للتأجير التمويلي",
+   "displayNameEn": "Al Tawfeek Leasing"
+  },
+  {
+   "ticker": "ATQA",
+   "displayName": "عتاقة",
+   "displayNameEn": "Misr National Steel"
+  },
+  {
+   "ticker": "AXPH",
+   "displayName": "الإسكندرية للأدوية",
+   "displayNameEn": "Alexandria Pharmaceuticals"
+  },
+  {
+   "ticker": "BIDI",
+   "displayName": "البدر للاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "BIGP",
+   "displayName": "بى اى جى للتجارة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "BINV",
+   "displayName": "بى انفستمنتس القابضة",
+   "displayNameEn": "B Investments Holding"
+  },
+  {
+   "ticker": "BIOC",
+   "displayName": "جلاكسو سميثكلاين",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "BONY",
+   "displayName": "بنيان للتنمية والتجارة",
+   "displayNameEn": "Bonyan for Development and Trade"
+  },
+  {
+   "ticker": "BQDC",
+   "displayName": "بنك القاهرة",
+   "displayNameEn": "Banque du Caire"
+  },
+  {
+   "ticker": "BTFH",
+   "displayName": "بلتون القابضة",
+   "displayNameEn": "Beltone Holding"
+  },
+  {
+   "ticker": "CAED",
+   "displayName": "القاهرة للخدمات التعليمية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "CANA",
+   "displayName": "بنك قناة السويس",
+   "displayNameEn": "Suez Canal Bank"
+  },
+  {
+   "ticker": "CCAP",
+   "displayName": "القلعة للاستثمارات المالية",
+   "displayNameEn": "QALAA For Financial Investments"
+  },
+  {
+   "ticker": "CCRS",
+   "displayName": "الخليجية الكندية للاستثمار العقاري",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "CEFM",
+   "displayName": "مطاحن مصر الوسطى",
+   "displayNameEn": "Middle Egypt Flour Mills"
+  },
+  {
+   "ticker": "CERA",
+   "displayName": "العربية للخزف",
+   "displayNameEn": "The Arab Ceramic"
+  },
+  {
+   "ticker": "CFGH",
+   "displayName": "كونكريت فاشون جروب",
+   "displayNameEn": "Concrete Fashion Group For Commercial & Industrial Investment"
+  },
+  {
+   "ticker": "CICH",
+   "displayName": "سى اى كابيتال",
+   "displayNameEn": "CI Capital Holding For Financial Investments"
+  },
+  {
+   "ticker": "CIEB",
+   "displayName": "بنك كريدي اجريكول",
+   "displayNameEn": "Credit Agricole Egypt"
+  },
+  {
+   "ticker": "CIRA",
+   "displayName": "سيرا للتعليم",
+   "displayNameEn": "CIRA Education"
+  },
+  {
+   "ticker": "CLHO",
+   "displayName": "مستشفى كليوباترا",
+   "displayNameEn": "Cleopatra Hospital"
+  },
+  {
+   "ticker": "CNFN",
+   "displayName": "كونتكت المالية القابضة",
+   "displayNameEn": "Contact Financial Holding"
+  },
+  {
+   "ticker": "COMI",
+   "displayName": "البنك التجاري الدولي",
+   "displayNameEn": "Commercial International Bank"
+  },
+  {
+   "ticker": "COPR",
+   "displayName": "كوبر للاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "COSG",
+   "displayName": "القاهرة للزيوت والصابون",
+   "displayNameEn": "Cairo Oils & Soap"
+  },
+  {
+   "ticker": "CPCI",
+   "displayName": "القاهرة للأدوية",
+   "displayNameEn": "Cairo Pharmaceuticals"
+  },
+  {
+   "ticker": "CPME",
+   "displayName": "كاتليست بارتنرز",
+   "displayNameEn": "Catalyst Partners Middle East"
+  },
+  {
+   "ticker": "CRST",
+   "displayName": "كريستمارك للمقاولات",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "CSAG",
+   "displayName": "القناة للتوكيلات الملاحية",
+   "displayNameEn": "Canal Shipping Agencies"
+  },
+  {
+   "ticker": "DAPH",
+   "displayName": "التعمير والاستشارات الهندسية",
+   "displayNameEn": "Development & Engineering Consultants"
+  },
+  {
+   "ticker": "DCCC",
+   "displayName": "DCCC",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "DCRC",
+   "displayName": "دلتا للإنشاء والتعمير",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "DEIN",
+   "displayName": "الدلتا للتأمين",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "DGTZ",
+   "displayName": "ديجيتايز للاستثمار والتقنية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "DOMT",
+   "displayName": "دومتي",
+   "displayNameEn": "Arabian Food Industries DOMTY"
+  },
+  {
+   "ticker": "DSCW",
+   "displayName": "دايس",
+   "displayNameEn": "Dice Sport & Casual Wear"
+  },
+  {
+   "ticker": "DTPP",
+   "displayName": "دلتا للطباعة والتغليف",
+   "displayNameEn": "Delta For Printing & Packaging"
+  },
+  {
+   "ticker": "EALR",
+   "displayName": "العربية لاستصلاح الأراضي",
+   "displayNameEn": "El Arabia for Land Reclamation"
+  },
+  {
+   "ticker": "EASB",
+   "displayName": "ثمار لتداول الأوراق المالية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EAST",
+   "displayName": "الشرقية للدخان",
+   "displayNameEn": "Eastern"
+  },
+  {
+   "ticker": "EBSC",
+   "displayName": "أصول للوساطة",
+   "displayNameEn": "Osool ESB Securities Brokerage"
+  },
+  {
+   "ticker": "ECAP",
+   "displayName": "العز للسيراميك",
+   "displayNameEn": "El Ezz Porcelain"
+  },
+  {
+   "ticker": "EDFM",
+   "displayName": "مطاحن شرق الدلتا",
+   "displayNameEn": "East Delta Flour Mills"
+  },
+  {
+   "ticker": "EEII",
+   "displayName": "العربية للصناعات الهندسية",
+   "displayNameEn": "El Arabia Engineering Industries"
+  },
+  {
+   "ticker": "EFAC",
+   "displayName": "EFAC",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EFIC",
+   "displayName": "المالية والصناعية المصرية",
+   "displayNameEn": "Egyptian Financial & Industrial"
+  },
+  {
+   "ticker": "EFID",
+   "displayName": "إيديتا",
+   "displayNameEn": "Edita Food Industries"
+  },
+  {
+   "ticker": "EFIH",
+   "displayName": "إي فاينانس",
+   "displayNameEn": "E-finance For Digital and Financial Investments"
+  },
+  {
+   "ticker": "EGAL",
+   "displayName": "مصر للألومنيوم",
+   "displayNameEn": "Egypt Aluminum"
+  },
+  {
+   "ticker": "EGAS",
+   "displayName": "غاز مصر",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EGBE",
+   "displayName": "البنك المصري الخليجي",
+   "displayNameEn": "Egyptian Gulf Bank"
+  },
+  {
+   "ticker": "EGCH",
+   "displayName": "كيما",
+   "displayNameEn": "Egyptian Chemical Industries"
+  },
+  {
+   "ticker": "EGSA",
+   "displayName": "نايل سات",
+   "displayNameEn": "Egyptian Satellites"
+  },
+  {
+   "ticker": "EGTS",
+   "displayName": "المصرية للمنتجعات",
+   "displayNameEn": "Egyptian for Tourism Resorts"
+  },
+  {
+   "ticker": "EHDR",
+   "displayName": "المصريين للإسكان",
+   "displayNameEn": "Egyptians Housing Development & Reconstruction"
+  },
+  {
+   "ticker": "EITP",
+   "displayName": "المصرية للمشروعات السياحية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EKHO",
+   "displayName": "القابضة الكويتية المصرية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ELEC",
+   "displayName": "الكابلات الكهربائية",
+   "displayNameEn": "Electro Cable Egypt"
+  },
+  {
+   "ticker": "ELKA",
+   "displayName": "القاهرة للإسكان",
+   "displayNameEn": "El Kahera Housing"
+  },
+  {
+   "ticker": "ELNA",
+   "displayName": "النصر للحاصلات الزراعية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ELSH",
+   "displayName": "الشمس للإسكان",
+   "displayNameEn": "El Shams Housing & Urbanization"
+  },
+  {
+   "ticker": "ELWA",
+   "displayName": "الوادي للاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EMFD",
+   "displayName": "إعمار مصر",
+   "displayNameEn": "Emaar Misr for Development"
+  },
+  {
+   "ticker": "ENGC",
+   "displayName": "ايكون",
+   "displayNameEn": "Engineering Industries"
+  },
+  {
+   "ticker": "EOSB",
+   "displayName": "العروبة للسمسرة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "EPCO",
+   "displayName": "المصرية للدواجن",
+   "displayNameEn": "Egypt for Poultry"
+  },
+  {
+   "ticker": "EPPK",
+   "displayName": "الأهرام للطباعة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ETEL",
+   "displayName": "المصرية للاتصالات",
+   "displayNameEn": "Telecom Egypt"
+  },
+  {
+   "ticker": "ETRS",
+   "displayName": "المصرية لخدمات النقل",
+   "displayNameEn": "Egyptian Transport & Commercial Services"
+  },
+  {
+   "ticker": "EXPA",
+   "displayName": "بنك تنمية الصادرات",
+   "displayNameEn": "Export Development Bank of Egypt"
+  },
+  {
+   "ticker": "FAIT",
+   "displayName": "بنك فيصل (جنيه)",
+   "displayNameEn": "Faisal Islamic Bank (EGP)"
+  },
+  {
+   "ticker": "FAITA",
+   "displayName": "بنك فيصل (دولار)",
+   "displayNameEn": "Faisal Islamic Bank (USD)"
+  },
+  {
+   "ticker": "FCMD",
+   "displayName": "فيوتشر كير للصناعات الطبية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "FERC",
+   "displayName": "فيركيم مصر للأسمدة",
+   "displayNameEn": "FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS"
+  },
+  {
+   "ticker": "FIRE",
+   "displayName": "الأولى للاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "FNAR",
+   "displayName": "الفنار للمقاولات",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "FTNS",
+   "displayName": "فتنس برايم للأندية الصحية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "FWRY",
+   "displayName": "فوري",
+   "displayNameEn": "Fawry For Banking Technology And Electronic Payment"
+  },
+  {
+   "ticker": "GBCO",
+   "displayName": "جى بى كوربوريشن",
+   "displayNameEn": "GB Corp"
+  },
+  {
+   "ticker": "GDWA",
+   "displayName": "جدوى للتنمية الصناعية",
+   "displayNameEn": "Gadwa For Industrial Development"
+  },
+  {
+   "ticker": "GEOS",
+   "displayName": "GEOS",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "GGCC",
+   "displayName": "الجيزة للمقاولات",
+   "displayNameEn": "Giza General Contracting"
+  },
+  {
+   "ticker": "GGRN",
+   "displayName": "جو جرين للاستثمار الزراعي",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "GIHD",
+   "displayName": "الغربية الإسلامية للتنمية العمرانية",
+   "displayNameEn": "Gharbia Islamic Housing Development"
+  },
+  {
+   "ticker": "GMCI",
+   "displayName": "جى إم سى للاستثمارات الصناعية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "GOUR",
+   "displayName": "جورميه",
+   "displayNameEn": "Gourmet Egypt.Com Foods"
+  },
+  {
+   "ticker": "GPIM",
+   "displayName": "جى بى اى للنمو العمراني",
+   "displayNameEn": "GPI For Urban Growth"
+  },
+  {
+   "ticker": "GPPL",
+   "displayName": "جولدن بيراميدز بلازا",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "GRCA",
+   "displayName": "جراند انفستمنت",
+   "displayNameEn": "Grand Investment Capital"
+  },
+  {
+   "ticker": "GSSC",
+   "displayName": "العامة للصوامع",
+   "displayNameEn": "General Silos & Storage"
+  },
+  {
+   "ticker": "GTEX",
+   "displayName": "جيتكس",
+   "displayNameEn": "GTEX For Commercial And Industrial"
+  },
+  {
+   "ticker": "GTHE",
+   "displayName": "جلوبال تيليكوم",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "GTWL",
+   "displayName": "جولدن تكس للأصواف",
+   "displayNameEn": "Golden Textiles & Clothes Wool"
+  },
+  {
+   "ticker": "HBCO",
+   "displayName": "هيبكو",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "HDBK",
+   "displayName": "بنك التعمير والإسكان",
+   "displayNameEn": "Housing & Development Bank"
+  },
+  {
+   "ticker": "HELI",
+   "displayName": "مصر الجديدة للإسكان",
+   "displayNameEn": "Heliopolis Housing"
+  },
+  {
+   "ticker": "HRHO",
+   "displayName": "إي إف جي القابضة",
+   "displayNameEn": "EFG Holding"
+  },
+  {
+   "ticker": "IBCT",
+   "displayName": "انترناشيونال بزنيس",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "ICFC",
+   "displayName": "الدولية للأسمدة",
+   "displayNameEn": "International Company For Fertilizers & Chemicals"
+  },
+  {
+   "ticker": "ICID",
+   "displayName": "العالمية للاستثمار",
+   "displayNameEn": "International Co For Investment & Development"
+  },
+  {
+   "ticker": "ICLE",
+   "displayName": "الدولية للتأجير التمويلي",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "IDRE",
+   "displayName": "الإسماعيلية الجديدة للتطوير والتنمية العمرانية",
+   "displayNameEn": "Ismailia Development and Real Estate"
+  },
+  {
+   "ticker": "IEEC",
+   "displayName": "المشروعات الصناعية والهندسية",
+   "displayNameEn": "Industrial & Engineering Projects"
+  },
+  {
+   "ticker": "IFAP",
+   "displayName": "الدولية للمحاصيل",
+   "displayNameEn": "International Agricultural Products"
+  },
+  {
+   "ticker": "INEG",
+   "displayName": "المجموعة المتكاملة للأعمال الهندسية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "INFI",
+   "displayName": "فوديكو",
+   "displayNameEn": "Ismailia National Food Industries"
+  },
+  {
+   "ticker": "IRON",
+   "displayName": "المصرية للحديد والصلب",
+   "displayNameEn": "Egyptian Iron & Steel"
+  },
+  {
+   "ticker": "ISMA",
+   "displayName": "الإسماعيلية مصر للدواجن",
+   "displayNameEn": "Ismailia Misr Poultry"
+  },
+  {
+   "ticker": "ISMQ",
+   "displayName": "الحديد والصلب للمناجم والمحاجر",
+   "displayNameEn": "Iron And Steel for Mines and Quarries"
+  },
+  {
+   "ticker": "ISPH",
+   "displayName": "ابن سينا فارما",
+   "displayNameEn": "Ibnsina Pharma"
+  },
+  {
+   "ticker": "JUFO",
+   "displayName": "جهينة",
+   "displayNameEn": "Juhayna Food Industries"
+  },
+  {
+   "ticker": "KABO",
+   "displayName": "كابو",
+   "displayNameEn": "El Nasr Clothes & Textiles"
+  },
+  {
+   "ticker": "KORA",
+   "displayName": "قرة للطاقة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "KRDI",
+   "displayName": "نهر الخير للتنمية والاستثمار الزراعي",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "KWIN",
+   "displayName": "القاهرة الوطنية للاستثمار",
+   "displayNameEn": "El Kahera El Watania Investment"
+  },
+  {
+   "ticker": "KZPC",
+   "displayName": "كفر الزيات للمبيدات",
+   "displayNameEn": "Kafr El Zayat Pesticides"
+  },
+  {
+   "ticker": "LCSW",
+   "displayName": "ليسيكو مصر",
+   "displayNameEn": "Lecico Egypt"
+  },
+  {
+   "ticker": "LUTS",
+   "displayName": "لوتس",
+   "displayNameEn": "Lotus For Agricultural Investments And Development"
+  },
+  {
+   "ticker": "MAAL",
+   "displayName": "المصرية الخليجية للاستثمار العقاري",
+   "displayNameEn": "Egyptian Gulf Marseilia For Real Estate Investment"
+  },
+  {
+   "ticker": "MASR",
+   "displayName": "مدينة مصر",
+   "displayNameEn": "Madinet Masr For Housing and Development"
+  },
+  {
+   "ticker": "MBEG",
+   "displayName": "إم بي للهندسة",
+   "displayNameEn": "M.B Engineering"
+  },
+  {
+   "ticker": "MBSC",
+   "displayName": "أسمنت بني سويف",
+   "displayNameEn": "Misr Beni Suef Cement"
+  },
+  {
+   "ticker": "MCQE",
+   "displayName": "أسمنت قنا",
+   "displayNameEn": "Misr Cement"
+  },
+  {
+   "ticker": "MCRO",
+   "displayName": "ماكرو جروب",
+   "displayNameEn": "Macro Group Pharmaceuticals"
+  },
+  {
+   "ticker": "MEGM",
+   "displayName": "الشرق الأوسط للزجاج",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "MENA",
+   "displayName": "مينا للاستثمار السياحي",
+   "displayNameEn": "Mena Touristic & Real Estate Investment"
+  },
+  {
+   "ticker": "MEPA",
+   "displayName": "العبوات الطبية",
+   "displayNameEn": "Medical Packaging"
+  },
+  {
+   "ticker": "MFPC",
+   "displayName": "موبكو",
+   "displayNameEn": "Misr Fertilizers Production"
+  },
+  {
+   "ticker": "MFSC",
+   "displayName": "مصر للأسواق الحرة",
+   "displayNameEn": "Misr Duty Free Shops"
+  },
+  {
+   "ticker": "MHOT",
+   "displayName": "مصر للفنادق",
+   "displayNameEn": "Misr Hotels"
+  },
+  {
+   "ticker": "MICH",
+   "displayName": "مصر لصناعة الكيماويات",
+   "displayNameEn": "Misr Chemical Industries"
+  },
+  {
+   "ticker": "MILS",
+   "displayName": "مطاحن شمال القاهرة",
+   "displayNameEn": "North Cairo Mills"
+  },
+  {
+   "ticker": "MIPH",
+   "displayName": "مينا فارم للأدوية",
+   "displayNameEn": "Minapharm Pharmaceuticals"
+  },
+  {
+   "ticker": "MISR",
+   "displayName": "مصر انتركونتننتال",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "MKIT",
+   "displayName": "المصرية الكويتية للاستثمار",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "MLIC",
+   "displayName": "مصر لتأمينات الحياة",
+   "displayNameEn": "Misr Life Insurance"
+  },
+  {
+   "ticker": "MMAT",
+   "displayName": "مرسى علم",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "MOED",
+   "displayName": "المصرية للتعليم الحديث",
+   "displayNameEn": "The Egyptian Modern Education Systems"
+  },
+  {
+   "ticker": "MOIL",
+   "displayName": "ماريديف",
+   "displayNameEn": "Maridive & oil services"
+  },
+  {
+   "ticker": "MOIN",
+   "displayName": "المهندس للتأمين",
+   "displayNameEn": "Mohandes Insurance"
+  },
+  {
+   "ticker": "MOSC",
+   "displayName": "مصر للزيوت والصابون",
+   "displayNameEn": "Misr Oils & Soap"
+  },
+  {
+   "ticker": "MPCI",
+   "displayName": "ممفيس للأدوية",
+   "displayNameEn": "Memphis Pharmaceuticals"
+  },
+  {
+   "ticker": "MPCO",
+   "displayName": "المنصورة للدواجن",
+   "displayNameEn": "Mansourah Poultry"
+  },
+  {
+   "ticker": "MPRC",
+   "displayName": "مدينة الإنتاج الإعلامي",
+   "displayNameEn": "Egyptian Media Production City"
+  },
+  {
+   "ticker": "MTIE",
+   "displayName": "إم إم جروب",
+   "displayNameEn": "MM Group For Industry And International Trade"
+  },
+  {
+   "ticker": "NAHO",
+   "displayName": "النعيم القابضة",
+   "displayNameEn": "Naeem Holding"
+  },
+  {
+   "ticker": "NAPR",
+   "displayName": "الوطنية للطباعة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "NARE",
+   "displayName": "النعيم العقارية",
+   "displayNameEn": "Naeem Real Estate Holding Group"
+  },
+  {
+   "ticker": "NCCW",
+   "displayName": "النصر للأعمال المدنية",
+   "displayNameEn": "Nasr Company for Civil Works"
+  },
+  {
+   "ticker": "NCGC",
+   "displayName": "النيل لحليج الأقطان",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "NDRL",
+   "displayName": "الحفر الوطنية",
+   "displayNameEn": "National Drilling"
+  },
+  {
+   "ticker": "NEDA",
+   "displayName": "شمال الصعيد للتنمية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "NHPS",
+   "displayName": "إسكان النقابات المهنية",
+   "displayNameEn": "National Housing for Professional Syndicates"
+  },
+  {
+   "ticker": "NINH",
+   "displayName": "مستشفى النزهة",
+   "displayNameEn": "Nozha International Hospital"
+  },
+  {
+   "ticker": "NIPH",
+   "displayName": "النيل للأدوية",
+   "displayNameEn": "El-Nile Co. For Pharmaceuticals And Chemical Industries"
+  },
+  {
+   "ticker": "OBRI",
+   "displayName": "العبور للاستثمار العقاري",
+   "displayNameEn": "El Obour Real Estate Investment"
+  },
+  {
+   "ticker": "OCDI",
+   "displayName": "سوديك",
+   "displayNameEn": "Six of October Development & Investment"
+  },
+  {
+   "ticker": "OCPH",
+   "displayName": "أكتوبر فارما",
+   "displayNameEn": "October Pharma"
+  },
+  {
+   "ticker": "ODIN",
+   "displayName": "اودن للاستثمارات المالية",
+   "displayNameEn": "ODIN Investments"
+  },
+  {
+   "ticker": "OFH",
+   "displayName": "او بي المالية القابضة",
+   "displayNameEn": "O B Financial Holding"
+  },
+  {
+   "ticker": "OIH",
+   "displayName": "اوراسكوم للاستثمار القابضة",
+   "displayNameEn": "Orascom Investment Holding"
+  },
+  {
+   "ticker": "OLFI",
+   "displayName": "عبور لاند",
+   "displayNameEn": "Obour Land For Food Industries"
+  },
+  {
+   "ticker": "ORAS",
+   "displayName": "اوراسكوم للإنشاء",
+   "displayNameEn": "Orascom Construction PLC"
+  },
+  {
+   "ticker": "ORHD",
+   "displayName": "اوراسكوم للتنمية مصر",
+   "displayNameEn": "Orascom Development Egypt"
+  },
+  {
+   "ticker": "ORWE",
+   "displayName": "النساجون الشرقيون",
+   "displayNameEn": "Oriental Weavers"
+  },
+  {
+   "ticker": "PACH",
+   "displayName": "باكين",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "PHAR",
+   "displayName": "ايبيكو",
+   "displayNameEn": "Egyptian International Pharmaceuticals"
+  },
+  {
+   "ticker": "PHDC",
+   "displayName": "بالم هيلز",
+   "displayNameEn": "Palm Hills Development"
+  },
+  {
+   "ticker": "PHGC",
+   "displayName": "بريميم هيلثكير",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "PHTV",
+   "displayName": "بيراميزا للفنادق والقرى السياحية",
+   "displayNameEn": "Pyramisa Hotels"
+  },
+  {
+   "ticker": "POCO",
+   "displayName": "POCO",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "POUL",
+   "displayName": "القاهرة للدواجن",
+   "displayNameEn": "Cairo Poultry"
+  },
+  {
+   "ticker": "PRCL",
+   "displayName": "العامة للخزف والصيني",
+   "displayNameEn": "Ceramic & Porcelain"
+  },
+  {
+   "ticker": "PRDC",
+   "displayName": "بايونيرز بروبرتيز",
+   "displayNameEn": "Pioneers Properties For Urban Development"
+  },
+  {
+   "ticker": "PRMH",
+   "displayName": "برايم القابضة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "QNBE",
+   "displayName": "بنك قطر الوطني",
+   "displayNameEn": "Qatar National Bank"
+  },
+  {
+   "ticker": "RACC",
+   "displayName": "راية لمراكز الاتصالات",
+   "displayNameEn": "Raya Customer Experience"
+  },
+  {
+   "ticker": "RAKT",
+   "displayName": "العامة لصناعة الورق",
+   "displayNameEn": "General Co. for Paper Industry"
+  },
+  {
+   "ticker": "RAYA",
+   "displayName": "راية القابضة",
+   "displayNameEn": "Raya Holding For Financial Investments"
+  },
+  {
+   "ticker": "RKAZ",
+   "displayName": "ركاز القابضة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "RMDA",
+   "displayName": "العاشر من رمضان للصناعات الدوائية",
+   "displayNameEn": "Tenth of Ramadan Pharmaceuticals"
+  },
+  {
+   "ticker": "ROTO",
+   "displayName": "رواد السياحة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "RREI",
+   "displayName": "الاستثمار العقاري العربي",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "RTVC",
+   "displayName": "رمكو لإنشاء القرى السياحية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "RUBX",
+   "displayName": "روبكس",
+   "displayNameEn": "Rubex International for Plastic and Acrylic Manufacturing"
+  },
+  {
+   "ticker": "SAIB",
+   "displayName": "بنك SAIB",
+   "displayNameEn": "Societe Arabe Internationale de Banque"
+  },
+  {
+   "ticker": "SAUD",
+   "displayName": "بنك البركة مصر",
+   "displayNameEn": "Al Baraka Bank Egypt"
+  },
+  {
+   "ticker": "SCEM",
+   "displayName": "أسمنت سيناء",
+   "displayNameEn": "Sinai Cement"
+  },
+  {
+   "ticker": "SCFM",
+   "displayName": "مطاحن جنوب القاهرة",
+   "displayNameEn": "South Cairo & Giza Mills & Bakeries"
+  },
+  {
+   "ticker": "SCTS",
+   "displayName": "قناة السويس للتكنولوجيا",
+   "displayNameEn": "Sues Canal Company For Technology Settling"
+  },
+  {
+   "ticker": "SDTI",
+   "displayName": "شارم دريمز للاستثمار السياحي",
+   "displayNameEn": "Sharm Dreams Co. for Tourism Investment"
+  },
+  {
+   "ticker": "SEIG",
+   "displayName": "السعودية المصرية (جنيه)",
+   "displayNameEn": "Saudi Egyptian Investment & Finance"
+  },
+  {
+   "ticker": "SEIGA",
+   "displayName": "السعودية المصرية (دولار)",
+   "displayNameEn": "Saudi Egyptian Investment & Finance $"
+  },
+  {
+   "ticker": "SIEG",
+   "displayName": "SIEG",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "SIPC",
+   "displayName": "سبأ للأدوية",
+   "displayNameEn": "Sabaa International Company for Pharmaceutical and Chemical"
+  },
+  {
+   "ticker": "SKPC",
+   "displayName": "سيدى كرير للبتروكيماويات",
+   "displayNameEn": "Sidi Kerir Petrochemicals"
+  },
+  {
+   "ticker": "SMFR",
+   "displayName": "سماد مصر",
+   "displayNameEn": "Samad Misr"
+  },
+  {
+   "ticker": "SNFC",
+   "displayName": "الشرقية للأمن الغذائي",
+   "displayNameEn": "Sharkia National Food"
+  },
+  {
+   "ticker": "SPHT",
+   "displayName": "الشمس بيراميدز للفنادق",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "SPIN",
+   "displayName": "الإسكندرية للغزل والنسيج",
+   "displayNameEn": "Alexandria Spinning & Weaving"
+  },
+  {
+   "ticker": "SPMD",
+   "displayName": "سبيد ميديكال",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "SUCE",
+   "displayName": "السويس للأسمنت",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "SUGR",
+   "displayName": "الدلتا للسكر",
+   "displayNameEn": "Delta Sugar"
+  },
+  {
+   "ticker": "SVCE",
+   "displayName": "جنوب الوادي للأسمنت",
+   "displayNameEn": "South Valley Cement"
+  },
+  {
+   "ticker": "SWDY",
+   "displayName": "السويدى اليكتريك",
+   "displayNameEn": "ELSWEDY ELECTRIC"
+  },
+  {
+   "ticker": "TALM",
+   "displayName": "تعليم لخدمات الإدارة",
+   "displayNameEn": "Taaleem Management Services"
+  },
+  {
+   "ticker": "TANM",
+   "displayName": "تنمية العقارية",
+   "displayNameEn": "Tanmiya for Real Estate Investment"
+  },
+  {
+   "ticker": "TAQA",
+   "displayName": "طاقة عربية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "TMGH",
+   "displayName": "طلعت مصطفى",
+   "displayNameEn": "T M G Holding"
+  },
+  {
+   "ticker": "TRTO",
+   "displayName": "عبر المحيطات للسياحة",
+   "displayNameEn": "TransOceans Tours"
+  },
+  {
+   "ticker": "TWSA",
+   "displayName": "توسع للتخصيم",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "TYCN",
+   "displayName": "تايكون",
+   "displayNameEn": "Tycoon Holding Company For Financial Investments"
+  },
+  {
+   "ticker": "UBEE",
+   "displayName": "المصرف المتحد",
+   "displayNameEn": "The United Bank"
+  },
+  {
+   "ticker": "UEFM",
+   "displayName": "مطاحن مصر العليا",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "UEGC",
+   "displayName": "الصعيد للمقاولات",
+   "displayNameEn": "Elsaeed Contracting & Real Estate Investment Company SCCD"
+  },
+  {
+   "ticker": "UNIP",
+   "displayName": "يونيباك",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "UNIT",
+   "displayName": "المتحدة للإسكان",
+   "displayNameEn": "United Housing & Development"
+  },
+  {
+   "ticker": "UPMS",
+   "displayName": "الاتحاد الصيدلي للخدمات الطبية",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "UTOP",
+   "displayName": "يوتوبيا للاستثمار العقاري",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "VALU",
+   "displayName": "ڤاليو",
+   "displayNameEn": "U Consumer Finance"
+  },
+  {
+   "ticker": "VERT",
+   "displayName": "فرتيكا للصناعة والتجارة",
+   "displayNameEn": null
+  },
+  {
+   "ticker": "VLMR",
+   "displayName": "فالمور (VLMR)",
+   "displayNameEn": "Valmore Holding"
+  },
+  {
+   "ticker": "VLMRA",
+   "displayName": "فالمور (بالجنيه)",
+   "displayNameEn": "Valmore Holding-EGP"
+  },
+  {
+   "ticker": "WCDF",
+   "displayName": "مطاحن وسط وغرب الدلتا",
+   "displayNameEn": "Middle & West Delta Flour Mills"
+  },
+  {
+   "ticker": "WKOL",
+   "displayName": "وادي كوم أمبو",
+   "displayNameEn": "Wadi Kom Ombo Land Reclamation"
+  },
+  {
+   "ticker": "ZEOT",
+   "displayName": "الزيوت المستخلصة",
+   "displayNameEn": "Extracted Oils"
+  },
+  {
+   "ticker": "ZMID",
+   "displayName": "زهراء المعادي",
+   "displayNameEn": "Zahraa Maadi Investment & Development"
+  }
+ ],
+ "funds": [
+  {
+   "code": "PHF",
+   "displayName": "فاروس الأول",
+   "displayNameEn": "Pharos Fund 1"
+  },
+  {
+   "code": "MEF",
+   "displayName": "مباشر للأسهم",
+   "displayNameEn": "Mubasher Equity Fund"
+  },
+  {
+   "code": "NSF",
+   "displayName": "سهمي 70",
+   "displayNameEn": "Sahmy 70 Fund"
+  },
+  {
+   "code": "BWA",
+   "displayName": "بلتون وفرة",
+   "displayNameEn": "Beltone Wafra EGX33 Shariah fund"
+  },
+  {
+   "code": "CSF",
+   "displayName": "مصر شريعة إكويتي",
+   "displayNameEn": "Misr Shariah Equity Fund"
+  },
+  {
+   "code": "BMM",
+   "displayName": "بلتون مية مية",
+   "displayNameEn": "Beltone Meya Meya EGX100 Index Equity Fund"
+  },
+  {
+   "code": "RAF",
+   "displayName": "الرائد",
+   "displayNameEn": "Al Raeed Fund"
+  },
+  {
+   "code": "KSF",
+   "displayName": "كنز شريعة",
+   "displayNameEn": "Kenz EGX33 Shariah Fund"
+  },
+  {
+   "code": "CFF",
+   "displayName": "CI مال ومدفوعات رقمية",
+   "displayNameEn": "CI Financial and Fintech Sectoral Fund"
+  },
+  {
+   "code": "KAE",
+   "displayName": "ألفا",
+   "displayNameEn": "Alpha Shariaa Compliant Equity Fund"
+  },
+  {
+   "code": "CRE",
+   "displayName": "CI عقارات وبناء",
+   "displayNameEn": "CI Real Estate Sectoral Fund"
+  },
+  {
+   "code": "BRE",
+   "displayName": "بلتون العقاري",
+   "displayNameEn": "Beltone Real Estate Fund"
+  },
+  {
+   "code": "SSF",
+   "displayName": "سنابل الإسلامي",
+   "displayNameEn": "Sanabel Islamic Fund"
+  },
+  {
+   "code": "NHF",
+   "displayName": "هلال",
+   "displayNameEn": "Helal Fund"
+  },
+  {
+   "code": "ASO",
+   "displayName": "أزيموت فرص الشريعة",
+   "displayNameEn": "Azimut Opportunities Shariah AZ"
+  },
+  {
+   "code": "FCA",
+   "displayName": "أمان بنك فيصل و CIB",
+   "displayNameEn": "Aman Fund"
+  },
+  {
+   "code": "NSE",
+   "displayName": "سهمي",
+   "displayNameEn": "Sahmy Fund"
+  },
+  {
+   "code": "BM4",
+   "displayName": "بنك مصر الرابع",
+   "displayNameEn": "Banque Misr Fourth Fund EL Hessn fund"
+  },
+  {
+   "code": "NHE",
+   "displayName": "الحياة",
+   "displayNameEn": "Al Hayah NBK Islamic Fund"
+  },
+  {
+   "code": "BEF",
+   "displayName": "وثيقة البركة",
+   "displayNameEn": "Al Baraka Bank Islamic Fund"
+  },
+  {
+   "code": "KEB",
+   "displayName": "الخبير",
+   "displayNameEn": "Al Khabeer Fund"
+  },
+  {
+   "code": "BIF",
+   "displayName": "بلتون الصناعي",
+   "displayNameEn": "Beltone Industrial Fund"
+  },
+  {
+   "code": "MTE",
+   "displayName": "بنك مصر الثالث",
+   "displayNameEn": "Banque Misr Third Mutual Fund"
+  },
+  {
+   "code": "BMS",
+   "displayName": "بنك مصر الثاني",
+   "displayNameEn": "Banque Misr Second Fund"
+  },
+  {
+   "code": "BSF",
+   "displayName": "بشائر",
+   "displayNameEn": "Bashayer Islamic fund"
+  },
+  {
+   "code": "NEF",
+   "displayName": "نماء",
+   "displayNameEn": "Namaa Equity Fund"
+  },
+  {
+   "code": "CME",
+   "displayName": "CI30",
+   "displayNameEn": "Misr Equity Fund"
+  },
+  {
+   "code": "CIF",
+   "displayName": "CIB",
+   "displayNameEn": "Istithmar Fund"
+  },
+  {
+   "code": "ATE",
+   "displayName": "البنك الأهلي الثالث",
+   "displayNameEn": "National Bank of Egypt Fund 3"
+  },
+  {
+   "code": "NMF",
+   "displayName": "نعيم مصر للأسهم",
+   "displayNameEn": "Naeem Misr Sharia Equity Fund"
+  },
+  {
+   "code": "BFF",
+   "displayName": "بلتون المالي",
+   "displayNameEn": "Beltone Financial Fund"
+  },
+  {
+   "code": "SA2",
+   "displayName": "بنك SAIB الثاني",
+   "displayNameEn": "SAIB Bank Fund 2"
+  },
+  {
+   "code": "BMF",
+   "displayName": "بنك مصر الأول",
+   "displayNameEn": "Banque Misr First Mutual Fund"
+  },
+  {
+   "code": "AFE",
+   "displayName": "البنك الأهلي الخامس",
+   "displayNameEn": "National Bank of Egypt Fund 5"
+  },
+  {
+   "code": "AND",
+   "displayName": "البنك الأهلي الثاني",
+   "displayNameEn": "NBE Second Mutual Fund 2"
+  },
+  {
+   "code": "AFB",
+   "displayName": "البنك الأهلي الأول المتوازن",
+   "displayNameEn": "National Bank of Egypt Fund 1"
+  },
+  {
+   "code": "CCM",
+   "displayName": "مومنتم",
+   "displayNameEn": "Cairo Capital Momentum Cumulative Fund"
+  },
+  {
+   "code": "AHB",
+   "displayName": "الأهلي حياة",
+   "displayNameEn": "NBE Al Ahly Hayah Balanced Fund"
+  },
+  {
+   "code": "SNF",
+   "displayName": "سندي",
+   "displayNameEn": "Sanadi Fund"
+  },
+  {
+   "code": "FIF",
+   "displayName": "بنك فيصل الإسلامي",
+   "displayNameEn": "Faisal Islamic Bank of Egypt Fund"
+  },
+  {
+   "code": "AZO",
+   "displayName": "أزيموت فرص",
+   "displayNameEn": "Azimut Equity Opportunities Fund"
+  },
+  {
+   "code": "CTT",
+   "displayName": "CI تكنولوجيا و اتصالات",
+   "displayNameEn": "CI Telecom & IT Sectoral Fund"
+  },
+  {
+   "code": "CTF",
+   "displayName": "تكامل CIB",
+   "displayNameEn": "Takamol Fund CIB"
+  },
+  {
+   "code": "EBK",
+   "displayName": "كنوز",
+   "displayNameEn": "Konooz fund"
+  },
+  {
+   "code": "MGR",
+   "displayName": "منثم Grow Fund",
+   "displayNameEn": "Menthum Grow Fund"
+  },
+  {
+   "code": "BMT",
+   "displayName": "بنك البركة المتوازن",
+   "displayNameEn": "Al Baraka Bank shariah compliant balanced Fund"
+  },
+  {
+   "code": "ABF",
+   "displayName": "الرابع الثقة المتوازن",
+   "displayNameEn": "Al Thiqa Balanced fund"
+  },
+  {
+   "code": "CAF",
+   "displayName": "بنك كريدي أجريكول الأول",
+   "displayNameEn": "Credit Agricole Mutual Fund No. 1"
+  },
+  {
+   "code": "SRF",
+   "displayName": "رؤية للأسهم المتداولة",
+   "displayNameEn": "Ruya Equity Fund"
+  },
+  {
+   "code": "BCO",
+   "displayName": "بلتون الاستهلاكي",
+   "displayNameEn": "Beltone Consumer Sectorial Fund"
+  },
+  {
+   "code": "NAF",
+   "displayName": "الميزان",
+   "displayNameEn": "NBK Al-Mizan Balanced Fund"
+  },
+  {
+   "code": "ABB",
+   "displayName": "البنك الزراعي الأول",
+   "displayNameEn": "Egyptian Agricultural Bank Fund 1"
+  },
+  {
+   "code": "MOS",
+   "displayName": "مصر المستقبل",
+   "displayNameEn": "Misr Al Mostakbal Fund"
+  },
+  {
+   "code": "CEF",
+   "displayName": "بنك القاهرة الأول",
+   "displayNameEn": "BDC First Fund"
+  },
+  {
+   "code": "CHF",
+   "displayName": "CIB حماية",
+   "displayNameEn": "Hemaya Fund CIB"
+  },
+  {
+   "code": "AXF",
+   "displayName": "بنك الإسكندرية الأول",
+   "displayNameEn": "Bank of Alexandria Mutual Fund 1"
+  },
+  {
+   "code": "ECP",
+   "displayName": "اطمئنان",
+   "displayNameEn": "Etmnan Fund"
+  },
+  {
+   "code": "AIM",
+   "displayName": "اسكان للتأمين النقدي",
+   "displayNameEn": "Iskan Money Market Fund"
+  },
+  {
+   "code": "CCF",
+   "displayName": "CI استهلاكي",
+   "displayNameEn": "CI Consumer Sectorial Fund"
+  },
+  {
+   "code": "CFI",
+   "displayName": "CI كل شهر",
+   "displayNameEn": "CI Asset Management Fixed Income Fund"
+  },
+  {
+   "code": "EBF",
+   "displayName": "ازدهار المتوازن",
+   "displayNameEn": "Ezdehar sharia compliant balanced Fund"
+  },
+  {
+   "code": "ANZ",
+   "displayName": "أليانز لتأمينات الحياة النقدي",
+   "displayNameEn": "Allianz Money Market Fund"
+  },
+  {
+   "code": "QTE",
+   "displayName": "تداول",
+   "displayNameEn": "Tadawol QNB Equity Fund"
+  },
+  {
+   "code": "TCF",
+   "displayName": "بنك القاهرة الثابت",
+   "displayNameEn": "El Thabet Fixed Income Fund"
+  },
+  {
+   "code": "BFI",
+   "displayName": "بريق للدخل الثابت",
+   "displayNameEn": "Bareeq Fixed Income Fund"
+  },
+  {
+   "code": "WMM",
+   "displayName": "وثاق النقدي",
+   "displayNameEn": "Wethaq Money Market Fund"
+  },
+  {
+   "code": "SBA",
+   "displayName": "الأجيال",
+   "displayNameEn": "Al Ajial Fund"
+  },
+  {
+   "code": "HYF",
+   "displayName": "الحصاد اليومي",
+   "displayNameEn": "Al Hasad Daily Fund"
+  },
+  {
+   "code": "HMF",
+   "displayName": "حورس النقدي",
+   "displayNameEn": "Horas Money Market Fund"
+  },
+  {
+   "code": "SCM",
+   "displayName": "بنك قناة السويس النقدي",
+   "displayNameEn": "Suez Canal Bank Money Market Fund"
+  },
+  {
+   "code": "ZST",
+   "displayName": "زالدي ستار النقدي",
+   "displayNameEn": "Zaldi Star Money Market Fund"
+  },
+  {
+   "code": "N15",
+   "displayName": "15/30 للدخل الثابت",
+   "displayNameEn": "NI Capital 15/30 Fixed Income Fund"
+  },
+  {
+   "code": "MG2",
+   "displayName": "مكاسب النقدي",
+   "displayNameEn": "Makaseb Money Market Fund"
+  },
+  {
+   "code": "CAT",
+   "displayName": "بنك كريدي أجريكول الثالث النقدي",
+   "displayNameEn": "Credit Agricole Egypt Money Market Fund"
+  },
+  {
+   "code": "JMF",
+   "displayName": "جمان النقدي",
+   "displayNameEn": "Juman Money Market Fund"
+  },
+  {
+   "code": "RUB",
+   "displayName": "رخاء النقدي",
+   "displayNameEn": "Rakhaa Money Market Fund"
+  },
+  {
+   "code": "QTH",
+   "displayName": "ثمار",
+   "displayNameEn": "Themar Money Market Fund"
+  },
+  {
+   "code": "SMM",
+   "displayName": "سيولة النقدي",
+   "displayNameEn": "Siula Money Market Fund"
+  },
+  {
+   "code": "YAB",
+   "displayName": "يوماتي النقدي",
+   "displayNameEn": "Yomaty Money Market Fund"
+  },
+  {
+   "code": "CYO",
+   "displayName": "بنك القاهرة الثاني",
+   "displayNameEn": "Banque du Caire Second Fund"
+  },
+  {
+   "code": "NBM",
+   "displayName": "بنك نكست النقدي",
+   "displayNameEn": "Bank NXT Money Market Fund"
+  },
+  {
+   "code": "IWA",
+   "displayName": "وأمان للدخل الثابت",
+   "displayNameEn": "Istsmar w Aman Fixed Income Fund"
+  },
+  {
+   "code": "MBM",
+   "displayName": "ميد بنك الثاني النقدي",
+   "displayNameEn": "MID BANK Second Mutual fund"
+  },
+  {
+   "code": "TKF",
+   "displayName": "ثروة النقدي",
+   "displayNameEn": "Tharwa Money Market Fund"
+  },
+  {
+   "code": "DMF",
+   "displayName": "دياموند النقدي",
+   "displayNameEn": "Diamond Money Market Fund"
+  },
+  {
+   "code": "FMF",
+   "displayName": "الفنار النقدي",
+   "displayNameEn": "El Fanar Money Market Fund"
+  },
+  {
+   "code": "MMM",
+   "displayName": "مزايا النقدي",
+   "displayNameEn": "Mazaya Money Market Fund"
+  },
+  {
+   "code": "CCS",
+   "displayName": "ستريم",
+   "displayNameEn": "Stream Fixed Income Fund"
+  },
+  {
+   "code": "BBM",
+   "displayName": "البركات بنك البركة",
+   "displayNameEn": "Al Barakat Fund"
+  },
+  {
+   "code": "COF",
+   "displayName": "CIB أصول",
+   "displayNameEn": "Osoul Fund"
+  },
+  {
+   "code": "TAM",
+   "displayName": "التعمير",
+   "displayNameEn": "Al Tameer Fund"
+  },
+  {
+   "code": "PMF",
+   "displayName": "موارد",
+   "displayNameEn": "Mawared Money Market Fund"
+  },
+  {
+   "code": "MMF",
+   "displayName": "مزيد النقدي",
+   "displayNameEn": "Mazid Money Market Fund"
+  },
+  {
+   "code": "EMM",
+   "displayName": "إشراق",
+   "displayNameEn": "Ishraq Money Market Fund"
+  },
+  {
+   "code": "FWY",
+   "displayName": "فوري يومي",
+   "displayNameEn": "Fawry Money Market Fund"
+  },
+  {
+   "code": "MTF",
+   "displayName": "مصر للتأمين التكافلي النقدي",
+   "displayNameEn": "Misr Takaful Money Market Fund"
+  },
+  {
+   "code": "SMF",
+   "displayName": "ثروتي الانمائي النقدي",
+   "displayNameEn": "Sarwaty Money Market Fund"
+  },
+  {
+   "code": "PCM",
+   "displayName": "كاشي PFI النقدي",
+   "displayNameEn": "PFI Cashi Money Market Fund"
+  },
+  {
+   "code": "AFQ",
+   "displayName": "افاق",
+   "displayNameEn": "Afaaq Fixed Income Fund"
+  },
+  {
+   "code": "AAF",
+   "displayName": "النهارده النقدي",
+   "displayNameEn": "El Naharda ADIB Egypt shariah compliant money market fund"
+  },
+  {
+   "code": "GRA",
+   "displayName": "جرانيت للدخل الثابت جنيه",
+   "displayNameEn": "Granite Fixed Income Fund EGP"
+  },
+  {
+   "code": "AGO",
+   "displayName": "جذور",
+   "displayNameEn": "Gozoor Fixed Income Fund"
+  },
+  {
+   "code": "AMM",
+   "displayName": "أروب النقدي",
+   "displayNameEn": "Arope Money Market Fund"
+  },
+  {
+   "code": "MFA",
+   "displayName": "مدخراتي النقدي",
+   "displayNameEn": "Modkharaty Money Market Fund"
+  },
+  {
+   "code": "MYY",
+   "displayName": "بنك مصر يوم ب يوم النقدي",
+   "displayNameEn": "Banque Misr Day by Day Fund Daily Cumulative Return"
+  },
+  {
+   "code": "WSF",
+   "displayName": "الوفاق الإسلامي",
+   "displayNameEn": "Al Wefak Shariah Compliant Investment Fund"
+  },
+  {
+   "code": "CMF",
+   "displayName": "مباشر كابيتال",
+   "displayNameEn": "Mubasher Capital Daily Cumulative Return Fund"
+  },
+  {
+   "code": "OFO",
+   "displayName": "أودن النقدي",
+   "displayNameEn": "Odin 4 Money Market Fund"
+  },
+  {
+   "code": "QTF",
+   "displayName": "توازن",
+   "displayNameEn": "Tawazon QNB Al Ahli 2 Balanced Fund Tawazon"
+  },
+  {
+   "code": "CMY",
+   "displayName": "مصر اليومي",
+   "displayNameEn": "Misr Daily Fund"
+  },
+  {
+   "code": "BSC",
+   "displayName": "بلتون B-Secure",
+   "displayNameEn": "Beltone B-Secure Fixed Income Fund"
+  },
+  {
+   "code": "ANF",
+   "displayName": "أزيموت ناصر النقدي",
+   "displayNameEn": "Azimut Nasser Islamic Money Market Fund"
+  },
+  {
+   "code": "THC",
+   "displayName": "ثاندر توفير",
+   "displayNameEn": "Thndr Savings Clouds"
+  },
+  {
+   "code": "ATH",
+   "displayName": "بنك الإسكندرية الثالث",
+   "displayNameEn": "Bank of Alexandria Fixed Income Fund"
+  },
+  {
+   "code": "SHF",
+   "displayName": "شيلد",
+   "displayNameEn": "Shield Equity Fund"
+  },
+  {
+   "code": "MCF",
+   "displayName": "منثم النقدي",
+   "displayNameEn": "Menthum Money Market Fund"
+  },
+  {
+   "code": "THF",
+   "displayName": "ثراء",
+   "displayNameEn": "Tharaa Money Market Fund"
+  },
+  {
+   "code": "ASF",
+   "displayName": "البنك الأهلي السابع",
+   "displayNameEn": "NBE Seventh Mutual Fund"
+  },
+  {
+   "code": "TFI",
+   "displayName": "تارجت الأول للدخل الثابت",
+   "displayNameEn": "Target First Fixed Income Fund"
+  },
+  {
+   "code": "AKO",
+   "displayName": "كنز فرص",
+   "displayNameEn": "Kenz Foras Equity Fund"
+  },
+  {
+   "code": "PNF",
+   "displayName": "برايم نمو للأسهم",
+   "displayNameEn": "Prime Holding 1st Equity Fund"
+  },
+  {
+   "code": "AEF",
+   "displayName": "أزيموت ادخار",
+   "displayNameEn": "Azimut Fixed Income Fund"
+  },
+  {
+   "code": "MBF",
+   "displayName": "ميد بنك الأول",
+   "displayNameEn": "MID BANK First Mutual Fund"
+  },
+  {
+   "code": "OTR",
+   "displayName": "أودن ترند",
+   "displayNameEn": "Odin Equity Fund Trend"
+  },
+  {
+   "code": "CEX",
+   "displayName": "CI تصدير",
+   "displayNameEn": "CI Exporters Sectorial Fund"
+  },
+  {
+   "code": "CTH",
+   "displayName": "CIB ثبات",
+   "displayNameEn": "Thabat Fund CIB"
+  },
+  {
+   "code": "AF9",
+   "displayName": "البنك الأهلي التاسع",
+   "displayNameEn": "National Bank of Egypt Fund 9"
+  },
+  {
+   "code": "ADF",
+   "displayName": "الأهلي دهب",
+   "displayNameEn": "Al Ahly Dahab Fund"
+  },
+  {
+   "code": "BSB",
+   "displayName": "بلتون سبائك",
+   "displayNameEn": "Beltone Sabayek Gold Fund"
+  },
+  {
+   "code": "GUF",
+   "displayName": "جارد",
+   "displayNameEn": "Guard Fund"
+  },
+  {
+   "code": "BUS",
+   "displayName": "بلتون للدخل الثابت دولار",
+   "displayNameEn": "Beltone Fixed Income USD Fund"
+  },
+  {
+   "code": "AZG",
+   "displayName": "أزيموت جولد",
+   "displayNameEn": "Azimut Gold Fund"
+  },
+  {
+   "code": "OZU",
+   "displayName": "مكسب OZ دولار",
+   "displayNameEn": "Maksab OZ USD"
+  },
+  {
+   "code": "ATF",
+   "displayName": "البنك الأهلي تميز",
+   "displayNameEn": "Al-Ahly Tamayoz Money Market Fund"
+  },
+  {
+   "code": "AFF",
+   "displayName": "البنك الأهلي الرابع النقدي",
+   "displayNameEn": "NBE Fourth Money Market Fund"
+  },
+  {
+   "code": "OZE",
+   "displayName": "مكسب OZ يورو",
+   "displayNameEn": "Maksab OZ Euro Fund"
+  },
+  {
+   "code": "MUF",
+   "displayName": "منثم للدخل الثابت دولار",
+   "displayNameEn": "Menthum USD Fixed Income Fund"
+  },
+  {
+   "code": "YYU",
+   "displayName": "بنك مصر النقدي دولار",
+   "displayNameEn": "Banque Misr Day by Day Fund USD"
+  },
+  {
+   "code": "MEM",
+   "displayName": "بنك مصر النقدي يورو",
+   "displayNameEn": "Banque Misr Mutual Fund in Euro"
+  },
+  {
+   "code": "CGF",
+   "displayName": "جولد مصر",
+   "displayNameEn": "CIAM Gold Fund"
+  },
+  {
+   "code": "MGF",
+   "displayName": "مباشر للذهب",
+   "displayNameEn": "Dahab Mubasher"
+  },
+  {
+   "code": "AZ30",
+   "displayName": "أزيموت استحقاق 2030 دولار",
+   "displayNameEn": "Azimut Istihqaq 2030 USD"
+  },
+  {
+   "code": "ALV",
+   "displayName": "AZ-LV",
+   "displayNameEn": "Azimut az-LV Low Volatility Equity Opportunities Fund"
+  },
+  {
+   "code": "BAL",
+   "displayName": "بلتون B-Alpha",
+   "displayNameEn": "Beltone B-Alpha Fund"
+  },
+  {
+   "code": "AGF",
+   "displayName": "جسور للأسهم",
+   "displayNameEn": "Gosour Equity Fund"
+  },
+  {
+   "code": "BSL",
+   "displayName": "بلتون فضة",
+   "displayNameEn": "Beltone Fadda Silver Fund"
+  },
+  {
+   "code": "CIP",
+   "displayName": "CI للاكتتابات الأولية",
+   "displayNameEn": "CI IPO Fund"
+  },
+  {
+   "code": "T70",
+   "displayName": "ثاندر T70",
+   "displayNameEn": "Thndr T70 Fund"
+  },
+  {
+   "code": "HEF",
+   "displayName": "هيرميس للأسهم",
+   "displayNameEn": "EFG Hermes Equity Fund"
+  },
+  {
+   "code": "HFU",
+   "displayName": "هيرميس دولار",
+   "displayNameEn": "EFG Hermes Fixed Income Fund USD"
+  },
+  {
+   "code": "HGF",
+   "displayName": "هيرميس للذهب",
+   "displayNameEn": "EFG Hermes Gold Fund"
+  },
+  {
+   "code": "B35",
+   "displayName": "بلتون B35",
+   "displayNameEn": "Beltone B35 Fund"
+  },
+  {
+   "code": "ZEM",
+   "displayName": "زالدي المصري",
+   "displayNameEn": "Zaldi El Masry Fund"
+  },
+  {
+   "code": "RMM",
+   "displayName": "رواج النقدي",
+   "displayNameEn": "Rawajj Money Market Fund"
+  },
+  {
+   "code": "AWP",
+   "displayName": "وفرة بلس",
+   "displayNameEn": "Waffrah Plus Fund"
+  },
+  {
+   "code": "CTQ",
+   "displayName": "CI The Quant",
+   "displayNameEn": "CI The Quant Fund"
+  },
+  {
+   "code": "C20",
+   "displayName": "CI 20HD",
+   "displayNameEn": "CI 20HD Fund"
+  },
+  {
+   "code": "BOU",
+   "displayName": "بوندز دولار",
+   "displayNameEn": "Bond$ Fixed Income Fund USD"
+  },
+  {
+   "code": "B70",
+   "displayName": "بلتون B70",
+   "displayNameEn": "Beltone B-70 Fund"
+  },
+  {
+   "code": "HSE",
+   "displayName": "هيرميس لأسهم الشريعة",
+   "displayNameEn": "EFG Hermes Islamic Equity Fund"
+  },
+  {
+   "code": "MFD",
+   "displayName": "مباشر للفضة",
+   "displayNameEn": "Fadda Mubasher Fund"
+  },
+  {
+   "code": "K70",
+   "displayName": "كنز EGX70 EWI",
+   "displayNameEn": "Kenz EGX70 EWI Fund"
+  },
+  {
+   "code": "HMM",
+   "displayName": "هيرميس النقدي",
+   "displayNameEn": "EFG Hermes Money Market Fund"
+  },
+  {
+   "code": "GUS",
+   "displayName": "جرانيت دولار",
+   "displayNameEn": "Granite USD Fixed Income Fund"
+  },
+  {
+   "code": "MFU",
+   "displayName": "مباشر للدخل الثابت دولار",
+   "displayNameEn": "Mubasher Fixed Income Fund USD"
+  },
+  {
+   "code": "K35",
+   "displayName": "كنز EGX35 LV",
+   "displayNameEn": "Kenz EGX35 LV Fund"
+  },
+  {
+   "code": "MIF",
+   "displayName": "مناسك الإسلامي",
+   "displayNameEn": "Manasek Islamic Fund"
+  },
+  {
+   "code": "SHK",
+   "displayName": "الشكمجية بكرة للدهب",
+   "displayNameEn": "El Shakmagya Bokra Gold Fund"
+  },
+  {
+   "code": "COB",
+   "displayName": "بلتون B-Cobonat",
+   "displayNameEn": "Beltone B-Cobonat Fund"
+  },
+  {
+   "code": "BBY",
+   "displayName": "بلتون يومي",
+   "displayNameEn": "Beltone B-Yawmy Fund"
+  },
+  {
+   "code": "AZW",
+   "displayName": "AZ-Wilzy",
+   "displayNameEn": "Azimut Wilzy Fund"
+  },
+  {
+   "code": "BPM",
+   "displayName": "بوليون دهب وفضة",
+   "displayNameEn": "Bullion Precious Metals Fund"
+  }
+ ]
+}
