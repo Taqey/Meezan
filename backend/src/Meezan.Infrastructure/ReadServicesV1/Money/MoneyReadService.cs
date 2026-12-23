@@ -1,3 +1,4 @@
+using Dapper;
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Contracts.Common;
@@ -55,6 +56,32 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
         ORDER BY u.IsOwn DESC, u.Times DESC, u.UsualRank;
         """;
 
+    private const string SpendingSql = """
+        SELECT e.SpentOn, SUM(e.Amount) AS Total FROM money.Expenses e JOIN money.ExpenseCategories c ON c.Id = e.CategoryId
+        WHERE e.UserId = @UserId AND e.SpentOn >= @From AND (@WithoutRent = 0 OR c.Slug <> N'rent') GROUP BY e.SpentOn;
+
+        SELECT p.ReceivedOn FROM money.Payments p WHERE p.UserId = @UserId AND p.StartsPeriod = 1 AND p.ReceivedOn >= @From ORDER BY p.ReceivedOn;
+        """;
+
+    private const string GroupsSql = """
+        SELECT c.ParentId AS CategoryId, SUM(e.Amount) AS Total, CAST(1 AS bit) AS HasChildren
+        FROM money.Expenses e JOIN money.ExpenseCategories c ON c.Id = e.CategoryId
+        WHERE e.UserId = @UserId AND e.SpentOn >= @From AND e.SpentOn < @Until AND (@WithoutRent = 0 OR c.Slug <> N'rent')
+        GROUP BY c.ParentId ORDER BY Total DESC;
+        """;
+
+    private const string ItemsSql = """
+        SELECT e.CategoryId, SUM(e.Amount) AS Total, CAST(0 AS bit) AS HasChildren
+        FROM money.Expenses e JOIN money.ExpenseCategories c ON c.Id = e.CategoryId
+        WHERE e.UserId = @UserId AND e.SpentOn >= @From AND e.SpentOn < @Until AND c.ParentId = @ParentId AND (@WithoutRent = 0 OR c.Slug <> N'rent')
+        GROUP BY e.CategoryId ORDER BY Total DESC;
+        """;
+
+    private const string SavingsSql = """
+        SELECT a.Id, a.Kind, a.Amount, a.Place, a.MaturesOn, a.CountsForEmergency
+        FROM money.SavingsAccounts a WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
+        """;
+
     public async Task<MoneyFacts> GetFactsAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
         await cache.GetOrCreateAsync($"money:facts:{userId}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
         {
@@ -99,4 +126,25 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
             await using var connection = await connections.OpenAsync(token);
             return await ReadSql.ListAsync<UsualExpenseDto>(connection, UsualSql, new { UserId = userId, Today = today, Count = UsualItems }, token);
         }, cancellationToken);
+
+    public async Task<SpendingHistory> GetSpendingAsync(string userId, DateOnly from, bool withoutRent, CancellationToken cancellationToken = default) =>
+        await cache.GetOrCreateAsync($"money:spending:{userId}:{from:yyyyMMdd}:{withoutRent}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        {
+            await using var connection = await connections.OpenAsync(token);
+            await using var grid = await ReadSql.QueryManyAsync(connection, SpendingSql, new { UserId = userId, From = from, WithoutRent = withoutRent }, null, token);
+            var days = (await grid.ReadAsync<DayTotalRow>()).Select(d => new DayTotal(d.SpentOn, d.Total)).ToList();
+            return new SpendingHistory(days, (await grid.ReadAsync<DateOnly>()).AsList());
+        }, cancellationToken);
+
+    public async Task<IReadOnlyList<BreakdownSliceDto>> GetBreakdownAsync(string userId, DateOnly from, DateOnly until, int? parentId, bool withoutRent, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await ReadSql.ListAsync<BreakdownSliceDto>(connection, parentId is null ? GroupsSql : ItemsSql, new { UserId = userId, From = from, Until = until, ParentId = parentId, WithoutRent = withoutRent }, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<SavingsDto>> GetSavingsAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return [.. (await ReadSql.ListAsync<SavingsAccountRow>(connection, SavingsSql, new { UserId = userId }, cancellationToken)).Select(a => a.ToDto())];
+    }
 }

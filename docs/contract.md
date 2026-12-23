@@ -101,6 +101,10 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
 - `noCommitments` with either value closes the commitments question in setup.
 - `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. Only `moneyMarket` funds count for the emergency fund.
+- Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
+- Weekly statistics leave out rent; weeks start on Saturday. 8 weeks, 12 months, 5 years.
+- The portfolio split measures beta against the average of the stocks with stored history, until index history exists.
+- A fund list may be empty for a Shariah-only user (capital_preservation has none today); the app says so.
 - Google sign-in has no endpoint yet; the button says it is coming.
 - `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.
 - `capacityReasons`: needSoon, horizon, income, onlyIncome, age, emergency.

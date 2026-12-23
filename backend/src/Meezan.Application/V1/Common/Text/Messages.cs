@@ -63,6 +63,39 @@ public static class Messages
     public static string PageRule => Get(nameof(PageRule));
     public static string RangeRule => Get(nameof(RangeRule));
     public static string PasswordChangedSignIn => Get(nameof(PasswordChangedSignIn));
+    public static string CommitmentTermsRule => Get(nameof(CommitmentTermsRule));
+    public static string GameyaRule => Get(nameof(GameyaRule));
+    public static string CommitmentPaid => Get(nameof(CommitmentPaid));
+    public static string CommitmentFinished => Get(nameof(CommitmentFinished));
+    public static string CommitmentNotPaid => Get(nameof(CommitmentNotPaid));
+    public static string PayoutNotYet => Get(nameof(PayoutNotYet));
+    public static string PlaceRule => Get(nameof(PlaceRule));
+    public static string MovedToSavings => Get(nameof(MovedToSavings));
+    public static string NothingLeft => Get(nameof(NothingLeft));
+    public static string NotEnoughSaved => Get(nameof(NotEnoughSaved));
+    public static string Covered => Get(nameof(Covered));
+    public static string CannotUndo => Get(nameof(CannotUndo));
+    public static string PeriodUnknown => Get(nameof(PeriodUnknown));
+    public static string StockUnknown => Get(nameof(StockUnknown));
+    public static string FundUnknown => Get(nameof(FundUnknown));
+    public static string ChartRangeEmpty => Get(nameof(ChartRangeEmpty));
+    public static string SearchRule => Get(nameof(SearchRule));
+    public static string MapUnknown => Get(nameof(MapUnknown));
+    public static string PurificationRule => Get(nameof(PurificationRule));
+    public static string PicksRule => Get(nameof(PicksRule));
+    public static string OptimizeRule => Get(nameof(OptimizeRule));
+    public static string CapRule => Get(nameof(CapRule));
+    public static string AlertRuleMessage => Get(nameof(AlertRuleMessage));
+    public static string AlertsRule => Get(nameof(AlertsRule));
+    public static string AnswersRule => Get(nameof(AnswersRule));
+    public static string AnswerFirst => Get(nameof(AnswerFirst));
+    public static string DecisionRule => Get(nameof(DecisionRule));
+    public static string MessageRule => Get(nameof(MessageRule));
+    public static string MessageSent => Get(nameof(MessageSent));
+    public static string ExportRule => Get(nameof(ExportRule));
 
     public static string Get(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
+
+    /// <summary>Null when there is no such sentence.</summary>
+    public static string? Find(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture);
 }
