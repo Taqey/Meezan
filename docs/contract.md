@@ -101,6 +101,8 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
 - `noCommitments` with either value closes the commitments question in setup.
 - `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. Only `moneyMarket` funds count for the emergency fund.
+- **No invented money.** The estimated income of a first period is only for people with a salary. Freelance, daily and business users start at 0 until they record a payment. When the current period has no real payment, a payment that starts a new period has no leftover question for non-salary users.
+- With income 0 there are no limits and no limit warnings (`extrasLimit`, `savingsTarget` and `savingsExpected` are 0), and the next step is `recordIncome`, before `coverOverspend`.
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
 - Weekly statistics leave out rent; weeks start on Saturday. 8 weeks, 12 months, 5 years.
 - The portfolio split measures beta against the average of the stocks with stored history, until index history exists.
