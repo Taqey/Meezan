@@ -89,6 +89,16 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **Fair value:** PEG value = price ÷ PEG when PEG and growth are positive, otherwise Graham `√(22.5 × EPS × BVPS)`. No ratio when P/E is under 1 or the share is quoted in dollars.
 - **Shariah:** compliant if any trusted source or any of the six standards says so and the core activity is not itself prohibited; nonCompliant if a source or the activity says so; otherwise unknown. `decidedBy` names who said compliant.
 
+### Clarifications
+
+- `everyMonths: 0` means the commitment is paid once; it is allowed everywhere, storage included.
+- `salaryArrived: false` at setup starts the first period at the previous payday.
+- The 3 extra emergency months need dependants as well as no second income.
+- Suggested transfers never pass the surplus or what is missing, even after rounding.
+- Health score (proposal, owner to approve): emergency 30 = saved ÷ target; debt 25 full up to 36% of income and 0 at 50%; surplus 25 full at 20% of income; plan 20 falls as extras pass their limit.
+- `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.
+- `capacityReasons`: needSoon, horizon, income, onlyIncome, age, emergency.
+
 ## 3. Storage
 
 New SQL schema in a new `MeezanDbContext` (`Infrastructure/Persistence/Sql`), local database `MeezanDev`; Mongo database `meezan_dev`. Table list and rules: `plan.md` §4.3 and §4.4. Entities live in `Meezan.Domain/{Identity,Market,Money,Assistant,App}`, one type per file, namespace = folder. The old `ApplicationDbContext`, its entities and both Mongo classes stay until the last old handler is gone, then are deleted.
