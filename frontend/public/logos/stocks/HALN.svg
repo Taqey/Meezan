@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MNT-Halan">
+  <defs>
+    <linearGradient id="haln-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F2C38"/>
+      <stop offset="100%" stop-color="#081820"/>
+    </linearGradient>
+    <linearGradient id="haln-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3B6"/>
+      <stop offset="100%" stop-color="#009E85"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#haln-bg)"/>
+  <circle cx="50" cy="14" r="14" fill="url(#haln-accent)" opacity="0.18"/>
+  <path d="M18 18h5.5v10h17V18H46v20h-5.5v-5.5h-17V38H18z" fill="url(#haln-accent)" opacity="0.95"/>
+  <rect x="14" y="43" width="36" height="1" fill="#22D3B6" opacity="0.35"/>
+  <text x="32" y="54" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.6" fill="#E6FBF6">HALN</text>
+</svg>
