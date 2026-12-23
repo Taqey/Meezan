@@ -1,0 +1,48 @@
+using System.Globalization;
+using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Infrastructure.Persistence.Sql;
+using Microsoft.EntityFrameworkCore;
+
+namespace Meezan.Seed.Market;
+
+/// <summary>Daily closes of about a hundred shares, from the static file of the old site.</summary>
+internal sealed class StockHistorySeeder(MeezanDbContext sql, IPriceSeriesWriter prices, SourceFiles files, SeedLog log)
+{
+    private const decimal LargestGap = 1.6m;
+
+    public async Task RunAsync(CancellationToken cancellationToken)
+    {
+        var history = files.Repository("web", "public", "data", "egx-history.json");
+        var days = history.Items("dates").Select(x => DateOnly.ParseExact(x.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture)).ToList();
+        var quotes = await sql.Stocks.Where(x => x.Quote != null).Select(x => new { x.Ticker, x.Quote!.Price, x.Quote.AsOf }).ToDictionaryAsync(x => x.Ticker, cancellationToken);
+        var (stocks, points) = (0, 0);
+
+        foreach (var item in history.Items("stocks"))
+        {
+            var ticker = item.RequiredText("ticker");
+            if (!quotes.TryGetValue(ticker, out var quote))
+            {
+                log.Reject($"Stock {ticker}: history skipped, there is no such stock now.");
+                continue;
+            }
+
+            var raw = item.Items("pairs").Select(x => new PricePoint(days[x[0].GetInt32()], x[1].GetDecimal())).Where(x => x.Price > 0).OrderBy(x => x.Day).ToList();
+            var ratio = quote.Price / raw[^1].Price;
+            if (ratio is > LargestGap or < 1 / LargestGap)
+            {
+                log.Reject($"Stock {ticker}: history skipped, it ends at {raw[^1].Price:0.####} and the price is {quote.Price:0.####}.");
+                continue;
+            }
+
+            var today = DateOnly.FromDateTime(quote.AsOf);
+            if (raw[^1].Day < today) raw.Add(new PricePoint(today, quote.Price));
+            var clean = PriceCleaner.DropSpikes(raw, PriceCleaner.MovingLimit, reason => log.Reject($"Stock {ticker}: {reason}"));
+            await prices.UpsertAsync(PriceSeriesKind.Stock, ticker, clean, cancellationToken);
+            (stocks, points) = (stocks + 1, points + clean.Count);
+        }
+
+        log.Reject("Index history skipped: the only file is EGX100EWI, which ends 18% above EGX 100, so it is another index.");
+        log.Count("stocks with history", stocks);
+        log.Count("stock price days", points);
+    }
+}
