@@ -11,11 +11,14 @@ public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly string _folder = Directory.CreateTempSubdirectory("meezan-api-test").FullName;
 
+    private MachineLock? _lock;
+
     public ManualTime Time { get; } = new();
     public string MailFolder => Path.Combine(_folder, "mail");
 
     public async Task InitializeAsync()
     {
+        _lock = await MachineLock.TakeAsync(TestDatabases.SqlName);
         await TestDatabases.CreateAsync();
         _ = Server;
     }
@@ -25,6 +28,7 @@ public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
         await DisposeAsync();
         await TestDatabases.DropAsync();
         Directory.Delete(_folder, recursive: true);
+        _lock?.Dispose();
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

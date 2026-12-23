@@ -14,6 +14,7 @@ public sealed class ApiCaller(HttpClient http)
     public Task<ApiReply> GetAsync(string path) => SendAsync(HttpMethod.Get, path);
     public Task<ApiReply> PostAsync(string path, object? body = null) => SendAsync(HttpMethod.Post, path, body);
     public Task<ApiReply> PutAsync(string path, object body) => SendAsync(HttpMethod.Put, path, body);
+    public Task<ApiReply> SendPatchAsync(string path, object body) => SendAsync(HttpMethod.Patch, path, body);
     public Task<ApiReply> DeleteAsync(string path, object? body = null) => SendAsync(HttpMethod.Delete, path, body);
 
     public void Use(JsonElement session) => (AccessToken, RefreshToken) = (session.Text("accessToken"), session.Text("refreshToken"));

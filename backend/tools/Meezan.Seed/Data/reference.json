@@ -1,0 +1,993 @@
+{
+ "expenseCategories": [
+  {
+   "slug": "food",
+   "ar": "الأكل",
+   "en": "Food",
+   "items": [
+    {
+     "slug": "supermarket",
+     "ar": "سوبر ماركت",
+     "en": "Supermarket",
+     "essential": true,
+     "keywords": [
+      "سوبرماركت",
+      "ماركت",
+      "بقاله",
+      "بقالة"
+     ],
+     "usualRank": 2,
+     "usualAmount": 350
+    },
+    {
+     "slug": "fruit-and-veg",
+     "ar": "خضار وفاكهة",
+     "en": "Fruit and veg",
+     "essential": true,
+     "keywords": [
+      "خضار",
+      "فاكهه"
+     ]
+    },
+    {
+     "slug": "meat-and-poultry",
+     "ar": "لحمة وفراخ",
+     "en": "Meat and poultry",
+     "essential": true,
+     "keywords": [
+      "لحمه",
+      "فراخ"
+     ]
+    },
+    {
+     "slug": "bread",
+     "ar": "عيش",
+     "en": "Bread",
+     "essential": true
+    },
+    {
+     "slug": "coffee",
+     "ar": "قهوة",
+     "en": "Coffee",
+     "essential": false,
+     "keywords": [
+      "شاي"
+     ],
+     "usualRank": 1,
+     "usualAmount": 85
+    },
+    {
+     "slug": "eating-out",
+     "ar": "أكل برا",
+     "en": "Eating out",
+     "essential": false,
+     "keywords": [
+      "غدا",
+      "عشا",
+      "فطار",
+      "مطعم"
+     ],
+     "usualRank": 4,
+     "usualAmount": 180
+    },
+    {
+     "slug": "delivery",
+     "ar": "دليفري",
+     "en": "Delivery",
+     "essential": false,
+     "keywords": [
+      "ديلفري"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "transport",
+   "ar": "المواصلات",
+   "en": "Transport",
+   "items": [
+    {
+     "slug": "fuel",
+     "ar": "بنزين",
+     "en": "Fuel",
+     "essential": true,
+     "usualRank": 3,
+     "usualAmount": 400
+    },
+    {
+     "slug": "metro-and-bus",
+     "ar": "مترو وأتوبيس",
+     "en": "Metro and bus",
+     "essential": true,
+     "keywords": [
+      "مترو",
+      "اتوبيس",
+      "ميكروباص"
+     ],
+     "usualRank": 5,
+     "usualAmount": 20
+    },
+    {
+     "slug": "taxi",
+     "ar": "تاكسي",
+     "en": "Taxi",
+     "essential": true
+    },
+    {
+     "slug": "car-repairs",
+     "ar": "صيانة العربية",
+     "en": "Car repairs",
+     "essential": true,
+     "keywords": [
+      "عربيه"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "home-costs",
+   "ar": "البيت",
+   "en": "Home costs",
+   "items": [
+    {
+     "slug": "rent",
+     "ar": "إيجار",
+     "en": "Rent",
+     "essential": true
+    },
+    {
+     "slug": "cleaning",
+     "ar": "منظفات",
+     "en": "Cleaning",
+     "essential": true
+    },
+    {
+     "slug": "repairs",
+     "ar": "تصليحات",
+     "en": "Repairs",
+     "essential": true
+    },
+    {
+     "slug": "furniture",
+     "ar": "عفش وأجهزة",
+     "en": "Furniture",
+     "essential": false
+    }
+   ]
+  },
+  {
+   "slug": "bills",
+   "ar": "الفواتير",
+   "en": "Bills",
+   "items": [
+    {
+     "slug": "electricity",
+     "ar": "كهربا",
+     "en": "Electricity",
+     "essential": true,
+     "keywords": [
+      "كهرباء"
+     ]
+    },
+    {
+     "slug": "water",
+     "ar": "مية",
+     "en": "Water",
+     "essential": true,
+     "keywords": [
+      "مياه"
+     ]
+    },
+    {
+     "slug": "gas",
+     "ar": "غاز",
+     "en": "Gas",
+     "essential": true
+    },
+    {
+     "slug": "internet",
+     "ar": "نت",
+     "en": "Internet",
+     "essential": true,
+     "keywords": [
+      "انترنت"
+     ]
+    },
+    {
+     "slug": "phone",
+     "ar": "موبايل",
+     "en": "Phone",
+     "essential": true,
+     "keywords": [
+      "رصيد"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "health",
+   "ar": "الصحة",
+   "en": "Health",
+   "items": [
+    {
+     "slug": "doctor",
+     "ar": "دكتور",
+     "en": "Doctor",
+     "essential": true,
+     "keywords": [
+      "كشف"
+     ]
+    },
+    {
+     "slug": "medicine",
+     "ar": "أدوية",
+     "en": "Medicine",
+     "essential": true,
+     "keywords": [
+      "دوا",
+      "علاج"
+     ]
+    },
+    {
+     "slug": "lab-tests",
+     "ar": "تحاليل",
+     "en": "Lab tests",
+     "essential": true
+    }
+   ]
+  },
+  {
+   "slug": "clothes",
+   "ar": "الهدوم",
+   "en": "Clothes",
+   "items": [
+    {
+     "slug": "clothing",
+     "ar": "هدوم",
+     "en": "Clothing",
+     "essential": false,
+     "keywords": [
+      "قميص",
+      "بنطلون"
+     ]
+    },
+    {
+     "slug": "shoes",
+     "ar": "جزم",
+     "en": "Shoes",
+     "essential": false,
+     "keywords": [
+      "جزمه"
+     ]
+    },
+    {
+     "slug": "kids-clothes",
+     "ar": "هدوم أطفال",
+     "en": "Kids’ clothes",
+     "essential": false
+    }
+   ]
+  },
+  {
+   "slug": "going-out",
+   "ar": "الخروجات",
+   "en": "Going out",
+   "items": [
+    {
+     "slug": "cafe",
+     "ar": "كافيه",
+     "en": "Café",
+     "essential": false
+    },
+    {
+     "slug": "cinema",
+     "ar": "سينما",
+     "en": "Cinema",
+     "essential": false
+    },
+    {
+     "slug": "club",
+     "ar": "نادي",
+     "en": "Club",
+     "essential": false
+    },
+    {
+     "slug": "travel",
+     "ar": "سفر",
+     "en": "Travel",
+     "essential": false
+    }
+   ]
+  },
+  {
+   "slug": "family",
+   "ar": "الأهل",
+   "en": "Family",
+   "items": [
+    {
+     "slug": "kids-allowance",
+     "ar": "مصروف الأولاد",
+     "en": "Kids’ allowance",
+     "essential": true
+    },
+    {
+     "slug": "gifts",
+     "ar": "هدايا",
+     "en": "Gifts",
+     "essential": false,
+     "keywords": [
+      "هديه"
+     ]
+    },
+    {
+     "slug": "occasions",
+     "ar": "مناسبات",
+     "en": "Occasions",
+     "essential": false
+    },
+    {
+     "slug": "helping-out",
+     "ar": "مساعدة",
+     "en": "Helping out",
+     "essential": false
+    }
+   ]
+  },
+  {
+   "slug": "education",
+   "ar": "التعليم",
+   "en": "Education",
+   "items": [
+    {
+     "slug": "school",
+     "ar": "مدرسة",
+     "en": "School",
+     "essential": true
+    },
+    {
+     "slug": "tutoring",
+     "ar": "دروس",
+     "en": "Tutoring",
+     "essential": true,
+     "keywords": [
+      "درس"
+     ]
+    },
+    {
+     "slug": "books",
+     "ar": "كتب",
+     "en": "Books",
+     "essential": true,
+     "keywords": [
+      "كتاب"
+     ]
+    },
+    {
+     "slug": "courses",
+     "ar": "كورسات",
+     "en": "Courses",
+     "essential": true
+    }
+   ]
+  },
+  {
+   "slug": "personal",
+   "ar": "شخصي",
+   "en": "Personal",
+   "items": [
+    {
+     "slug": "hairdresser",
+     "ar": "حلاق وكوافير",
+     "en": "Hairdresser",
+     "essential": false,
+     "keywords": [
+      "حلاق",
+      "كوافير"
+     ]
+    },
+    {
+     "slug": "personal-care",
+     "ar": "عناية شخصية",
+     "en": "Personal care",
+     "essential": false,
+     "keywords": [
+      "شامبو",
+      "عطر"
+     ]
+    },
+    {
+     "slug": "cigarettes",
+     "ar": "سجاير",
+     "en": "Cigarettes",
+     "essential": false,
+     "keywords": [
+      "سجاير",
+      "سيجاره"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "other",
+   "ar": "حاجة تانية",
+   "en": "Something else",
+   "items": [
+    {
+     "slug": "something-else",
+     "ar": "حاجة تانية",
+     "en": "Something else",
+     "essential": false
+    }
+   ]
+  }
+ ],
+ "fundCategories": [
+  {
+   "slug": "cash-and-income",
+   "ar": "نقدية ودخل ثابت",
+   "en": "Cash and fixed income",
+   "noteAr": "عائد أهدى، ومخاطرة أقل",
+   "noteEn": "Calmer returns, lower risk",
+   "children": [
+    {
+     "slug": "money-market",
+     "ar": "سوق نقد",
+     "en": "Money market",
+     "noteAr": "أذون وسندات قصيرة، للفلوس اللي ممكن تحتاجها قريب",
+     "noteEn": "T-bills and short bonds, for money you may need soon",
+     "sourceSlugs": [
+      "money_market"
+     ]
+    },
+    {
+     "slug": "fixed-income",
+     "ar": "دخل ثابت",
+     "en": "Fixed income",
+     "noteAr": "أغلبه سندات، لمدة أطول",
+     "noteEn": "Mostly bonds, for longer",
+     "children": [
+      {
+       "slug": "fixed-income-egp",
+       "ar": "بالجنيه",
+       "en": "In pounds",
+       "sourceSlugs": [
+        "fixed_income"
+       ]
+      },
+      {
+       "slug": "fixed-income-usd",
+       "ar": "بالدولار",
+       "en": "In US dollars",
+       "sourceSlugs": [
+        "fixed_income_usd"
+       ]
+      },
+      {
+       "slug": "fixed-income-eur",
+       "ar": "باليورو",
+       "en": "In euros",
+       "sourceSlugs": [
+        "euro-fixed-income-fund"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "equity",
+   "ar": "صناديق أسهم",
+   "en": "Equity funds",
+   "noteAr": "نمو أعلى، وبتطلع وتنزل",
+   "noteEn": "More growth, with ups and downs",
+   "sourceSlugs": [
+    "equity"
+   ],
+   "children": [
+    {
+     "slug": "equity-active",
+     "ar": "نشطة",
+     "en": "Active",
+     "noteAr": "مدير بيختار الأسهم",
+     "noteEn": "A manager picks the shares",
+     "sourceSlugs": [
+      "active",
+      "tracks-egx33"
+     ]
+    },
+    {
+     "slug": "equity-passive",
+     "ar": "سلبية",
+     "en": "Passive",
+     "noteAr": "بتمشي ورا مؤشر زي EGX 30",
+     "noteEn": "Follows an index such as EGX 30",
+     "sourceSlugs": [
+      "index-egx30",
+      "index-egx33",
+      "index-egx35",
+      "index-egx70",
+      "index-egx100"
+     ]
+    },
+    {
+     "slug": "equity-sector",
+     "ar": "قطاعية",
+     "en": "Sector",
+     "noteAr": "بتركّز على قطاع واحد",
+     "noteEn": "Focused on one sector",
+     "children": [
+      {
+       "slug": "sector-financial",
+       "ar": "مالي",
+       "en": "Financial",
+       "sourceSlugs": [
+        "sector-financial"
+       ]
+      },
+      {
+       "slug": "sector-real-estate",
+       "ar": "أسهم شركات عقارات",
+       "en": "Real estate company shares",
+       "sourceSlugs": [
+        "sector-real-estate"
+       ]
+      },
+      {
+       "slug": "sector-industrial",
+       "ar": "صناعي",
+       "en": "Industrial",
+       "sourceSlugs": [
+        "sector-industrial"
+       ]
+      },
+      {
+       "slug": "sector-consumer",
+       "ar": "استهلاكي",
+       "en": "Consumer",
+       "sourceSlugs": [
+        "sector-consumer"
+       ]
+      },
+      {
+       "slug": "sector-technology",
+       "ar": "تكنولوجيا",
+       "en": "Technology",
+       "sourceSlugs": [
+        "sector-technology"
+       ]
+      },
+      {
+       "slug": "sector-ipo",
+       "ar": "طروحات جديدة",
+       "en": "New listings",
+       "sourceSlugs": [
+        "sector-ipo"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "balanced",
+   "ar": "متوازنة",
+   "en": "Balanced",
+   "noteAr": "أسهم ودخل ثابت مع بعض",
+   "noteEn": "Shares and fixed income together",
+   "sourceSlugs": [
+    "balanced"
+   ]
+  },
+  {
+   "slug": "metals",
+   "ar": "معادن",
+   "en": "Metals",
+   "noteAr": "دهب وفضة من غير ما تشيلهم",
+   "noteEn": "Gold and silver without storing them",
+   "children": [
+    {
+     "slug": "gold",
+     "ar": "دهب",
+     "en": "Gold",
+     "sourceSlugs": [
+      "gold"
+     ]
+    },
+    {
+     "slug": "silver",
+     "ar": "فضة",
+     "en": "Silver",
+     "sourceSlugs": [
+      "silver"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "real-estate",
+   "ar": "عقارية",
+   "en": "Real estate",
+   "noteAr": "بتشتري أمتار في عقارات أو REIT",
+   "noteEn": "Buys property by the metre, or REITs"
+  },
+  {
+   "slug": "sukuk",
+   "ar": "صكوك",
+   "en": "Sukuk",
+   "noteAr": "تمويل متوافق مع الشريعة بعائد دوري",
+   "noteEn": "Shariah-compliant financing with regular returns"
+  },
+  {
+   "slug": "capital-preservation",
+   "ar": "حماية رأس المال",
+   "en": "Capital preservation",
+   "noteAr": "هدفها تحافظ على المبلغ الأول",
+   "noteEn": "Aims to keep your starting amount",
+   "sourceSlugs": [
+    "capital_preservation"
+   ]
+  }
+ ],
+ "legal": [
+  {
+   "kind": "terms",
+   "version": 1,
+   "ar": [
+    {
+     "title": "ميزان بيعمل إيه",
+     "body": "بيساعدك تنظّم فلوسك وتفهم خياراتك. بيحسب ويرتّب، ومش بيحرّك فلوس ومش بيشتري أو يبيع بدالك."
+    },
+    {
+     "title": "مش نصيحة استثمار",
+     "body": "الخطط والأسعار والقيمة العادلة والحكم الشرعي للتخطيط والدراسة. مش توصية بشرا أو بيع، ومش فتوى."
+    },
+    {
+     "title": "الأرقام",
+     "body": "الحسابات مبنية على اللي بتكتبه وعلى بيانات السوق المتاحة. ممكن يبقى فيها تأخير أو غلط، فراجع المصدر قبل أي قرار كبير."
+    },
+    {
+     "title": "المخاطرة",
+     "body": "الاستثمار ممكن يخسر. اللي حصل قبل كده مش ضمان للي جاي."
+    },
+    {
+     "title": "حسابك",
+     "body": "إنت مسؤول عن الباسورد والرقم السري. لو حسيت إن حد دخل، غيّرهم على طول."
+    },
+    {
+     "title": "السعر",
+     "body": "ميزان مجاني."
+    },
+    {
+     "title": "التغييرات",
+     "body": "لو الشروط اتغيرت هنقولك جوه الأبلكيشن قبل ما تبدأ."
+    }
+   ],
+   "en": [
+    {
+     "title": "What Meezan does",
+     "body": "It helps you organise your money and understand your choices. It calculates and sorts. It does not move money, buy or sell for you."
+    },
+    {
+     "title": "Not investment advice",
+     "body": "Plans, prices, fair value and Shariah verdicts are for planning and study. They are not advice to buy or sell, and not a fatwa."
+    },
+    {
+     "title": "The numbers",
+     "body": "Calculations use what you enter and the market data available. It may be late or wrong, so check the source before a big decision."
+    },
+    {
+     "title": "Risk",
+     "body": "Investments can lose money. The past does not guarantee the future."
+    },
+    {
+     "title": "Your account",
+     "body": "You are responsible for your password and PIN. If you think someone got in, change them right away."
+    },
+    {
+     "title": "Price",
+     "body": "Meezan is free."
+    },
+    {
+     "title": "Changes",
+     "body": "If the terms change, we will tell you in the app before they start."
+    }
+   ]
+  },
+  {
+   "kind": "privacy",
+   "version": 1,
+   "ar": [
+    {
+     "title": "بنحفظ إيه",
+     "body": "الاسم والسن والنوع والإيميل. والمرتب والمصاريف والأقساط والمدخرات اللي إنت بتسجّلها. وإجاباتك في أسئلة الاستثمار."
+    },
+    {
+     "title": "ليه",
+     "body": "عشان نحسبلك تصرف كام وتحوّش كام، ونرجّعلك حساباتك على أي موبايل."
+    },
+    {
+     "title": "مش بنوصل لإيه",
+     "body": "حسابك في البنك ورسايلك وصورك وجهات الاتصال. ومش بنطلب رقم كارت أو باسورد بنك."
+    },
+    {
+     "title": "بيفضل على موبايلك",
+     "body": "الرقم السري للقفل والبصمة. مش بيوصلولنا."
+    },
+    {
+     "title": "حقوقك",
+     "body": "تقدر تشوف بياناتك وتعدّلها وتحمّلها وتمسحها في أي وقت من صفحة حسابك."
+    },
+    {
+     "title": "لو مسحت حسابك",
+     "body": "بياناتك بتتمسح، ومش هنقدر نرجّعها."
+    }
+   ],
+   "en": [
+    {
+     "title": "What we keep",
+     "body": "Your name, age, gender and email. The salary, expenses, instalments and savings you enter. Your answers to the investing questions."
+    },
+    {
+     "title": "Why",
+     "body": "To work out what you can spend and save, and to bring your data back on any phone."
+    },
+    {
+     "title": "What we never access",
+     "body": "Your bank account, messages, photos and contacts. We never ask for a card number or bank password."
+    },
+    {
+     "title": "What stays on your phone",
+     "body": "Your lock PIN and fingerprint. They never reach us."
+    },
+    {
+     "title": "Your rights",
+     "body": "You can see, change, download and delete your data any time from your account page."
+    },
+    {
+     "title": "If you delete your account",
+     "body": "Your data is deleted, and we cannot bring it back."
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "version": 1,
+   "ar": [
+    {
+     "title": "رقم الرئيسية بيتحسب إزاي؟",
+     "body": "رقم الرئيسية هو كل اللي وصلك ناقص كل اللي صرفته. وبننبهك لو الرفاهية عدّت 30% أو الادخار نزل عن 20%. دوس على الرقم تشوف الحسبة كلها."
+    },
+    {
+     "title": "نسيت أسجّل مصاريف قديمة",
+     "body": "افتح مصاريفي، وبعدها الكشكول. اختار اليوم واكتبهم سطر سطر."
+    },
+    {
+     "title": "سجّلت مصروف غلط",
+     "body": "افتح مصاريفي، دوس على المصروف، وعدّله أو امسحه."
+    },
+    {
+     "title": "يعني إيه محجوز للأقساط؟",
+     "body": "فلوس لسه معاك، بس ليها ميعاد. بنفكّرك بيها عشان ماتصرفهاش."
+    },
+    {
+     "title": "إزاي بتحددوا إن السهم متوافق مع الشريعة؟",
+     "body": "لو جهة واحدة موثوقة قالت متوافق، بنكتب متوافق. دوس على الشريعة في صفحة السهم تشوف رأي كل جهة."
+    },
+    {
+     "title": "ميزان بيشتري أسهم أو صناديق؟",
+     "body": "لأ. بيحسب ويشرح بس، والشرا بتعمله إنت من شركة السمسرة أو البنك."
+    }
+   ],
+   "en": [
+    {
+     "title": "How is the Home number worked out?",
+     "body": "The Home number is everything you received minus everything you spent. We warn you if extras pass 30% or savings fall under 20%. Tap the number to see the whole sum."
+    },
+    {
+     "title": "I forgot to record old expenses",
+     "body": "Open Expenses, then the notebook. Pick the day and write them line by line."
+    },
+    {
+     "title": "I recorded an expense wrongly",
+     "body": "Open Expenses, tap the expense, then change or delete it."
+    },
+    {
+     "title": "What does set aside for instalments mean?",
+     "body": "Money you still have, but with a due date. We remind you so you don’t spend it."
+    },
+    {
+     "title": "How do you decide a stock is Shariah compliant?",
+     "body": "If one trusted source says compliant, we show compliant. Tap Shariah on the stock page to see what each source says."
+    },
+    {
+     "title": "Does Meezan buy stocks or funds?",
+     "body": "No. It only calculates and explains. You buy through a broker or bank."
+    }
+   ]
+  }
+ ],
+ "sectors": [
+  {
+   "sourceId": 12,
+   "slug": "real-estate",
+   "ar": "عقارات",
+   "en": "Real Estate",
+   "icon": "building-2",
+   "financial": false
+  },
+  {
+   "sourceId": 11,
+   "slug": "financial-services",
+   "ar": "خدمات مالية غير مصرفية",
+   "en": "Non-bank Financial Services",
+   "icon": "hand-coins",
+   "financial": true
+  },
+  {
+   "sourceId": 7,
+   "slug": "food",
+   "ar": "أغذية ومشروبات وتبغ",
+   "en": "Food, Beverages and Tobacco",
+   "icon": "utensils",
+   "financial": false
+  },
+  {
+   "sourceId": 8,
+   "slug": "health-care",
+   "ar": "رعاية صحية وأدوية",
+   "en": "Health Care and Pharmaceuticals",
+   "icon": "pill",
+   "financial": false
+  },
+  {
+   "sourceId": 4,
+   "slug": "construction",
+   "ar": "مقاولات وإنشاءات هندسية",
+   "en": "Contracting and Construction",
+   "icon": "hammer",
+   "financial": false
+  },
+  {
+   "sourceId": 2,
+   "slug": "basic-resources",
+   "ar": "موارد أساسية",
+   "en": "Basic Resources",
+   "icon": "mountain",
+   "financial": false
+  },
+  {
+   "sourceId": 1,
+   "slug": "banks",
+   "ar": "بنوك",
+   "en": "Banks",
+   "icon": "landmark",
+   "financial": true
+  },
+  {
+   "sourceId": 3,
+   "slug": "building-materials",
+   "ar": "مواد البناء",
+   "en": "Building Materials",
+   "icon": "brick-wall",
+   "financial": false
+  },
+  {
+   "sourceId": 16,
+   "slug": "travel-leisure",
+   "ar": "سياحة وترفيه",
+   "en": "Travel and Leisure",
+   "icon": "palmtree",
+   "financial": false
+  },
+  {
+   "sourceId": 14,
+   "slug": "textiles",
+   "ar": "منسوجات وسلع معمرة",
+   "en": "Textiles and Durables",
+   "icon": "shirt",
+   "financial": false
+  },
+  {
+   "sourceId": 9,
+   "slug": "technology-media",
+   "ar": "اتصالات وإعلام وتكنولوجيا المعلومات",
+   "en": "IT, Media and Communication",
+   "icon": "radio",
+   "financial": false
+  },
+  {
+   "sourceId": 15,
+   "slug": "trade",
+   "ar": "تجارة وموزعون",
+   "en": "Trade and Distributors",
+   "icon": "store",
+   "financial": false
+  },
+  {
+   "sourceId": 10,
+   "slug": "industrial",
+   "ar": "خدمات ومنتجات صناعية وسيارات",
+   "en": "Industrial Goods, Services and Automobiles",
+   "icon": "factory",
+   "financial": false
+  },
+  {
+   "sourceId": 5,
+   "slug": "education",
+   "ar": "خدمات تعليمية",
+   "en": "Education Services",
+   "icon": "graduation-cap",
+   "financial": false
+  },
+  {
+   "sourceId": 47,
+   "slug": "paper-packaging",
+   "ar": "ورق ومواد تعبئة وتغليف",
+   "en": "Paper and Packaging",
+   "icon": "package",
+   "financial": false
+  },
+  {
+   "sourceId": 13,
+   "slug": "transport",
+   "ar": "خدمات النقل والشحن",
+   "en": "Shipping and Transportation",
+   "icon": "ship",
+   "financial": false
+  },
+  {
+   "sourceId": 6,
+   "slug": "energy",
+   "ar": "طاقة وخدمات مساندة",
+   "en": "Energy and Support Services",
+   "icon": "zap",
+   "financial": false
+  },
+  {
+   "sourceId": 48,
+   "slug": "utilities",
+   "ar": "مرافق",
+   "en": "Utilities",
+   "icon": "droplets",
+   "financial": false
+  }
+ ],
+ "indices": [
+  {
+   "source": "EGX30",
+   "code": "EGX30",
+   "ar": "EGX 30",
+   "en": "EGX 30"
+  },
+  {
+   "source": "EGX 33",
+   "code": "EGX33",
+   "ar": "EGX 33",
+   "en": "EGX 33"
+  },
+  {
+   "source": "EGX35-LV",
+   "code": "EGX35-LV",
+   "ar": "EGX 35 LV",
+   "en": "EGX 35 LV"
+  },
+  {
+   "source": "EGX70",
+   "code": "EGX70",
+   "ar": "EGX 70",
+   "en": "EGX 70"
+  },
+  {
+   "source": "EGX100",
+   "code": "EGX100",
+   "ar": "EGX 100",
+   "en": "EGX 100"
+  },
+  {
+   "source": "TAMAYUZ",
+   "code": "TAMAYUZ",
+   "ar": "تميز",
+   "en": "Tamayuz"
+  }
+ ]
+}

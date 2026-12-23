@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TickerRule" xml:space="preserve"><value>كود السهم حروف إنجليزي كبيرة وأرقام، لحد 16.</value></data>
+  <data name="TickersRule" xml:space="preserve"><value>اختار من سهم لحد 50 سهم.</value></data>
+  <data name="NameRule" xml:space="preserve"><value>الاسم ناقص أو أطول من اللازم.</value></data>
+  <data name="NumberRule" xml:space="preserve"><value>الرقم لازم يكون أكبر من صفر.</value></data>
+  <data name="PercentRule" xml:space="preserve"><value>النسبة من 0 لـ 100.</value></data>
+  <data name="HighLowRule" xml:space="preserve"><value>أعلى سعر لازم يكون أكبر من أقل سعر، والسعر بينهم.</value></data>
+  <data name="CurrencyRule" xml:space="preserve"><value>العملة EGP أو USD أو EUR.</value></data>
+  <data name="SectorUnknown" xml:space="preserve"><value>القطاع ده مش موجود.</value></data>
+  <data name="StockUnknown" xml:space="preserve"><value>السهم ده مش موجود.</value></data>
+  <data name="StocksUnknown" xml:space="preserve"><value>مفيش ولا سهم من دول موجود.</value></data>
+  <data name="StockExists" xml:space="preserve"><value>الكود ده متسجّل لسهم تاني.</value></data>
+  <data name="IndexUnknown" xml:space="preserve"><value>المؤشر ده مش موجود.</value></data>
+  <data name="NotMember" xml:space="preserve"><value>السهم مش في المؤشر ده.</value></data>
+  <data name="FileUnreadable" xml:space="preserve"><value>مقدرناش نقرا الملف. ارفع ملف البورصة زي ما نزل.</value></data>
+  <data name="FileEmpty" xml:space="preserve"><value>مفيش أسهم في الملف.</value></data>
+  <data name="PdfRule" xml:space="preserve"><value>ارفع ملف PDF أصغر من 10 ميجا.</value></data>
+  <data name="SourceRule" xml:space="preserve"><value>الجهة دي مش معروفة.</value></data>
+  <data name="BothLists" xml:space="preserve"><value>فيه أسهم في القايمتين. كل سهم في قايمة واحدة.</value></data>
+  <data name="GrowthRows" xml:space="preserve"><value>ابعت من صف لحد 500 صف، وكل سهم مرة واحدة.</value></data>
+  <data name="SourceDown" xml:space="preserve"><value>المصدر مرجّعش بيانات. اللي عندنا زي ما هو.</value></data>
+  <data name="JobUnknown" xml:space="preserve"><value>المهمة دي مش موجودة.</value></data>
+  <data name="ScheduleRule" xml:space="preserve"><value>الميعاد لازم يكون cron من 5 أجزاء، زي 0 16 * * 0-4.</value></data>
+  <data name="JobStarted" xml:space="preserve"><value>بدأت. النتيجة هتظهر في سجل المزامنة.</value></data>
+  <data name="JobRunning" xml:space="preserve"><value>المهمة شغالة دلوقتي.</value></data>
+  <data name="JobsOff" xml:space="preserve"><value>المهام مقفولة على الجهاز ده.</value></data>
+</root>
