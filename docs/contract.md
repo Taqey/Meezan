@@ -96,6 +96,10 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - The 3 extra emergency months need dependants as well as no second income.
 - Suggested transfers never pass the surplus or what is missing, even after rounding.
 - Health score (proposal, owner to approve): emergency 30 = saved ÷ target; debt 25 full up to 36% of income and 0 at 50%; surplus 25 full at 20% of income; plan 20 falls as extras pass their limit.
+- `POST /auth/reset` returns no `data` when the account has 2FA: the password is changed and the user signs in normally.
+- A payment that starts a period without `leftover` carries nothing over, so the app always asks and sends it.
+- `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
+- `noCommitments` with either value closes the commitments question in setup.
 - `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.
 - `capacityReasons`: needSoon, horizon, income, onlyIncome, age, emergency.
 

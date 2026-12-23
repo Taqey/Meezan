@@ -6,6 +6,7 @@ using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Auth;
 using Meezan.WebApi.Common;
 using Meezan.WebApi.Extensions;
+using Meezan.WebApi.HostingV1;
 using Meezan.WebApi.Middleware;
 using Meezan.WebApi.Services.Caching;
 using Microsoft.AspNetCore.Authentication;
@@ -21,6 +22,13 @@ using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Local runs only /api/v1. Everything below is the old API and goes away with its last handler.
+if (builder.Environment.IsEnvironment(LocalMachine.EnvironmentName))
+{
+    await MeezanApiV1.RunAsync(builder);
+    return;
+}
 
 // Tune ThreadPool and Kestrel for high-concurrency bursts
 System.Threading.ThreadPool.SetMinThreads(200, 200);
@@ -58,6 +66,11 @@ builder.Services.AddScoped<Meezan.Application.Common.Interfaces.Security.ICurren
 
 // Add Controllers with Unicode-safe JSON (Arabic chars must NOT be escaped to \uXXXX)
 builder.Services.AddControllers()
+    .ConfigureApplicationPartManager(parts =>
+    {
+        parts.FeatureProviders.Remove(parts.FeatureProviders.OfType<Microsoft.AspNetCore.Mvc.Controllers.ControllerFeatureProvider>().Single());
+        parts.FeatureProviders.Add(new V1ControllersOnly(isV1: false));
+    })
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Encoder =
