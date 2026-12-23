@@ -1,11 +1,27 @@
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Domain.Money;
+using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Infrastructure.ReadServicesV1.Money;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Repositories;
 
 internal sealed class MoneyRepository(MeezanDbContext context) : IMoneyRepository
 {
+    public async Task<MoneyFacts> GetFactsAsync(string userId, DateOnly today, CancellationToken cancellationToken = default)
+    {
+        await context.Database.OpenConnectionAsync(cancellationToken);
+        try
+        {
+            return await MoneyFactsReader.ReadAsync(context.Database.GetDbConnection(), context.Database.CurrentTransaction?.GetDbTransaction(), userId, today, cancellationToken);
+        }
+        finally
+        {
+            await context.Database.CloseConnectionAsync();
+        }
+    }
+
     public Task<MoneySetup?> GetSetupAsync(string userId, CancellationToken cancellationToken = default) =>
         context.MoneySetups.SingleOrDefaultAsync(x => x.UserId == userId, cancellationToken);
 
@@ -24,6 +40,9 @@ internal sealed class MoneyRepository(MeezanDbContext context) : IMoneyRepositor
 
     public Task<Payment?> GetPaymentByClientIdAsync(string userId, string clientId, CancellationToken cancellationToken = default) =>
         context.Payments.SingleOrDefaultAsync(x => x.UserId == userId && x.ClientId == clientId, cancellationToken);
+
+    public Task<Payment?> GetPaymentAsync(string userId, long id, CancellationToken cancellationToken = default) =>
+        context.Payments.SingleOrDefaultAsync(x => x.UserId == userId && x.Id == id, cancellationToken);
 
     public Task<Payment?> GetLatestPaymentAsync(string userId, CancellationToken cancellationToken = default) =>
         context.Payments.Where(x => x.UserId == userId).OrderByDescending(x => x.ReceivedOn).ThenByDescending(x => x.Id).FirstOrDefaultAsync(cancellationToken);

@@ -20,6 +20,9 @@ public class CurrentUser : ICurrentUser
         _httpContextAccessor.HttpContext?.User?.Identity?.Name
         ?? (_httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated == true ? "admin" : null);
 
+    public Guid? SessionId =>
+        Guid.TryParse(_httpContextAccessor.HttpContext?.User?.FindFirstValue("sid"), out var id) ? id : null;
+
     public bool IsAuthenticated =>
         _httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
 }

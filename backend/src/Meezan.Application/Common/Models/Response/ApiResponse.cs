@@ -8,6 +8,9 @@ public sealed class ApiResponse : IApiResponse
     public string Message { get; set; } = string.Empty;
     public ErrorType? ErrorType { get; set; }
 
+    /// <summary>A stable key the client can act on, next to the sentence.</summary>
+    public string? Code { get; set; }
+
     public static ApiResponse Success(string message = "")
         => new() { IsSuccess = true, Message = message };
 

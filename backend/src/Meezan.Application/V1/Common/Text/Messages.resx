@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Done" xml:space="preserve"><value>تمام.</value></data>
+  <data name="Saved" xml:space="preserve"><value>اتحفظ.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>اتمسح.</value></data>
+  <data name="Undone" xml:space="preserve"><value>رجعناها زي ما كانت.</value></data>
+  <data name="InvalidRequest" xml:space="preserve"><value>فيه بيانات ناقصة أو مش مكتوبة صح.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>مالقيناش اللي بتدوّر عليه.</value></data>
+  <data name="ServerError" xml:space="preserve"><value>حصلت مشكلة عندنا. جرّب تاني.</value></data>
+  <data name="TooManyRequests" xml:space="preserve"><value>محاولات كتير. استنى شوية وجرّب تاني.</value></data>
+  <data name="SignInFirst" xml:space="preserve"><value>سجّل دخولك الأول.</value></data>
+  <data name="NotAllowed" xml:space="preserve"><value>مش مسموحلك بده.</value></data>
+  <data name="ChangedMeanwhile" xml:space="preserve"><value>البيانات اتغيّرت من مكان تاني. افتح الشاشة تاني.</value></data>
+  <data name="AlreadyExists" xml:space="preserve"><value>ده متسجّل قبل كده.</value></data>
+  <data name="EmailInvalid" xml:space="preserve"><value>اكتب إيميل صحيح.</value></data>
+  <data name="PasswordRule" xml:space="preserve"><value>كلمة السر 8 حروف على الأقل، فيها حرف إنجليزي صغير ورقم.</value></data>
+  <data name="PasswordNotNew" xml:space="preserve"><value>اختار كلمة سر غير القديمة.</value></data>
+  <data name="PasswordWrong" xml:space="preserve"><value>كلمة السر مش صح.</value></data>
+  <data name="LoginFailed" xml:space="preserve"><value>الإيميل أو كلمة السر مش صح.</value></data>
+  <data name="LockedOut" xml:space="preserve"><value>محاولات غلط كتير. جرّب بعد ربع ساعة.</value></data>
+  <data name="CodeSent" xml:space="preserve"><value>لو الإيميل ده ينفع، هيوصلك كود دلوقتي.</value></data>
+  <data name="CodeWrong" xml:space="preserve"><value>الكود مش صح أو وقته خلص.</value></data>
+  <data name="VerifyEmailFirst" xml:space="preserve"><value>أكّد إيميلك الأول. بعتنالك كود.</value></data>
+  <data name="SessionExpired" xml:space="preserve"><value>الجلسة خلصت. سجّل دخولك تاني.</value></data>
+  <data name="SignedOut" xml:space="preserve"><value>خرجت من حسابك.</value></data>
+  <data name="PasswordChanged" xml:space="preserve"><value>كلمة السر اتغيّرت.</value></data>
+  <data name="TwoFactorOn" xml:space="preserve"><value>التحقق بخطوتين شغال.</value></data>
+  <data name="TwoFactorOff" xml:space="preserve"><value>التحقق بخطوتين اتقفل.</value></data>
+  <data name="TwoFactorAlreadyOn" xml:space="preserve"><value>التحقق بخطوتين شغال فعلاً.</value></data>
+  <data name="TwoFactorNotOn" xml:space="preserve"><value>التحقق بخطوتين مش شغال.</value></data>
+  <data name="AccountDeleted" xml:space="preserve"><value>حسابك وكل بياناتك اتمسحوا.</value></data>
+  <data name="NameRule" xml:space="preserve"><value>اكتب الاسم، لحد 50 حرف.</value></data>
+  <data name="BirthYearRule" xml:space="preserve"><value>السن لازم يكون 16 سنة أو أكتر.</value></data>
+  <data name="IncomeKindsRule" xml:space="preserve"><value>اختار نوع دخل واحد على الأقل.</value></data>
+  <data name="DependantsRule" xml:space="preserve"><value>عدد اللي بتعولهم من 0 لـ 30.</value></data>
+  <data name="TermsRequired" xml:space="preserve"><value>وافق على الشروط وسياسة الخصوصية.</value></data>
+  <data name="AmountRule" xml:space="preserve"><value>اكتب مبلغ أكبر من صفر.</value></data>
+  <data name="AmountTooBig" xml:space="preserve"><value>المبلغ أكبر من اللي نقدر نسجّله.</value></data>
+  <data name="AmountNotNegative" xml:space="preserve"><value>المبلغ ماينفعش يكون أقل من صفر.</value></data>
+  <data name="DateNotFuture" xml:space="preserve"><value>التاريخ ماينفعش يكون بعد النهارده.</value></data>
+  <data name="DateTooOld" xml:space="preserve"><value>التاريخ قديم أوي.</value></data>
+  <data name="DayRule" xml:space="preserve"><value>اليوم من 1 لـ 31.</value></data>
+  <data name="NoteRule" xml:space="preserve"><value>الملاحظة لحد 200 حرف.</value></data>
+  <data name="ClientIdRule" xml:space="preserve"><value>رقم العملية ناقص.</value></data>
+  <data name="CategoryUnknown" xml:space="preserve"><value>اختار نوع المصروف.</value></data>
+  <data name="BulkRule" xml:space="preserve"><value>سجّل من مصروف واحد لـ 200 في المرة.</value></data>
+  <data name="ExpenseSaved" xml:space="preserve"><value>اتخصم من اللي معاك.</value></data>
+  <data name="PaymentSaved" xml:space="preserve"><value>زادت على اللي معاك.</value></data>
+  <data name="PaymentStartedMonth" xml:space="preserve"><value>بدأنا شهر جديد.</value></data>
+  <data name="PaymentToSavings" xml:space="preserve"><value>دخلت مدخراتك.</value></data>
+  <data name="PaymentToDebt" xml:space="preserve"><value>اتخصمت من السلف.</value></data>
+  <data name="PaymentDestinationRule" xml:space="preserve"><value>الفلوس اللي بتبدأ شهر بتفضل معاك.</value></data>
+  <data name="PaymentNoDebt" xml:space="preserve"><value>مفيش سلف متسجّلة عليك.</value></data>
+  <data name="PaymentNotLatest" xml:space="preserve"><value>تقدر ترجّع آخر فلوس وصلتك بس.</value></data>
+  <data name="PageRule" xml:space="preserve"><value>الصفحة تبدأ من 1، والعدد لحد 50.</value></data>
+  <data name="RangeRule" xml:space="preserve"><value>بداية المدة لازم تكون قبل نهايتها.</value></data>
+  <data name="Commitment_School" xml:space="preserve"><value>مدرسة أو جامعة</value></data>
+  <data name="Commitment_Gameya" xml:space="preserve"><value>جمعية</value></data>
+  <data name="Commitment_Mobile" xml:space="preserve"><value>موبايل</value></data>
+  <data name="Commitment_Appliances" xml:space="preserve"><value>أجهزة وأدوات منزلية</value></data>
+  <data name="Commitment_Fittings" xml:space="preserve"><value>تركيبات، تكييف أو مطبخ</value></data>
+  <data name="Commitment_Car" xml:space="preserve"><value>عربية</value></data>
+  <data name="Commitment_Flat" xml:space="preserve"><value>شقة</value></data>
+  <data name="Commitment_Loan" xml:space="preserve"><value>قرض</value></data>
+  <data name="Commitment_CreditCard" xml:space="preserve"><value>كارت ائتمان</value></data>
+  <data name="Commitment_Borrowed" xml:space="preserve"><value>سلفة من حد</value></data>
+  <data name="Commitment_CarLicence" xml:space="preserve"><value>رخصة العربية</value></data>
+  <data name="Commitment_Insurance" xml:space="preserve"><value>تأمين</value></data>
+  <data name="Commitment_Eid" xml:space="preserve"><value>لبس العيد</value></data>
+  <data name="Commitment_Ramadan" xml:space="preserve"><value>رمضان</value></data>
+  <data name="Commitment_Summer" xml:space="preserve"><value>مصيف</value></data>
+  <data name="Commitment_Other" xml:space="preserve"><value>حاجة تانية</value></data>
+  <data name="Mail_Verify_Subject" xml:space="preserve"><value>كود تأكيد حسابك في ميزان</value></data>
+  <data name="Mail_Verify_Body" xml:space="preserve"><value>الكود بتاعك: {0}
+صالح لدقايق قليلة. لو مش إنت اللي طلبته، تجاهل الرسالة.</value></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>كود تغيير كلمة السر في ميزان</value></data>
+  <data name="Mail_Reset_Body" xml:space="preserve"><value>الكود بتاعك: {0}
+صالح لدقايق قليلة. لو مش إنت اللي طلبته، كلمة السر بتاعتك زي ما هي.</value></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>عندك حساب فعلاً في ميزان</value></data>
+  <data name="Mail_Exists_Body" xml:space="preserve"><value>حد حاول يعمل حساب بالإيميل ده، وإنت عندك حساب فعلاً. سجّل دخولك، أو اختار «نسيت كلمة السر».</value></data>
+  <data name="PasswordChangedSignIn" xml:space="preserve"><value>كلمة السر اتغيّرت. سجّل دخولك بيها.</value></data>
+</root>
