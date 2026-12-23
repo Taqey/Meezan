@@ -12,6 +12,7 @@ beforeEach(() => {
   mockServer.delay = 0;
   mockServer.offline = false;
   mockServer.failNext = 0;
+  mockServer.refuseNext = 0;
   mockServer.use('over');
   useOutbox.getState().clear();
   useSession.getState().save({ accessToken: 'a', refreshToken: 'r', expiresAt: '2099-01-01T00:00:00Z' });
@@ -20,14 +21,14 @@ beforeEach(() => {
 describe('expense outbox', () => {
   it('sends at once when there is a network', async () => {
     const before = (await api.get<HomeDto>('/home')).inHand;
-    const result = await useOutbox.getState().add(expense('one'));
+    const { result } = await useOutbox.getState().add(expense('one'));
     expect(result?.inHand).toBe(before - 85);
     expect(useOutbox.getState().waiting).toHaveLength(0);
   });
 
   it('keeps the expense on the phone without a network and sends it later', async () => {
     mockServer.offline = true;
-    await expect(useOutbox.getState().add(expense('two'))).resolves.toBeUndefined();
+    await expect(useOutbox.getState().add(expense('two'))).resolves.toEqual({ saved: false });
     expect(outboxStorage.list()).toHaveLength(1);
     mockServer.offline = false;
     await expect(useOutbox.getState().flush()).resolves.toBe(1);
@@ -43,8 +44,30 @@ describe('expense outbox', () => {
 
   it('keeps waiting when the server has a problem', async () => {
     mockServer.failNext = 1;
-    await expect(useOutbox.getState().add(expense('four'))).resolves.toBeUndefined();
+    await expect(useOutbox.getState().add(expense('four'))).resolves.toEqual({ saved: false });
     expect(useOutbox.getState().waiting).toHaveLength(1);
+  });
+
+  it('sends an expense once when saving and syncing start together', async () => {
+    mockServer.calls.length = 0;
+    const saving = useOutbox.getState().add(expense('both'));
+    const syncing = useOutbox.getState().flush();
+    const [saved] = await Promise.all([saving, syncing]);
+    expect(saved.saved).toBe(true);
+    expect(mockServer.calls.filter((c) => c.method === 'POST')).toHaveLength(1);
+    expect(useOutbox.getState().waiting).toHaveLength(0);
+  });
+
+  it('takes a 409 for its own id as already saved', async () => {
+    mockServer.refuseNext = 409;
+    await expect(useOutbox.getState().add(expense('mine'))).resolves.toEqual({ saved: true });
+    expect(outboxStorage.list()).toHaveLength(0);
+  });
+
+  it('gives up on an expense the server refuses, and says so', async () => {
+    mockServer.refuseNext = 422;
+    await expect(useOutbox.getState().add(expense('bad'))).rejects.toMatchObject({ status: 422 });
+    expect(outboxStorage.list()).toHaveLength(0);
   });
 
   it('shares one round between callers', async () => {

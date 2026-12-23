@@ -1,11 +1,11 @@
 import type { ExpenseBody } from '@meezan/core/contracts/money/ExpenseBody';
-import type { MoneyWriteResultDto } from '@meezan/core/contracts/money/MoneyWriteResultDto';
 import { useCallback } from 'react';
 import { useWarningText } from '@/components/money/useWarningText';
 import { dayParts } from '@/lib/dates/dayParts';
 import { useMonthName } from '@/lib/dates/useMonthName';
 import type { FeedItem } from '@/components/money/ExpenseFeed';
 import { newId } from '@/lib/ids/newId';
+import type { SendOutcome } from '@/lib/offline/outboxStore';
 import { useOutbox } from '@/lib/offline/outboxStore';
 import { useHome } from '@/lib/queries/useHome';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
@@ -28,34 +28,36 @@ export function useSaveExpense() {
   const refresh = useRefreshMoney();
   const periodStart = useHome().data?.period.start;
 
-  const say = useCallback((on: string, result: MoneyWriteResultDto | undefined, undo: () => void, fallback?: string) => {
+  const say = useCallback((on: string, { saved, result }: SendOutcome, undo: () => void, fallback?: string) => {
     if (result?.warning) { toast(warningText(result.warning), { undo, long: true }); return; }
     const earlier = periodStart !== undefined && on < periodStart;
-    toast(!result ? t('entry.doneOffline') : (fallback ?? (earlier ? t('entry.doneOther', { month: month(dayParts(on).month) }) : t('entry.done'))), { undo });
+    toast(!saved ? t('entry.doneOffline') : (fallback ?? (earlier ? t('entry.doneOther', { month: month(dayParts(on).month) }) : t('entry.done'))), { undo });
   }, [month, periodStart, t, warningText]);
 
   const add = useCallback(async (input: ExpenseInput): Promise<() => void> => {
     const body: ExpenseBody = { clientId: newId(), ...input };
-    const result = await useOutbox.getState().add(body);
+    const outcome = await useOutbox.getState().add(body);
     refresh();
+    const id = outcome.result?.id;
     const undo = () => {
       useOutbox.getState().drop(body.clientId);
-      if (result?.id !== undefined) void expensesApi.remove(result.id).then(refresh);
+      if (id !== undefined) void expensesApi.remove(id).then(refresh);
     };
-    return () => say(input.on, result, undo);
+    return () => say(input.on, outcome, undo);
   }, [refresh, say]);
 
   const change = useCallback(async (old: FeedItem, input: ExpenseInput): Promise<() => void> => {
-    const { id } = old;
+    // An expense that is just arriving gets its server id first, so the change is not lost.
+    const id = old.id ?? (await useOutbox.getState().onItsWay(old.clientId))?.result?.id;
     const body: ExpenseBody = { clientId: old.clientId, ...input };
     if (id === undefined) {
-      const result = await useOutbox.getState().add(body);
+      const outcome = await useOutbox.getState().add(body);
       refresh();
-      return () => say(input.on, result, () => void useOutbox.getState().add({ ...body, ...old }).then(refresh), t('entry.edited'));
+      return () => say(input.on, outcome, () => void useOutbox.getState().add({ ...body, ...old }).then(refresh), t('entry.edited'));
     }
     const result = await expensesApi.update(id, body);
     refresh();
-    return () => say(input.on, result, () => void expensesApi.update(id, { clientId: old.clientId, amount: old.amount, categoryId: old.categoryId, on: old.on, note: old.note }).then(refresh), t('entry.edited'));
+    return () => say(input.on, { saved: true, result }, () => void expensesApi.update(id, { clientId: old.clientId, amount: old.amount, categoryId: old.categoryId, on: old.on, note: old.note }).then(refresh), t('entry.edited'));
   }, [refresh, say, t]);
 
   const remove = useCallback(async (old: FeedItem): Promise<() => void> => {

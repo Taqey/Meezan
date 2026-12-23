@@ -5,8 +5,8 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 import { guessCategory } from '@/lib/expenses/guessCategory';
 import { useCategories } from '@/lib/expenses/useCategories';
 import { newId } from '@/lib/ids/newId';
-import { parseLine } from './parseLine';
-import type { NotebookLine } from './parseLine';
+import { parseLine } from '@/lib/expenses/parseLine';
+import type { NotebookLine } from '@/lib/expenses/parseLine';
 
 export interface NotebookRow extends NotebookLine {
   id: string;
