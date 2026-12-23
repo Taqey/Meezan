@@ -1,0 +1,32 @@
+using Meezan.Application.V1.Contracts.Money;
+using Meezan.Domain.Money.Rules;
+
+namespace Meezan.Application.V1.Money.Helpers;
+
+/// <summary>Which periods the statistics show: 8 weeks, 12 of the user's months, 5 years.</summary>
+public static class StatsPeriods
+{
+    private const int Weeks = 8;
+    private const int Months = 12;
+    private const int Years = 5;
+
+    /// <summary>The first day needed, before the real month starts are known.</summary>
+    public static DateOnly From(StatsUnit unit, DateOnly today, DateOnly monthStart) => unit switch
+    {
+        StatsUnit.Week => SpendingStats.WeekStarts(today, Weeks)[0],
+        StatsUnit.Year => SpendingStats.YearStarts(today, Years)[0],
+        _ => monthStart.AddMonths(-Months),
+    };
+
+    public static IReadOnlyList<DateOnly> Starts(StatsUnit unit, DateOnly today, DateOnly monthStart, IReadOnlyList<DateOnly> knownMonths) => unit switch
+    {
+        StatsUnit.Week => SpendingStats.WeekStarts(today, Weeks),
+        StatsUnit.Year => SpendingStats.YearStarts(today, Years),
+        _ => MonthBounds.Starts(monthStart, knownMonths, Months),
+    };
+
+    /// <summary>One week of rent would dwarf the others.</summary>
+    public static bool LeavesOutRent(StatsUnit unit) => unit == StatsUnit.Week;
+
+    public static string Key(DateOnly start) => start.ToString("yyyy-MM-dd");
+}

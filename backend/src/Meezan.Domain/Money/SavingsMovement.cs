@@ -50,6 +50,10 @@ public sealed class SavingsMovement
     public static SavingsMovement Borrow(Commitment debt, decimal amount, DateOnly day, DateTime now) =>
         New(debt.UserId, SavingsMovementKind.Borrow, Positive(amount), 0, day, now, debt: debt);
 
+    /// <summary>Money that was set aside for a commitment in earlier months, taken back to the hand.</summary>
+    public static SavingsMovement TakeReserve(Commitment commitment, decimal amount, DateOnly day, DateTime now) =>
+        New(commitment.UserId, SavingsMovementKind.Cover, Positive(amount), 0, day, now, debt: commitment);
+
     private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null) =>
         new()
         {

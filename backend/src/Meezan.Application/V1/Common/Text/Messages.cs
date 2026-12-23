@@ -63,6 +63,19 @@ public static class Messages
     public static string PageRule => Get(nameof(PageRule));
     public static string RangeRule => Get(nameof(RangeRule));
     public static string PasswordChangedSignIn => Get(nameof(PasswordChangedSignIn));
+    public static string CommitmentTermsRule => Get(nameof(CommitmentTermsRule));
+    public static string GameyaRule => Get(nameof(GameyaRule));
+    public static string CommitmentPaid => Get(nameof(CommitmentPaid));
+    public static string CommitmentFinished => Get(nameof(CommitmentFinished));
+    public static string CommitmentNotPaid => Get(nameof(CommitmentNotPaid));
+    public static string PayoutNotYet => Get(nameof(PayoutNotYet));
+    public static string PlaceRule => Get(nameof(PlaceRule));
+    public static string MovedToSavings => Get(nameof(MovedToSavings));
+    public static string NothingLeft => Get(nameof(NothingLeft));
+    public static string NotEnoughSaved => Get(nameof(NotEnoughSaved));
+    public static string Covered => Get(nameof(Covered));
+    public static string CannotUndo => Get(nameof(CannotUndo));
+    public static string PeriodUnknown => Get(nameof(PeriodUnknown));
 
     public static string Get(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 }

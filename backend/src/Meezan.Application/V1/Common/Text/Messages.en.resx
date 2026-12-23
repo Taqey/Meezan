@@ -83,4 +83,17 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Mail_Exists_Subject" xml:space="preserve"><value>You already have a Meezan account</value></data>
   <data name="Mail_Exists_Body" xml:space="preserve"><value>Someone tried to sign up with this email, and you already have an account. Sign in, or choose "Forgot password".</value></data>
   <data name="PasswordChangedSignIn" xml:space="preserve"><value>Password changed. Sign in with it.</value></data>
+  <data name="CommitmentTermsRule" xml:space="preserve"><value>Check the commitment: amount, how often and how many payments.</value></data>
+  <data name="GameyaRule" xml:space="preserve"><value>Check the gam'eya: the payout and its month.</value></data>
+  <data name="CommitmentPaid" xml:space="preserve"><value>Marked as paid.</value></data>
+  <data name="CommitmentFinished" xml:space="preserve"><value>No payments are left.</value></data>
+  <data name="CommitmentNotPaid" xml:space="preserve"><value>This is not paid this month.</value></data>
+  <data name="PayoutNotYet" xml:space="preserve"><value>The payout is not due yet, or was already received.</value></data>
+  <data name="PlaceRule" xml:space="preserve"><value>The place can be up to 100 letters.</value></data>
+  <data name="MovedToSavings" xml:space="preserve"><value>Moved to your savings.</value></data>
+  <data name="NothingLeft" xml:space="preserve"><value>There is nothing left to move.</value></data>
+  <data name="NotEnoughSaved" xml:space="preserve"><value>The amount is larger than what is there.</value></data>
+  <data name="Covered" xml:space="preserve"><value>Covered.</value></data>
+  <data name="CannotUndo" xml:space="preserve"><value>This cannot be undone now, the money moved after it.</value></data>
+  <data name="PeriodUnknown" xml:space="preserve"><value>This period does not exist.</value></data>
 </root>

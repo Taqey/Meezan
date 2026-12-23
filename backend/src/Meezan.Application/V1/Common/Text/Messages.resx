@@ -83,4 +83,17 @@
   <data name="Mail_Exists_Subject" xml:space="preserve"><value>عندك حساب فعلاً في ميزان</value></data>
   <data name="Mail_Exists_Body" xml:space="preserve"><value>حد حاول يعمل حساب بالإيميل ده، وإنت عندك حساب فعلاً. سجّل دخولك، أو اختار «نسيت كلمة السر».</value></data>
   <data name="PasswordChangedSignIn" xml:space="preserve"><value>كلمة السر اتغيّرت. سجّل دخولك بيها.</value></data>
+  <data name="CommitmentTermsRule" xml:space="preserve"><value>راجع القسط: المبلغ وكل قد إيه وعدد الأقساط.</value></data>
+  <data name="GameyaRule" xml:space="preserve"><value>راجع الجمعية: المبلغ اللي هتقبضه وشهر القبض.</value></data>
+  <data name="CommitmentPaid" xml:space="preserve"><value>اتسجّل إنه اتدفع.</value></data>
+  <data name="CommitmentFinished" xml:space="preserve"><value>مفيش أقساط فاضلة.</value></data>
+  <data name="CommitmentNotPaid" xml:space="preserve"><value>القسط ده مش مدفوع الشهر ده.</value></data>
+  <data name="PayoutNotYet" xml:space="preserve"><value>لسه ميعاد القبض ماجاش، أو قبضتها قبل كده.</value></data>
+  <data name="PlaceRule" xml:space="preserve"><value>اكتب المكان في 100 حرف.</value></data>
+  <data name="MovedToSavings" xml:space="preserve"><value>زادت مدخراتك.</value></data>
+  <data name="NothingLeft" xml:space="preserve"><value>مفيش فلوس باقية تتحوّل.</value></data>
+  <data name="NotEnoughSaved" xml:space="preserve"><value>المبلغ أكبر من اللي متاح هناك.</value></data>
+  <data name="Covered" xml:space="preserve"><value>اتغطّت.</value></data>
+  <data name="CannotUndo" xml:space="preserve"><value>ماينفعش نرجّعها دلوقتي، الفلوس اتحركت بعدها.</value></data>
+  <data name="PeriodUnknown" xml:space="preserve"><value>المدة دي مش موجودة.</value></data>
 </root>
