@@ -29,7 +29,7 @@ public sealed class PriceCleanerTests
         Assert.Equal(split, Drop(PriceCleaner.MovingLimit, split));
         Assert.Empty(_report);
         PriceCleaner.ReportUnexplained(Days(split), PriceCleaner.MovingLimit, _report.Add);
-        Assert.Contains("UNEXPLAINED step from 2159", Assert.Single(_report));
+        Assert.Contains("REVIEW: unexplained drop from 2159", Assert.Single(_report));
     }
 
     [Fact]

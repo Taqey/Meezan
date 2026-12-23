@@ -42,19 +42,18 @@ internal sealed class StockHistorySeeder(MeezanDbContext sql, MeezanMongoContext
             if (raw[^1].Day < today) raw.Add(new PricePoint(today, quote.Price));
             var clean = PriceCleaner.DropSpikes(raw, SplitAdjuster.SmallestAction, reason => log.Reject($"Stock {ticker}: {reason}"));
             var (adjusted, adjustments) = SplitAdjuster.Adjust(clean);
-            foreach (var adjustment in adjustments) log.Reject($"Stock {ticker}: earlier prices multiplied by {adjustment.Ratio:0.######}, corporate action on {adjustment.Day:yyyy-MM-dd} ({adjustment.Before:0.####} to {adjustment.After:0.####}).{(adjustment.NeedsReview ? " REVIEW: the price rose, so it is not a split or a bonus issue." : "")}");
-            PriceCleaner.ReportUnexplained(adjusted, SplitAdjuster.SmallestAction, reason => log.Reject($"Stock {ticker}: {reason}"));
+            foreach (var adjustment in adjustments) log.Reject($"Stock {ticker}: earlier prices multiplied by {adjustment.Ratio:0.######}, corporate action on {adjustment.Day:yyyy-MM-dd} ({adjustment.Before:0.####} to {adjustment.After:0.####}).");
+            toReview += PriceCleaner.ReportUnexplained(adjusted, SplitAdjuster.SmallestAction, reason => log.Reject($"Stock {ticker}: {reason}"));
             await prices.UpsertAsync(PriceSeriesKind.Stock, ticker, adjusted, cancellationToken);
             await WriteAuditAsync(ticker, adjustments, cancellationToken);
             (stocks, points, actions) = (stocks + 1, points + adjusted.Count, actions + adjustments.Count);
-            toReview += adjustments.Count(x => x.NeedsReview);
         }
 
         log.Reject("Index history skipped: the only file is EGX100EWI, which ends 18% above EGX 100, so it is another index.");
         log.Count("stocks with history", stocks);
         log.Count("stock price days", points);
         log.Count("corporate actions", actions);
-        log.Count("actions to review", toReview);
+        log.Count("steps to review", toReview);
     }
 
     private async Task WriteAuditAsync(string ticker, List<SplitAdjustment> adjustments, CancellationToken cancellationToken)

@@ -39,10 +39,12 @@ public sealed class SplitAdjusterTests
     }
 
     [Fact]
-    public void A_rise_past_the_limit_is_adjusted_but_marked_for_review()
+    public void A_rise_past_the_limit_is_a_real_move()
     {
-        var adjustment = Assert.Single(SplitAdjuster.Adjust(Daily(10, 10, 10, 10, 10, 10, 13, 13, 13, 13, 13, 13)).Adjustments);
-        Assert.Equal((1.3m, true), (adjustment.Ratio, adjustment.NeedsReview));
+        var prices = Daily(10, 10, 10, 10, 10, 10, 13, 13, 13, 13, 13, 13);
+        var result = SplitAdjuster.Adjust(prices);
+        Assert.Empty(result.Adjustments);
+        Assert.Equal(prices, result.Points);
     }
 
     [Fact]

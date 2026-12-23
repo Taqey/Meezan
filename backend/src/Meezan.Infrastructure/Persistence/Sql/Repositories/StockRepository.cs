@@ -16,8 +16,15 @@ internal sealed class StockRepository(MeezanDbContext context) : IStockRepositor
         context.Stocks.SingleOrDefaultAsync(x => x.Ticker == ticker, cancellationToken);
 
     public Task<Stock?> GetWithNumbersAsync(string ticker, CancellationToken cancellationToken = default) =>
-        context.Stocks.Include(x => x.Quote).Include(x => x.Fundamentals).Include(x => x.Valuation).Include(x => x.Levels)
-            .SingleOrDefaultAsync(x => x.Ticker == ticker, cancellationToken);
+        WithNumbers().SingleOrDefaultAsync(x => x.Ticker == ticker, cancellationToken);
+
+    public async Task<IReadOnlyList<Stock>> GetManyAsync(IReadOnlyCollection<string> tickers, CancellationToken cancellationToken = default) =>
+        await context.Stocks.Where(x => tickers.Contains(x.Ticker)).OrderBy(x => x.Ticker).ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Stock>> GetManyWithNumbersAsync(IReadOnlyCollection<string>? tickers, CancellationToken cancellationToken = default) =>
+        await WithNumbers().Where(x => tickers == null ? x.IsActive : tickers.Contains(x.Ticker)).OrderBy(x => x.Ticker).ToListAsync(cancellationToken);
 
     public void Add(Stock stock) => context.Add(stock);
+
+    private IQueryable<Stock> WithNumbers() => context.Stocks.Include(x => x.Quote).Include(x => x.Fundamentals).Include(x => x.Valuation).Include(x => x.Levels);
 }
