@@ -100,6 +100,8 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - A payment that starts a period without `leftover` carries nothing over, so the app always asks and sends it.
 - `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
 - `noCommitments` with either value closes the commitments question in setup.
+- `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. Only `moneyMarket` funds count for the emergency fund.
+- Google sign-in has no endpoint yet; the button says it is coming.
 - `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.
 - `capacityReasons`: needSoon, horizon, income, onlyIncome, age, emergency.
 
