@@ -1,1 +1,1 @@
-export type StepCode = 'setup' | 'closeGap' | 'coverOverspend' | 'slowExtras' | 'dueSoon' | 'payHighDebt' | 'fillEmergency' | 'saveAnything' | 'startInvesting' | 'onTrack';
+export type StepCode = 'setup' | 'recordIncome' | 'closeGap' | 'coverOverspend' | 'slowExtras' | 'dueSoon' | 'payHighDebt' | 'fillEmergency' | 'saveAnything' | 'startInvesting' | 'onTrack';

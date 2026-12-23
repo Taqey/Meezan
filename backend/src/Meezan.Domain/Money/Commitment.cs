@@ -46,7 +46,8 @@ public sealed class Commitment
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(terms.Amount);
         ArgumentOutOfRangeException.ThrowIfNegative(terms.EveryMonths);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(terms.EveryMonths, 60);
-        ArgumentOutOfRangeException.ThrowIfNegative(terms.AlreadyReserved);
+        // A subtraction can give a decimal zero with a minus sign, which ThrowIfNegative refuses.
+        ArgumentOutOfRangeException.ThrowIfLessThan(terms.AlreadyReserved, 0);
         if (terms.PaymentsLeft is { } left) ArgumentOutOfRangeException.ThrowIfNegative(left);
         if (terms.PaymentsLeft > terms.PaymentsTotal) throw new ArgumentException("Payments left cannot pass the total.", nameof(terms));
         if ((terms.Type == CommitmentType.Gameya) != (terms.Gameya is not null)) throw new ArgumentException("Gam'eya terms belong to a gam'eya, and it needs them.", nameof(terms));

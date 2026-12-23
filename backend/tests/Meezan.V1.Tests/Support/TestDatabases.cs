@@ -22,6 +22,7 @@ public static class TestDatabases
         await using var context = NewContext();
         await context.Database.MigrateAsync();
         await ReferenceRows.AddAsync(context);
+        await MarketRows.AddAsync(context, new(new MongoClient(Mongo), MongoName));
     }
 
     public static async Task DropAsync()

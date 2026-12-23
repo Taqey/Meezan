@@ -10,6 +10,18 @@ public static class MoneyNotices
     private const int NearDays = 3;
     private const decimal NearLimit = 0.9m;
 
+    /// <summary>What the user sees: money notices of the kinds they left on, then alerts.</summary>
+    public static IReadOnlyList<NoticeDto> All(MoneyPicture picture, UserSettingsDto? settings, IEnumerable<NoticeDto> alerts) =>
+        [.. Of(picture).Where(n => settings is null || IsWanted(n.Code, settings)), .. alerts];
+
+    private static bool IsWanted(NoticeCode code, UserSettingsDto settings) => code switch
+    {
+        NoticeCode.DueSoon => settings.NotifyDueDates,
+        NoticeCode.ExtrasNearLimit => settings.NotifyOverspend,
+        NoticeCode.PaydayNear or NoticeCode.PaydayDue or NoticeCode.MonthEnding => settings.NotifyPayday,
+        _ => true,
+    };
+
     public static IReadOnlyList<NoticeDto> Of(MoneyPicture picture)
     {
         if (!picture.IsReady) return [];
