@@ -1,0 +1,15 @@
+using Meezan.Application.V1.Contracts.Admin;
+
+namespace Meezan.Infrastructure.ReadServicesV1.Admin.Stocks;
+
+internal sealed class StockRow
+{
+    public string Ticker { get; init; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
+    public int? SectorId { get; init; }
+    public string State { get; init; } = string.Empty;
+    public decimal? Price { get; init; }
+    public DateTime? PricedAt { get; init; }
+
+    public AdminStockRowDto ToDto() => new(Ticker, Name, SectorId, WireText.Parse<StockAdminState>(State), Price, WireText.Utc(PricedAt));
+}

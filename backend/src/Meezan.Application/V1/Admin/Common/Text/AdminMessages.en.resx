@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TickerRule" xml:space="preserve"><value>A ticker is capital letters and digits, up to 16.</value></data>
+  <data name="TickersRule" xml:space="preserve"><value>Choose 1 to 50 stocks.</value></data>
+  <data name="NameRule" xml:space="preserve"><value>The name is missing or too long.</value></data>
+  <data name="NumberRule" xml:space="preserve"><value>The number must be above zero.</value></data>
+  <data name="PercentRule" xml:space="preserve"><value>A percentage is 0 to 100.</value></data>
+  <data name="HighLowRule" xml:space="preserve"><value>The high must be above the low, with the price between them.</value></data>
+  <data name="CurrencyRule" xml:space="preserve"><value>The currency is EGP, USD or EUR.</value></data>
+  <data name="SectorUnknown" xml:space="preserve"><value>There is no such sector.</value></data>
+  <data name="StockUnknown" xml:space="preserve"><value>There is no such stock.</value></data>
+  <data name="StocksUnknown" xml:space="preserve"><value>None of these stocks exist.</value></data>
+  <data name="StockExists" xml:space="preserve"><value>Another stock has this ticker.</value></data>
+  <data name="IndexUnknown" xml:space="preserve"><value>There is no such index.</value></data>
+  <data name="NotMember" xml:space="preserve"><value>The stock is not in this index.</value></data>
+  <data name="FileUnreadable" xml:space="preserve"><value>The file could not be read. Upload the exchange file as it is.</value></data>
+  <data name="FileEmpty" xml:space="preserve"><value>There are no stocks in the file.</value></data>
+  <data name="PdfRule" xml:space="preserve"><value>Upload a PDF smaller than 10 MB.</value></data>
+  <data name="SourceRule" xml:space="preserve"><value>This source is not known.</value></data>
+  <data name="BothLists" xml:space="preserve"><value>Some stocks are in both lists. Each belongs in one.</value></data>
+  <data name="GrowthRows" xml:space="preserve"><value>Send 1 to 500 rows, each stock once.</value></data>
+  <data name="SourceDown" xml:space="preserve"><value>The source returned no data. Ours is unchanged.</value></data>
+  <data name="JobUnknown" xml:space="preserve"><value>There is no such job.</value></data>
+  <data name="ScheduleRule" xml:space="preserve"><value>The schedule is a 5-part cron, such as 0 16 * * 0-4.</value></data>
+  <data name="JobStarted" xml:space="preserve"><value>Started. The result will appear in the sync log.</value></data>
+  <data name="JobRunning" xml:space="preserve"><value>The job is running now.</value></data>
+  <data name="JobsOff" xml:space="preserve"><value>Jobs are off on this machine.</value></data>
+</root>

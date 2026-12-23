@@ -1,0 +1,20 @@
+using Meezan.Domain.Market;
+using Meezan.Domain.Market.Rules;
+
+namespace Meezan.V1.Tests.Rules;
+
+public sealed class ShariahStandardsTests
+{
+    [Theory]
+    [InlineData(8.5, 0, "egx33,dfm,klsi,scholars")]
+    [InlineData(4, 13.5, "egx33,dfm,aaoifi,sp,klsi,scholars")]
+    [InlineData(4, 31, "egx33,sp,klsi,scholars")]
+    [InlineData(4, 45, "scholars")]
+    [InlineData(26.25, 26.25, "")]
+    [InlineData(4, 51, "")]
+    public void Names_the_standards_that_pass(double income, double debt, string expected) =>
+        Assert.Equal(expected, string.Join(",", ShariahStandards.Check((decimal)income, (decimal)debt).Where(x => x.Result == OpinionState.Compliant).Select(x => x.Standard.Key)));
+
+    [Fact]
+    public void A_missing_ratio_decides_nothing() => Assert.All(ShariahStandards.Check(null, 5), x => Assert.Equal(OpinionState.Unknown, x.Result));
+}
