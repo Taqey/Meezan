@@ -1,7 +1,7 @@
-import type { PaginatedOrList } from '@/core/api/PaginatedOrList';
-import type { PaginationDto } from '@/core/api/PaginationDto';
-import { unwrapPagination } from '@/core/api/unwrapPagination';
-import type { StockListItemDto } from '@/core/types/StockListItemDto';
+import type { PaginatedOrList } from '@meezan/core/api/PaginatedOrList';
+import type { PaginationDto } from '@meezan/core/api/PaginationDto';
+import { unwrapPagination } from '@meezan/core/api/unwrapPagination';
+import type { StockListItemDto } from '@meezan/core/types/StockListItemDto';
 import { apiClient } from '@/lib/apiClient';
 
 export async function getStocks(): Promise<PaginationDto<StockListItemDto>> {

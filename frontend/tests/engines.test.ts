@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { calculateCdBreakEven } from '@/core/engines/calculateCdBreakEven';
-import { calculateDtiStatus } from '@/core/engines/calculateDtiStatus';
-import { calculateFinancialIndependence } from '@/core/engines/calculateFinancialIndependence';
-import { calculateFisherRealReturn } from '@/core/engines/calculateFisherRealReturn';
-import { calculateGrahamFairValue } from '@/core/engines/calculateGrahamFairValue';
-import { calculatePurification } from '@/core/engines/calculatePurification';
-import { calculateRentVsBuy } from '@/core/engines/calculateRentVsBuy';
-import { calculateTrueReducingApr } from '@/core/engines/calculateTrueReducingApr';
-import { calculateZakat } from '@/core/engines/calculateZakat';
-import { evaluateAssistantPlan } from '@/core/engines/evaluateAssistantPlan';
+import { calculateCdBreakEven } from '@meezan/core/engines/calculateCdBreakEven';
+import { calculateDtiStatus } from '@meezan/core/engines/calculateDtiStatus';
+import { calculateFinancialIndependence } from '@meezan/core/engines/calculateFinancialIndependence';
+import { calculateFisherRealReturn } from '@meezan/core/engines/calculateFisherRealReturn';
+import { calculateGrahamFairValue } from '@meezan/core/engines/calculateGrahamFairValue';
+import { calculatePurification } from '@meezan/core/engines/calculatePurification';
+import { calculateRentVsBuy } from '@meezan/core/engines/calculateRentVsBuy';
+import { calculateTrueReducingApr } from '@meezan/core/engines/calculateTrueReducingApr';
+import { calculateZakat } from '@meezan/core/engines/calculateZakat';
+import { evaluateAssistantPlan } from '@meezan/core/engines/evaluateAssistantPlan';
 
 describe('Financial Engines', () => {
   it('computes Graham Fair Value accurately and rejects non-positive inputs', () => {

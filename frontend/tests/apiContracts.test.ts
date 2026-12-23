@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/core/api/ApiError';
-import { formatApiError } from '@/core/api/formatApiError';
-import { unwrapApiResponse } from '@/core/api/unwrapApiResponse';
-import { unwrapPagination } from '@/core/api/unwrapPagination';
+import { ApiError } from '@meezan/core/api/ApiError';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import { unwrapApiResponse } from '@meezan/core/api/unwrapApiResponse';
+import { unwrapPagination } from '@meezan/core/api/unwrapPagination';
 
 describe('API Contracts', () => {
   it('unwraps ApiHttpResponse<T> and passes through legacy payloads', () => {

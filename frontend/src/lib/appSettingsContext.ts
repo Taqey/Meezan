@@ -1,6 +1,6 @@
 import { createContext } from 'react';
-import type { Dictionary } from '@/core/i18n/getDictionary';
-import type { Locale } from '@/core/i18n/Locale';
+import type { Dictionary } from '@meezan/core/i18n/getDictionary';
+import type { Locale } from '@meezan/core/i18n/Locale';
 
 export interface AppSettingsContextValue {
   locale: Locale;

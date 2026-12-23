@@ -1,0 +1,9 @@
+{
+  "name": "meezan",
+  "private": true,
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "test:core": "pnpm --filter @meezan/core test",
+    "typecheck:core": "pnpm --filter @meezan/core typecheck"
+  }
+}

@@ -1,4 +1,4 @@
-import type { UserPortfolioHoldingDto } from '@/core/types/UserPortfolioHoldingDto';
+import type { UserPortfolioHoldingDto } from '@meezan/core/types/UserPortfolioHoldingDto';
 import { apiClient } from '@/lib/apiClient';
 
 export type CreateHoldingPayload = Omit<UserPortfolioHoldingDto, 'id'>;

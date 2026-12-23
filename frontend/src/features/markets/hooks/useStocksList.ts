@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { StockListItemDto } from '@/core/types/StockListItemDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { StockListItemDto } from '@meezan/core/types/StockListItemDto';
 import { getStocks } from '../api/getStocks';
 
 export function useStocksList() {

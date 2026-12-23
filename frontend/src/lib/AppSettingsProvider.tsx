@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { getDictionary } from '@/core/i18n/getDictionary';
-import type { Locale } from '@/core/i18n/Locale';
+import { getDictionary } from '@meezan/core/i18n/getDictionary';
+import type { Locale } from '@meezan/core/i18n/Locale';
 import { AppSettingsContext, type AppSettingsContextValue } from './appSettingsContext';
 
 export function AppSettingsProvider({ children }: { children: React.ReactNode }) {

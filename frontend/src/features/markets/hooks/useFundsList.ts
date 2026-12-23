@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { FundListItemDto } from '@/core/types/FundListItemDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { FundListItemDto } from '@meezan/core/types/FundListItemDto';
 import { getFunds } from '../api/getFunds';
 
 export function useFundsList() {

@@ -1,4 +1,4 @@
-import type { UserFinancialProfileDto } from '@/core/types/UserFinancialProfileDto';
+import type { UserFinancialProfileDto } from '@meezan/core/types/UserFinancialProfileDto';
 import { apiClient } from '@/lib/apiClient';
 
 export async function updateUserProfile(

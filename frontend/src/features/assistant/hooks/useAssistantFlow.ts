@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import { evaluateAssistantPlan } from '@/core/engines/evaluateAssistantPlan';
-import type { AssistantAssessmentInput } from '@/core/types/AssistantAssessmentInput';
-import type { FundRecommendationDto } from '@/core/types/FundRecommendationDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import { evaluateAssistantPlan } from '@meezan/core/engines/evaluateAssistantPlan';
+import type { AssistantAssessmentInput } from '@meezan/core/types/AssistantAssessmentInput';
+import type { FundRecommendationDto } from '@meezan/core/types/FundRecommendationDto';
 import { recommendFunds } from '../api/recommendFunds';
 
 const DEFAULT_INPUT: AssistantAssessmentInput = {

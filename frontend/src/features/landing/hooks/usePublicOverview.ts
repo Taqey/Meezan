@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { PublicOverviewDto } from '@/core/types/PublicOverviewDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { PublicOverviewDto } from '@meezan/core/types/PublicOverviewDto';
 import { getPublicOverview } from '../api/getPublicOverview';
 
 export function usePublicOverview() {

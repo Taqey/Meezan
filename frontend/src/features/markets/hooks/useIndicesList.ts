@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { IndexSummaryDto } from '@/core/types/IndexSummaryDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { IndexSummaryDto } from '@meezan/core/types/IndexSummaryDto';
 import { getIndices } from '../api/getIndices';
 
 export function useIndicesList() {

@@ -1,6 +1,6 @@
-import type { AuthSession } from '@/core/api/AuthSession';
-import { createApiClient } from '@/core/api/createApiClient';
-import type { TokenStorage } from '@/core/api/TokenStorage';
+import type { AuthSession } from '@meezan/core/api/AuthSession';
+import { createApiClient } from '@meezan/core/api/createApiClient';
+import type { TokenStorage } from '@meezan/core/api/TokenStorage';
 
 const ACCESS_KEY = 'meezan_access_token';
 const REFRESH_KEY = 'meezan_refresh_token';

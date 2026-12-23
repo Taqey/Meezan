@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { UserPortfolioHoldingDto } from '@/core/types/UserPortfolioHoldingDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { UserPortfolioHoldingDto } from '@meezan/core/types/UserPortfolioHoldingDto';
 import { getHoldings } from '../api/getHoldings';
 
 export function useHoldingsList() {

@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { formatApiError } from '@/core/api/formatApiError';
-import type { LearningLessonDto } from '@/core/types/LearningLessonDto';
+import { formatApiError } from '@meezan/core/api/formatApiError';
+import type { LearningLessonDto } from '@meezan/core/types/LearningLessonDto';
 import { getLessons } from '../api/getLessons';
 
 export function useLessonsList() {
