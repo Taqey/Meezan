@@ -273,5 +273,67 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
         (await caller.PutAsync("/money/income-sources", Array.Empty<object>())).Expect(HttpStatusCode.BadRequest);
     }
 
+    [Theory]
+    [InlineData("freelance", "job")]
+    [InlineData("business", "ownerDraw")]
+    public async Task Nobody_without_a_salary_sees_money_before_recording_it(string income, string payment)
+    {
+        var caller = await SignUpAsync(null, income);
+        (await caller.PutAsync("/money/setup", new { usualIncome = 6000, essentials = 2000, noCommitments = true, savingsDone = true })).Ok();
+
+        var home = (await caller.GetAsync("/home")).Ok().Data;
+        Assert.Equal((0, "recordIncome"), (home.Number("inHand"), home.Text("nextStep.code")));
+        Assert.Equal((0, 0, 0), (home.Number("limits.extrasLimit"), home.Number("limits.savingsTarget"), home.Number("limits.savingsExpected")));
+        Assert.False((await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 100))).Ok().Data.Has("warning"));
+
+        Host.Time.GoTo(new(2026, 12, 26));
+        await RefreshAsync(caller);
+        var paid = (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = payment, amount = 4000, on = "2026-12-26", leftover = "keep" })).Ok().Data;
+        Assert.Equal(4000, paid.Number("inHand"));
+    }
+
+    [Fact]
+    public async Task What_a_freelancer_really_has_left_is_still_carried()
+    {
+        var caller = await SignUpAsync(null, "freelance");
+        (await caller.PutAsync("/money/setup", new { usualIncome = 6000, essentials = 2000, noCommitments = true, savingsDone = true })).Ok();
+        await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "job", amount = 1000, on = "2026-12-20" });
+
+        Assert.Equal(5000, (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "job", amount = 4000, on = "2026-12-24", leftover = "keep" })).Ok().Data.Number("inHand"));
+    }
+
+    [Fact]
+    public async Task Copies_of_one_request_at_the_same_moment_get_the_same_answer()
+    {
+        var caller = await SalariedAsync();
+        var bodies = new Dictionary<string, object>
+        {
+            ["/money/expenses"] = Expense(ReferenceRows.Coffee, 100),
+            ["/money/expenses/bulk"] = new { expenses = new[] { Expense(ReferenceRows.Coffee, 10), Expense(ReferenceRows.Groceries, 20) } },
+            ["/money/payments"] = new { clientId = NewId(), kind = "bonus", amount = 500, on = "2026-12-24" },
+        };
+
+        foreach (var (path, body) in bodies)
+        {
+            var replies = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => caller.PostAsync(path, body)));
+            Assert.Single(replies.Select(r => r.Ok().Data.GetRawText()).Distinct());
+        }
+
+        Assert.Equal(3, (await caller.GetAsync("/money/expenses")).Ok().Data.Number("totalItems"));
+        Assert.Equal(9370, (await caller.GetAsync("/home")).Ok().Data.Number("inHand"));
+    }
+
+    [Fact]
+    public async Task Copies_of_a_salary_start_one_month()
+    {
+        var caller = await SalariedAsync();
+        var body = new { clientId = NewId(), kind = "salary", amount = 9500, on = "2026-12-24", leftover = "savings" };
+
+        var replies = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => caller.PostAsync("/money/payments", body)));
+
+        Assert.All(replies, r => Assert.Equal(9500, r.Ok().Data.Number("inHand")));
+        Assert.Equal(9000, (await caller.GetAsync("/money/savings")).Ok().Data[0].Number("amount"));
+    }
+
     private static async Task RefreshAsync(ApiCaller caller) => caller.Use((await caller.PostAsync("/auth/refresh", new { refreshToken = caller.RefreshToken })).Ok().Data);
 }

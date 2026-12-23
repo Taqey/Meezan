@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using System.Text.Unicode;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.V1;
+using Meezan.Infrastructure.AdminV1;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.Infrastructure.IdentityV1;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
@@ -48,6 +49,7 @@ public static class MeezanApiV1
             services.AddCors(cors => cors.AddPolicy(LocalOrigins, policy => policy.SetIsOriginAllowed(origin => new Uri(origin).IsLoopback).AllowAnyHeader().AllowAnyMethod()));
         }
 
+        KeepUsersOutOfLogs(builder.Logging);
         builder.WebHost.ConfigureKestrel(kestrel =>
         {
             kestrel.AddServerHeader = false;
@@ -57,6 +59,7 @@ public static class MeezanApiV1
         services.AddMeezanStorage(configuration);
         services.AddMeezanOutputCache();
         services.AddReadServicesV1();
+        services.AddAdminV1();
         services.AddIdentityV1(configuration, session, mailFolder);
         services.AddApplicationV1();
         services.AddHttpContextAccessor();
@@ -74,6 +77,16 @@ public static class MeezanApiV1
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(swagger => swagger.SwaggerDoc("v1", new() { Title = "Meezan API", Version = "v1" }));
     }
+
+    /// <summary>
+    /// Set here and not in a settings file, so no environment can forget it. FusionCache prints its keys, and Entity Framework prints
+    /// a refused save with the values of the row; our own code logs what went wrong without them.
+    /// </summary>
+    private static void KeepUsersOutOfLogs(ILoggingBuilder logging) => logging
+        .AddFilter("ZiggyCreatures", LogLevel.Warning)
+        .AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning)
+        .AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning)
+        .AddFilter("Microsoft.EntityFrameworkCore.Update", LogLevel.None);
 
     private static void AddControllers(IServiceCollection services)
     {

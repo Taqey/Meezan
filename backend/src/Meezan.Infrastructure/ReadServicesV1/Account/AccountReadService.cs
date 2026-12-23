@@ -43,6 +43,6 @@ internal sealed class AccountReadService(ISqlConnectionFactory connections, IApp
     }
 
     public async Task<UserSettingsDto?> GetSettingsAsync(string userId, CancellationToken cancellationToken = default) =>
-        await cache.ReadAsync(connections, $"account:settings:{userId}", CachePolicy.User, [CacheTags.User(userId)], (connection, token) =>
+        await cache.ReadAsync(connections, $"account:settings:{CacheTags.User(userId)}", CachePolicy.User, [CacheTags.User(userId)], (connection, token) =>
             ReadSql.FirstAsync<UserSettingsDto>(connection, SettingsSql, new { UserId = userId }, token), cancellationToken);
 }

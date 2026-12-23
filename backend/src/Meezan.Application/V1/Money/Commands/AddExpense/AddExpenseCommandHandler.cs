@@ -16,14 +16,23 @@ public sealed class AddExpenseCommandHandler(IUnitOfWork work, ICurrentUser curr
     public async Task<ApiResponse<MoneyWriteResultDto>> Handle(AddExpenseCommand request, CancellationToken cancellationToken)
     {
         var (body, userId, today) = (request.Body, currentUser.RequiredId(), time.CairoToday());
-        var before = await work.Money.GetPictureAsync(userId, today, cancellationToken);
-        if (await work.Money.GetExpensesByClientIdsAsync(userId, [body.ClientId], cancellationToken) is [var saved]) return ApiResponse<MoneyWriteResultDto>.Success(MoneyWrites.Result(before, before, saved.Id), Messages.ExpenseSaved);
-
         if ((await work.Money.GetEssentialFlagsAsync([body.CategoryId], cancellationToken)).Count == 0) return ApiResponse<MoneyWriteResultDto>.Failure(Messages.CategoryUnknown);
 
-        var expense = Expense.Create(userId, body.ClientId, body.CategoryId, body.Amount, body.On, body.Note, time.UtcNow());
-        work.Money.Add(expense);
-        await work.SaveChangesAsync(cancellationToken);
-        return ApiResponse<MoneyWriteResultDto>.Success(MoneyWrites.Result(before, await work.Money.GetPictureAsync(userId, today, cancellationToken), expense.Id), Messages.ExpenseSaved);
+        MoneyWriteResultDto? result = null;
+        await work.ExecuteOnceAsync(async token =>
+        {
+            var before = await work.Money.GetPictureAsync(userId, today, token);
+            if (await work.Money.GetExpensesByClientIdsAsync(userId, [body.ClientId], token) is [var saved])
+            {
+                result = MoneyWrites.Result(before, before, saved.Id);
+                return;
+            }
+
+            var expense = Expense.Create(userId, body.ClientId, body.CategoryId, body.Amount, body.On, body.Note, time.UtcNow());
+            work.Money.Add(expense);
+            await work.SaveChangesAsync(token);
+            result = MoneyWrites.Result(before, await work.Money.GetPictureAsync(userId, today, token), expense.Id);
+        }, cancellationToken);
+        return ApiResponse<MoneyWriteResultDto>.Success(result!, Messages.ExpenseSaved);
     }
 }

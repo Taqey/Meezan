@@ -34,7 +34,7 @@ public static class MoneyNotices
         }
 
         var limit = picture.Limits.ExtrasLimit;
-        if (picture.ExtrasSpent > 0 && picture.ExtrasSpent >= limit * NearLimit) notices.Add(new(NoticeCode.ExtrasNearLimit, NoticeLink.Home, Amount: limit - picture.ExtrasSpent));
+        if (picture is { Income: > 0, ExtrasSpent: > 0 } && picture.ExtrasSpent >= limit * NearLimit) notices.Add(new(NoticeCode.ExtrasNearLimit, NoticeLink.Home, Amount: limit - picture.ExtrasSpent));
 
         var period = picture.Period;
         if (period.PaydayWindow) notices.Add(new(NoticeCode.PaydayDue, NoticeLink.Home));

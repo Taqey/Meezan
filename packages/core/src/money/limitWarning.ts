@@ -4,8 +4,9 @@ import type { ThreeLimitsResult } from './ThreeLimitsResult';
 import { roundMoney } from './roundMoney';
 import { threeLimits } from './threeLimits';
 
-/** Only the write that crosses a line, or goes further past the extras limit, warns. */
+/** Only the write that crosses a line, or goes further past the extras limit, warns. Without income there are no limits. */
 export function limitWarning({ before, after }: LimitWarningInput): LimitWarningDto | undefined {
+  if (after.income === 0) return undefined;
   const old = threeLimits(before);
   const now = threeLimits(after);
   const { savingsExpected, savingsTarget } = now;

@@ -89,7 +89,6 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="CommitmentFinished" xml:space="preserve"><value>No payments are left.</value></data>
   <data name="CommitmentNotPaid" xml:space="preserve"><value>This is not paid this month.</value></data>
   <data name="PayoutNotYet" xml:space="preserve"><value>The payout is not due yet, or was already received.</value></data>
-  <data name="PlaceRule" xml:space="preserve"><value>The place can be up to 100 letters.</value></data>
   <data name="MovedToSavings" xml:space="preserve"><value>Moved to your savings.</value></data>
   <data name="NothingLeft" xml:space="preserve"><value>There is nothing left to move.</value></data>
   <data name="NotEnoughSaved" xml:space="preserve"><value>The amount is larger than what is there.</value></data>
@@ -129,13 +128,6 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
   <data name="Source_klsi" xml:space="preserve"><value>Bursa Malaysia</value></data>
   <data name="Source_scholars" xml:space="preserve"><value>Individual scholars</value></data>
-  <data name="Place_Fi" xml:space="preserve"><value>Money market fund</value></data>
-  <data name="Place_Gold" xml:space="preserve"><value>Gold fund</value></data>
-  <data name="Place_Stocks" xml:space="preserve"><value>Stocks</value></data>
-  <data name="Place_Balanced" xml:space="preserve"><value>Balanced fund</value></data>
-  <data name="Place_CapitalPreservation" xml:space="preserve"><value>Capital preservation fund</value></data>
-  <data name="Place_Core" xml:space="preserve"><value>Stock fund</value></data>
-  <data name="Place_Sat" xml:space="preserve"><value>Stock fund</value></data>
   <data name="Csv_Expenses" xml:space="preserve"><value>Expenses</value></data>
   <data name="Csv_Commitments" xml:space="preserve"><value>Commitments</value></data>
   <data name="Csv_Savings" xml:space="preserve"><value>Savings</value></data>
@@ -163,4 +155,18 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Income_Freelance" xml:space="preserve"><value>Freelance</value></data>
   <data name="Income_Daily" xml:space="preserve"><value>Daily</value></data>
   <data name="Income_Business" xml:space="preserve"><value>Business</value></data>
+  <data name="NameTooLong" xml:space="preserve"><value>The name can be up to 100 letters.</value></data>
+  <data name="PlaceRule" xml:space="preserve"><value>Choose the place from the list.</value></data>
+  <data name="Place_bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Place_home" xml:space="preserve"><value>Home</value></data>
+  <data name="Place_wallet" xml:space="preserve"><value>Mobile wallet</value></data>
+  <data name="Place_withinYear" xml:space="preserve"><value>Matures within a year</value></data>
+  <data name="Place_later" xml:space="preserve"><value>Matures later</value></data>
+  <data name="Place_unknown" xml:space="preserve"><value>Not set</value></data>
+  <data name="Place_bars" xml:space="preserve"><value>Bars or coins</value></data>
+  <data name="Place_jewellery" xml:space="preserve"><value>Jewellery</value></data>
+  <data name="Place_goldFund" xml:space="preserve"><value>Gold fund</value></data>
+  <data name="Place_moneyMarket" xml:space="preserve"><value>Money market fund</value></data>
+  <data name="Place_equityFund" xml:space="preserve"><value>Stock fund</value></data>
+  <data name="Place_stocks" xml:space="preserve"><value>Stocks</value></data>
 </root>

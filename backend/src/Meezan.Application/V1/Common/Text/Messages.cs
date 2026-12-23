@@ -69,7 +69,6 @@ public static class Messages
     public static string CommitmentFinished => Get(nameof(CommitmentFinished));
     public static string CommitmentNotPaid => Get(nameof(CommitmentNotPaid));
     public static string PayoutNotYet => Get(nameof(PayoutNotYet));
-    public static string PlaceRule => Get(nameof(PlaceRule));
     public static string MovedToSavings => Get(nameof(MovedToSavings));
     public static string NothingLeft => Get(nameof(NothingLeft));
     public static string NotEnoughSaved => Get(nameof(NotEnoughSaved));
@@ -93,6 +92,8 @@ public static class Messages
     public static string MessageRule => Get(nameof(MessageRule));
     public static string MessageSent => Get(nameof(MessageSent));
     public static string ExportRule => Get(nameof(ExportRule));
+    public static string NameTooLong => Get(nameof(NameTooLong));
+    public static string PlaceRule => Get(nameof(PlaceRule));
 
     public static string Get(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 

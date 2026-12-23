@@ -13,7 +13,7 @@ public sealed class MoneyPicture
         Commitments = [.. facts.Commitments.Select(Picture)];
 
         UsualIncome = facts.Income.Sum(i => i.UsualAmount ?? 0);
-        Income = PeriodIncome.Calculate(new(Period.IsFirst, Period.Share, UsualIncome, [.. Payments.Select(p => new PeriodPayment(p.Kind, p.Amount, p.Destination))], facts.CarriedIn));
+        Income = PeriodIncome.Calculate(new(IsSalaried, Period.IsFirst, Period.Share, UsualIncome, [.. Payments.Select(p => new PeriodPayment(p.Kind, p.Amount, p.Destination))], facts.CarriedIn));
         EssentialsSpent = facts.Spending.Where(s => InPeriod(s.On)).Sum(s => s.Essentials);
         ExtrasSpent = facts.Spending.Where(s => InPeriod(s.On)).Sum(s => s.Extras);
         CommitmentsPaid = Instalments.Sum(i => i.FromHand);
@@ -67,6 +67,11 @@ public sealed class MoneyPicture
     public bool MovedThisPeriod { get; }
     public bool IsClosed { get; }
 
+    public bool IsSalaried => Facts.Income.Any(i => i.Kind == IncomeKind.Salary);
+
+    /// <summary>Nobody without a salary has anything left over from a month in which nothing arrived.</summary>
+    public bool CanHaveLeftover => IsSalaried || Payments.Count > 0;
+
     public bool IsReady => Pending.Count == 0;
 
     /// <summary>What can move to savings at the end of the month: money in hand that is not reserved.</summary>
@@ -79,7 +84,7 @@ public sealed class MoneyPicture
     {
         var due = Commitments.Where(c => !c.IsPaid && !c.IsFinished && c.Fact.DueDayKnown && c.MonthlyReserve > 0).MinBy(c => c.Fact.NextDue)?.Fact;
         return Rules.NextStep.Choose(new(
-            Facts.Today, IsReady, Usual.Surplus, InHand, ExtrasSpent, Limits.ExtrasLimit, Limits.SavingsExpected, Limits.SavingsTarget,
+            Facts.Today, IsReady, Income, Usual.Surplus, InHand, ExtrasSpent, Limits.ExtrasLimit, Limits.SavingsExpected, Limits.SavingsTarget,
             Emergency.SuggestedTransfer, MovedThisPeriod, Facts.PlanDone,
             due is null ? null : new(nameOf(due), due.Amount, due.NextDue),
             TopDebt is null ? null : new(nameOf(TopDebt.Fact), Rounding.Money(TopDebt.YearlyRate))));
