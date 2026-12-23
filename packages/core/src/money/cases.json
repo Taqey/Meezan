@@ -1,0 +1,2520 @@
+{
+ "resolvePeriod": [
+  {
+   "name": "salary paid on 25 Nov runs to the next 25",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2026-11-25"
+    }
+   },
+   "expected": {
+    "start": "2026-11-25",
+    "expectedEnd": "2026-12-25",
+    "daysLeft": 1,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "payday window opens on the expected day",
+   "input": {
+    "today": "2026-12-25",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2026-11-25"
+    }
+   },
+   "expected": {
+    "start": "2026-11-25",
+    "expectedEnd": "2026-12-25",
+    "daysLeft": 0,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": true,
+    "share": 1
+   }
+  },
+  {
+   "name": "a late salary only extends the period",
+   "input": {
+    "today": "2026-12-30",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2026-11-25"
+    }
+   },
+   "expected": {
+    "start": "2026-11-25",
+    "expectedEnd": "2026-12-25",
+    "daysLeft": 0,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": true,
+    "share": 1
+   }
+  },
+  {
+   "name": "salary paid 3 days early skips the near payday",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2026-12-22"
+    }
+   },
+   "expected": {
+    "start": "2026-12-22",
+    "expectedEnd": "2027-01-25",
+    "daysLeft": 32,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "salary paid exactly 16 days before the next payday ends there",
+   "input": {
+    "today": "2027-01-10",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2027-01-09"
+    }
+   },
+   "expected": {
+    "start": "2027-01-09",
+    "expectedEnd": "2027-01-25",
+    "daysLeft": 15,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "salary paid 15 days before the next payday skips it",
+   "input": {
+    "today": "2027-01-10",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2027-01-10"
+    }
+   },
+   "expected": {
+    "start": "2027-01-10",
+    "expectedEnd": "2027-02-25",
+    "daysLeft": 46,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "payday 31 falls on the last day of February",
+   "input": {
+    "today": "2027-02-01",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 31,
+    "lastStart": {
+     "kind": "salary",
+     "on": "2027-01-31"
+    }
+   },
+   "expected": {
+    "start": "2027-01-31",
+    "expectedEnd": "2027-02-28",
+    "daysLeft": 27,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "a freelance job starts a month of its own",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "freelance"
+    ],
+    "lastStart": {
+     "kind": "job",
+     "on": "2026-12-10"
+    }
+   },
+   "expected": {
+    "start": "2026-12-10",
+    "expectedEnd": "2027-01-10",
+    "daysLeft": 17,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "an owner draw on 31 Jan ends on 28 Feb",
+   "input": {
+    "today": "2027-02-10",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "business"
+    ],
+    "lastStart": {
+     "kind": "ownerDraw",
+     "on": "2027-01-31"
+    }
+   },
+   "expected": {
+    "start": "2027-01-31",
+    "expectedEnd": "2027-02-28",
+    "daysLeft": 18,
+    "startedBy": "payment",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "daily income uses the calendar month",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-10-01",
+    "incomeKinds": [
+     "daily"
+    ]
+   },
+   "expected": {
+    "start": "2026-12-01",
+    "expectedEnd": "2027-01-01",
+    "daysLeft": 8,
+    "startedBy": "calendar",
+    "isFirst": false,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "daily income in the setup month counts the days left",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-12-24",
+    "incomeKinds": [
+     "daily"
+    ]
+   },
+   "expected": {
+    "start": "2026-12-01",
+    "expectedEnd": "2027-01-01",
+    "daysLeft": 8,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 0.25806451612903225
+   }
+  },
+  {
+   "name": "first period of a salary starts at the latest payday",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-12-24",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 1
+   },
+   "expected": {
+    "start": "2026-12-01",
+    "expectedEnd": "2027-01-01",
+    "daysLeft": 8,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 0.25806451612903225
+   }
+  },
+  {
+   "name": "the first share does not shrink as days pass",
+   "input": {
+    "today": "2026-12-28",
+    "setupDay": "2026-12-24",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 1
+   },
+   "expected": {
+    "start": "2026-12-01",
+    "expectedEnd": "2027-01-01",
+    "daysLeft": 4,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 0.25806451612903225
+   }
+  },
+  {
+   "name": "salary said to have arrived today starts today in full",
+   "input": {
+    "today": "2026-12-26",
+    "setupDay": "2026-12-26",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "salaryArrived": true
+   },
+   "expected": {
+    "start": "2026-12-26",
+    "expectedEnd": "2027-01-25",
+    "daysLeft": 30,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "salary said not to have arrived stays in the old month",
+   "input": {
+    "today": "2026-12-26",
+    "setupDay": "2026-12-26",
+    "incomeKinds": [
+     "salary"
+    ],
+    "salaryFromDay": 25,
+    "salaryArrived": false
+   },
+   "expected": {
+    "start": "2026-11-25",
+    "expectedEnd": "2026-12-25",
+    "daysLeft": 0,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": true,
+    "share": 0
+   }
+  },
+  {
+   "name": "freelance before any payment starts on the setup day",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-12-20",
+    "incomeKinds": [
+     "freelance"
+    ]
+   },
+   "expected": {
+    "start": "2026-12-20",
+    "expectedEnd": "2027-01-20",
+    "daysLeft": 27,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 1
+   }
+  },
+  {
+   "name": "salary beside daily income is still a salary user",
+   "input": {
+    "today": "2026-12-24",
+    "setupDay": "2026-12-24",
+    "incomeKinds": [
+     "daily",
+     "salary"
+    ],
+    "salaryFromDay": 1
+   },
+   "expected": {
+    "start": "2026-12-01",
+    "expectedEnd": "2027-01-01",
+    "daysLeft": 8,
+    "startedBy": "calendar",
+    "isFirst": true,
+    "paydayWindow": false,
+    "share": 0.25806451612903225
+   }
+  }
+ ],
+ "periodIncome": [
+  {
+   "name": "nothing received after the first period",
+   "input": {
+    "isFirst": false,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": []
+   },
+   "expected": 0
+  },
+  {
+   "name": "first period before any payment takes its share",
+   "input": {
+    "isFirst": true,
+    "share": 0.25806451612903225,
+    "usualIncome": 9000,
+    "payments": []
+   },
+   "expected": 2322.58
+  },
+  {
+   "name": "zero usual income",
+   "input": {
+    "isFirst": true,
+    "share": 1,
+    "usualIncome": 0,
+    "payments": []
+   },
+   "expected": 0
+  },
+  {
+   "name": "actual salary replaces the usual one",
+   "input": {
+    "isFirst": false,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "salary",
+      "amount": 6000
+     }
+    ]
+   },
+   "expected": 6000
+  },
+  {
+   "name": "bonus kept is added, bonus saved is not",
+   "input": {
+    "isFirst": false,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "salary",
+      "amount": 6000
+     },
+     {
+      "kind": "bonus",
+      "amount": 500,
+      "destination": "keep"
+     },
+     {
+      "kind": "bonus",
+      "amount": 700,
+      "destination": "savings"
+     }
+    ]
+   },
+   "expected": 6500
+  },
+  {
+   "name": "other money used for a debt is not income",
+   "input": {
+    "isFirst": false,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "salary",
+      "amount": 6000
+     },
+     {
+      "kind": "other",
+      "amount": 300,
+      "destination": "debt"
+     }
+    ]
+   },
+   "expected": 6000
+  },
+  {
+   "name": "a kept bonus is added to the first share",
+   "input": {
+    "isFirst": true,
+    "share": 0.5,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "bonus",
+      "amount": 500,
+      "destination": "keep"
+     }
+    ]
+   },
+   "expected": 5000
+  },
+  {
+   "name": "daily payments add up and replace the estimate",
+   "input": {
+    "isFirst": true,
+    "share": 0.5,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "daily",
+      "amount": 300
+     },
+     {
+      "kind": "daily",
+      "amount": 250.5
+     }
+    ]
+   },
+   "expected": 550.5
+  },
+  {
+   "name": "last month's leftover kept with the user",
+   "input": {
+    "isFirst": false,
+    "share": 1,
+    "usualIncome": 9000,
+    "carriedOver": 400,
+    "payments": [
+     {
+      "kind": "salary",
+      "amount": 6000
+     }
+    ]
+   },
+   "expected": 6400
+  }
+ ],
+ "commitmentReserve": [
+  {
+   "name": "15,000 due in 6 months is 2,500 a month",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2027-06-15",
+    "reservedSoFar": 0
+   },
+   "expected": 2500
+  },
+  {
+   "name": "what is already reserved is taken off first",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2027-04-15",
+    "reservedSoFar": 5000
+   },
+   "expected": 2500
+  },
+  {
+   "name": "rounds up to a whole pound",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 10000,
+    "everyMonths": 6,
+    "nextDue": "2027-03-01",
+    "reservedSoFar": 0
+   },
+   "expected": 3334
+  },
+  {
+   "name": "due this month takes all that is missing",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2026-12-30",
+    "reservedSoFar": 12500
+   },
+   "expected": 2500
+  },
+  {
+   "name": "fully reserved needs nothing more",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2027-06-15",
+    "reservedSoFar": 15000
+   },
+   "expected": 0
+  },
+  {
+   "name": "reserved more than the amount",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2027-06-15",
+    "reservedSoFar": 16000
+   },
+   "expected": 0
+  },
+  {
+   "name": "monthly due next month reserves its amount",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 8
+   },
+   "expected": 1500
+  },
+  {
+   "name": "monthly overdue reserves its amount",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2026-11-28",
+    "reservedSoFar": 0,
+    "paymentsLeft": 8
+   },
+   "expected": 1500
+  },
+  {
+   "name": "monthly that starts in 3 months reserves nothing yet",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-03-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 8
+   },
+   "expected": 0
+  },
+  {
+   "name": "no payments left",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 0
+   },
+   "expected": 0
+  },
+  {
+   "name": "paid this month keeps its reserve and no more",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 7,
+    "paidReserve": 1500
+   },
+   "expected": 1500
+  },
+  {
+   "name": "a paid dated expense keeps the reserve it had",
+   "input": {
+    "today": "2026-12-24",
+    "type": "carLicence",
+    "amount": 1200,
+    "everyMonths": 12,
+    "nextDue": "2027-12-10",
+    "reservedSoFar": 0,
+    "paidReserve": 100
+   },
+   "expected": 100
+  },
+  {
+   "name": "a credit card reserves its monthly payment",
+   "input": {
+    "today": "2026-12-24",
+    "type": "creditCard",
+    "amount": 800,
+    "everyMonths": 1,
+    "nextDue": "2027-01-10",
+    "reservedSoFar": 0
+   },
+   "expected": 800
+  },
+  {
+   "name": "dated yearly expense, 1,200 due in 12 months",
+   "input": {
+    "today": "2026-12-24",
+    "type": "carLicence",
+    "amount": 1200,
+    "everyMonths": 12,
+    "nextDue": "2027-12-10",
+    "reservedSoFar": 0
+   },
+   "expected": 100
+  },
+  {
+   "name": "one-time expense",
+   "input": {
+    "today": "2026-12-24",
+    "type": "eid",
+    "amount": 3000,
+    "everyMonths": 0,
+    "nextDue": "2027-03-20",
+    "reservedSoFar": 0
+   },
+   "expected": 1000
+  },
+  {
+   "name": "gam'eya reserves its instalment while running",
+   "input": {
+    "today": "2026-12-24",
+    "type": "gameya",
+    "amount": 2000,
+    "everyMonths": 1,
+    "nextDue": "2026-12-05",
+    "reservedSoFar": 0,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2027-03-01"
+    }
+   },
+   "expected": 2000
+  },
+  {
+   "name": "gam'eya that has not started",
+   "input": {
+    "today": "2026-12-24",
+    "type": "gameya",
+    "amount": 2000,
+    "everyMonths": 1,
+    "nextDue": "2027-02-05",
+    "reservedSoFar": 0,
+    "gameya": {
+     "startMonth": "2027-02-01",
+     "payout": 24000,
+     "payoutMonth": "2027-05-01"
+    }
+   },
+   "expected": 0
+  },
+  {
+   "name": "gam'eya that has ended",
+   "input": {
+    "today": "2026-12-24",
+    "type": "gameya",
+    "amount": 2000,
+    "everyMonths": 1,
+    "nextDue": "2026-11-05",
+    "reservedSoFar": 0,
+    "gameya": {
+     "startMonth": "2025-12-01",
+     "payout": 24000,
+     "payoutMonth": "2026-03-01"
+    }
+   },
+   "expected": 0
+  }
+ ],
+ "gameyaStatus": [
+  {
+   "name": "before the payout, this month not paid",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 2000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2027-03-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 3,
+    "left": 9,
+    "endMonth": "2027-08-01",
+    "owedAfterPayout": 10000,
+    "payoutReached": false
+   }
+  },
+  {
+   "name": "before the payout, this month paid",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 2000,
+    "paidThisMonth": true,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2027-03-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 4,
+    "left": 8,
+    "endMonth": "2027-08-01",
+    "owedAfterPayout": 10000,
+    "payoutReached": false
+   }
+  },
+  {
+   "name": "payout this month",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 2000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2026-12-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 3,
+    "left": 9,
+    "endMonth": "2027-08-01",
+    "owedAfterPayout": 16000,
+    "payoutReached": true
+   }
+  },
+  {
+   "name": "after the payout",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 2000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2026-06-01",
+     "payout": 24000,
+     "payoutMonth": "2026-08-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 6,
+    "left": 6,
+    "endMonth": "2027-05-01",
+    "owedAfterPayout": 18000,
+    "payoutReached": true
+   }
+  },
+  {
+   "name": "last in line owes nothing after",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 2000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2027-08-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 3,
+    "left": 9,
+    "endMonth": "2027-08-01",
+    "owedAfterPayout": 0,
+    "payoutReached": false
+   }
+  },
+  {
+   "name": "not started",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 1000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2027-02-01",
+     "payout": 10000,
+     "payoutMonth": "2027-05-01"
+    }
+   },
+   "expected": {
+    "total": 10,
+    "paid": 0,
+    "left": 10,
+    "endMonth": "2027-11-01",
+    "owedAfterPayout": 6000,
+    "payoutReached": false
+   }
+  },
+  {
+   "name": "finished",
+   "input": {
+    "today": "2026-12-24",
+    "amount": 1000,
+    "paidThisMonth": false,
+    "gameya": {
+     "startMonth": "2025-01-01",
+     "payout": 12000,
+     "payoutMonth": "2025-06-01"
+    }
+   },
+   "expected": {
+    "total": 12,
+    "paid": 12,
+    "left": 0,
+    "endMonth": "2025-12-01",
+    "owedAfterPayout": 6000,
+    "payoutReached": true
+   }
+  }
+ ],
+ "effectiveYearlyRate": [
+  {
+   "name": "a stated rate wins",
+   "input": {
+    "amount": 3000,
+    "everyMonths": 1,
+    "yearlyRate": 26,
+    "cashPrice": 100,
+    "paymentsTotal": 5
+   },
+   "expected": 26
+  },
+  {
+   "name": "15,000 phone on 12 payments of 1,500",
+   "input": {
+    "amount": 1500,
+    "everyMonths": 1,
+    "cashPrice": 15000,
+    "paymentsTotal": 12
+   },
+   "expected": 35.07
+  },
+  {
+   "name": "payments every 3 months",
+   "input": {
+    "amount": 30000,
+    "everyMonths": 3,
+    "cashPrice": 200000,
+    "paymentsTotal": 8
+   },
+   "expected": 16.96
+  },
+  {
+   "name": "no extra over cash means no interest",
+   "input": {
+    "amount": 1000,
+    "everyMonths": 1,
+    "cashPrice": 12000,
+    "paymentsTotal": 12
+   },
+   "expected": 0
+  },
+  {
+   "name": "nothing known",
+   "input": {
+    "amount": 1000,
+    "everyMonths": 1
+   },
+   "expected": 0
+  }
+ ],
+ "earlyPaymentSaving": [
+  {
+   "name": "24% on 12 payments of 1,000",
+   "input": {
+    "amount": 1000,
+    "everyMonths": 1,
+    "paymentsLeft": 12,
+    "yearlyRate": 24
+   },
+   "expected": 1424.66
+  },
+  {
+   "name": "no interest saves nothing",
+   "input": {
+    "amount": 1000,
+    "everyMonths": 1,
+    "paymentsLeft": 12,
+    "yearlyRate": 0
+   },
+   "expected": 0
+  },
+  {
+   "name": "no payments left",
+   "input": {
+    "amount": 1000,
+    "everyMonths": 1,
+    "paymentsLeft": 0,
+    "yearlyRate": 24
+   },
+   "expected": 0
+  }
+ ],
+ "amountOwed": [
+  {
+   "name": "all payments left",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 8
+   },
+   "expected": 12000
+  },
+  {
+   "name": "the next 12 months of a long loan",
+   "input": {
+    "today": "2026-12-24",
+    "type": "car",
+    "amount": 3000,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 18,
+    "withinMonths": 12
+   },
+   "expected": 36000
+  },
+  {
+   "name": "the next 12 months of a shorter loan",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 8,
+    "withinMonths": 12
+   },
+   "expected": 12000
+  },
+  {
+   "name": "every 6 months, 2 payments fall in the year",
+   "input": {
+    "today": "2026-12-24",
+    "type": "school",
+    "amount": 15000,
+    "everyMonths": 6,
+    "nextDue": "2027-06-15",
+    "reservedSoFar": 0,
+    "paymentsLeft": 4,
+    "withinMonths": 12
+   },
+   "expected": 30000
+  },
+  {
+   "name": "credit card balance",
+   "input": {
+    "today": "2026-12-24",
+    "type": "creditCard",
+    "amount": 800,
+    "everyMonths": 1,
+    "nextDue": "2027-01-10",
+    "reservedSoFar": 0,
+    "cashPrice": 20000
+   },
+   "expected": 20000
+  },
+  {
+   "name": "credit card within a year",
+   "input": {
+    "today": "2026-12-24",
+    "type": "creditCard",
+    "amount": 800,
+    "everyMonths": 1,
+    "nextDue": "2027-01-10",
+    "reservedSoFar": 0,
+    "cashPrice": 20000,
+    "withinMonths": 12
+   },
+   "expected": 9600
+  },
+  {
+   "name": "a dated expense is not a debt",
+   "input": {
+    "today": "2026-12-24",
+    "type": "carLicence",
+    "amount": 1200,
+    "everyMonths": 12,
+    "nextDue": "2027-12-10",
+    "reservedSoFar": 0
+   },
+   "expected": 0
+  },
+  {
+   "name": "gam'eya not received yet is not a debt",
+   "input": {
+    "today": "2026-12-24",
+    "type": "gameya",
+    "amount": 2000,
+    "everyMonths": 1,
+    "nextDue": "2026-12-05",
+    "reservedSoFar": 0,
+    "gameya": {
+     "startMonth": "2026-09-01",
+     "payout": 24000,
+     "payoutMonth": "2027-03-01"
+    }
+   },
+   "expected": 0
+  },
+  {
+   "name": "gam'eya already received",
+   "input": {
+    "today": "2026-12-24",
+    "type": "gameya",
+    "amount": 2000,
+    "everyMonths": 1,
+    "nextDue": "2026-12-05",
+    "reservedSoFar": 0,
+    "gameya": {
+     "startMonth": "2026-06-01",
+     "payout": 24000,
+     "payoutMonth": "2026-08-01"
+    }
+   },
+   "expected": 12000
+  },
+  {
+   "name": "finished",
+   "input": {
+    "today": "2026-12-24",
+    "type": "mobile",
+    "amount": 1500,
+    "everyMonths": 1,
+    "nextDue": "2027-01-01",
+    "reservedSoFar": 0,
+    "paymentsLeft": 0
+   },
+   "expected": 0
+  }
+ ],
+ "moneyInHand": [
+  {
+   "name": "received 6,000",
+   "input": {
+    "income": 6000,
+    "taken": 0,
+    "expenses": 0,
+    "commitmentsPaid": 0,
+    "movedToSavings": 0
+   },
+   "expected": 6000
+  },
+  {
+   "name": "spent 200",
+   "input": {
+    "income": 6000,
+    "taken": 0,
+    "expenses": 200,
+    "commitmentsPaid": 0,
+    "movedToSavings": 0
+   },
+   "expected": 5800
+  },
+  {
+   "name": "every kind of movement",
+   "input": {
+    "income": 6000,
+    "taken": 300,
+    "expenses": 2500.25,
+    "commitmentsPaid": 1500,
+    "movedToSavings": 400
+   },
+   "expected": 1899.75
+  },
+  {
+   "name": "may be negative",
+   "input": {
+    "income": 6000,
+    "taken": 0,
+    "expenses": 7000,
+    "commitmentsPaid": 0,
+    "movedToSavings": 0
+   },
+   "expected": -1000
+  },
+  {
+   "name": "zero income",
+   "input": {
+    "income": 0,
+    "taken": 0,
+    "expenses": 150,
+    "commitmentsPaid": 0,
+    "movedToSavings": 0
+   },
+   "expected": -150
+  }
+ ],
+ "threeLimits": [
+  {
+   "name": "half on essentials: 50/30/20",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "65% essentials shrinks extras to 15%",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 3900,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 3900,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 900,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "80/20 leaves no extras",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 4800,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 4800,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 0,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "essentials over 80% eat the savings",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 5400,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 5400,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 0,
+    "savingsExpected": 600,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "light essentials raise the saving, not the extras",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 1200,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 1200,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 1800,
+    "savingsExpected": 3000,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "the reserve counts as essentials",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 1500,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 4500,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 300,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "essentials spent above the plan count",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 3600,
+    "extrasSpent": 0,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 3600,
+    "essentialsSpent": 3600,
+    "extrasSpent": 0,
+    "extrasLimit": 1200,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "extras over the limit eat the savings",
+   "input": {
+    "income": 6000,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 2000,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 6000,
+    "essentialsNeed": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 2000,
+    "extrasLimit": 1800,
+    "savingsExpected": 1000,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "zero income",
+   "input": {
+    "income": 0,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 100,
+    "monthlyReserve": 0,
+    "share": 1
+   },
+   "expected": {
+    "income": 0,
+    "essentialsNeed": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 100,
+    "extrasLimit": 0,
+    "savingsExpected": 0,
+    "savingsTarget": 0
+   }
+  },
+  {
+   "name": "first period scales the plan and the reserve",
+   "input": {
+    "income": 3000,
+    "plannedEssentials": 3000,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "monthlyReserve": 1000,
+    "share": 0.5
+   },
+   "expected": {
+    "income": 3000,
+    "essentialsNeed": 2000,
+    "essentialsSpent": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 400,
+    "savingsExpected": 600,
+    "savingsTarget": 600
+   }
+  }
+ ],
+ "limitWarning": [
+  {
+   "name": "inside the limit",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 1000,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 1800,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "crossing the extras limit",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 1700,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 2000,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": {
+    "code": "extrasOverLimit",
+    "over": 200,
+    "savingsExpected": 1000,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "going further over",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 2000,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 2100,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": {
+    "code": "extrasOverLimit",
+    "over": 300,
+    "savingsExpected": 900,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "already over and not worse",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 100,
+     "extrasSpent": 2000,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 300,
+     "extrasSpent": 2000,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "going back down does not warn",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 2100,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 1900,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "essentials passing 80%",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 4700,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 5000,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": {
+    "code": "essentialsOver80",
+    "over": 200,
+    "savingsExpected": 1000,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "essentials already past 80%",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 5000,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 5100,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "essentials exactly 80%",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 4700,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 4800,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "any extras in an 80/20 month",
+   "input": {
+    "before": {
+     "income": 6000,
+     "plannedEssentials": 4800,
+     "essentialsSpent": 0,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 6000,
+     "plannedEssentials": 4800,
+     "essentialsSpent": 0,
+     "extrasSpent": 50,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": {
+    "code": "extrasOverLimit",
+    "over": 50,
+    "savingsExpected": 1150,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "no income yet",
+   "input": {
+    "before": {
+     "income": 0,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 0,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 50,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": {
+    "code": "extrasOverLimit",
+    "over": 50,
+    "savingsExpected": 0,
+    "savingsTarget": 0
+   }
+  }
+ ],
+ "usualMonth": [
+  {
+   "name": "comfortable",
+   "input": {
+    "usualIncome": 9000,
+    "essentials": 3000,
+    "monthlyReserve": 1500
+   },
+   "expected": {
+    "extrasLimit": 2700,
+    "surplus": 1800,
+    "shortfall": 0
+   }
+  },
+  {
+   "name": "80/20",
+   "input": {
+    "usualIncome": 9000,
+    "essentials": 6000,
+    "monthlyReserve": 1200
+   },
+   "expected": {
+    "extrasLimit": 0,
+    "surplus": 1800,
+    "shortfall": 0
+   }
+  },
+  {
+   "name": "between 80 and 100%",
+   "input": {
+    "usualIncome": 9000,
+    "essentials": 8000,
+    "monthlyReserve": 500
+   },
+   "expected": {
+    "extrasLimit": 0,
+    "surplus": 500,
+    "shortfall": 0
+   }
+  },
+  {
+   "name": "exactly nothing left",
+   "input": {
+    "usualIncome": 9000,
+    "essentials": 9000,
+    "monthlyReserve": 0
+   },
+   "expected": {
+    "extrasLimit": 0,
+    "surplus": 0,
+    "shortfall": 0
+   }
+  },
+  {
+   "name": "short every month",
+   "input": {
+    "usualIncome": 9000,
+    "essentials": 8000,
+    "monthlyReserve": 2500
+   },
+   "expected": {
+    "extrasLimit": 0,
+    "surplus": -1500,
+    "shortfall": 1500
+   }
+  },
+  {
+   "name": "zero income",
+   "input": {
+    "usualIncome": 0,
+    "essentials": 1000,
+    "monthlyReserve": 0
+   },
+   "expected": {
+    "extrasLimit": 0,
+    "surplus": -1000,
+    "shortfall": 1000
+   }
+  }
+ ],
+ "emergencyFund": [
+  {
+   "name": "salary alone, nothing saved",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1800
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 1800,
+    "monthsToFinish": 7
+   }
+  },
+  {
+   "name": "daily income",
+   "input": {
+    "incomeKinds": [
+     "daily"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 4,
+    "monthlyNeed": 4000,
+    "target": 16000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 16
+   }
+  },
+  {
+   "name": "freelance",
+   "input": {
+    "incomeKinds": [
+     "freelance"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 9,
+    "monthlyNeed": 4000,
+    "target": 36000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 36
+   }
+  },
+  {
+   "name": "business",
+   "input": {
+    "incomeKinds": [
+     "business"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 9,
+    "monthlyNeed": 4000,
+    "target": 36000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 36
+   }
+  },
+  {
+   "name": "salary beside freelance counts as salary",
+   "input": {
+    "incomeKinds": [
+     "freelance",
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 12
+   }
+  },
+  {
+   "name": "daily beside freelance is the less stable one",
+   "input": {
+    "incomeKinds": [
+     "daily",
+     "freelance"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 9,
+    "monthlyNeed": 4000,
+    "target": 36000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 36
+   }
+  },
+  {
+   "name": "dependants with a second income",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 2,
+    "essentials": 4000,
+    "monthlyReserve": 1000,
+    "saved": 0,
+    "surplus": 1000,
+    "hasSecondIncome": true
+   },
+   "expected": {
+    "months": 6,
+    "monthlyNeed": 5000,
+    "target": 30000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 30
+   }
+  },
+  {
+   "name": "dependants without a second income",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 2,
+    "essentials": 4000,
+    "monthlyReserve": 1000,
+    "saved": 0,
+    "surplus": 1000,
+    "hasSecondIncome": false
+   },
+   "expected": {
+    "months": 9,
+    "monthlyNeed": 5000,
+    "target": 45000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 45
+   }
+  },
+  {
+   "name": "never more than 12 months",
+   "input": {
+    "incomeKinds": [
+     "freelance"
+    ],
+    "dependants": 2,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000,
+    "hasSecondIncome": false
+   },
+   "expected": {
+    "months": 12,
+    "monthlyNeed": 4000,
+    "target": 48000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 48
+   }
+  },
+  {
+   "name": "no dependants, no second income",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000,
+    "hasSecondIncome": false
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 1000,
+    "monthsToFinish": 12
+   }
+  },
+  {
+   "name": "three quarters below a third",
+   "input": {
+    "incomeKinds": [
+     "freelance"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 4000,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 9,
+    "monthlyNeed": 4000,
+    "target": 36000,
+    "share": 0.75,
+    "suggestedTransfer": 750,
+    "monthsToFinish": 43
+   }
+  },
+  {
+   "name": "half below two thirds",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 4000,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 0.5,
+    "suggestedTransfer": 500,
+    "monthsToFinish": 16
+   }
+  },
+  {
+   "name": "a quarter above two thirds",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 8000,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 0.25,
+    "suggestedTransfer": 250,
+    "monthsToFinish": 16
+   }
+  },
+  {
+   "name": "full",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 12000,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 0,
+    "suggestedTransfer": 0
+   }
+  },
+  {
+   "name": "rounds to 50",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 4000,
+    "surplus": 1530
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 0.5,
+    "suggestedTransfer": 750,
+    "monthsToFinish": 11
+   }
+  },
+  {
+   "name": "no surplus",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 0
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 0
+   }
+  },
+  {
+   "name": "shortfall suggests nothing",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": -500
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 0
+   }
+  },
+  {
+   "name": "never more than what is missing",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 11900,
+    "surplus": 4000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 0.25,
+    "suggestedTransfer": 100,
+    "monthsToFinish": 1
+   }
+  },
+  {
+   "name": "never more than the surplus",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 4000,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 30
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 4000,
+    "target": 12000,
+    "share": 1,
+    "suggestedTransfer": 30,
+    "monthsToFinish": 400
+   }
+  },
+  {
+   "name": "nothing to cover yet",
+   "input": {
+    "incomeKinds": [
+     "salary"
+    ],
+    "dependants": 0,
+    "essentials": 0,
+    "monthlyReserve": 0,
+    "saved": 0,
+    "surplus": 1000
+   },
+   "expected": {
+    "months": 3,
+    "monthlyNeed": 0,
+    "target": 0,
+    "share": 0,
+    "suggestedTransfer": 0
+   }
+  }
+ ],
+ "savedForEmergency": [
+  {
+   "name": "cash, currency and money market funds only",
+   "input": [
+    {
+     "kind": "cash",
+     "amount": 1000
+    },
+    {
+     "kind": "currency",
+     "amount": 500
+    },
+    {
+     "kind": "funds",
+     "amount": 700,
+     "isMoneyMarket": true
+    },
+    {
+     "kind": "funds",
+     "amount": 900
+    },
+    {
+     "kind": "gold",
+     "amount": 5000
+    },
+    {
+     "kind": "certificate",
+     "amount": 9000
+    }
+   ],
+   "expected": 2200
+  },
+  {
+   "name": "nothing",
+   "input": [],
+   "expected": 0
+  }
+ ],
+ "nextStep": [
+  {
+   "name": "setup first",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": false,
+    "usualSurplus": -5,
+    "inHand": -5,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "setup"
+   }
+  },
+  {
+   "name": "a monthly shortfall",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": -1500,
+    "inHand": -20,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "closeGap",
+    "amount": 1500
+   }
+  },
+  {
+   "name": "spent more than there is",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": -200,
+    "extrasSpent": 1900,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "coverOverspend",
+    "amount": 200
+   }
+  },
+  {
+   "name": "extras over the limit",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 2000,
+    "extrasLimit": 1800,
+    "savingsExpected": 1000,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "slowExtras",
+    "amount": 200,
+    "savingsExpected": 1000,
+    "savingsTarget": 1200
+   }
+  },
+  {
+   "name": "a payment in 2 days",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true,
+    "due": {
+     "name": "mobile",
+     "amount": 1500,
+     "on": "2026-12-26"
+    }
+   },
+   "expected": {
+    "code": "dueSoon",
+    "amount": 1500,
+    "name": "mobile",
+    "on": "2026-12-26"
+   }
+  },
+  {
+   "name": "a payment in 3 days waits",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true,
+    "due": {
+     "name": "mobile",
+     "amount": 1500,
+     "on": "2026-12-27"
+    }
+   },
+   "expected": {
+    "code": "onTrack"
+   }
+  },
+  {
+   "name": "high debt before the emergency fund when part is free",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 900,
+    "movedThisPeriod": false,
+    "planDone": true,
+    "topDebt": {
+     "name": "car",
+     "rate": 26
+    }
+   },
+   "expected": {
+    "code": "payHighDebt",
+    "name": "car",
+    "rate": 26
+   }
+  },
+  {
+   "name": "high debt waits while the whole surplus goes to safety",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 1800,
+    "movedThisPeriod": false,
+    "planDone": true,
+    "topDebt": {
+     "name": "car",
+     "rate": 26
+    }
+   },
+   "expected": {
+    "code": "fillEmergency",
+    "amount": 1800
+   }
+  },
+  {
+   "name": "23% is not high",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true,
+    "topDebt": {
+     "name": "car",
+     "rate": 23
+    }
+   },
+   "expected": {
+    "code": "onTrack"
+   }
+  },
+  {
+   "name": "fill the emergency fund",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 900,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "fillEmergency",
+    "amount": 900
+   }
+  },
+  {
+   "name": "already moved this month",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 900,
+    "movedThisPeriod": true,
+    "planDone": true
+   },
+   "expected": {
+    "code": "onTrack"
+   }
+  },
+  {
+   "name": "nothing left at all",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 0,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "saveAnything"
+   }
+  },
+  {
+   "name": "start investing",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": false
+   },
+   "expected": {
+    "code": "startInvesting"
+   }
+  },
+  {
+   "name": "on track",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "inHand": 3000,
+    "extrasSpent": 500,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "onTrack"
+   }
+  }
+ ],
+ "statsAverage": [
+  {
+   "name": "skips empty and unfinished periods",
+   "input": [
+    {
+     "total": 100,
+     "isComplete": true
+    },
+    {
+     "total": 0,
+     "isComplete": true
+    },
+    {
+     "total": 200,
+     "isComplete": true
+    },
+    {
+     "total": 50,
+     "isComplete": false
+    }
+   ],
+   "expected": 150
+  },
+  {
+   "name": "nothing finished yet",
+   "input": [
+    {
+     "total": 50,
+     "isComplete": false
+    }
+   ],
+   "expected": 0
+  }
+ ]
+}
