@@ -27,7 +27,9 @@ public sealed class PriceCleanerTests
     {
         decimal[] split = [2150, 2159, 1083, 1085, 1090, 1091, 1092, 1093];
         Assert.Equal(split, Drop(PriceCleaner.MovingLimit, split));
-        Assert.Contains("kept", Assert.Single(_report));
+        Assert.Empty(_report);
+        PriceCleaner.ReportUnexplained(Days(split), PriceCleaner.MovingLimit, _report.Add);
+        Assert.Contains("UNEXPLAINED step from 2159", Assert.Single(_report));
     }
 
     [Fact]

@@ -35,7 +35,7 @@ public sealed class Seeder(SeedOptions options)
         await new ReferenceSeeder(sql, files, log, started).RunAsync(cancellationToken);
         await new StockSeeder(sql, mongo, files, log, started).RunAsync(cancellationToken);
         await new FundSeeder(sql, mongo, prices, files, log, started).RunAsync(cancellationToken);
-        await new StockHistorySeeder(sql, prices, files, log).RunAsync(cancellationToken);
+        await new StockHistorySeeder(sql, mongo, prices, files, log, started).RunAsync(cancellationToken);
 
         var stored = await mongo.PriceSeries.Aggregate().Group(_ => 1, group => new { Years = group.Count(), Days = group.Sum(x => x.Days.Count) }).SingleAsync(cancellationToken);
         log.Count("stored price years", stored.Years);
