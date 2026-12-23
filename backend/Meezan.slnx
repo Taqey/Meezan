@@ -8,5 +8,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj" />
     <Project Path="tests/Meezan.Infrastructure.Tests/Meezan.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Meezan.Storage.Tests/Meezan.Storage.Tests.csproj" />
   </Folder>
 </Solution>

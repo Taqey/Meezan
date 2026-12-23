@@ -3,6 +3,7 @@ using Meezan.Application.Common.Interfaces.NoSql;
 using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Extensions;
 using Meezan.Infrastructure.NoSql;
+using Meezan.Infrastructure.Persistence.Sql.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -31,6 +32,8 @@ public static class DependencyInjection
         services.AddScoped<Meezan.Application.Common.Interfaces.ReadServices.Funds.IFundsListReadService, Meezan.Infrastructure.Persistence.ReadServices.Funds.FundsListReadService>();
         services.AddSingleton<Meezan.Application.Common.Interfaces.Persistence.IPersistenceExceptionDetector, Meezan.Infrastructure.Persistence.EfPersistenceExceptionDetector>();
         services.TryAddSingleton<IMarketCacheInvalidator, NoOpMarketCacheInvalidator>();
+
+        if (configuration.GetSection(StorageOptions.SectionName).Exists()) services.AddMeezanStorage(configuration);
 
         return services;
     }

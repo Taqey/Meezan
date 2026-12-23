@@ -1,0 +1,15 @@
+using Meezan.Infrastructure.Persistence.Sql.Hosting;
+
+namespace Meezan.Storage.Tests.Support;
+
+/// <summary>The only databases these tests may create, change and drop.</summary>
+internal static class TestDatabases
+{
+    public const string SqlName = "MeezanDevTest";
+    public const string MongoName = "meezan_dev_test";
+    public const string Sql = $"Server=localhost;Database={SqlName};Trusted_Connection=True;TrustServerCertificate=True";
+    public const string Mongo = "mongodb://localhost:27017/?serverSelectionTimeoutMS=3000";
+    public const string Redis = "localhost:6390";
+
+    public static StorageOptions Options(string? redis = null) => new() { Sql = Sql, Mongo = Mongo, MongoDatabase = MongoName, Redis = redis };
+}
