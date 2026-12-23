@@ -1,10 +1,10 @@
 import type { Day } from '../contracts/common/Day';
-import type { CommitmentTerms } from './CommitmentTerms';
+import type { CommitmentState } from './CommitmentState';
 import { monthsBetween } from './dates/monthsBetween';
 import { gameyaStatus } from './gameyaStatus';
 
 /** What to set aside this month. */
-export function commitmentReserve(input: CommitmentTerms & { today: Day }): number {
+export function commitmentReserve(input: CommitmentState & { today: Day }): number {
   const { today, type, amount, everyMonths, nextDue, reservedSoFar, paymentsLeft, paidReserve, gameya } = input;
   if (paidReserve !== undefined) return paidReserve;
   if (gameya) {

@@ -1,13 +1,13 @@
 import type { Day } from '../contracts/common/Day';
 import type { CommitmentType } from '../contracts/money/CommitmentType';
-import type { CommitmentTerms } from './CommitmentTerms';
+import type { CommitmentState } from './CommitmentState';
 import { monthsBetween } from './dates/monthsBetween';
 import { gameyaStatus } from './gameyaStatus';
 
 const DATED: readonly CommitmentType[] = ['carLicence', 'insurance', 'eid', 'ramadan', 'summer', 'other'];
 
 /** Real debt only, all of it or what falls within the given months. A gam'eya becomes a debt once its payout is received. */
-export function amountOwed(input: CommitmentTerms & { today: Day; withinMonths?: number }): number {
+export function amountOwed(input: CommitmentState & { today: Day; withinMonths?: number }): number {
   const { today, withinMonths, type, amount, everyMonths, nextDue, paymentsLeft = 0, paidReserve, cashPrice = 0, gameya } = input;
   if (DATED.includes(type)) return 0;
   if (type === 'creditCard') return withinMonths === undefined ? cashPrice : Math.min(cashPrice, amount * withinMonths);

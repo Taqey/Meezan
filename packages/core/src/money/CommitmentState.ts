@@ -3,7 +3,7 @@ import type { CommitmentType } from '../contracts/money/CommitmentType';
 import type { GameyaBody } from '../contracts/money/GameyaBody';
 
 /** everyMonths is 0 for something that happens once. */
-export interface CommitmentTerms {
+export interface CommitmentState {
   type: CommitmentType;
   amount: number;
   everyMonths: number;
