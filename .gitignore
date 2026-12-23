@@ -114,3 +114,12 @@ graphify-out/.rebuild.lock
 .archify/
 
 vids/
+
+# Next.js, Expo and TypeScript build output
+**/.next/
+**/*.tsbuildinfo
+frontend/.github/
+mobile/.expo/
+mobile/android/
+mobile/ios/
+mobile/dist-web/
