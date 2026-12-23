@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
 
 namespace Meezan.V1.Tests.Support;
 
@@ -14,6 +15,7 @@ public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
     private MachineLock? _lock;
 
     public ManualTime Time { get; } = new();
+    public LogKeeper Logs { get; } = new();
     public string MailFolder => Path.Combine(_folder, "mail");
 
     public async Task InitializeAsync()
@@ -40,6 +42,7 @@ public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Local:Folder", _folder);
         builder.UseSetting("RateLimits:PerMinute", "100000");
         builder.UseSetting("RateLimits:AuthPerMinute", "100000");
+        builder.ConfigureLogging(logging => logging.AddProvider(Logs));
         builder.ConfigureTestServices(services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(Time)));
     }
 }

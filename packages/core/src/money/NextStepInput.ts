@@ -3,6 +3,8 @@ import type { Day } from '../contracts/common/Day';
 export interface NextStepInput {
   today: Day;
   setupDone: boolean;
+  /** Of the running period. */
+  income: number;
   /** Surplus of the usual month, negative for a shortfall. */
   usualSurplus: number;
   inHand: number;

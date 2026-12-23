@@ -24,6 +24,7 @@ public sealed partial class SqlGuardTests
     [GeneratedRegex(@"DbContext|EntityFrameworkCore|Repository\b")]
     private static partial Regex EntityFramework();
 
-    [GeneratedRegex(@"\$+""+\s*(SELECT|WITH|DECLARE)\b", RegexOptions.IgnoreCase)]
+    /// <summary>A constant can only be built from constants, so it is safe.</summary>
+    [GeneratedRegex(@"(?<!const string \w+ = )\$+""+\s*(SELECT|WITH|DECLARE)\b", RegexOptions.IgnoreCase)]
     private static partial Regex BuiltSql();
 }

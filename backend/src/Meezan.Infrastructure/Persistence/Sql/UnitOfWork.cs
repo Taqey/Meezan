@@ -59,9 +59,19 @@ public sealed class UnitOfWork(MeezanDbContext context, OutboxSignal outbox, Tim
         await context.Database.CreateExecutionStrategy().ExecuteAsync(async token =>
         {
             context.ChangeTracker.Clear();
-            await using var transaction = await context.Database.BeginTransactionAsync(token);
-            await work(token);
-            await transaction.CommitAsync(token);
+            try
+            {
+                await using var transaction = await context.Database.BeginTransactionAsync(token);
+                await work(token);
+                await transaction.CommitAsync(token);
+            }
+            catch
+            {
+                // Nothing was written, so nothing may stay waiting to be saved by the next attempt.
+                context.ChangeTracker.Clear();
+                _hasQueuedEvents = false;
+                throw;
+            }
         }, cancellationToken);
         WakeOutbox();
     }

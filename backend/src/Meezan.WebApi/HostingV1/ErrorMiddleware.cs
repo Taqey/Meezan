@@ -18,7 +18,7 @@ public sealed class ErrorMiddleware(RequestDelegate next, ILogger<ErrorMiddlewar
         catch (Exception exception)
         {
             var status = Status(exception);
-            if (status >= 500) logger.LogError(exception, "Request failed, trace {TraceId}", http.TraceIdentifier);
+            if (status >= 500) logger.LogError("Request failed, trace {TraceId}: {Failure}", http.TraceIdentifier, FailureText.Of(exception));
             else logger.LogWarning("Request refused with {Status} after {Exception}, trace {TraceId}", status, exception.GetType().Name, http.TraceIdentifier);
             await ErrorReplies.WriteAsync(http, status);
         }
