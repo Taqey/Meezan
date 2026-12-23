@@ -83,14 +83,14 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
         """;
 
     public async Task<MoneyFacts> GetFactsAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync($"money:facts:{userId}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync($"money:facts:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             return await MoneyFactsReader.ReadAsync(connection, null, userId, today, token);
         }, cancellationToken);
 
     public async Task<HomeFacts> GetHomeAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync($"money:home:{userId}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync($"money:home:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             await using var grid = await ReadSql.QueryManyAsync(connection, HomeSql, new { UserId = userId, Today = today }, null, token);
@@ -121,14 +121,14 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
     }
 
     public async Task<IReadOnlyList<UsualExpenseDto>> GetUsualExpensesAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync<IReadOnlyList<UsualExpenseDto>>($"money:usual:{userId}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync<IReadOnlyList<UsualExpenseDto>>($"money:usual:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             return await ReadSql.ListAsync<UsualExpenseDto>(connection, UsualSql, new { UserId = userId, Today = today, Count = UsualItems }, token);
         }, cancellationToken);
 
     public async Task<SpendingHistory> GetSpendingAsync(string userId, DateOnly from, bool withoutRent, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync($"money:spending:{userId}:{from:yyyyMMdd}:{withoutRent}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync($"money:spending:{CacheTags.User(userId)}:{from:yyyyMMdd}:{withoutRent}", CachePolicy.User, [CacheTags.User(userId)], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             await using var grid = await ReadSql.QueryManyAsync(connection, SpendingSql, new { UserId = userId, From = from, WithoutRent = withoutRent }, null, token);

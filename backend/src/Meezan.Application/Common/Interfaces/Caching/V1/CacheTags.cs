@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text;
+
 namespace Meezan.Application.Common.Interfaces.Caching.V1;
 
 /// <summary>Changing one stock evicts its own tag and the list, nothing else.</summary>
@@ -17,5 +20,6 @@ public static class CacheTags
 
     public static string Fund(string code) => "fund:" + code.ToUpperInvariant();
 
-    public static string User(string userId) => UserPrefix + userId;
+    /// <summary>A short hash, not the id itself: the cache library may print its keys and tags.</summary>
+    public static string User(string userId) => UserPrefix + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(userId)).AsSpan(0, 12));
 }

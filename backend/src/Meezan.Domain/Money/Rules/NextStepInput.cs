@@ -1,11 +1,13 @@
 namespace Meezan.Domain.Money.Rules;
 
+/// <param name="Income">Of the running period.</param>
 /// <param name="UsualSurplus">Surplus of the usual month, negative for a shortfall.</param>
 /// <param name="Due">The nearest unpaid payment.</param>
 /// <param name="TopDebt">The debt with the highest rate.</param>
 public sealed record NextStepInput(
     DateOnly Today,
     bool SetupDone,
+    decimal Income,
     decimal UsualSurplus,
     decimal InHand,
     decimal ExtrasSpent,

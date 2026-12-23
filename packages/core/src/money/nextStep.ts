@@ -10,6 +10,7 @@ const SOON_DAYS = 2;
 export function nextStep(input: NextStepInput): NextStepDto {
   const { usualSurplus, inHand, savingsExpected, savingsTarget, due, topDebt, emergencyTransfer } = input;
   if (!input.setupDone) return { code: 'setup' };
+  if (input.income === 0) return { code: 'recordIncome' };
   if (usualSurplus < 0) return { code: 'closeGap', amount: -usualSurplus };
   if (inHand < 0) return { code: 'coverOverspend', amount: -inHand };
 

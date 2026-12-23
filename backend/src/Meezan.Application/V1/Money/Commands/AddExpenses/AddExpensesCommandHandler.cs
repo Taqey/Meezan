@@ -19,10 +19,15 @@ public sealed class AddExpensesCommandHandler(IUnitOfWork work, ICurrentUser cur
         var known = await work.Money.GetEssentialFlagsAsync([.. rows.Select(e => e.CategoryId).Distinct()], cancellationToken);
         if (rows.Any(e => !known.ContainsKey(e.CategoryId))) return ApiResponse<MoneyWriteResultDto>.Failure(Messages.CategoryUnknown);
 
-        var before = await work.Money.GetPictureAsync(userId, today, cancellationToken);
-        var saved = (await work.Money.GetExpensesByClientIdsAsync(userId, [.. rows.Select(e => e.ClientId)], cancellationToken)).Select(e => e.ClientId).ToHashSet();
-        foreach (var row in rows.Where(e => !saved.Contains(e.ClientId))) work.Money.Add(Expense.Create(userId, row.ClientId, row.CategoryId, row.Amount, row.On, row.Note, now));
-        await work.SaveChangesAsync(cancellationToken);
-        return ApiResponse<MoneyWriteResultDto>.Success(MoneyWrites.Result(before, await work.Money.GetPictureAsync(userId, today, cancellationToken)), Messages.ExpenseSaved);
+        MoneyWriteResultDto? result = null;
+        await work.ExecuteOnceAsync(async token =>
+        {
+            var before = await work.Money.GetPictureAsync(userId, today, token);
+            var saved = (await work.Money.GetExpensesByClientIdsAsync(userId, [.. rows.Select(e => e.ClientId)], token)).Select(e => e.ClientId).ToHashSet();
+            foreach (var row in rows.Where(e => !saved.Contains(e.ClientId))) work.Money.Add(Expense.Create(userId, row.ClientId, row.CategoryId, row.Amount, row.On, row.Note, now));
+            await work.SaveChangesAsync(token);
+            result = MoneyWrites.Result(before, await work.Money.GetPictureAsync(userId, today, token));
+        }, cancellationToken);
+        return ApiResponse<MoneyWriteResultDto>.Success(result!, Messages.ExpenseSaved);
     }
 }

@@ -26,7 +26,7 @@ internal sealed class AssistantReadService(ISqlConnectionFactory connections, IA
         """;
 
     public async Task<PlanFacts> GetPlanFactsAsync(string userId, CancellationToken cancellationToken = default) =>
-        await cache.ReadAsync(connections, $"assistant:plan:{userId}", CachePolicy.User, [CacheTags.User(userId)], async (connection, token) =>
+        await cache.ReadAsync(connections, $"assistant:plan:{CacheTags.User(userId)}", CachePolicy.User, [CacheTags.User(userId)], async (connection, token) =>
         {
             await using var grid = await ReadSql.QueryManyAsync(connection, PlanSql, new { UserId = userId }, null, token);
             var plan = await grid.ReadFirstOrDefaultAsync<PlanRow>() ?? new PlanRow();

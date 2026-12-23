@@ -19,7 +19,7 @@ public sealed class AddPaymentCommandHandler(IUnitOfWork work, ICurrentUser curr
         var destination = body.Destination ?? PaymentDestination.Keep;
         var response = ApiResponse<MoneyWriteResultDto>.Failure(Messages.PaymentNoDebt);
 
-        await work.ExecuteInTransactionAsync(async token =>
+        await work.ExecuteOnceAsync(async token =>
         {
             var before = await work.Money.GetPictureAsync(userId, today, token);
             var payment = await work.Money.GetPaymentByClientIdAsync(userId, body.ClientId, token);

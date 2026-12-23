@@ -16,7 +16,8 @@ public static class Payments
     public static async Task StartMonthAsync(IUnitOfWork work, MoneyFacts facts, Payment payment, LeftoverDestination? leftover, CancellationToken cancellationToken)
     {
         var old = MoneyPicture.From(facts);
-        var left = payment.ReceivedOn > old.Period.Start ? MoneyPicture.From(facts.Until(payment.ReceivedOn)).Left : 0;
+        var closing = payment.ReceivedOn > old.Period.Start ? MoneyPicture.From(facts.Until(payment.ReceivedOn)) : null;
+        var left = closing is { CanHaveLeftover: true } ? closing.Left : 0;
         var carried = left > 0 && leftover == LeftoverDestination.Keep ? left : 0;
         if (left > 0 && leftover == LeftoverDestination.Savings)
         {

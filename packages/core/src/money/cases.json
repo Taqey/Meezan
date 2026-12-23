@@ -379,6 +379,7 @@
   {
    "name": "nothing received after the first period",
    "input": {
+    "isSalaried": true,
     "isFirst": false,
     "share": 1,
     "usualIncome": 9000,
@@ -389,6 +390,7 @@
   {
    "name": "first period before any payment takes its share",
    "input": {
+    "isSalaried": true,
     "isFirst": true,
     "share": 0.25806451612903225,
     "usualIncome": 9000,
@@ -399,6 +401,7 @@
   {
    "name": "zero usual income",
    "input": {
+    "isSalaried": true,
     "isFirst": true,
     "share": 1,
     "usualIncome": 0,
@@ -409,6 +412,7 @@
   {
    "name": "actual salary replaces the usual one",
    "input": {
+    "isSalaried": true,
     "isFirst": false,
     "share": 1,
     "usualIncome": 9000,
@@ -424,6 +428,7 @@
   {
    "name": "bonus kept is added, bonus saved is not",
    "input": {
+    "isSalaried": true,
     "isFirst": false,
     "share": 1,
     "usualIncome": 9000,
@@ -449,6 +454,7 @@
   {
    "name": "other money used for a debt is not income",
    "input": {
+    "isSalaried": true,
     "isFirst": false,
     "share": 1,
     "usualIncome": 9000,
@@ -469,6 +475,7 @@
   {
    "name": "a kept bonus is added to the first share",
    "input": {
+    "isSalaried": true,
     "isFirst": true,
     "share": 0.5,
     "usualIncome": 9000,
@@ -483,8 +490,9 @@
    "expected": 5000
   },
   {
-   "name": "daily payments add up and replace the estimate",
+   "name": "daily payments add up",
    "input": {
+    "isSalaried": false,
     "isFirst": true,
     "share": 0.5,
     "usualIncome": 9000,
@@ -504,6 +512,7 @@
   {
    "name": "last month's leftover kept with the user",
    "input": {
+    "isSalaried": true,
     "isFirst": false,
     "share": 1,
     "usualIncome": 9000,
@@ -516,6 +525,49 @@
     ]
    },
    "expected": 6400
+  },
+  {
+   "name": "without a salary nothing is estimated",
+   "input": {
+    "isSalaried": false,
+    "isFirst": true,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": []
+   },
+   "expected": 0
+  },
+  {
+   "name": "without a salary the first payment is the whole income",
+   "input": {
+    "isSalaried": false,
+    "isFirst": true,
+    "share": 1,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "job",
+      "amount": 4000
+     }
+    ]
+   },
+   "expected": 4000
+  },
+  {
+   "name": "without a salary a bonus alone is not an estimate either",
+   "input": {
+    "isSalaried": false,
+    "isFirst": true,
+    "share": 0.5,
+    "usualIncome": 9000,
+    "payments": [
+     {
+      "kind": "bonus",
+      "amount": 500
+     }
+    ]
+   },
+   "expected": 500
   }
  ],
  "commitmentReserve": [
@@ -1612,7 +1664,7 @@
    }
   },
   {
-   "name": "no income yet",
+   "name": "no income yet, so no limit to pass",
    "input": {
     "before": {
      "income": 0,
@@ -1631,12 +1683,29 @@
      "share": 1
     }
    },
-   "expected": {
-    "code": "extrasOverLimit",
-    "over": 50,
-    "savingsExpected": 0,
-    "savingsTarget": 0
-   }
+   "expected": null
+  },
+  {
+   "name": "no income yet, essentials do not warn either",
+   "input": {
+    "before": {
+     "income": 0,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 0,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    },
+    "after": {
+     "income": 0,
+     "plannedEssentials": 3000,
+     "essentialsSpent": 5000,
+     "extrasSpent": 0,
+     "monthlyReserve": 0,
+     "share": 1
+    }
+   },
+   "expected": null
   }
  ],
  "usualMonth": [
@@ -2187,6 +2256,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": false,
+    "income": 0,
     "usualSurplus": -5,
     "inHand": -5,
     "extrasSpent": 500,
@@ -2202,10 +2272,31 @@
    }
   },
   {
+   "name": "no income recorded comes right after setup",
+   "input": {
+    "today": "2026-12-24",
+    "setupDone": true,
+    "income": 0,
+    "usualSurplus": -1500,
+    "inHand": -20,
+    "extrasSpent": 50,
+    "extrasLimit": 1800,
+    "savingsExpected": 1200,
+    "savingsTarget": 1200,
+    "emergencyTransfer": 0,
+    "movedThisPeriod": false,
+    "planDone": true
+   },
+   "expected": {
+    "code": "recordIncome"
+   }
+  },
+  {
    "name": "a monthly shortfall",
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": -1500,
     "inHand": -20,
     "extrasSpent": 500,
@@ -2226,6 +2317,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": -200,
     "extrasSpent": 1900,
@@ -2246,6 +2338,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 2000,
@@ -2268,6 +2361,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2295,6 +2389,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2319,6 +2414,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2344,6 +2440,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2368,6 +2465,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2391,6 +2489,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2411,6 +2510,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2430,6 +2530,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 0,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2449,6 +2550,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
@@ -2468,6 +2570,7 @@
    "input": {
     "today": "2026-12-24",
     "setupDone": true,
+    "income": 9000,
     "usualSurplus": 1800,
     "inHand": 3000,
     "extrasSpent": 500,
