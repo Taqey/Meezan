@@ -42,7 +42,6 @@ public static class PriceCleaner
             if (kept.Count > 0 && Change(points[i].Price, kept[^1].Price) > limit && Change(points[i].Price, kept[^1].Price) > LocalLimit(points, i, limit))
             {
                 var back = FindReturn(points, i, kept[^1].Price, LocalLimit(points, i, limit) / 3);
-                if (back == i && Change(points[i].Price, kept[^1].Price) > MovingLimit) report($"step from {kept[^1].Price:0.####} to {points[i].Price:0.####} on {points[i].Day:yyyy-MM-dd} kept, the prices stay there (split or payout).");
                 for (; i < back; i++) Report(points[i], kept[^1].Price);
             }
 
@@ -52,6 +51,16 @@ public static class PriceCleaner
         return kept;
 
         void Report(PricePoint point, decimal expected) => report($"price {point.Price:0.####} on {point.Day:yyyy-MM-dd} dropped, its neighbours are near {expected:0.####}.");
+    }
+
+    /// <summary>What is still a jump after all corrections, so a person can look at it.</summary>
+    public static void ReportUnexplained(IReadOnlyList<PricePoint> points, decimal limit, Action<string> report)
+    {
+        for (var i = 1; i < points.Count; i++)
+        {
+            var (before, now) = (points[i - 1], points[i]);
+            if (Change(now.Price, before.Price) > limit) report($"UNEXPLAINED step from {before.Price:0.####} on {before.Day:yyyy-MM-dd} to {now.Price:0.####} on {now.Day:yyyy-MM-dd}, kept as it is.");
+        }
     }
 
     /// <summary>The first price that is back near the old one, or the same place when none is.</summary>
@@ -75,7 +84,7 @@ public static class PriceCleaner
     {
         var (first, last) = (Math.Max(1, at - Neighbours), Math.Min(points.Count - 1, at + Neighbours));
         var steps = Enumerable.Range(first, last - first + 1).Select(i => Change(points[i].Price, points[i - 1].Price)).Order().ToList();
-        return Math.Clamp(steps[steps.Count / 2] * UnusualStep, limit, MovingLimit);
+        return Math.Clamp(steps[steps.Count / 2] * UnusualStep, limit, Math.Max(limit, MovingLimit));
     }
 
     private static decimal Change(decimal price, decimal before) => Math.Abs(price / before - 1);

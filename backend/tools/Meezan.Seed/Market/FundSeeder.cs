@@ -160,7 +160,9 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         // The price the API served on the day of the download, when it is newer than the last one in the history.
         if (raw[^1].Price != current && raw[^1].Day < DownloadedOn) raw.Add(new PricePoint(DownloadedOn, current));
         if (MixedUnits.Contains(fund.Code)) raw = PriceCleaner.FixUnits(raw, current, reason => log.Reject($"Fund {fund.Code}: {reason}"));
-        return PriceCleaner.DropSpikes(raw, isSteady ? PriceCleaner.SteadyLimit : PriceCleaner.MovingLimit, reason => log.Reject($"Fund {fund.Code}: {reason}"));
+        var clean = PriceCleaner.DropSpikes(raw, isSteady ? PriceCleaner.SteadyLimit : PriceCleaner.MovingLimit, reason => log.Reject($"Fund {fund.Code}: {reason}"));
+        PriceCleaner.ReportUnexplained(clean, PriceCleaner.MovingLimit, reason => log.Reject($"Fund {fund.Code}: {reason}"));
+        return clean;
     }
 
     private async Task WriteDetailsAsync(List<JsonElement> sources, CancellationToken cancellationToken)

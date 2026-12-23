@@ -1,12 +1,16 @@
 using System.Globalization;
+using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Driver;
 
 namespace Meezan.Seed.Market;
 
 /// <summary>Daily closes of about a hundred shares, from the static file of the old site.</summary>
-internal sealed class StockHistorySeeder(MeezanDbContext sql, IPriceSeriesWriter prices, SourceFiles files, SeedLog log)
+internal sealed class StockHistorySeeder(MeezanDbContext sql, MeezanMongoContext mongo, IPriceSeriesWriter prices, SourceFiles files, SeedLog log, DateTime now)
 {
     private const decimal LargestGap = 1.6m;
 
@@ -15,7 +19,7 @@ internal sealed class StockHistorySeeder(MeezanDbContext sql, IPriceSeriesWriter
         var history = files.Repository("web", "public", "data", "egx-history.json");
         var days = history.Items("dates").Select(x => DateOnly.ParseExact(x.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture)).ToList();
         var quotes = await sql.Stocks.Where(x => x.Quote != null).Select(x => new { x.Ticker, x.Quote!.Price, x.Quote.AsOf }).ToDictionaryAsync(x => x.Ticker, cancellationToken);
-        var (stocks, points) = (0, 0);
+        var (stocks, points, actions, toReview) = (0, 0, 0, 0);
 
         foreach (var item in history.Items("stocks"))
         {
@@ -36,13 +40,33 @@ internal sealed class StockHistorySeeder(MeezanDbContext sql, IPriceSeriesWriter
 
             var today = DateOnly.FromDateTime(quote.AsOf);
             if (raw[^1].Day < today) raw.Add(new PricePoint(today, quote.Price));
-            var clean = PriceCleaner.DropSpikes(raw, PriceCleaner.MovingLimit, reason => log.Reject($"Stock {ticker}: {reason}"));
-            await prices.UpsertAsync(PriceSeriesKind.Stock, ticker, clean, cancellationToken);
-            (stocks, points) = (stocks + 1, points + clean.Count);
+            var clean = PriceCleaner.DropSpikes(raw, SplitAdjuster.SmallestAction, reason => log.Reject($"Stock {ticker}: {reason}"));
+            var (adjusted, adjustments) = SplitAdjuster.Adjust(clean);
+            foreach (var adjustment in adjustments) log.Reject($"Stock {ticker}: earlier prices multiplied by {adjustment.Ratio:0.######}, corporate action on {adjustment.Day:yyyy-MM-dd} ({adjustment.Before:0.####} to {adjustment.After:0.####}).{(adjustment.NeedsReview ? " REVIEW: the price rose, so it is not a split or a bonus issue." : "")}");
+            PriceCleaner.ReportUnexplained(adjusted, SplitAdjuster.SmallestAction, reason => log.Reject($"Stock {ticker}: {reason}"));
+            await prices.UpsertAsync(PriceSeriesKind.Stock, ticker, adjusted, cancellationToken);
+            await WriteAuditAsync(ticker, adjustments, cancellationToken);
+            (stocks, points, actions) = (stocks + 1, points + adjusted.Count, actions + adjustments.Count);
+            toReview += adjustments.Count(x => x.NeedsReview);
         }
 
         log.Reject("Index history skipped: the only file is EGX100EWI, which ends 18% above EGX 100, so it is another index.");
         log.Count("stocks with history", stocks);
         log.Count("stock price days", points);
+        log.Count("corporate actions", actions);
+        log.Count("actions to review", toReview);
+    }
+
+    private async Task WriteAuditAsync(string ticker, List<SplitAdjustment> adjustments, CancellationToken cancellationToken)
+    {
+        foreach (var adjustment in adjustments)
+        {
+            var document = new AuditLogDocument
+            {
+                Id = $"split:{ticker}:{adjustment.Day:yyyy-MM-dd}", Entity = "StockPriceHistory", EntityId = ticker, ChangedBy = "Meezan.Seed",
+                After = JsonSerializer.Serialize(adjustment), ChangedAt = now
+            };
+            await mongo.AuditLogs.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+        }
     }
 }

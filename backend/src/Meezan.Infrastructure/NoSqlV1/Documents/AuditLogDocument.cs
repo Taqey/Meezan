@@ -2,8 +2,8 @@ namespace Meezan.Infrastructure.NoSqlV1.Documents;
 
 public sealed class AuditLogDocument
 {
-    /// <summary>The outbox message id, so sending it twice writes it once.</summary>
-    public long Id { get; init; }
+    /// <summary>Made from what caused it (outbox:12, split:ORHD:2026-09-28), so writing it twice keeps one.</summary>
+    public required string Id { get; init; }
     public required string Entity { get; init; }
     public required string EntityId { get; init; }
     public required string ChangedBy { get; init; }

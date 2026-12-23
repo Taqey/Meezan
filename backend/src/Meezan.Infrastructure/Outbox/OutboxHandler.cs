@@ -38,9 +38,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     {
         var document = new AuditLogDocument
         {
-            Id = id, Entity = audit.Entity, EntityId = audit.EntityId, ChangedBy = audit.ChangedBy,
+            Id = $"outbox:{id}", Entity = audit.Entity, EntityId = audit.EntityId, ChangedBy = audit.ChangedBy,
             Before = audit.Before, After = audit.After, ChangedAt = audit.ChangedAt
         };
-        return mongo.AuditLogs.ReplaceOneAsync(x => x.Id == id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+        return mongo.AuditLogs.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
     }
 }
