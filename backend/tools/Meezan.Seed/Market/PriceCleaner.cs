@@ -54,13 +54,18 @@ public static class PriceCleaner
     }
 
     /// <summary>What is still a jump after all corrections, so a person can look at it.</summary>
-    public static void ReportUnexplained(IReadOnlyList<PricePoint> points, decimal limit, Action<string> report)
+    public static int ReportUnexplained(IReadOnlyList<PricePoint> points, decimal limit, Action<string> report)
     {
+        var found = 0;
         for (var i = 1; i < points.Count; i++)
         {
             var (before, now) = (points[i - 1], points[i]);
-            if (Change(now.Price, before.Price) > limit) report($"UNEXPLAINED step from {before.Price:0.####} on {before.Day:yyyy-MM-dd} to {now.Price:0.####} on {now.Day:yyyy-MM-dd}, kept as it is.");
+            if (Change(now.Price, before.Price) <= limit) continue;
+            found++;
+            report($"REVIEW: unexplained {(now.Price > before.Price ? "rise" : "drop")} from {before.Price:0.####} on {before.Day:yyyy-MM-dd} to {now.Price:0.####} on {now.Day:yyyy-MM-dd}, kept as it is.");
         }
+
+        return found;
     }
 
     /// <summary>The first price that is back near the old one, or the same place when none is.</summary>

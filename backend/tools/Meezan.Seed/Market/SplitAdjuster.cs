@@ -3,7 +3,7 @@ using Meezan.Application.Common.Interfaces.Persistence.V1;
 namespace Meezan.Seed.Market;
 
 /// <summary>
-/// The exchange stops a share at 20% a day, so a bigger step that stays is a split, a bonus issue or a similar action.
+/// The exchange stops a share at 20% a day, so a bigger drop that stays is a split or a bonus issue. A rise has another cause and is left as a real move.
 /// Earlier prices are scaled to the new level; the latest price never changes.
 /// </summary>
 public static class SplitAdjuster
@@ -44,7 +44,7 @@ public static class SplitAdjuster
     {
         var (before, now) = (points[at - 1], points[at]);
         return at >= FreeDaysAfterListing
-            && Math.Abs(now.Price / before.Price - 1) > SmallestAction
+            && now.Price / before.Price < 1 - SmallestAction
             && now.Day.DayNumber - before.Day.DayNumber <= LongestGapInDays
             && !points.Skip(at + 1).Take(DaysToReverse).Any(x => IsNear(x, before))
             && !points.Take(at - 1).TakeLast(DaysToReverse).Any(x => IsNear(x, now));
