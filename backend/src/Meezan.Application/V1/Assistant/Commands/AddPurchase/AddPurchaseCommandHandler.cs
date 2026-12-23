@@ -5,6 +5,7 @@ using Meezan.Application.Common.Models.Response;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.V1.Money.Helpers;
 using Meezan.Domain.Money;
 
 namespace Meezan.Application.V1.Assistant.Commands.AddPurchase;
@@ -15,7 +16,7 @@ public sealed class AddPurchaseCommandHandler(IUnitOfWork work, ICurrentUser cur
     {
         var (body, userId, now) = (request.Body, currentUser.RequiredId(), time.UtcNow());
         var kind = body.Bucket == AssetClass.Gold ? SavingsKind.Gold : SavingsKind.Funds;
-        var place = Messages.Get($"Place_{body.Bucket}");
+        var place = SavingsPlaces.Of(body.Bucket);
         var account = (await work.Savings.GetActiveAsync(userId, cancellationToken)).FirstOrDefault(a => a.Kind == kind && a.Place == place);
         if (account is null) work.Savings.Add(account = SavingsAccount.Create(userId, kind, 0, place, null, isMoneyMarket: body.Bucket == AssetClass.Fi, now));
 
