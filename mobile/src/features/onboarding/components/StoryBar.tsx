@@ -18,10 +18,10 @@ export function StoryBar({ on, running, duration, onEnd, onPress, label }: Story
   const { c } = useTheme();
   const fill = useSharedValue(0);
   useEffect(() => {
-    if (!on) { cancelAnimation(fill); fill.value = 0; return; }
+    if (!on) { cancelAnimation(fill); fill.set(0); return; }
     if (!running) { cancelAnimation(fill); return; }
     const left = duration * (1 - fill.value);
-    fill.value = withTiming(1, { duration: left, easing: Easing.linear });
+    fill.set(withTiming(1, { duration: left, easing: Easing.linear }));
     const timer = setTimeout(onEnd, left);
     return () => clearTimeout(timer);
   }, [duration, fill, on, onEnd, running]);

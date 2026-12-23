@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { BackHandler } from 'react-native';
 import { useIsFocused } from 'expo-router';
 import type { BtnPhase } from '../ui/Btn';
+import { useBackButton } from '@/lib/motion/useBackButton';
 import { useLocale } from '@/providers/useLocale';
 import { Dots } from '../ui/Dots';
 import type { Answer, Question } from './Question';
@@ -39,11 +39,7 @@ export function Wizard({ questions, initial = {}, only, startAt = 0, opens, sett
   const list = questions(answers);
   const question = list[Math.min(at, list.length - 1)];
   const back = () => { if (only || at <= startAt) onExit(); else { setWay(-1); setAt(at - 1); } };
-  useEffect(() => {
-    if (!focused) return;
-    const listener = BackHandler.addEventListener('hardwareBackPress', () => { back(); return true; });
-    return () => listener.remove();
-  });
+  useBackButton(back, focused);
   if (!question) return null;
   const answer = (value: Answer) => {
     const raw = { ...answers, [question.key]: value };

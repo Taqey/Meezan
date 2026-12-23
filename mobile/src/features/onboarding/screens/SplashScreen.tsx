@@ -17,8 +17,8 @@ export function SplashScreen({ onDone }: { onDone(): void }) {
   const fall = useSharedValue(still ? 1 : 0);
   const name = useSharedValue(still ? 1 : 0);
   useEffect(() => {
-    fall.value = withTiming(1, { duration: 900, easing: Easing.bezier(0.3, 1.3, 0.4, 1) });
-    name.value = withDelay(500, withTiming(1, { duration: 450 }));
+    fall.set(withTiming(1, { duration: 900, easing: Easing.bezier(0.3, 1.3, 0.4, 1) }));
+    name.set(withDelay(500, withTiming(1, { duration: 450 })));
     const timer = setTimeout(onDone, still ? 700 : 1700);
     return () => clearTimeout(timer);
   }, [fall, name, onDone, still]);

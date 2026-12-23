@@ -11,7 +11,7 @@ export function Bar({ percent, height = 12, color = 'accent', track = 'track', a
   const still = useReducedMotion();
   const target = Math.max(0, Math.min(100, percent));
   const width = useSharedValue(still ? target : 0);
-  useEffect(() => { width.value = withDelay(240 + at * 90, withTiming(target, { duration: 660, easing: ease })); }, [at, target, width]);
+  useEffect(() => { width.set(withDelay(240 + at * 90, withTiming(target, { duration: 660, easing: ease }))); }, [at, target, width]);
   const style = useAnimatedStyle(() => ({ width: `${width.value}%` }));
   return <View style={{ height, borderRadius: height, backgroundColor: c[track], overflow: 'hidden' }}><Animated.View style={[{ height, borderRadius: height, backgroundColor: c[color] }, style]} /></View>;
 }

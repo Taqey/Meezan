@@ -23,9 +23,9 @@ function Bubble({ message, overDock }: { message: ToastMessage; overDock: boolea
   const hide = useToast((s) => s.hide);
   const show = useSharedValue(0);
   useEffect(() => {
-    show.value = withTiming(1, { duration: 380, easing: ease });
+    show.set(withTiming(1, { duration: 380, easing: ease }));
     const life = message.long ? 8000 : message.undo ? 4500 : 1800;
-    const leave = setTimeout(() => { show.value = withTiming(0, { duration: 220 }); }, life);
+    const leave = setTimeout(() => { show.set(withTiming(0, { duration: 220 })); }, life);
     const end = setTimeout(() => hide(message.id), life + 240);
     return () => { clearTimeout(leave); clearTimeout(end); };
   }, [hide, message, show]);

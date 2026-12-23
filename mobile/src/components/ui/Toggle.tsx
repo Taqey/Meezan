@@ -11,7 +11,7 @@ export function Toggle({ title, note, on, onChange, testID }: { title: string; n
   const { c } = useTheme();
   const { rtl } = useLocale();
   const slide = useSharedValue(on ? 1 : 0);
-  useEffect(() => { slide.value = withTiming(on ? 1 : 0, { duration: 280, easing: ease }); }, [on, slide]);
+  useEffect(() => { slide.set(withTiming(on ? 1 : 0, { duration: 280, easing: ease })); }, [on, slide]);
   const knob = useAnimatedStyle(() => ({ transform: [{ translateX: slide.value * 22 * (rtl ? -1 : 1) }] }));
   return (
     <Row

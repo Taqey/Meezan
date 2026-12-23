@@ -1,6 +1,5 @@
 import type { CategoryDto } from '@meezan/core/contracts/money/CategoryDto';
 import { View } from 'react-native';
-import { Chip } from '@/components/ui/Chip';
 import { Enter } from '@/components/ui/Enter';
 import { Icon } from '@/components/ui/icons/Icon';
 import { Tap } from '@/components/ui/Tap';

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ease } from '@/lib/motion/easing';
+import { useBackButton } from '@/lib/motion/useBackButton';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { FadeEdge } from './FadeEdge';
@@ -39,18 +40,15 @@ function Sheet({ open, onClose, title, children, footer, tall, bare, gone }: Bot
   const still = useReducedMotion();
   const y = useSharedValue(height);
   useEffect(() => {
-    if (open) { y.value = still ? 0 : withTiming(0, { duration: 440, easing: ease }); return; }
-    y.value = withTiming(height, { duration: still ? 0 : 280, easing: Easing.bezier(0.4, 0, 0.7, 0.4) });
+    if (open) { y.set(still ? 0 : withTiming(0, { duration: 440, easing: ease })); return; }
+    y.set(withTiming(height, { duration: still ? 0 : 280, easing: Easing.bezier(0.4, 0, 0.7, 0.4) }));
     const timer = setTimeout(gone, still ? 0 : 290);
     return () => clearTimeout(timer);
   }, [gone, height, open, still, y]);
-  useEffect(() => {
-    const back = BackHandler.addEventListener('hardwareBackPress', () => { onClose(); return true; });
-    return () => back.remove();
-  }, [onClose]);
+  useBackButton(onClose);
   const drag = Gesture.Pan().runOnJS(true)
-    .onUpdate((e) => { y.value = Math.max(0, e.translationY); })
-    .onEnd((e) => { if (e.translationY > 110 || e.velocityY > 900) onClose(); else y.value = withTiming(0, { duration: 220, easing: ease }); });
+    .onUpdate((e) => { y.set(Math.max(0, e.translationY)); })
+    .onEnd((e) => { if (e.translationY > 110 || e.velocityY > 900) onClose(); else y.set(withTiming(0, { duration: 220, easing: ease })); });
   const panel = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   const shade = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, y.value / (height * 0.7)) }));
   return (

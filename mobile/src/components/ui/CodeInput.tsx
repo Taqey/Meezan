@@ -43,7 +43,7 @@ export function CodeInput({ onCode, onAccepted, errorText }: CodeInputProps) {
       setState('typing');
       setCode('');
       setError(errorText(cause));
-      shift.value = withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 })));
+      shift.set(withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 }))));
     });
   };
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: shift.value }] }));
@@ -67,8 +67,8 @@ function Box({ at, digit, good, bad, active }: { at: number; digit: string; good
   const { c } = useTheme();
   const pop = useSharedValue(0);
   const hop = useSharedValue(0);
-  useEffect(() => { pop.value = digit ? withTiming(1, { duration: 260, easing: ease }) : 0; }, [digit, pop]);
-  useEffect(() => { if (good) hop.value = withDelay(at * 55, withSequence(withTiming(-9, { duration: 150 }), withTiming(0, { duration: 150 }))); }, [at, good, hop]);
+  useEffect(() => { pop.set(digit ? withTiming(1, { duration: 260, easing: ease }) : 0); }, [digit, pop]);
+  useEffect(() => { if (good) hop.set(withDelay(at * 55, withSequence(withTiming(-9, { duration: 150 }), withTiming(0, { duration: 150 })))); }, [at, good, hop]);
   const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }] }));
   const text = useAnimatedStyle(() => ({ opacity: pop.value, transform: [{ translateY: 20 * (1 - pop.value) }, { scale: 0.5 + 0.5 * pop.value }] }));
   return (

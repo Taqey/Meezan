@@ -40,9 +40,9 @@ export function Field({ label, value, onChange, error, good, latin, secret, surf
   const lift = useSharedValue(lifted ? 1 : 0);
   const shake = useSharedValue(0);
   const tick = useSharedValue(good ? 1 : 0);
-  useEffect(() => { lift.value = withTiming(lifted ? 1 : 0, { duration: 240, easing: ease }); }, [lift, lifted]);
-  useEffect(() => { tick.value = withTiming(good ? 1 : 0, { duration: 300, easing: ease }); }, [good, tick]);
-  useEffect(() => { if (error) shake.value = withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 }))); }, [error, shake]);
+  useEffect(() => { lift.set(withTiming(lifted ? 1 : 0, { duration: 240, easing: ease })); }, [lift, lifted]);
+  useEffect(() => { tick.set(withTiming(good ? 1 : 0, { duration: 300, easing: ease })); }, [good, tick]);
+  useEffect(() => { if (error) shake.set(withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 })))); }, [error, shake]);
   const back = error ? c.errorField : focused ? c.fieldFocus : c[surface];
   const labelStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -13 * lift.value }, { scale: 1 - 0.2 * lift.value }], color: interpolateColor(lift.value, [0, 1], [c.placeholder, c.text]) }), [c]);
   const box = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));

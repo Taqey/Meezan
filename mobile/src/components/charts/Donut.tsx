@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -44,9 +44,8 @@ export function Donut({ slices, path = HOME, children, size = 228, back = 'surfa
   const key = `${path.join('/')}|${next.map((x) => `${x.key}:${x.b.toFixed(4)}`).join(',')}`;
   const [scene, setScene] = useState<{ key: string; arcs: Arc[]; path: readonly string[]; before: Arc[] | null; from: readonly string[] }>({ key, arcs: next, path, before: null, from: path });
   if (scene.key !== key) setScene({ key, arcs: next, path, before: scene.arcs, from: scene.path });
-  const live = useRef(true);
   const e = useTween(key, scene.before ? 460 : 800);
-  const arcs = live.current ? frame(scene, e, next) : next;
+  const arcs = frame(scene, e, next);
   return (
     <View style={{ width: size, height: size, alignSelf: 'center', marginVertical: 6 }}>
       <Svg width={size} height={size} viewBox="0 0 228 228">

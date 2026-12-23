@@ -8,7 +8,7 @@ export function Bone({ width = '100%', height, radius = 22, style }: { width?: D
   const { c } = useTheme();
   const still = useReducedMotion();
   const glow = useSharedValue(1);
-  useEffect(() => { if (!still) glow.value = withRepeat(withTiming(0.55, { duration: 800 }), -1, true); }, [glow, still]);
+  useEffect(() => { if (!still) glow.set(withRepeat(withTiming(0.55, { duration: 800 }), -1, true)); }, [glow, still]);
   const pulse = useAnimatedStyle(() => ({ opacity: glow.value }));
   return <Animated.View style={[{ width, height, borderRadius: radius, backgroundColor: c.field }, style, pulse]} />;
 }

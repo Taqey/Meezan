@@ -38,13 +38,13 @@ export function Tap({ children, onPress, style, scale = 0.97, ripple = 'text', d
 
   const down = useCallback((event: GestureResponderEvent) => {
     if (still) return;
-    pressed.value = withTiming(scale, { duration: 160, easing: ease });
+    pressed.set(withTiming(scale, { duration: 160, easing: ease }));
     if (!ripple) return;
     setSpot({ x: event.nativeEvent.locationX ?? 0, y: event.nativeEvent.locationY ?? 0 });
-    wave.value = 0;
-    wave.value = withTiming(1, { duration: 560 });
+    wave.set(0);
+    wave.set(withTiming(1, { duration: 560 }));
   }, [pressed, ripple, scale, still, wave]);
-  const up = useCallback(() => { pressed.value = withTiming(1, { duration: 220, easing: ease }); }, [pressed]);
+  const up = useCallback(() => { pressed.set(withTiming(1, { duration: 220, easing: ease })); }, [pressed]);
   const measure = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setBox((old) => (old.w === width && old.h === height ? old : { w: width, h: height }));

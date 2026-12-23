@@ -14,7 +14,7 @@ export function PinDots({ count, good, shakes }: { count: number; good: boolean;
   const { t } = useLocale();
   const short = useShort();
   const shift = useSharedValue(0);
-  useEffect(() => { if (shakes) shift.value = withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 }))); }, [shakes, shift]);
+  useEffect(() => { if (shakes) shift.set(withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 })))); }, [shakes, shift]);
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: shift.value }] }));
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLiveRegion="polite" accessibilityLabel={t('pin.progress', { n: count, of: PIN })} style={{ marginTop: short ? 14 : 32, alignItems: 'center' }}>
@@ -27,8 +27,8 @@ function Dot({ at, on, good, height }: { at: number; on: boolean; good: boolean;
   const { c } = useTheme();
   const grow = useSharedValue(0);
   const hop = useSharedValue(0);
-  useEffect(() => { grow.value = withTiming(on ? 1 : 0, { duration: 240, easing: ease }); }, [grow, on]);
-  useEffect(() => { if (good) hop.value = withDelay(at * 60, withSequence(withTiming(-10, { duration: 170 }), withTiming(0, { duration: 170 }))); }, [at, good, hop]);
+  useEffect(() => { grow.set(withTiming(on ? 1 : 0, { duration: 240, easing: ease })); }, [grow, on]);
+  useEffect(() => { if (good) hop.set(withDelay(at * 60, withSequence(withTiming(-10, { duration: 170 }), withTiming(0, { duration: 170 })))); }, [at, good, hop]);
   const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }] }));
   const dot = useAnimatedStyle(() => ({ transform: [{ scale: grow.value }] }));
   return (

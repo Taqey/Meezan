@@ -18,7 +18,7 @@ export function Fill({ on, color, x, y, width, height }: FillProps) {
   const still = useReducedMotion();
   const grow = useSharedValue(on ? 1 : 0);
   useEffect(() => {
-    grow.value = still ? (on ? 1 : 0) : withTiming(on ? 1 : 0, { duration: 420, easing: ease });
+    grow.set(still ? (on ? 1 : 0) : withTiming(on ? 1 : 0, { duration: 420, easing: ease }));
   }, [grow, on, still]);
   const radius = Math.hypot(width, height) || 600;
   const style = useAnimatedStyle(() => ({ transform: [{ scale: Math.max(grow.value, 0.001) }], opacity: grow.value === 0 ? 0 : 1 }));

@@ -36,8 +36,8 @@ export function ChoiceBox({ on, onPress, children, label, style, surface = 'fiel
     <AnimatedPressable
       accessibilityRole={many ? 'checkbox' : 'radio'} accessibilityLabel={label} accessibilityState={{ checked: on, selected: on, disabled }} disabled={disabled} testID={testID}
       onLayout={({ nativeEvent: { layout } }) => setBox((old) => (old.w === layout.width && old.h === layout.height ? old : { w: layout.width, h: layout.height }))}
-      onPressIn={({ nativeEvent }) => { setSpot({ x: nativeEvent.locationX ?? 0, y: nativeEvent.locationY ?? 0 }); pressed.value = withTiming(0.95, { duration: 160, easing: ease }); }}
-      onPressOut={() => { pressed.value = withTiming(1, { duration: 220, easing: ease }); }}
+      onPressIn={({ nativeEvent }) => { setSpot({ x: nativeEvent.locationX ?? 0, y: nativeEvent.locationY ?? 0 }); pressed.set(withTiming(0.95, { duration: 160, easing: ease })); }}
+      onPressOut={() => { pressed.set(withTiming(1, { duration: 220, easing: ease })); }}
       onPress={() => { buzz(); onPress(); }}
       style={[styles.box, { backgroundColor: c[surface], opacity: disabled ? 0.45 : 1 }, style, press]}
     >

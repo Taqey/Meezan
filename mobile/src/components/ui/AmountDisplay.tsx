@@ -25,7 +25,7 @@ export function AmountDisplay({ value, unit }: { value: number; unit: string }) 
 function Char({ char, size }: { char: string; size: number }) {
   const still = useReducedMotion();
   const drop = useSharedValue(still ? 1 : 0);
-  useEffect(() => { drop.value = withTiming(1, { duration: 260, easing: ease }); }, [drop]);
+  useEffect(() => { drop.set(withTiming(1, { duration: 260, easing: ease })); }, [drop]);
   const style = useAnimatedStyle(() => ({ opacity: drop.value, transform: [{ translateY: -0.5 * size * (1 - drop.value) }] }));
   return <Animated.View style={style}><Txt size={size} weight="display" line={1.2} align="center" maxFontSizeMultiplier={1} style={{ letterSpacing: -size * 0.03 }}>{char}</Txt></Animated.View>;
 }

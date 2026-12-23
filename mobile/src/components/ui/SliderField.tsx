@@ -46,7 +46,7 @@ export function SliderField({ value, onChange, min, max, step, unit, label }: Sl
       <TextInput
         accessibilityLabel={t('slider.type')} testID="slider-value" inputMode="decimal" selectTextOnFocus value={draft ?? formatNumber(value)} onChangeText={(text) => { setDraft(text); const v = parseNumber(text); if (v >= min && v <= top) onChange(v); }}
         onBlur={() => { if (draft !== null) onChange(clamp(parseNumber(draft) || min)); setDraft(null); }} selectionColor={c.accent} maxFontSizeMultiplier={1.1}
-        style={{ width: '78%', maxWidth: 240, height: 98, borderRadius: 24, backgroundColor: draft === null ? c.field : c.fieldFocus, color: c.text, textAlign: 'center', fontFamily: fonts.display, fontSize: 72, paddingVertical: 0, fontVariant: ['tabular-nums'], outlineWidth: 0 }}
+        style={{ width: '78%', maxWidth: 240, height: 98, borderRadius: 24, backgroundColor: draft === null ? c.field : c.fieldFocus, color: c.text, textAlign: 'center', fontFamily: fonts.display, fontSize: 72, paddingVertical: 0, outlineWidth: 0 }}
       />
       <Txt size={18} weight="semibold" color="muted" align="center" style={{ marginTop: 6, marginBottom: 22 }}>{unit}</Txt>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%' }}>
@@ -66,7 +66,7 @@ export function SliderField({ value, onChange, min, max, step, unit, label }: Sl
         <Txt size={15} color="muted">{formatNumber(min)}</Txt><Txt size={15} color="muted">{formatNumber(top)}</Txt>
       </View>
       {top >= 60 && step === 1 && min <= 6 ? (
-        <View style={{ flexDirection: 'row', gap: 8, marginTop: 18 }}>{[6, 12, 24, 36].map((v) => <Chip key={v} title={String(v)} onPress={() => set(v)} style={{ flex: 1, minHeight: 44, paddingHorizontal: 4 }} />)}</View>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 18, alignSelf: 'stretch' }}>{[6, 12, 24, 36].map((v) => <Chip key={v} title={String(v)} onPress={() => set(v)} style={{ flex: 1, minHeight: 44, paddingHorizontal: 4 }} />)}</View>
       ) : null}
     </View>
   );

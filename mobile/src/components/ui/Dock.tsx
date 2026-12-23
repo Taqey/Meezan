@@ -29,8 +29,8 @@ export function Dock({ items, active, onSelect }: { items: readonly DockItem[]; 
   useEffect(() => {
     if (!place) return;
     const first = x.value < 0;
-    x.value = first ? place.x : withTiming(place.x, { duration: 420, easing: ease });
-    width.value = first ? place.width : withTiming(place.width, { duration: 420, easing: ease });
+    x.set(first ? place.x : withTiming(place.x, { duration: 420, easing: ease }));
+    width.set(first ? place.width : withTiming(place.width, { duration: 420, easing: ease }));
   }, [place, width, x]);
   const marker = useAnimatedStyle(() => ({ width: width.value, transform: [{ translateX: x.value }] }));
   return (

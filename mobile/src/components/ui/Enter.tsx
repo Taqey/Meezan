@@ -21,7 +21,7 @@ export function Enter({ children, at = 0, from = 'side', distance = 34, way = 1,
   const { rtl } = useLocale();
   const still = useReducedMotion();
   const move = useSharedValue(still ? 1 : 0);
-  useEffect(() => { move.value = withDelay(60 + Math.min(at, 10) * 45, withTiming(1, { duration: 460, easing: ease })); }, [at, move]);
+  useEffect(() => { move.set(withDelay(60 + Math.min(at, 10) * 45, withTiming(1, { duration: 460, easing: ease }))); }, [at, move]);
   const offset = distance * way * (from === 'above' ? -1 : from === 'below' ? 1 : rtl ? -1 : 1);
   const side = from === 'side';
   const animated = useAnimatedStyle(() => {

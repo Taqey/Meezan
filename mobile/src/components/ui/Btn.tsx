@@ -46,20 +46,20 @@ export function Btn({ title, onPress, kind = 'primary', phase = 'idle', disabled
   const width = useSharedValue(0);
   const shift = useSharedValue(0);
   useEffect(() => {
-    if (full) width.value = withTiming(phase === 'idle' ? full : tall, { duration: 380, easing: ease });
+    if (full) width.set(withTiming(phase === 'idle' ? full : tall, { duration: 380, easing: ease }));
   }, [full, phase, tall, width]);
   const shrink = useAnimatedStyle(() => ({ width: width.value || '100%', transform: [{ translateX: shift.value }] }));
   const press = () => {
     if (phase !== 'idle') return;
     if (disabled) {
-      shift.value = withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 })));
+      shift.set(withSequence(...[9, -8, 5, -3, 0].map((x) => withTiming(x, { duration: 76 }))));
       return;
     }
     onPress();
   };
   const done = phase === 'done';
   return (
-    <View style={[{ width: '100%', alignItems: 'center' }, style]} onLayout={({ nativeEvent }) => { if (phase === 'idle') { setFull(nativeEvent.layout.width); width.value = nativeEvent.layout.width; } }}>
+    <View style={[{ width: '100%', alignItems: 'center' }, style]} onLayout={({ nativeEvent }) => { if (phase === 'idle') { setFull(nativeEvent.layout.width); width.set(nativeEvent.layout.width); } }}>
       <Animated.View style={shrink}>
         <Tap
           onPress={press} scale={0.955} ripple={disabled ? false : front} label={phase === 'busy' ? t('common.wait') : (label ?? title)} state={{ disabled: !!disabled, busy: phase === 'busy' }} testID={testID}

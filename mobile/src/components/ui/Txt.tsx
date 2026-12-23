@@ -23,7 +23,7 @@ export function Txt({ size = 17, weight = 'medium', color = 'text', align = 'sta
     lineHeight: Math.round(size * (line ?? (weight === 'display' ? 1.4 : 1.5))),
     color: c[color],
     textAlign: align as TextStyle['textAlign'],
-    fontVariant: ['tabular-nums'],
+    fontVariant: weight === 'display' ? undefined : ['tabular-nums'],
     textDecorationLine: underline ? 'underline' : 'none',
   };
   return <Text maxFontSizeMultiplier={1.3} {...rest} style={[base, style]} />;

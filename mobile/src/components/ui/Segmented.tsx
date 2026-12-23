@@ -26,7 +26,7 @@ export function Segmented<T extends string>({ options, value, onChange, label, g
   const part = Math.max(0, (width - 8) / options.length);
   const at = Math.max(0, options.findIndex((o) => o.key === value));
   const slide = useSharedValue(at);
-  useEffect(() => { slide.value = withTiming(at, { duration: 340, easing: ease }); }, [at, slide]);
+  useEffect(() => { slide.set(withTiming(at, { duration: 340, easing: ease })); }, [at, slide]);
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: slide.value * part * (rtl ? -1 : 1) }] }));
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[{ flexDirection: 'row', backgroundColor: c.segment, borderRadius: 99, padding: 4 }, style]}>
