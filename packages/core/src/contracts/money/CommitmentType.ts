@@ -1,0 +1,1 @@
+export type CommitmentType = 'school' | 'gameya' | 'mobile' | 'appliances' | 'fittings' | 'car' | 'flat' | 'loan' | 'creditCard' | 'borrowed' | 'carLicence' | 'insurance' | 'eid' | 'ramadan' | 'summer' | 'other';

@@ -1,0 +1,35 @@
+import type { ChartRange } from './ChartRange';
+import type { Day } from '../common/Day';
+import type { FairValueDto } from './FairValueDto';
+import type { LevelsDto } from './LevelsDto';
+import type { ShariahState } from './ShariahState';
+
+export interface StockDetailDto {
+  ticker: string;
+  name: string;
+  logo?: string;
+  sector?: string;
+  sectorId?: number;
+  isFinancial: boolean;
+  indices: string[];
+  price?: number;
+  changePct?: number;
+  open?: number;
+  high?: number;
+  low?: number;
+  pe?: number;
+  peg?: number;
+  pb?: number;
+  eps?: number;
+  bvps?: number;
+  earningsGrowth?: number;
+  revenueGrowth?: number;
+  marketCap?: number;
+  fair: FairValueDto[];
+  levels?: LevelsDto;
+  shariah: ShariahState;
+  growthAsOf?: Day;
+  chartRanges: ChartRange[];
+  isFavourite?: boolean;
+  isPicked?: boolean;
+}

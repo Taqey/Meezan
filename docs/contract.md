@@ -1,0 +1,151 @@
+# Build contract
+
+Working file for the mobile app build (2026-12-24). It fixes what the parallel parts share. **Only the integrator changes it.** The product rules are in `CLAUDE.md`, the plan in `plan.md`, the reference UI in `docs/reference/app-prototype/index.html`. Types: `packages/core/src/contracts/{common,account,money,assistant,market}`.
+
+## 1. API
+
+Base `/api/v1`. JSON camelCase, **null and undefined properties are omitted**. Success `{ message, traceId, data }`, message-only writes `{ message, traceId }`, errors `{ message, traceId, code? }` with 400, 401, 403, 404, 409, 422, 429. `message` is Arabic or English by `Accept-Language` (`ar` default, `en`), and so is every `name`. Numbers are numbers, percentages are percent points (12.5 means 12.5%). Lists are `PageDto<T>`, `pageSize` at most 50.
+
+Public: everything under `/market`, `/legal`, `/assumptions`. Everything else needs a bearer token.
+
+| Method and path | Body or query → data |
+| :-- | :-- |
+| POST `/auth/register` | RegisterBody → message (a 6-digit code is emailed) |
+| POST `/auth/verify-email` | VerifyCodeBody → SessionDto |
+| POST `/auth/resend-code` | `{ email }` → message |
+| POST `/auth/login` | LoginBody → LoginResultDto |
+| POST `/auth/2fa/login` | TwoFactorLoginBody (a recovery code also works) → SessionDto |
+| POST `/auth/refresh`, `/auth/logout` | `{ refreshToken }` → SessionDto, message |
+| POST `/auth/forgot`, `/auth/reset/verify`, `/auth/reset` | `{ email }`; VerifyCodeBody → `{ resetToken }`; `{ email, resetToken, password }` → SessionDto |
+| POST `/auth/password` | `{ current, next }` → message |
+| POST `/auth/2fa/setup`, `/auth/2fa/enable`, `/auth/2fa/disable` | → TwoFactorSetupDto; `{ code }` → `{ recoveryCodes: string[] }`; `{ password, code }` → message |
+| GET, PUT `/me` | AccountDto; PersonalDetailsDto |
+| DELETE `/me` | `{ password }` → message |
+| GET `/me/export?parts=expenses,commitments,savings,profile` | text/csv, UTF-8 with BOM |
+| GET, PUT `/settings` | UserSettingsDto |
+| GET `/home` | HomeDto |
+| GET, PUT `/money/setup` | MoneySetupDto; MoneySetupBody → MoneySetupDto |
+| GET, PUT `/money/income-sources` | IncomeSourceDto[] |
+| POST `/money/payments`; DELETE `/money/payments/{id}` | PaymentBody → MoneyWriteResultDto; undo of the latest payment only |
+| GET `/money/categories` | CategoryDto[] |
+| GET `/money/expenses?from&to&categoryId&page&pageSize` | PageDto<ExpenseDto> |
+| POST `/money/expenses`; PUT, DELETE `/money/expenses/{id}` | ExpenseBody → MoneyWriteResultDto. Same clientId again returns the first result |
+| POST `/money/expenses/bulk` | BulkExpensesBody (at most 200) → MoneyWriteResultDto |
+| GET `/money/expenses/usual` | UsualExpenseDto[] (5) |
+| GET `/money/stats?unit` | StatsDto |
+| GET `/money/stats/breakdown?unit&key&parentId` | BreakdownSliceDto[] |
+| GET `/money/month`; POST `/money/month/close` | MonthSummaryDto; moves what is left to savings → MoneyWriteResultDto |
+| GET, POST `/money/commitments`; PUT, DELETE `/money/commitments/{id}` | CommitmentsDto; CommitmentBody → `{ id }` |
+| POST, DELETE `/money/commitments/{id}/payment` | mark this month paid, undo → MoneyWriteResultDto |
+| POST `/money/commitments/{id}/payout` | gam'eya payout goes to savings → MoneyWriteResultDto |
+| GET, POST `/money/savings`; PUT, DELETE `/money/savings/{id}` | SavingsDto[]; SavingsBody → `{ id }` |
+| POST `/money/savings/transfer`; DELETE `/money/movements/{id}` | TransferBody → MoneyWriteResultDto (id = movement); undo |
+| POST `/money/cover` | CoverBody → MoneyWriteResultDto (id = movement) |
+| GET `/assistant`, `/assistant/emergency`, `/assistant/gap`, `/assistant/health` | AssistantDto, EmergencyDto, GapDto, HealthDto |
+| GET, PUT `/assistant/assessment` | AssessmentDto; `{ answers }` partial |
+| GET, PUT `/assistant/plan` | InvestmentPlanDto (404 until answered); PlanAmountsBody |
+| GET `/assistant/funds/{bucket}` | FundPickDto[] (6) |
+| POST `/assistant/purchases` | PurchaseBody → `{ id }` |
+| GET, POST `/assistant/decisions`; DELETE `/assistant/decisions/{id}` | SavedDecisionDto[]; SaveDecisionBody |
+| GET `/assumptions` | AssumptionsDto |
+| GET `/market/stocks` | StockQuery → PageDto<StockRowDto> |
+| GET `/market/stocks/facets` | same filters → StockFacetsDto |
+| GET `/market/stocks/{ticker}`, `/chart?range`, `/shariah`, `/sector-medians` | StockDetailDto, ChartDto, ShariahReportDto, SectorMediansDto |
+| GET `/market/indices`, `/market/sectors` | IndexRowDto[], SectorRowDto[] |
+| GET `/market/map?of=indices or sectors or index:{code} or sector:{id}` | MapTileDto[] |
+| GET `/market/funds/categories` | FundCategoryDto[] |
+| GET `/market/funds` | FundQuery → PageDto<FundRowDto> |
+| GET `/market/funds/{code}`, `/chart?range`, `/about` | FundDetailDto, ChartDto, FundAboutDto |
+| GET `/market/search?q` | SearchDto, 5 of each |
+| POST `/market/purification` | PurificationBody → PurificationDto |
+| GET, PUT `/portfolio/picks` | `{ tickers: string[] }` |
+| POST `/portfolio/optimize` | OptimizeBody → OptimizeDto |
+| GET, POST `/favourites`; DELETE `/favourites/{kind}/{code}` | FavouriteDto[]; `{ kind, code }` |
+| GET, POST `/alerts`; PUT, DELETE `/alerts/{id}` | AlertDto[]; `{ kind, code, rule, threshold }`; `{ isOn }` |
+| GET `/notices` | NoticeDto[] |
+| POST `/support`; POST `/devices` | SupportMessageBody; `{ token, platform }` |
+| GET `/legal/{kind}` | LegalDocumentDto |
+
+Admin endpoints live under `/api/v1/admin/...`, role Admin.
+
+## 2. Money rules
+
+Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit. All amounts are EGP rounded to the piaster; shown rounded to the pound.
+
+- **Period.** Starts at the latest `salary`, `job` or `ownerDraw` payment; with only daily income it is the calendar month. Before the first payment a salary user's period starts at the latest `fromDay` (or today when they said the salary arrived), others start on the setup day. Expected end: next `fromDay` at least 16 days after the start; other payment-started periods, one month later. `paydayWindow` is true from the expected end until a new payment. A late payment only extends the period.
+- **income** = payments of this period (bonus, other and daily kept with the user included). In the first period, before any payment: usual income × days left ÷ days in the period.
+- **reserve of a commitment per month** = `ceil((amount − reservedSoFar) ÷ months until due)`, at least 1 month; monthly ones reserve the amount when due next month or sooner; gam'eya its instalment while running. A paid commitment keeps its reserve for the month and no more.
+- **inHand** = income + taken from savings or borrowed − all expenses − commitments paid this period − moved to savings. It may be negative.
+- **reserved** = this month's reserves not yet paid. Shown under inHand, never subtracted from it.
+- **essentials need** = max(planned essentials, essentials spent) + monthly reserve. In the first period both planned numbers are scaled like income.
+- **extrasLimit** = max(0, min(30% × income, 80% × income − essentials need)).
+- **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − max(extras spent, extrasLimit)).
+- **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income.
+- **Usual month:** `surplus = usual income − essentials − monthly reserve − usual extras limit`. Negative before extras means a monthly shortfall.
+- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = cash + currency + money market funds. Share of the surplus that goes there: 0 when full; 1 below one month of need; then .75, .50, .25 as saved passes a third and two thirds of the target. Suggested transfer rounds to 50.
+- **Next step,** first that applies: setup, closeGap (usual shortfall), coverOverspend (inHand < 0), slowExtras (over the limit), dueSoon (within 2 days), payHighDebt (rate > 23% and part of the surplus is free), fillEmergency (not yet moved this period), saveAnything (surplus 0), startInvesting, onTrack.
+- **Editing old data:** an expense dated in an earlier period changes that period only.
+- **Investment plan:** `CLAUDE.md` §4.1 to §4.3; reference implementation is `alloc()` in the prototype.
+- **Fair value:** PEG value = price ÷ PEG when PEG and growth are positive, otherwise Graham `√(22.5 × EPS × BVPS)`. No ratio when P/E is under 1 or the share is quoted in dollars.
+- **Shariah:** compliant if any trusted source or any of the six standards says so and the core activity is not itself prohibited; nonCompliant if a source or the activity says so; otherwise unknown. `decidedBy` names who said compliant.
+
+## 3. Storage
+
+New SQL schema in a new `MeezanDbContext` (`Infrastructure/Persistence/Sql`), local database `MeezanDev`; Mongo database `meezan_dev`. Table list and rules: `plan.md` §4.3 and §4.4. Entities live in `Meezan.Domain/{Identity,Market,Money,Assistant,App}`, one type per file, namespace = folder. The old `ApplicationDbContext`, its entities and both Mongo classes stay until the last old handler is gone, then are deleted.
+
+- Keys: `int` for market tables, `bigint` for user rows, natural key where it is stable and small. User rows carry `UserId nvarchar(450)` with cascade delete.
+- SQL schemas: `identity`, `market`, `money`, `assistant`, `app`.
+- `Funds.Code` and `Stocks.Ticker` are unique. Routes use them, not ids.
+- Display names come from `backend/data/seed/display-names.json`. A missing display name falls back to the official name in SQL.
+- Index EGX30TR is not imported.
+- Mongo `price_series` document: `{ _id, kind, code, year, days: [ { d, v } ] }`, `d` = day of year, `v` = price, unique `(kind, code, year)`.
+
+**Interfaces agreed between storage and logic** (`Meezan.Application/Common/Interfaces`):
+
+```csharp
+// Persistence: one unit of work, repositories hang off it. No SaveChanges on repositories.
+public interface IUnitOfWork
+{
+    IStockRepository Stocks { get; }  IFundRepository Funds { get; }  IIndexRepository Indices { get; }  ISectorRepository Sectors { get; }
+    IShariahRepository Shariah { get; }  IMoneyRepository Money { get; }  ICommitmentRepository Commitments { get; }  ISavingsRepository Savings { get; }
+    IAssistantRepository Assistant { get; }  IAccountRepository Accounts { get; }  IUserSettingsRepository Settings { get; }  IFavouriteRepository Favourites { get; }
+    IAlertRepository Alerts { get; }  ILessonRepository Lessons { get; }  ISystemRepository System { get; }
+    void Enqueue(OutboxEvent message);
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task ExecuteInTransactionAsync(Func<CancellationToken, Task> work, CancellationToken cancellationToken = default);
+}
+
+// Reads: Dapper only.
+public interface ISqlConnectionFactory { ValueTask<DbConnection> OpenAsync(CancellationToken cancellationToken = default); }
+
+// Cache: the only entry point. L1 memory + optional L2 Redis.
+public interface IAppCache
+{
+    ValueTask<T> GetOrCreateAsync<T>(string key, CachePolicy policy, IReadOnlyCollection<string> tags, Func<CancellationToken, Task<T>> factory, CancellationToken cancellationToken = default);
+    ValueTask RemoveByTagAsync(string tag, CancellationToken cancellationToken = default);
+}
+// CachePolicy: Market, Detail, History, Reference, User (User never leaves process memory).
+// Tags (static class CacheTags): Stocks, Stock(ticker), Funds, Fund(code), Indices, Sectors, Shariah, Assumptions, User(id).
+```
+
+Price history is read through `IPriceSeriesReadService.ReadAsync(kind, code, from, to)`.
+
+## 4. Backend rules
+
+`CLAUDE.md` §7, plus: queries use a ReadService that writes its own SQL with named columns and never a `DbContext` or repository; commands take `IUnitOfWork`, `ICurrentUser`, `TimeProvider` and pure services only; handlers hold a constructor and `Handle`; pure money and assistant maths live in `Meezan.Domain/Money/Rules` and `Meezan.Domain/Assistant/Rules` with no I/O. Validation messages in both languages through resource files. Never log bodies, tokens, codes or amounts.
+
+Local settings: `appsettings.Local.json` (git-ignored) with environment name `Local`. Startup stops with an error in `Local` unless every SQL, Mongo and Redis host is this machine. In `Local` emails are written to `backend/.local/mail/` instead of being sent, and all hosted jobs are off. Local API: `http://localhost:5080`.
+
+## 5. Mobile rules
+
+`plan.md` §3 and `CLAUDE.md` §5.1. Expo SDK 58, Expo Go compatible, no custom native modules. Requests only through `src/lib/apiClient.ts`. With `EXPO_PUBLIC_API=mock` the same client answers from `src/lib/mock/` in the shapes above, so screens never know the difference. Default API base for a real device is `EXPO_PUBLIC_API_URL`.
+
+## 6. Ownership
+
+| Part | Branch | Writes only in |
+| :-- | :-- | :-- |
+| A storage | `mobile/storage` | `backend/src/Meezan.Domain/{Identity,Market,Money,Assistant,App}` (entities, not `Rules`), `backend/src/Meezan.Infrastructure/{Persistence/Sql,NoSqlV1,CachingV1,Outbox}`, `backend/src/Meezan.Application/Common/Interfaces/{Persistence,Caching}`, `backend/tools/Meezan.Seed`, `backend/tests/Meezan.Storage.Tests` |
+| B app | `mobile/app` | `mobile/` |
+| C logic | `mobile/logic` | `packages/core/src/{money,assistant,tools}` and tests, `backend/src/Meezan.Domain/*/Rules`, `backend/src/Meezan.Application/V1`, `backend/src/Meezan.Infrastructure/ReadServicesV1`, `backend/src/Meezan.WebApi/{Controllers/V1,Contracts/V1}`, `backend/tests/Meezan.V1.Tests` |
+
+Shared files (`.slnx`, `Program.cs`, `DependencyInjection.cs`, root `package.json`): each part adds one line that calls its own extension method. Anything else outside the list goes through the integrator. One commit per finished change, named for what it does, never a push.
