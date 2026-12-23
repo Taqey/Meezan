@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "ميزان",
+    "slug": "meezan",
+    "version": "0.1.0",
+    "scheme": "meezan",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.meezan.app",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive.png", "backgroundColor": "#10B981" }
+    },
+    "ios": { "bundleIdentifier": "com.meezan.app", "supportsTablet": false },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      ["expo-localization", { "supportsRTL": true }],
+      "expo-font",
+      "expo-sharing",
+      ["expo-splash-screen", { "backgroundColor": "#10B981", "image": "./assets/splash.png", "imageWidth": 132 }],
+      "expo-status-bar",
+      ["expo-local-authentication", { "faceIDPermission": "Meezan uses Face ID to unlock the app." }],
+      "expo-notifications"
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}
