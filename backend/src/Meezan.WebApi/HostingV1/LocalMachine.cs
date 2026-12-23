@@ -8,6 +8,7 @@ public sealed class LocalMachine(string folder)
     public const string EnvironmentName = "Local";
 
     public string MailFolder => Path.Combine(folder, "mail");
+    public string FilesFolder => Path.Combine(folder, "files");
 
     /// <summary>backend/.local, or Local:Folder when it is set.</summary>
     public static LocalMachine From(WebApplicationBuilder builder) =>
