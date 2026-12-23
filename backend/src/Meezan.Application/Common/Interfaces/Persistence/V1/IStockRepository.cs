@@ -12,5 +12,13 @@ public interface IStockRepository
 
     /// <summary>With its quote, fundamentals, valuation and levels.</summary>
     Task<Stock?> GetWithNumbersAsync(string ticker, CancellationToken cancellationToken = default);
+    /// <summary>Active or not, without numbers.</summary>
+    Task<IReadOnlyList<Stock>> GetEveryAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Unknown tickers are left out.</summary>
+    Task<IReadOnlyList<Stock>> GetManyAsync(IReadOnlyCollection<string> tickers, CancellationToken cancellationToken = default);
+
+    /// <summary>With numbers. Null tickers means every active stock.</summary>
+    Task<IReadOnlyList<Stock>> GetManyWithNumbersAsync(IReadOnlyCollection<string>? tickers, CancellationToken cancellationToken = default);
     void Add(Stock stock);
 }

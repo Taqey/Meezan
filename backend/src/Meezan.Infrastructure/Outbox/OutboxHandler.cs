@@ -20,6 +20,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
                 await prices.UpsertAsync(recorded.Kind, recorded.Code, recorded.Points, cancellationToken);
                 await cache.RemoveByTagAsync(HistoryTag(recorded), cancellationToken);
                 break;
+            case ShariahReportChanged report:
+                await WriteReportAsync(report, cancellationToken);
+                break;
             case AuditRecorded audit:
                 await WriteAuditAsync(row.Id, audit, cancellationToken);
                 break;
@@ -34,13 +37,34 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         _ => CacheTags.Assumptions
     };
 
+    private Task WriteReportAsync(ShariahReportChanged report, CancellationToken cancellationToken)
+    {
+        var document = new ShariahReportDocument
+        {
+            Id = $"{report.Ticker}:{report.On:yyyy-MM-dd}", Ticker = report.Ticker, On = report.On.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+            Standards = [.. report.Standards.Select(ToDocument)]
+        };
+        return mongo.ShariahReports.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+    }
+
+    private static ShariahStandardResult ToDocument(ShariahStandardLine line) => new()
+    {
+        Key = line.Key, Result = line.Result, MaxIncome = (double?)line.MaxIncome, MaxDebt = (double?)line.MaxDebt,
+        Ratios = [Ratio("prohibitedRevenue", line.Income, line.MaxIncome), Ratio("debt", line.Debt, line.MaxDebt)]
+    };
+
+    private static ShariahRatio Ratio(string key, decimal? value, decimal? max) => new()
+    {
+        Key = key, Value = (double?)value, Max = (double?)max, Outcome = value is null || max is null ? "skipped" : value <= max ? "pass" : "fail"
+    };
+
     private Task WriteAuditAsync(long id, AuditRecorded audit, CancellationToken cancellationToken)
     {
         var document = new AuditLogDocument
         {
-            Id = id, Entity = audit.Entity, EntityId = audit.EntityId, ChangedBy = audit.ChangedBy,
+            Id = $"outbox:{id}", Entity = audit.Entity, EntityId = audit.EntityId, ChangedBy = audit.ChangedBy,
             Before = audit.Before, After = audit.After, ChangedAt = audit.ChangedAt
         };
-        return mongo.AuditLogs.ReplaceOneAsync(x => x.Id == id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+        return mongo.AuditLogs.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
     }
 }
