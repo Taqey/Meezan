@@ -13,6 +13,9 @@ public static class MarketRows
     public static readonly DateOnly LastDay = new(2026, 12, 23);
     private static readonly DateTime Now = new(2026, 12, 23, 13, 0, 0, DateTimeKind.Utc);
 
+    /// <summary>Keeps a stock list to these two sectors, because admin tests add stocks of their own.</summary>
+    public static string OnlyThese { get; private set; } = string.Empty;
+
     public static async Task AddAsync(MeezanDbContext sql, MeezanMongoContext mongo)
     {
         var food = new Sector { Slug = "food", NameAr = "أغذية", NameEn = "Food", Icon = "utensils" };
@@ -21,6 +24,7 @@ public static class MarketRows
         var egx33 = new MarketIndex { Code = "EGX33", OfficialNameAr = "EGX 33", NameAr = "EGX 33", NameEn = "EGX 33" };
         sql.AddRange(food, banks, egx30, egx33);
         await sql.SaveChangesAsync();
+        OnlyThese = $"&sectorId={food.Id}&sectorId={banks.Id}";
 
         for (var i = 0; i < 12; i++) sql.Add(Stock(i, i < 7 ? food.Id : banks.Id));
         AddFunds(sql, egx33);

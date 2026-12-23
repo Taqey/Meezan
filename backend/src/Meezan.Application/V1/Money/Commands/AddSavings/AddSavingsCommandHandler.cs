@@ -15,7 +15,7 @@ public sealed class AddSavingsCommandHandler(IUnitOfWork work, ICurrentUser curr
     public async Task<ApiResponse<IdDto>> Handle(AddSavingsCommand request, CancellationToken cancellationToken)
     {
         var body = request.Body;
-        var account = SavingsAccount.Create(currentUser.RequiredId(), body.Kind, body.Amount, body.Place, body.MaturesOn, MoneyMarketFunds.IsNamed(body.Place), time.UtcNow());
+        var account = SavingsAccount.Create(currentUser.RequiredId(), body.Kind, body.Amount, body.Place, body.MaturesOn, body.Place == SavingsPlaces.MoneyMarket, time.UtcNow());
         work.Savings.Add(account);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<IdDto>.Success(new(account.Id), Messages.Saved);

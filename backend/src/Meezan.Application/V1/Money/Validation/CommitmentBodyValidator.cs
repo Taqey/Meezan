@@ -17,7 +17,7 @@ public sealed class CommitmentBodyValidator : AbstractValidator<CommitmentBody>
     public CommitmentBodyValidator()
     {
         RuleFor(x => x.Type).IsInEnum().WithMessage(_ => Messages.CommitmentTermsRule);
-        RuleFor(x => x.Name).MaximumLength(100).WithMessage(_ => Messages.PlaceRule);
+        RuleFor(x => x.Name).MaximumLength(100).WithMessage(_ => Messages.NameTooLong);
         RuleFor(x => x.Amount).IsAmount();
         RuleFor(x => x.EveryMonths).InclusiveBetween(0, MaxMonths).WithMessage(_ => Messages.CommitmentTermsRule);
         RuleFor(x => x.NextDue).Must(IsUsable).WithMessage(_ => Messages.CommitmentTermsRule);

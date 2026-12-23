@@ -1,10 +1,11 @@
 namespace Meezan.Domain.Money.Rules;
 
-/// <summary>Only the write that crosses a line, or goes further past the extras limit, warns. It never blocks.</summary>
+/// <summary>Only the write that crosses a line, or goes further past the extras limit, warns. It never blocks. Without income there are no limits.</summary>
 public static class LimitWarning
 {
     public static LimitWarningResult? Check(ThreeLimitsInput before, ThreeLimitsInput after)
     {
+        if (after.Income == 0) return null;
         var (old, now) = (ThreeLimits.Calculate(before), ThreeLimits.Calculate(after));
 
         var extrasOver = OverExtras(now);

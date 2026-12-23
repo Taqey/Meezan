@@ -11,14 +11,14 @@ public sealed class HandlerGuardTests
 {
     private static readonly Type[] Handlers = [.. typeof(IUserAccounts).Assembly.GetTypes().Where(t => t is { IsClass: true, IsAbstract: false } && Application.V1.DependencyInjection.IsV1(t) && RequestOf(t) is not null)];
 
-    /// <summary>Sign-in services keep no data of their own to the handlers: Identity, tokens and email.</summary>
-    private static readonly Type[] SignInServices = [typeof(IUserAccounts), typeof(ISessionTokens), typeof(IAccountEmails)];
+    /// <summary>Not storage: sign-in, email, and readers of files and outside sources. Features declare them under their own Interfaces.</summary>
+    private static bool IsOutsideService(Type type) => type.IsInterface && type.Namespace?.StartsWith("Meezan.Application.V1.", StringComparison.Ordinal) == true && type.Namespace.EndsWith(".Interfaces", StringComparison.Ordinal);
 
     [Fact]
     public void Commands_write_through_the_unit_of_work_only()
     {
-        Type[] allowed = [typeof(IUnitOfWork), typeof(ICurrentUser), typeof(TimeProvider), .. SignInServices];
-        AssertNone(from handler in Commands() from type in Dependencies(handler) where !allowed.Contains(type) select $"{handler.Name} takes {type.Name}");
+        Type[] allowed = [typeof(IUnitOfWork), typeof(ICurrentUser), typeof(TimeProvider)];
+        AssertNone(from handler in Commands() from type in Dependencies(handler) where !allowed.Contains(type) && !IsOutsideService(type) select $"{handler.Name} takes {type.Name}");
     }
 
     [Fact]

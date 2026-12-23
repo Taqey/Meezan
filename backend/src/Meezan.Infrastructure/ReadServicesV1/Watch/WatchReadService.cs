@@ -53,7 +53,7 @@ internal sealed class WatchReadService(ISqlConnectionFactory connections, IAppCa
     public async Task<IReadOnlyList<NoticeDto>> GetActiveAlertsAsync(string userId, CancellationToken cancellationToken = default)
     {
         var language = ReadSql.Language;
-        return await cache.ReadAsync(connections, $"watch:active:{userId}:{language}", CachePolicy.User, [CacheTags.User(userId)], async (connection, token) =>
+        return await cache.ReadAsync(connections, $"watch:active:{CacheTags.User(userId)}:{language}", CachePolicy.User, [CacheTags.User(userId)], async (connection, token) =>
             (await ReadSql.ListAsync<AlertRow>(connection, ActiveSql, new { UserId = userId, Lang = language }, token)).ConvertAll(a => new NoticeDto(NoticeCode.Alert, NoticeLink.Market, a.Name, a.Price)), cancellationToken);
     }
 }

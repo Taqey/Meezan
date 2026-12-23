@@ -9,8 +9,8 @@ public sealed class SavingsTests(ApiHost host) : ApiTest(host)
     public async Task Savings_are_added_changed_and_removed()
     {
         var caller = await SalariedAsync();
-        var id = (await caller.PostAsync("/money/savings", new { kind = "certificate", amount = 50000, place = "بنك", maturesOn = "2027-05-01" })).Ok().Data.Number("id");
-        await caller.PostAsync("/money/savings", new { kind = "funds", amount = 700, place = "صندوق نقدي" });
+        var id = (await caller.PostAsync("/money/savings", new { kind = "certificate", amount = 50000, place = "bank", maturesOn = "2027-05-01" })).Ok().Data.Number("id");
+        await caller.PostAsync("/money/savings", new { kind = "funds", amount = 700, place = "moneyMarket" });
 
         (await caller.PutAsync($"/money/savings/{id}", new { kind = "certificate", amount = 60000 })).Ok();
 
@@ -24,6 +24,7 @@ public sealed class SavingsTests(ApiHost host) : ApiTest(host)
         (await caller.DeleteAsync($"/money/savings/{id}")).Ok();
         Assert.Equal(1, (await caller.GetAsync("/money/savings")).Ok().Data.GetArrayLength());
         (await caller.PostAsync("/money/savings", new { kind = "cash", amount = -1 })).Expect(HttpStatusCode.BadRequest);
+        (await caller.PostAsync("/money/savings", new { kind = "cash", amount = 1, place = "under the bed" })).Expect(HttpStatusCode.BadRequest);
     }
 
     [Fact]

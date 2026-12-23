@@ -109,6 +109,15 @@ public sealed class MoneyPictureTests
         Assert.Equal(new(StepCode.DueSoon, 1500, "Mobile", On: new(2026, 12, 26)), step);
     }
 
+    [Fact]
+    public void Only_a_salary_is_counted_before_it_arrives()
+    {
+        var freelancer = MoneyPicture.From(new(Today, Today, [new(IncomeKind.Freelance, 6000)]));
+
+        Assert.Equal((0, false), (freelancer.InHand, freelancer.CanHaveLeftover));
+        Assert.True(MoneyPicture.From(Salaried).CanHaveLeftover);
+    }
+
     private static CommitmentFact Instalment(decimal amount) =>
         new(1, CommitmentType.Mobile, null, amount, 1, new(2027, 1, 1), true, 0, new(2026, 10, 1), 8);
 }

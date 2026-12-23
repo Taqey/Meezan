@@ -18,6 +18,8 @@ internal sealed class StockRepository(MeezanDbContext context) : IStockRepositor
     public Task<Stock?> GetWithNumbersAsync(string ticker, CancellationToken cancellationToken = default) =>
         WithNumbers().SingleOrDefaultAsync(x => x.Ticker == ticker, cancellationToken);
 
+    public async Task<IReadOnlyList<Stock>> GetEveryAsync(CancellationToken cancellationToken = default) => await context.Stocks.ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<Stock>> GetManyAsync(IReadOnlyCollection<string> tickers, CancellationToken cancellationToken = default) =>
         await context.Stocks.Where(x => tickers.Contains(x.Ticker)).OrderBy(x => x.Ticker).ToListAsync(cancellationToken);
 

@@ -8,6 +8,7 @@ public static class NextStep
     public static NextStepResult Choose(NextStepInput input)
     {
         if (!input.SetupDone) return new(StepCode.Setup);
+        if (input.Income == 0) return new(StepCode.RecordIncome);
         if (input.UsualSurplus < 0) return new(StepCode.CloseGap, -input.UsualSurplus);
         if (input.InHand < 0) return new(StepCode.CoverOverspend, -input.InHand);
 

@@ -9,7 +9,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     [Fact]
     public async Task Rows_hold_only_what_the_list_shows()
     {
-        var page = (await Guest().GetAsync("/market/stocks?sort=rise")).Ok().Data;
+        var page = (await Guest().GetAsync("/market/stocks?sort=rise" + MarketRows.OnlyThese)).Ok().Data;
 
         Assert.Equal(12, page.Number("totalItems"));
         var first = page.GetProperty("items")[0];
@@ -21,7 +21,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     [Fact]
     public async Task Sorting_by_fair_value_says_the_gap_and_the_method()
     {
-        var items = (await Guest().GetAsync("/market/stocks?sort=fairValue")).Ok().Data.GetProperty("items");
+        var items = (await Guest().GetAsync("/market/stocks?sort=fairValue" + MarketRows.OnlyThese)).Ok().Data.GetProperty("items");
 
         // PEG 0.5 on a price of 10 gives a value of 20.
         Assert.Equal(("AAA0", -50, "peg"), (items[0].Text("ticker"), items[0].Number("metric"), items[0].Text("fairMethod")));
@@ -41,7 +41,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     [InlineData("profit=loss", 1)]
     [InlineData("pageSize=5&page=3", 12)]
     public async Task Filters_can_be_combined(string query, int total) =>
-        Assert.Equal(total, (await Guest().GetAsync("/market/stocks?" + query)).Ok().Data.Number("totalItems"));
+        Assert.Equal(total, (await Guest().GetAsync("/market/stocks?" + query + MarketRows.OnlyThese)).Ok().Data.Number("totalItems"));
 
     [Theory]
     [InlineData("/market/stocks?pageSize=51")]
@@ -53,7 +53,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     [Fact]
     public async Task Facets_count_what_each_choice_would_give()
     {
-        var facets = (await Guest().GetAsync("/market/stocks/facets?fair=below")).Ok().Data;
+        var facets = (await Guest().GetAsync("/market/stocks/facets?fair=below" + MarketRows.OnlyThese)).Ok().Data;
 
         Assert.Equal([1, 9], facets.GetProperty("fair").EnumerateArray().Select(f => f.GetProperty("count").GetInt32()));
         Assert.Equal(1, facets.Number("shariah"));

@@ -89,7 +89,6 @@
   <data name="CommitmentFinished" xml:space="preserve"><value>مفيش أقساط فاضلة.</value></data>
   <data name="CommitmentNotPaid" xml:space="preserve"><value>القسط ده مش مدفوع الشهر ده.</value></data>
   <data name="PayoutNotYet" xml:space="preserve"><value>لسه ميعاد القبض ماجاش، أو قبضتها قبل كده.</value></data>
-  <data name="PlaceRule" xml:space="preserve"><value>اكتب المكان في 100 حرف.</value></data>
   <data name="MovedToSavings" xml:space="preserve"><value>زادت مدخراتك.</value></data>
   <data name="NothingLeft" xml:space="preserve"><value>مفيش فلوس باقية تتحوّل.</value></data>
   <data name="NotEnoughSaved" xml:space="preserve"><value>المبلغ أكبر من اللي متاح هناك.</value></data>
@@ -129,13 +128,6 @@
   <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
   <data name="Source_klsi" xml:space="preserve"><value>بورصة ماليزيا</value></data>
   <data name="Source_scholars" xml:space="preserve"><value>علماء أفراد</value></data>
-  <data name="Place_Fi" xml:space="preserve"><value>صندوق نقدي</value></data>
-  <data name="Place_Gold" xml:space="preserve"><value>صندوق دهب</value></data>
-  <data name="Place_Stocks" xml:space="preserve"><value>أسهم</value></data>
-  <data name="Place_Balanced" xml:space="preserve"><value>صندوق متوازن</value></data>
-  <data name="Place_CapitalPreservation" xml:space="preserve"><value>صندوق حماية رأس المال</value></data>
-  <data name="Place_Core" xml:space="preserve"><value>صندوق أسهم</value></data>
-  <data name="Place_Sat" xml:space="preserve"><value>صندوق أسهم</value></data>
   <data name="Csv_Expenses" xml:space="preserve"><value>المصاريف</value></data>
   <data name="Csv_Commitments" xml:space="preserve"><value>الأقساط</value></data>
   <data name="Csv_Savings" xml:space="preserve"><value>المدخرات</value></data>
@@ -163,4 +155,18 @@
   <data name="Income_Freelance" xml:space="preserve"><value>شغل حر</value></data>
   <data name="Income_Daily" xml:space="preserve"><value>يومية</value></data>
   <data name="Income_Business" xml:space="preserve"><value>مشروع</value></data>
+  <data name="NameTooLong" xml:space="preserve"><value>الاسم لحد 100 حرف.</value></data>
+  <data name="PlaceRule" xml:space="preserve"><value>اختار المكان من القايمة.</value></data>
+  <data name="Place_bank" xml:space="preserve"><value>بنك</value></data>
+  <data name="Place_home" xml:space="preserve"><value>البيت</value></data>
+  <data name="Place_wallet" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="Place_withinYear" xml:space="preserve"><value>بتخلص خلال سنة</value></data>
+  <data name="Place_later" xml:space="preserve"><value>بتخلص بعد كده</value></data>
+  <data name="Place_unknown" xml:space="preserve"><value>مش محدد</value></data>
+  <data name="Place_bars" xml:space="preserve"><value>سبايك أو جنيهات</value></data>
+  <data name="Place_jewellery" xml:space="preserve"><value>مشغولات</value></data>
+  <data name="Place_goldFund" xml:space="preserve"><value>صندوق دهب</value></data>
+  <data name="Place_moneyMarket" xml:space="preserve"><value>صندوق نقدي</value></data>
+  <data name="Place_equityFund" xml:space="preserve"><value>صندوق أسهم</value></data>
+  <data name="Place_stocks" xml:space="preserve"><value>أسهم</value></data>
 </root>
