@@ -9,7 +9,7 @@ internal static class TestDatabases
     public const string MongoName = "meezan_dev_test";
     public const string Sql = $"Server=localhost;Database={SqlName};Trusted_Connection=True;TrustServerCertificate=True";
     public const string Mongo = "mongodb://localhost:27017/?serverSelectionTimeoutMS=3000";
-    public const string Redis = "localhost:6390";
+    public const string Redis = "127.0.0.1:6390";
 
     public static StorageOptions Options(string? redis = null) => new() { Sql = Sql, Mongo = Mongo, MongoDatabase = MongoName, Redis = redis };
 }

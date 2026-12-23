@@ -1,9 +1,12 @@
 using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Infrastructure.CachingV1;
+using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.Outbox;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Hosting;
 
@@ -22,6 +25,18 @@ public static class MeezanStorageExtensions
         services.AddSingleton<ISqlConnectionFactory>(new SqlConnectionFactory(options.Sql));
         services.AddSingleton<OutboxSignal>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddSingleton(_ => new MeezanMongoContext(new MongoClient(options.Mongo), options.MongoDatabase));
+        services.AddSingleton<PriceSeriesStore>();
+        services.AddSingleton<IPriceSeriesReadService>(provider => provider.GetRequiredService<PriceSeriesStore>());
+        services.AddSingleton<IPriceSeriesWriter>(provider => provider.GetRequiredService<PriceSeriesStore>());
+        services.AddHostedService<MongoIndexWorker>();
+
+        services.AddAppCache(options.Redis);
+
+        services.AddSingleton<OutboxStore>();
+        services.AddSingleton<OutboxHandler>();
+        services.AddHostedService<OutboxWorker>();
         return services;
     }
 }
