@@ -4,6 +4,7 @@ export type Hue = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 /** What a thing is (a market, a debt, a tool) decides its icon and its colour. */
 export const iconKinds = {
+  'assistant': ['compass', 0],
   'stocks': ['chart-candlestick', 1],
   'funds': ['layers', 2],
   'indices': ['activity', 3],

@@ -34,15 +34,15 @@ const data = raw as unknown as {
 export interface Stock {
   ticker: string; name: Record<Lang, string>; sectorId: number; price?: number; change?: number; indices: string[]; logo?: string; oddUnit: boolean;
   eps?: number; bvps?: number; pe?: number; pb?: number; peg?: number; earnings?: number; revenue?: number; high?: number; low?: number; open?: number; cap?: number; graham?: number;
-  income?: number; debt?: number; standards: number[]; opinions: [string, string, number][]; active?: number; board: boolean; levels?: number[]; risk?: [number, number, number, number]; state: ShariahState; official?: number;
+  income?: number; debt?: number; standards: number[]; opinions: [string, string | null, number][]; active?: number; board: boolean; levels?: number[]; risk?: [number, number, number, number]; state: ShariahState; official?: number;
 }
 
-const compliant = (v: string) => /^(compliant|halal)$/i.test(v.replace(/[-_ ]/g, ''));
-const against = (v: string) => /^(noncompliant|haram)$/i.test(v.replace(/[-_ ]/g, ''));
+const compliant = (v: string | null) => /^(compliant|halal)$/i.test((v ?? '').replace(/[-_ ]/g, ''));
+const against = (v: string | null) => /^(noncompliant|haram)$/i.test((v ?? '').replace(/[-_ ]/g, ''));
 
 export const stocks: Stock[] = data.stocks.map((r) => {
   const at = (i: number) => real(r[i]);
-  const opinions = (r[25] ?? []) as [string, string, number][];
+  const opinions = (r[25] ?? []) as [string, string | null, number][];
   const standards = (r[24] ?? []) as number[];
   const activity = at(28) ?? at(26);
   const yes = opinions.some((o) => compliant(o[1])) || (r[9] !== 0 && standards.includes(1));
@@ -200,7 +200,7 @@ export function shariahOf(s: Stock, lang: Lang): ShariahReportDto {
   return {
     state: s.state, decidedBy: s.state === 'compliant' ? (sources.length ? sources : passed) : [], hasBoard: s.board, activityOk: s.active === undefined ? undefined : s.active === 1, prohibitedIncome: s.income, interestDebt: s.debt,
     standards: s.standards.length ? data.standards.map(([key, maxIncome, maxDebt], i) => ({ key, result: s.standards[i] === 1 ? 'pass' : s.standards[i] === 2 ? 'noData' : 'fail', maxIncome: maxIncome || undefined, maxDebt })) : [],
-    opinions: s.opinions.map(([source, state, note]) => ({ source: SOURCES[source]?.[lang] ?? source, state: compliant(state) ? 'compliant' : against(state) ? 'nonCompliant' : /^(doubtful|mixed)$/i.test(state) ? 'mixed' : 'unknown', note: lang === 'ar' ? data.notes[note] : undefined })),
+    opinions: s.opinions.map(([source, state, note]) => ({ source: SOURCES[source]?.[lang] ?? source, state: compliant(state) ? 'compliant' : against(state) ? 'nonCompliant' : /^(doubtful|mixed)$/i.test(state ?? '') ? 'mixed' : 'unknown', note: lang === 'ar' ? data.notes[note] : undefined })),
   };
 }
 

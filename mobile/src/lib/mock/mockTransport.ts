@@ -16,7 +16,9 @@ const table: { method: string; pattern: RegExp; handler: MockHandler; open: bool
     return { method, handler, open: /^\/(market|legal|assumptions)/.test(path) || (/^\/auth\//.test(path) && !/\/auth\/(password|2fa\/(setup|enable|disable))$/.test(path)), pattern: new RegExp(`^${path.replace(/:\w+/g, '([^/]+)')}$`) };
   });
 
-let state: MockState = scenario('year');
+/** A screenshot run can ask for another starting point before the page loads. */
+const asked = globalThis.sessionStorage?.getItem('mock.scenario') as ScenarioName | null | undefined;
+let state: MockState = scenario(asked ?? 'year');
 
 /** For tests and screenshots only. */
 export const mockServer = {

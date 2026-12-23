@@ -62,7 +62,7 @@ export const accountRoutes: MockRoutes = {
   'POST /auth/logout': () => undefined,
   'POST /auth/forgot': () => undefined,
   'POST /auth/reset/verify': (r) => { checkCode((r.body as VerifyCodeBody).code, r); return { resetToken: 'mock-reset' }; },
-  'POST /auth/reset': (r) => { r.state.password = (r.body as { password: string }).password; return session(); },
+  'POST /auth/reset': (r) => { r.state.password = (r.body as { password: string }).password; return r.state.twoFactor ? undefined : session(); },
   'POST /auth/password': (r) => { const { current, next } = r.body as { current: string; next: string }; checkPassword(current, r); r.state.password = next; },
   'POST /auth/2fa/setup': (r) => ({ key: 'JB4X QK2M 7TPL W9RD', uri: `otpauth://totp/Meezan:${encodeURIComponent(r.state.email)}?secret=JB4XQK2M7TPLW9RD&issuer=Meezan` }),
   'POST /auth/2fa/enable': (r) => { checkCode((r.body as { code: string }).code, r); r.state.twoFactor = true; return { recoveryCodes: RECOVERY }; },

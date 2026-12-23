@@ -16,6 +16,8 @@ interface WizardProps {
   initial?: Answers;
   /** Changes one answer from a review page, then returns. */
   only?: string;
+  /** Opens on a later question when the first ones are already known. */
+  startAt?: number;
   /** Answers that open more questions keep going even when only one was asked for. */
   opens?(key: string, answers: Answers): boolean;
   /** Adjusts other answers after one changes. */
@@ -28,15 +30,15 @@ interface WizardProps {
 }
 
 /** Walks through questions one screen at a time. Back always returns to the question before. */
-export function Wizard({ questions, initial = {}, only, opens, settle, onDone, onExit, context, end, phase }: WizardProps) {
+export function Wizard({ questions, initial = {}, only, startAt = 0, opens, settle, onDone, onExit, context, end, phase }: WizardProps) {
   const { t } = useLocale();
   const [answers, setAnswers] = useState<Answers>(initial);
-  const [at, setAt] = useState(() => Math.max(0, only ? questions(initial).findIndex((q) => q.key === only) : 0));
+  const [at, setAt] = useState(() => Math.max(0, only ? questions(initial).findIndex((q) => q.key === only) : startAt));
   const [way, setWay] = useState<1 | -1>(1);
   const focused = useIsFocused();
   const list = questions(answers);
   const question = list[Math.min(at, list.length - 1)];
-  const back = () => { if (only || at === 0) onExit(); else { setWay(-1); setAt(at - 1); } };
+  const back = () => { if (only || at <= startAt) onExit(); else { setWay(-1); setAt(at - 1); } };
   useEffect(() => {
     if (!focused) return;
     const listener = BackHandler.addEventListener('hardwareBackPress', () => { back(); return true; });

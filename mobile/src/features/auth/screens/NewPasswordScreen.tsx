@@ -9,6 +9,7 @@ import { Title } from '@/components/ui/Title';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
 import { isPassword } from '@/lib/profile/validators';
+import { toast } from '@/lib/toast/toast';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { useAuthFlow } from '../hooks/authFlowStore';
@@ -24,7 +25,7 @@ export function NewPasswordScreen() {
   const { phase, run } = useBusy();
   const send = () => {
     if (!isPassword(password)) { setError(t('password.missing')); return; }
-    void run(() => authApi.reset({ email, resetToken, password }), (session) => signIn(session), (cause) => setError(errorText(cause)));
+    void run(() => authApi.reset({ email, resetToken, password }), (session) => { if (session) { signIn(session); return; } router.dismissTo('/login'); toast(t('password.changed')); }, (cause) => setError(errorText(cause)));
   };
   return (
     <Screen header={<Header onBack={() => router.back()} />} footer={<Btn testID="next" title={t('newPassword.submit')} phase={phase} onPress={send} />}>

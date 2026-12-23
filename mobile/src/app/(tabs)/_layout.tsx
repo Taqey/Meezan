@@ -16,7 +16,7 @@ export default function TabsLayout() {
   ];
   if (status === 'out') return <Redirect href="/intro" />;
   return (
-    <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }} tabBar={({ state, navigation }) => <Dock items={items} active={items.findIndex((x) => x.key === state.routes[state.index]?.name)} onSelect={(i) => navigation.navigate(items[i]?.key ?? 'home')} />}>
+    <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }} tabBar={({ state, navigateToTab }) => <Dock items={items} active={items.findIndex((x) => x.key === state.routes[state.index]?.name)} onSelect={(i) => { const route = state.routes.find((x) => x.name === items[i]?.key); if (route) navigateToTab(route.key); }} />}>
       {items.map((x) => <Tabs.Screen key={x.key} name={x.key} />)}
     </Tabs>
   );

@@ -6,7 +6,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import { AppShell } from '@/components/AppShell';
 import { UnlockScreen } from '@/features/auth/screens/UnlockScreen';
 import { useSession } from '@/lib/session/sessionStore';
@@ -16,8 +16,10 @@ import { useTheme } from '@/providers/useTheme';
 
 void SplashScreen.preventAutoHideAsync();
 // The root view decides the direction, so the phone's own one must not mirror things twice.
-I18nManager.allowRTL(false);
-I18nManager.swapLeftAndRightInRTL(false);
+if (Platform.OS !== 'web') {
+  I18nManager.allowRTL(false);
+  I18nManager.swapLeftAndRightInRTL(false);
+}
 
 export default function RootLayout() {
   const [ready, failed] = useFonts({ Alexandria_600SemiBold, IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold });

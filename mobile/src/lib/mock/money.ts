@@ -95,7 +95,7 @@ export function homeOf(s: MockState, name: (x: MockCommitment) => string, hasNot
   const { share: __, ...period } = p.period;
   return {
     ready: pending.length === 0, pending, period, inHand: p.inHand, reserved: p.reserved, monthlyShortfall: p.usual.shortfall || undefined, limits,
-    nextStep: nextStepOf(s, p, name), recentExpenses: [...s.expenses].sort((a, b) => b.on.localeCompare(a.on) || b.id - a.id).slice(0, 3), monthTrend: monthTotals(s, p.today).map((m) => m.total), hasNotices,
+    nextStep: nextStepOf(s, p, name), recentExpenses: [...s.expenses].sort((a, b) => b.on.localeCompare(a.on) || b.id - a.id).slice(0, 3), monthTrend: monthTotals(s, p.today).slice(-6).map((m) => m.total), hasNotices,
   };
 }
 

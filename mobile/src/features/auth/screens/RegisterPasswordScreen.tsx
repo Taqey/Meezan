@@ -18,9 +18,6 @@ import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { useAuthFlow } from '../hooks/authFlowStore';
 
-const TERMS_VERSION = 1;
-const PRIVACY_VERSION = 1;
-
 export function RegisterPasswordScreen() {
   const { t, lang } = useLocale();
   const errorText = useErrorText();
@@ -31,10 +28,13 @@ export function RegisterPasswordScreen() {
   const send = () => {
     if (!isPassword(password)) { setError(t('password.missing')); return; }
     void run(
-      () => authApi.register({
-        email: draft.email, password, lang, acceptedTermsVersion: TERMS_VERSION, acceptedPrivacyVersion: PRIVACY_VERSION, firstName: draft.firstName, lastName: draft.lastName, birthYear: dayParts(cairoToday()).year - (draft.age ?? 30),
-        gender: draft.gender ?? 'male', incomeKinds: draft.incomeKinds, dependants: draft.dependants ?? 0, hasSecondIncome: draft.hasSecondIncome,
-      }),
+      async () => {
+        const [terms, privacy] = await Promise.all([authApi.legal('terms'), authApi.legal('privacy')]);
+        await authApi.register({
+          email: draft.email, password, lang, acceptedTermsVersion: terms.version, acceptedPrivacyVersion: privacy.version, firstName: draft.firstName, lastName: draft.lastName, birthYear: dayParts(cairoToday()).year - (draft.age ?? 30),
+          gender: draft.gender ?? 'male', incomeKinds: draft.incomeKinds, dependants: draft.dependants ?? 0, hasSecondIncome: draft.hasSecondIncome,
+        });
+      },
       () => { useAuthFlow.getState().set({ email: draft.email }); router.push('/verify-email'); },
       (cause) => setError(errorText(cause)),
     );
