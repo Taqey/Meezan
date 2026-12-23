@@ -75,7 +75,7 @@ public sealed class SchemaTests
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
         {
-            var file = Path.Combine(folder.FullName, "src", "Meezan.Infrastructure", "Persistence", "Sql", "Scripts", "meezan.sql");
+            var file = Path.Combine(folder.FullName, "src", "Meezan.Infrastructure", "Persistence", "Sql", "Ddl", "meezan.sql");
             if (File.Exists(file)) return file;
         }
 
