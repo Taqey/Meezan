@@ -1,8 +1,8 @@
 namespace Meezan.Storage.Tests.Support;
 
-/// <summary>Tests that share the one test database run one after the other.</summary>
+/// <summary>Tests that share the test databases run one after the other.</summary>
 [CollectionDefinition(Name)]
-public sealed class SqlCollection : ICollectionFixture<SqlDatabase>
+public sealed class SqlCollection : ICollectionFixture<SqlDatabase>, ICollectionFixture<MongoDatabase>
 {
-    public const string Name = "sql";
+    public const string Name = "databases";
 }
