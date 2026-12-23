@@ -13,6 +13,7 @@ import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { useSavings } from '@/lib/queries/useSavings';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { savingsApi } from '../api/savingsApi';
 import { savingsKinds } from '../hooks/savingsPlaces';
@@ -26,7 +27,7 @@ export function NewSavingsScreen() {
   const [kind, setKind] = useState<SavingsKind | null>(null);
   if (kind) return <Details kind={kind} onExit={() => setKind(null)} />;
   return (
-    <Screen header={<Header onBack={() => router.back()} middle={flow.middle} end={flow.later} />} footer={flow.firstTime && !some ? <LinkBtn testID="no-savings" title={t('savings.none')} onPress={() => void flow.submit({ savingsDone: true })} /> : undefined}>
+    <Screen header={<Header onBack={goBack} middle={flow.middle} end={flow.later} />} footer={flow.firstTime && !some ? <LinkBtn testID="no-savings" title={t('savings.none')} onPress={() => void flow.submit({ savingsDone: true })} /> : undefined}>
       <Title title={t(some ? 'savings.moreTitle' : 'savings.newTitle')} note={t(some ? 'savings.moreNote' : 'savings.newNote')} />
       <TileGrid<SavingsKind> items={savingsKinds.map((k) => ({ key: k, title: t(`savings.kind.${k}`), icon: `savings.${k}` as const }))} onPick={setKind} />
     </Screen>

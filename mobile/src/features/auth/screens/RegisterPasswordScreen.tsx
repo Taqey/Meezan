@@ -14,6 +14,7 @@ import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
 import { useDraftProfile } from '@/lib/profile/draftProfileStore';
 import { isPassword } from '@/lib/profile/validators';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { useAuthFlow } from '../hooks/authFlowStore';
@@ -43,7 +44,7 @@ export function RegisterPasswordScreen() {
   const parts = t('register.terms', { terms: '\u0001', privacy: '\u0002' }).split(/([\u0001\u0002])/);
   return (
     <Screen
-      header={<Header onBack={() => router.back()} />}
+      header={<Header onBack={goBack} />}
       footer={<>
         <Btn testID="next" title={t('register.create')} phase={phase} onPress={send} />
         <Txt size={14.5} color="muted" align="center">{parts.map((part, i) => (part === '\u0001' ? link('terms') : part === '\u0002' ? link('privacy') : <Text key={i}>{part}</Text>))}</Txt>

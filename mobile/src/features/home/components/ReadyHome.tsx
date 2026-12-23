@@ -48,8 +48,8 @@ export function ReadyHome({ home }: { home: HomeDto }) {
           <InHand amount={now.inHand} reserved={home.reserved} next={next} onWhy={() => setWhy(true)} />
           {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
-            <Btn testID="add-expense" kind={urgent ? 'outline' : 'green'} height={58} title={t('home.addExpense')} style={{ flex: 3, width: 'auto' }} onPress={() => router.push('/expense')} />
-            <Btn testID="add-money" kind="outline" height={58} title={t('home.gotMoney')} style={{ flex: 2, width: 'auto' }} onPress={() => router.push('/add-money')} />
+            <Btn testID="add-expense" kind={urgent ? 'outline' : 'green'} height={58} title={t('home.addExpense')} paired style={{ flex: 3 }} onPress={() => router.push('/expense')} />
+            <Btn testID="add-money" kind="outline" height={58} title={t('home.gotMoney')} paired style={{ flex: 2 }} onPress={() => router.push('/add-money')} />
           </View>
         </HomeTop>
       }

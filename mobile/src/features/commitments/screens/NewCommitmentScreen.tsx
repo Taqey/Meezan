@@ -14,6 +14,7 @@ import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useBusy } from '@/lib/motion/useBusy';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { commitmentsApi } from '../api/commitmentsApi';
 import { CommitmentReview } from '../components/CommitmentReview';
@@ -30,7 +31,7 @@ export function NewCommitmentScreen() {
   const [type, setType] = useState<CommitmentType | null>(null);
   if (type) return <Steps type={type} onExit={() => setType(null)} />;
   return (
-    <Screen header={<Header onBack={() => router.back()} middle={flow.middle} />}>
+    <Screen header={<Header onBack={goBack} middle={flow.middle} />}>
       <Title title={t('commitments.what')} note={t('commitments.whatNote')} />
       {commitmentGroups.map((g) => (
         <View key={g.key}>

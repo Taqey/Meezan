@@ -27,6 +27,7 @@ import { useMoney } from '@/lib/preferences/useMoney';
 import { useCommitments } from '@/lib/queries/useCommitments';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { commitmentsApi } from '../api/commitmentsApi';
 import { DueCard } from '../components/DueCard';
@@ -38,7 +39,7 @@ export function CommitmentsScreen() {
   const commitments = useCommitments();
   const next = () => router.push(setupRoute((flow.setup?.pending ?? []).filter((x) => x !== 'commitments')));
   return (
-    <Screen header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : router.back())} middle={flow.middle} end={flow.later} />} footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={next} /> : undefined}>
+    <Screen header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : goBack())} middle={flow.middle} end={flow.later} />} footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={next} /> : undefined}>
       <HiddenBanner />
       <Title title={t('commitments.monthly')} />
       <Load query={commitments} bones={<ListBones figure />}>{(data) => <Content data={data} first={flow.firstTime} />}</Load>

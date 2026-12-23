@@ -7,6 +7,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { useDraftProfile } from '@/lib/profile/draftProfileStore';
 import { isEmail } from '@/lib/profile/validators';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { GoogleBtn } from '../components/GoogleBtn';
 import { OrLine } from '../components/OrLine';
@@ -23,7 +24,7 @@ export function RegisterScreen() {
     router.push('/register-password');
   };
   return (
-    <Screen header={<Header onBack={() => router.back()} />} footer={<Btn testID="next" title={t('common.continue')} onPress={send} />}>
+    <Screen header={<Header onBack={goBack} />} footer={<Btn testID="next" title={t('common.continue')} onPress={send} />}>
       <Title title={t('register.title')} note={t('register.note')} />
       <GoogleBtn title={t('register.google')} />
       <OrLine text={t('register.orEmail')} />

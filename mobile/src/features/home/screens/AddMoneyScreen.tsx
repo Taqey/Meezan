@@ -13,6 +13,7 @@ import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useMonth } from '@/lib/queries/useMonth';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { addPayment, undoPayment } from '../api/payments';
 import { startsMonth, useMoneyInQuestions } from '../hooks/useMoneyInQuestions';
@@ -48,7 +49,7 @@ export function AddMoneyScreen() {
   return (
     <Wizard
       key={usual === undefined ? 'waiting' : 'ready'} questions={questions} context={t('home.gotMoney')} initial={source ? { source, amount: source === 'salary' ? usual : undefined } : {}} startAt={source ? 1 : 0} phase={busy ? 'busy' : 'idle'}
-      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined } : a)} onDone={(a) => void done(a)} onExit={() => router.back()}
+      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined } : a)} onDone={(a) => void done(a)} onExit={goBack}
     />
   );
 }
