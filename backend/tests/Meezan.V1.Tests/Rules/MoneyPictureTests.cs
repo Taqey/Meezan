@@ -1,0 +1,114 @@
+using Meezan.Domain.Money;
+using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Money.Rules.Facts;
+
+namespace Meezan.V1.Tests.Rules;
+
+public sealed class MoneyPictureTests
+{
+    private static readonly DateOnly Today = new(2026, 12, 24);
+    private static readonly DateOnly PayDay = new(2026, 12, 1);
+
+    private static readonly MoneyFacts Salaried = new(
+        Today, new(2026, 10, 1), [new(IncomeKind.Salary, 9000, 1, 5)], PlannedEssentials: 3000, CommitmentsDone: true, SavingsDone: true,
+        LastStart: new(PaymentKind.Salary, PayDay))
+    {
+        Payments = [new(PayDay, PaymentKind.Salary, 9000)],
+    };
+
+    [Fact]
+    public void Only_the_current_month_counts()
+    {
+        var picture = MoneyPicture.From(Salaried with { Spending = [new(new(2026, 11, 30), 500, 500), new(new(2026, 12, 3), 200, 100)] });
+
+        Assert.Equal(8700, picture.InHand);
+        Assert.Equal(200, picture.EssentialsSpent);
+        Assert.Equal(100, picture.ExtrasSpent);
+    }
+
+    [Fact]
+    public void Money_sent_to_savings_never_passes_through_the_hand()
+    {
+        var picture = MoneyPicture.From(Salaried with
+        {
+            Payments = [.. Salaried.Payments, new(Today, PaymentKind.Bonus, 700, PaymentDestination.Savings)],
+            Movements = [new(Today, SavingsMovementKind.PaymentShare, -700)],
+        });
+
+        Assert.Equal(9000, picture.InHand);
+        Assert.Equal(9000, picture.Income);
+    }
+
+    [Fact]
+    public void Reserved_money_is_shown_and_never_taken_off()
+    {
+        var picture = MoneyPicture.From(Salaried with { Commitments = [Instalment(1500)] });
+
+        Assert.Equal(9000, picture.InHand);
+        Assert.Equal(1500, picture.Reserved);
+        Assert.Equal(7500, picture.Left);
+    }
+
+    [Fact]
+    public void A_paid_instalment_leaves_the_hand_and_the_reserve()
+    {
+        var picture = MoneyPicture.From(Salaried with { Commitments = [Instalment(1500)], Instalments = [new(1, Today, 1500, 0)] });
+
+        Assert.Equal(7500, picture.InHand);
+        Assert.Equal(0, picture.Reserved);
+        Assert.Equal(1500, picture.MonthlyReserve);
+    }
+
+    [Fact]
+    public void Paying_something_saved_for_over_months_takes_only_this_months_part()
+    {
+        var picture = MoneyPicture.From(Salaried with { Instalments = [new(1, Today, 15000, 12500)] });
+
+        Assert.Equal(6500, picture.InHand);
+    }
+
+    [Fact]
+    public void Every_past_month_adds_its_reserve()
+    {
+        // 15,000 due in June, recorded in October with nothing set aside: 8 months at 1,875.
+        var school = new CommitmentFact(1, CommitmentType.School, null, 15000, 6, new(2027, 6, 15), true, 0, new(2026, 10, 1), 3);
+
+        var commitment = MoneyPicture.From(Salaried with { Commitments = [school] }).Commitments[0];
+
+        Assert.Equal(3750, commitment.ReservedSoFar);
+        Assert.Equal(1875, commitment.MonthlyReserve);
+        Assert.Equal(5625, commitment.ReservedNow);
+    }
+
+    [Fact]
+    public void Setup_asks_only_a_salaried_user_for_the_payday()
+    {
+        Assert.Equal(
+            [SetupStep.Income, SetupStep.Payday, SetupStep.Essentials, SetupStep.Commitments, SetupStep.Savings],
+            MoneyPicture.From(new(Today, Today, [new(IncomeKind.Salary)])).Pending);
+        Assert.DoesNotContain(SetupStep.Payday, MoneyPicture.From(new(Today, Today, [new(IncomeKind.Daily)])).Pending);
+    }
+
+    [Fact]
+    public void Setup_inside_the_payday_range_waits_for_the_salary()
+    {
+        var facts = new MoneyFacts(new(2026, 12, 26), new(2026, 12, 26), [new(IncomeKind.Salary, 9000, 25, 30)]);
+
+        Assert.True(MoneyPicture.From(facts).Period.PaydayWindow);
+        Assert.Equal(0, MoneyPicture.From(facts).InHand);
+        Assert.Equal(9000, MoneyPicture.From(facts with { SalaryArrivedOn = facts.Today }).InHand);
+    }
+
+    [Fact]
+    public void The_nearest_payment_is_the_next_step_when_it_is_two_days_away()
+    {
+        var facts = Salaried with { Commitments = [Instalment(1500) with { NextDue = new(2026, 12, 26) }] };
+
+        var step = MoneyPicture.From(facts).NextStep(c => c.Type.ToString());
+
+        Assert.Equal(new(StepCode.DueSoon, 1500, "Mobile", On: new(2026, 12, 26)), step);
+    }
+
+    private static CommitmentFact Instalment(decimal amount) =>
+        new(1, CommitmentType.Mobile, null, amount, 1, new(2027, 1, 1), true, 0, new(2026, 10, 1), 8);
+}

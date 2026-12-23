@@ -1,0 +1,20 @@
+using System.Text.Json;
+using Meezan.Application.V1.Contracts.Money;
+
+namespace Meezan.Infrastructure.ReadServicesV1.Money.Rows;
+
+internal sealed class CategoryRow
+{
+    public int Id { get; init; }
+    public int? ParentId { get; init; }
+    public string Slug { get; init; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
+    public bool IsEssential { get; init; }
+    public string? Keywords { get; init; }
+
+    public CategoryDto ToDto()
+    {
+        var keywords = Keywords is null ? null : JsonSerializer.Deserialize<List<string>>(Keywords);
+        return new(Id, Slug, Name, IsEssential, ParentId, keywords is { Count: > 0 } ? keywords : null);
+    }
+}

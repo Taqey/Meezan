@@ -1,0 +1,28 @@
+using System.Text.Json;
+using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Domain.App;
+
+namespace Meezan.Infrastructure.Outbox;
+
+/// <summary>Stored names are fixed here, so renaming a class never breaks waiting messages.</summary>
+internal static class OutboxSerializer
+{
+    private static readonly Dictionary<string, Type> Types = new()
+    {
+        ["cache.tags-changed"] = typeof(CacheTagsChanged),
+        ["prices.recorded"] = typeof(PricesRecorded),
+        ["audit.recorded"] = typeof(AuditRecorded)
+    };
+
+    public static OutboxMessage ToMessage(OutboxEvent message, DateTime now)
+    {
+        var type = message.GetType();
+        var name = Types.SingleOrDefault(x => x.Value == type).Key ?? throw new NotSupportedException($"{type.Name} has no stored name.");
+        return OutboxMessage.Create(name, JsonSerializer.Serialize(message, type), now);
+    }
+
+    public static OutboxEvent Read(string type, string payload) =>
+        Types.TryGetValue(type, out var target)
+            ? (OutboxEvent)JsonSerializer.Deserialize(payload, target)!
+            : throw new NotSupportedException($"Unknown message type '{type}'.");
+}

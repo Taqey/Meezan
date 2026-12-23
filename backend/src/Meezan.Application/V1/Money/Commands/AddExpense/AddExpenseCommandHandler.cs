@@ -1,0 +1,29 @@
+using MediatR;
+using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Security;
+using Meezan.Application.Common.Models.Response;
+using Meezan.Application.V1.Common;
+using Meezan.Application.V1.Common.Text;
+using Meezan.Application.V1.Contracts.Money;
+using Meezan.Application.V1.Money.Helpers;
+using Meezan.Domain.Money;
+
+namespace Meezan.Application.V1.Money.Commands.AddExpense;
+
+/// <summary>The same clientId again changes nothing and answers with the saved expense.</summary>
+public sealed class AddExpenseCommandHandler(IUnitOfWork work, ICurrentUser currentUser, TimeProvider time) : IRequestHandler<AddExpenseCommand, ApiResponse<MoneyWriteResultDto>>
+{
+    public async Task<ApiResponse<MoneyWriteResultDto>> Handle(AddExpenseCommand request, CancellationToken cancellationToken)
+    {
+        var (body, userId, today) = (request.Body, currentUser.RequiredId(), time.CairoToday());
+        var before = await work.Money.GetPictureAsync(userId, today, cancellationToken);
+        if (await work.Money.GetExpensesByClientIdsAsync(userId, [body.ClientId], cancellationToken) is [var saved]) return ApiResponse<MoneyWriteResultDto>.Success(MoneyWrites.Result(before, before, saved.Id), Messages.ExpenseSaved);
+
+        if ((await work.Money.GetEssentialFlagsAsync([body.CategoryId], cancellationToken)).Count == 0) return ApiResponse<MoneyWriteResultDto>.Failure(Messages.CategoryUnknown);
+
+        var expense = Expense.Create(userId, body.ClientId, body.CategoryId, body.Amount, body.On, body.Note, time.UtcNow());
+        work.Money.Add(expense);
+        await work.SaveChangesAsync(cancellationToken);
+        return ApiResponse<MoneyWriteResultDto>.Success(MoneyWrites.Result(before, await work.Money.GetPictureAsync(userId, today, cancellationToken), expense.Id), Messages.ExpenseSaved);
+    }
+}

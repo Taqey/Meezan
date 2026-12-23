@@ -1,0 +1,7 @@
+namespace Meezan.Domain.Money.Rules.Facts;
+
+/// <param name="ReservedBefore">Set aside in earlier months, so only the rest leaves the money in hand.</param>
+public sealed record InstalmentFact(long CommitmentId, DateOnly On, decimal Amount, decimal ReservedBefore)
+{
+    public decimal FromHand => Math.Max(0, Amount - ReservedBefore);
+}
