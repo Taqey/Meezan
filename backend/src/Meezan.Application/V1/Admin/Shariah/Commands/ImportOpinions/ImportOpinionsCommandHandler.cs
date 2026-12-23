@@ -20,6 +20,7 @@ public sealed class ImportOpinionsCommandHandler(IUnitOfWork work, ICurrentUser 
         var import = PublishedList.Apply(book, request.Source, request.Body, now);
         if (import.Result.Saved == 0) return ApiResponse<ImportOpinionsDto>.NotFound(AdminMessages.StocksUnknown);
 
+        await VerdictAlerts.StampAsync(work, book.WithNewState, now, cancellationToken);
         work.RecordChange(user, now, AuditEntities.ShariahOpinion, request.Source, null, new { request.Body.ReportedOn, import.Result }, MarketTags.ForShariah(import.Touched));
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<ImportOpinionsDto>.Success(import.Result, Messages.Saved);

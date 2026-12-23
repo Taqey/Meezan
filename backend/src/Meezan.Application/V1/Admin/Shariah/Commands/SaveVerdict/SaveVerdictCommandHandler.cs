@@ -20,9 +20,11 @@ public sealed class SaveVerdictCommandHandler(IUnitOfWork work, ICurrentUser use
         var verdict = await work.Shariah.GetVerdictAsync(stockId, cancellationToken);
         var before = verdict?.ToAudit();
         if (verdict is null) work.Shariah.Add(verdict = VerdictMapping.New(stockId, now));
+        var stateBefore = verdict.State;
         request.Body.Apply(verdict, now);
         VerdictRevision.Revise(verdict, await work.Shariah.GetOpinionsAsync(stockId, cancellationToken), now, keepsState: request.Body.State is not null);
 
+        if (verdict.State != stateBefore) await VerdictAlerts.StampAsync(work, [stockId], now, cancellationToken);
         work.Enqueue(VerdictRevision.ToReport(request.Ticker, verdict, time.CairoToday()));
         work.RecordChange(user, now, AuditEntities.ShariahVerdict, request.Ticker, before, verdict.ToAudit(), MarketTags.ForShariah([request.Ticker]));
         await work.SaveChangesAsync(cancellationToken);

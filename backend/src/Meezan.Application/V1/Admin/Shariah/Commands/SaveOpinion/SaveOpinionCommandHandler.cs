@@ -31,8 +31,10 @@ public sealed class SaveOpinionCommandHandler(IUnitOfWork work, ICurrentUser use
         (opinion.SourceUpdatedOn, opinion.FetchedAt) = (time.CairoToday(), now);
         var verdict = await work.Shariah.GetVerdictAsync(stockId, cancellationToken);
         if (verdict is null) work.Shariah.Add(verdict = VerdictMapping.New(stockId, now));
+        var stateBefore = verdict.State;
         VerdictRevision.Revise(verdict, opinions, now, keepsState: verdict.IsManual);
 
+        if (verdict.State != stateBefore) await VerdictAlerts.StampAsync(work, [stockId], now, cancellationToken);
         work.RecordChange(user, now, AuditEntities.ShariahOpinion, $"{request.Ticker}:{request.Source}", before, body, MarketTags.ForShariah([request.Ticker]));
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse.Success(Messages.Saved);

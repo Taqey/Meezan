@@ -19,6 +19,7 @@ public sealed class RecomputeVerdictsCommandHandler(IUnitOfWork work, ICurrentUs
         var changed = book.Stocks.Where(book.Revise).Select(x => x.Ticker).ToList();
         if (changed.Count > 0)
         {
+            await VerdictAlerts.StampAsync(work, book.WithNewState, now, cancellationToken);
             work.RecordChange(user, now, AuditEntities.ShariahVerdict, "recompute", null, new { changed }, MarketTags.ForShariah(changed));
             await work.SaveChangesAsync(cancellationToken);
         }

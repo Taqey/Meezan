@@ -17,8 +17,10 @@ public sealed class ReleaseVerdictCommandHandler(IUnitOfWork work, ICurrentUser 
         if (await work.Stocks.FindIdAsync(request.Ticker, cancellationToken) is not { } stockId || await work.Shariah.GetVerdictAsync(stockId, cancellationToken) is not { } verdict) return ApiResponse.NotFound(AdminMessages.StockUnknown);
 
         var (before, now) = (verdict.ToAudit(), time.UtcNow());
+        var stateBefore = verdict.State;
         verdict.IsManual = false;
         VerdictRevision.Revise(verdict, await work.Shariah.GetOpinionsAsync(stockId, cancellationToken), now);
+        if (verdict.State != stateBefore) await VerdictAlerts.StampAsync(work, [stockId], now, cancellationToken);
         work.RecordChange(user, now, AuditEntities.ShariahVerdict, request.Ticker, before, verdict.ToAudit(), MarketTags.ForShariah([request.Ticker]));
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse.Success(Messages.Undone);

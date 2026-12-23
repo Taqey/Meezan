@@ -20,6 +20,11 @@ public sealed class ShariahBook
         _opinions = opinions.GroupBy(x => x.StockId).ToDictionary(x => x.Key, x => x.ToDictionary(o => o.Source));
     }
 
+    private readonly HashSet<int> _withNewState = [];
+
+    /// <summary>Ids of the stocks that became compliant, non-compliant or unknown while this book was open.</summary>
+    public IReadOnlyCollection<int> WithNewState => _withNewState;
+
     public IReadOnlyCollection<Stock> Stocks => _stocks.Values;
 
     public static async Task<ShariahBook> OpenAsync(IUnitOfWork work, DateTime now, CancellationToken cancellationToken) =>
@@ -55,6 +60,9 @@ public sealed class ShariahBook
     public bool Revise(Stock stock)
     {
         var verdict = Verdict(stock);
-        return VerdictRevision.Revise(verdict, _opinions.GetValueOrDefault(stock.Id)?.Values ?? Enumerable.Empty<ShariahOpinion>(), _now, keepsState: verdict.IsManual);
+        var before = verdict.State;
+        var changed = VerdictRevision.Revise(verdict, _opinions.GetValueOrDefault(stock.Id)?.Values ?? Enumerable.Empty<ShariahOpinion>(), _now, keepsState: verdict.IsManual);
+        if (verdict.State != before) _withNewState.Add(stock.Id);
+        return changed;
     }
 }

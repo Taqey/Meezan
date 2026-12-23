@@ -59,7 +59,7 @@ public static class MeezanApiV1
         services.AddMeezanStorage(configuration);
         services.AddMeezanOutputCache();
         services.AddReadServicesV1();
-        services.AddAdminV1(filesFolder);
+        services.AddAdminV1(filesFolder, jobsOn: !isLocal);
         services.AddIdentityV1(configuration, session, mailFolder);
         services.AddApplicationV1();
         services.AddHttpContextAccessor();

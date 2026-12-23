@@ -3,6 +3,10 @@ using System.Runtime.CompilerServices;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.Common.Interfaces.Security;
+using Meezan.Application.V1.Admin.Indices.Interfaces;
+using Meezan.Application.V1.Admin.Jobs.Interfaces;
+using Meezan.Application.V1.Admin.Shariah.Interfaces;
+using Meezan.Application.V1.Admin.Sync.Interfaces;
 using Meezan.Application.V1.Auth.Interfaces;
 
 namespace Meezan.V1.Tests.Guards;
@@ -14,10 +18,14 @@ public sealed class HandlerGuardTests
     /// <summary>Sign-in services keep no data of their own to the handlers: Identity, tokens and email.</summary>
     private static readonly Type[] SignInServices = [typeof(IUserAccounts), typeof(ISessionTokens), typeof(IAccountEmails)];
 
+    /// <summary>Websites, uploaded files and background jobs. Nothing of ours is stored through them except the PDF lists.</summary>
+    private static readonly Type[] OutsideWorld =
+        [typeof(IQuoteSource), typeof(IAccountsSource), typeof(IIndexValueSource), typeof(IShariahFeed), typeof(IIndexFileReader), typeof(IReportFiles), typeof(IJobRunner)];
+
     [Fact]
     public void Commands_write_through_the_unit_of_work_only()
     {
-        Type[] allowed = [typeof(IUnitOfWork), typeof(ICurrentUser), typeof(TimeProvider), .. SignInServices];
+        Type[] allowed = [typeof(IUnitOfWork), typeof(ICurrentUser), typeof(TimeProvider), .. SignInServices, .. OutsideWorld];
         AssertNone(from handler in Commands() from type in Dependencies(handler) where !allowed.Contains(type) select $"{handler.Name} takes {type.Name}");
     }
 

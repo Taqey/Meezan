@@ -18,13 +18,14 @@ internal sealed class StockAdminReadService(ISqlConnectionFactory connections) :
           AND (@Like IS NULL OR x.Ticker LIKE @Like ESCAPE '\' OR x.NameAr LIKE @Like ESCAPE '\' OR x.NameEn LIKE @Like ESCAPE '\' OR x.OfficialNameAr LIKE @Like ESCAPE '\')
         """;
 
-    private const string StocksSql = $"""
+    private const string StocksSql = """
         SELECT x.Ticker, CASE WHEN @Lang = 'en' THEN x.NameEn ELSE x.NameAr END AS Name, x.SectorId, x.State, x.Price, x.AsOf AS PricedAt
-        {FilteredSql}
+        """ + "\n" + FilteredSql + """
+
         ORDER BY x.Ticker OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
 
-        SELECT COUNT(*) {FilteredSql};
-        """;
+        SELECT COUNT(*)
+        """ + "\n" + FilteredSql + ";";
 
     private const string StockSql = """
         SELECT s.Ticker, s.OfficialNameAr, s.OfficialNameEn, s.DisplayName, s.DisplayNameEn, s.SectorId, s.Currency, s.Logo, s.IsActive,

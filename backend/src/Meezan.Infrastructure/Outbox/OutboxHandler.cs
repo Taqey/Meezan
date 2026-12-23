@@ -23,6 +23,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
             case ShariahReportChanged report:
                 await WriteReportAsync(report, cancellationToken);
                 break;
+            case SyncRunRecorded run:
+                await WriteRunAsync(row.Id, run, cancellationToken);
+                break;
             case AuditRecorded audit:
                 await WriteAuditAsync(row.Id, audit, cancellationToken);
                 break;
@@ -36,6 +39,16 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         PriceSeriesKind.Index => CacheTags.Indices,
         _ => CacheTags.Assumptions
     };
+
+    private Task WriteRunAsync(long id, SyncRunRecorded run, CancellationToken cancellationToken)
+    {
+        var document = new SyncRunDocument
+        {
+            Id = $"outbox:{id}", Source = run.Source, StartedAt = run.StartedAt, FinishedAt = run.FinishedAt, Succeeded = run.Succeeded,
+            Counts = new() { [SyncRunDocument.Updated] = run.Updated, [SyncRunDocument.Skipped] = run.Skipped }, Rejected = [.. run.Notes]
+        };
+        return mongo.SyncRuns.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+    }
 
     private Task WriteReportAsync(ShariahReportChanged report, CancellationToken cancellationToken)
     {

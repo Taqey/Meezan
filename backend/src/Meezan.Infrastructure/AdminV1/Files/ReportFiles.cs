@@ -1,10 +1,11 @@
 using Meezan.Application.V1.Admin.Shariah.Interfaces;
+using Meezan.Application.V1.Admin.Shariah.ReadServices;
 using Meezan.Application.V1.Contracts.Admin;
 using Meezan.Domain.Market;
 
 namespace Meezan.Infrastructure.AdminV1.Files;
 
-internal sealed class ReportFiles(string folder) : IReportFiles
+internal sealed class ReportFiles(string folder) : IReportFiles, IReportFileReadService
 {
     public IReadOnlyList<ReportFileDto> List() => [.. ShariahSources.WithReports.Select(source =>
     {
@@ -12,7 +13,7 @@ internal sealed class ReportFiles(string folder) : IReportFiles
         return file.Exists ? new ReportFileDto(source, true, file.LastWriteTimeUtc, file.Length) : new ReportFileDto(source, false, null, null);
     })];
 
-    public Stream? Open(string source) => File.Exists(PathOf(source)) ? File.OpenRead(PathOf(source)) : null;
+    public Stream? Open(string source) => ShariahSources.WithReports.Contains(source) && File.Exists(PathOf(source)) ? File.OpenRead(PathOf(source)) : null;
 
     public async Task<bool> SaveAsync(string source, Stream file, CancellationToken cancellationToken = default)
     {
