@@ -1,0 +1,3829 @@
+{
+ "investmentPlan": [
+  {
+   "name": "growth, 30 years old: 120 minus age, 60/40 inside stocks",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54.0
+     },
+     {
+      "bucket": "sat",
+      "percent": 36.0
+     },
+     {
+      "bucket": "fi",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 90.0,
+    "nominalReturn": 29.1,
+    "realReturn": 13.345
+   }
+  },
+  {
+   "name": "growth with gold takes 5% from the safe part",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54
+     },
+     {
+      "bucket": "sat",
+      "percent": 36
+     },
+     {
+      "bucket": "fi",
+      "percent": 5
+     },
+     {
+      "bucket": "gold",
+      "percent": 5
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 90,
+    "nominalReturn": 28.8,
+    "realReturn": 13.082
+   }
+  },
+  {
+   "name": "growth, 45: target 77.5, 75 and 80 are equally near and the first wins",
+   "input": {
+    "age": 45,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 45.0
+     },
+     {
+      "bucket": "sat",
+      "percent": 30.0
+     },
+     {
+      "bucket": "fi",
+      "percent": 25
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 75.0,
+    "nominalReturn": 27.75,
+    "realReturn": 12.16
+   }
+  },
+  {
+   "name": "growth, score 71 at 40: target 65.5, 120 minus age is 80",
+   "input": {
+    "age": 40,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 71,
+    "capacity": 100,
+    "score": 71,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 48
+     },
+     {
+      "bucket": "sat",
+      "percent": 32
+     },
+     {
+      "bucket": "fi",
+      "percent": 20
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 80,
+    "nominalReturn": 28.2,
+    "realReturn": 12.555
+   }
+  },
+  {
+   "name": "growth, 20 years old: equity never above 90",
+   "input": {
+    "age": 20,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "buffett90",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54
+     },
+     {
+      "bucket": "sat",
+      "percent": 36
+     },
+     {
+      "bucket": "fi",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 90,
+    "nominalReturn": 29.1,
+    "realReturn": 13.345
+   }
+  },
+  {
+   "name": "balanced, 30: target 60, vanguard 60/40",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "balanced with gold 7.5%",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 32.5
+     },
+     {
+      "bucket": "gold",
+      "percent": 7.5
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 25.95,
+    "realReturn": 10.579
+   }
+  },
+  {
+   "name": "balanced, 20: target 72, 110 minus age is 90 and 60 is nearer",
+   "input": {
+    "age": 20,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 5,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 64,
+    "capacity": 100,
+    "score": 64,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "balanced, 45, score 66 after the cap: target 60.5",
+   "input": {
+    "age": 45,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 4,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "horizon 2 to 3 years caps growth at balanced",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 2,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "horizon 3 to 5 years caps growth at balanced",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 4,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "horizon 2 to 3 years, already balanced",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 2,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 66,
+    "score": 50,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "horizon 3 to 5 years, already balanced",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 4,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 66,
+    "score": 50,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "conservative, long horizon, 30: target 35, vanguard 40/60",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 100,
+    "score": 0,
+    "capacityReasons": [],
+    "ruleCode": "vanguard40",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 32
+     },
+     {
+      "bucket": "sat",
+      "percent": 8
+     },
+     {
+      "bucket": "fi",
+      "percent": 60
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 40,
+    "nominalReturn": 24.6,
+    "realReturn": 9.394
+   }
+  },
+  {
+   "name": "conservative with gold 10%",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 100,
+    "score": 0,
+    "capacityReasons": [],
+    "ruleCode": "vanguard40",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 32
+     },
+     {
+      "bucket": "sat",
+      "percent": 8
+     },
+     {
+      "bucket": "fi",
+      "percent": 50
+     },
+     {
+      "bucket": "gold",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 40,
+    "nominalReturn": 24.0,
+    "realReturn": 8.867
+   }
+  },
+  {
+   "name": "conservative, score 29, 30: target 49.5, 50/50",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 29,
+    "capacity": 100,
+    "score": 29,
+    "capacityReasons": [],
+    "ruleCode": "fifty",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 40
+     },
+     {
+      "bucket": "sat",
+      "percent": 10
+     },
+     {
+      "bucket": "fi",
+      "percent": 50
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 50,
+    "nominalReturn": 25.5,
+    "realReturn": 10.184
+   }
+  },
+  {
+   "name": "conservative, horizon 2 to 3 years",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 2,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 66,
+    "score": 0,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard40",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 32
+     },
+     {
+      "bucket": "sat",
+      "percent": 8
+     },
+     {
+      "bucket": "fi",
+      "percent": 60
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 40,
+    "nominalReturn": 24.6,
+    "realReturn": 9.394
+   }
+  },
+  {
+   "name": "conservative, horizon 3 to 5 years",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 4,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 66,
+    "score": 0,
+    "capacityReasons": [
+     "horizon"
+    ],
+    "ruleCode": "vanguard40",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 32
+     },
+     {
+      "bucket": "sat",
+      "percent": 8
+     },
+     {
+      "bucket": "fi",
+      "percent": 60
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 40,
+    "nominalReturn": 24.6,
+    "realReturn": 9.394
+   }
+  },
+  {
+   "name": "less than 2 years, score 0: no stocks",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 33,
+    "score": 0,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "money surely needed within a year, score 0",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "yes",
+     "h": 7,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "s7": 0,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 0,
+    "capacity": 33,
+    "score": 0,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "less than 2 years, score 50: no stocks",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 50,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "money surely needed within a year, score 50",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "yes",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 50,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "less than 2 years, score 100: no stocks",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 100,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "money surely needed within a year, score 100",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "yes",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 100,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "money maybe needed within a year",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "may",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 100,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 100
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "short horizon, Shariah, with gold",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 50,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 90
+     },
+     {
+      "bucket": "gold",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 20.4,
+    "realReturn": 5.707
+   }
+  },
+  {
+   "name": "short horizon, everything allowed: 65/35",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "all",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 50,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 65
+     },
+     {
+      "bucket": "capital_preservation",
+      "percent": 35
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.0,
+    "realReturn": 6.234
+   }
+  },
+  {
+   "name": "short horizon, everything allowed, with gold",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 1,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "yes",
+     "sh": "all",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "conservative",
+    "tolerance": 50,
+    "capacity": 33,
+    "score": 33,
+    "capacityReasons": [
+     "needSoon"
+    ],
+    "ruleCode": "shortHorizon",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 58.5
+     },
+     {
+      "bucket": "capital_preservation",
+      "percent": 31.5
+     },
+     {
+      "bucket": "gold",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 20.4,
+    "realReturn": 5.707
+   }
+  },
+  {
+   "name": "unstable income caps at 66",
+   "input": {
+    "age": 30,
+    "stableIncome": false,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "income"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "only income of the family caps at 66",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": true,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "onlyIncome"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "emergency fund under a quarter caps at 66",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 0.2,
+    "usualSurplus": 5000,
+    "emergencyShare": 1,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "emergency"
+    ],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 0,
+    "monthly": 0,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975,
+    "warning": {
+     "code": "fillEmergency",
+     "amount": 5000
+    }
+   }
+  },
+  {
+   "name": "55 years old: age caps and the 50+ plan applies",
+   "input": {
+    "age": 55,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 100,
+    "capacity": 66,
+    "score": 66,
+    "capacityReasons": [
+     "age"
+    ],
+    "ruleCode": "age50",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 55
+     },
+     {
+      "bucket": "balanced",
+      "percent": 45
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 22.8,
+    "realReturn": 7.814
+   }
+  },
+  {
+   "name": "50 years old, Shariah, gold inside the balanced part",
+   "input": {
+    "age": 50,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "age50",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 55
+     },
+     {
+      "bucket": "balanced",
+      "percent": 40
+     },
+     {
+      "bucket": "gold",
+      "percent": 5
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 22.3,
+    "realReturn": 7.375
+   }
+  },
+  {
+   "name": "50 years old, everything allowed",
+   "input": {
+    "age": 50,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "all",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "age50",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 35
+     },
+     {
+      "bucket": "capital_preservation",
+      "percent": 25
+     },
+     {
+      "bucket": "balanced",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 22.6,
+    "realReturn": 7.638
+   }
+  },
+  {
+   "name": "60 years old, Shariah",
+   "input": {
+    "age": 60,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 66,
+    "score": 50,
+    "capacityReasons": [
+     "age"
+    ],
+    "ruleCode": "age60",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 65
+     },
+     {
+      "bucket": "balanced",
+      "percent": 35
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 22.4,
+    "realReturn": 7.463
+   }
+  },
+  {
+   "name": "60 years old, everything allowed, with gold",
+   "input": {
+    "age": 60,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "yes",
+     "sh": "all",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 66,
+    "score": 50,
+    "capacityReasons": [
+     "age"
+    ],
+    "ruleCode": "age60",
+    "allocations": [
+     {
+      "bucket": "fi",
+      "percent": 45
+     },
+     {
+      "bucket": "capital_preservation",
+      "percent": 30
+     },
+     {
+      "bucket": "balanced",
+      "percent": 17.5
+     },
+     {
+      "bucket": "gold",
+      "percent": 7.5
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 21.25,
+    "realReturn": 6.453
+   }
+  },
+  {
+   "name": "49 years old is not 50 yet",
+   "input": {
+    "age": 49,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "under 3,000 a month: simple plan",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 2000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "smallAmount",
+    "allocations": [
+     {
+      "bucket": "balanced",
+      "percent": 60
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 2000,
+    "monthly": 2000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 23.4,
+    "realReturn": 8.341
+   }
+  },
+  {
+   "name": "under 3,000 a month with gold",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 2000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "yes",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "smallAmount",
+    "allocations": [
+     {
+      "bucket": "balanced",
+      "percent": 60
+     },
+     {
+      "bucket": "fi",
+      "percent": 30
+     },
+     {
+      "bucket": "gold",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 2000,
+    "monthly": 2000,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 22.8,
+    "realReturn": 7.814
+   }
+  },
+  {
+   "name": "a lump sum of 36,000 makes the full plan worth it",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 2000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 36000,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54
+     },
+     {
+      "bucket": "sat",
+      "percent": 36
+     },
+     {
+      "bucket": "fi",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 2000,
+    "monthly": 2000,
+    "canPickStocks": false,
+    "stocksPercent": 90,
+    "nominalReturn": 29.1,
+    "realReturn": 13.345
+   }
+  },
+  {
+   "name": "a chosen amount of 3,000 makes the full plan worth it",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 2000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    },
+    "monthly": 3000
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54
+     },
+     {
+      "bucket": "sat",
+      "percent": 36
+     },
+     {
+      "bucket": "fi",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 2000,
+    "monthly": 3000,
+    "canPickStocks": false,
+    "stocksPercent": 90,
+    "nominalReturn": 29.1,
+    "realReturn": 13.345
+   }
+  },
+  {
+   "name": "half the surplus goes to the emergency fund",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 0.5,
+    "usualSurplus": 5000,
+    "emergencyShare": 0.5,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 2500,
+    "monthly": 2500,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975,
+    "warning": {
+     "code": "fillEmergency",
+     "amount": 2500
+    }
+   }
+  },
+  {
+   "name": "debt above 23% is paid before investing",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 26,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 0,
+    "monthly": 0,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975,
+    "warning": {
+     "code": "payHighDebt",
+     "rate": 26
+    }
+   }
+  },
+  {
+   "name": "debt of 17 to 23% takes half",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 20,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 2500,
+    "monthly": 2500,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975,
+    "warning": {
+     "code": "payHighDebt",
+     "rate": 20
+    }
+   }
+  },
+  {
+   "name": "debt of exactly 23% takes half",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 23,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 2500,
+    "monthly": 2500,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975,
+    "warning": {
+     "code": "payHighDebt",
+     "rate": 23
+    }
+   }
+  },
+  {
+   "name": "debt under 17% changes nothing",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 16.9,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "vanguard60",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 42
+     },
+     {
+      "bucket": "sat",
+      "percent": 18
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 60,
+    "nominalReturn": 26.4,
+    "realReturn": 10.975
+   }
+  },
+  {
+   "name": "no surplus",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 0,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "smallAmount",
+    "allocations": [
+     {
+      "bucket": "balanced",
+      "percent": 60
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 0,
+    "monthly": 0,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 23.4,
+    "realReturn": 8.341,
+    "warning": {
+     "code": "saveAnything"
+    }
+   }
+  },
+  {
+   "name": "a monthly shortfall",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": -400,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 5,
+     "s2": 5,
+     "s3": 5,
+     "s4": 5,
+     "s5": 5,
+     "s6": 5,
+     "s7": 5,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "off"
+    }
+   },
+   "expected": {
+    "band": "balanced",
+    "tolerance": 50,
+    "capacity": 100,
+    "score": 50,
+    "capacityReasons": [],
+    "ruleCode": "smallAmount",
+    "allocations": [
+     {
+      "bucket": "balanced",
+      "percent": 60
+     },
+     {
+      "bucket": "fi",
+      "percent": 40
+     }
+    ],
+    "suggestedMonthly": 0,
+    "monthly": 0,
+    "canPickStocks": false,
+    "stocksPercent": 0,
+    "nominalReturn": 23.4,
+    "realReturn": 8.341,
+    "warning": {
+     "code": "closeGap",
+     "amount": 400
+    }
+   }
+  },
+  {
+   "name": "experience and time open the stocks way",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 10,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "self"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 100,
+    "capacity": 100,
+    "score": 100,
+    "capacityReasons": [],
+    "ruleCode": "120MinusAge",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 54
+     },
+     {
+      "bucket": "sat",
+      "percent": 36
+     },
+     {
+      "bucket": "fi",
+      "percent": 10
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": true,
+    "stocksPercent": 90,
+    "nominalReturn": 29.1,
+    "realReturn": 13.345
+   }
+  },
+  {
+   "name": "time without experience does not",
+   "input": {
+    "age": 30,
+    "stableIncome": true,
+    "soleBreadwinner": false,
+    "emergencyCoverage": 1,
+    "usualSurplus": 5000,
+    "emergencyShare": 0,
+    "topDebtRate": 0,
+    "lumpSum": 0,
+    "returns": {
+     "core": 30,
+     "sat": 30,
+     "balanced": 25,
+     "fi": 21,
+     "capital_preservation": 21,
+     "gold": 15
+    },
+    "inflation": 13.9,
+    "answers": {
+     "g": "grw",
+     "n": "no",
+     "h": 7,
+     "s1": 10,
+     "s2": 10,
+     "s3": 5,
+     "s4": 10,
+     "s5": 10,
+     "s6": 10,
+     "s7": 10,
+     "gd": "no",
+     "sh": "sh",
+     "tm": "self"
+    }
+   },
+   "expected": {
+    "band": "growth",
+    "tolerance": 93,
+    "capacity": 100,
+    "score": 93,
+    "capacityReasons": [],
+    "ruleCode": "vanguard80",
+    "allocations": [
+     {
+      "bucket": "core",
+      "percent": 48
+     },
+     {
+      "bucket": "sat",
+      "percent": 32
+     },
+     {
+      "bucket": "fi",
+      "percent": 20
+     }
+    ],
+    "suggestedMonthly": 5000,
+    "monthly": 5000,
+    "canPickStocks": false,
+    "stocksPercent": 80,
+    "nominalReturn": 28.2,
+    "realReturn": 12.555
+   }
+  }
+ ],
+ "assistantPath": [
+  {
+   "name": "before setup",
+   "input": {
+    "setupDone": false,
+    "usualSurplus": 0,
+    "saved": 0,
+    "target": 0,
+    "commitments": 0,
+    "monthlyReserve": 0,
+    "topDebtRate": 0,
+    "answered": 0,
+    "totalQuestions": 13
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "current"
+    },
+    {
+     "code": "emergency",
+     "state": "waiting"
+    },
+    {
+     "code": "debts",
+     "state": "waiting"
+    },
+    {
+     "code": "invest",
+     "state": "waiting",
+     "started": false
+    }
+   ]
+  },
+  {
+   "name": "filling the emergency fund",
+   "input": {
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "saved": 3000,
+    "target": 12000,
+    "commitments": 1,
+    "monthlyReserve": 1500,
+    "topDebtRate": 0,
+    "answered": 0,
+    "totalQuestions": 13
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "done",
+     "amount": 1800
+    },
+    {
+     "code": "emergency",
+     "state": "current",
+     "amount": 3000,
+     "target": 12000
+    },
+    {
+     "code": "debts",
+     "state": "waiting",
+     "amount": 1500,
+     "hasHighDebt": false
+    },
+    {
+     "code": "invest",
+     "state": "waiting",
+     "started": false
+    }
+   ]
+  },
+  {
+   "name": "a monthly shortfall is a problem",
+   "input": {
+    "setupDone": true,
+    "usualSurplus": -500,
+    "saved": 3000,
+    "target": 12000,
+    "commitments": 1,
+    "monthlyReserve": 1500,
+    "topDebtRate": 0,
+    "answered": 0,
+    "totalQuestions": 13
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "problem",
+     "amount": 500
+    },
+    {
+     "code": "emergency",
+     "state": "waiting",
+     "amount": 3000,
+     "target": 12000
+    },
+    {
+     "code": "debts",
+     "state": "waiting",
+     "amount": 1500,
+     "hasHighDebt": false
+    },
+    {
+     "code": "invest",
+     "state": "waiting",
+     "started": false
+    }
+   ]
+  },
+  {
+   "name": "all done",
+   "input": {
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "saved": 20000,
+    "target": 12000,
+    "commitments": 0,
+    "monthlyReserve": 0,
+    "topDebtRate": 0,
+    "answered": 13,
+    "totalQuestions": 13,
+    "band": "balanced"
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "done",
+     "amount": 1800
+    },
+    {
+     "code": "emergency",
+     "state": "done",
+     "amount": 12000,
+     "target": 12000
+    },
+    {
+     "code": "debts",
+     "state": "done"
+    },
+    {
+     "code": "invest",
+     "state": "done",
+     "started": true,
+     "band": "balanced"
+    }
+   ]
+  },
+  {
+   "name": "high debt and questions started",
+   "input": {
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "saved": 3000,
+    "target": 12000,
+    "commitments": 1,
+    "monthlyReserve": 1500,
+    "topDebtRate": 26,
+    "answered": 4,
+    "totalQuestions": 13
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "done",
+     "amount": 1800
+    },
+    {
+     "code": "emergency",
+     "state": "current",
+     "amount": 3000,
+     "target": 12000
+    },
+    {
+     "code": "debts",
+     "state": "waiting",
+     "amount": 1500,
+     "hasHighDebt": true
+    },
+    {
+     "code": "invest",
+     "state": "waiting",
+     "started": true
+    }
+   ]
+  }
+ ],
+ "healthScore": [
+  {
+   "name": "everything in place",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 100,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "emergency"
+   }
+  },
+  {
+   "name": "half the emergency fund",
+   "input": {
+    "saved": 6000,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 85,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 15,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "emergency"
+   }
+  },
+  {
+   "name": "debt at 36% of income is still safe",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 3240,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 100,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "emergency"
+   }
+  },
+  {
+   "name": "debt at 43% of income keeps half",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 3870,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 88,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 13,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "debt"
+   }
+  },
+  {
+   "name": "debt at 50% of income or more keeps nothing",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 4500,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 75,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 0,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "debt"
+   }
+  },
+  {
+   "name": "saving 10% of income is half the surplus part",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": 900,
+    "extrasSpent": 1000,
+    "extrasLimit": 2700
+   },
+   "expected": {
+    "score": 88,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 13,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "surplus"
+   }
+  },
+  {
+   "name": "a shortfall",
+   "input": {
+    "saved": 0,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": -500,
+    "extrasSpent": 0,
+    "extrasLimit": 0
+   },
+   "expected": {
+    "score": 45,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 0,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 0,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "emergency"
+   }
+  },
+  {
+   "name": "extras half over the limit",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 3000,
+    "extrasLimit": 2000
+   },
+   "expected": {
+    "score": 90,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 10,
+      "outOf": 20
+     }
+    ],
+    "lowest": "plan"
+   }
+  },
+  {
+   "name": "extras with no room for them",
+   "input": {
+    "saved": 12000,
+    "target": 12000,
+    "debtPayments": 0,
+    "usualIncome": 9000,
+    "usualSurplus": 1800,
+    "extrasSpent": 100,
+    "extrasLimit": 0
+   },
+   "expected": {
+    "score": 80,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 30,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 25,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 0,
+      "outOf": 20
+     }
+    ],
+    "lowest": "plan"
+   }
+  },
+  {
+   "name": "no income",
+   "input": {
+    "saved": 0,
+    "target": 0,
+    "debtPayments": 0,
+    "usualIncome": 0,
+    "usualSurplus": 0,
+    "extrasSpent": 0,
+    "extrasLimit": 0
+   },
+   "expected": {
+    "score": 20,
+    "parts": [
+     {
+      "code": "emergency",
+      "score": 0,
+      "outOf": 30
+     },
+     {
+      "code": "debt",
+      "score": 0,
+      "outOf": 25
+     },
+     {
+      "code": "surplus",
+      "score": 0,
+      "outOf": 25
+     },
+     {
+      "code": "plan",
+      "score": 20,
+      "outOf": 20
+     }
+    ],
+    "lowest": "emergency"
+   }
+  }
+ ]
+}

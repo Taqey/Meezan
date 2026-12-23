@@ -1,0 +1,1112 @@
+{
+ "cashOrInstallment": [
+  {
+   "name": "10,000 or 12 payments of 1,000",
+   "input": {
+    "price": 10000,
+    "down": 0,
+    "payment": 1000,
+    "months": 12
+   },
+   "expected": {
+    "totalPaid": 12000,
+    "extraCost": 2000,
+    "yearlyRate": 35.07
+   }
+  },
+  {
+   "name": "with a down payment",
+   "input": {
+    "price": 10000,
+    "down": 2000,
+    "payment": 800,
+    "months": 12
+   },
+   "expected": {
+    "totalPaid": 11600,
+    "extraCost": 1600,
+    "yearlyRate": 35.07
+   }
+  },
+  {
+   "name": "same as cash",
+   "input": {
+    "price": 12000,
+    "down": 0,
+    "payment": 1000,
+    "months": 12
+   },
+   "expected": {
+    "totalPaid": 12000,
+    "extraCost": 0,
+    "yearlyRate": 0
+   }
+  },
+  {
+   "name": "cheaper than cash",
+   "input": {
+    "price": 12500,
+    "down": 0,
+    "payment": 1000,
+    "months": 12
+   },
+   "expected": {
+    "totalPaid": 12000,
+    "extraCost": -500,
+    "yearlyRate": 0
+   }
+  }
+ ],
+ "trueLoanRate": [
+  {
+   "name": "14% flat over 3 years with a 2% fee",
+   "input": {
+    "amount": 100000,
+    "flatRate": 14,
+    "years": 3,
+    "feePercent": 2
+   },
+   "expected": {
+    "trueRate": 25.92,
+    "payment": 3944.44,
+    "extraPaid": 44000.0
+   }
+  },
+  {
+   "name": "14% flat over 1 year without a fee",
+   "input": {
+    "amount": 100000,
+    "flatRate": 14,
+    "years": 1,
+    "feePercent": 0
+   },
+   "expected": {
+    "trueRate": 24.91,
+    "payment": 9500.0,
+    "extraPaid": 14000.0
+   }
+  },
+  {
+   "name": "0% interest with a 5% fee still costs",
+   "input": {
+    "amount": 12000,
+    "flatRate": 0,
+    "years": 1,
+    "feePercent": 5
+   },
+   "expected": {
+    "trueRate": 9.58,
+    "payment": 1000.0,
+    "extraPaid": 600.0
+   }
+  },
+  {
+   "name": "free loan",
+   "input": {
+    "amount": 12000,
+    "flatRate": 0,
+    "years": 1,
+    "feePercent": 0
+   },
+   "expected": {
+    "trueRate": 0,
+    "payment": 1000,
+    "extraPaid": 0
+   }
+  }
+ ],
+ "canAfford": [
+  {
+   "name": "income unknown",
+   "input": {
+    "price": 500,
+    "monthlyIncome": 0,
+    "monthlySurplus": 0,
+    "extrasLeft": 0,
+    "freeSavings": 0
+   },
+   "expected": {
+    "verdict": "needsIncome"
+   }
+  },
+  {
+   "name": "from this month's extras",
+   "input": {
+    "price": 500,
+    "monthlyIncome": 9000,
+    "monthlySurplus": 1800,
+    "extrasLeft": 1200,
+    "freeSavings": 0
+   },
+   "expected": {
+    "verdict": "fromExtras",
+    "workDays": 1.67,
+    "incomePercent": 5.56,
+    "leftAfter": 700
+   }
+  },
+  {
+   "name": "from savings above the emergency fund",
+   "input": {
+    "price": 5000,
+    "monthlyIncome": 9000,
+    "monthlySurplus": 1800,
+    "extrasLeft": 1200,
+    "freeSavings": 8000
+   },
+   "expected": {
+    "verdict": "fromSavings",
+    "workDays": 16.67,
+    "incomePercent": 55.56,
+    "leftAfter": 3000
+   }
+  },
+  {
+   "name": "after saving for some months",
+   "input": {
+    "price": 12000,
+    "monthlyIncome": 9000,
+    "monthlySurplus": 1800,
+    "extrasLeft": 1200,
+    "freeSavings": 0
+   },
+   "expected": {
+    "verdict": "later",
+    "workDays": 40,
+    "incomePercent": 133.33,
+    "months": 6
+   }
+  },
+  {
+   "name": "more than ten years away",
+   "input": {
+    "price": 400000,
+    "monthlyIncome": 9000,
+    "monthlySurplus": 1800,
+    "extrasLeft": 0,
+    "freeSavings": 0
+   },
+   "expected": {
+    "verdict": "tooFar",
+    "workDays": 1333.33,
+    "incomePercent": 4444.44
+   }
+  },
+  {
+   "name": "no surplus to save from",
+   "input": {
+    "price": 12000,
+    "monthlyIncome": 9000,
+    "monthlySurplus": 0,
+    "extrasLeft": 0,
+    "freeSavings": 0
+   },
+   "expected": {
+    "verdict": "no",
+    "workDays": 40,
+    "incomePercent": 133.33
+   }
+  }
+ ],
+ "debtPayoff": [
+  {
+   "name": "30% on 50,000, 3,000 or 3,500 a month",
+   "input": {
+    "balance": 50000,
+    "yearlyRate": 30,
+    "payment": 3000,
+    "extra": 500
+   },
+   "expected": {
+    "neverEnds": false,
+    "monthlyInterest": 1250,
+    "months": 22,
+    "interest": 15484.75,
+    "monthsWithExtra": 18,
+    "interestSaved": 2858.14
+   }
+  },
+  {
+   "name": "no extra payment",
+   "input": {
+    "balance": 50000,
+    "yearlyRate": 30,
+    "payment": 3000,
+    "extra": 0
+   },
+   "expected": {
+    "neverEnds": false,
+    "monthlyInterest": 1250,
+    "months": 22,
+    "interest": 15484.75,
+    "monthsWithExtra": 22,
+    "interestSaved": 0
+   }
+  },
+  {
+   "name": "payment only covers the interest",
+   "input": {
+    "balance": 50000,
+    "yearlyRate": 30,
+    "payment": 1250,
+    "extra": 0
+   },
+   "expected": {
+    "neverEnds": true,
+    "monthlyInterest": 1250
+   }
+  },
+  {
+   "name": "nothing paid",
+   "input": {
+    "balance": 50000,
+    "yearlyRate": 0,
+    "payment": 0,
+    "extra": 0
+   },
+   "expected": {
+    "neverEnds": true,
+    "monthlyInterest": 0
+   }
+  },
+  {
+   "name": "interest-free debt",
+   "input": {
+    "balance": 10000,
+    "yearlyRate": 0,
+    "payment": 3000,
+    "extra": 2000
+   },
+   "expected": {
+    "neverEnds": false,
+    "monthlyInterest": 0,
+    "months": 4,
+    "interest": 0,
+    "monthsWithExtra": 2,
+    "interestSaved": 0
+   }
+  }
+ ],
+ "breakCertificate": [
+  {
+   "name": "waiting wins",
+   "input": {
+    "amount": 100000,
+    "rate": 18,
+    "monthsLeft": 12,
+    "penaltyPercent": 4,
+    "newRate": 22
+   },
+   "expected": {
+    "keepGain": 18000,
+    "breakGain": 17120,
+    "difference": -880
+   }
+  },
+  {
+   "name": "breaking wins",
+   "input": {
+    "amount": 100000,
+    "rate": 12,
+    "monthsLeft": 24,
+    "penaltyPercent": 4,
+    "newRate": 22
+   },
+   "expected": {
+    "keepGain": 24000,
+    "breakGain": 38240,
+    "difference": 14240
+   }
+  },
+  {
+   "name": "nothing left to wait for",
+   "input": {
+    "amount": 100000,
+    "rate": 18,
+    "monthsLeft": 0,
+    "penaltyPercent": 4,
+    "newRate": 22
+   },
+   "expected": {
+    "keepGain": 0,
+    "breakGain": -4000,
+    "difference": -4000
+   }
+  }
+ ],
+ "rentOrBuy": [
+  {
+   "name": "renting wins",
+   "input": {
+    "price": 3000000,
+    "monthlyRent": 12000,
+    "growthPercent": 10,
+    "returnPercent": 18
+   },
+   "expected": {
+    "buyGain": 444000,
+    "rentGain": 540000,
+    "difference": 96000,
+    "rentYield": 4.8
+   }
+  },
+  {
+   "name": "buying wins",
+   "input": {
+    "price": 3000000,
+    "monthlyRent": 12000,
+    "growthPercent": 20,
+    "returnPercent": 18
+   },
+   "expected": {
+    "buyGain": 744000,
+    "rentGain": 540000,
+    "difference": -204000,
+    "rentYield": 4.8
+   }
+  },
+  {
+   "name": "no price",
+   "input": {
+    "price": 0,
+    "monthlyRent": 12000,
+    "growthPercent": 20,
+    "returnPercent": 18
+   },
+   "expected": {
+    "buyGain": 144000,
+    "rentGain": 0,
+    "difference": -144000,
+    "rentYield": 0
+   }
+  }
+ ],
+ "goalSaving": [
+  {
+   "name": "120,000 in 24 months at 12%",
+   "input": {
+    "cost": 120000,
+    "months": 24,
+    "saved": 0,
+    "inflation": 12
+   },
+   "expected": {
+    "futureCost": 150528,
+    "monthly": 6272
+   }
+  },
+  {
+   "name": "part is already saved",
+   "input": {
+    "cost": 120000,
+    "months": 24,
+    "saved": 30528,
+    "inflation": 12
+   },
+   "expected": {
+    "futureCost": 150528,
+    "monthly": 5000
+   }
+  },
+  {
+   "name": "already enough",
+   "input": {
+    "cost": 1000,
+    "months": 12,
+    "saved": 5000,
+    "inflation": 0
+   },
+   "expected": {
+    "futureCost": 1000,
+    "monthly": 0
+   }
+  },
+  {
+   "name": "needed now",
+   "input": {
+    "cost": 1000,
+    "months": 0,
+    "saved": 0,
+    "inflation": 12
+   },
+   "expected": {
+    "futureCost": 1000,
+    "monthly": 1000
+   }
+  }
+ ],
+ "gameyaOrSave": [
+  {
+   "name": "third in line",
+   "input": {
+    "payment": 2000,
+    "months": 12,
+    "turn": 3,
+    "returnPercent": 18
+   },
+   "expected": {
+    "pot": 24000,
+    "gameyaEnd": 27441.36,
+    "aloneEnd": 26082.42,
+    "difference": 1358.94
+   }
+  },
+  {
+   "name": "last in line",
+   "input": {
+    "payment": 2000,
+    "months": 12,
+    "turn": 12,
+    "returnPercent": 18
+   },
+   "expected": {
+    "pot": 24000,
+    "gameyaEnd": 24000.0,
+    "aloneEnd": 26082.42,
+    "difference": -2082.42
+   }
+  },
+  {
+   "name": "no return elsewhere",
+   "input": {
+    "payment": 2000,
+    "months": 12,
+    "turn": 1,
+    "returnPercent": 0
+   },
+   "expected": {
+    "pot": 24000,
+    "gameyaEnd": 24000,
+    "aloneEnd": 24000,
+    "difference": 0
+   }
+  },
+  {
+   "name": "a turn after the end counts as the last",
+   "input": {
+    "payment": 2000,
+    "months": 12,
+    "turn": 20,
+    "returnPercent": 18
+   },
+   "expected": {
+    "pot": 24000,
+    "gameyaEnd": 24000.0,
+    "aloneEnd": 26082.42,
+    "difference": -2082.42
+   }
+  }
+ ],
+ "inflationErosion": [
+  {
+   "name": "100,000 after 5 years at 12%",
+   "input": {
+    "amount": 100000,
+    "inflation": 12,
+    "years": 5
+   },
+   "expected": {
+    "worth": 56742.69,
+    "lost": 43257.31,
+    "needed": 176234.17
+   }
+  },
+  {
+   "name": "no inflation",
+   "input": {
+    "amount": 100000,
+    "inflation": 0,
+    "years": 5
+   },
+   "expected": {
+    "worth": 100000,
+    "lost": 0,
+    "needed": 100000
+   }
+  }
+ ],
+ "zakat": [
+  {
+   "name": "above nisab",
+   "input": {
+    "savings": 600000,
+    "gold21Price": 5600,
+    "deduct": "none",
+    "debtThisYear": 0,
+    "debtAll": 0
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 0,
+    "isDue": true,
+    "amount": 15000
+   }
+  },
+  {
+   "name": "exactly nisab",
+   "input": {
+    "savings": 476000,
+    "gold21Price": 5600,
+    "deduct": "none",
+    "debtThisYear": 0,
+    "debtAll": 0
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 0,
+    "isDue": true,
+    "amount": 11900
+   }
+  },
+  {
+   "name": "under nisab",
+   "input": {
+    "savings": 400000,
+    "gold21Price": 5600,
+    "deduct": "none",
+    "debtThisYear": 0,
+    "debtAll": 0
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 0,
+    "isDue": false,
+    "amount": 0,
+    "shortOfNisab": 76000
+   }
+  },
+  {
+   "name": "debts not deducted, the other opinion is shown",
+   "input": {
+    "savings": 600000,
+    "gold21Price": 5600,
+    "deduct": "none",
+    "debtThisYear": 36000,
+    "debtAll": 54000
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 0,
+    "isDue": true,
+    "amount": 15000,
+    "amountDeductingAll": 13650
+   }
+  },
+  {
+   "name": "this year's instalments deducted",
+   "input": {
+    "savings": 600000,
+    "gold21Price": 5600,
+    "deduct": "year",
+    "debtThisYear": 36000,
+    "debtAll": 54000
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 36000,
+    "isDue": true,
+    "amount": 14100,
+    "amountWithoutDeduction": 15000
+   }
+  },
+  {
+   "name": "all debts deducted",
+   "input": {
+    "savings": 600000,
+    "gold21Price": 5600,
+    "deduct": "all",
+    "debtThisYear": 36000,
+    "debtAll": 54000
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 54000,
+    "isDue": true,
+    "amount": 13650,
+    "amountWithoutDeduction": 15000
+   }
+  },
+  {
+   "name": "debts bring it under nisab",
+   "input": {
+    "savings": 500000,
+    "gold21Price": 5600,
+    "deduct": "all",
+    "debtThisYear": 36000,
+    "debtAll": 54000
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 54000,
+    "isDue": false,
+    "amount": 0,
+    "shortOfNisab": 30000,
+    "amountWithoutDeduction": 12500
+   }
+  },
+  {
+   "name": "debts above savings",
+   "input": {
+    "savings": 10000,
+    "gold21Price": 5600,
+    "deduct": "all",
+    "debtThisYear": 0,
+    "debtAll": 54000
+   },
+   "expected": {
+    "nisab": 476000,
+    "deducted": 54000,
+    "isDue": false,
+    "amount": 0,
+    "shortOfNisab": 476000
+   }
+  },
+  {
+   "name": "gold price unknown",
+   "input": {
+    "savings": 600000,
+    "gold21Price": 0,
+    "deduct": "none",
+    "debtThisYear": 0,
+    "debtAll": 0
+   },
+   "expected": {
+    "nisab": 0,
+    "deducted": 0,
+    "isDue": false,
+    "amount": 0
+   }
+  }
+ ],
+ "financialIndependence": [
+  {
+   "name": "the 4% rule",
+   "input": {
+    "monthlySpending": 10000,
+    "withdrawalRate": 4,
+    "savings": 300000
+   },
+   "expected": {
+    "yearlySpending": 120000,
+    "target": 3000000,
+    "reachedPercent": 10
+   }
+  },
+  {
+   "name": "no withdrawal rate",
+   "input": {
+    "monthlySpending": 10000,
+    "withdrawalRate": 0,
+    "savings": 300000
+   },
+   "expected": {
+    "yearlySpending": 120000,
+    "target": 0,
+    "reachedPercent": 0
+   }
+  }
+ ],
+ "purification": [
+  {
+   "name": "musaffa: dividends only",
+   "input": {
+    "method": "musaffa",
+    "rate": 3,
+    "dividends": 1000,
+    "capitalGain": 5000
+   },
+   "expected": {
+    "amount": 30,
+    "missing": []
+   }
+  },
+  {
+   "name": "S&P: dividends and capital gain",
+   "input": {
+    "method": "sp",
+    "rate": 3,
+    "dividends": 1000,
+    "capitalGain": 5000
+   },
+   "expected": {
+    "amount": 180,
+    "missing": []
+   }
+  },
+  {
+   "name": "Faisal committee: its rate on both",
+   "input": {
+    "method": "faisal",
+    "rate": 2.5,
+    "dividends": 1000,
+    "capitalGain": 5000
+   },
+   "expected": {
+    "amount": 150,
+    "missing": []
+   }
+  },
+  {
+   "name": "AAOIFI: per share for the days held",
+   "input": {
+    "method": "aaoifi",
+    "shares": 1000,
+    "prohibitedPerShare": 0.073,
+    "daysHeld": 100
+   },
+   "expected": {
+    "amount": 20,
+    "missing": []
+   }
+  },
+  {
+   "name": "AAOIFI: never more than a year",
+   "input": {
+    "method": "aaoifi",
+    "shares": 1000,
+    "prohibitedPerShare": 0.073,
+    "daysHeld": 700
+   },
+   "expected": {
+    "amount": 73,
+    "missing": []
+   }
+  },
+  {
+   "name": "a loss is not purified",
+   "input": {
+    "method": "sp",
+    "rate": 3,
+    "dividends": 1000,
+    "capitalGain": -5000
+   },
+   "expected": {
+    "amount": 30,
+    "missing": []
+   }
+  },
+  {
+   "name": "musaffa without a rate",
+   "input": {
+    "method": "musaffa",
+    "dividends": 1000
+   },
+   "expected": {
+    "amount": 0,
+    "missing": [
+     "rate"
+    ]
+   }
+  },
+  {
+   "name": "S&P with nothing",
+   "input": {
+    "method": "sp"
+   },
+   "expected": {
+    "amount": 0,
+    "missing": [
+     "rate",
+     "dividends",
+     "capitalGain"
+    ]
+   }
+  },
+  {
+   "name": "AAOIFI with nothing",
+   "input": {
+    "method": "aaoifi",
+    "rate": 3
+   },
+   "expected": {
+    "amount": 0,
+    "missing": [
+     "shares",
+     "daysHeld",
+     "prohibitedPerShare"
+    ]
+   }
+  }
+ ],
+ "optimizePortfolio": [
+  {
+   "name": "two good stocks, no binding cap",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "AAA",
+      "price": 10,
+      "expectedReturn": 0.4,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     },
+     {
+      "ticker": "BBB",
+      "price": 20,
+      "expectedReturn": 0.35,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 10000,
+    "capPercent": 100
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "AAA",
+      "percent": 68.6,
+      "shares": 685,
+      "cost": 6850
+     },
+     {
+      "ticker": "BBB",
+      "percent": 31.4,
+      "shares": 157,
+      "cost": 3140
+     }
+    ],
+    "used": 9990,
+    "cash": 10.0,
+    "expectedReturn": 38.43,
+    "volatility": 26.16,
+    "sharpe": 0.7,
+    "fallback": false
+   }
+  },
+  {
+   "name": "cap is never under an equal split",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "AAA",
+      "price": 10,
+      "expectedReturn": 0.4,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     },
+     {
+      "ticker": "BBB",
+      "price": 20,
+      "expectedReturn": 0.35,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 10000,
+    "capPercent": 40
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "AAA",
+      "percent": 50.0,
+      "shares": 500,
+      "cost": 5000
+     },
+     {
+      "ticker": "BBB",
+      "percent": 50.0,
+      "shares": 250,
+      "cost": 5000
+     }
+    ],
+    "used": 10000,
+    "cash": 0.0,
+    "expectedReturn": 37.5,
+    "volatility": 25.5,
+    "sharpe": 0.69,
+    "fallback": false
+   }
+  },
+  {
+   "name": "a weak third stock gets only what the cap pushes out",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "AAA",
+      "price": 10,
+      "expectedReturn": 0.4,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     },
+     {
+      "ticker": "BBB",
+      "price": 20,
+      "expectedReturn": 0.35,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     },
+     {
+      "ticker": "DDD",
+      "price": 30,
+      "expectedReturn": 0.1,
+      "volatility": 0.25,
+      "beta": 0.8,
+      "residualVariance": 0.04
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 10000,
+    "capPercent": 40
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "AAA",
+      "percent": 40.0,
+      "shares": 400,
+      "cost": 4000
+     },
+     {
+      "ticker": "BBB",
+      "percent": 40.0,
+      "shares": 200,
+      "cost": 4000
+     },
+     {
+      "ticker": "DDD",
+      "percent": 20.0,
+      "shares": 66,
+      "cost": 1980
+     }
+    ],
+    "used": 9980,
+    "cash": 20.0,
+    "expectedReturn": 32.0,
+    "volatility": 23.34,
+    "sharpe": 0.51,
+    "fallback": false
+   }
+  },
+  {
+   "name": "no stock beats the safe rate: equal parts of the least bad",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "DDD",
+      "price": 30,
+      "expectedReturn": 0.1,
+      "volatility": 0.25,
+      "beta": 0.8,
+      "residualVariance": 0.04
+     },
+     {
+      "ticker": "EEE",
+      "price": 40,
+      "expectedReturn": 0.05,
+      "volatility": 0.5,
+      "beta": 1.2,
+      "residualVariance": 0.06
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 10000,
+    "capPercent": 100
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "DDD",
+      "percent": 50.0,
+      "shares": 166,
+      "cost": 4980
+     },
+     {
+      "ticker": "EEE",
+      "percent": 50.0,
+      "shares": 125,
+      "cost": 5000
+     }
+    ],
+    "used": 9980,
+    "cash": 20.0,
+    "expectedReturn": 7.5,
+    "volatility": 25.5,
+    "sharpe": -0.49,
+    "fallback": true
+   }
+  },
+  {
+   "name": "amount too small for a share",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "AAA",
+      "price": 10,
+      "expectedReturn": 0.4,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     },
+     {
+      "ticker": "BBB",
+      "price": 20,
+      "expectedReturn": 0.35,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 15,
+    "capPercent": 40
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "AAA",
+      "percent": 50.0,
+      "shares": 0,
+      "cost": 0
+     },
+     {
+      "ticker": "BBB",
+      "percent": 50.0,
+      "shares": 0,
+      "cost": 0
+     }
+    ],
+    "used": 0,
+    "cash": 15.0,
+    "expectedReturn": 37.5,
+    "volatility": 25.5,
+    "sharpe": 0.69,
+    "fallback": false
+   }
+  },
+  {
+   "name": "one stock is not a portfolio",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "AAA",
+      "price": 10,
+      "expectedReturn": 0.4,
+      "volatility": 0.3,
+      "beta": 1.0,
+      "residualVariance": 0.05
+     }
+    ],
+    "marketVariance": 0.04,
+    "riskFree": 0.2,
+    "amount": 10000,
+    "capPercent": 40
+   },
+   "expected": null
+  }
+ ]
+}

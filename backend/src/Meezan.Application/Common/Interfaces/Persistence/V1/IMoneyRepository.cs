@@ -1,10 +1,14 @@
 using Meezan.Domain.Money;
+using Meezan.Domain.Money.Rules.Facts;
 
 namespace Meezan.Application.Common.Interfaces.Persistence.V1;
 
 /// <summary>Setup, income, months, payments and expenses. Every method is limited to one user.</summary>
 public interface IMoneyRepository
 {
+    /// <summary>Everything the money rules need, as saved so far in this unit of work. Call it after SaveChanges.</summary>
+    Task<MoneyFacts> GetFactsAsync(string userId, DateOnly today, CancellationToken cancellationToken = default);
+
     Task<MoneySetup?> GetSetupAsync(string userId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<IncomeSource>> GetIncomeSourcesAsync(string userId, CancellationToken cancellationToken = default);
 
@@ -13,6 +17,7 @@ public interface IMoneyRepository
     Task<Period?> GetPreviousPeriodAsync(string userId, DateOnly before, CancellationToken cancellationToken = default);
 
     Task<Payment?> GetPaymentByClientIdAsync(string userId, string clientId, CancellationToken cancellationToken = default);
+    Task<Payment?> GetPaymentAsync(string userId, long id, CancellationToken cancellationToken = default);
     Task<Payment?> GetLatestPaymentAsync(string userId, CancellationToken cancellationToken = default);
 
     Task<Expense?> GetExpenseAsync(string userId, long id, CancellationToken cancellationToken = default);

@@ -1,0 +1,32 @@
+using Meezan.Domain.Market;
+
+namespace Meezan.Application.V1.Contracts.Market;
+
+public sealed record StockDetailDto(
+    string Ticker,
+    string Name,
+    bool IsFinancial,
+    IReadOnlyList<string> Indices,
+    IReadOnlyList<FairValueDto> Fair,
+    ShariahState Shariah,
+    IReadOnlyList<ChartRange> ChartRanges,
+    string? Logo = null,
+    string? Sector = null,
+    int? SectorId = null,
+    decimal? Price = null,
+    decimal? ChangePct = null,
+    decimal? Open = null,
+    decimal? High = null,
+    decimal? Low = null,
+    decimal? Pe = null,
+    decimal? Peg = null,
+    decimal? Pb = null,
+    decimal? Eps = null,
+    decimal? Bvps = null,
+    decimal? EarningsGrowth = null,
+    decimal? RevenueGrowth = null,
+    decimal? MarketCap = null,
+    LevelsDto? Levels = null,
+    DateOnly? GrowthAsOf = null,
+    bool? IsFavourite = null,
+    bool? IsPicked = null);

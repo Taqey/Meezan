@@ -11,13 +11,14 @@ public static class DependencyInjection
     {
         services.AddMediatR(cfg =>
         {
+            cfg.TypeEvaluator = type => !V1.DependencyInjection.IsV1(type);
             cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
             cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(TransactionBehavior<,>));
             cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(CacheInvalidationBehavior<,>));
         });
 
-        services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+        services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, filter: scan => !V1.DependencyInjection.IsV1(scan.ValidatorType));
 
         return services;
     }

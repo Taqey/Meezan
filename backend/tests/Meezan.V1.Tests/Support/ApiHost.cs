@@ -1,0 +1,41 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace Meezan.V1.Tests.Support;
+
+/// <summary>The real API over HTTP, on its own databases, with a clock the tests move.</summary>
+public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("meezan-api-test").FullName;
+
+    public ManualTime Time { get; } = new();
+    public string MailFolder => Path.Combine(_folder, "mail");
+
+    public async Task InitializeAsync()
+    {
+        await TestDatabases.CreateAsync();
+        _ = Server;
+    }
+
+    async Task IAsyncLifetime.DisposeAsync()
+    {
+        await DisposeAsync();
+        await TestDatabases.DropAsync();
+        Directory.Delete(_folder, recursive: true);
+    }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseEnvironment("Local");
+        builder.UseSetting("MeezanStorage:Sql", TestDatabases.Sql);
+        builder.UseSetting("MeezanStorage:Mongo", TestDatabases.Mongo);
+        builder.UseSetting("MeezanStorage:MongoDatabase", TestDatabases.MongoName);
+        builder.UseSetting("Local:Folder", _folder);
+        builder.UseSetting("RateLimits:PerMinute", "100000");
+        builder.UseSetting("RateLimits:AuthPerMinute", "100000");
+        builder.ConfigureTestServices(services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(Time)));
+    }
+}

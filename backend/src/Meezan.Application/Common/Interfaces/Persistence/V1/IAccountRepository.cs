@@ -20,6 +20,9 @@ public interface IAccountRepository
     /// <summary>Runs at once, not at SaveChanges. Null family revokes every session of the user.</summary>
     Task RevokeRefreshTokensAsync(string userId, Guid? familyId, DateTime now, CancellationToken cancellationToken = default);
 
+    /// <summary>Runs at once, not at SaveChanges. Null keeps none.</summary>
+    Task RevokeOtherSessionsAsync(string userId, Guid? keepFamilyId, DateTime now, CancellationToken cancellationToken = default);
+
     /// <summary>Runs at once, not at SaveChanges.</summary>
     Task DeleteRecoveryCodesAsync(string userId, CancellationToken cancellationToken = default);
 

@@ -9,6 +9,9 @@ public sealed class ApiResponse<T> : IApiResponse
     public T? Data { get; set; }
     public ErrorType? ErrorType { get; set; }
 
+    /// <summary>A stable key the client can act on, next to the sentence.</summary>
+    public string? Code { get; set; }
+
     public static ApiResponse<T> Success(T data, string message = "")
         => new() { IsSuccess = true, Message = message, Data = data };
 

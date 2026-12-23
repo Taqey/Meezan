@@ -38,6 +38,10 @@ internal sealed class AccountRepository(MeezanDbContext context) : IAccountRepos
         context.RefreshTokens.Where(x => x.UserId == userId && x.RevokedAt == null && (familyId == null || x.FamilyId == familyId))
             .ExecuteUpdateAsync(set => set.SetProperty(x => x.RevokedAt, now), cancellationToken);
 
+    public Task RevokeOtherSessionsAsync(string userId, Guid? keepFamilyId, DateTime now, CancellationToken cancellationToken = default) =>
+        context.RefreshTokens.Where(x => x.UserId == userId && x.RevokedAt == null && (keepFamilyId == null || x.FamilyId != keepFamilyId))
+            .ExecuteUpdateAsync(set => set.SetProperty(x => x.RevokedAt, now), cancellationToken);
+
     public Task DeleteRecoveryCodesAsync(string userId, CancellationToken cancellationToken = default) =>
         context.RecoveryCodes.Where(x => x.UserId == userId).ExecuteDeleteAsync(cancellationToken);
 

@@ -123,3 +123,7 @@ mobile/.expo/
 mobile/android/
 mobile/ios/
 mobile/dist-web/
+
+# Local API: settings, signing key and emails of this machine
+appsettings.Local.json
+backend/.local/
