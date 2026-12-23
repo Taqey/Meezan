@@ -1,0 +1,16 @@
+using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Domain.Market;
+using Microsoft.EntityFrameworkCore;
+
+namespace Meezan.Infrastructure.Persistence.Sql.Repositories;
+
+internal sealed class SectorRepository(MeezanDbContext context) : ISectorRepository
+{
+    public Task<Sector?> GetAsync(int id, CancellationToken cancellationToken = default) =>
+        context.Sectors.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+    public Task<Sector?> GetBySlugAsync(string slug, CancellationToken cancellationToken = default) =>
+        context.Sectors.SingleOrDefaultAsync(x => x.Slug == slug, cancellationToken);
+
+    public void Add(Sector sector) => context.Add(sector);
+}

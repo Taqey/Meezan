@@ -1,0 +1,12 @@
+using Meezan.Domain.Market;
+
+namespace Meezan.Application.Common.Interfaces.Persistence.V1;
+
+public interface IShariahRepository
+{
+    Task<ShariahVerdict?> GetVerdictAsync(int stockId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ShariahOpinion>> GetOpinionsAsync(int stockId, CancellationToken cancellationToken = default);
+    void Add(ShariahVerdict verdict);
+    void Add(ShariahOpinion opinion);
+    void Remove(ShariahOpinion opinion);
+}
