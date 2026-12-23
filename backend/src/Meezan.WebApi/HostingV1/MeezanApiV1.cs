@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using System.Text.Unicode;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.V1;
+using Meezan.Infrastructure.AdminV1;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.Infrastructure.IdentityV1;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
@@ -57,6 +58,7 @@ public static class MeezanApiV1
         services.AddMeezanStorage(configuration);
         services.AddMeezanOutputCache();
         services.AddReadServicesV1();
+        services.AddAdminV1();
         services.AddIdentityV1(configuration, session, mailFolder);
         services.AddApplicationV1();
         services.AddHttpContextAccessor();
