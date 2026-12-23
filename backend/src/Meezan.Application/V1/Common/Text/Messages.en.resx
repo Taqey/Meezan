@@ -96,4 +96,71 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Covered" xml:space="preserve"><value>Covered.</value></data>
   <data name="CannotUndo" xml:space="preserve"><value>This cannot be undone now, the money moved after it.</value></data>
   <data name="PeriodUnknown" xml:space="preserve"><value>This period does not exist.</value></data>
+  <data name="StockUnknown" xml:space="preserve"><value>We could not find this stock.</value></data>
+  <data name="FundUnknown" xml:space="preserve"><value>We could not find this fund.</value></data>
+  <data name="ChartRangeEmpty" xml:space="preserve"><value>There are not enough prices for this range.</value></data>
+  <data name="SearchRule" xml:space="preserve"><value>Type from 1 to 60 letters.</value></data>
+  <data name="MapUnknown" xml:space="preserve"><value>This map does not exist.</value></data>
+  <data name="PurificationRule" xml:space="preserve"><value>Check the purification numbers.</value></data>
+  <data name="PicksRule" xml:space="preserve"><value>Choose up to 20 stocks.</value></data>
+  <data name="OptimizeRule" xml:space="preserve"><value>Choose at least two stocks with enough price history.</value></data>
+  <data name="CapRule" xml:space="preserve"><value>The cap for one stock is from 10% to 100%.</value></data>
+  <data name="AlertRuleMessage" xml:space="preserve"><value>Check the alert: the price or the condition.</value></data>
+  <data name="AlertsRule" xml:space="preserve"><value>You can have up to 50 alerts.</value></data>
+  <data name="AnswersRule" xml:space="preserve"><value>This answer is not one of the choices.</value></data>
+  <data name="AnswerFirst" xml:space="preserve"><value>Answer the questions first.</value></data>
+  <data name="DecisionRule" xml:space="preserve"><value>Check the numbers of the decision.</value></data>
+  <data name="MessageRule" xml:space="preserve"><value>Write your message in up to 2,000 letters.</value></data>
+  <data name="MessageSent" xml:space="preserve"><value>We received your message.</value></data>
+  <data name="ExportRule" xml:space="preserve"><value>Choose what to download.</value></data>
+  <data name="Source_HalalBourse" xml:space="preserve"><value>Halal Bourse</value></data>
+  <data name="Source_Musaffa" xml:space="preserve"><value>Musaffa</value></data>
+  <data name="Source_Kashif" xml:space="preserve"><value>Kashif</value></data>
+  <data name="Source_FaisalBank" xml:space="preserve"><value>Faisal Islamic Bank</value></data>
+  <data name="Source_EGX33" xml:space="preserve"><value>EGX 33 index</value></data>
+  <data name="Source_AlRajhi" xml:space="preserve"><value>Al Rajhi Capital</value></data>
+  <data name="Source_Yaqeen" xml:space="preserve"><value>Yaqeen</value></data>
+  <data name="Source_HalalInvest" xml:space="preserve"><value>Halal Invest</value></data>
+  <data name="Source_Thndr" xml:space="preserve"><value>Thndr</value></data>
+  <data name="Source_Ostoul" xml:space="preserve"><value>Ostoul</value></data>
+  <data name="Source_egx33" xml:space="preserve"><value>EGX 33</value></data>
+  <data name="Source_dfm" xml:space="preserve"><value>Dubai Financial Market</value></data>
+  <data name="Source_aaoifi" xml:space="preserve"><value>AAOIFI</value></data>
+  <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
+  <data name="Source_klsi" xml:space="preserve"><value>Bursa Malaysia</value></data>
+  <data name="Source_scholars" xml:space="preserve"><value>Individual scholars</value></data>
+  <data name="Place_Fi" xml:space="preserve"><value>Money market fund</value></data>
+  <data name="Place_Gold" xml:space="preserve"><value>Gold fund</value></data>
+  <data name="Place_Stocks" xml:space="preserve"><value>Stocks</value></data>
+  <data name="Place_Balanced" xml:space="preserve"><value>Balanced fund</value></data>
+  <data name="Place_CapitalPreservation" xml:space="preserve"><value>Capital preservation fund</value></data>
+  <data name="Place_Core" xml:space="preserve"><value>Stock fund</value></data>
+  <data name="Place_Sat" xml:space="preserve"><value>Stock fund</value></data>
+  <data name="Csv_Expenses" xml:space="preserve"><value>Expenses</value></data>
+  <data name="Csv_Commitments" xml:space="preserve"><value>Commitments</value></data>
+  <data name="Csv_Savings" xml:space="preserve"><value>Savings</value></data>
+  <data name="Csv_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Csv_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Csv_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Csv_Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Csv_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Csv_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Csv_NextDue" xml:space="preserve"><value>Next due</value></data>
+  <data name="Csv_EveryMonths" xml:space="preserve"><value>Every how many months</value></data>
+  <data name="Csv_PaymentsLeft" xml:space="preserve"><value>Payments left</value></data>
+  <data name="Csv_Place" xml:space="preserve"><value>Place</value></data>
+  <data name="Csv_Maturity" xml:space="preserve"><value>Maturity</value></data>
+  <data name="Csv_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Csv_BirthYear" xml:space="preserve"><value>Birth year</value></data>
+  <data name="Csv_Dependants" xml:space="preserve"><value>Dependants</value></data>
+  <data name="Csv_Income" xml:space="preserve"><value>Usual income</value></data>
+  <data name="Kind_Cash" xml:space="preserve"><value>Cash or savings</value></data>
+  <data name="Kind_Certificate" xml:space="preserve"><value>Certificate</value></data>
+  <data name="Kind_Gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Kind_Funds" xml:space="preserve"><value>Funds or stocks</value></data>
+  <data name="Kind_Currency" xml:space="preserve"><value>Foreign currency</value></data>
+  <data name="Income_Salary" xml:space="preserve"><value>Salary</value></data>
+  <data name="Income_Freelance" xml:space="preserve"><value>Freelance</value></data>
+  <data name="Income_Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Income_Business" xml:space="preserve"><value>Business</value></data>
 </root>

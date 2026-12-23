@@ -96,4 +96,71 @@
   <data name="Covered" xml:space="preserve"><value>اتغطّت.</value></data>
   <data name="CannotUndo" xml:space="preserve"><value>ماينفعش نرجّعها دلوقتي، الفلوس اتحركت بعدها.</value></data>
   <data name="PeriodUnknown" xml:space="preserve"><value>المدة دي مش موجودة.</value></data>
+  <data name="StockUnknown" xml:space="preserve"><value>مالقيناش السهم ده.</value></data>
+  <data name="FundUnknown" xml:space="preserve"><value>مالقيناش الصندوق ده.</value></data>
+  <data name="ChartRangeEmpty" xml:space="preserve"><value>مفيش أسعار كفاية للمدة دي.</value></data>
+  <data name="SearchRule" xml:space="preserve"><value>اكتب من حرف لـ 60 حرف.</value></data>
+  <data name="MapUnknown" xml:space="preserve"><value>الخريطة دي مش موجودة.</value></data>
+  <data name="PurificationRule" xml:space="preserve"><value>راجع أرقام التطهير.</value></data>
+  <data name="PicksRule" xml:space="preserve"><value>اختار لحد 20 سهم.</value></data>
+  <data name="OptimizeRule" xml:space="preserve"><value>اختار سهمين على الأقل، ليهم تاريخ أسعار كفاية.</value></data>
+  <data name="CapRule" xml:space="preserve"><value>أقصى نسبة للسهم من 10% لـ 100%.</value></data>
+  <data name="AlertRuleMessage" xml:space="preserve"><value>راجع التنبيه: السعر أو الشرط.</value></data>
+  <data name="AlertsRule" xml:space="preserve"><value>تقدر تعمل لحد 50 تنبيه.</value></data>
+  <data name="AnswersRule" xml:space="preserve"><value>الإجابة دي مش من الاختيارات.</value></data>
+  <data name="AnswerFirst" xml:space="preserve"><value>جاوب على الأسئلة الأول.</value></data>
+  <data name="DecisionRule" xml:space="preserve"><value>راجع أرقام القرار.</value></data>
+  <data name="MessageRule" xml:space="preserve"><value>اكتب رسالتك في 2000 حرف.</value></data>
+  <data name="MessageSent" xml:space="preserve"><value>وصلتنا رسالتك.</value></data>
+  <data name="ExportRule" xml:space="preserve"><value>اختار بيانات تنزّلها.</value></data>
+  <data name="Source_HalalBourse" xml:space="preserve"><value>بورصة حلال</value></data>
+  <data name="Source_Musaffa" xml:space="preserve"><value>مصفّى</value></data>
+  <data name="Source_Kashif" xml:space="preserve"><value>كاشف</value></data>
+  <data name="Source_FaisalBank" xml:space="preserve"><value>بنك فيصل الإسلامي</value></data>
+  <data name="Source_EGX33" xml:space="preserve"><value>مؤشر EGX 33</value></data>
+  <data name="Source_AlRajhi" xml:space="preserve"><value>الراجحي المالية</value></data>
+  <data name="Source_Yaqeen" xml:space="preserve"><value>يقين</value></data>
+  <data name="Source_HalalInvest" xml:space="preserve"><value>حلال إنفست</value></data>
+  <data name="Source_Thndr" xml:space="preserve"><value>ثندر</value></data>
+  <data name="Source_Ostoul" xml:space="preserve"><value>أسطول</value></data>
+  <data name="Source_egx33" xml:space="preserve"><value>EGX 33</value></data>
+  <data name="Source_dfm" xml:space="preserve"><value>سوق دبي المالي</value></data>
+  <data name="Source_aaoifi" xml:space="preserve"><value>أيوفي (AAOIFI)</value></data>
+  <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
+  <data name="Source_klsi" xml:space="preserve"><value>بورصة ماليزيا</value></data>
+  <data name="Source_scholars" xml:space="preserve"><value>علماء أفراد</value></data>
+  <data name="Place_Fi" xml:space="preserve"><value>صندوق نقدي</value></data>
+  <data name="Place_Gold" xml:space="preserve"><value>صندوق دهب</value></data>
+  <data name="Place_Stocks" xml:space="preserve"><value>أسهم</value></data>
+  <data name="Place_Balanced" xml:space="preserve"><value>صندوق متوازن</value></data>
+  <data name="Place_CapitalPreservation" xml:space="preserve"><value>صندوق حماية رأس المال</value></data>
+  <data name="Place_Core" xml:space="preserve"><value>صندوق أسهم</value></data>
+  <data name="Place_Sat" xml:space="preserve"><value>صندوق أسهم</value></data>
+  <data name="Csv_Expenses" xml:space="preserve"><value>المصاريف</value></data>
+  <data name="Csv_Commitments" xml:space="preserve"><value>الأقساط</value></data>
+  <data name="Csv_Savings" xml:space="preserve"><value>المدخرات</value></data>
+  <data name="Csv_Profile" xml:space="preserve"><value>البيانات</value></data>
+  <data name="Csv_Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Csv_Category" xml:space="preserve"><value>النوع</value></data>
+  <data name="Csv_Amount" xml:space="preserve"><value>المبلغ</value></data>
+  <data name="Csv_Note" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="Csv_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Csv_NextDue" xml:space="preserve"><value>الميعاد الجاي</value></data>
+  <data name="Csv_EveryMonths" xml:space="preserve"><value>كل كام شهر</value></data>
+  <data name="Csv_PaymentsLeft" xml:space="preserve"><value>أقساط فاضلة</value></data>
+  <data name="Csv_Place" xml:space="preserve"><value>المكان</value></data>
+  <data name="Csv_Maturity" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
+  <data name="Csv_Email" xml:space="preserve"><value>الإيميل</value></data>
+  <data name="Csv_BirthYear" xml:space="preserve"><value>سنة الميلاد</value></data>
+  <data name="Csv_Dependants" xml:space="preserve"><value>بتعول كام</value></data>
+  <data name="Csv_Income" xml:space="preserve"><value>الدخل المعتاد</value></data>
+  <data name="Kind_Cash" xml:space="preserve"><value>كاش أو توفير</value></data>
+  <data name="Kind_Certificate" xml:space="preserve"><value>شهادة</value></data>
+  <data name="Kind_Gold" xml:space="preserve"><value>دهب</value></data>
+  <data name="Kind_Funds" xml:space="preserve"><value>صناديق أو أسهم</value></data>
+  <data name="Kind_Currency" xml:space="preserve"><value>عملة أجنبية</value></data>
+  <data name="Income_Salary" xml:space="preserve"><value>مرتب</value></data>
+  <data name="Income_Freelance" xml:space="preserve"><value>شغل حر</value></data>
+  <data name="Income_Daily" xml:space="preserve"><value>يومية</value></data>
+  <data name="Income_Business" xml:space="preserve"><value>مشروع</value></data>
 </root>
