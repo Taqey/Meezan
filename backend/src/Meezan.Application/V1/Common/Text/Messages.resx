@@ -178,4 +178,5 @@
   <data name="FundBodyRule" xml:space="preserve"><value>راجع بيانات الصندوق.</value></data>
   <data name="AuditRule" xml:space="preserve"><value>اختار نوع السجل.</value></data>
   <data name="FewFundsRule" xml:space="preserve"><value>ابعت من صندوق واحد لـ 3 صناديق في المرة.</value></data>
+  <data name="DetailsRequired" xml:space="preserve"><value>كمّل بياناتك ووافق على الشروط الأول.</value></data>
 </root>

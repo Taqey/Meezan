@@ -5,4 +5,4 @@ using Meezan.Application.V1.Contracts.Account;
 
 namespace Meezan.Application.V1.Account.Commands.UpdateAccount;
 
-public sealed record UpdateAccountCommand(PersonalDetailsDto Body) : IRequest<ApiResponse>, IChangesUserData;
+public sealed record UpdateAccountCommand(UpdateAccountBody Body) : IRequest<ApiResponse>, IChangesUserData;

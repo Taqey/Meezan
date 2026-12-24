@@ -178,4 +178,5 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="FundBodyRule" xml:space="preserve"><value>Check the details of the fund.</value></data>
   <data name="AuditRule" xml:space="preserve"><value>Choose which log to read.</value></data>
   <data name="FewFundsRule" xml:space="preserve"><value>Send from 1 to 3 funds at a time.</value></data>
+  <data name="DetailsRequired" xml:space="preserve"><value>Complete your details and accept the terms first.</value></data>
 </root>

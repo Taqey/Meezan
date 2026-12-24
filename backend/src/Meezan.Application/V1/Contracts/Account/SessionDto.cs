@@ -1,6 +1,8 @@
 namespace Meezan.Application.V1.Contracts.Account;
 
+/// <param name="NeedsDetails">Only when true: the account came from the old site and has to complete PUT /me before anything personal opens.</param>
 public sealed record SessionDto(
     string AccessToken,
     string RefreshToken,
-    DateTime ExpiresAt);
+    DateTime ExpiresAt,
+    bool? NeedsDetails = null);

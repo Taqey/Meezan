@@ -103,6 +103,7 @@ public static class Messages
     public static string FundBodyRule => Get(nameof(FundBodyRule));
     public static string AuditRule => Get(nameof(AuditRule));
     public static string FewFundsRule => Get(nameof(FewFundsRule));
+    public static string DetailsRequired => Get(nameof(DetailsRequired));
 
     public static string Get(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 

@@ -28,6 +28,7 @@ namespace Meezan.WebApi.Controllers.V1;
 [Route("api/v1/auth")]
 [Produces("application/json")]
 [EnableRateLimiting(RateLimits.Auth)]
+[OpenWithoutDetails]
 public sealed class AuthController(IMediator mediator, ILogger<AuthController> logger) : ControllerBase
 {
     /// <summary>Creates an account and emails a 6-digit code. The answer is the same for an email already in use.</summary>
