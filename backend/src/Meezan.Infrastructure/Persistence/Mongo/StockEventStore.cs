@@ -24,6 +24,13 @@ public sealed class StockEventStore(MeezanMongoContext mongo) : IStockEventReadS
         return [.. (await mongo.StockEvents.Find(x => x.Ticker == code && x.Kind == Dividend).SortByDescending(x => x.Day).Limit(count).ToListAsync(cancellationToken)).Select(ToEvent)];
     }
 
+    public async Task<IReadOnlyDictionary<string, decimal>> GetCashAsync(DateOnly after, DateOnly to, CancellationToken cancellationToken = default)
+    {
+        var (first, last) = (At(after), At(to));
+        var found = await mongo.StockEvents.Find(x => x.Kind == Dividend && x.Day > first && x.Day <= last).Project(x => new { x.Ticker, x.Amount }).ToListAsync(cancellationToken);
+        return found.GroupBy(x => x.Ticker).ToDictionary(x => x.Key, x => x.Sum(y => y.Amount ?? 0));
+    }
+
     public async Task<IReadOnlyList<UpcomingDividend>> GetUpcomingAsync(IReadOnlyCollection<string> tickers, DateOnly today, CancellationToken cancellationToken = default)
     {
         if (tickers.Count == 0) return [];

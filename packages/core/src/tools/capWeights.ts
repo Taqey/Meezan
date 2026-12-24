@@ -1,6 +1,6 @@
 const TINY = 1e-9;
 
-/** Moves what is above the cap to the stocks under it, then to the picks that had nothing. The cap is never under an equal split. */
+/** Moves what is above the cap to the stocks under it, then to the picks that had nothing, in the order of `tickers`: the higher in the calculation first. The cap is never under an equal split. */
 export function capWeights(weights: ReadonlyMap<string, number>, tickers: string[], capPercent: number): Map<string, number> {
   const cap = Math.max(capPercent / 100, 1 / tickers.length);
   const result = new Map(weights);
@@ -22,5 +22,10 @@ function spill(weights: Map<string, number>, tickers: string[], cap: number, exc
     return;
   }
   const unused = tickers.filter((ticker) => !weights.has(ticker));
-  unused.forEach((ticker) => weights.set(ticker, excess / unused.length));
+  let left = excess;
+  for (const ticker of unused) {
+    if (left <= TINY) return;
+    weights.set(ticker, Math.min(cap, left));
+    left -= Math.min(cap, left);
+  }
 }
