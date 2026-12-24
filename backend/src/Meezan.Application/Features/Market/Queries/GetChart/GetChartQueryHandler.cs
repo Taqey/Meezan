@@ -15,7 +15,7 @@ public sealed class GetChartQueryHandler(IPriceSeriesReadService prices) : IRequ
         var kind = request.Kind == FavouriteKind.Stock ? PriceSeriesKind.Stock : PriceSeriesKind.Fund;
         var code = request.Code.ToUpperInvariant();
         var span = Enum.Parse<ChartSpan>(request.Range.ToString());
-        if (await prices.GetSpanAsync(kind, code, cancellationToken) is not { } known || !PriceChart.Offered(known.First, known.Last).Contains(span)) return ApiResponse<ChartDto>.NotFound(Messages.ChartRangeEmpty);
+        if (await prices.GetSpanAsync(kind, code, cancellationToken) is not { } known || !PriceChart.Offered(known.First, known.Previous, known.Last).Contains(span)) return ApiResponse<ChartDto>.NotFound(Messages.ChartRangeEmpty);
 
         var points = await prices.ReadAsync(kind, code, PriceChart.From(span, known.Last), known.Last, cancellationToken);
         var chart = PriceChart.Build(span, [.. points.Select(p => p.Day)], [.. points.Select(p => p.Price)]);

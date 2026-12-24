@@ -30,9 +30,11 @@ public sealed class PriceSeriesStore(MeezanMongoContext mongo) : IPriceSeriesRea
         var first = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
             .SortBy(x => x.Year).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, 1)).FirstOrDefaultAsync(cancellationToken);
         if (first is null) return null;
-        var last = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
-            .SortByDescending(x => x.Year).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, -1)).FirstAsync(cancellationToken);
-        return new PriceSeriesSpan(ToPoint(first.Year, first.Days[0]).Day, ToPoint(last.Year, last.Days[^1]).Day);
+        // Two years, because the last price may be the first of its year.
+        var latest = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
+            .SortByDescending(x => x.Year).Limit(2).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, -2)).ToListAsync(cancellationToken);
+        var days = latest.SelectMany(year => year.Days.Select(day => ToPoint(year.Year, day).Day)).OrderDescending().ToList();
+        return new PriceSeriesSpan(ToPoint(first.Year, first.Days[0]).Day, days.Count > 1 ? days[1] : days[0], days[0]);
     }
 
     public async Task UpsertAsync(PriceSeriesKind kind, string code, IReadOnlyCollection<PricePoint> points, CancellationToken cancellationToken = default)

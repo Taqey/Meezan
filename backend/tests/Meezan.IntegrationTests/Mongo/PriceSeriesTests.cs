@@ -38,8 +38,18 @@ public sealed class PriceSeriesTests(MongoDatabase database)
         await _store.UpsertAsync(PriceSeriesKind.Stock, "LEAP", [new(new(2024, 2, 29), 1), new(new(2024, 12, 31), 2), new(new(2025, 1, 1), 3), new(new(2025, 1, 2), 4)]);
 
         Assert.Equal([new(new(2024, 12, 31), 2), new(new(2025, 1, 1), 3)], await _store.ReadAsync(PriceSeriesKind.Stock, "LEAP", new(2024, 3, 1), new(2025, 1, 1)));
-        Assert.Equal(new PriceSeriesSpan(new(2024, 2, 29), new(2025, 1, 2)), await _store.GetSpanAsync(PriceSeriesKind.Stock, "LEAP"));
+        Assert.Equal(new PriceSeriesSpan(new(2024, 2, 29), new(2025, 1, 1), new(2025, 1, 2)), await _store.GetSpanAsync(PriceSeriesKind.Stock, "LEAP"));
         Assert.Null(await _store.GetSpanAsync(PriceSeriesKind.Fund, "LEAP"));
+    }
+
+    [Fact]
+    public async Task The_price_before_the_last_may_be_in_the_year_before()
+    {
+        await _store.UpsertAsync(PriceSeriesKind.Fund, "TURN", [new(new(2025, 12, 30), 1), new(new(2026, 1, 2), 2)]);
+        await _store.UpsertAsync(PriceSeriesKind.Fund, "ONCE", [new(new(2026, 1, 2), 2)]);
+
+        Assert.Equal(new PriceSeriesSpan(new(2025, 12, 30), new(2025, 12, 30), new(2026, 1, 2)), await _store.GetSpanAsync(PriceSeriesKind.Fund, "TURN"));
+        Assert.Equal(new PriceSeriesSpan(new(2026, 1, 2), new(2026, 1, 2), new(2026, 1, 2)), await _store.GetSpanAsync(PriceSeriesKind.Fund, "ONCE"));
     }
 
     [Fact]
