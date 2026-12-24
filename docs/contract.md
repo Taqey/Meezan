@@ -14,6 +14,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | POST `/auth/verify-email` | VerifyCodeBody → SessionDto |
 | POST `/auth/resend-code` | `{ email }` → message |
 | POST `/auth/login` | LoginBody → LoginResultDto |
+| POST `/auth/google` | GoogleLoginBody → LoginResultDto |
 | POST `/auth/2fa/login` | TwoFactorLoginBody (a recovery code also works) → SessionDto |
 | POST `/auth/refresh`, `/auth/logout` | `{ refreshToken }` → SessionDto, message |
 | POST `/auth/forgot`, `/auth/reset/verify`, `/auth/reset` | `{ email }`; VerifyCodeBody → `{ resetToken }`; `{ email, resetToken, password }` → SessionDto |
@@ -104,7 +105,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **No invented money.** The estimated income of a first period is only for people with a salary. Freelance, daily and business users start at 0 until they record a payment. When the current period has no real payment, a payment that starts a new period has no leftover question for non-salary users.
 - With income 0 there are no limits and no limit warnings (`extrasLimit`, `savingsTarget` and `savingsExpected` are 0), and the next step is `recordIncome`, before `coverOverspend`.
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
-- Weekly statistics leave out rent; weeks start on Saturday. 8 weeks, 12 months, 5 years.
+- Weekly statistics leave out rent; weeks start on Saturday. 14 days, 8 weeks, 12 months, 5 years.
 - The portfolio split measures beta against the average of the stocks with stored history, until index history exists.
 - A fund list may be empty for a Shariah-only user (capital_preservation has none today); the app says so.
 - Google sign-in has no endpoint yet; the button says it is coming.
@@ -118,6 +119,11 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 
 - **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
 - **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.
+
+- **Setup asks for the income only** (owner, 2026-12-24): `pending` is `income`, then `payday` for a salary. Essentials are never asked for: `essentials` is the average of what was recorded in the 90 days before the running month, once there are 28 days and 8 days with records. Until then it is half of the income, instalments included, and `essentialsEstimated` / EmergencyDto `isEstimate` say so. Accounts moved from the old site start from the number they gave there. This month's limits use the income that really arrived.
+- **Daily statistics:** `unit=day` is the last 14 days without rent, and at least 7 days from the first expense on.
+- **A company with its own Shariah board** (ADIB, SAUD, FAIT, FAITA, ATLC, AMIA, or a board note at the source) is compliant. Its report has `hasBoard: true` and no standards, sources or ratios, and StockDetailDto has `hasBoard: true`.
+- **Google:** the app sends the id token; the server checks it with Google's keys. A new account comes back with `needsDetails`. A Gmail or Workspace address joins the account made with the same email; any other address is asked for its password. An account made this way has no password until `/auth/forgot` sets one.
 
 ## 3. Storage
 

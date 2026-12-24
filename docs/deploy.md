@@ -28,6 +28,7 @@ Outside `ASPNETCORE_ENVIRONMENT=Local` the API checks this list before anything 
 | :-- | :-- |
 | `Smtp__EnableSsl` | `true` |
 | `Session__AccessMinutes`, `Session__RefreshDays` | 15, 60 |
+| `Google__ClientIds__0` | Not set, and Google sign-in is off. The web client id of the Google project, the same one the app is built with |
 | `RateLimits__PerMinute`, `RateLimits__AuthPerMinute` | 300, 20 for each address |
 
 The settings of the old API (`ConnectionStrings`, `Jwt`, `Admin`, `Redis`, `Funds`) are no longer read.
