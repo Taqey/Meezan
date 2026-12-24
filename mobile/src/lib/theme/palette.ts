@@ -11,6 +11,7 @@ const light = {
   hue0: '#0B7A53', hue1: '#2563C9', hue2: '#A85A08', hue3: '#7E3DB8', hue4: '#B52E74', hue5: '#0A7C8C', hue6: '#525B68',
   phone: '#0E1116', phoneEdge: '#3A404A', logoBack: '#FFFFFF', logoText: '#14171C', onDanger: '#FFFFFF', tileText: '#FFFFFF',
   heatUp3: '#04633F', heatUp2: '#047857', heatUp1: '#2C7763', heatFlat: '#4A5361', heatDown1: '#A04A3E', heatDown2: '#BC301C', heatDown3: '#8F1D12', scaleMid: '#C9A23A',
+  bandWeak: '#C42A17', bandWork: '#8F5500', bandGood: '#55730B', bandExcellent: '#0A6B4C',
 };
 
 export type Palette = Record<keyof typeof light, string>;
@@ -27,6 +28,7 @@ const dark: Palette = {
   hue0: '#3DD598', hue1: '#7FAEFF', hue2: '#F0A755', hue3: '#D9B8FA', hue4: '#F58BBB', hue5: '#4FCBDA', hue6: '#B4BCC8',
   phone: '#0E1116', phoneEdge: '#59616D', logoBack: '#FFFFFF', logoText: '#14171C', onDanger: '#240805', tileText: '#FFFFFF',
   heatUp3: '#04633F', heatUp2: '#047857', heatUp1: '#2C7763', heatFlat: '#4A5361', heatDown1: '#A04A3E', heatDown2: '#BC301C', heatDown3: '#8F1D12', scaleMid: '#C9A23A',
+  bandWeak: '#FF7A69', bandWork: '#F0B455', bandGood: '#B9D65C', bandExcellent: '#3DD598',
 };
 
 export const palette = { light, dark } satisfies Record<'light' | 'dark', Palette>;
