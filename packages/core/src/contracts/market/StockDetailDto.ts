@@ -3,6 +3,7 @@ import type { Day } from '../common/Day';
 import type { FairValueDto } from './FairValueDto';
 import type { LevelsDto } from './LevelsDto';
 import type { ShariahState } from './ShariahState';
+import type { StockDividendDto } from './StockDividendDto';
 
 export interface StockDetailDto {
   ticker: string;
@@ -34,4 +35,6 @@ export interface StockDetailDto {
   chartRanges: ChartRange[];
   isFavourite?: boolean;
   isPicked?: boolean;
+  /** Cash dividends we know of, newest first, coming ones included. Missing means nothing is known, not that the company never pays. */
+  dividends?: StockDividendDto[];
 }

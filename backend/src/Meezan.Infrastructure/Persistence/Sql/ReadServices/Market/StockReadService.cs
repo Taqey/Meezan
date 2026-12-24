@@ -17,8 +17,10 @@ using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Market;
 
-internal sealed class StockReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IPriceSeriesReadService prices, IAppCache cache, TimeProvider time) : IStockReadService
+internal sealed class StockReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IPriceSeriesReadService prices, IStockEventReadService events, IAppCache cache, TimeProvider time) : IStockReadService
 {
+    private const int MostDividends = 6;
+
     private const string AllSql = """
         SELECT s.Id, s.Ticker, s.NameAr, s.NameEn, s.Logo, s.Currency, s.SectorId, q.Price, q.ChangePct, q.MarketCap, f.Pe, f.Peg, f.Pb, f.Eps, v.GapPct, v.Method, h.State
         FROM market.Stocks s
@@ -93,7 +95,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
             await using var grid = await ReadSql.QueryManyAsync(connection, OneSql, new { Ticker = code, Lang = language }, null, token);
             if (await grid.ReadFirstOrDefaultAsync<StockRow>() is not { } row) return null;
             var indices = (await grid.ReadAsync<string>()).AsList();
-            return row.ToDto(indices, await prices.OfferedAsync(PriceSeriesKind.Stock, code, token));
+            return row.ToDto(indices, await prices.OfferedAsync(PriceSeriesKind.Stock, code, token), await events.GetDividendsAsync(code, MostDividends, token));
         }, cancellationToken);
     }
 

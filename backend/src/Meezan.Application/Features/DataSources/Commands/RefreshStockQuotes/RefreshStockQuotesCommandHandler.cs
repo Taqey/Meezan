@@ -24,6 +24,7 @@ public sealed class RefreshStockQuotesCommandHandler(IUnitOfWork work, IStockQuo
 
         var quotes = (await source.GetAsync([.. stocks.Select(x => x.Ticker)], cancellationToken)).ToDictionary(x => x.Ticker, StringComparer.OrdinalIgnoreCase);
         var (today, now) = (time.CairoToday(), time.UtcNow());
+        var (dividends, told) = (new List<StockEvent>(), new List<string>());
         foreach (var stock in stocks)
         {
             if (!quotes.TryGetValue(stock.Ticker, out var quote))
@@ -35,7 +36,12 @@ public sealed class RefreshStockQuotesCommandHandler(IUnitOfWork work, IStockQuo
             if (StockQuoteUpdate.Apply(stock, quote, now) is { } note) tally.Note(note);
             work.Enqueue(new PricesRecorded(PriceSeriesKind.Stock, stock.Ticker, [new(today, quote.Price)]));
             tally.Updated.Add(stock.Ticker);
+            if (quote.Dividends is null) continue;
+            told.Add(stock.Ticker);
+            dividends.AddRange(DividendRules.ToEvents(stock.Ticker, stock.Currency, quote.Price, quote.Dividends, tally.Note));
         }
+
+        if (told.Count > 0) work.Enqueue(new StockEventsRecorded(dividends, told, now));
 
         if (tally.Updated.Count > 0) work.RecordChange(user, now, AuditEntities.Sync, SyncNames.Quotes, null, tally.ToResult(), MarketTags.ForStocks(tally.Updated));
         work.Enqueue(tally.ToRun(time.UtcNow()));

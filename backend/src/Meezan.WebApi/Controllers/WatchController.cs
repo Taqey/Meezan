@@ -9,6 +9,7 @@ using Meezan.Application.Features.Watchlist.Commands.DeleteFavourite;
 using Meezan.Application.Features.Watchlist.Commands.SwitchAlert;
 using Meezan.Application.Features.Watchlist.Common.Dtos;
 using Meezan.Application.Features.Watchlist.Queries.GetAlerts;
+using Meezan.Application.Features.Watchlist.Queries.GetFavouriteDividends;
 using Meezan.Application.Features.Watchlist.Queries.GetFavourites;
 using Meezan.WebApi.Requests;
 using Meezan.WebApi.Responses;
@@ -30,6 +31,13 @@ public sealed class WatchController(IMediator mediator, ILogger<WatchController>
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<FavouriteDto>>>> GetFavourites(CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new GetFavouritesQuery(), cancellationToken), logger);
+
+    /// <summary>Coming dividends of the saved stocks, nearest first.</summary>
+    [HttpGet("favourites/dividends")]
+    [ProducesResponseType<ApiHttpResponse<IReadOnlyList<FavouriteDividendDto>>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<FavouriteDividendDto>>>> GetFavouriteDividends(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetFavouriteDividendsQuery(), cancellationToken), logger);
 
     /// <summary>Saves one.</summary>
     [HttpPost("favourites")]

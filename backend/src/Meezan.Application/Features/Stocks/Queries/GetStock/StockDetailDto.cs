@@ -5,6 +5,7 @@ using Meezan.Domain.Enums.Shariah;
 namespace Meezan.Application.Features.Stocks.Queries.GetStock;
 
 /// <param name="HasBoard">The company has its own Shariah board, so there is no report to open.</param>
+/// <param name="Dividends">Cash dividends we know of, newest first, coming ones included. Nothing is known about a share without them.</param>
 public sealed record StockDetailDto(
     string Ticker,
     string Name,
@@ -33,4 +34,5 @@ public sealed record StockDetailDto(
     DateOnly? GrowthAsOf = null,
     bool? IsFavourite = null,
     bool? IsPicked = null,
-    bool? HasBoard = null);
+    bool? HasBoard = null,
+    IReadOnlyList<StockDividendDto>? Dividends = null);
