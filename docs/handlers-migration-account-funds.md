@@ -8,7 +8,7 @@ Features: Funds (77), Auth (22), Profile (6), Learning (6), Settings (4), Search
 | :-- | :-- | :-- |
 | `GetAdminFunds`, `GetClassificationReview`, `GetNodeFunds`, `GetCategoryFunds`, `GetTypeFunds` | `Funds/GetAdminFunds` · `GET funds?q&category&manager&shariah&active&needsReview` | Five lists of the same rows. At most 50 a page |
 | `GetAdminFundById`, `GetFundCategories`, `GetFundCategoryOverrides`, `GetFundCategoryStatus` | `Funds/GetAdminFund` · `GET funds/{code}` | A fund has one category; `isManualCategory` says who chose it |
-| `UpdateAdminFundDetails` | `Funds/UpdateFund` · `PUT funds/{code}` | Display names, Shariah, visible, risk, fee, minimum, index, logo, description. No import changes these, except that empty risk, fee and minimum are filled |
+| `UpdateAdminFundDetails` | `Funds/UpdateFund` · `PUT funds/{code}` | Display names, Shariah, visible, risk, fee, minimum, index, logo, description. No import changes these |
 | `GetFundStats` | `Funds/GetFundSummary` · `GET funds/summary` | Adds how many need a look |
 | `GetFundAssetManagers` | `Funds/GetFundManagers` · `GET managers` | |
 | New: `Funds/UpdateManager` · `PUT managers/{code}` | | Names and logo of a company |
@@ -26,8 +26,8 @@ Categories, types and classification nodes said the same thing three times. `mar
 | `UpdateFundCategory`, `UpdateClassificationNode`, `MoveClassificationNode`, `UpdateFundType`, `MoveFundType`, `ReorderFundTypes` | `Funds/UpdateFundCategory` · `PUT fund-categories/{slug}` | Name, order and parent in one form. The slug cannot change |
 | `DeleteFundCategory`, `MergeFundCategories`, `DeleteClassificationNode`, `MergeClassificationNodes`, `DeleteFundType`, `MergeFundTypes` | `Funds/DeleteFundCategory` · `DELETE fund-categories/{slug}?moveTo=` | Moving what it holds and deleting it is the merge |
 | `IncludeFundInCategory`, `AssignClassificationFund`, `BulkAddClassificationFunds`, `SetFundType`, `BulkAddFundsToType` | `Funds/AssignFunds` · `PUT fund-categories/{slug}/funds` | 1 to 200 funds |
-| `ExcludeFundFromCategory`, `ResetFundCategoryOverride`, `ResetCategoryOverrides`, `BulkRemoveClassificationFunds`, `ResetClassificationFundAssignment`, `ResetFundOverrides`, `ClearFundType` | `Funds/ReleaseFunds` · `POST fund-categories/release` | The fund goes back to the automatic choice at the next details run |
-| `ReclassifyUnclassified` | `Sync/RefreshFundDetails`, job `fund-details` | Leaves a choice made by hand, and one that is already more exact |
+| `ExcludeFundFromCategory`, `ResetFundCategoryOverride`, `ResetCategoryOverrides`, `BulkRemoveClassificationFunds`, `ResetClassificationFundAssignment`, `ResetFundOverrides`, `ClearFundType` | `Funds/ReleaseFunds` · `POST fund-categories/release` | The fund keeps its category, marked as automatic. Nothing recomputes it: details are no longer pulled |
+| `ReclassifyUnclassified` | Removed | A category is guessed once, when a fund is added. `GET funds?needsReview` lists what needs a hand |
 | `GetCategoryChanges`, `GetClassificationChanges`, `GetFundTypeChanges` | `Audit/GetAudit` · `GET audit?entity=FundCategory` | One log for every admin change, with before and after |
 | `RestoreFundCategory`, `RestoreClassificationNode`, `RestoreFundType` | Removed | A deleted category is gone; the audit log has its names and funds to make it again |
 | `SeedMigrateClassification`, `GetClassificationBackup` | Removed | One-time move of the old systems; `Meezan.Seed` and `Meezan.Migrate` do it |
@@ -38,9 +38,9 @@ Categories, types and classification nodes said the same thing three times. `mar
 | Old handler | Now | Notes |
 | :-- | :-- | :-- |
 | `RunFundPriceSync` | `Sync/RefreshFundPrices`, job `fund-prices` · `POST funds/refresh/prices` | Stores the days we miss from the source's dated history, never its undated current price; returns and rank follow from the stored prices. Writes nothing when less than half of our funds arrive. A price 10 times away from the last one is reported, not stored |
-| `RunFundSync` | `Sync/RefreshFundDetails`, job `fund-details` · `POST funds/refresh/details` | Up to 3 funds at once by hand |
-| `CheckNewFunds` | `Sync/AddNewFunds`, job `new-funds` | |
-| `BackfillFundPriceHistory`, `FetchFundMissingPrices`, `CommitFundHistoricalData`, `PreviewFundHistoricalData` | `Sync/FillFundHistory`, job `fund-history` · `POST funds/refresh/history` | Adds missing days and reports how many differ. `overwrite` replaces them. Wrong units and lone spikes are cleaned first |
+| `RunFundSync` | Removed | Only prices are pulled (owner, 24 December). See `removed-code.md` |
+| `CheckNewFunds` | `Sync/CheckNewFunds`, job `new-funds`; `Sync/AddFunds` · `POST funds/found/add` `{ codes, evenIfSame }`; `Sync/DecideFoundFund` · `PUT funds/found/{code}` `{ sameAs }` | The check only reports, each fund once: read it in `GET sync-runs?source=new-funds`. Adding is by code, up to 3 at once, and one that is probably ours needs `evenIfSame`. Closing without `sameAs` means not wanted |
+| `BackfillFundPriceHistory`, `FetchFundMissingPrices`, `CommitFundHistoricalData`, `PreviewFundHistoricalData` | `Sync/FillFundHistory` · `POST funds/refresh/history` | By hand only, up to 3 funds at once. Adds missing days and reports how many differ. `overwrite` replaces them. Wrong units and lone spikes are cleaned first |
 | `BackfillFundLogos` | Removed | Logos are approved files in the repository; the fund form sets the path |
 | `GetFundSyncSettings`, `UpdateFundSyncSettings`, `GetFundSyncStatus` | `Jobs/GetJobs`, `Jobs/UpdateJob` | Same jobs page as the market jobs |
 | `GetFundSyncHistory`, `GetFundSyncRunDetails`, `GetLatestFundSyncRun` | `Sync/GetSyncRuns` · `GET sync-runs` | |

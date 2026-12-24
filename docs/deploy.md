@@ -39,6 +39,6 @@ The settings of the old API (`ConnectionStrings`, `Jwt`, `Admin`, `Redis`, `Fund
 2. Create the new SQL schema and fill it with `backend/tools/Meezan.Seed`.
 3. Move accounts with `backend/tools/Meezan.Migrate`. It only counts unless it is told to write; see `--help`.
 4. Set the required names, then start the API. It also refuses to start when the database misses a migration.
-5. Turn jobs on one at a time in `PUT /api/v1/admin/jobs/{name}`. Every job is off at first. Leave the four fund jobs off until the source allows it (`CLAUDE.md` §8).
+5. Turn jobs on one at a time in `PUT /api/v1/admin/jobs/{name}`. Every job is off at first. Leave the two fund jobs off until the source allows it (`CLAUDE.md` §8).
 
 An admin is an account with the role `Admin`. `Meezan.Migrate` moves roles from the old database; the API has no way to make the first admin by itself.
