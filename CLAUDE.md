@@ -337,7 +337,7 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
 
 ### 5.2 The assistant as the core of the app
 
-**Status: the owner said to start on 2026-12-23. The whole mechanism below is in the prototype, with real stocks, funds and prices fetched on 2026-12-23. Not built yet: stress test, time machine, purification, favourites, comparing two items, PDF.** Owner rule: the whole app is built on the assistant; it asks, and it decides financial health, emergency fund and everything else.
+**Status: the owner said to start on 2026-12-23. The whole mechanism below is in the prototype, with real stocks, funds and prices fetched on 2026-12-23. All of it is built in the app too, with the stress test, time machine, purification, favourites, comparison and PDF.** Owner rule: the whole app is built on the assistant; it asks, and it decides financial health, emergency fund and everything else.
 
 - **Guided questions, not a chat box.** One question per screen, answered by tapping. It never asks what it already knows (salary, home and food, installments, recorded expenses).
 - **Basics** (§5.1) give at once: what is left for extras, the emergency fund target, the monthly reserve, debt order, how to split the surplus.
@@ -484,7 +484,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.
-- Google sign-in is built on both sides and waits for the client id of the owner's Google project (`docs/deploy.md`, `mobile/README.md`). Facebook, X, push notifications and the store upload need the owner's accounts.
+- Google sign-in is built on both sides with the owner's Google project; not tried with a real account yet. Facebook, X, push notifications and the store upload need the owner's accounts.
 
 ## 9. New frontend rules
 

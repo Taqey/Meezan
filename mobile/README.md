@@ -32,6 +32,20 @@ In PowerShell set the variable first: `$env:EXPO_PUBLIC_API = 'mock'; npx expo s
 EXPO_PUBLIC_API_URL=http://192.168.1.10:5080 npx expo start
 ```
 
+## Every day: changes on the phone at once
+
+The development build (`com.meezan.app` with `expo-dev-client`) is installed once. After that no APK is needed for changes in TypeScript, texts or images: they appear on the phone when a file is saved. Connect the phone by USB and run, from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File mobile\scripts\phone.ps1
+```
+
+It starts the local API when it is not running, links the phone to this computer over the cable, opens the app and runs Metro. Press `r` in that window to reload and `j` for the debugger. If the cable was unplugged, run it again.
+
+A new development build is needed only when a package with native code is added or `app.json` changes: `npx expo prebuild -p android`, then `gradlew assembleDebug`. See "Build an APK" for what Windows needs. It is signed with the debug key, whose SHA-1 is registered for Google sign-in.
+
+`expo-updates` is included but switched off in `app.json`. Turning it on needs the owner's Expo account.
+
 ## Environment variables
 
 They are read when the bundle is built, so restart Expo after changing one (`npx expo start -c` if an old value stays). Everything that starts with `EXPO_PUBLIC_` ends up inside the app: never put a secret there.
@@ -40,7 +54,7 @@ They are read when the bundle is built, so restart Expo after changing one (`npx
 | :-- | :-- | :-- |
 | `EXPO_PUBLIC_API` | `mock` answers from inside the app | the real API is used |
 | `EXPO_PUBLIC_API_URL` | Address of the API, without `/api/v1` | `http://localhost:5080` |
-| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Web client id of the Google project. The API needs the same one in `Google__ClientIds__0`, and the project an Android client with `com.meezan.app` and the SHA-1 of the signing key | the Google button is hidden |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Replaces the web client id written in `src/lib/features.ts`. The API needs the same one in `Google__ClientIds__0`, and the project an Android client with `com.meezan.app` and the SHA-1 of the signing key | the owner's project is used |
 | `EXPO_NO_TELEMETRY` | `1` stops Expo from sending usage data | Expo's default |
 
 ## Mock mode
