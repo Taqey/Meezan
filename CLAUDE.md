@@ -362,6 +362,8 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
   - Ratios explain themselves on tap, with the sector median. Graham's value warns that it does not suit banks and financial companies. Index names are written one way (EGX 30, EGX 30 TR). Map tiles are at least 44px; the rest fold into one tile that opens the list. Fund types with no funds sit last, disabled, marked «قريب».
   - Tapping الشريعة opens a sheet: verdict and reason, prohibited income and debt, the six standards with their limits, and what each source says.
   - Funds: نقدية ودخل ثابت (سوق نقد; دخل ثابت in pounds, dollars, euros) · أسهم (نشطة، سلبية then the index, قطاعية then the sector, all) · متوازنة · معادن (دهب، فضة) · **عقارية (buys metres or REIT, not shares of property companies)** · صكوك · حماية رأس المال. Then Shariah or conventional, asked only when both exist and the user has not already answered it, and never under سلبية, which is divided by index only (owner, 2026-12-24). T-bills and bonds are a description, not a choice: the data does not say how much each fund holds.
+- **Dividends on the stock page** (owner, 2026-12-24): «التوزيعات», the coming one first, then the last ones: amount a share, «للي معاه السهم قبل {اليوم}», the day of payment, share of the current price. The stated ex-date is the first day the share trades without the cash (closes fall by the amount on that very day). Nothing is shown when nothing is known, never "does not pay", and never a reason to buy. Saved stocks get a notice when a dividend appears and two **sessions** before its day, and a phone reminder; the switch lives on the phone only.
+- **Marks on stock charts:** one small neutral circle at the bottom on the day of a dividend, bonus issue or split; touching it says what it was. Bonus issues and splits are worked out from prices and say so.
 - **Portfolio simplifier («مبسّط المحفظة», inside Markets):** the user adds stocks with + in the list or on the stock page. Single index model on 3 years of prices, 40% cap per stock (editable), **whole shares** and leftover cash, formula hidden under «اتحسبت إزاي؟».
 - **Installments and reserve («الأقساط والمحجوز»):** each commitment is separate, with a type (school, gam'eya, phone, appliances, fittings, car, flat, loan, credit card, borrowed from someone) or a dated expense (car licence, insurance, Eid, Ramadan, summer, anything). Amount, every how long, next date with the exact day, payments left; interest is optional, or computed from the cash price and number of payments.
   - **Everything known is set aside first, every month, before any spending:** 15,000 due in 6 months is 2,500 a month. Reserved money is never in «فاضلك للرفاهية الشهر ده», savings or the emergency fund. Taking from it is allowed and shows how much the next months rise.
@@ -471,7 +473,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 **Data**
 - SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `Infrastructure/OldSchema` is the OLD database, kept only for its migrations and the move tool.
-- MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
+- MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `stock_events` (dividends and detected splits), `raw_imports`, `audit_logs`.
 - Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
 - Jobs run from one queue, are off by default and are switched on in the admin API.
 
@@ -481,7 +483,8 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
 - Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
-- Stock price history covers 247 of 260 stocks to 23 December 2026 (job `stock-history`, off by default; locally `Meezan.Seed -- --fill-stock-history` with the API running). 13 have none. The closes of the first 102 miss some bonus issues, so they differ from the source; replacing them needs the owner. No intraday data.
+- Stock price history covers 247 of 260 stocks to 23 December 2026; 13 have none, no intraday data. **One series holds one price level:** the job `stock-history` (off by default; locally `Meezan.Seed -- --fill-stock-history` with the API running) adds missing days, and replaces the whole history when the source corrected it by one ratio. 37 old histories were replaced on 2026-12-24; 24 differ without a pattern (ours often repeats a price on days the share moved) or the source is broken there, and wait for the owner.
+- Dividends come with the daily quotes. Shares priced in dollars and amounts above half of the price are left out. There is no source for announced bonus issues.
 - No job has run against a live source yet, only against recorded answers.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
