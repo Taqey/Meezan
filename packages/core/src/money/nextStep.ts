@@ -8,17 +8,18 @@ const SOON_DAYS = 2;
 
 /** One thing to do now: the first that applies. */
 export function nextStep(input: NextStepInput): NextStepDto {
-  const { usualSurplus, inHand, savingsExpected, savingsTarget, due, topDebt, emergencyTransfer } = input;
+  const { usualSurplus, toCover, savingsExpected, savingsTarget, due, topDebt, emergencyTransfer } = input;
   if (!input.setupDone) return { code: 'setup' };
   if (input.income === 0) return { code: 'recordIncome' };
   if (usualSurplus < 0) return { code: 'closeGap', amount: -usualSurplus };
-  if (inHand < 0) return { code: 'coverOverspend', amount: -inHand };
+  if (toCover > 0) return { code: 'coverOverspend', amount: toCover };
 
   const extrasOver = roundMoney(input.extrasSpent - input.extrasLimit);
   if (extrasOver > 0) return { code: 'slowExtras', amount: extrasOver, savingsExpected, savingsTarget };
   if (due && daysBetween(input.today, due.on) <= SOON_DAYS) return { code: 'dueSoon', ...due };
-  if (topDebt && topDebt.rate > HIGH_RATE && emergencyTransfer < usualSurplus) return { code: 'payHighDebt', ...topDebt };
-  if (emergencyTransfer > 0 && !input.movedThisPeriod) return { code: 'fillEmergency', amount: emergencyTransfer };
+  const isCostly = topDebt !== undefined && topDebt.rate > HIGH_RATE && usualSurplus > 0;
+  if (isCostly && (input.hasFirstMonth || emergencyTransfer === 0)) return { code: 'payHighDebt', ...topDebt, amount: input.extraForDebt || undefined };
+  if (emergencyTransfer > 0) return { code: 'fillEmergency', amount: emergencyTransfer };
   if (usualSurplus === 0) return { code: 'saveAnything' };
   return { code: input.planDone ? 'onTrack' : 'startInvesting' };
 }

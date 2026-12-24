@@ -25,9 +25,9 @@ export function useMyMoney() {
   const surplus = usualMonth({ usualIncome: income, essentials, monthlyReserve }).surplus;
   const usable = savings.filter((x) => x.countsForEmergency).reduce((sum, x) => sum + x.amount, 0);
   const of = (kind: SavingsKind) => savings.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0);
-  const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, saved: usable, surplus });
+  const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, saved: usable });
   const owed = (withinMonths?: number) => (commitments?.items ?? []).reduce((sum, x) => sum + amountOwed({ ...x, today, withinMonths, paidReserve: x.isPaidThisMonth ? x.monthlyReserve : undefined }), 0);
-  const extrasLeft = home ? Math.max(0, Math.min(home.limits.extrasLimit - home.limits.extrasSpent, home.inHand - home.reserved)) : 0;
+  const extrasLeft = home ? Math.max(0, Math.min(home.limits.extrasLimit - home.limits.extrasSpent, home.division?.left ?? home.inHand)) : 0;
   return {
     ready: home?.ready ?? false,
     assumptions,

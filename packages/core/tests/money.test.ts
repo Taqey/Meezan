@@ -3,6 +3,8 @@ import { amountOwed } from '../src/money/amountOwed';
 import { commitmentReserve } from '../src/money/commitmentReserve';
 import { earlyPaymentSaving } from '../src/money/earlyPaymentSaving';
 import { effectiveYearlyRate } from '../src/money/effectiveYearlyRate';
+import { divideMoney } from '../src/money/divideMoney';
+import { emergencyTransfer } from '../src/money/emergencyTransfer';
 import { emergencyFund } from '../src/money/emergencyFund';
 import { gameyaStatus } from '../src/money/gameyaStatus';
 import { limitWarning } from '../src/money/limitWarning';
@@ -30,6 +32,8 @@ runCases(cases, {
   limitWarning,
   usualMonth,
   emergencyFund,
+  emergencyTransfer,
+  divideMoney,
   savedForEmergency,
   nextStep,
   statsAverage,

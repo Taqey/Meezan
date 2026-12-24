@@ -10,6 +10,8 @@ public static class Rounding
 
     public static decimal To50(decimal value) => decimal.Round(value / 50, 0, MidpointRounding.AwayFromZero) * 50;
 
+    public static decimal DownTo50(decimal value) => Math.Floor(value / 50) * 50;
+
     /// <summary>To a whole number, the way JavaScript rounds.</summary>
     public static double HalfUp(double value) => Math.Floor(value + 0.5);
 }

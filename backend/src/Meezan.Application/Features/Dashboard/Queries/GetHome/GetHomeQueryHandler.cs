@@ -29,12 +29,12 @@ public sealed class GetHomeQueryHandler(IMoneyReadService money, IAccountReadSer
             picture.Pending,
             picture.Period.ToDto(),
             picture.InHand,
-            picture.Reserved,
             picture.Limits.ToDto(),
             picture.NextStep(CommitmentNames.Of).ToDto(),
             home.RecentExpenses,
             MonthBounds.Totals(months, home.Spending.Select(d => (d.On, d.Total))),
             notices.Count > 0,
-            picture.IsReady && picture.Usual.Shortfall > 0 ? picture.Usual.Shortfall : null), Messages.Done);
+            picture.IsReady && picture.Usual.Shortfall > 0 ? picture.Usual.Shortfall : null,
+            MoneyDivisions.Of(picture)), Messages.Done);
     }
 }

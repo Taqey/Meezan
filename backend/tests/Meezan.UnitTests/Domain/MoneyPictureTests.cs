@@ -61,6 +61,37 @@ public sealed class MoneyPictureTests
     }
 
     [Fact]
+    public void The_money_in_hand_is_divided_and_nothing_is_taken_off()
+    {
+        var facts = Salaried with { ToldEssentials = null, Commitments = [Instalment(1500)] };
+
+        var picture = MoneyPicture.From(facts);
+        Assert.Equal(new(1500, 1800, 5700, 0), picture.Division);
+        Assert.Equal(9000, picture.InHand);
+        Assert.Equal((StepCode.FillEmergency, 1800), (Step(picture).Code, Step(picture).Amount));
+
+        // Moved: done for this month. A later bonus adds only its own part.
+        var moved = facts with { Movements = [new(Today, SavingsMovementKind.Transfer, -1800)], Savings = [new(SavingsKind.Cash, 1800, true)] };
+        Assert.Equal(new(1500, 0, 5700, 0), MoneyPicture.From(moved).Division);
+        Assert.NotEqual(StepCode.FillEmergency, Step(MoneyPicture.From(moved)).Code);
+        Assert.Equal(200, MoneyPicture.From(moved with { Payments = [.. facts.Payments, new(Today, PaymentKind.Bonus, 1000)] }).Division.Emergency);
+    }
+
+    [Fact]
+    public void Spending_eats_the_emergency_part_and_then_the_commitments()
+    {
+        var facts = Salaried with { ToldEssentials = null, Commitments = [Instalment(1500)] };
+
+        var part = MoneyPicture.From(facts with { Spending = [new(Today, 6500, 0)] });
+        Assert.Equal(new(1500, 1000, 0, 0), part.Division);
+        Assert.Contains(EmergencyFact.Spent, part.EmergencyFacts);
+
+        var over = MoneyPicture.From(facts with { Spending = [new(Today, 7800, 0)] });
+        Assert.Equal(new(1500, 0, -300, 300), over.Division);
+        Assert.Equal((StepCode.CoverOverspend, 300), (Step(over).Code, Step(over).Amount));
+    }
+
+    [Fact]
     public void Paying_something_saved_for_over_months_takes_only_this_months_part()
     {
         var picture = MoneyPicture.From(Salaried with { Instalments = [new(1, Today, 15000, 12500)] });
@@ -131,6 +162,8 @@ public sealed class MoneyPictureTests
         Assert.Equal((0, false), (freelancer.InHand, freelancer.CanHaveLeftover));
         Assert.True(MoneyPicture.From(Salaried).CanHaveLeftover);
     }
+
+    private static NextStepResult Step(MoneyPicture picture) => picture.NextStep(c => c.Type.ToString());
 
     private static CommitmentFact Instalment(decimal amount) =>
         new(1, CommitmentType.Mobile, null, amount, 1, new(2027, 1, 1), true, 0, new(2026, 10, 1), 8);

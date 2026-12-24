@@ -25,6 +25,8 @@ public sealed class MoneyCasesTests
         ["limitWarning"] = i => LimitWarning.Check(SharedCases.Read<ThreeLimitsInput>(i.GetProperty("before")), SharedCases.Read<ThreeLimitsInput>(i.GetProperty("after"))),
         ["usualMonth"] = i => UsualMonth.Calculate(SharedCases.Read<UsualMonthInput>(i)),
         ["emergencyFund"] = i => EmergencyFund.Calculate(SharedCases.Read<EmergencyFundInput>(i)),
+        ["emergencyTransfer"] = i => EmergencyTransfer.Calculate(SharedCases.Read<EmergencyTransferInput>(i)),
+        ["divideMoney"] = i => DivideMoney.Calculate(SharedCases.Read<DivideMoneyInput>(i)),
         ["savedForEmergency"] = i => EmergencyFund.Saved(SharedCases.Read<List<SavedAmount>>(i)),
         ["nextStep"] = i => NextStep.Choose(SharedCases.Read<NextStepInput>(i)),
         ["usualEssentials"] = i => UsualEssentials.Calculate(SharedCases.Read<UsualEssentialsInput>(i)),

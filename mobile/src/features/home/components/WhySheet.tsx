@@ -12,7 +12,7 @@ import { useMonth } from '@/lib/queries/useMonth';
 import { useLocale } from '@/providers/useLocale';
 
 /** Every number behind the amount in hand. */
-export function WhySheet({ open, onClose, inHand, reserved }: { open: boolean; onClose(): void; inHand: number; reserved: number }) {
+export function WhySheet({ open, onClose, inHand }: { open: boolean; onClose(): void; inHand: number }) {
   const { t } = useLocale();
   const money = useMoney();
   const { hideAmounts, update } = usePreferences();
@@ -28,7 +28,6 @@ export function WhySheet({ open, onClose, inHand, reserved }: { open: boolean; o
             <Fact first title={t('why.received')} value={money(received)} />
             {lines.filter(([, value]) => Math.round(value) !== 0).map(([key, value]) => <Fact key={key} title={t(key)} value={money(value)} />)}
             <Fact strong title={t('home.inHand')} value={money(inHand)} />
-            {reserved ? <Fact title={t('why.reserved')} value={money(reserved)} /> : null}
           </View>
         );
       }}</Load>

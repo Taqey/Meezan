@@ -32,6 +32,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
 
         Assert.Equal((1800, 13500, 3), (fund.Number("saved"), fund.Number("target"), fund.Number("months")));
         Assert.True(fund.GetProperty("movedThisMonth").GetBoolean());
+        Assert.Equal((0, 20), (fund.Number("suggestedTransfer"), fund.Number("percent")));
     }
 
     [Fact]

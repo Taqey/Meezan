@@ -92,6 +92,7 @@ public sealed class CommitmentTests(ApiHost host) : ApiTest(host)
         Assert.InRange((await ItemAsync(caller)).Number("effectiveRate"), 35, 36);
         var step = (await caller.GetAsync("/home")).Ok().Data.GetProperty("nextStep");
         Assert.Equal(("payHighDebt", "عربية"), (step.Text("code"), step.Text("name")));
+        Assert.False(step.Has("amount"));
     }
 
     [Fact]
@@ -134,5 +135,5 @@ public sealed class CommitmentTests(ApiHost host) : ApiTest(host)
 
     private static async Task<JsonElement> ItemAsync(ApiCaller caller) => (await caller.GetAsync("/money/commitments")).Ok().Data.GetProperty("items")[0];
 
-    private static (decimal, decimal) InHandAndReserved(ApiReply home) => (home.Ok().Data.Number("inHand"), home.Data.Number("reserved"));
+    private static (decimal, decimal) InHandAndReserved(ApiReply home) => (home.Ok().Data.Number("inHand"), home.Data.Number("division.reserved"));
 }
