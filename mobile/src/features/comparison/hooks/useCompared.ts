@@ -33,7 +33,7 @@ export function useCompared(kind: SubjectKind, [a, b]: readonly [string | undefi
     [t('figures.earnings'), (s) => percent(s.earningsGrowth, true)], [t('figures.revenue'), (s) => percent(s.revenueGrowth, true)], [t('figures.cap'), (s) => (s.marketCap === undefined ? undefined : big(s.marketCap))], [t('fair.title'), gap],
   ];
   const fundFigures: [string, (f: FundDetailDto) => string | undefined][] = [
-    [t('compare.kind'), (f) => f.category], [t('fund.ytd'), (f) => percent(f.returnYtd, true)], [t('fund.return6M'), (f) => percent(f.return6M, true)], [t('fund.return3M'), (f) => percent(f.return3M, true)],
+    [t('compare.kind'), (f) => f.category], [t('fund.ytd'), (f) => percent(f.returnYtd, true)],
     [t('fund.fee'), (f) => (f.fee ? percent(f.fee) : undefined)], [t('compare.currency'), (f) => f.currency], [t('fund.shariah'), (f) => t(f.isShariah ? 'shariah.compliant' : 'shariah.fund.no')],
   ];
   const queries = kind === 'stock' ? stocks : funds;

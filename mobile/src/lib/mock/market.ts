@@ -245,7 +245,7 @@ export const fundMatches = (f: Fund, q: string) => { const t = plain(q); return 
 export const fundPick = (f: Fund, lang: Lang): FundPickDto => ({ code: f.code, name: f.name[lang], logo: f.logo, returnYtd: ytdOf(f) });
 
 export function fundDetail(f: Fund, lang: Lang): FundDetailDto {
-  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, priceOn: historyOf(`f:${f.code}`).at(-1)?.day, changePct: f.change, returnYtd: ytdOf(f), return6M: chartOf(`f:${f.code}`, 'sixMonths')?.changePct, fee: f.fee, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
+  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, priceOn: historyOf(`f:${f.code}`).at(-1)?.day, changePct: f.change, returnYtd: ytdOf(f), fee: f.fee, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
 }
 
 export const picksFor = (bucket: Bucket, shariahOnly: boolean, lang: Lang): FundPickDto[] => (data.rec[shariahOnly ? 1 : 0]?.[bucket] ?? []).map(fundOf).filter((f): f is Fund => f !== undefined).slice(0, 6).map((f) => fundPick(f, lang));

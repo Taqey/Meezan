@@ -15,11 +15,12 @@ namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Market;
 internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IPriceSeriesReadService prices, IAppCache cache) : IFundReadService
 {
     private const string AllSql = """
-        SELECT f.Code, f.NameAr, f.NameEn, f.Logo, c.Slug AS Category, f.IsShariah, CAST(CASE WHEN f.TracksIndexId IS NULL THEN 0 ELSE 1 END AS bit) AS TracksIndex,
+        SELECT f.Code, f.NameAr, f.NameEn, f.Logo, c.Slug AS Category, f.IsShariah, f.Currency, i.Code AS IndexCode,
                p.ReturnYtd, f.ManagementFeePct AS Fee, p.Score
         FROM market.Funds f
         JOIN market.FundCategoryAssignments a ON a.FundId = f.Id
         JOIN market.FundCategories c ON c.Id = a.FundCategoryId
+        LEFT JOIN market.Indices i ON i.Id = f.TracksIndexId
         LEFT JOIN market.FundPerformance p ON p.FundId = f.Id
         WHERE f.IsActive = 1;
         """;
@@ -28,7 +29,7 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
         SELECT f.Code, f.NameAr, f.NameEn, f.Logo, f.IsShariah, f.Currency, f.ManagementFeePct AS Fee,
                CASE WHEN @Lang = 'en' THEN c.NameEn ELSE c.NameAr END AS CategoryName,
                CASE WHEN @Lang = 'en' THEN m.NameEn ELSE m.NameAr END AS Manager,
-               p.Price, p.PriceOn, p.ChangePct, p.ReturnYtd, p.Return3M, p.Return6M
+               p.Price, p.PriceOn, p.ChangePct, p.ReturnYtd
         FROM market.Funds f
         JOIN market.AssetManagers m ON m.Id = f.AssetManagerId
         LEFT JOIN market.FundCategoryAssignments a ON a.FundId = f.Id
@@ -66,15 +67,14 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
 
     public async Task<FundText> GetAboutAsync(string code, CancellationToken cancellationToken = default)
     {
-        var found = await mongo.FundDetails.Find(f => f.Id == code).Project(f => new { f.DescriptionAr, f.DescriptionEn, f.Limits, f.Rules, f.Papers, f.Similar }).FirstOrDefaultAsync(cancellationToken);
+        var found = await mongo.FundDetails.Find(f => f.Id == code).Project(f => new { f.DescriptionAr, f.DescriptionEn, f.Limits, f.Rules, f.Papers }).FirstOrDefaultAsync(cancellationToken);
         if (found is null) return FundText.None;
         var english = ReadSql.IsEnglish;
         return new(
             english ? found.DescriptionEn ?? found.DescriptionAr : found.DescriptionAr,
             [.. (found.Limits ?? []).Select(x => new FundLimitDto(english ? x.NameEn : x.NameAr, (decimal)x.Min, (decimal)x.Max, x.IsDefensive, english ? x.NoteEn : x.NoteAr))],
             [.. (found.Rules ?? []).Select(x => english ? x.En : x.Ar)],
-            [.. (found.Papers ?? []).Select(x => new FundDocumentDto(x.Url, english ? x.NameEn : x.NameAr))],
-            found.Similar ?? []);
+            [.. (found.Papers ?? []).Select(x => new FundDocumentDto(x.Url, english ? x.NameEn : x.NameAr))]);
     }
 
     public async Task<bool> IsFavouriteAsync(string userId, string code, CancellationToken cancellationToken = default)

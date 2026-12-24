@@ -6,24 +6,28 @@ import { useTheme } from '@/providers/useTheme';
 import { Tap } from '../ui/Tap';
 import { Txt } from '../ui/Txt';
 
-const RANGES: readonly ChartRange[] = ['day', 'week', 'month', 'sixMonths', 'thisYear', 'year', 'threeYears', 'fiveYears'];
+interface RangePickerProps {
+  value: ChartRange;
+  ranges: readonly ChartRange[];
+  available: readonly ChartRange[];
+  onChange(range: ChartRange): void;
+}
 
-/** Eight ranges in two rows; a range without enough data is off. */
-export function RangePicker({ value, available, onChange }: { value: ChartRange; available: readonly ChartRange[]; onChange(range: ChartRange): void }) {
-  const narrow = useWindowDimensions().width < 350;
+/** All the ranges in one row, each as wide as its word needs; a range without enough data is off. */
+export function RangePicker({ value, ranges, available, onChange }: RangePickerProps) {
+  const screen = useWindowDimensions().width;
+  const [size, side] = screen < 350 ? [12.5, 2] : screen < 385 ? [13.5, 4] : [14.5, 5];
   const { c } = useTheme();
   const { t } = useLocale();
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={t('range.label')} style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, marginHorizontal: -3 }}>
-      {RANGES.map((range) => {
+    <View accessibilityRole="radiogroup" accessibilityLabel={t('range.label')} style={{ flexDirection: 'row', marginTop: 12, marginHorizontal: -6 }}>
+      {ranges.map((range) => {
         const on = range === value;
         const off = !available.includes(range);
         return (
-          <View key={range} style={{ width: '25%', padding: narrow ? 1 : 3 }}>
-            <Tap onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ minHeight: 44, borderRadius: 99, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent', opacity: off ? 0.38 : 1 }}>
-              <Txt size={narrow ? 13.5 : 15} numberOfLines={1} weight="semibold" align="center" color={on ? 'onPrimary' : 'text'} maxFontSizeMultiplier={1.1}>{t(`range.${range}` as TextKey)}</Txt>
-            </Tap>
-          </View>
+          <Tap key={range} onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ flexGrow: 1, minHeight: 44, paddingHorizontal: side, borderRadius: 99, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent', opacity: off ? 0.38 : 1 }}>
+            <Txt size={size} numberOfLines={1} weight="semibold" align="center" color={on ? 'onPrimary' : 'text'} maxFontSizeMultiplier={1}>{t(`range.${range}.short` as TextKey)}</Txt>
+          </Tap>
         );
       })}
     </View>

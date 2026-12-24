@@ -10,10 +10,10 @@ public sealed class GetFundAboutQueryHandler(IFundReadService funds) : IRequestH
 {
     public async Task<ApiResponse<FundAboutDto>> Handle(GetFundAboutQuery request, CancellationToken cancellationToken)
     {
-        var all = (await funds.GetAllAsync(cancellationToken)).ToDictionary(f => f.Code, StringComparer.OrdinalIgnoreCase);
-        if (!all.TryGetValue(request.Code, out var fund)) return ApiResponse<FundAboutDto>.NotFound(Messages.FundUnknown);
+        var all = await funds.GetAllAsync(cancellationToken);
+        if (all.FirstOrDefault(f => f.Code.Equals(request.Code, StringComparison.OrdinalIgnoreCase)) is not { } fund) return ApiResponse<FundAboutDto>.NotFound(Messages.FundUnknown);
 
         var text = await funds.GetAboutAsync(fund.Code, cancellationToken);
-        return ApiResponse<FundAboutDto>.Success(new(text.Limits, text.Rules, text.Documents, [.. text.Similar.Where(all.ContainsKey).Take(5).Select(code => all[code].ToPick())], text.Description), Messages.Done);
+        return ApiResponse<FundAboutDto>.Success(new(text.Limits, text.Rules, text.Documents, [.. all.LikeThis(fund).Take(5).Select(f => f.ToPick())], text.Description), Messages.Done);
     }
 }

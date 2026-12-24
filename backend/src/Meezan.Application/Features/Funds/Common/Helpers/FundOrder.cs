@@ -21,6 +21,11 @@ public static class FundOrder
 
     public static FundPickDto ToPick(this FundCard fund) => new(fund.Code, fund.Name, fund.Logo, fund.ReturnYtd);
 
+    /// <summary>Exactly the same kind: category, index, Shariah and currency. A fund that follows EGX 33 is never beside one that follows EGX 30.</summary>
+    public static IEnumerable<FundCard> LikeThis(this IEnumerable<FundCard> funds, FundCard fund) => funds
+        .Where(f => f.Code != fund.Code && (f.Category, f.Index, f.IsShariah, f.Currency) == (fund.Category, fund.Index, fund.IsShariah, fund.Currency))
+        .By(FundSort.ReturnYtd);
+
     public static bool Matches(FundCard fund, string normalized) =>
         fund.Code.Contains(normalized, StringComparison.OrdinalIgnoreCase) || SearchText.Normalize(fund.NameAr).Contains(normalized) || SearchText.Normalize(fund.NameEn).Contains(normalized);
 

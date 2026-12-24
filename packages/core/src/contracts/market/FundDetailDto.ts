@@ -1,6 +1,6 @@
 import type { ChartRange } from './ChartRange';
 
-/** The returns are worked out from our own prices, so they match the chart. Missing when the prices do not reach back far enough. */
+/** The return is worked out from our own prices, so it matches the chart. */
 export interface FundDetailDto {
   code: string;
   name: string;
@@ -12,8 +12,6 @@ export interface FundDetailDto {
   changePct?: number;
   /** This year so far. */
   returnYtd?: number;
-  return3M?: number;
-  return6M?: number;
   fee?: number;
   manager: string;
   currency: string;

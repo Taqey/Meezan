@@ -7,22 +7,32 @@ import { RangePicker } from '@/components/charts/RangePicker';
 import { Bone } from '@/components/ui/Bone';
 import { Card } from '@/components/ui/Card';
 import { Trouble } from '@/components/ui/Trouble';
+import { Txt } from '@/components/ui/Txt';
+import { useLocale } from '@/providers/useLocale';
 import { useChart } from '../hooks/useMarket';
 
+/** A fund is priced once a day at most, so it has no "day". */
+const RANGES: Record<'stocks' | 'funds', readonly ChartRange[]> = {
+  stocks: ['day', 'week', 'month', 'sixMonths', 'thisYear', 'year', 'fiveYears'],
+  funds: ['week', 'month', 'sixMonths', 'thisYear', 'year', 'fiveYears'],
+};
 /** Longest useful range first: a year, then whatever the history allows. */
 const FIRST: readonly ChartRange[] = ['year', 'thisYear', 'sixMonths', 'month', 'week', 'day'];
-/** A fund opens on this year, the number above its chart. */
+/** A fund opens on this year, the number of the lists. */
 const remembered: Record<'stocks' | 'funds', ChartRange> = { stocks: 'year', funds: 'thisYear' };
 
-/** The price over a range. "Day" is drawn by the page because there is no intraday data. */
-export function ChartCard({ kind, code, ranges, day }: { kind: 'stocks' | 'funds'; code: string; ranges: readonly ChartRange[]; day: ReactNode }) {
-  const [range, setRange] = useState<ChartRange>(() => (ranges.includes(remembered[kind]) ? remembered[kind] : (FIRST.find((r) => ranges.includes(r)) ?? 'day')));
-  const chart = useChart(kind, code, range, range !== 'day');
+/** The price over a range. "Day" of a stock is drawn by the page because there is no intraday data. */
+export function ChartCard({ kind, code, ranges, day }: { kind: 'stocks' | 'funds'; code: string; ranges: readonly ChartRange[]; day?: ReactNode }) {
+  const { t } = useLocale();
+  const offered = RANGES[kind].filter((r) => ranges.includes(r));
+  const [range, setRange] = useState<ChartRange | undefined>(() => (offered.includes(remembered[kind]) ? remembered[kind] : FIRST.find((r) => offered.includes(r))));
+  const chart = useChart(kind, code, range ?? 'day', range !== undefined && range !== 'day');
   const change = (next: ChartRange) => { remembered[kind] = next; setRange(next); };
+  if (!range) return <Card><Txt color="muted" line={1.6}>{t('chart.empty')}</Txt></Card>;
   return (
     <Card style={{ paddingHorizontal: 14, paddingVertical: 14 }}>
       <View style={{ minHeight: 110 }}>{range === 'day' ? day : chart.data ? <PriceChart chart={chart.data} /> : chart.isError ? <Trouble error={chart.error} retry={() => void chart.refetch()} /> : <Bone height={222} />}</View>
-      <RangePicker value={range} available={ranges} onChange={change} />
+      <RangePicker value={range} ranges={RANGES[kind]} available={offered} onChange={change} />
     </Card>
   );
 }

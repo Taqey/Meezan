@@ -16,14 +16,14 @@ import { Trouble } from '@/components/ui/Trouble';
 import { Txt } from '@/components/ui/Txt';
 import { cairoToday } from '@/lib/dates/cairoToday';
 import { useDates } from '@/lib/dates/useDates';
+import { formatPercent } from '@/lib/format/formatPercent';
+import { isolate } from '@/lib/i18n/isolate';
 import { WatchActions } from '@/components/watch/WatchActions';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { ChartCard } from '../components/ChartCard';
-import { FundDay } from '../components/FundDay';
 import { FundLimits } from '../components/FundLimits';
 import { FundPapers } from '../components/FundPapers';
-import { FundReturns } from '../components/FundReturns';
 import { FundShariahSheet } from '../components/FundShariahSheet';
 import { FundStory } from '../components/FundStory';
 import { ShariahBtn } from '../components/ShariahBtn';
@@ -47,19 +47,20 @@ function Details({ fund }: { fund: FundDetailDto }) {
   const [shariah, setShariah] = useState(false);
   const old = isOldPrice(fund.priceOn, cairoToday());
   const text = about.data;
+  const young = fund.returnYtd !== undefined && !fund.chartRanges.includes('thisYear');
   return (
     <Screen gutter={GUTTER} testID="fund-page" header={<Header onBack={goBack} end={<WatchActions item={{ kind: 'fund', code: fund.code, name: fund.name, logo: fund.logo, price: fund.price, changePct: fund.changePct }} />} />}>
       <SubjectTop logo={fund.logo} letter={fund.name} code={`${fund.code} · ${fund.category}`} name={fund.name} by={fund.manager} price={fund.price} change={old ? undefined : fund.changePct} priceNote={fund.priceOn ? t('fund.priceOn', { date: dates.full(fund.priceOn) }) : undefined} />
-      <FundReturns fund={fund} />
-      <ChartCard kind="funds" code={fund.code} ranges={fund.chartRanges} day={<FundDay code={fund.code} change={fund.changePct} />} />
-      <ShariahBtn state={fund.isShariah ? 'compliant' : 'unknown'} text={t(fund.isShariah ? 'shariah.compliant' : 'shariah.fund.no')} onPress={() => setShariah(true)} />
+      {young ? <Txt size={15.5} color="muted">{t('fund.ytdFrom', { n: isolate(formatPercent(fund.returnYtd ?? 0, { sign: true })) })}</Txt> : null}
+      <ChartCard kind="funds" code={fund.code} ranges={fund.chartRanges} />
+      {fund.isShariah ? <ShariahBtn state="compliant" text={t('shariah.compliant')} onPress={() => setShariah(true)} /> : null}
       {text ? <FundPapers fee={fund.fee} papers={text.documents} /> : about.isError ? <Trouble error={about.error} retry={() => void about.refetch()} /> : <Bone height={116} radius={22} style={{ marginTop: 12 }} />}
       {text?.limits.length ? <FundLimits limits={text.limits} /> : null}
       {text?.description ? <FundStory text={text.description} /> : null}
       {text?.rules.length ? <Disclosure title={t('fund.rules')}><View style={{ gap: 10 }}>{text.rules.map((rule) => <Txt key={rule} size={15.5} line={1.6}>{rule}</Txt>)}</View></Disclosure> : null}
       {text?.similar.length ? <View><Heading title={t('fund.similar')} /><Group>{text.similar.map((f) => <Row key={f.code} icon={<Logo path={f.logo} name={f.name} />} title={f.name} note={f.code} end={<Change value={f.returnYtd} />} onPress={() => router.push(`/markets/funds/${f.code}`)} />)}</Group><Hint text={t('fund.similar.note')} style={{ marginTop: 8 }} /></View> : null}
       <Hint text={t('fund.foot')} />
-      <FundShariahSheet compliant={fund.isShariah} open={shariah} onClose={() => setShariah(false)} />
+      {fund.isShariah ? <FundShariahSheet open={shariah} onClose={() => setShariah(false)} /> : null}
     </Screen>
   );
 }

@@ -159,7 +159,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         {
             var analysis = data.Find("analysis") is { ValueKind: JsonValueKind.Object } found ? found : (JsonElement?)null;
             var policy = policies.GetValueOrDefault(data.RequiredText("code"));
-            var (aboutAr, aboutEn) = (Paragraphs(policy, "aboutAr"), Paragraphs(policy, "aboutEn"));
+            var (aboutAr, aboutEn) = (policy.Text("aboutAr"), policy.Text("aboutEn"));
             var document = new FundDetailsDocument
             {
                 Id = data.RequiredText("code"),
@@ -187,7 +187,5 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         await mongo.FundDetails.BulkWriteAsync(writes, cancellationToken: cancellationToken);
         log.Count("fund details", writes.Count);
         log.Count("funds with limits", policies.Values.Count(x => x.Items("limits").Any()));
-
-        static string? Paragraphs(JsonElement policy, string name) => policy.Items(name).Any() ? string.Join("\n\n", policy.Items(name).Select(x => x.GetString())) : null;
     }
 }

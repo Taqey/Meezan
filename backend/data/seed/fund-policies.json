@@ -2,6 +2,8 @@
  "funds": [
   {
    "code": "PHF",
+   "aboutAr": "صندوق أسهم يستثمر في الأسهم المصرية وشهادات الإيداع الدولية وأسواق الشرق الأوسط وشمال أفريقيا، بهدف نمو رأس المال على المدى الطويل.",
+   "aboutEn": "A stock fund that invests in Egyptian stocks, global depositary receipts and Middle East and North Africa markets, for long-term growth.",
    "limits": [
     {
      "nameAr": "الأسهم",
@@ -27,15 +29,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق أسهم مباشر للاستثمار في الأسهم المصرية هو صندوق استثمار مفتوح يهدف إلى تحقيق نمو رأسمالي على المدى المتوسط والطويل من خلال إدارة احترافية تعتمد على التحليل المالي والاقتصادي لاختيار الفرص الاستثمارية.",
-    "يستثمر الصندوق بصورة رئيسية في الأسهم المصرية وشهادات الإيداع الدولية للشركات المصرية المقيدة في البورصات الأجنبية، إلى جانب الودائع وأدوات الدخل الثابت وأدوات السوق النقدي. كما يتيح لمدير الاستثمار التنقل بين الأسهم وأدوات الدين وفقًا لظروف السوق والسياسة الاستثمارية المعتمدة."
-   ],
-   "aboutEn": [
-    "Pharos Fund 1 is an open-ended equity fund with a cumulative return structure, designed to achieve long-term capital growth through active management that focuses on carefully selecting investment opportunities, while expanding beyond the Egyptian market to include MENA region equities and related instruments.",
-    "The fund is not limited to local equities; instead, it follows a more open and diversified approach that combines Egyptian stocks, global depositary receipts, and regional markets, within a framework that balances return maximization and risk management, with the flexibility to allocate a portion of assets to short-term money market instruments to support liquidity and stability.",
-    "The majority of the fund’s assets are allocated to equities, with the ability to expand regionally based on available opportunities, without being constrained by tracking a specific benchmark. According to the prospectus, equity exposure can reach up to approximately 95% of net assets, reflecting the fund’s aggressive nature and its primary focus on capital growth."
-   ],
    "rulesAr": [
     "شهادات الإيداع الدولية لشركات مصرية مقيدة بالبورصات العالمية: بحد أقصى 25% من أموال الصندوق.",
     "الأسهم المدرجة بأسواق الشرق الأوسط وشمال أفريقيا: بحد أقصى 20% من أموال الصندوق.",
@@ -49,6 +42,8 @@
   },
   {
    "code": "NHF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من بنك نكست، يستثمر في الأسهم المدرجة بالبورصة المصرية بهدف نمو رأس المال على المدى الطويل.",
+   "aboutEn": "A Shariah-compliant stock fund from Bank NXT that invests in stocks listed in Egypt, for long-term growth.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782048410244-8qy9h0ofu3x.pdf"
@@ -57,6 +52,8 @@
   },
   {
    "code": "AKO",
+   "aboutAr": "صندوق أسهم من العربي الأفريقي للاستثمارات، يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية، وعائده تراكمي.",
+   "aboutEn": "A stock fund from Arab African Investments that invests mainly in stocks listed in Egypt, with cumulative returns.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -88,6 +85,8 @@
   },
   {
    "code": "SRF",
+   "aboutAr": "صندوق أسهم يستثمر في مجموعة متنوعة من الأسهم المقيدة بالبورصة المصرية، ويمكنه التحول إلى أدوات الدخل الثابت.",
+   "aboutEn": "A stock fund that holds a varied set of stocks listed in Egypt and can move into fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -107,6 +106,8 @@
   },
   {
    "code": "CEX",
+   "aboutAr": "صندوق أسهم يركز على الشركات المصدّرة في البورصة المصرية، التي تحقق إيرادات بالعملة الأجنبية.",
+   "aboutEn": "A stock fund focused on exporters listed in Egypt that earn foreign currency.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -133,6 +134,8 @@
   },
   {
    "code": "QTF",
+   "aboutAr": "صندوق متوازن من بنك QNB، يوزع أمواله بين الأسهم وأدوات الدخل الثابت.",
+   "aboutEn": "A balanced fund from QNB that splits its money between stocks and fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -158,7 +161,34 @@
    ]
   },
   {
+   "code": "CHF",
+   "aboutAr": "صندوق لحماية رأس المال من البنك التجاري الدولي CIB، يعتمد على أدوات منخفضة المخاطر مع جزء محدود في الأسهم.",
+   "aboutEn": "A capital protection fund from CIB that relies on low-risk instruments, with a limited share in stocks."
+  },
+  {
+   "code": "CCF",
+   "aboutAr": "صندوق أسهم قطاعي يستثمر في شركات المنتجات الاستهلاكية والأغذية والرعاية الصحية والأدوية.",
+   "aboutEn": "A sector fund that invests in consumer goods, food, healthcare and pharmaceutical companies."
+  },
+  {
+   "code": "ECP",
+   "aboutAr": "صندوق لحماية رأس المال من بنك أبوظبي الأول مصر، يستثمر أساسًا في أدوات نقدية منخفضة المخاطر مع جزء في الأسهم.",
+   "aboutEn": "A capital protection fund from FAB Misr that invests mainly in low-risk cash instruments, with a share in stocks."
+  },
+  {
+   "code": "WSF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة، يستثمر في الأسهم المصرية وأدوات مالية إسلامية أخرى، وعائده تراكمي.",
+   "aboutEn": "A Shariah-compliant stock fund that invests in Egyptian stocks and other Islamic instruments, with cumulative returns."
+  },
+  {
+   "code": "CFI",
+   "aboutAr": "صندوق دخل ثابت بالجنيه يوزع أرباحًا نقدية كل شهر، ويستثمر في أدوات الدين وأدوات سوق النقد.",
+   "aboutEn": "A fixed income fund in Egyptian pounds that pays out monthly and invests in debt and money market instruments."
+  },
+  {
    "code": "AIM",
+   "aboutAr": "صندوق نقدي بالجنيه من شركة إسكان للتأمين، معروف باسم «كل يوم»، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from Iskan Insurance, known as Kol Youm, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782998851851-gz6usdid4os.PDF"
@@ -166,7 +196,24 @@
    ]
   },
   {
+   "code": "KSF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة يتبع مؤشر EGX33.",
+   "aboutEn": "A Shariah-compliant stock fund that follows the EGX 33 index."
+  },
+  {
+   "code": "OTR",
+   "aboutAr": "صندوق أسهم يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية، بهدف نمو رأس المال على المدى المتوسط والطويل.",
+   "aboutEn": "A stock fund that invests mainly in stocks listed in Egypt, for medium and long-term growth."
+  },
+  {
+   "code": "ANZ",
+   "aboutAr": "صندوق نقدي من أليانز لتأمينات الحياة، يوفر سيولة يومية وعائدًا تراكميًا يضاف كل يوم.",
+   "aboutEn": "A money market fund from Allianz Life, with daily access and a return added every day."
+  },
+  {
    "code": "TCF",
+   "aboutAr": "صندوق أدوات دين من بنك القاهرة، يستثمر في أدوات الدين المتوسطة والطويلة الأجل بالجنيه.",
+   "aboutEn": "A debt fund from Banque du Caire that invests in medium and long-term debt in Egyptian pounds.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784992347704-vnk3awnzjw9.pdf"
@@ -175,6 +222,8 @@
   },
   {
    "code": "BFI",
+   "aboutAr": "صندوق دخل ثابت يستثمر في الأوراق المالية ذات العائد الثابت، ولا يستثمر في الأسهم.",
+   "aboutEn": "A fixed income fund that invests in fixed-return securities and never in stocks.",
    "limits": [
     {
      "nameAr": "أذون الخزانة",
@@ -235,15 +284,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "يهدف إلى تعظيم العائد مع خفض المخاطر عبر الاستثمار في الأوراق المالية ذات العائد الثابت – ما عدا الأسهم.",
-    "تقتصر استثماراته على الأدوات المصدرة في السوق المحلي وبالجنيه المصري."
-   ],
-   "aboutEn": [
-    "Bareeq Fixed Income Fund is an open-ended investment fund that specializes in investing in fixed-income securities denominated in Egyptian pounds. The fund is regulated by the Financial Regulatory Authority (FRA) and aims to generate stable periodic returns for investors while preserving capital, through allocating its assets to government debt instruments, corporate debt securities, and short-term money market instruments, within an investment framework based on diversification, risk management, and liquidity management.",
-    "The fund represents a suitable investment option for investors seeking regular income and relative stability in performance, with a lower risk profile compared to equity funds. It provides exposure to debt and liquidity instruments within the Egyptian market, along with flexibility in entry and exit in accordance with the fund’s subscription and redemption terms.",
-    "The fund’s investment policy reflects a relatively conservative approach, where the majority of assets are allocated to Egyptian Treasury bills and government bonds, as they are considered among the lowest-risk instruments in the local market."
-   ],
    "rulesAr": [
     "عدم الاستثمار في الأسهم، والتصرف في الأسهم الناتجة عن التحول خلال 6 أشهر.",
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
@@ -263,7 +303,29 @@
    ]
   },
   {
+   "code": "HYF",
+   "aboutAr": "صندوق نقدي من البنك الزراعي المصري، عائده يومي تراكمي، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A money market fund from the Agricultural Bank of Egypt, with a daily cumulative return and daily buying and selling."
+  },
+  {
+   "code": "WMM",
+   "aboutAr": "صندوق نقدي منخفض المخاطر من شركة وثاق للتأمين التكافلي، عائده يومي تراكمي مع توزيع دوري.",
+   "aboutEn": "A low-risk money market fund from Wethaq Takaful, with a daily cumulative return and regular payouts."
+  },
+  {
+   "code": "HMF",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات سوق النقد، بسيولة يومية وعائد تراكمي.",
+   "aboutEn": "A money market fund that invests in money market instruments, with daily access and a cumulative return."
+  },
+  {
+   "code": "N15",
+   "aboutAr": "صندوق دخل ثابت من إن آي كابيتال، يهدف إلى عائد تراكمي على المدى المتوسط بمخاطر منخفضة نسبيًا.",
+   "aboutEn": "A fixed income fund from NI Capital that aims for a medium-term cumulative return at relatively low risk."
+  },
+  {
    "code": "RUB",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من المصرف المتحد، يستثمر في أدوات قصيرة الأجل وعائده يومي تراكمي.",
+   "aboutEn": "A Shariah-compliant money market fund from The United Bank that invests in short-term instruments, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783421087938-rpyi9rkq1vo.pdf"
@@ -272,6 +334,8 @@
   },
   {
    "code": "SCM",
+   "aboutAr": "صندوق نقدي من بنك قناة السويس، معروف باسم «السويس اليومي»، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund from Suez Canal Bank, known as Suez Daily, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784039318027-cyg1golmuj.pdf"
@@ -280,6 +344,8 @@
   },
   {
    "code": "BMM",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX100، الذي يضم أوسع شريحة من الأسهم المدرجة في البورصة المصرية.",
+   "aboutEn": "A stock fund that follows the EGX 100, the broadest index of stocks listed in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX100",
@@ -303,7 +369,29 @@
    ]
   },
   {
+   "code": "MG2",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من جي آي جي مصر حياة تكافل، يستثمر في أدوات سائلة قصيرة ومتوسطة الأجل.",
+   "aboutEn": "A Shariah-compliant money market fund from GIG Egypt Life Takaful that invests in short and medium-term liquid instruments."
+  },
+  {
+   "code": "CAT",
+   "aboutAr": "صندوق نقدي من بنك كريدي أجريكول مصر، يستثمر في أدوات الدين القصيرة والمتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund from Crédit Agricole Egypt that invests in short and medium-term debt, with a daily cumulative return."
+  },
+  {
+   "code": "JMF",
+   "aboutAr": "صندوق نقدي منخفض المخاطر وعالي السيولة، عائده يومي تراكمي.",
+   "aboutEn": "A low-risk, highly liquid money market fund with a daily cumulative return."
+  },
+  {
+   "code": "SMM",
+   "aboutAr": "صندوق نقدي بالجنيه تديره إن آي كابيتال، عائده يومي تراكمي وسيولته مرتفعة.",
+   "aboutEn": "A money market fund in Egyptian pounds run by NI Capital, with a daily cumulative return and high liquidity."
+  },
+  {
    "code": "YAB",
+   "aboutAr": "صندوق نقدي بالجنيه من البنك العربي، يستثمر في أدوات قصيرة الأجل مثل أذون الخزانة والودائع.",
+   "aboutEn": "A money market fund in Egyptian pounds from Arab Bank that invests in short-term instruments such as treasury bills and deposits.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1-IiXgc-zrq1WGoVL72WJPkpGSnx6ZeYI/view?usp=drive_link"
@@ -311,7 +399,29 @@
    ]
   },
   {
+   "code": "QTH",
+   "aboutAr": "صندوق نقدي من بنك QNB، يستثمر في أدوات الدين القصيرة الأجل بالجنيه، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund from QNB that invests in short-term debt in Egyptian pounds, with a daily cumulative return."
+  },
+  {
+   "code": "MBM",
+   "aboutAr": "صندوق نقدي من ميدبنك، عائده يومي، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A money market fund from MIDBANK, with a daily return and daily buying and selling."
+  },
+  {
+   "code": "IWA",
+   "aboutAr": "صندوق دخل ثابت بالجنيه يستثمر في أذون وسندات الخزانة وسندات الشركات والصكوك، ويهدف إلى عائد دوري.",
+   "aboutEn": "A fixed income fund in Egyptian pounds that invests in treasury bills and bonds, corporate bonds and sukuk, for a regular return."
+  },
+  {
+   "code": "TKF",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من بيت التمويل الكويتي - مصر، بسيولة يومية وعائد يومي تراكمي.",
+   "aboutEn": "A Shariah-compliant money market fund from KFH Egypt, with daily access and a daily cumulative return."
+  },
+  {
    "code": "CYO",
+   "aboutAr": "صندوق نقدي بالجنيه من بنك القاهرة، معروف باسم «القاهرة اليومي»، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from Banque du Caire, known as Cairo Daily, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1joKYDIMr2vvfwBv5oiQxKK2X34EsVtjV/view?usp=drive_link"
@@ -320,6 +430,8 @@
   },
   {
    "code": "RAF",
+   "aboutAr": "صندوق متوازن يوزع أمواله بمرونة بين الأسهم والسندات والصكوك والسيولة، حسب ظروف السوق.",
+   "aboutEn": "A balanced fund that moves its money between stocks, bonds, sukuk and cash as the market changes.",
    "limits": [
     {
      "nameAr": "الأسهم والأدوات المالية",
@@ -343,15 +455,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "يعتمد صندوق الرائد على نهج استثماري مرن يتيح لمدير الاستثمار توزيع الأصول بين الأسهم والسندات والصكوك وأدوات الدخل الثابت والسيولة النقدية وفقاً للفرص المتاحة وظروف السوق .. بما يهدف إلى تحقيق نمو متوازن لرأس المال مع الحد من مخاطر التركز وتعزيز التنويع.",
-    "كما يلتزم صندوق الرائد بالاحتفاظ بنسبة لا تقل عن 10% من أمواله في صورة سيولة نقدية أو أدوات مالية قصيرة الأجل قابلة للتحويل إلى نقدية، مثل الودائع البنكية وشهادات الادخار وأذون وسندات الخزانة، بما يضمن تلبية طلبات الاسترداد والحفاظ على مرونة السيولة. كذلك لا يجوز للصندوق الاستثمار في صناديق استثمار مؤسسة خارج جمهورية مصر العربية أو في صناديق استثمار مغلقة مقيدة بالبورصة."
-   ],
-   "aboutEn": [
-    "Al Raeed Fund follows a flexible investment approach that allows the investment manager to allocate assets among equities, bonds, sukuk, fixed-income instruments, and cash based on market conditions and available opportunities, with the objective of achieving balanced capital growth while reducing concentration risk and enhancing diversification.",
-    "According to the fund’s investment policy, up to 90% of the fund’s total assets may be invested in equities, bonds, sukuk, and investment fund units. Investments in bonds and sukuk may not exceed 30% of the fund’s assets, while investments in other investment funds are capped at 20% of total invested assets and may not exceed 5% of the net asset value of any single underlying fund.",
-    "Al Raeed Fund is also required to maintain at least 10% of its assets in cash or short-term liquid instruments that can be readily converted into cash, including bank deposits, savings certificates, treasury bills, and treasury bonds. This helps ensure sufficient liquidity to meet redemption requests and maintain operational flexibility. In addition, the fund is not permitted to invest in investment funds established outside the Arab Republic of Egypt or in closed-end investment funds listed on the stock exchange."
-   ],
    "rulesAr": [
     "وثائق صناديق الاستثمار الأخرى: بحد أقصى 20% من أموال الصندوق."
    ],
@@ -360,7 +463,14 @@
    ]
   },
   {
+   "code": "CCS",
+   "aboutAr": "صندوق دخل ثابت يستثمر في أدوات عالية السيولة قصيرة ومتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A fixed income fund that invests in liquid short and medium-term instruments, with a daily cumulative return."
+  },
+  {
    "code": "DMF",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات سائلة قصيرة الأجل ولا يستثمر في الأسهم، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund that invests in short-term liquid instruments and never in stocks, with a daily cumulative return.",
    "limits": [
     {
      "nameAr": "أذون الخزانة المصرية",
@@ -426,14 +536,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "يستثمر جميع أمواله في استثمارات سائلة قصيرة الأجل ويمنح عائداً يومياً تراكمياً مع شراء واسترداد يومي، ولا يستثمر في الأسهم."
-   ],
-   "aboutEn": [
-    "Diamond Money Market Fund, offered by the Arab African International Bank, aims to provide a low-risk investment solution focused on capital preservation and generating a stable, daily accumulated return. It achieves this by investing in short-term debt instruments and highly liquid cash assets. The fund serves as an ideal alternative for investors seeking a more efficient option than traditional bank accounts and certificates, while maintaining high flexibility in subscriptions and redemptions.",
-    "The fund follows a conservative investment strategy centered on treasury bills, bank deposits, and short-term money market instruments, with a strong emphasis on credit quality and high liquidity. This approach ensures the fund’s ability to meet daily redemption requests without compromising stability.",
-    "The fund is characterized by a very low-cost structure, with an annual management fee of only 0.25% of net assets, in addition to a 0.40% administrative fee, and no subscription or redemption fees."
-   ],
    "rulesAr": [
     "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
     "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
@@ -453,7 +555,14 @@
    ]
   },
   {
+   "code": "MMM",
+   "aboutAr": "صندوق نقدي بالجنيه من بنك المؤسسة العربية المصرفية، يستثمر في أدوات الدين القصيرة الأجل.",
+   "aboutEn": "A money market fund in Egyptian pounds from Bank ABC that invests in short-term debt."
+  },
+  {
    "code": "NBM",
+   "aboutAr": "صندوق نقدي بالجنيه من بنك نكست، منخفض المخاطر وعائده يومي تراكمي.",
+   "aboutEn": "A low-risk money market fund in Egyptian pounds from Bank NXT, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784030534175-2tybr0usd81.pdf"
@@ -461,7 +570,14 @@
    ]
   },
   {
+   "code": "ASF",
+   "aboutAr": "صندوق متوازن من البنك الأهلي المصري، يوزع أمواله بين أدوات النقد والدخل الثابت والأسهم وصناديق المعادن.",
+   "aboutEn": "A balanced fund from the National Bank of Egypt that spreads its money across cash, fixed income, stocks and metal funds."
+  },
+  {
    "code": "FWY",
+   "aboutAr": "صندوق نقدي بالجنيه من فوري وسي آي كابيتال، معروف باسم «فوري يومي»، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from Fawry and CI Capital, known as Fawry Yawmy, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784380933982-pao0pbpp6sa.pdf"
@@ -469,7 +585,19 @@
    ]
   },
   {
+   "code": "BBM",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من بنك البركة مصر، منخفض المخاطر وعائده يومي تراكمي.",
+   "aboutEn": "A low-risk Shariah-compliant money market fund from Al Baraka Bank Egypt, with a daily cumulative return."
+  },
+  {
+   "code": "FMF",
+   "aboutAr": "صندوق نقدي يهدف إلى الحفاظ على رأس المال مع عائد يومي تراكمي ومخاطر منخفضة.",
+   "aboutEn": "A money market fund that aims to preserve capital, with a daily cumulative return and low risk."
+  },
+  {
    "code": "COF",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات سائلة قصيرة ومتوسطة الأجل، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A money market fund that invests in short and medium-term liquid instruments, with daily buying and selling.",
    "limits": [
     {
      "nameAr": "النقدية السائلة والحسابات الجارية والودائع وشهادات الإيداع المصرفية",
@@ -527,15 +655,6 @@
      "noteEn": "At most 20% in one fund"
     }
    ],
-   "aboutAr": [
-    "يهدف الصندوق إلى توفير السيولة النقدية اليومية عبر عائد يومي تراكمي مع الاكتتاب والاسترداد اليومي في أدوات مالية سائلة قصيرة ومتوسطة الأجل.",
-    "تستهدف السياسة تعظيم العائد مع الحفاظ على السيولة وتخفيض المخاطر عبر التنويع في الأدوات النقدية وأدوات الدين عالية الجدارة الائتمانية."
-   ],
-   "aboutEn": [
-    "Osoul Money Market Fund with cumulative return, offered by the Commercial International Bank (CIB), is one of the most prominent money market funds in Egypt, combining capital preservation and daily liquidity with a competitive return. Since its launch in April 2005, the fund has firmly established itself as a primary choice for investors seeking a more advanced alternative to traditional bank deposits and certificates, driven by its ability to achieve a well-balanced combination of capital protection and steady, gradual growth in investment value.",
-    "The Osoul Fund adopts a conservative investment strategy based on allocating assets to high-quality, short-term debt instruments, such as treasury bills, government bonds, bank deposits, and repurchase agreements. This approach helps minimize risk to the lowest possible level. The fund is managed by CI Asset Management under professional standards that ensure proper diversification and limit concentration risk, with assets allocated in a carefully structured manner that reduces exposure to market fluctuations while maintaining return stability.",
-    "Investors can subscribe to or redeem from the fund on a daily basis during official business days, with same-day execution for requests submitted before 12:00 PM. This flexibility makes the fund an ideal solution for liquidity management for both individuals and corporations, particularly for those who require quick access to their funds without negatively impacting the achieved returns"
-   ],
    "rulesAr": [
     "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
     "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
@@ -564,6 +683,8 @@
   },
   {
    "code": "MTF",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة، عائده يومي تراكمي ولا يستثمر في الأسهم.",
+   "aboutEn": "A Shariah-compliant money market fund with a daily cumulative return and no stocks.",
    "limits": [
     {
      "nameAr": "أذون الخزانة المصرية",
@@ -605,16 +726,6 @@
      "noteEn": "After approval by the Shariah board"
     }
    ],
-   "aboutAr": [
-    "يهدف الصندوق إلى تقديم وعاء ادخاري واستثماري متوافق مع مبادئ الشريعة الإسلامية يمنح عائداً يومياً تراكمياً مع إتاحة الشراء والاسترداد اليومي دون الاستثمار مطلقاً في الأسهم.",
-    "يوجه أمواله نحو أدوات نقدية متوافقة مع الضوابط الشرعية يمكن تسييلها بسهولة."
-   ],
-   "aboutEn": [
-    "Misr Takaful Money Market Fund (MTF) is one of the Islamic money market funds in Egypt, designed to generate a daily cumulative return while maintaining a low level of risk. The fund achieves this by investing in short-term debt instruments and money market instruments denominated in Egyptian pounds, within an investment framework that complies with Sharia principles and operates under the supervision of an independent Sharia supervisory board.",
-    "The fund is particularly suited for investors seeking a flexible alternative to traditional bank certificates of deposit, as it offers high liquidity and easy entry and exit, while providing a daily accumulating return without the need to lock funds for long periods.",
-    "The fund’s strategy focuses on allocating the majority of its assets to low-risk financial instruments such as short-term Treasury bills, bank deposits, and repurchase agreements (Repo), in addition to other Sharia-compliant money market instruments. This is supported by active liquidity management to meet daily redemption requests and maintain return stability.",
-    "Misr Takaful Fund represents an effective liquidity management tool with low risk, a direct alternative to short-term savings certificates, and a strong option for managing cash within an investment portfolio."
-   ],
    "rulesAr": [
     "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
     "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
@@ -643,6 +754,8 @@
   },
   {
    "code": "KAE",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة، يركز على الشركات ذات الأساسيات القوية وفرص النمو في البورصة المصرية.",
+   "aboutEn": "A Shariah-compliant stock fund focused on companies in Egypt with strong fundamentals and room to grow.",
    "limits": [
     {
      "nameAr": "الأسهم المتوافقة مع الشريعة",
@@ -677,6 +790,8 @@
   },
   {
    "code": "EMM",
+   "aboutAr": "صندوق نقدي بالجنيه من بنك الكويت الوطني - مصر، يستثمر في أدوات سوق النقد والدين القصيرة الأجل.",
+   "aboutEn": "A money market fund in Egyptian pounds from NBK Egypt that invests in short-term money market and debt instruments.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784463396740-2bwdujyy15p.pdf"
@@ -684,7 +799,19 @@
    ]
   },
   {
+   "code": "PMF",
+   "aboutAr": "صندوق نقدي من بنك التعمير والإسكان، منخفض المخاطر وعائده يومي تراكمي.",
+   "aboutEn": "A low-risk money market fund from the Housing and Development Bank, with a daily cumulative return."
+  },
+  {
+   "code": "MMF",
+   "aboutAr": "صندوق نقدي بالجنيه يستثمر في أدوات سوق النقد القصيرة الأجل، ولا يستثمر في الأسهم.",
+   "aboutEn": "A money market fund in Egyptian pounds that invests in short-term instruments and never in stocks."
+  },
+  {
    "code": "AFQ",
+   "aboutAr": "صندوق دخل ثابت بالجنيه يستثمر في الأوراق المالية ذات العائد الثابت، مع الحفاظ على السيولة.",
+   "aboutEn": "A fixed income fund in Egyptian pounds that invests in fixed-return securities while staying liquid.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785328613354-v2qwk3t898a.pdf"
@@ -693,6 +820,8 @@
   },
   {
    "code": "SMF",
+   "aboutAr": "صندوق نقدي بالجنيه من الشركة القابضة المالية للطيران المدني، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from the civil aviation financial holding company, with a daily cumulative return.",
    "limits": [
     {
      "nameAr": "أذون الخزانة وصكوك البنك المركزي",
@@ -732,7 +861,19 @@
    ]
   },
   {
+   "code": "AAF",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من مصرف أبوظبي الإسلامي، يستثمر في أدوات إسلامية قصيرة الأجل منخفضة المخاطر.",
+   "aboutEn": "A Shariah-compliant money market fund from ADIB that invests in short-term, low-risk Islamic instruments."
+  },
+  {
+   "code": "AGO",
+   "aboutAr": "صندوق دخل ثابت بالجنيه من البنك العربي الأفريقي الدولي، يهدف إلى عائد دوري مستقر.",
+   "aboutEn": "A fixed income fund in Egyptian pounds from Arab African International Bank that aims for a steady, regular return."
+  },
+  {
    "code": "MFA",
+   "aboutAr": "صندوق نقدي منخفض المخاطر، عائده يومي تراكمي، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A low-risk money market fund with a daily cumulative return and daily buying and selling.",
    "limits": [
     {
      "nameAr": "النقدية السائلة والحسابات الجارية والودائع لدى البنوك",
@@ -788,15 +929,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "يهدف الصندوق إلى توفير السيولة النقدية اليومية عبر عائد يومي تراكمي منخفض المخاطر مع الاكتتاب والاسترداد اليومي.",
-    "يوجه أمواله إلى أدوات نقدية عالية السيولة مع تنويع الاستثمارات على القطاعات والأدوات المختلفة."
-   ],
-   "aboutEn": [
-    "FABMISR Money Market Fund (Modakharaty) is an open-ended Egyptian pound money market fund designed for investors seeking to preserve liquidity while earning a competitive return through investments in low-risk, short-term fixed-income instruments.",
-    "The Modakharaty Fund follows a conservative investment strategy focused on capital preservation while maintaining a high level of liquidity. The fund primarily invests in Treasury Bills, Treasury Bonds, corporate bonds, securitized bonds, and bank deposits. In line with its investment policy, the maturity of any individual investment does not exceed 13 months, while the portfolio's weighted average maturity is capped at 150 days. This approach helps reduce interest rate risk while maintaining strong liquidity and operational flexibility.",
-    "The Modakharaty Money Market Fund offers daily subscriptions and redemptions based on the fund's daily calculated and published Net Asset Value (NAV). This provides investors with convenient access to their capital without the long waiting periods typically associated with some other investment products. Subscription and redemption transactions are available through First Abu Dhabi Bank Egypt (FABMISR) branches."
-   ],
    "rulesAr": [
     "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
     "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
@@ -824,7 +956,19 @@
    ]
   },
   {
+   "code": "AMM",
+   "aboutAr": "صندوق نقدي من أروب، يستثمر في أدوات سوق النقد والدخل الثابت المنخفضة المخاطر، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A money market fund from AROPE that invests in low-risk money market and fixed income instruments, with daily buying and selling."
+  },
+  {
+   "code": "MYY",
+   "aboutAr": "صندوق نقدي من بنك مصر، منخفض المخاطر وعائده يومي تراكمي، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A low-risk money market fund from Banque Misr, with a daily cumulative return and daily buying and selling."
+  },
+  {
    "code": "CMF",
+   "aboutAr": "صندوق دخل ثابت بالجنيه عائده تراكمي، ويحافظ على سيولة مرتفعة.",
+   "aboutEn": "A fixed income fund in Egyptian pounds with a cumulative return and high liquidity.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783762540900-6so298z5evl.pdf"
@@ -832,7 +976,19 @@
    ]
   },
   {
+   "code": "OFO",
+   "aboutAr": "صندوق نقدي منخفض المخاطر من أودن، عائده يومي تراكمي وسيولته مرتفعة.",
+   "aboutEn": "A low-risk money market fund from Odin, with a daily cumulative return and high liquidity."
+  },
+  {
+   "code": "CMY",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات الدين القصيرة الأجل وأدوات سوق النقد، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund that invests in short-term debt and money market instruments, with a daily cumulative return."
+  },
+  {
    "code": "BSC",
+   "aboutAr": "صندوق دخل ثابت من بلتون، يستثمر في أدوات دخل ثابت متنوعة بمخاطر منخفضة وعائد يومي تراكمي.",
+   "aboutEn": "A fixed income fund from Beltone that invests in varied fixed income instruments at low risk, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1KVKLhlRckjv1I6OpgFuCXqwjYPTcOIcD/view?usp=drive_link"
@@ -841,6 +997,8 @@
   },
   {
    "code": "ANF",
+   "aboutAr": "صندوق متوافق مع الشريعة يستثمر في أدوات قصيرة ومتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A Shariah-compliant fund that invests in short and medium-term instruments, with a daily cumulative return.",
    "limits": [
     {
      "nameAr": "أذون الخزانة الحكومية",
@@ -885,15 +1043,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق نقدي ذو عائد يومي تراكمي متوافق مع مبادئ الشريعة الإسلامية تخضع استثماراته لإشراف لجنة الرقابة الشرعية.",
-    "يوزع استثماراته على أدوات السيولة والدخل الثابت المتوافقة شرعاً (الإصدار الأول)."
-   ],
-   "aboutEn": [
-    "Azimut Nasr Fund’s strategy is built around liquidity management rather than risk maximization. Its assets are allocated to short- and medium-term financial instruments with high credit quality, while maintaining a low average maturity to ensure quick convertibility into cash.",
-    "The fund operates within a fully Sharia-compliant framework and is overseen by a Sharia supervisory board that ensures all investments adhere to Islamic principles, excluding any conventional interest-based instruments.",
-    "Nasr Money Market Fund does not aim to outperform the market or deliver sharp performance spikes. Instead, it focuses on providing a stable return that exceeds the average yields of current accounts and short-term deposits, while offering daily subscription and redemption with no restrictions—making it a liquidity management tool rather than a long-term investment vehicle."
-   ],
    "rulesAr": [
     "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، والمتوسط المرجح لمدة الاستحقاق على 150 يوماً.",
     "ألا تزيد الاستثمارات في أي إصدار على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية."
@@ -915,6 +1064,8 @@
   },
   {
    "code": "THC",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من ثاندر وأزيموت، معروف باسم «كلاودز الادخار»، وعائده يومي تراكمي.",
+   "aboutEn": "A Shariah-compliant money market fund from Thndr and Azimut, known as Thndr Clouds, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://api.azimut.eg/storage/funds/September2025/cbMyGsYFOWrmVSs2XsJs.pdf"
@@ -923,6 +1074,8 @@
   },
   {
    "code": "ATH",
+   "aboutAr": "صندوق أدوات دين من بنك الإسكندرية، يستثمر في الأدوات المتوسطة والطويلة الأجل، وعائده ربع سنوي.",
+   "aboutEn": "A debt fund from AlexBank that invests in medium and long-term instruments, with a quarterly return.",
    "limits": [
     {
      "nameAr": "سندات الخزانة",
@@ -974,7 +1127,14 @@
    ]
   },
   {
+   "code": "THF",
+   "aboutAr": "صندوق نقدي منخفض المخاطر من البنك المصري الخليجي، بسيولة يومية وعائد دوري.",
+   "aboutEn": "A low-risk money market fund from EGBANK, with daily access and a regular return."
+  },
+  {
    "code": "MCF",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات النقد والدخل الثابت القصيرة والمتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund that invests in short and medium-term cash and fixed income instruments, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://api.azimut.eg/storage/funds/May2022/IhdEkf6lH8C0UY5V1h4U.pdf"
@@ -982,7 +1142,14 @@
    ]
   },
   {
+   "code": "TFI",
+   "aboutAr": "صندوق دخل ثابت منخفض المخاطر، عائده يومي تراكمي، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A low-risk fixed income fund with a daily cumulative return and daily buying and selling."
+  },
+  {
    "code": "AEF",
+   "aboutAr": "صندوق دخل ثابت منخفض المخاطر، عائده يومي تراكمي مع إمكانية توزيع أرباح كل ربع سنة.",
+   "aboutEn": "A low-risk fixed income fund with a daily cumulative return and possible quarterly payouts.",
    "limits": [
     {
      "nameAr": "أذون وسندات الخزانة الحكومية وأي أوراق حكومية مضمونة",
@@ -1036,16 +1203,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق ذو عائد يومي تراكمي منخفض المخاطر يستثمر في أدوات الدخل الثابت مع إمكانية توزيع أرباح ربع سنوي.",
-    "النسب التالية من مذكرة الإصدار الأول (طرح خاص)، وتتحدد نسب كل إصدار على حدة."
-   ],
-   "aboutEn": [
-    "AZ Edkhar Fixed Income Fund is the first issuance under the AZIMUT Multi-Issuance Fixed Income Fund. It is an open-ended investment fund denominated in Egyptian Pounds that aims to grow investors' capital by investing in a diversified portfolio of fixed income instruments and money market instruments, while seeking to achieve a cumulative return commensurate with its risk level and maintaining an appropriate level of liquidity.",
-    "The fund's investment policy is based on diversifying investments across several asset classes within specified investment limits. It may invest up to 95% of its net assets in Treasury Bills, Treasury Bonds, and government-guaranteed securities, and up to 65% in corporate bonds and securitized bonds, provided that investments in any single issuance do not exceed 15% of its value. The fund may also invest up to 50% of its assets in bank deposits, interest-bearing accounts, savings accounts, and certificates of deposit and investment denominated in both local and foreign currencies with banks supervised by the Central Bank of Egypt, and up to 20% in money market funds and fixed income funds, provided that such investments do not exceed 5% of the total units of any underlying fund.",
-    "The investment policy also permits investments in tradable Sukuk of up to 5% of the fund's net assets, and in purchased future receivables portfolios from licensed microfinance and consumer finance companies of up to 15% of the fund's net assets, provided that such investments do not exceed 30% of the financing portfolio of any single entity. In addition, the fund may invest up to 25% of its net assets in other investment instruments approved by the Financial Regulatory Authority (FRA). The Information Memorandum also requires that the weighted average maturity of the fund's portfolio does not exceed three years, helping to reduce the portfolio's sensitivity to interest rate fluctuations.",
-    "The AZ Edkhar Fixed Income Fund offers daily subscriptions and redemptions, and the fund does not charge any redemption fees or commissions."
-   ],
    "rulesAr": [
     "ألا يزيد المتوسط المرجح لمدة استحقاق المحفظة عن ثلاث سنوات.",
     "ألا يتجاوز الاستثمار في محافظ الحقوق المالية الآجلة 30% من محفظة التمويل لكل شركة أو جمعية مرخص لها."
@@ -1066,7 +1223,14 @@
    ]
   },
   {
+   "code": "CTH",
+   "aboutAr": "صندوق دخل ثابت من البنك التجاري الدولي CIB، يركز على الأدوات الطويلة الأجل ويهدف إلى عائد دوري مستقر.",
+   "aboutEn": "A fixed income fund from CIB focused on long-term instruments, for a steady, regular return."
+  },
+  {
    "code": "ADF",
+   "aboutAr": "صندوق من البنك الأهلي يستثمر في الذهب، من غير الحاجة إلى شراء الذهب أو تخزينه.",
+   "aboutEn": "A fund from Al Ahly that invests in gold, so you do not need to buy or store it.",
    "limits": [
     {
      "nameAr": "الذهب",
@@ -1086,6 +1250,8 @@
   },
   {
    "code": "ZST",
+   "aboutAr": "صندوق نقدي بالجنيه يستثمر في أدوات قصيرة الأجل منخفضة المخاطر، وعائده يومي تراكمي مع توزيعات دورية.",
+   "aboutEn": "A money market fund in Egyptian pounds that invests in short-term, low-risk instruments, with a daily cumulative return and regular payouts.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783178429863-xa71vh7z9d.pdf"
@@ -1094,6 +1260,8 @@
   },
   {
    "code": "BSB",
+   "aboutAr": "صندوق يستثمر مباشرة في سبائك الذهب بنقاء 999.9، ويحفظها لدى جهة معتمدة.",
+   "aboutEn": "A fund that invests directly in gold bars of 999.9 purity, kept with an approved custodian.",
    "limits": [
     {
      "nameAr": "الاستثمار المباشر في الذهب (نقاء 999.9 فأكثر)",
@@ -1109,16 +1277,6 @@
      "max": 20,
      "isDefensive": true
     }
-   ],
-   "aboutAr": [
-    "صندوق استثمار في المعادن النفيسة يستثمر مباشرة في سبائك الذهب بحد نقاء أدنى 999.9 وتحفظ لدى مقدم خدمة حفظ معادن معتمد.",
-    "يحتفظ بجزء من أصوله في أدوات السيولة أو صناديق المعادن النفيسة لمواجهة الاسترداد، ولا يوزع أرباحاً."
-   ],
-   "aboutEn": [
-    "Beltone Sabayek Fund is built on the physical ownership of gold rather than financial derivatives or futures contracts. At least 80% of the fund’s net assets are allocated to the purchase of physical gold bars with a purity of 999.9, certified according to international standards. In contrast, no more than 20% of the fund’s assets are held in cash instruments and bank deposits to efficiently manage liquidity and meet daily redemption requests.",
-    "Beltone Sabayek treats gold as an investment asset within a diversified financial portfolio rather than merely a traditional savings or store-of-value instrument. Gold bars are purchased through authorized and specialized gold trading entities and are held by an independent custodian with full insurance coverage of up to 100% of their market value, allowing investors to benefit from gold ownership without the burdens of storage, insurance, or verification of purity and quality.",
-    "The valuation of Beltone Sabayek Fund’s assets is based on gold prices published daily in the Egyptian market and linked to global gold prices. As a result, the fund’s unit price reflects movements in gold prices directly while reducing the impact of manufacturing premiums and the wide bid-ask spreads typically associated with purchasing gold bars individually.",
-    "Beltone Sabayek Fund also offers a high degree of liquidity compared to holding physical gold, as investors can subscribe to or redeem fund units during official business days in accordance with the terms and conditions set out in the prospectus."
    ],
    "rulesAr": [
     "يشترط أن يكون الذهب مدموغاً وثابت الملكية وبدرجة نقاء لا تقل عن 999.9.",
@@ -1138,6 +1296,8 @@
   },
   {
    "code": "AZG",
+   "aboutAr": "صندوق متوافق مع الشريعة يستثمر في سبائك الذهب الفعلية، ويتبع سعر الذهب المعلن من البورصة المصرية.",
+   "aboutEn": "A Shariah-compliant fund that invests in physical gold bars and follows the gold price announced by the Egyptian Exchange.",
    "limits": [
     {
      "nameAr": "سبائك الذهب المادية (نقاء 999.9 فأكثر)",
@@ -1170,16 +1330,6 @@
      "isDefensive": false
     }
    ],
-   "aboutAr": [
-    "استثمار مباشر ومادي في سبائك الذهب بإدارة غير نشطة تتبع سعر الذهب المعلن من البورصة المصرية، متوافق مع الشريعة.",
-    "سبائك بنقاء 999.9 فأكثر تخزن لدى مقدم خدمة حفظ المعادن مع احتفاظ بنسبة محدودة من السيولة."
-   ],
-   "aboutEn": [
-    "Azimut Gold Fund (AZ-Gold) is one of the leading gold investment funds in the Egyptian market. It is the first issuance of the Azimut Precious Metals Fund, launched through a partnership between Azimut Egypt and Evolve Investment to provide investors with access to physical gold through a regulated investment structure that complies with Islamic Sharia principles.",
-    "The fund invests directly in physical gold bullion certified in accordance with international RJC standards, with specialized institutions responsible for the custody and insurance of the gold. This enables investors to gain direct exposure to gold price movements without the need to purchase, store, or safeguard the metal themselves, while avoiding the costs and operational challenges associated with physical ownership.",
-    "The fund follows a highly focused investment strategy, allocating the majority of its assets to physical gold. Gold holdings may account for up to 95% of total assets, while a limited portion is maintained in liquid instruments to facilitate day-to-day operations and meet redemption requests.",
-    "A distinctive feature of Azimut Gold Fund is its in-kind redemption option, which allows investors to convert part of their investment into physical gold bullion, subject to the applicable terms and conditions. This provides investors with the benefits of financial exposure to gold while retaining the flexibility to take ownership of the underlying physical asset when desired."
-   ],
    "rulesAr": [
     "الحفاظ على معامل ارتباط بالمؤشرات المتبعة لا يقل عن 95%.",
     "ألا تتجاوز القيمة المستثمرة في صندوق واحد 5% من عدد وثائقه."
@@ -1200,7 +1350,14 @@
    ]
   },
   {
+   "code": "GUF",
+   "aboutAr": "صندوق لحماية رأس المال، يحمي الجزء الأكبر من الأموال ويستثمر جزءًا في الأسهم المصرية.",
+   "aboutEn": "A capital protection fund that shields most of its money and puts a share in Egyptian stocks."
+  },
+  {
    "code": "AF9",
+   "aboutAr": "صندوق دخل ثابت من البنك الأهلي المصري، قصير ومتوسط الأجل، ويوزع عائده كل ربع سنة.",
+   "aboutEn": "A short and medium-term fixed income fund from the National Bank of Egypt that pays out every quarter.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784036735037-wh3wtq9u1u.pdf"
@@ -1209,6 +1366,8 @@
   },
   {
    "code": "BUS",
+   "aboutAr": "صندوق دخل ثابت بالدولار من بلتون، منخفض المخاطر.",
+   "aboutEn": "A low-risk fixed income fund in US dollars from Beltone.",
    "limits": [
     {
      "nameAr": "الودائع وحسابات الادخار والأدوات المصرفية الدولارية",
@@ -1248,17 +1407,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "الإصدار الأول لصندوق بلتون متعدد الإصدارات للاستثمار في أدوات الدخل الثابت بالدولار الأمريكي، منخفض المخاطر.",
-    "يسمح بالشراء اليومي والاسترداد كل أسبوعين."
-   ],
-   "aboutEn": [
-    "Beltone USD Accumulative & Periodic Distribution Fund is one of the investment funds specialized in USD fixed income instruments .. and it aims to achieve a stable return while preserving capital through professional management based on diversifying investments across low to medium risk financial instruments.",
-    "What is the fund’s investment strategy?",
-    "The fund aims to provide a USD denominated savings and investment vehicle that generates periodic and cumulative returns through investing in debt instruments of various maturities .. while maintaining a relatively low level of risk.",
-    "Its strategy relies on flexible allocation within fixed-income instruments, where the fund can allocate all assets to bank deposits and money market instruments or to US dollar treasury bills and bonds .. with the ability to allocate up to 50% to corporate bonds with good credit ratings, and up to 40% in other investment funds.",
-    "The fund also adheres to strict risk management limits, including not exceeding 15% of assets in a single security, or 20% of a single company’s securities .. as well as a maximum of 20% investment in one fund, ensuring a balance between return and stability while providing regular liquidity to investors through periodic redemption mechanisms."
-   ],
    "rulesAr": [
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
     "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
@@ -1277,6 +1425,8 @@
   },
   {
    "code": "ATF",
+   "aboutAr": "صندوق نقدي تديره الأهلي لإدارة الاستثمارات، عائده يومي مع توزيع دوري.",
+   "aboutEn": "A money market fund run by Al Ahly Financial Investments Management, with a daily return and regular payouts.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782130910371-k2na0u7oan.PDF"
@@ -1285,6 +1435,8 @@
   },
   {
    "code": "AFF",
+   "aboutAr": "صندوق نقدي من البنك الأهلي المصري، يجمع بين العائد اليومي التراكمي والتوزيع الدوري.",
+   "aboutEn": "A money market fund from the National Bank of Egypt that combines a daily cumulative return with regular payouts.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783178147483-qm5ork7no7l.pdf"
@@ -1292,7 +1444,29 @@
    ]
   },
   {
+   "code": "OZU",
+   "aboutAr": "صندوق دخل ثابت بالدولار، يهدف إلى عائد دوري مستقر مع الحفاظ على رأس المال.",
+   "aboutEn": "A fixed income fund in US dollars that aims for a steady, regular return while preserving capital."
+  },
+  {
+   "code": "OZE",
+   "aboutAr": "صندوق دخل ثابت باليورو، يستثمر في أدوات متنوعة مقومة باليورو ويهدف إلى عائد دوري.",
+   "aboutEn": "A fixed income fund in euros that invests in varied euro instruments, for a regular return."
+  },
+  {
+   "code": "MUF",
+   "aboutAr": "صندوق دخل ثابت بالدولار، يستثمر في أدوات عالية الجودة الائتمانية داخل مصر وخارجها.",
+   "aboutEn": "A fixed income fund in US dollars that invests in high-credit instruments inside and outside Egypt."
+  },
+  {
+   "code": "YYU",
+   "aboutAr": "صندوق نقدي بالدولار من بنك مصر، عائده يومي تراكمي وسيولته مرتفعة.",
+   "aboutEn": "A money market fund in US dollars from Banque Misr, with a daily cumulative return and high liquidity."
+  },
+  {
    "code": "MEM",
+   "aboutAr": "صندوق نقدي باليورو من بنك مصر، يستثمر في أدوات قصيرة ومتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in euros from Banque Misr that invests in short and medium-term instruments, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782993257075-18l4forkw2c.pdf"
@@ -1300,7 +1474,19 @@
    ]
   },
   {
+   "code": "CGF",
+   "aboutAr": "صندوق متوافق مع الشريعة يستثمر مباشرة في الذهب الفعلي، تديره سي آي أستس مانجمنت.",
+   "aboutEn": "A Shariah-compliant fund that invests directly in physical gold, run by CI Assets Management."
+  },
+  {
+   "code": "MGF",
+   "aboutAr": "صندوق يستثمر في الذهب بامتلاك الذهب الفعلي نفسه، وليس من خلال أدوات مالية أخرى.",
+   "aboutEn": "A fund that invests in gold by owning the metal itself, not through other instruments."
+  },
+  {
    "code": "AZ30",
+   "aboutAr": "صندوق دخل ثابت بالدولار من أزيموت، محدد الأجل حتى 2030، ويهدف إلى عائد دوري مستقر.",
+   "aboutEn": "A fixed income fund in US dollars from Azimut with a set term to 2030, for a steady, regular return.",
    "documents": [
     {
      "url": "https://api.azimut.eg/storage/funds/September2025/TFxEW4n5N7E4gW22GhXe.pdf"
@@ -1308,7 +1494,14 @@
    ]
   },
   {
+   "code": "GRA",
+   "aboutAr": "صندوق قصير الأجل يستثمر أغلب أمواله في أذون الخزانة الحكومية، وعائده يومي تراكمي.",
+   "aboutEn": "A short-term fund that puts most of its money in government treasury bills, with a daily cumulative return."
+  },
+  {
    "code": "ALV",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX35-LV للأسهم منخفضة التقلبات.",
+   "aboutEn": "A stock fund that follows the EGX35-LV index of low-volatility stocks.",
    "limits": [
     {
      "nameAr": "الأسهم المدرجة في مؤشر EGX35-LV بأوزانها النسبية",
@@ -1355,15 +1548,6 @@
      "isDefensive": false
     }
    ],
-   "aboutAr": [
-    "يهدف إلى تحقيق عائد يوازي مؤشر EGX35-LV للأسهم منخفضة التقلبات عبر الاستثمار في أسهمه بأوزانها النسبية.",
-    "يستثمر الفائض في أدوات الدخل الثابت والسيولة بحد أقصى 10%."
-   ],
-   "aboutEn": [
-    "Azimut az-LV Low Volatility Equity Opportunities Fund is not a traditional equity fund, but rather an attempt to redefine equity investing in the Egyptian market by providing exposure to stocks with a systematically lower level of volatility. The core idea of the fund is to address a classic investor dilemma: how to benefit from equity growth without being exposed to sharp market fluctuations.",
-    "The fund aims to deliver performance closely aligned with the EGX35-LV Index by investing in its constituents while maintaining their respective weights, thereby accurately reflecting the index’s movement. This index is built on selecting highly liquid stocks with relatively low price volatility, creating an investment model that balances equity exposure with reduced market fluctuations, ultimately targeting more stable returns compared to traditional indices.",
-    "In practice, the fund does not seek sharp performance spikes, but rather focuses on improving the consistency of returns over time. Instead of experiencing extreme cycles of gains and losses, it aims for gradual growth with noticeably lower drawdowns. The result is a smoother performance curve, reduced downside risk during market declines, and a more stable psychological investment experience."
-   ],
    "rulesAr": [
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
     "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
@@ -1382,6 +1566,8 @@
   },
   {
    "code": "BAL",
+   "aboutAr": "صندوق أسهم نشط من بلتون، يختار الأسهم بهدف التفوق على أداء السوق.",
+   "aboutEn": "An active stock fund from Beltone that picks stocks to try to beat the market.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1z3HhSgm99KGByyLybe1Sk-oOJxLf6RpU/view?usp=sharing"
@@ -1390,6 +1576,8 @@
   },
   {
    "code": "AGF",
+   "aboutAr": "صندوق أسهم يوزع أمواله على الأسهم والسندات ووثائق الصناديق، على المدى المتوسط والطويل.",
+   "aboutEn": "A stock fund that spreads its money across stocks, bonds and fund units, for the medium and long term.",
    "limits": [
     {
      "nameAr": "الأسهم",
@@ -1436,16 +1624,6 @@
      "noteEn": "At most 5% of the money of each fund"
     }
    ],
-   "aboutAr": [
-    "يهدف الصندوق إلى توجيه أمواله في أدوات مالية متوسطة وطويلة الأجل لتحقيق أكبر عائد استثماري ممكن عبر تنويع المحفظة في الأسهم والسندات ووثائق صناديق الاستثمار.",
-    "يركز النسبة الأساسية من استثماراته في الأسهم مع إتاحة أدوات الدخل الثابت والسيولة النقدية لمواجهة طلبات الاسترداد."
-   ],
-   "aboutEn": [
-    "osour Fund is an open-ended equity fund with a cumulative return structure, aiming to achieve long-term capital growth through active investment in equities listed on the Egyptian Exchange, with a focus on building a diversified portfolio that combines leading companies with high-growth opportunities.",
-    "The fund follows an investment philosophy that combines capital appreciation with the reinvestment of returns rather than distributing them, allowing investors to benefit from the compounding effect over time, with performance reflected in the continuous increase in the unit price.",
-    "The fund’s role goes beyond simply investing in the market; it seeks to select companies capable of generating real value, supported by strong operational and financial growth drivers, while maintaining active portfolio management that adapts to changing market conditions and emerging opportunities.",
-    "Management fees for the Gosour Fund are calculated periodically as part of the fund’s expenses and are automatically deducted from the Net Asset Value (NAV), without any need for investor action. This means that investors do not pay these fees directly upon subscription or during the investment period, as they are already embedded within the unit price. Accordingly, the returns observed by investors reflect net performance after all costs, with no separate or unexpected deductions impacting their investment value."
-   ],
    "rulesAr": [
     "الالتزام بالحد الأدنى للتصنيف الائتماني لأدوات الدين (-BBB).",
     "عدم جواز التعامل بنظام التداول في ذات الجلسة بما يزيد على 15% من حجم التعامل اليومي.",
@@ -1468,6 +1646,8 @@
   },
   {
    "code": "BSL",
+   "aboutAr": "صندوق يستثمر في الفضة، من غير الحاجة إلى شرائها أو تخزينها.",
+   "aboutEn": "A fund that invests in silver, so you do not need to buy or store it.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1IRyTe3B1WweyEcmbPEfcNP6HGOafC0yQ/view?usp=drive_link"
@@ -1476,6 +1656,8 @@
   },
   {
    "code": "CIP",
+   "aboutAr": "صندوق أسهم متخصص في الطروحات العامة الأولية بالسوق المصري، مع جزء في الأسهم المقيدة.",
+   "aboutEn": "A stock fund that specialises in initial public offerings in Egypt, with a share in listed stocks.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1509,6 +1691,8 @@
   },
   {
    "code": "T70",
+   "aboutAr": "صندوق أسهم من ثاندر يتبع مؤشر EGX70، الذي يضم 70 شركة خارج مؤشر EGX30.",
+   "aboutEn": "A stock fund from Thndr that follows the EGX 70, an index of 70 companies outside the EGX 30.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX70",
@@ -1533,6 +1717,8 @@
   },
   {
    "code": "HEF",
+   "aboutAr": "صندوق أسهم نشط من هيرميس، يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية بهدف نمو طويل الأجل.",
+   "aboutEn": "An active stock fund from EFG Hermes that invests mainly in stocks listed in Egypt, for long-term growth.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1551,7 +1737,14 @@
    ]
   },
   {
+   "code": "HFU",
+   "aboutAr": "صندوق دخل ثابت بالدولار من هيرميس، يستثمر في أدوات قصيرة ومتوسطة الأجل.",
+   "aboutEn": "A fixed income fund in US dollars from EFG Hermes that invests in short and medium-term instruments."
+  },
+  {
    "code": "HGF",
+   "aboutAr": "صندوق من هيرميس يستثمر في الذهب، من غير الحاجة إلى شرائه أو تخزينه.",
+   "aboutEn": "A fund from EFG Hermes that invests in gold, so you do not need to buy or store it.",
    "limits": [
     {
      "nameAr": "الذهب",
@@ -1570,7 +1763,14 @@
    ]
   },
   {
+   "code": "PCM",
+   "aboutAr": "صندوق نقدي من برايم، عائده يومي تراكمي وسيولته مرتفعة.",
+   "aboutEn": "A money market fund from Prime, with a daily cumulative return and high liquidity."
+  },
+  {
    "code": "B35",
+   "aboutAr": "صندوق أسهم من بلتون يستثمر في الأسهم المكونة لمؤشر EGX35-LV.",
+   "aboutEn": "A stock fund from Beltone that invests in the stocks of the EGX35-LV index.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX35-LV",
@@ -1595,6 +1795,8 @@
   },
   {
    "code": "ZEM",
+   "aboutAr": "صندوق أسهم يجمع بين الأسهم المصرية وأدوات الدخل الثابت، وعائده تراكمي ودوري.",
+   "aboutEn": "A stock fund that combines Egyptian stocks with fixed income, with cumulative and regular returns.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1627,7 +1829,14 @@
    ]
   },
   {
+   "code": "RMM",
+   "aboutAr": "صندوق نقدي يستثمر في أدوات الدين القصيرة والمتوسطة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund that invests in short and medium-term debt, with a daily cumulative return."
+  },
+  {
    "code": "AWP",
+   "aboutAr": "صندوق أسهم من أسباير كابيتال، يستثمر في قطاعات مختلفة من البورصة المصرية بهدف نمو طويل الأجل.",
+   "aboutEn": "A stock fund from Aspire Capital that invests across sectors of the Egyptian Exchange, for long-term growth.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1647,6 +1856,8 @@
   },
   {
    "code": "CTQ",
+   "aboutAr": "صندوق أسهم يختار الأسهم ويحدد أوزانها بنماذج رياضية وإحصائية.",
+   "aboutEn": "A stock fund that picks and weighs its stocks with mathematical and statistical models.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1687,6 +1898,8 @@
   },
   {
    "code": "C20",
+   "aboutAr": "صندوق أسهم يركز على الشركات التي لها سجل قوي ومستقر في توزيع الأرباح النقدية.",
+   "aboutEn": "A stock fund focused on companies with a strong, steady record of cash dividends.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -1719,7 +1932,14 @@
    ]
   },
   {
+   "code": "BOU",
+   "aboutAr": "صندوق دخل ثابت بالدولار من العربي الأفريقي للاستثمارات، وعائده يومي تراكمي.",
+   "aboutEn": "A fixed income fund in US dollars from Arab African Investments, with a daily cumulative return."
+  },
+  {
    "code": "B70",
+   "aboutAr": "صندوق أسهم من بلتون يستثمر في الشركات المكونة لمؤشر EGX70 متساوي الأوزان.",
+   "aboutEn": "A stock fund from Beltone that invests in the companies of the equal-weight EGX 70 index.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX70",
@@ -1744,6 +1964,8 @@
   },
   {
    "code": "HSE",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من هيرميس، يستثمر في الأسهم المدرجة في مؤشر EGX33.",
+   "aboutEn": "A Shariah-compliant stock fund from EFG Hermes that invests in stocks of the EGX 33 index.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX33",
@@ -1777,6 +1999,8 @@
   },
   {
    "code": "PNF",
+   "aboutAr": "صندوق أسهم من برايم، يستثمر في الأسهم المصرية والأسواق الخارجية والطروحات الأولية، وعائده تراكمي.",
+   "aboutEn": "A stock fund from Prime that invests in Egyptian stocks, foreign markets and initial offerings, with cumulative returns.",
    "limits": [
     {
      "nameAr": "أسهم مصرية وخارجية",
@@ -1810,6 +2034,8 @@
   },
   {
    "code": "MEF",
+   "aboutAr": "صندوق أسهم من مباشر، يستثمر في الأسهم المصرية بهدف نمو رأس المال على المدى المتوسط والطويل.",
+   "aboutEn": "A stock fund from Mubasher that invests in Egyptian stocks, for medium and long-term growth.",
    "limits": [
     {
      "nameAr": "الأسهم المصرية وشهادات الإيداع الدولية",
@@ -1832,21 +2058,12 @@
      "max": 100,
      "isDefensive": true
     }
-   ],
-   "aboutAr": [
-    "صندوق أسهم مباشر للاستثمار في الأسهم المصرية هو صندوق استثمار مفتوح يهدف إلى تحقيق نمو رأسمالي على المدى المتوسط والطويل من خلال إدارة احترافية تعتمد على التحليل المالي والاقتصادي لاختيار أفضل الفرص الاستثمارية.",
-    "يستثمر الصندوق بصفة رئيسية في الأسهم المقيدة بالبورصة المصرية وشهادات الإيداع الدولية للشركات المصرية المقيدة في البورصات الأجنبية، إلى جانب سندات الشركات وأدوات الدخل الثابت والودائع البنكية وأدوات السوق النقدي وفقاً للسياسة الاستثمارية المعتمدة، مع حرية مدير الاستثمار في التنقل بين الأسهم وأدوات الدين تبعاً لظروف السوق.",
-    "لا تزيد نسبة ما يستثمر الصندوق في الأسهم المصرية وشهادات الإيداع الدولية عن 95% من صافي أصوله، مع حد أدنى يصل إلى 50% وفقاً لرؤية مدير الاستثمار وظروف السوق، ويمكن استثمار ما يصل إلى 100% من أصول الصندوق في الودائع وأدوات الدخل الثابت والحكومية لمواجهة مخاطر السوق، ولا تقل السيولة عن 5% من صافي أصول الصندوق في جميع الأوقات."
-   ],
-   "aboutEn": [
-    "Mubasher Equity Fund is an open-ended investment fund that aims to achieve capital growth over the medium and long term through professional management relying on financial and economic analysis to identify the best investment opportunities.",
-    "The fund invests primarily in shares listed on the Egyptian Exchange and global depositary receipts of Egyptian companies listed on foreign exchanges, alongside corporate bonds, fixed income instruments, bank deposits, and money market tools in accordance with the approved investment policy. The fund is anchored on diversification, while giving the investment manager the flexibility to rotate between equities and debt instruments based on market conditions.",
-    "The fund's allocation to Egyptian equities and global depositary receipts shall not exceed 95% of its net assets, with a minimum of 50% subject to the investment manager's outlook and prevailing market conditions.",
-    "Up to 100% of the fund's assets may be invested in deposits, fixed income, and government instruments to manage market risks. Liquidity shall not fall below 5% of the fund's net assets at any time."
    ]
   },
   {
    "code": "MFD",
+   "aboutAr": "صندوق من مباشر يستثمر في الفضة، من غير الحاجة إلى شراء السبائك أو تخزينها.",
+   "aboutEn": "A fund from Mubasher that invests in silver, so you do not need to buy or store bars.",
    "limits": [
     {
      "nameAr": "سبائك الفضة",
@@ -1878,6 +2095,8 @@
   },
   {
    "code": "K70",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX70 متساوي الأوزان في البورصة المصرية.",
+   "aboutEn": "A stock fund that follows the equal-weight EGX 70 index of the Egyptian Exchange.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX70",
@@ -1902,6 +2121,8 @@
   },
   {
    "code": "HMM",
+   "aboutAr": "صندوق نقدي بالجنيه من هيرميس، يستثمر في أدوات سوق النقد وأذون الخزانة.",
+   "aboutEn": "A money market fund in Egyptian pounds from EFG Hermes that invests in money market instruments and treasury bills.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785408715797-tqalq6iq70n.pdf"
@@ -1909,7 +2130,19 @@
    ]
   },
   {
+   "code": "GUS",
+   "aboutAr": "صندوق دخل ثابت بالدولار من جرانيت، يستثمر في أدوات قصيرة ومتوسطة الأجل بمخاطر منخفضة نسبيًا.",
+   "aboutEn": "A fixed income fund in US dollars from Granite that invests in short and medium-term instruments at relatively low risk."
+  },
+  {
+   "code": "MFU",
+   "aboutAr": "صندوق دخل ثابت بالدولار من مباشر، يستثمر في أدوات دولارية متنوعة، وعائده تراكمي.",
+   "aboutEn": "A fixed income fund in US dollars from Mubasher that invests in varied dollar instruments, with a cumulative return."
+  },
+  {
    "code": "K35",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX35-LV للأسهم منخفضة التقلبات في البورصة المصرية.",
+   "aboutEn": "A stock fund that follows the EGX35-LV index of low-volatility stocks in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX35-LV",
@@ -1929,6 +2162,8 @@
   },
   {
    "code": "MIF",
+   "aboutAr": "صندوق نقدي متوافق مع الشريعة من البركة كابيتال، عائده يومي تراكمي ومعه جوائز حج وعمرة.",
+   "aboutEn": "A Shariah-compliant money market fund from Al Baraka Capital, with a daily cumulative return and Hajj and Umrah prizes.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1786377571855-m8auu6abdht.pdf"
@@ -1936,7 +2171,14 @@
    ]
   },
   {
+   "code": "SHK",
+   "aboutAr": "صندوق متوافق مع الشريعة يستثمر أساسًا في سبائك الذهب.",
+   "aboutEn": "A Shariah-compliant fund that invests mainly in gold bars."
+  },
+  {
    "code": "COB",
+   "aboutAr": "صندوق دخل ثابت من بلتون، عائده دوري، والشراء فيه يومي والاسترداد أسبوعي.",
+   "aboutEn": "A fixed income fund from Beltone with a regular return, daily buying and weekly selling.",
    "limits": [
     {
      "nameAr": "أذون وسندات الخزانة والصكوك الحكومية وأي أوراق حكومية مضمونة",
@@ -1981,16 +2223,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق بلتون بي كوبونات هو صندوق استثماري مفتوح ذو عائد دوري، ويعد «كوبونات B» الإصدار الثاني من صندوق بلتون متعدد الإصدارات للاستثمار في أدوات الدخل الثابت. ويتيح الصندوق للمستثمر إمكانية الشراء اليومي والاسترداد الأسبوعي، وفقا للشروط والمواعيد المحددة في مذكرة معلومات الإصدار.",
-    "يستهدف صندوق بلتون بي كوبونات الاستثمار في أدوات الدخل الثابت مع تنويع الأصول للحد من المخاطر، ويلتزم بحد أدنى للتصنيف الائتماني لأدوات الدين المستثمر فيها لا يقل عن (-BBB) أو ما يعادله.",
-    "ويتميز الإصدار بعائد دوري تراكمي، إذ يعاد استثمار الأرباح المرحّلة الناتجة عن استثمارات الإصدار، إن وُجدت، بما ينعكس على قيمة الوثيقة. ويجوز للصندوق توزيع أرباح نقدية بصفة دورية شهرية من الأرباح المحققة، ويفوض مدير الاستثمار في تحديد حجم التوزيعات بما لا يزيد على 90% من الأرباح المحققة التي تزيد على القيمة الاسمية للوثيقة."
-   ],
-   "aboutEn": [
-    "Beltone B-Cobonat Fund is an open-ended investment fund with periodic returns, and “B-Coupons” is the second issuance of Beltone’s multi-issuance fund for investment in fixed-income instruments. The fund allows investors to make daily purchases and weekly redemptions, in accordance with the terms and schedules specified in the issuance information memorandum.",
-    "Beltone B-Cobonat Fund aims to invest in fixed-income instruments while diversifying assets to reduce risks. It adheres to a minimum credit rating for the debt instruments in which it invests of no less than (-BBB) or its equivalent.",
-    "The issuance features cumulative periodic returns, whereby retained profits generated from the issuance’s investments, if any, are reinvested, thereby reflecting on the value of the unit. The fund may distribute cash dividends on a monthly periodic basis from realized profits, and the investment manager is authorized to determine the amount of distributions, provided that they do not exceed 90% of the realized profits exceeding the nominal value of the unit."
-   ],
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1Zuxtlab30hO9GM1o-YWvZvWmCwFdvLVA/view?usp=sharing"
@@ -1999,6 +2231,8 @@
   },
   {
    "code": "BBY",
+   "aboutAr": "صندوق دخل ثابت من بلتون، عائده يومي تراكمي.",
+   "aboutEn": "A fixed income fund from Beltone with a daily cumulative return.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1wyfVgCk2UyVifkb9i2m0YXzcRfv27z7K/view?usp=sharing"
@@ -2007,6 +2241,8 @@
   },
   {
    "code": "AZW",
+   "aboutAr": "صندوق نقدي بالجنيه متوافق مع الشريعة من أزيموت، وعائده يومي تراكمي.",
+   "aboutEn": "A Shariah-compliant money market fund in Egyptian pounds from Azimut, with a daily cumulative return.",
    "documents": [
     {
      "url": "https://api.azimut.eg/storage/funds/October2026/mOgOTW44rJjhaVz3BRPX.pdf"
@@ -2015,6 +2251,8 @@
   },
   {
    "code": "BPM",
+   "aboutAr": "صندوق يستثمر في سبائك الذهب والفضة الفعلية.",
+   "aboutEn": "A fund that invests in physical gold and silver bars.",
    "limits": [
     {
      "nameAr": "الذهب",
@@ -2046,6 +2284,8 @@
   },
   {
    "code": "NSF",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX70، الذي يضم شركات من خارج الأسهم القيادية.",
+   "aboutEn": "A stock fund that follows the EGX 70, an index of companies outside the largest stocks.",
    "limits": [
     {
      "nameAr": "أسهم المؤشر",
@@ -2070,6 +2310,8 @@
   },
   {
    "code": "BWA",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من بلتون، يتبع مؤشر EGX33 الذي يضم 33 شركة متوافقة مع الشريعة في البورصة المصرية.",
+   "aboutEn": "A Shariah-compliant stock fund from Beltone that follows the EGX 33, an index of 33 compliant companies in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم مؤشر EGX33",
@@ -2086,23 +2328,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق بلتون ذو العائد التراكمي للاستثمار في أسهم مؤشر الشريعة EGX33 –  و المعروف اختصاراً باسم بلتون وفرة هو صندوق أسهم مفتوح متوافق مع الشريعة الإسلامية، يندرج تحت صندوق بلتون متعدد الإصدارات “ثروات”، ويهدف إلى محاكاة أداء مؤشر  EGX33 Shariah Index في البورصة المصرية.",
-    "يقدم الصندوق للمستثمر تعرضاً مباشراً لأكبر 33 شركة متوافقة مع الشريعة في السوق المصري والتي تمثل نحو 16  قطاعاً مختلفاً، ما يوفر تنويعاً قطاعياً واسعاً داخل محفظة واحدة.",
-    "يعتمد صندوق وفرة على نموذج استثماري شبه سلبي (Index Tracking)، حيث يتم توجيه ما لا يقل عن 90% من صافي الأصول إلى الأسهم المكونة للمؤشر، مما يجعل أداء الصندوق مرتبطاً بشكل مباشر بحركة السوق المصري للأسهم الإسلامية.",
-    "تشمل الاستثمارات المكملة : الحسابات الجارية والودائع البنكية - الصكوك",
-    "هل الاستثمار في صندوق بلتون وفرة أفضل من شراء الأسهم مباشرة؟",
-    "يوفر الصندوق ميزة التنويع التلقائي عبر الاستثمار في 33 شركة مختلفة من خلال منتج واحد، وهو ما يقلل من مخاطر اختيار الأسهم الفردية.",
-    "ومع ذلك، قد لا يحقق دائماً نفس العائد الذي يمكن أن يحققه المستثمر في حال اختيار أسهم بعينها بشكل ناجح."
-   ],
-   "aboutEn": [
-    "Beltone Shariah EGX33 Index Equity Fund – “Wafra” is an open-ended Shariah-compliant equity fund, operating under the Beltone multi-issuance fund “Tharawat”. The fund aims to replicate the performance of the EGX33 Shariah Index on the Egyptian Exchange.",
-    "The fund provides investors with direct exposure to the largest 33 Shariah-compliant companies in the Egyptian market, covering approximately 16 different sectors, offering broad sector diversification within a single investment vehicle.",
-    "Wafra follows a semi-passive investment approach (Index Tracking), whereby at least 90% of the fund’s net assets are allocated to the constituent stocks of the EGX33 Shariah Index, making its performance closely tied to the movement of the Islamic equity market in Egypt.",
-    "Is investing in Beltone Wafra better than buying stocks directly?",
-    "The fund offers automatic diversification by providing exposure to 33 different companies through a single investment, which reduces the risks associated with selecting individual stocks.",
-    "However, it may not always achieve the same returns that an investor could generate by successfully selecting specific high-performing stocks."
-   ],
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1t-ViecloUUj6Uc-yCpRzotP8ORQcYP7i/view?usp=drive_link"
@@ -2111,6 +2336,8 @@
   },
   {
    "code": "CRE",
+   "aboutAr": "صندوق أسهم قطاعي يستثمر في شركات البناء والتشييد والتطوير العقاري المدرجة بالبورصة المصرية.",
+   "aboutEn": "A sector fund that invests in construction and real estate development companies listed in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم قطاع العقارات والبناء",
@@ -2149,6 +2376,8 @@
   },
   {
    "code": "SSF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة، أسسه مصرف أبوظبي الإسلامي وبنك الشركة المصرفية العربية الدولية سنة 2006.",
+   "aboutEn": "A Shariah-compliant stock fund founded by ADIB and SAIB in 2006.",
    "limits": [
     {
      "nameAr": "الأسهم وحقوق الاكتتاب المتوافقة شرعاً",
@@ -2190,6 +2419,8 @@
   },
   {
    "code": "CFF",
+   "aboutAr": "صندوق أسهم قطاعي يستثمر في المؤسسات المالية والخدمات المالية غير المصرفية والمدفوعات الرقمية.",
+   "aboutEn": "A sector fund that invests in financial institutions, non-bank financial services and digital payments.",
    "limits": [
     {
      "nameAr": "أسهم القطاع المستهدف",
@@ -2218,6 +2449,8 @@
   },
   {
    "code": "BIF",
+   "aboutAr": "صندوق أسهم قطاعي من بلتون، يستثمر في الشركات الصناعية المدرجة بالبورصة المصرية.",
+   "aboutEn": "A sector fund from Beltone that invests in industrial companies listed in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم الشركات الصناعية",
@@ -2242,6 +2475,8 @@
   },
   {
    "code": "KEB",
+   "aboutAr": "صندوق من البنك المصري لتنمية الصادرات، يستثمر في الأسهم والسندات ووثائق الصناديق المحلية.",
+   "aboutEn": "A fund from the Export Development Bank of Egypt that invests in local stocks, bonds and fund units.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2266,6 +2501,8 @@
   },
   {
    "code": "NSE",
+   "aboutAr": "صندوق أسهم يستثمر في الأسهم المصرية بهدف نمو طويل الأجل، والشراء والاسترداد فيه كل يوم.",
+   "aboutEn": "A stock fund that invests in Egyptian stocks for long-term growth, with daily buying and selling.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2300,6 +2537,8 @@
   },
   {
    "code": "NHE",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من بنك الكويت الوطني - مصر، يجمع بين النمو والتوزيعات السنوية.",
+   "aboutEn": "A Shariah-compliant stock fund from NBK Egypt that combines growth with yearly payouts.",
    "limits": [
     {
      "nameAr": "أسهم مدرجة",
@@ -2322,19 +2561,12 @@
      "max": 20,
      "isDefensive": true
     }
-   ],
-   "aboutAr": [
-    "صندوق استثمار الحياة المتوافق مع الشريعة الإسلامية  من بنك الكويت الوطني - مصر هو صندوق أسهم مفتوح يجمع بين النمو الرأسمالي والتوزيعات الدورية، ويستهدف بناء قيمة استثمارية طويلة الأجل من خلال توجيه الاستثمارات إلى الأسهم المدرجة في البورصة المصرية والأدوات المالية المتوافقة مع أحكام الشريعة الاسلامية.",
-    "يعتمد الصندوق على نموذج استثماري مزدوج يجمع بين تعظيم قيمة الوثيقة عبر العائد التراكمي، وفي نفس الوقت توزيع أرباح دورية سنوية، وهو ما يمنح المستثمر مزيجًا نادرًا بين النمو والدخل داخل إطار متوافق شرعيًا.",
-    "تعتمد استراتيجية صندوق الحياة على مزيج من الاستثمار في الأسهم + إدارة السيولة المتوافقة شرعيًا."
-   ],
-   "aboutEn": [
-    "Al Hayah Sharia-Compliant Investment Fund by the National Bank of Kuwait - Egypt is an open-ended equity fund that combines capital growth with periodic income distribution. It aims to build long-term investment value by allocating its assets to equities listed on the Egyptian Exchange, alongside other financial instruments that comply with Islamic principles.",
-    "The fund follows a dual investment model that balances capital appreciation through cumulative returns while also providing regular annual cash distributions. This offers investors a unique combination of growth and income within a Sharia-compliant framework."
    ]
   },
   {
    "code": "CSF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة يتبع مؤشر EGX33.",
+   "aboutEn": "A Shariah-compliant stock fund that follows the EGX 33 index.",
    "limits": [
     {
      "nameAr": "أسهم المؤشر",
@@ -2354,6 +2586,8 @@
   },
   {
    "code": "BFF",
+   "aboutAr": "صندوق أسهم قطاعي من بلتون، يستثمر في البنوك والشركات المالية غير المصرفية المدرجة بالبورصة المصرية.",
+   "aboutEn": "A sector fund from Beltone that invests in banks and non-bank financial companies listed in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم البنوك والخدمات المالية غير المصرفية",
@@ -2378,6 +2612,8 @@
   },
   {
    "code": "BSF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة، يستثمر في الأسهم المقيدة بالبورصة المصرية وبورصة النيل وأوعية ادخارية إسلامية.",
+   "aboutEn": "A Shariah-compliant stock fund that invests in stocks listed on the Egyptian Exchange and Nilex, and in Islamic savings instruments.",
    "limits": [
     {
      "nameAr": "أسهم مقيدة بالبورصة المصرية وبورصة النيل متوافقة مع الشريعة",
@@ -2401,15 +2637,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "يهدف إلى وعاء ادخاري واستثماري متوافق مع أحكام الشريعة الإسلامية وتعظيم أرباح حملة الوثائق مع تقليل المخاطر.",
-    "يستثمر في أسهم الشركات المقيدة المتوافقة مع الشريعة والأوعية الادخارية الإسلامية وأذون وسندات الخزانة والصكوك."
-   ],
-   "aboutEn": [
-    "Bashaer Fund is a Sharia-compliant equity fund that primarily invests in equities listed on the Egyptian Exchange, while using Islamic income instruments as a supporting tool for liquidity management rather than as a main source of return.",
-    "The fund’s investment structure is based on allocating the majority of its assets to Sharia-compliant equities with the aim of achieving capital growth over the medium to long term. These investments are selected through active management relying on financial and sector analysis, rather than tracking a specific index.",
-    "The Bashaer Islamic Fund is distinguished by not relying solely on capital appreciation, as it also provides quarterly distributions, where a portion of the realized profits is distributed to investors according to the fund’s distribution policy. This model combines capital growth with cash flow generation, making it suitable for investors seeking periodic income alongside benefiting from equity market performance over the medium to long term."
-   ],
    "rulesAr": [
     "تقتصر استثمارات الصندوق على السوق المحلي وبالعملة المحلية.",
     "حظر الاستثمار في الأنشطة المحرمة شرعاً والالتزام بضوابط لجنة الرقابة الشرعية.",
@@ -2431,7 +2658,14 @@
    ]
   },
   {
+   "code": "ATE",
+   "aboutAr": "صندوق من البنك الأهلي المصري يستثمر أساسًا في الأسهم مع أدوات الدخل الثابت، ويهدف إلى النمو مع عائد دوري.",
+   "aboutEn": "A fund from the National Bank of Egypt that invests mainly in stocks, with fixed income, for growth and a regular return."
+  },
+  {
    "code": "AND",
+   "aboutAr": "صندوق أسهم من البنك الأهلي المصري تأسس سنة 1995، يجمع بين نمو رأس المال والتوزيعات الدورية.",
+   "aboutEn": "A stock fund from the National Bank of Egypt, founded in 1995, that combines growth with regular payouts.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2456,6 +2690,8 @@
   },
   {
    "code": "AFE",
+   "aboutAr": "صندوق أسهم من البنك الأهلي المصري، عائده تراكمي مع جوائز، ويستثمر في أوراق مالية متنوعة.",
+   "aboutEn": "A stock fund from the National Bank of Egypt with cumulative returns and prizes, invested in varied securities.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782167393972-4pgngptx9m.pdf"
@@ -2463,7 +2699,14 @@
    ]
   },
   {
+   "code": "FIF",
+   "aboutAr": "صندوق أسهم من بنك فيصل الإسلامي، يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية، ويوزع أرباحه كل نصف سنة.",
+   "aboutEn": "A stock fund from Faisal Islamic Bank that invests mainly in stocks listed in Egypt and pays out twice a year."
+  },
+  {
    "code": "NEF",
+   "aboutAr": "صندوق متوازن من بنك الكويت الوطني - مصر، يستثمر في الأسهم وأدوات أخرى مع توزيع أرباح دورية.",
+   "aboutEn": "A balanced fund from NBK Egypt that invests in stocks and other instruments, with regular payouts.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2490,6 +2733,8 @@
   },
   {
    "code": "FCA",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من بنك فيصل الإسلامي والبنك التجاري الدولي، يستثمر في الأسهم والصكوك والودائع الإسلامية.",
+   "aboutEn": "A Shariah-compliant stock fund from Faisal Islamic Bank and CIB that invests in stocks, sukuk and Islamic deposits.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782127280196-659gbqzmxlx.pdf"
@@ -2498,6 +2743,8 @@
   },
   {
    "code": "BM4",
+   "aboutAr": "صندوق متوافق مع الشريعة من بنك مصر تأسس سنة 2006، ويستثمر أساسًا في الأسهم.",
+   "aboutEn": "A Shariah-compliant fund from Banque Misr, founded in 2006, that invests mainly in stocks.",
    "limits": [
     {
      "nameAr": "الأسهم المتوافقة مع الشريعة",
@@ -2522,6 +2769,8 @@
   },
   {
    "code": "SA2",
+   "aboutAr": "صندوق أسهم من بنك SAIB تأسس سنة 1997، ويستثمر أساسًا في الأسهم المصرية مع جزء في الدخل الثابت.",
+   "aboutEn": "A stock fund from SAIB, founded in 1997, that invests mainly in Egyptian stocks, with a share in fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2555,6 +2804,8 @@
   },
   {
    "code": "BRE",
+   "aboutAr": "صندوق أسهم قطاعي نشط من بلتون، يستثمر في قطاع العقارات والأنشطة المرتبطة به في مصر.",
+   "aboutEn": "An active sector fund from Beltone that invests in real estate and related businesses in Egypt.",
    "limits": [
     {
      "nameAr": "أسهم القطاع العقاري",
@@ -2587,6 +2838,8 @@
   },
   {
    "code": "CAF",
+   "aboutAr": "صندوق أسهم من بنك كريدي أجريكول تأسس سنة 1994، ومن أقدم الصناديق في السوق المصري.",
+   "aboutEn": "A stock fund from Crédit Agricole, founded in 1994, one of the oldest funds in Egypt.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2618,6 +2871,8 @@
   },
   {
    "code": "NMF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من نعيم، يهدف إلى نمو رأس المال على المدى المتوسط والطويل.",
+   "aboutEn": "A Shariah-compliant stock fund from Naeem, for medium and long-term growth.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782167208922-pik3rwo6d6.pdf"
@@ -2626,6 +2881,8 @@
   },
   {
    "code": "EBK",
+   "aboutAr": "صندوق يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية، مع جزء في أدوات الدين ووثائق الصناديق.",
+   "aboutEn": "A fund that invests mainly in stocks listed in Egypt, with a share in debt and fund units.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2659,6 +2916,8 @@
   },
   {
    "code": "AFB",
+   "aboutAr": "صندوق متوازن من البنك الأهلي المصري، يجمع بين الأسهم وأدوات الدخل الثابت مع عائد دوري.",
+   "aboutEn": "A balanced fund from the National Bank of Egypt that combines stocks and fixed income, with a regular return.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2678,6 +2937,8 @@
   },
   {
    "code": "AHB",
+   "aboutAr": "صندوق متوازن من البنك الأهلي المصري ومصر لتأمينات الحياة، يوزع أمواله بين الأسهم وأدوات الدخل الثابت.",
+   "aboutEn": "A balanced fund from the National Bank of Egypt and Misr Life that splits its money between stocks and fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2697,6 +2958,8 @@
   },
   {
    "code": "MTE",
+   "aboutAr": "صندوق متوازن من بنك مصر، يستثمر في الأسهم وأدوات الدخل الثابت ويهدف إلى النمو مع توزيعات دورية.",
+   "aboutEn": "A balanced fund from Banque Misr that invests in stocks and fixed income, for growth with regular payouts.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2716,6 +2979,8 @@
   },
   {
    "code": "CME",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX30 Capped.",
+   "aboutEn": "A stock fund that follows the EGX 30 Capped index.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2735,6 +3000,8 @@
   },
   {
    "code": "ABB",
+   "aboutAr": "صندوق متوازن من البنك الزراعي المصري، يجمع بين الأسهم وأدوات الدخل الثابت مع توزيع دوري.",
+   "aboutEn": "A balanced fund from the Agricultural Bank of Egypt that combines stocks and fixed income, with regular payouts.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2765,7 +3032,14 @@
    ]
   },
   {
+   "code": "BMS",
+   "aboutAr": "صندوق أسهم من بنك مصر، يستثمر أساسًا في الأسهم المقيدة مع جزء في الدخل الثابت والسيولة.",
+   "aboutEn": "A stock fund from Banque Misr that invests mainly in listed stocks, with a share in fixed income and cash."
+  },
+  {
    "code": "MGR",
+   "aboutAr": "صندوق أسهم يتبع مؤشر EGX30 Capped، الذي يضم أكبر الشركات في البورصة المصرية بحد أقصى لوزن كل شركة.",
+   "aboutEn": "A stock fund that follows the EGX 30 Capped, an index of the largest companies in Egypt with a limit on each one's weight.",
    "limits": [
     {
      "nameAr": "أسهم المؤشر",
@@ -2785,6 +3059,8 @@
   },
   {
    "code": "ASO",
+   "aboutAr": "صندوق أسهم نشط متوافق مع الشريعة، يختار من أسهم مؤشر EGX33 من غير الالتزام بأوزانها.",
+   "aboutEn": "An active Shariah-compliant stock fund that picks from the EGX 33 without keeping to its weights.",
    "limits": [
     {
      "nameAr": "الأسهم المدرجة في مؤشر الشريعة EGX33",
@@ -2829,15 +3105,6 @@
      "isDefensive": false
     }
    ],
-   "aboutAr": [
-    "صندوق نشط متوافق مع الشريعة يتبع منهجية قواعد مؤشر الشريعة EGX33 للاستثمار في الأسهم المقيدة دون الالتزام بالأوزان النسبية للمؤشر.",
-    "يستثمر أيضاً في أدوات الدخل الثابت والسيولة المتوافقة مع الشريعة ووثائق الصناديق الإسلامية."
-   ],
-   "aboutEn": [
-    "AZ Sharia Opportunities Fund is an open-ended equity fund that complies with Islamic Sharia principles. It follows an advanced investment philosophy based on active management rather than passive index tracking. The fund manager does not strictly adhere to the index weightings; instead, the index is used as a reference framework to identify the most attractive investment opportunities in the market, allowing the fund to outperform across different market cycles.",
-    "The fund offers a high degree of flexibility in asset allocation. The investment manager can increase equity exposure to high levels approaching the full portfolio during bullish market conditions, while significantly reducing exposure during downturns, enhancing risk management and adaptability to market volatility.",
-    "AZ Sharia Opportunities Fund is not an index fund; it is an actively managed, high-conviction equity fund operating within a Sharia-compliant framework. It combines flexible asset allocation, selective stock picking, and tactical positioning, making it one of the most powerful Sharia-compliant growth investment vehicles in the Egyptian market."
-   ],
    "rulesAr": [
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
     "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
@@ -2857,7 +3124,14 @@
    ]
   },
   {
+   "code": "CIF",
+   "aboutAr": "صندوق أسهم من البنك التجاري الدولي CIB تأسس سنة 2006، ويهدف إلى نمو طويل الأجل.",
+   "aboutEn": "A stock fund from CIB, founded in 2006, for long-term growth."
+  },
+  {
    "code": "AZO",
+   "aboutAr": "صندوق أسهم يستثمر أساسًا في الأسهم المصرية، ويمكنه خفضها والتحول إلى السيولة والدخل الثابت.",
+   "aboutEn": "A stock fund that invests mainly in Egyptian stocks and can move into cash and fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة بالبورصة المصرية وأسهم الشركات المصرية المقيدة خارجياً",
@@ -2902,15 +3176,6 @@
      "isDefensive": false
     }
    ],
-   "aboutAr": [
-    "يستهدف الاستثمار بصورة رئيسية في الأسهم المصرية المقيدة مع مرونة خفض حصة الأسهم حتى 30% والاتجاه لأدوات السيولة والدخل الثابت."
-   ],
-   "aboutEn": [
-    "AZ Opportunity Fund (AZ FRS) is an open-ended equity fund managed by Azimut Egypt Asset Management, aiming to achieve high capital growth through an active investment strategy focused on selecting equities listed on the Egyptian Exchange. The fund targets opportunities arising from pricing inefficiencies, high-growth potential, and special situations such as IPOs, mergers & acquisitions, and corporate restructurings.",
-    "The fund adopts a flexible, high-conviction investment approach primarily focused on domestic equities, with the ability to expand into Egyptian companies listed on international markets. It emphasizes undervalued stocks and companies with strong growth prospects, enhancing its ability to generate superior returns. The portfolio is managed with tactical flexibility, allowing equity exposure to reach up to approximately 90% of net assets, with the ability to reduce it to around 30% during periods of market volatility or downturns, thereby supporting risk management and capital preservation.",
-    "The fund’s primary objective is long-term capital appreciation rather than income distribution, seeking to maximize returns relative to a calculated level of risk, with a consistent aim to outperform the broader market and peer equity funds through active and selective portfolio management.",
-    "The AZ Opportunity Fund follows a differentiated fee structure compared to most funds in Egypt, as it does not charge a traditional fixed annual management fee. Instead, fees are performance-based, aligning the fund manager’s compensation with the actual returns delivered to investors."
-   ],
    "rulesAr": [
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
     "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
@@ -2936,6 +3201,8 @@
   },
   {
    "code": "MOS",
+   "aboutAr": "صندوق متوازن يستثمر أساسًا في الأسهم المصرية من قطاعات مختلفة، مع جزء في الدخل الثابت.",
+   "aboutEn": "A balanced fund that invests mainly in Egyptian stocks across sectors, with a share in fixed income.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2967,6 +3234,8 @@
   },
   {
    "code": "AXF",
+   "aboutAr": "صندوق من بنك الإسكندرية يستثمر أساسًا في الأسهم، بهدف نمو رأس المال مع عائد دوري.",
+   "aboutEn": "A fund from AlexBank that invests mainly in stocks, for growth with a regular return.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -2992,7 +3261,14 @@
    ]
   },
   {
+   "code": "BMT",
+   "aboutAr": "صندوق متوازن متوافق مع الشريعة من بنك البركة مصر، عائده دوري تراكمي.",
+   "aboutEn": "A Shariah-compliant balanced fund from Al Baraka Bank Egypt, with regular and cumulative returns."
+  },
+  {
    "code": "SNF",
+   "aboutAr": "صندوق متوازن يجمع بين الأسهم وأدوات الدخل الثابت لتوزيع المخاطر.",
+   "aboutEn": "A balanced fund that combines stocks and fixed income to spread the risk.",
    "limits": [
     {
      "nameAr": "أسهم الشركات المصرية المتداولة",
@@ -3046,16 +3322,6 @@
      "isDefensive": true
     }
    ],
-   "aboutAr": [
-    "صندوق متوازن يحقق التوازن بين نمو الاستثمارات وتوزيع المخاطر بالتنويع بين الأسهم وأدوات الدخل الثابت.",
-    "تقتصر استثماراته على السوق المحلي وبالعملة المحلية."
-   ],
-   "aboutEn": [
-    "Sanadi Fund by Bank NXT is an open-ended balanced investment fund that aims to achieve medium- to long-term growth while managing risk through allocating investments between equities and fixed income instruments.",
-    "The fund is built on a structure that combines two main asset classes. On the growth side, a portion of the portfolio is invested in equities listed on the Egyptian Exchange, with diversification across multiple sectors to reduce concentration risk. On the stability side, investments are allocated to lower-risk instruments such as treasury bills, bonds, and money market instruments, aiming to preserve liquidity and reduce volatility.",
-    "The fund’s investment policy does not rely on rigid allocation ratios. Instead, it allows for adjusting the weights between equities and fixed income based on market conditions and the fund manager’s outlook, while maintaining an overall balanced framework that avoids reliance on a single asset class.",
-    "The fund offers daily subscriptions and weekly redemptions, providing a reasonable level of liquidity for investors, with a low minimum subscription starting from a single unit, making it accessible to a wide range of investors."
-   ],
    "rulesAr": [
     "ألا تزيد نسبة الاستثمار في القطاع الواحد عن 25% من صافي أصول الصندوق.",
     "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
@@ -3076,6 +3342,8 @@
   },
   {
    "code": "TAM",
+   "aboutAr": "صندوق أسهم من بنك التعمير والإسكان تأسس سنة 2008، يستثمر في أسهم متنوعة مع جزء في صناديق أخرى.",
+   "aboutEn": "A stock fund from the Housing and Development Bank, founded in 2008, that holds varied stocks with a share in other funds.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -3102,6 +3370,8 @@
   },
   {
    "code": "ABF",
+   "aboutAr": "صندوق متوازن من بنك كريدي أجريكول، يغيّر توزيعه بين الأسهم والدخل الثابت حسب السوق.",
+   "aboutEn": "A balanced fund from Crédit Agricole that shifts between stocks and fixed income with the market.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -3127,7 +3397,19 @@
    ]
   },
   {
+   "code": "BMF",
+   "aboutAr": "صندوق متوازن من بنك مصر تأسس سنة 1995، ويهدف إلى النمو مع عائد كل ربع سنة.",
+   "aboutEn": "A balanced fund from Banque Misr, founded in 1995, for growth with a quarterly return."
+  },
+  {
+   "code": "CCM",
+   "aboutAr": "صندوق أسهم نشط من كايرو كابيتال، يركز على الشركات التي اتجاه سعرها صاعد.",
+   "aboutEn": "An active stock fund from Cairo Capital focused on companies whose price is trending up."
+  },
+  {
    "code": "BEF",
+   "aboutAr": "صندوق أسهم متوافق مع الشريعة من بنك البركة مصر، عائده دوري ويهدف إلى نمو طويل الأجل.",
+   "aboutEn": "A Shariah-compliant stock fund from Al Baraka Bank Egypt, with a regular return, for long-term growth.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -3151,7 +3433,14 @@
    ]
   },
   {
+   "code": "SBA",
+   "aboutAr": "صندوق أسهم من بنك قناة السويس، يستثمر أساسًا في الأسهم المقيدة بالبورصة المصرية.",
+   "aboutEn": "A stock fund from Suez Canal Bank that invests mainly in stocks listed in Egypt."
+  },
+  {
    "code": "QTE",
+   "aboutAr": "صندوق متوازن من بنك QNB، يستثمر في الأسهم والسندات والسيولة داخل السوق المصري.",
+   "aboutEn": "A balanced fund from QNB that invests in stocks, bonds and cash in Egypt.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -3183,6 +3472,8 @@
   },
   {
    "code": "CEF",
+   "aboutAr": "صندوق أسهم من بنك القاهرة تأسس سنة 1995، يستثمر أساسًا في الأسهم المصرية وعائده تراكمي.",
+   "aboutEn": "A stock fund from Banque du Caire, founded in 1995, that invests mainly in Egyptian stocks, with cumulative returns.",
    "limits": [
     {
      "nameAr": "الأسهم المقيدة",
@@ -3213,7 +3504,19 @@
    ]
   },
   {
+   "code": "MBF",
+   "aboutAr": "صندوق متوازن من ميدبنك تأسس سنة 1998، يجمع بين الأسهم والدخل الثابت مع توزيع دوري.",
+   "aboutEn": "A balanced fund from MIDBANK, founded in 1998, that combines stocks and fixed income, with regular payouts."
+  },
+  {
+   "code": "CTT",
+   "aboutAr": "صندوق أسهم قطاعي يستثمر في شركات التكنولوجيا والاتصالات في البورصة المصرية.",
+   "aboutEn": "A sector fund that invests in technology and telecom companies listed in Egypt."
+  },
+  {
    "code": "SHF",
+   "aboutAr": "صندوق أسهم نشط من البنك العربي الأفريقي الدولي تأسس سنة 1998، ويهدف إلى نمو طويل الأجل.",
+   "aboutEn": "An active stock fund from Arab African International Bank, founded in 1998, for long-term growth.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782168777121-ypu55l11dfo.PDF"
@@ -3222,6 +3525,8 @@
   },
   {
    "code": "NAF",
+   "aboutAr": "صندوق متوازن من بنك الكويت الوطني - مصر، يجمع بين الأسهم والدخل الثابت مع إمكانية توزيع أرباح دورية.",
+   "aboutEn": "A balanced fund from NBK Egypt that combines stocks and fixed income, with possible regular payouts.",
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1786016222359-saxcbk27tu.pdf"
@@ -3229,12 +3534,24 @@
    ]
   },
   {
+   "code": "CTF",
+   "aboutAr": "صندوق متوازن من البنك التجاري الدولي CIB، يجمع بين الأسهم وأدوات الدخل الثابت.",
+   "aboutEn": "A balanced fund from CIB that combines stocks and fixed income."
+  },
+  {
    "code": "BCO",
+   "aboutAr": "صندوق أسهم قطاعي من بلتون، يستثمر في شركات الأغذية والتجزئة والصحة والتعليم.",
+   "aboutEn": "A sector fund from Beltone that invests in food, retail, health and education companies.",
    "documents": [
     {
      "url": "https://drive.google.com/file/d/1Dma9xP5Rsxl5jtrRWn25iR2NNEwupaxj/view?usp=drive_link"
     }
    ]
+  },
+  {
+   "code": "EBF",
+   "aboutAr": "صندوق متوازن متوافق مع الشريعة، يجمع بين الأسهم وأدوات مالية إسلامية.",
+   "aboutEn": "A Shariah-compliant balanced fund that combines stocks and Islamic instruments."
   }
  ]
 }

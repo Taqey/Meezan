@@ -13,10 +13,8 @@ internal sealed class FundRow
     public string? Logo { get; init; }
     public string Category { get; init; } = string.Empty;
     public bool IsShariah { get; init; }
-    public bool TracksIndex { get; init; }
+    public string? IndexCode { get; init; }
     public decimal? ReturnYtd { get; init; }
-    public decimal? Return3M { get; init; }
-    public decimal? Return6M { get; init; }
     public decimal? Fee { get; init; }
     public decimal? Score { get; init; }
     public decimal? Price { get; init; }
@@ -26,7 +24,7 @@ internal sealed class FundRow
     public string Manager { get; init; } = string.Empty;
     public string Currency { get; init; } = string.Empty;
 
-    public FundCard ToCard() => new(Code, NameAr, NameEn, Logo, Category, IsShariah, TracksIndex, ReturnYtd, Fee, Score);
+    public FundCard ToCard() => new(Code, NameAr, NameEn, Logo, Category, IsShariah, Currency, IndexCode, ReturnYtd, Fee, Score);
 
     public FundDetailDto ToDetail(IReadOnlyList<ChartRange> ranges) => new(Code, ReadSql.IsEnglish ? NameEn : NameAr, CategoryName ?? "", Manager, Currency, IsShariah, ranges)
     {
@@ -34,8 +32,6 @@ internal sealed class FundRow
         Price = Price,
         ChangePct = ChangePct,
         ReturnYtd = ReturnYtd,
-        Return3M = Return3M,
-        Return6M = Return6M,
         PriceOn = PriceOn,
         Fee = Fee,
     };
