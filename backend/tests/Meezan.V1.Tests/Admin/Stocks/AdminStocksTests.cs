@@ -28,7 +28,7 @@ public sealed class AdminStocksTests(ApiHost host) : AdminTest(host)
         (await admin.PutAsync($"/admin/stocks/{ticker}", new { officialNameAr = "شركة جديدة", displayName = "الجديدة", currency = "EGP" })).Ok();
 
         Assert.Equal("الجديدة", (await ReadStockAsync(ticker)).NameAr);
-        Assert.Contains("الجديدة", await AuditOfAsync("Stock", ticker));
+        await AuditOfAsync("Stock", ticker, "الجديدة");
     }
 
     [Fact]

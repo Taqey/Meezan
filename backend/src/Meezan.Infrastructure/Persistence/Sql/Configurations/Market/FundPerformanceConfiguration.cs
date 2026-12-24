@@ -16,9 +16,6 @@ internal sealed class FundPerformanceConfiguration : IEntityTypeConfiguration<Fu
         builder.HasOne<Fund>().WithOne(x => x.Performance).HasForeignKey<FundPerformance>(x => x.FundId).OnDelete(DeleteBehavior.Cascade);
         builder.Property(x => x.Price).IsPrice();
         builder.Property(x => x.ChangePct).IsPercent();
-        builder.Property(x => x.Return1M).IsPercent();
-        builder.Property(x => x.Return3M).IsPercent();
-        builder.Property(x => x.Return6M).IsPercent();
         builder.Property(x => x.Return1Y).IsPercent();
         builder.Property(x => x.Return3Y).IsPercent();
         builder.Property(x => x.Volatility).IsPercent();

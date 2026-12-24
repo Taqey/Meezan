@@ -7,7 +7,7 @@ using MongoDB.Driver;
 namespace Meezan.Infrastructure.Outbox;
 
 /// <summary>Does what a message says. Running the same message twice leaves the same result.</summary>
-internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, MeezanMongoContext mongo)
+internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, FundNumbersRefresher funds, MeezanMongoContext mongo)
 {
     public async Task HandleAsync(OutboxRow row, CancellationToken cancellationToken)
     {
@@ -18,6 +18,12 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
                 break;
             case PricesRecorded recorded:
                 await prices.UpsertAsync(recorded.Kind, recorded.Code, recorded.Points, cancellationToken);
+                if (recorded.Kind == PriceSeriesKind.Fund)
+                {
+                    await funds.RefreshAsync(recorded.Code, cancellationToken);
+                    await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
+                }
+
                 await cache.RemoveByTagAsync(HistoryTag(recorded), cancellationToken);
                 break;
             case ShariahReportChanged report:

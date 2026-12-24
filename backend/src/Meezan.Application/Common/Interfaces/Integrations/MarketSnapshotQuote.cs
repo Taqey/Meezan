@@ -6,4 +6,5 @@ public sealed record MarketSnapshotQuote(
     decimal? Change,
     decimal? ChangePct,
     bool IsUp,
-    string? SourceDateText);
+    string? SourceDateText,
+    DateTime? TradedAt = null);

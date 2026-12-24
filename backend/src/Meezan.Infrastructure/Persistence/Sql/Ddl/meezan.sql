@@ -1651,7 +1651,94 @@ IF NOT EXISTS (
 )
 BEGIN
     INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
-    VALUES (N'20261223230027_InitialMeezan', N'10.0.12');
+    VALUES (N'20261223230027_InitialMeezan', N'10.0.16');
+END;
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    DECLARE @var nvarchar(max);
+    SELECT @var = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[market].[FundPerformance]') AND [c].[name] = N'Return1M');
+    IF @var IS NOT NULL EXEC(N'ALTER TABLE [market].[FundPerformance] DROP CONSTRAINT ' + @var + ';');
+    ALTER TABLE [market].[FundPerformance] DROP COLUMN [Return1M];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    DECLARE @var1 nvarchar(max);
+    SELECT @var1 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[market].[FundPerformance]') AND [c].[name] = N'Return3M');
+    IF @var1 IS NOT NULL EXEC(N'ALTER TABLE [market].[FundPerformance] DROP CONSTRAINT ' + @var1 + ';');
+    ALTER TABLE [market].[FundPerformance] DROP COLUMN [Return3M];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    DECLARE @var2 nvarchar(max);
+    SELECT @var2 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[market].[FundPerformance]') AND [c].[name] = N'Return6M');
+    IF @var2 IS NOT NULL EXEC(N'ALTER TABLE [market].[FundPerformance] DROP CONSTRAINT ' + @var2 + ';');
+    ALTER TABLE [market].[FundPerformance] DROP COLUMN [Return6M];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    ALTER TABLE [market].[FundPerformance] ADD [Return1YSource] nvarchar(24) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    ALTER TABLE [market].[FundPerformance] ADD [Return3YSource] nvarchar(24) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [market].[FundPerformance] ADD CONSTRAINT [CK_FundPerformance_Return1YSource] CHECK ([Return1YSource] IN (N''history'', N''provider''))');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [market].[FundPerformance] ADD CONSTRAINT [CK_FundPerformance_Return3YSource] CHECK ([Return3YSource] IN (N''history'', N''provider''))');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224041417_FundReturnSources'
+)
+BEGIN
+    INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
+    VALUES (N'20261224041417_FundReturnSources', N'10.0.16');
 END;
 
 COMMIT;

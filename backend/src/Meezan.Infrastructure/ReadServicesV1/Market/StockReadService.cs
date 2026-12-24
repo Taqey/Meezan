@@ -1,6 +1,7 @@
 using Dapper;
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Contracts.Market;
 using Meezan.Application.V1.Market.ReadServices;
 using Meezan.Infrastructure.NoSqlV1;
@@ -10,7 +11,7 @@ using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Market;
 
-internal sealed class StockReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IPriceSeriesReadService prices, IAppCache cache) : IStockReadService
+internal sealed class StockReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IPriceSeriesReadService prices, IAppCache cache, TimeProvider time) : IStockReadService
 {
     private const string AllSql = """
         SELECT s.Id, s.Ticker, s.NameAr, s.NameEn, s.Logo, s.Currency, s.SectorId, q.Price, q.ChangePct, q.MarketCap, f.Pe, f.Peg, f.Pb, f.Eps, v.GapPct, v.Method, h.State
@@ -54,7 +55,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
         """;
 
     private const string IndicesSql = """
-        SELECT i.Code, CASE WHEN @Lang = 'en' THEN i.NameEn ELSE i.NameAr END AS Name, i.Value, i.ChangePct,
+        SELECT i.Code, CASE WHEN @Lang = 'en' THEN i.NameEn ELSE i.NameAr END AS Name, i.Value, i.ChangePct, i.AsOf,
                (SELECT COUNT(*) FROM market.IndexConstituents c WHERE c.IndexId = i.Id) AS Stocks
         FROM market.Indices i ORDER BY i.Id;
         """;
@@ -115,7 +116,11 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
     {
         var language = ReadSql.Language;
         return await cache.ReadAsync(connections, $"market:indices:{language}", CachePolicy.Market, [CacheTags.Indices], async (connection, token) =>
-            (await ReadSql.ListAsync<IndexRow>(connection, IndicesSql, new { Lang = language }, token)).ConvertAll(r => r.ToDto()), cancellationToken);
+        {
+            var rows = await ReadSql.ListAsync<IndexRow>(connection, IndicesSql, new { Lang = language }, token);
+            var newest = rows.Max(r => r.AsOf);
+            return rows.ConvertAll(r => r.ToDto(newest, time.CairoToday()));
+        }, cancellationToken);
     }
 
     public async Task<IReadOnlyList<SectorRowDto>> GetSectorsAsync(CancellationToken cancellationToken = default)

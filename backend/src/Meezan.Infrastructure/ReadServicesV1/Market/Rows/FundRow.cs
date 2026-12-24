@@ -1,5 +1,7 @@
 using Meezan.Application.V1.Contracts.Market;
 using Meezan.Application.V1.Market.ReadServices;
+using Meezan.Domain.Market;
+using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Market.Rows;
@@ -20,6 +22,9 @@ internal sealed class FundRow
     public decimal? Size { get; init; }
     public decimal? Score { get; init; }
     public decimal? Price { get; init; }
+    public DateOnly? PriceOn { get; init; }
+    public string? Return1YSource { get; init; }
+    public string? Return3YSource { get; init; }
     public decimal? ChangePct { get; init; }
     public string? CategoryName { get; init; }
     public string Manager { get; init; } = string.Empty;
@@ -33,7 +38,9 @@ internal sealed class FundRow
 
     public FundDetailDto ToDetail(IReadOnlyList<ChartRange> ranges) => new(Code, ReadSql.IsEnglish ? NameEn : NameAr, CategoryName ?? "", Manager, Currency, IsShariah, ranges)
     {
-        Logo = Logo, Price = Price, ChangePct = ChangePct, Return1Y = Return1Y, Return3Y = Return3Y, Risk = RiskLevel, MaxDrawdown = MaxDrawdown,
+        Logo = Logo, Price = Price, ChangePct = ChangePct, Return1Y = Return1Y, Return3Y = Return3Y, PriceOn = PriceOn, Return1YSource = Source(Return1YSource), Return3YSource = Source(Return3YSource), Risk = RiskLevel, MaxDrawdown = MaxDrawdown,
         Volatility = Volatility, Size = Size, Fee = Fee, Minimum = Minimum, StartYear = InceptionOn?.Year,
     };
+
+    private static ReturnSource? Source(string? text) => text is null ? null : WireEnums.Parse<ReturnSource>(text);
 }

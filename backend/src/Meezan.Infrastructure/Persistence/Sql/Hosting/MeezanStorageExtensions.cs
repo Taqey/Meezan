@@ -35,6 +35,7 @@ public static class MeezanStorageExtensions
         services.AddAppCache(options.Redis);
 
         services.AddSingleton<OutboxStore>();
+        services.AddSingleton<FundNumbersRefresher>();
         services.AddSingleton<OutboxHandler>();
         services.AddHostedService<OutboxWorker>();
         return services;

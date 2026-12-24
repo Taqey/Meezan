@@ -35,7 +35,8 @@ public sealed class SchemaTests
             await SqlDatabase.ExecuteAsync(batch);
         }
 
-        Assert.Equal(1, await SqlDatabase.ScalarAsync<int>("SELECT COUNT(*) FROM app.__MeezanMigrations"));
+        await using var context = SqlDatabase.NewContext();
+        Assert.Equal(context.Database.GetMigrations().Count(), await SqlDatabase.ScalarAsync<int>("SELECT COUNT(*) FROM app.__MeezanMigrations"));
     }
 
     [Fact]
