@@ -11,6 +11,12 @@ public static class FundCategoryRules
         .NotEmpty().WithMessage(_ => Messages.CategoryNamesRule)
         .MaximumLength(100).WithMessage(_ => Messages.CategoryNamesRule);
 
+    /// <summary>Lowercase words joined by dashes, as in a web address.</summary>
+    public static IRuleBuilderOptions<T, string> IsSlug<T>(this IRuleBuilder<T, string> rule) => rule
+        .NotEmpty().WithMessage(_ => Messages.CategorySlugRule)
+        .Matches("^[a-z0-9]+(-[a-z0-9]+)*$").WithMessage(_ => Messages.CategorySlugRule)
+        .MaximumLength(60).WithMessage(_ => Messages.CategorySlugRule);
+
     public static IRuleBuilderOptions<T, int> IsSortOrder<T>(this IRuleBuilder<T, int> rule) => rule.InclusiveBetween(0, 1000).WithMessage(_ => Messages.InvalidRequest);
 
     public static IRuleBuilderOptions<T, IReadOnlyList<string>> IsFundCodes<T>(this IRuleBuilder<T, IReadOnlyList<string>> rule) => rule

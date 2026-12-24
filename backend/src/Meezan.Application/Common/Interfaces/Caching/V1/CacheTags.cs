@@ -13,6 +13,7 @@ public static class CacheTags
     public const string Shariah = "shariah";
     public const string Assumptions = "assumptions";
     public const string Legal = "legal";
+    public const string Lessons = "lessons";
     public const string Categories = "categories";
     public const string UserPrefix = "user:";
 

@@ -226,4 +226,43 @@ public sealed class AuthTests(ApiHost host) : ApiTest(host)
         Assert.Equal("Sign in first.", (await caller.GetAsync("/me")).Message);
         Assert.Equal("We could not find it.", (await caller.GetAsync("/nowhere")).Expect(HttpStatusCode.NotFound).Message);
     }
+
+    [Fact]
+    public async Task A_refusal_says_whether_the_password_or_the_code_was_wrong()
+    {
+        var email = NewEmail();
+        var caller = await SignUpAsync(email);
+        await RefusedAsync("wrongPassword", caller.PostAsync("/auth/password", new { current = "wrong-one1", next = "brand-new1" }));
+        await RefusedAsync("wrongPassword", caller.DeleteAsync("/me", new { password = "wrong-one1" }));
+
+        var key = (await caller.PostAsync("/auth/2fa/setup")).Ok().Data.Text("key");
+        var code = Authenticator.Code(key);
+        await RefusedAsync("wrongCode", caller.PostAsync("/auth/2fa/enable", new { code = Wrong(code) }));
+        (await caller.PostAsync("/auth/2fa/enable", new { code })).Ok();
+        await RefusedAsync("wrongPassword", caller.PostAsync("/auth/2fa/disable", new { password = "wrong-one1", code }));
+        await RefusedAsync("wrongCode", caller.PostAsync("/auth/2fa/disable", new { password = Password, code = Wrong(code) }));
+
+        var challengeToken = (await Guest().PostAsync("/auth/login", new { email, password = Password })).Ok().Data.Text("challengeToken");
+        await RefusedAsync("wrongCode", Guest().PostAsync("/auth/2fa/login", new { challengeToken, code = Wrong(code) }));
+    }
+
+    [Fact]
+    public async Task A_wrong_email_code_has_its_own_key_but_login_never_says_which_part_was_wrong()
+    {
+        var email = NewEmail();
+        (await Guest().PostAsync("/auth/register", Registration(email))).Ok();
+        await RefusedAsync("wrongCode", Guest().PostAsync("/auth/verify-email", new { email, code = Wrong(CodeSentTo(email)) }));
+        await RefusedAsync("wrongCode", Guest().PostAsync("/auth/verify-email", new { email = NewEmail(), code = "123456" }));
+        await RefusedAsync("wrongCode", Guest().PostAsync("/auth/reset/verify", new { email, code = "123456" }));
+
+        foreach (var (who, password) in new[] { (email, "wrong-one1"), (NewEmail(), Password) })
+        {
+            var reply = (await Guest().PostAsync("/auth/login", new { email = who, password })).Expect(HttpStatusCode.BadRequest);
+            Assert.False(reply.Body.TryGetProperty("code", out _));
+        }
+    }
+
+    private static string Wrong(string code) => code == "000000" ? "000001" : "000000";
+
+    private static async Task RefusedAsync(string code, Task<ApiReply> reply) => Assert.Equal(code, (await reply).Expect(HttpStatusCode.BadRequest).Body.TryGetProperty("code", out var found) ? found.GetString() : null);
 }

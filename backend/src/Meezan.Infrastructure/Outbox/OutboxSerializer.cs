@@ -14,6 +14,8 @@ internal static class OutboxSerializer
         ["shariah.report-changed"] = typeof(ShariahReportChanged),
         ["fund.description-changed"] = typeof(FundDescriptionChanged),
         ["fund.details-fetched"] = typeof(FundDetailsFetched),
+        ["lesson.saved"] = typeof(LessonSaved),
+        ["lesson.deleted"] = typeof(LessonDeleted),
         ["sync.run-recorded"] = typeof(SyncRunRecorded),
         ["audit.recorded"] = typeof(AuditRecorded)
     };

@@ -37,8 +37,9 @@ public sealed class AddNewFundsCommandHandler(IUnitOfWork work, IFundSource sour
             }
 
             var fund = new Fund { Code = from.Code, OfficialNameAr = from.NameAr, AssetManager = manager, IsShariah = from.IsShariah == true, IsActive = from.IsActive };
-            var history = FundHistory.Clean(await source.GetHistoryAsync(from.Id, cancellationToken), from.Price, from.Kind, tally.Note);
-            if (FundUpdate.ApplyPrice(fund, from, time.CairoToday(), time.UtcNow()) is { } note) tally.Note(note);
+            var history = FundHistory.Clean(await source.GetHistoryAsync(from.Id, onlyRecent: false, cancellationToken), time.CairoToday(), from.Price, from.Kind, tally.Note);
+            if (history.Count > 0) fund.Performance = new() { Price = history[^1].Price, PriceOn = history[^1].Day, UpdatedAt = time.UtcNow() };
+            else tally.Note($"{fund.Code}: REVIEW, it came without a price that has a date.");
             FundUpdate.ApplyDetails(fund, from);
             FundUpdate.ApplyCategory(fund, from.Kind, categories, time.UtcNow());
             work.Funds.Add(fund);
