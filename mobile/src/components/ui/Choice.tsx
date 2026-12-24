@@ -11,7 +11,7 @@ interface ChoiceProps {
 
 /** A full-width answer. */
 export function Choice({ on, title, note, many, onPress }: ChoiceProps) {
-  const color = on ? 'onPrimary' : 'text';
+  const color = on ? 'onAccent' : 'text';
   return (
     <ChoiceBox on={on} onPress={onPress} many={many} label={note ? `${title}. ${note}` : title} style={{ minHeight: 78, paddingVertical: 12 }}>
       <Txt size={18} weight="display" color={color}>{title}</Txt>

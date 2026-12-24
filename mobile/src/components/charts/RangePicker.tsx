@@ -25,8 +25,8 @@ export function RangePicker({ value, ranges, available, onChange }: RangePickerP
         const on = range === value;
         const off = !available.includes(range);
         return (
-          <Tap key={range} onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ flexGrow: 1, minHeight: 44, paddingHorizontal: side, borderRadius: 99, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent', opacity: off ? 0.38 : 1 }}>
-            <Txt size={size} numberOfLines={1} weight="semibold" align="center" color={on ? 'onPrimary' : 'text'} maxFontSizeMultiplier={1}>{t(`range.${range}.short` as TextKey)}</Txt>
+          <Tap key={range} onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ flexGrow: 1, minHeight: 44, paddingHorizontal: side, borderRadius: 99, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.accent : 'transparent', opacity: off ? 0.38 : 1 }}>
+            <Txt size={size} numberOfLines={1} weight="semibold" align="center" color={on ? 'onAccent' : 'text'} maxFontSizeMultiplier={1}>{t(`range.${range}.short` as TextKey)}</Txt>
           </Tap>
         );
       })}

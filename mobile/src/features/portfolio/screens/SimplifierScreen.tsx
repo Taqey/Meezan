@@ -49,7 +49,7 @@ export function SimplifierScreen() {
       <Title title={t('simplifier.title')} note={t('simplifier.note')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
         {tickers.map((x) => <Chip key={x} on title={`${x} ×`} label={t('simplifier.removeOne', { name: x })} onPress={() => toggle(x)} />)}
-        <Chip title={t('simplifier.add')} testID="add-stock" onPress={() => router.push('/markets/stocks/list')} />
+        <Btn small paired title={t('simplifier.add')} testID="add-stock" onPress={() => router.push('/markets/stocks/list')} />
       </View>
       {data?.skipped.length ? <Hint text={t('simplifier.skipped', { names: data.skipped.join('، ') })} style={{ marginTop: 8 }} /> : null}
       {!tickers.length ? <Txt align="center" color="muted" style={{ marginTop: 36 }}>{t('simplifier.empty')}</Txt> : (

@@ -46,7 +46,7 @@ export function FilterSheet({ open, onClose, scope, search, value, onApply }: Fi
   return (
     <BottomSheet
       open={open} onClose={onClose} title={t('filter.title')} tall
-      footer={<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Btn testID="apply-filter" style={{ flex: 1 }} paired size={17} disabled={total === 0} title={total === undefined ? t('common.wait') : total ? t('filter.show', { stocks: count('stock', total) }) : t('filter.none')} onPress={() => { onApply(draft); onClose(); }} /><LinkBtn title={t('filter.clearAll')} disabled={!filterCount(draft)} onPress={() => setDraft(noFilter)} /></View>}
+      footer={<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Btn testID="apply-filter" style={{ flex: 1 }} paired disabled={total === 0} title={total === undefined ? t('common.wait') : total ? t('filter.show', { stocks: count('stock', total) }) : t('filter.none')} onPress={() => { onApply(draft); onClose(); }} /><LinkBtn title={t('filter.clearAll')} disabled={!filterCount(draft)} onPress={() => setDraft(noFilter)} /></View>}
     >
       {!facets ? <ListBones rows={6} /> : (
         <>

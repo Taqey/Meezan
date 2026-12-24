@@ -16,7 +16,7 @@ export function AdviceCard({ advice: { title, lines, goal }, my }: { advice: Adv
     <Card style={{ paddingHorizontal: 18, paddingVertical: 16 }}>
       <Txt testID="advice" size={19} weight="display">{title}</Txt>
       {lines.map((x) => <Txt key={x} style={{ marginTop: 6 }}>{x}</Txt>)}
-      {goal ? <Btn testID="advice-goal" kind="raised" height={50} title={t('advice.goal')} style={{ marginTop: 14 }} onPress={open} /> : null}
+      {goal ? <Btn testID="advice-goal" kind="soft" title={t('advice.goal')} style={{ marginTop: 14 }} onPress={open} /> : null}
       <Txt size={15} color="muted" style={{ marginTop: 10 }}>{t('advice.yours')}</Txt>
     </Card>
   );

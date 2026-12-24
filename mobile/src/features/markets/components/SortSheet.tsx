@@ -22,11 +22,11 @@ export function SortSheet<T extends string>({ open, onClose, options, value, onC
       <View accessibilityRole="radiogroup" style={{ gap: 8, paddingTop: 6 }}>
         {options.map((o) => {
           const on = o.key === value;
-          const color = on ? 'onPrimary' : 'muted';
+          const color = on ? 'onAccent' : 'muted';
           return (
-            <Tap key={o.key} onPress={() => { onChange(o.key); onClose(); }} role="radio" state={{ checked: on }} label={`${o.title}. ${o.note}`} testID={`sort-${o.key}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 16, paddingVertical: 9, borderRadius: 18, backgroundColor: on ? c.primary : c.sheetField }}>
-              <View style={{ flex: 1 }}><Txt weight="semibold" line={1.4} color={on ? 'onPrimary' : 'text'}>{o.title}</Txt><Txt size={14.5} color={color}>{o.note}</Txt>{o.without ? <Txt size={14.5} color={color}>{o.without}</Txt> : null}</View>
-              {on ? <Icon name="check" size={20} color="onPrimary" /> : null}
+            <Tap key={o.key} onPress={() => { onChange(o.key); onClose(); }} role="radio" state={{ checked: on }} label={`${o.title}. ${o.note}`} testID={`sort-${o.key}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 16, paddingVertical: 9, borderRadius: 18, backgroundColor: on ? c.accent : c.sheetField }}>
+              <View style={{ flex: 1 }}><Txt weight="semibold" line={1.4} color={on ? 'onAccent' : 'text'}>{o.title}</Txt><Txt size={14.5} color={color}>{o.note}</Txt>{o.without ? <Txt size={14.5} color={color}>{o.without}</Txt> : null}</View>
+              {on ? <Icon name="check" size={20} color="onAccent" /> : null}
             </Tap>
           );
         })}

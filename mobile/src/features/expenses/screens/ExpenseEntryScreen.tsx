@@ -78,7 +78,7 @@ export function ExpenseEntryScreen() {
           </View>
           <DaySwitch value={on} onChange={setOn} />
           <NumberPad extra="00" onKey={(key) => setTyped((now) => ({ amount: typeDigit(now.amount, key, now.suggested), suggested: false }))} />
-          <Btn testID="save" kind="green" title={title} disabled={!ready} phase={phase} onPress={save} />
+          <Btn testID="save" title={title} disabled={!ready} phase={phase} onPress={save} />
         </View>
       }
     >

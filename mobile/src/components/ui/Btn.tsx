@@ -14,11 +14,10 @@ import { Txt } from './Txt';
 import { useShort } from './useShort';
 
 export type BtnPhase = 'idle' | 'busy' | 'done';
-type Kind = 'primary' | 'green' | 'soft' | 'raised' | 'danger' | 'outline';
+/** Green for the action, a light green for the other one beside it. Red only deletes. */
+type Kind = 'primary' | 'soft' | 'panelSoft' | 'danger';
 
-const looks: Record<Kind, [keyof Palette | null, keyof Palette]> = {
-  primary: ['primary', 'onPrimary'], green: ['accent', 'onAccent'], soft: ['field', 'text'], raised: ['raised', 'text'], danger: ['error', 'onDanger'], outline: [null, 'onPanel'],
-};
+const looks: Record<Kind, [keyof Palette, keyof Palette]> = { primary: ['accent', 'onAccent'], soft: ['accentSoft', 'onAccentSoft'], panelSoft: ['panelSoft', 'onPanelSoft'], danger: ['error', 'onDanger'] };
 
 interface BtnProps {
   title: string;
@@ -27,8 +26,8 @@ interface BtnProps {
   phase?: BtnPhase;
   disabled?: boolean;
   icon?: ReactNode;
-  height?: number;
-  size?: number;
+  /** Inside a card or a row. There are only these two sizes. */
+  small?: boolean;
   label?: string;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -37,14 +36,14 @@ interface BtnProps {
 }
 
 /** The main button: while it works it closes into a circle, then turns into a check. A greyed button shakes when tapped. */
-export function Btn({ title, onPress, kind = 'primary', phase = 'idle', disabled, icon, height, size, label, style, testID, paired }: BtnProps) {
+export function Btn({ title, onPress, kind = 'primary', phase = 'idle', disabled, icon, small, label, style, testID, paired }: BtnProps) {
   const { c } = useTheme();
   const { t } = useLocale();
   const short = useShort();
   const { width: screen } = useWindowDimensions();
   const [back, front] = looks[kind];
-  const plain = kind === 'soft' || kind === 'raised';
-  const tall = height ?? (short ? 54 : 60);
+  const tall = small ? 46 : short ? 54 : 60;
+  const size = small ? 16 : 18;
   const [full, setFull] = useState(0);
   const width = useSharedValue(0);
   const shift = useSharedValue(0);
@@ -66,13 +65,12 @@ export function Btn({ title, onPress, kind = 'primary', phase = 'idle', disabled
       <Animated.View style={shrink}>
         <Tap
           onPress={press} scale={0.955} ripple={disabled ? false : front} label={phase === 'busy' ? t('common.wait') : (label ?? title)} state={{ disabled: !!disabled, busy: phase === 'busy' }} testID={testID}
-          style={[{ minHeight: tall, borderRadius: 99, alignItems: 'center', justifyContent: 'center', paddingHorizontal: phase === 'idle' ? (paired ? (size ? 16 : 6) : 14) : 0, backgroundColor: done ? c.accent : disabled ? c.disabled : back ? c[back] : 'transparent' },
-            kind === 'outline' && { borderWidth: 2, borderColor: c.panelOutline }]}
+          style={[{ minHeight: tall, borderRadius: 99, alignItems: 'center', justifyContent: 'center', paddingHorizontal: phase === 'idle' ? (paired ? (small ? 12 : 6) : 14) : 0, backgroundColor: done ? c.accent : disabled ? c.disabled : c[back] }]}
         >
           {phase === 'busy' ? <Spinner color={front} /> : done ? <Icon name="check" size={28} stroke={3} color="onAccent" /> : (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               {icon}
-              <Txt numberOfLines={paired ? 1 : 2} adjustsFontSizeToFit={paired} maxFontSizeMultiplier={paired ? 1.05 : 1.3} align="center" size={paired ? Math.min(size ?? (plain ? 17 : 18), screen * 0.045) : (size ?? (plain ? 17 : 18))} weight={plain ? 'semibold' : 'display'} color={disabled ? 'onDisabled' : front} style={{ flexShrink: 1 }}>{title}</Txt>
+              <Txt numberOfLines={paired ? 1 : 2} adjustsFontSizeToFit={paired} maxFontSizeMultiplier={paired ? 1.05 : 1.3} align="center" size={paired ? Math.min(size, screen * 0.045) : size} weight="display" color={disabled ? 'onDisabled' : front} style={{ flexShrink: 1 }}>{title}</Txt>
             </View>
           )}
         </Tap>

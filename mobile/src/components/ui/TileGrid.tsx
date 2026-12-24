@@ -12,7 +12,7 @@ export function TileGrid<T extends string>({ items, onPick }: { items: readonly 
     <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
       {items.map((x) => (
         <ChoiceBox key={x.key} testID={`tile-${x.key}`} on={on === x.key} label={x.title} onPress={() => { setOn(x.key); setTimeout(() => { onPick(x.key); setOn(null); }, 240); }} style={{ width: '48.4%', minHeight: 104, paddingHorizontal: 14, paddingVertical: 12 }}>
-          <View style={{ gap: 8, alignItems: 'flex-start' }}><IconTile kind={x.icon} /><Txt size={18} weight="display" line={1.3} color={on === x.key ? 'onPrimary' : 'text'}>{x.title}</Txt></View>
+          <View style={{ gap: 8, alignItems: 'flex-start' }}><IconTile kind={x.icon} /><Txt size={18} weight="display" line={1.3} color={on === x.key ? 'onAccent' : 'text'}>{x.title}</Txt></View>
         </ChoiceBox>
       ))}
     </View>

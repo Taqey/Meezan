@@ -33,7 +33,7 @@ export function NextStepPanel({ step, started, pending }: { step: NextStepDto; s
       <Txt weight="semibold" color="panelMuted">{t('assistant.now')}</Txt>
       <Txt size={27} weight="display" color="onPanel" style={{ marginVertical: 4 }}>{text.title}</Txt>
       <Txt color="panelMuted" style={{ marginBottom: 16 }}>{text.note}</Txt>
-      <Btn testID="step-action" kind="green" title={text.action} phase={phase} onPress={act} />
+      <Btn testID="step-action" title={text.action} phase={phase} onPress={act} />
     </Panel>
   );
 }

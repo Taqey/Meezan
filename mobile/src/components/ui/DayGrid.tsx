@@ -12,8 +12,8 @@ export function DayGrid({ isOn, onPick, label }: { isOn(day: number): boolean; o
         const on = isOn(day);
         return (
           <View key={day} style={{ width: `${100 / 7}%`, padding: 1.5 }}>
-            <Tap onPress={() => onPick(day)} label={String(day)} state={{ selected: on }} style={{ minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent' }}>
-              <Txt weight="semibold" align="center" color={on ? 'onPrimary' : 'text'}>{String(day)}</Txt>
+            <Tap onPress={() => onPick(day)} label={String(day)} state={{ selected: on }} style={{ minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.accent : 'transparent' }}>
+              <Txt weight="semibold" align="center" color={on ? 'onAccent' : 'text'}>{String(day)}</Txt>
             </Tap>
           </View>
         );

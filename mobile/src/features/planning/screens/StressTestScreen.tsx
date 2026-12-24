@@ -10,7 +10,7 @@ import { Panel } from '@/components/ui/Panel';
 import { PanelFact } from '@/components/ui/PanelFact';
 import { Screen } from '@/components/ui/Screen';
 import { Segmented } from '@/components/ui/Segmented';
-import { SliderField } from '@/components/ui/SliderField';
+import { WheelField } from '@/components/ui/WheelField';
 import { Title } from '@/components/ui/Title';
 import { Trouble } from '@/components/ui/Trouble';
 import { Txt } from '@/components/ui/Txt';
@@ -45,8 +45,8 @@ export function StressTestScreen() {
         {result.note ? <Txt color="panelMuted" style={{ marginBottom: 8 }}>{result.note}</Txt> : null}
         {result.facts.map(([title, value]) => <PanelFact key={title} title={title} value={value} />)}
       </Panel>
-      {shock === 'prices' ? <SliderField key="prices" value={prices} onChange={setPrices} min={5} max={100} step={5} unit="%" label={t('stress.pricesQ')} /> : null}
-      {shock === 'currency' ? <SliderField key="currency" value={currency} onChange={setCurrency} min={-40} max={100} step={5} unit="%" label={t('stress.currencyQ')} /> : null}
+      {shock === 'prices' ? <WheelField key="prices" value={prices} onChange={setPrices} min={5} max={100} step={5} unit="%" label={t('stress.pricesQ')} /> : null}
+      {shock === 'currency' ? <WheelField key="currency" value={currency} onChange={setCurrency} min={-40} max={100} step={5} unit="%" label={t('stress.currencyQ')} /> : null}
       <Hint text={result.advice} style={{ marginTop: 18 }} />
       <Disclosure title={t('common.howComputed')}>{t(`stress.${shock}.how`)}</Disclosure>
     </Screen>

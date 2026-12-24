@@ -51,9 +51,9 @@ export function CalendarSheet({ open, onClose, value, onPick, marked }: Calendar
           const off = day > today;
           return (
             <View key={day} style={{ width: `${100 / 7}%`, padding: 1.5 }}>
-              <Tap onPress={() => { onPick(day); onClose(); }} disabled={off} label={dates.full(day)} state={{ selected: on }} testID={`day-${day}`} style={{ minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.primary : 'transparent', opacity: off ? 0.3 : 1 }}>
-                <Txt weight="semibold" align="center" color={on ? 'onPrimary' : 'text'}>{String(i + 1)}</Txt>
-                {marked?.has(day) ? <View style={{ position: 'absolute', bottom: 5, width: 6, height: 6, borderRadius: 6, backgroundColor: on ? c.onPrimary : c.positive }} /> : null}
+              <Tap onPress={() => { onPick(day); onClose(); }} disabled={off} label={dates.full(day)} state={{ selected: on }} testID={`day-${day}`} style={{ minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.accent : 'transparent', opacity: off ? 0.3 : 1 }}>
+                <Txt weight="semibold" align="center" color={on ? 'onAccent' : 'text'}>{String(i + 1)}</Txt>
+                {marked?.has(day) ? <View style={{ position: 'absolute', bottom: 5, width: 6, height: 6, borderRadius: 6, backgroundColor: on ? c.onAccent : c.positive }} /> : null}
               </Tap>
             </View>
           );

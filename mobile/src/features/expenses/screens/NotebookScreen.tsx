@@ -72,7 +72,7 @@ export function NotebookScreen() {
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
         <View style={{ flex: 1 }}><Field ref={input} testID="line" label={t('notebook.example')} value={line} onChange={change} error={error || undefined} returnKeyType="done" onSubmitEditing={add} /></View>
-        <Tap onPress={add} ripple="onPrimary" scale={0.9} label={t('notebook.add')} testID="add-line" style={{ marginTop: 12, width: 66, height: 72, borderRadius: 20, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}><Icon name="plus" size={26} color="onPrimary" /></Tap>
+        <Tap onPress={add} ripple="onAccent" scale={0.9} label={t('notebook.add')} testID="add-line" style={{ marginTop: 12, width: 66, height: 72, borderRadius: 20, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}><Icon name="plus" size={26} color="onAccent" /></Tap>
       </View>
       <NotebookRows rows={book.rows} onKind={setAsking} onRemove={(x) => book.remove(x.id)} onEdit={(x) => { book.remove(x.id); book.setDay(x.on); setLine(`${x.text} ${x.amount}`); input.current?.focus(); }} />
       <CalendarSheet key={String(calendar)} open={calendar} onClose={() => setCalendar(false)} value={book.day} onPick={book.setDay} marked={new Set(book.rows.map((x) => x.on))} />

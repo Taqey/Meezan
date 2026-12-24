@@ -65,8 +65,8 @@ function Details({ data }: { data: EmergencyDto }) {
           <Txt size={18} weight="semibold">{t('essentials.title')}</Txt>
           <Txt size={16} color="muted" style={{ marginTop: 2 }}>{t('essentials.askNote')}</Txt>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-            <Btn testID="essentials-answer" paired height={48} title={t('essentials.answer')} style={{ flex: 1 }} onPress={() => router.push('/setup/essentials')} />
-            <Btn testID="essentials-later" kind="raised" paired height={48} title={t('common.later')} style={{ flex: 1 }} onPress={() => later.putOff({ essentials: true })} />
+            <Btn testID="essentials-answer" paired small title={t('essentials.answer')} style={{ flex: 1 }} onPress={() => router.push('/setup/essentials')} />
+            <Btn testID="essentials-later" kind="soft" paired small title={t('common.later')} style={{ flex: 1 }} onPress={() => later.putOff({ essentials: true })} />
           </View>
         </Card>
       ) : null}

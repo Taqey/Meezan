@@ -26,7 +26,7 @@ interface ChoiceBoxProps {
 }
 
 /** The shared body of chips and choice boxes. */
-export function ChoiceBox({ on, onPress, children, label, style, surface = 'field', fill = 'primary', many, disabled, testID }: ChoiceBoxProps) {
+export function ChoiceBox({ on, onPress, children, label, style, surface = 'field', fill = 'accent', many, disabled, testID }: ChoiceBoxProps) {
   const { c } = useTheme();
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });

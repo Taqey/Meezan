@@ -23,7 +23,7 @@ interface ChipProps {
   tight?: boolean;
 }
 
-export function Chip({ title, extra, on = false, onPress, fill = 'primary', surface, textColor = 'text', onColor = 'onPrimary', many, disabled, label, style, size = 16, testID, tight }: ChipProps) {
+export function Chip({ title, extra, on = false, onPress, fill = 'accent', surface, textColor = 'text', onColor = 'onAccent', many, disabled, label, style, size = 16, testID, tight }: ChipProps) {
   const color = on ? onColor : textColor;
   return (
     <ChoiceBox on={on} onPress={onPress} fill={fill} surface={surface} many={many} testID={testID} disabled={disabled} label={label ?? (extra ? `${title} ${extra}` : title)} style={[{ minHeight: 46, borderRadius: 99, paddingHorizontal: 16 }, style]}>

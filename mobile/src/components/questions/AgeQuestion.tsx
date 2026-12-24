@@ -3,7 +3,7 @@ import { useLocale } from '@/providers/useLocale';
 import { Btn } from '../ui/Btn';
 import { Header } from '../ui/Header';
 import { Screen } from '../ui/Screen';
-import { SliderField } from '../ui/SliderField';
+import { WheelField } from '../ui/WheelField';
 import { Title } from '../ui/Title';
 import type { QuestionProps } from './QuestionProps';
 
@@ -13,7 +13,7 @@ export function AgeQuestion({ value, onDone, onBack, middle, submit, phase }: Qu
   return (
     <Screen header={<Header onBack={onBack} middle={middle} />} footer={<Btn testID="next" title={submit ?? t('common.continue')} phase={phase} onPress={() => onDone(age)} />}>
       <Title title={t('age.title')} note={t('age.note')} />
-      <SliderField value={age} onChange={setAge} min={16} max={80} step={1} unit={t('age.unit')} label={t('age.title')} />
+      <WheelField value={age} onChange={setAge} min={18} max={80} step={1} unit={t('age.unit')} label={t('age.title')} />
     </Screen>
   );
 }

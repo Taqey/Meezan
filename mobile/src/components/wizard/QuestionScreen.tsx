@@ -16,7 +16,7 @@ import { MonthGrid } from '../ui/MonthGrid';
 import { NumberPad } from '../ui/NumberPad';
 import { QuickAmounts } from '../ui/QuickAmounts';
 import { Screen } from '../ui/Screen';
-import { SliderField } from '../ui/SliderField';
+import { WheelField } from '../ui/WheelField';
 import { Title } from '../ui/Title';
 import { typeDigit } from '../ui/typeDigit';
 import type { Answer, Question } from './Question';
@@ -66,7 +66,7 @@ export function QuestionScreen({ question: q, value, onAnswer, onBack, context, 
     return (
       <Screen way={way} header={head} footer={<Btn testID="next" title={next} phase={phase} onPress={() => onAnswer(v)} />}>
         {title}
-        <SliderField value={v} onChange={setPicked} min={q.min} max={q.max} step={q.step} unit={q.unit} label={q.title} />
+        <WheelField value={v} onChange={setPicked} min={q.min} max={q.max} step={q.step} unit={q.unit} label={q.title} />
       </Screen>
     );
   }

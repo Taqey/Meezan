@@ -44,15 +44,15 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const urgent = gap || over;
   // The division already says it, with its button.
   const move = !over && home.nextStep.code === 'fillEmergency' && (now.division?.emergency?.amount ?? 0) > 0;
-  const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'outline' : 'green'} height={58} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
-  const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'green' : 'outline'} height={58} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
+  const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'panelSoft' : 'primary'} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
+  const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'primary' : 'panelSoft'} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
   return (
     <TabScreen
       tab={0}
       top={
         <HomeTop title={title} hasNotices={home.hasNotices || news.length > 0}>
           <InHand amount={now.inHand} next={next} onWhy={() => setWhy(true)} />
-          {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
+          {gap ? <Btn title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
             {noIncome ? [receive, record] : [record, receive]}
           </View>

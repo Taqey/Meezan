@@ -12,7 +12,7 @@ export function PayoutCard({ item, onReceive }: { item: CommitmentDto; onReceive
     <Card style={{ borderRadius: 26, paddingHorizontal: 20, paddingVertical: 18, marginTop: 14 }}>
       <Txt size={19} weight="display">{t('commitments.payoutTitle')}</Txt>
       <Txt color="muted" style={{ marginTop: 4, marginBottom: 14 }}>{t('commitments.payoutNote', { payout: money(item.gameya?.payout ?? 0), owed: money(item.owedAfterPayout ?? 0) })}</Txt>
-      <Btn title={t('commitments.payoutGot')} height={52} onPress={onReceive} />
+      <Btn title={t('commitments.payoutGot')} onPress={onReceive} />
     </Card>
   );
 }

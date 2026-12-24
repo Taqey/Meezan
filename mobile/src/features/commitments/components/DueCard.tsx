@@ -17,7 +17,7 @@ export function DueCard({ item, onPay }: { item: CommitmentDto; onPay(): void })
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.surface, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 12, marginTop: 12 }}>
       <View style={{ flex: 1 }}><Txt weight="semibold">{item.name || t(`commitment.${item.type}`)}</Txt><Txt size={15} color="muted">{item.dueDayKnown ? due(item.nextDue) : t('commitments.dueThisMonth')}</Txt></View>
       <Txt weight="semibold">{money(item.amount)}</Txt>
-      <Btn testID={`pay-${item.type}`} title={t('commitments.pay')} height={46} size={16} style={{ width: 92 }} onPress={onPay} />
+      <Btn testID={`pay-${item.type}`} title={t('commitments.pay')} small style={{ width: 92 }} onPress={onPay} />
     </View>
   );
 }

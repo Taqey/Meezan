@@ -20,7 +20,7 @@ export function CardAmountSheet({ open, amount, onClose, onPay }: CardAmountShee
   const [busy, setBusy] = useState(false);
   const pay = async () => { if (busy) return; setBusy(true); await onPay(typed.amount); setBusy(false); };
   return (
-    <BottomSheet open={open} onClose={onClose} title={t('task.cardTitle')} footer={<Btn testID="card-pay" kind="green" title={typed.amount ? t('task.pay') : t('amount.type')} disabled={!typed.amount} phase={busy ? 'busy' : 'idle'} onPress={() => void pay()} />}>
+    <BottomSheet open={open} onClose={onClose} title={t('task.cardTitle')} footer={<Btn testID="card-pay" title={typed.amount ? t('task.pay') : t('amount.type')} disabled={!typed.amount} phase={busy ? 'busy' : 'idle'} onPress={() => void pay()} />}>
       <AmountDisplay value={typed.amount} unit={t('common.pounds')} />
       <NumberPad extra="000" onKey={(key) => setTyped((now) => ({ amount: typeDigit(now.amount, key, now.fresh), fresh: false }))} />
     </BottomSheet>

@@ -17,6 +17,9 @@ export interface DockItem {
   icon: IconName;
 }
 
+/** The lean of the logo's bars. The word and the icon stay upright. */
+const SLANT = '-12deg';
+
 /** Five icons joined to the bottom edge. Only the open section shows its word, and the green slides to it. */
 export function Dock({ items, active, onSelect }: { items: readonly DockItem[]; active: number; onSelect(index: number): void }) {
   const { c } = useTheme();
@@ -32,11 +35,11 @@ export function Dock({ items, active, onSelect }: { items: readonly DockItem[]; 
     x.set(first ? place.x : withTiming(place.x, { duration: 240, easing: ease }));
     width.set(first ? place.width : withTiming(place.width, { duration: 240, easing: ease }));
   }, [place, width, x]);
-  const marker = useAnimatedStyle(() => ({ width: width.value, transform: [{ translateX: x.value }] }));
+  const marker = useAnimatedStyle(() => ({ width: width.value, transform: [{ translateX: x.value }, { skewX: SLANT }] }));
   return (
     <View accessibilityRole="tablist" accessibilityLabel={t('dock.label')} style={{ backgroundColor: c.dock, borderTopWidth: 1, borderTopColor: c.separator, paddingBottom: Math.max(edge.bottom, 14), paddingTop: 8 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: 10 }}>
-        <Ltr pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }}><Animated.View style={[{ position: 'absolute', start: 0, top: 0, bottom: 0, borderRadius: 99, backgroundColor: c.accent }, marker]} /></Ltr>
+        <Ltr pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }}><Animated.View style={[{ position: 'absolute', start: 0, top: 0, bottom: 0, borderRadius: 14, backgroundColor: c.accent }, marker]} /></Ltr>
         {items.map((item, i) => {
           const on = i === active;
           return (

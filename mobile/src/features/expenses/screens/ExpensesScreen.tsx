@@ -45,7 +45,7 @@ function Ready() {
   const latest = useLatestExpenses();
   const compares = (stats.data?.periods.filter((p) => p.total > 0).length ?? 0) > 1;
   return (
-    <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} height={44} size={15} paired style={{ width: 132 }} onPress={() => router.push('/expense')} />}>
+    <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} small paired style={{ width: 132 }} onPress={() => router.push('/expense')} />}>
       <HiddenBanner />
       {compares || !stats.data ? <ExpenseCharts key="year" /> : (
         <View>
