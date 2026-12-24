@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { Keyboard, Platform, TextInput, View } from 'react-native';
 import type { TextInputInstance } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { buzz } from '@/lib/haptics/buzz';
@@ -27,7 +27,12 @@ export function CodeInput({ onCode, onAccepted, errorText }: CodeInputProps) {
   const [focused, setFocused] = useState(false);
   const input = useRef<TextInputInstance>(null);
   const shift = useSharedValue(0);
-  useEffect(() => { const timer = setTimeout(() => input.current?.focus(), 480); return () => clearTimeout(timer); }, []);
+  useEffect(() => {
+    const first = setTimeout(() => input.current?.focus(), 480);
+    // Android ignores the keyboard request while the last screen's keyboard is still closing, and the box then looks ready but is not.
+    const again = setTimeout(() => { if (Platform.OS === 'android' && !Keyboard.isVisible()) { input.current?.blur(); input.current?.focus(); } }, 1100);
+    return () => { clearTimeout(first); clearTimeout(again); };
+  }, []);
   const change = (text: string) => {
     if (state !== 'typing') return;
     const next = text.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '').slice(0, LENGTH);
