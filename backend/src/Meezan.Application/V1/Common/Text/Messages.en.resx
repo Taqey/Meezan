@@ -179,4 +179,8 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="AuditRule" xml:space="preserve"><value>Choose which log to read.</value></data>
   <data name="FewFundsRule" xml:space="preserve"><value>Send from 1 to 3 funds at a time.</value></data>
   <data name="DetailsRequired" xml:space="preserve"><value>Complete your details and accept the terms first.</value></data>
+  <data name="LessonBodyRule" xml:space="preserve"><value>Check the lesson: track, title and text, and every question with at least two options and a right answer.</value></data>
+  <data name="LessonNotFound" xml:space="preserve"><value>This lesson does not exist.</value></data>
+  <data name="RateRule" xml:space="preserve"><value>Write a rate from 0 to 1000.</value></data>
+  <data name="SourceRule" xml:space="preserve"><value>Write the source and its date.</value></data>
 </root>

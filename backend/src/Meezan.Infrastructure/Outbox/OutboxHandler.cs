@@ -29,6 +29,13 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
             case FundDetailsFetched details:
                 await WriteDetailsAsync(details, cancellationToken);
                 break;
+            case LessonSaved lesson:
+                await WriteLessonAsync(lesson, cancellationToken);
+                break;
+            case LessonDeleted lesson:
+                await mongo.Lessons.DeleteOneAsync(x => x.Id == lesson.Slug, cancellationToken);
+                await cache.RemoveByTagAsync(CacheTags.Lessons, cancellationToken);
+                break;
             case SyncRunRecorded run:
                 await WriteRunAsync(row.Id, run, cancellationToken);
                 break;
@@ -66,6 +73,18 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
         if (details.DescriptionAr is not null) await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund && !x.IsWrittenByHand, set.Set(x => x.DescriptionAr, details.DescriptionAr).Set(x => x.DescriptionEn, details.DescriptionEn), cancellationToken: cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Fund(fund), cancellationToken);
+    }
+
+    private async Task WriteLessonAsync(LessonSaved lesson, CancellationToken cancellationToken)
+    {
+        var document = new LessonDocument
+        {
+            Id = lesson.Slug, Track = lesson.Track, TrackTitleAr = lesson.TrackTitleAr, TrackOrder = lesson.TrackOrder, SortOrder = lesson.SortOrder, TitleAr = lesson.TitleAr, TitleEn = lesson.TitleEn, SummaryAr = lesson.SummaryAr,
+            BodyAr = lesson.BodyAr, BodyEn = lesson.BodyEn, VisualKey = lesson.VisualKey, ActionRoute = lesson.ActionRoute, ActionLabelAr = lesson.ActionLabelAr, IsPublished = lesson.IsPublished, UpdatedAt = lesson.UpdatedAt,
+            Quiz = [.. lesson.Quiz.Select(q => new LessonQuestion { TextAr = q.TextAr, TextEn = q.TextEn, OptionsAr = [.. q.OptionsAr], OptionsEn = [.. q.OptionsEn], CorrectOption = q.CorrectOption })]
+        };
+        await mongo.Lessons.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
+        await cache.RemoveByTagAsync(CacheTags.Lessons, cancellationToken);
     }
 
     private Task WriteRunAsync(long id, SyncRunRecorded run, CancellationToken cancellationToken)

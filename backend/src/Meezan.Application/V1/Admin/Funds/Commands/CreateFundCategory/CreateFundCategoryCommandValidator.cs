@@ -9,7 +9,7 @@ public sealed class CreateFundCategoryCommandValidator : AbstractValidator<Creat
 {
     public CreateFundCategoryCommandValidator()
     {
-        RuleFor(x => x.Body.Slug).NotEmpty().WithMessage(_ => Messages.CategorySlugRule).Matches("^[a-z0-9]+(-[a-z0-9]+)*$").WithMessage(_ => Messages.CategorySlugRule).MaximumLength(60).WithMessage(_ => Messages.CategorySlugRule);
+        RuleFor(x => x.Body.Slug).IsSlug();
         RuleFor(x => x.Body.NameAr).IsCategoryName();
         RuleFor(x => x.Body.NameEn).IsCategoryName();
         RuleFor(x => x.Body.SortOrder).IsSortOrder();

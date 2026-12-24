@@ -14,7 +14,8 @@ public static class AuditEntities
     public const string FundCategoryFunds = "FundCategoryFunds";
     public const string AssetManager = "AssetManager";
     public const string Lesson = "Lesson";
-    public const string Setting = "Setting";
+    public const string Assumption = "Assumption";
+    public const string GoldPrice = "GoldPrice";
     public const string Job = "Job";
     public const string Sync = "Sync";
 }
