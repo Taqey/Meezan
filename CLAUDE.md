@@ -22,35 +22,41 @@ It is **an economic assistant first, a stock screener second**. Markets, tools a
 - **Everything else is app only** (the app also has markets): assistant and plan, expenses, true cost and all calculators, net worth, alerts, health score, optimizer, purification, Zakat, favourites, PDF.
 - **The app also has markets, but not the academy** (owner, 2026-12-23). The academy is web only.
 - Most visitors are on phones: design and build the website **mobile first**.
-- The app does not exist yet. Until it ships, the Google Play button is shown (owner decision) but leads nowhere.
+- The app is built (`mobile/`, 2026-12-24) but not on Google Play yet. Until it ships, the Google Play button is shown (owner decision) but leads nowhere.
 - The old site in `web/` had no users except the owner, so it can be replaced whenever the new one is ready.
 ## 2. What the owner wants, in order
 
-| Step | Work | State on 2026-12-22 |
+| Step | Work | State on 2026-12-24 |
 | :-- | :-- | :-- |
-| 0 | Name, logo, visual design of all pages, **owner approval before any UI code** | Name and logo exist. Design in progress |
-| 1 | Audit SQL schema, MongoDB split and caching; propose a leaner design | Not started |
-| 2 | Backend: reads = Dapper, writes = EF Core through one `IUnitOfWork` | Mostly not done (numbers in §8) |
-| 3 | New web app **and** mobile app from scratch, in parallel | `frontend/` has core logic only; every page returns `null`. No mobile app |
-| 4 | Full feature parity (§4) across backend, web and mobile, plus the AI statement extractor | Not started |
+| 0 | Name, logo, visual design | App design approved as the prototype. Website home page is a prototype, not built |
+| 1 | New SQL schema, MongoDB split, caching | Done, local only |
+| 2 | Backend: reads = Dapper, writes = EF Core through one `IUnitOfWork` | Done. The old handlers are gone (`docs/removed-code.md`) |
+| 3 | Mobile app (Expo) | Built, connected to the new API, details in `REPORT.md`. Website not started |
+| 4 | Extra features (§4.4 to §4.8) | Mostly done, see `REPORT.md`. The AI statement extractor and the admin screens are not started |
+
+The full account of what was built, tested and left is in `REPORT.md`; the approved plan is `plan.md`.
 
 Gates: no UI implementation before design approval. No schema change before the owner approves the diff and a non-destructive migration script. Confirm the mobile stack (proposed: Expo / React Native) before scaffolding.
 
 ## 3. Repo map
 
 ```text
-frontend/     NEW web app (Next.js 16.5, React 19.3, Tailwind 4.3, framer-motion). pnpm. Untracked in git so far.
-  public/brand/         logo sheet      public/logos/{stocks,banks,managers}
-  src/core/             pure TS: api/ engines/ i18n/ tokens/ types/   (future packages/core, shared with mobile)
-  src/features/<x>/     api/ components/ hooks/   (assistant auth landing learn markets tools admin)
-  src/app/              routes, still empty
-web/          OLD web app, live in production (Vercel). Feature-complete reference. To be replaced, not refactored. npm.
-backend/      .NET 10: Meezan.slnx, src/{Domain,Application,Infrastructure,WebApi}, tests/, tools/
-tools/        index re-import, DB tool, Shariah audit, load test, TradingView/SNDUK sync
-scripts/      git-ignored scraper clients, each with its own README
-docs/reference/   old HTML/PNG design references (old identity, not a guide for the new design)
+mobile/       THE APP. Expo SDK 58, expo-router, TypeScript. Own README.
+  src/app/              routes only
+  src/features/<x>/     api/ components/ hooks/ screens/
+  src/components src/lib src/providers    shared parts, API client, storage, i18n, mock server
+packages/core/  shared pure TypeScript: contracts, money rules, assistant engine, decision tools, tokens
+backend/      .NET 10: Meezan.slnx, src/{Domain,Application,Infrastructure,WebApi}, tests/
+  tools/Meezan.Seed     builds and fills the local databases
+  tools/Meezan.Migrate  moves accounts from the old database (never run on real data yet)
+  tools/smoke           a quick run through the real API
+docs/contract.md   THE API CONTRACT between app and backend. Change it first, then both sides.
+docs/deploy.md     server settings, names only      docs/removed-code.md   what replaced the old backend
+docs/reference/app-prototype/   the approved app prototype
+frontend/     start of the new website (Next.js 16.5), no pages yet.
+web/          OLD website, live in production (Vercel). Works only with the OLD API that is still deployed.
+tools/ scripts/   old index, audit and scraping helpers; some no longer build against the new backend
 graphify-out/     generated code graph
-.agent/skills, .agents/skills     third-party skill packs
 ```
 
 `D:\borsa\Meezan\ref` holds five motion references: scroll-driven hero, upload button that morphs into its success state, "20 animation principles", login field with physical feedback, mobile bottom-menu styles. The common lesson: **motion answers a user's action and shows what changed**.
@@ -430,54 +436,35 @@ PIN and fingerprint lock stay on the phone and need no backend. New tables need 
 
 **Reads are Dapper only, writes are EF Core through `IUnitOfWork` only. A response carries what its screen shows and nothing more** (owner, 2026-12-24): no `SELECT *`, one DTO per use, lists at most 50 rows a page and under 15 KB, charts at most 250 points.
 
-Dependencies point inward: `Domain` (no dependencies) ← `Application` (MediatR, FluentValidation) ← `Infrastructure` (EF Core 10, Dapper, Redis, MongoDB, Identity, scrapers) ← `WebApi`.
+Dependencies point inward: `Domain` ← `Application` (`V1/<Area>`: handlers, validators, interfaces) ← `Infrastructure` (`Persistence/Sql`, `ReadServicesV1`, `NoSqlV1`, `CachingV1`, `IdentityV1`, `AdminV1`, `Outbox`) ← `WebApi` (`Controllers/V1`, `HostingV1`).
 
-1. One type per `.cs` file; namespace equals folder.
-2. `IMediator` only, never `ISender`. Controllers inject only `IMediator` + `ILogger<T>`.
-3. Handlers contain a constructor and `Handle` only. Pure helpers in `Application/.../Helpers`; all I/O in `Infrastructure`.
-4. Handlers return `ApiResponse`, `ApiResponse<TDto>` or `ApiResponse<PaginationDto<TDto>>`. Never `object`, anonymous types or legacy `Result<T>`.
-5. Actions return `ActionResult<ApiHttpResponse<T>>` or `ActionResult<ApiHttpMessageResponse>`, with XML docs and `[ProducesResponseType]`. Failures return `ApiErrorResponse(message, traceId)` and log a warning with the TraceId.
-6. `ICurrentUser` in handlers, never `ClaimTypes` in controllers.
-7. Dapper column aliases match positional record parameters exactly.
-8. ReadService interface in `Application/Common/Interfaces/ReadServices/<Feature>`, implementation in `Infrastructure/Persistence/ReadServices/<Feature>`, registered in `Infrastructure/Extensions/<Feature>ServiceCollectionExtensions.cs`.
-9. Mutations evict caches through `IMarketCacheInvalidator`.
-
-Template to copy: `Features/Assistant/Queries/RecommendFunds` with `AssistantRecommendController`. `Meezan.ArchitectureTests` enforces most of this.
-
-**Phase 2 target:** command handlers inject one `IUnitOfWork` exposing every repository (`Stocks`, `Funds`, `Indices`, `Sectors`, `Shariah`, `UserProfiles`, `UserHoldings`, `LearningLessons`, `SystemSettings`, `JobSettings`…); every query goes through a Dapper ReadService with no `DbContext`; add architecture tests for both.
+1. One type per `.cs` file; namespace equals folder. `IMediator` only; controllers do nothing else.
+2. Routes live under `/api/v1`, admin under `/api/v1/admin`. Every route and shape is in `docs/contract.md`; `ContractGuardTests` compares the C# DTOs with `packages/core/src/contracts`.
+3. Query handlers use a ReadService. Command handlers inject one `IUnitOfWork`. Guard tests fail the build otherwise.
+4. A new personal endpoint is closed by default until the account has its details and accepted terms.
+5. Writes that touch MongoDB or the cache go through the outbox in the same SQL transaction.
+6. Repeated requests with the same `clientId` return the first result and never store twice.
+7. No user id, email, amount or token in logs. A test reads every log line for them.
+8. **No invented money or dates:** someone without a salary starts at 0 until a payment is recorded; a price without a date is never stored as today's; returns come from our own price history by one rule.
 
 **Data**
-- SQL Server: identity, refresh tokens, financial profiles, holdings, lessons, stocks, indices, sectors, snapshots, fair values, support/resistance, Shariah data, funds and classification, job and system settings.
-- MongoDB `meezan_nosql`: `MongoDbContext` (fund price history, similars, sync logs, scrape logs, Shariah refresh logs, counters) and `MongoMarketStore` (NAV time series, stock snapshots, fund graph, audit logs).
-- New features: user data, alerts, net worth and structured statement metrics go to SQL. Raw AI/OCR payloads, time series and delivery logs go to MongoDB.
-- Fund type slugs: `equity fixed_income fixed_income_usd balanced money_market index gold commodities capital_preservation unknown`.
+- SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `ApplicationDbContext` and `Domain/Entities` are the OLD schema, kept only for its migrations and the move tool.
+- MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
+- Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
+- Jobs run from one queue, are off by default and are switched on in the admin API.
 
-**Caching, four layers:** client GET cache → `OutputCache` (7 days, tag `market`, event-evicted) → FusionCache (10 min memory, 7 days Redis, backplane, fail-safe) → static caches (`IndexStaticCache`, `SectorStaticCache`, `FundCacheService`) warmed at startup.
+**Security:** access and refresh tokens, one-time email codes, 2FA with recovery codes. Limits: 300 requests a minute per address, 20 on sign-in routes.
 
-**Jobs:** six hosted services (scraping, market snapshots, fund sync, Shariah refresh, slow market data, cache warm-up) on Cairo time, toggled in `JobSettings`. Sources: TradingView, Mubasher, Starta, SNDUK.
+## 8. Known gaps (2026-12-24)
 
-**Security:** JWT and refresh tokens, OAuth (Google, Facebook, X), OTP, 2FA. Rate limits: 300/min per IP, 20/min on auth endpoints.
-
-**Phase 1 audit targets:** ten overlapping fund classification tables (`FundCategories`, `FundCategoryOverrides`, `FundCategoryChangeLogs`, `FundTypeDefinitions`, `FundTypeOverrides`, `FundTypeChangeLogs`, `FundClassificationNodes`, `FundClassificationOverrides`, `FundClassificationChangeLogs`, `FundClassificationBackups`), the two MongoDB access layers, and double caching or stale keys.
-
-## 8. Known gaps (measured 2026-12-22 by searching the code)
-
-- **Live data problems seen on 2026-12-23 through the public API (not fixed):**
-  - 25 stocks (AALR, ACAMD, ADIB, AMIA, ATLC…) are `Compliant` while `verdictDetailsJson` passes **0** of the standards and `viaScholarsOnly` is false. Under the owner's rule, those with a source saying compliant are compliant; 18 of 260 stocks have neither a source nor a standard behind them.
-  - `recommend-funds` with `halalOnly: true` returns **non-Islamic** funds in the `sat` bucket (all six have `isIslamic: false`). The prototype ranks that bucket itself.
-  - «صندوق هيرميس لأسهم الشريعة» (id 198) tracks EGX 33 but has `isIslamic: false`; the prototype treats it as Shariah.
-  - Fund price history has wrong records: 80 lone prices in 10 funds (PHF shows 10.5 among prices near 800 on 2026-10-02), and the unit price scale jumps 100 times in HEF, HFU, HGF, HSE, HMM and ZST. The prototype drops the first and rescales the second.
-  - Stock ORAS: history and current price differ 10 times, so its chart is hidden. `managers/{hc,acumen,bfi,aem}.png` and `banks/nasser.png` hold another firm's logo.
-  - Some recommended funds have no one-year return, and `managementFee` is 0 where it is unknown.
-- `IUnitOfWork` only has save and transaction methods; it exposes no repositories.
-- 57 of 99 command handlers and 29 of 71 query handlers reference repositories directly. Only 7 query handlers use a ReadService.
-- `frontend/src/core/engines/evaluateAssistantPlan.ts` covers part of §4:
-  - only the `110 − age` and `120 − age` rules, with a fixed 70/30 core/growth split;
-  - no 17–23% debt split, no emergency phases, no "all instruments" variants (no Shariah choice in its logic);
-  - a `possible` cash need does not lower the cap to 33;
-  - expected returns and default inflation are hardcoded, while the spec wants them admin-controlled.
-- **Bucket key mismatch, fix before wiring recommendations:** `POST /api/public/assistant/recommend-funds` accepts `core sat fi gold balanced capital_preservation`. The new engine emits `core_equity growth_sectors money_market`, which the backend parses as `Other`. Observed 2026-12-22: `money_market` with `halalOnly` returned an EGX 33 **equity** fund. The old `web/` sends the right keys.
-- `frontend/` is not committed to git yet.
+- **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`.
+- Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
+- Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
+- No job has run against a live source yet, only against recorded answers.
+- `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
+- Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
+- Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.
+- Sign-in with Google, Facebook or X, push notifications and the store upload need the owner's accounts.
 
 ## 9. New frontend rules
 
@@ -490,18 +477,24 @@ Feature-based (Bulletproof React):
 
 ## 10. Commands
 
-| Check | Command | Baseline |
+| Check | Command | Baseline, seen 2026-12-24 |
 | :-- | :-- | :-- |
-| New web tests | `cd frontend; npx vitest run` | 10 passed (seen 2026-12-22) |
-| New web types | `cd frontend; npx tsc --noEmit` | 0 errors (seen 2026-12-22) |
-| Old web tests | `cd web; npx vitest run` | 102 passed (seen 2026-12-22) |
-| Old web types | `cd web; npx tsc --noEmit` | 0 errors (seen 2026-12-22) |
-| Old web build | `cd web; npm run build` | 17 static pages (from earlier docs) |
-| Backend build | `dotnet build backend/src/Meezan.WebApi/Meezan.WebApi.csproj -c Release` | 0 errors (from earlier docs) |
-| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj` | 14 passed (from earlier docs) |
-| Backend units | `dotnet test backend/tests/Meezan.Infrastructure.Tests/Meezan.Infrastructure.Tests.csproj --filter "FullyQualifiedName~ShariahVerdict\|FullyQualifiedName~FairValue\|FullyQualifiedName~Valuation\|FullyQualifiedName~AuthFlowTests\|FullyQualifiedName~AuthSecurityTests\|FullyQualifiedName~FundAutoClassificationTests\|FullyQualifiedName~FundClassificationRulesTests\|FullyQualifiedName~FundAutoCategorySynchronizerTests\|FullyQualifiedName~Features.Assistant"` (remove the backslashes before `\|`) | 102 passed (from earlier docs) |
+| App tests | `cd mobile; npx jest` | 76 passed |
+| App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors |
+| Shared rules | `cd packages/core; npx vitest run` | 306 passed |
+| Backend build | `dotnet build backend/Meezan.slnx` | 0 errors |
+| API | `dotnet test backend/tests/Meezan.V1.Tests` | 748 passed |
+| Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.Storage.Tests` | 113 passed |
+| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 12 passed |
+| Source parsers | `dotnet test backend/tests/Meezan.Infrastructure.Tests` | 47 passed |
+| Old web | `cd web; npx vitest run; npx tsc --noEmit` | 102 passed, 0 errors (2026-12-22) |
 
-Run: `cd frontend; pnpm dev` · `cd web; npm run dev` · `cd backend/src/Meezan.WebApi; dotnet run` (Swagger at `https://localhost:5001/swagger`).
+The backend suites share local test databases: run V1 and storage one after the other.
+
+**Run locally**
+1. Databases, once: `dotnet run --project backend/tools/Meezan.Seed -- --reset --data <folder with the market JSON>`.
+2. API: copy `appsettings.Local.example.json` to `appsettings.Local.json`, set `ASPNETCORE_ENVIRONMENT=Local`, `dotnet run --project backend/src/Meezan.WebApi --urls http://localhost:5080`. Codes arrive as files in `backend/.local/mail`.
+3. App: `cd mobile; $env:EXPO_PUBLIC_API_URL='http://localhost:5080'; npx expo start`. After a merge restart it: with `CI=1` it does not reload.
 
 Run the checks for whatever you changed after the final edit. For UI, also check a real browser at 1440, 768, 390 and 320 px.
 
@@ -509,7 +502,7 @@ Run the checks for whatever you changed after the final edit. For UI, also check
 
 ## 11. Git and deploy
 
-- Current branch `refactor/srp`; `main` is the base. Earlier docs name `refactor/structure` as the development branch: confirm with the owner before merging.
+- Current branch `feature/mobile-app`, started from `refactor/srp`; `main` is the base. Local only, never pushed.
 - Old frontend: `git subtree push --prefix=web frontend next-web`, then a PR `next-web` → `main` in `Taqey/Meezan-Frontend` (Vercel).
 - Backend: WebDeploy profile `site93513-WebDeploy`, Release, `/p:AllowUntrustedCertificate=true`, credentials supplied by the owner at deploy time.
 - If a graphify hook leaves `.git\index.lock`, make sure no git process is running before removing it.
