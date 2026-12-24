@@ -3,7 +3,7 @@ using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Indices.Queries.GetAdminIndices;
-using Meezan.Application.Features.Indices.Queries.GetMembers;
+using Meezan.Application.Features.Indices.Queries.GetIndexMembers;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Common;
 
 namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Indices;

@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Indices.Queries.GetAdminIndices;
-using Meezan.Application.Features.Indices.Queries.GetMembers;
+using Meezan.Application.Features.Indices.Queries.GetIndexMembers;
 
 namespace Meezan.Application.Common.Interfaces.ReadServices;
 

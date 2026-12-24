@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Models;
+using Meezan.Domain.Entities.Stocks;
 using Meezan.Infrastructure.OldSchema;
-using Meezan.Infrastructure.OldSchema.Primitives;
 using Meezan.WebApi.Controllers;
 using NetArchTest.Rules;
 using System.Reflection;
@@ -9,7 +9,7 @@ namespace Meezan.ArchitectureTests;
 
 public sealed class LayerDependencyTests
 {
-    private static readonly Assembly DomainAssembly = typeof(IDomainEvent).Assembly;
+    private static readonly Assembly DomainAssembly = typeof(Stock).Assembly;
     private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ApplicationDbContext).Assembly;
     private static readonly Assembly WebApiAssembly = typeof(StocksController).Assembly;

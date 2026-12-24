@@ -7,7 +7,7 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 
-namespace Meezan.Application.Features.Indices.Commands.RemoveMember;
+namespace Meezan.Application.Features.Indices.Commands.RemoveIndexMember;
 
 public sealed class RemoveIndexMemberCommandHandler(IUnitOfWork work, ICurrentUser user, TimeProvider time) : IRequestHandler<RemoveIndexMemberCommand, ApiResponse>
 {

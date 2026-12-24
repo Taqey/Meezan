@@ -1,7 +1,7 @@
 using FluentValidation;
 using Meezan.Application.Common.Validation;
 
-namespace Meezan.Application.Features.Indices.Queries.GetMembers;
+namespace Meezan.Application.Features.Indices.Queries.GetIndexMembers;
 
 public sealed class GetIndexMembersQueryValidator : AbstractValidator<GetIndexMembersQuery>
 {

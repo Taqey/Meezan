@@ -36,7 +36,7 @@ public sealed class MigrationTests(SqlDatabase database, MongoDatabase mongo) : 
             await context.Funds.Where(x => x.Id == database.FundId).ExecuteUpdateAsync(x => x.SetProperty(f => f.DisplayName, (string?)null));
         }
 
-        await mongo.Context.Lessons.DeleteManyAsync(FilterDefinition<Infrastructure.NoSqlV1.Documents.LessonDocument>.Empty);
+        await mongo.Context.Lessons.DeleteManyAsync(FilterDefinition<Infrastructure.Persistence.Mongo.Documents.LessonDocument>.Empty);
         await OldTestDatabase.DropAsync();
     }
 
@@ -49,7 +49,7 @@ public sealed class MigrationTests(SqlDatabase database, MongoDatabase mongo) : 
         Assert.False(report.Written);
         await using var context = SqlDatabase.NewContext();
         Assert.False(await context.Users.AnyAsync(x => x.Id == OldTestDatabase.FullUser));
-        Assert.Equal(0, await mongo.Context.Lessons.CountDocumentsAsync(FilterDefinition<Infrastructure.NoSqlV1.Documents.LessonDocument>.Empty));
+        Assert.Equal(0, await mongo.Context.Lessons.CountDocumentsAsync(FilterDefinition<Infrastructure.Persistence.Mongo.Documents.LessonDocument>.Empty));
         Assert.Empty(await context.Assumptions.ToListAsync());
         Assert.Contains("DRY RUN", Printed(report));
     }

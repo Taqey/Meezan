@@ -10,7 +10,7 @@ using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Indices.Common.Dtos;
 using Meezan.Application.Features.Indices.Common.Helpers;
 
-namespace Meezan.Application.Features.Indices.Commands.ImportMembers;
+namespace Meezan.Application.Features.Indices.Commands.ImportIndexMembers;
 
 public sealed class ImportIndexMembersCommandHandler(IUnitOfWork work, IIndexFileReader files, ICurrentUser user, TimeProvider time) : IRequestHandler<ImportIndexMembersCommand, ApiResponse<IndexImportDto>>
 {

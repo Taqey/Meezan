@@ -4,7 +4,7 @@ using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 
-namespace Meezan.Application.Features.Indices.Queries.GetMembers;
+namespace Meezan.Application.Features.Indices.Queries.GetIndexMembers;
 
 public sealed class GetIndexMembersQueryHandler(IIndexAdminReadService indices) : IRequestHandler<GetIndexMembersQuery, ApiResponse<PageDto<AdminIndexMemberDto>>>
 {

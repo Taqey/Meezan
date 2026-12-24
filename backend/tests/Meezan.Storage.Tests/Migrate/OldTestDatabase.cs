@@ -1,4 +1,3 @@
-using Meezan.Domain.Entities.Platform;
 using Meezan.Infrastructure.OldSchema;
 using Meezan.Infrastructure.OldSchema.Entities.Funds;
 using Meezan.Infrastructure.OldSchema.Entities.Learning;

@@ -1,3 +1,4 @@
+using Meezan.Domain.Entities.Money;
 using Meezan.Infrastructure.OldSchema;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Storage.Tests.Support;

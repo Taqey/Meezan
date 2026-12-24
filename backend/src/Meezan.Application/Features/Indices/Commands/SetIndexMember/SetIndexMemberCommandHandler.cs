@@ -8,7 +8,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Domain.Entities.Indices;
 
-namespace Meezan.Application.Features.Indices.Commands.SetMember;
+namespace Meezan.Application.Features.Indices.Commands.SetIndexMember;
 
 public sealed class SetIndexMemberCommandHandler(IUnitOfWork work, ICurrentUser user, TimeProvider time) : IRequestHandler<SetIndexMemberCommand, ApiResponse>
 {

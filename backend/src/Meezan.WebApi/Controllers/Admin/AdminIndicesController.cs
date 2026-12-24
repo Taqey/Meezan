@@ -1,11 +1,11 @@
 using MediatR;
 using Meezan.Application.Common.Models;
-using Meezan.Application.Features.Indices.Commands.ImportMembers;
-using Meezan.Application.Features.Indices.Commands.RemoveMember;
-using Meezan.Application.Features.Indices.Commands.SetMember;
+using Meezan.Application.Features.Indices.Commands.ImportIndexMembers;
+using Meezan.Application.Features.Indices.Commands.RemoveIndexMember;
+using Meezan.Application.Features.Indices.Commands.SetIndexMember;
 using Meezan.Application.Features.Indices.Common.Dtos;
 using Meezan.Application.Features.Indices.Queries.GetAdminIndices;
-using Meezan.Application.Features.Indices.Queries.GetMembers;
+using Meezan.Application.Features.Indices.Queries.GetIndexMembers;
 using Meezan.WebApi.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

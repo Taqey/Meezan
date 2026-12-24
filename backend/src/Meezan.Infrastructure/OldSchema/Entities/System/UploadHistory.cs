@@ -13,5 +13,5 @@ public class UploadHistory
     public string? ErrorMessage { get; set; }
     public string? UploadedBy { get; set; }
 
-    public Index? Index { get; set; }
+    public Indices.Index? Index { get; set; }
 }

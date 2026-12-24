@@ -122,5 +122,5 @@ public sealed class OutboxTests(MongoDatabase mongo)
     }
 
     private async Task<IReadOnlyList<PricePoint>> PricesAsync(string code) =>
-        await new Infrastructure.NoSqlV1.PriceSeriesStore(mongo.Context).ReadAsync(PriceSeriesKind.Stock, code, new(2026, 1, 1), new(2026, 12, 31));
+        await new Infrastructure.Persistence.Mongo.PriceSeriesStore(mongo.Context).ReadAsync(PriceSeriesKind.Stock, code, new(2026, 1, 1), new(2026, 12, 31));
 }
