@@ -1,12 +1,12 @@
 using MediatR;
-using Meezan.Application.V1.Admin.Jobs.Commands.RunJob;
-using Meezan.Application.V1.Admin.Jobs.Commands.UpdateJob;
-using Meezan.Application.V1.Admin.Jobs.Queries.GetHealth;
-using Meezan.Application.V1.Admin.Jobs.Queries.GetJobs;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshQuotes;
-using Meezan.Application.V1.Admin.Sync.Queries.GetSyncRuns;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
+using Meezan.Application.Features.DataSources.Commands.RunJob;
+using Meezan.Application.Features.DataSources.Commands.UpdateJob;
+using Meezan.Application.Features.DataSources.Common.Dtos;
+using Meezan.Application.Features.DataSources.Queries.GetJobs;
+using Meezan.Application.Features.DataSources.Queries.GetStorageHealth;
+using Meezan.Application.Features.DataSources.Queries.GetSyncRuns;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;
@@ -58,11 +58,11 @@ public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncCon
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> RefreshStocks(RefreshStocksBody body, CancellationToken cancellationToken) =>
-        this.Reply(await mediator.Send(new RefreshQuotesCommand(body.Tickers ?? []), cancellationToken), logger);
+        this.Reply(await mediator.Send(new RefreshStockQuotesCommand(body.Tickers ?? []), cancellationToken), logger);
 
     /// <summary>Whether SQL Server, MongoDB and Redis answer.</summary>
     [HttpGet("health")]
     [ProducesResponseType<ApiHttpResponse<StorageHealthDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<ApiHttpResponse<StorageHealthDto>>> GetHealth(CancellationToken cancellationToken) =>
-        this.Reply(await mediator.Send(new GetHealthQuery(), cancellationToken), logger);
+        this.Reply(await mediator.Send(new GetStorageHealthQuery(), cancellationToken), logger);
 }

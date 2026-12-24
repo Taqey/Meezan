@@ -1,7 +1,7 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Money;
-using Meezan.Application.V1.Money.Commands.AddPayment;
-using Meezan.Application.V1.Money.Commands.DeletePayment;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Income.Commands.AddPayment;
+using Meezan.Application.Features.Income.Commands.DeletePayment;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

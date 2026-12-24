@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Features.Shariah.Queries.GetAdminShariah;
 using Meezan.Domain.Market;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Shariah;

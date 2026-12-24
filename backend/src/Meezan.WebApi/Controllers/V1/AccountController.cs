@@ -1,10 +1,10 @@
 using MediatR;
-using Meezan.Application.V1.Account.Commands.DeleteAccount;
-using Meezan.Application.V1.Account.Commands.UpdateAccount;
-using Meezan.Application.V1.Account.Commands.UpdateSettings;
-using Meezan.Application.V1.Account.Queries.GetAccount;
-using Meezan.Application.V1.Account.Queries.GetSettings;
-using Meezan.Application.V1.Contracts.Account;
+using Meezan.Application.Features.Users.Commands.DeleteAccount;
+using Meezan.Application.Features.Users.Commands.UpdateAccount;
+using Meezan.Application.Features.Users.Commands.UpdateSettings;
+using Meezan.Application.Features.Users.Common.Dtos;
+using Meezan.Application.Features.Users.Queries.GetAccount;
+using Meezan.Application.Features.Users.Queries.GetSettings;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.Contracts.V1;
 using Meezan.WebApi.HostingV1;

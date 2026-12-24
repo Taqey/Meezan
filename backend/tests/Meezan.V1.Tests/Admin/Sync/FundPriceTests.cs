@@ -1,5 +1,7 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Events;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Repositories;
+using Meezan.Application.Common.Models;
 using Meezan.Domain.Market;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;

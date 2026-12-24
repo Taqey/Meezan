@@ -1,7 +1,6 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Account;
-using Meezan.Application.V1.Support.Commands.RegisterDevice;
-using Meezan.Application.V1.Support.Commands.SendSupportMessage;
+using Meezan.Application.Features.Support.Commands.RegisterDevice;
+using Meezan.Application.Features.Support.Commands.SendSupportMessage;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

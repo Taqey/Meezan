@@ -1,5 +1,5 @@
 using MediatR;
-using Meezan.Application.Common.Models.Response;
+using Meezan.Application.Common.Models;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Controllers.V1;
 using Microsoft.AspNetCore.Mvc;

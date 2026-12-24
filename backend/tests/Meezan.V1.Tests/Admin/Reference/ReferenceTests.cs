@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.V1.Tests.Support;
 using System.Net;
 

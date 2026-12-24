@@ -1,5 +1,4 @@
-using Meezan.Application.Common.Models.Response;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models;
 using Meezan.WebApi.Contracts.Common;
 using Microsoft.AspNetCore.Mvc;
 

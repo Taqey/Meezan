@@ -1,4 +1,5 @@
-using Meezan.Application.V1.Contracts.Market;
+using Meezan.Application.Features.Market.Common.Dtos;
+using Meezan.Application.Features.Stocks.Queries.GetStock;
 using Meezan.Domain.Market;
 using Meezan.Domain.Market.Rules;
 

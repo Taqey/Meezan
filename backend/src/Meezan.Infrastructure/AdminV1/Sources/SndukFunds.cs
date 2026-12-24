@@ -1,7 +1,8 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.Common.Models.Funds;
-using Meezan.Application.V1.Admin.Sync.Interfaces;
-using Meezan.Application.V1.Common;
+using Meezan.Application.Common;
+using Meezan.Application.Common.Interfaces.DataSources;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Common.Models;
+using Meezan.Infrastructure.DataSources.Funds.Responses;
 using Meezan.Infrastructure.Funds.Clients;
 using Microsoft.Extensions.Logging;
 using System.Globalization;

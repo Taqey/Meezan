@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Market.ReadServices;
+using Meezan.Application.Features.Stocks.Common.Models;
 using Meezan.Domain.Market;
 using Meezan.Domain.Market.Rules;
 

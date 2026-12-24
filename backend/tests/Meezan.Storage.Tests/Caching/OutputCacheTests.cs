@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
 using Meezan.Storage.Tests.Support;

@@ -1,4 +1,5 @@
-using Meezan.Application.V1.Auth.Interfaces;
+using Meezan.Application.Common.Interfaces.Identity;
+using Meezan.Application.Features.Auth.Common.Models;
 using Meezan.Infrastructure.Persistence.Sql.Identity;
 using Microsoft.AspNetCore.Identity;
 

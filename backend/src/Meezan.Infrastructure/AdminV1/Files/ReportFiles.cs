@@ -1,6 +1,6 @@
-using Meezan.Application.V1.Admin.Shariah.Interfaces;
-using Meezan.Application.V1.Admin.Shariah.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Common.Interfaces.Files;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Shariah.Queries.GetReports;
 using Meezan.Domain.Market;
 
 namespace Meezan.Infrastructure.AdminV1.Files;

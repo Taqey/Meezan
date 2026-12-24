@@ -1,4 +1,5 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Repositories;
+using Meezan.Application.Common.Models;
 using Meezan.Domain.Money;
 using Meezan.Domain.Money.Rules.Facts;
 using Meezan.Infrastructure.ReadServicesV1.Money;

@@ -1,11 +1,4 @@
-using Meezan.Application.V1.Admin.Audit.ReadServices;
-using Meezan.Application.V1.Admin.Funds.ReadServices;
-using Meezan.Application.V1.Admin.Indices.ReadServices;
-using Meezan.Application.V1.Admin.Jobs.ReadServices;
-using Meezan.Application.V1.Admin.Reference.ReadServices;
-using Meezan.Application.V1.Admin.Shariah.ReadServices;
-using Meezan.Application.V1.Admin.Stocks.ReadServices;
-using Meezan.Application.V1.Admin.Sync.ReadServices;
+using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Infrastructure.ReadServicesV1.Admin.Audit;
 using Meezan.Infrastructure.ReadServicesV1.Admin.Funds;
 using Meezan.Infrastructure.ReadServicesV1.Admin.Indices;

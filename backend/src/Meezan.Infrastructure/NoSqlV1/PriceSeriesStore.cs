@@ -1,4 +1,6 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using MongoDB.Bson;
 using MongoDB.Driver;

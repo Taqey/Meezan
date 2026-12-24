@@ -1,5 +1,5 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Models.Funds;
+using Meezan.Infrastructure.DataSources.Funds;
+using Meezan.Infrastructure.DataSources.Funds.Responses;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 

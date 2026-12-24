@@ -1,5 +1,6 @@
-using Meezan.Application.V1.Contracts.Market;
-using Meezan.Application.V1.Market.ReadServices;
+using Meezan.Application.Features.Funds.Common.Models;
+using Meezan.Application.Features.Funds.Queries.GetFund;
+using Meezan.Application.Features.Market.Common.Dtos;
 using Meezan.Domain.Market;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Meezan.Infrastructure.ReadServicesV1.Common;

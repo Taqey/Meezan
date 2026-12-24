@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Models.Response;
+using Meezan.Application.Common.Models;
 using Meezan.Domain.Primitives;
 using NetArchTest.Rules;
 using System.Reflection;

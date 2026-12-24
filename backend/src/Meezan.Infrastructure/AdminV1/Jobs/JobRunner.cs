@@ -1,7 +1,7 @@
 using MediatR;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Jobs;
-using Meezan.Application.V1.Admin.Jobs.Interfaces;
+using Meezan.Application.Common.Interfaces.Jobs;
+using Meezan.Application.Common.Interfaces.Repositories;
+using Meezan.Application.Features.DataSources.Common.Helpers;
 using Meezan.Domain.App;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

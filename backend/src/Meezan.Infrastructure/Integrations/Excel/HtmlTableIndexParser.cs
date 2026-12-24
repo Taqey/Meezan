@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Models.Stocks;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using System.Text;
 using System.Text.RegularExpressions;
 

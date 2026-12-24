@@ -1,8 +1,6 @@
 using MediatR;
-using Meezan.Application.V1.Assistant.Queries.GetAssumptions;
-using Meezan.Application.V1.Contracts.Account;
-using Meezan.Application.V1.Contracts.Assistant;
-using Meezan.Application.V1.Support.Queries.GetLegal;
+using Meezan.Application.Features.Settings.Queries.GetAssumptions;
+using Meezan.Application.Features.Support.Queries.GetLegal;
 using Meezan.Domain.App;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.WebApi.Contracts.Common;

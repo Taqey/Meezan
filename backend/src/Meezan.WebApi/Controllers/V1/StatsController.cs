@@ -1,7 +1,7 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Money;
-using Meezan.Application.V1.Money.Queries.GetBreakdown;
-using Meezan.Application.V1.Money.Queries.GetStats;
+using Meezan.Application.Features.Expenses.Common.Dtos;
+using Meezan.Application.Features.Expenses.Queries.GetBreakdown;
+using Meezan.Application.Features.Expenses.Queries.GetStats;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

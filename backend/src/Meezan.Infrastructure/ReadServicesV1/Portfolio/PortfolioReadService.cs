@@ -1,8 +1,8 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Common;
-using Meezan.Application.V1.Market.ReadServices;
-using Meezan.Application.V1.Portfolio.ReadServices;
+using Meezan.Application.Common;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Portfolio.Common.Models;
 using Meezan.Domain.Market.Rules;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.ReadServicesV1.Common;

@@ -1,7 +1,8 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Money;
-using Meezan.Application.V1.Money.Commands.CloseMonth;
-using Meezan.Application.V1.Money.Queries.GetMonth;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Dashboard.Commands.CloseMonth;
+using Meezan.Application.Features.Dashboard.Common.Dtos;
+using Meezan.Application.Features.Dashboard.Queries.GetMonth;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

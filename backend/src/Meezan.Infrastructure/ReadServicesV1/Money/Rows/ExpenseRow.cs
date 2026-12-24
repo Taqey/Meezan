@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Money;
+using Meezan.Application.Features.Expenses.Common.Dtos;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Money.Rows;
 

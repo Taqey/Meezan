@@ -1,7 +1,7 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Contracts.Account;
-using Meezan.Application.V1.Support.ReadServices;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Support.Queries.GetLegal;
 using Meezan.Domain.App;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Meezan.Infrastructure.ReadServicesV1.Common;

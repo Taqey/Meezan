@@ -1,6 +1,6 @@
 using AngleSharp;
 using AngleSharp.Html.Dom;
-using Meezan.Application.Common.Interfaces.Integrations;
+using Meezan.Infrastructure.DataSources.Stocks.Page;
 using System.Globalization;
 using System.Text.RegularExpressions;
 

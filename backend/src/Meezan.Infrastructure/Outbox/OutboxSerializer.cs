@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Events;
 using Meezan.Domain.App;
 using System.Text.Json;
 

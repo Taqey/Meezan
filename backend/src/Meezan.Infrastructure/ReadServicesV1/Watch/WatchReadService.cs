@@ -1,7 +1,9 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Contracts.Account;
-using Meezan.Application.V1.Watch.ReadServices;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Dashboard.Common.Dtos;
+using Meezan.Application.Features.Watchlist.Queries.GetAlerts;
+using Meezan.Application.Features.Watchlist.Queries.GetFavourites;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Watch;

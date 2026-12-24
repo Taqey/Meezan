@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Features.Funds.Queries.GetFundSummary;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Funds;
 

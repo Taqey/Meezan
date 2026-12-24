@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Models;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -16,7 +16,7 @@ public sealed partial class ContractGuardTests
     [MemberData(nameof(Names))]
     public void The_record_has_the_fields_of_the_type(string name)
     {
-        var record = typeof(IdDto).Assembly.GetTypes().SingleOrDefault(t => t.Namespace?.StartsWith("Meezan.Application.V1.Contracts", StringComparison.Ordinal) == true && t.Name.Split('`')[0] == name);
+        var record = typeof(IdDto).Assembly.GetTypes().SingleOrDefault(t => t.Namespace?.StartsWith("Meezan.Application.", StringComparison.Ordinal) == true && t.Name.Split('`')[0] == name);
         Assert.True(record is not null, $"{name} has no C# record.");
 
         var expected = Fields(name).OrderBy(f => f.Name).ToList();

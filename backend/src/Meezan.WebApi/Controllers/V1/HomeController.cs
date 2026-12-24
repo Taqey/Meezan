@@ -1,6 +1,5 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Money;
-using Meezan.Application.V1.Money.Queries.GetHome;
+using Meezan.Application.Features.Dashboard.Queries.GetHome;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

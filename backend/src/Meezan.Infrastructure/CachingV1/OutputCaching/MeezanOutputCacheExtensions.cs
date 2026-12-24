@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
+using Meezan.Application.Common.Interfaces.Caching;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.Routing;

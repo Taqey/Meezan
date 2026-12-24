@@ -1,5 +1,5 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Models.Stocks;
+using Meezan.Infrastructure.DataSources.Shariah;
+using Meezan.Infrastructure.DataSources.Shariah.Responses;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 

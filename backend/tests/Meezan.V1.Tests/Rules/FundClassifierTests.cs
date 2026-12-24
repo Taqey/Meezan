@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Admin.Sync.Helpers;
+using Meezan.Application.Features.DataSources.Common.Helpers;
 
 namespace Meezan.V1.Tests.Rules;
 

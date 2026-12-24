@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Exceptions;
 
 namespace Meezan.WebApi.HostingV1;
 

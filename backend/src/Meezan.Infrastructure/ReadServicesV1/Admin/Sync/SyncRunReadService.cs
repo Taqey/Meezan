@@ -1,6 +1,6 @@
-using Meezan.Application.V1.Admin.Sync.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Queries.GetSyncRuns;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using MongoDB.Driver;

@@ -1,7 +1,8 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Account.ReadServices;
-using Meezan.Application.V1.Contracts.Account;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Users.Common.Dtos;
+using Meezan.Application.Features.Users.Common.Models;
 using Meezan.Domain.Money;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 

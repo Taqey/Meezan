@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Assistant.Helpers;
+using Meezan.Application.Features.Assistant.Common.Helpers;
 using System.Text.Json;
 
 namespace Meezan.Migrate.Moves;

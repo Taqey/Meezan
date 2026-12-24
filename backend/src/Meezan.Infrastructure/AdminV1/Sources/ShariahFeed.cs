@@ -1,7 +1,8 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Models.Stocks;
-using Meezan.Application.V1.Admin.Sync.Interfaces;
+using Meezan.Application.Common.Interfaces.DataSources;
+using Meezan.Application.Features.DataSources.Common.Models;
 using Meezan.Domain.Market;
+using Meezan.Infrastructure.DataSources.Shariah;
+using Meezan.Infrastructure.DataSources.Shariah.Responses;
 using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.AdminV1.Sources;

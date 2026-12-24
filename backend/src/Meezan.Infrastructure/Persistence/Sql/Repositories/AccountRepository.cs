@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Domain.App;
 using Meezan.Domain.Identity;
 using Microsoft.EntityFrameworkCore;

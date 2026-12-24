@@ -1,3 +1,5 @@
+using Meezan.Infrastructure.Integrations.Excel;
+
 namespace Meezan.Infrastructure.Tests.Features.Stocks;
 
 public class ExcelHeaderDetectorTests

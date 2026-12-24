@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Models;
 
 namespace Meezan.Seed.Market;
 

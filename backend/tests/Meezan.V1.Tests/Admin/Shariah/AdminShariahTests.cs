@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
+using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Domain.Market;
 using Meezan.V1.Tests.Support;
 using MongoDB.Driver;

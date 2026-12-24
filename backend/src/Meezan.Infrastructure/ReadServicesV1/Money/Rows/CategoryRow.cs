@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Money;
+using Meezan.Application.Features.Expenses.Queries.GetCategories;
 using System.Text.Json;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Money.Rows;

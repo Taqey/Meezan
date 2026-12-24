@@ -1,11 +1,4 @@
-using Meezan.Application.V1.Academy.ReadServices;
-using Meezan.Application.V1.Account.ReadServices;
-using Meezan.Application.V1.Assistant.ReadServices;
-using Meezan.Application.V1.Market.ReadServices;
-using Meezan.Application.V1.Money.ReadServices;
-using Meezan.Application.V1.Portfolio.ReadServices;
-using Meezan.Application.V1.Support.ReadServices;
-using Meezan.Application.V1.Watch.ReadServices;
+using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Infrastructure.ReadServicesV1.Academy;
 using Meezan.Infrastructure.ReadServicesV1.Account;
 using Meezan.Infrastructure.ReadServicesV1.Admin;

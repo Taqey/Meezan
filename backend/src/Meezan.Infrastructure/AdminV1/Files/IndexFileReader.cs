@@ -1,5 +1,6 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.V1.Admin.Indices.Interfaces;
+using Meezan.Application.Common.Interfaces.Files;
+using Meezan.Application.Features.Indices.Common.Models;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 
 namespace Meezan.Infrastructure.AdminV1.Files;
 

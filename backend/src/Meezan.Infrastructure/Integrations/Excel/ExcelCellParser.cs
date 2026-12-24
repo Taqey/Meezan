@@ -1,5 +1,5 @@
 using ClosedXML.Excel;
-using Meezan.Application.Common.Models.Stocks;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using System.Globalization;
 using System.Text.RegularExpressions;
 

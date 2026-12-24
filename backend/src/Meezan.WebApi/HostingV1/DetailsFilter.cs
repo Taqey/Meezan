@@ -1,7 +1,7 @@
+using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Interfaces.Security;
-using Meezan.Application.V1.Account.ReadServices;
-using Meezan.Application.V1.Common.Text;
-using Meezan.Application.V1.Contracts.Account;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Common.Text;
 using Meezan.WebApi.Contracts.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

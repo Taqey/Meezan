@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Common.Text;
+using Meezan.Application.Common.Text;
 using System.Globalization;
 using System.Resources;
 

@@ -1,5 +1,6 @@
-using Meezan.Application.V1.Auth.Interfaces;
-using Meezan.Application.V1.Common.Text;
+using Meezan.Application.Common.Interfaces.Identity;
+using Meezan.Application.Common.Text;
+using Meezan.Application.Features.Auth.Common.Models;
 
 namespace Meezan.Infrastructure.IdentityV1;
 

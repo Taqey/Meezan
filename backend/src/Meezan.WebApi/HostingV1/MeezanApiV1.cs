@@ -1,5 +1,5 @@
+using Meezan.Application;
 using Meezan.Application.Common.Interfaces.Security;
-using Meezan.Application.V1;
 using Meezan.Infrastructure.AdminV1;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.Infrastructure.IdentityV1;
@@ -77,7 +77,7 @@ public static class MeezanApiV1
         services.AddReadServicesV1();
         services.AddAdminV1(filesFolder, jobsOn: !isLocal);
         services.AddIdentityV1(configuration, session, mailFolder);
-        services.AddApplicationV1();
+        services.AddApplication();
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, CurrentUser>();
 

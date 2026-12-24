@@ -1,8 +1,9 @@
 using Dapper;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Indices.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Indices.Queries.GetAdminIndices;
+using Meezan.Application.Features.Indices.Queries.GetMembers;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Indices;

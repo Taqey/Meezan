@@ -1,9 +1,11 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Sync.Commands.AddNewFunds;
-using Meezan.Application.V1.Admin.Sync.Commands.FillFundHistory;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshFundDetails;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshFundPrices;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Commands.AddNewFunds;
+using Meezan.Application.Features.DataSources.Commands.FillFundHistory;
+using Meezan.Application.Features.DataSources.Commands.RefreshFundDetails;
+using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Domain.Market;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.V1.Tests.Support;

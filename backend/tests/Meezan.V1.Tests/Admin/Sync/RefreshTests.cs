@@ -1,11 +1,12 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshAccounts;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshIndices;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshQuotes;
-using Meezan.Application.V1.Admin.Sync.Commands.RefreshShariah;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Commands.RefreshIndices;
+using Meezan.Application.Features.DataSources.Commands.RefreshShariah;
+using Meezan.Application.Features.DataSources.Commands.RefreshStockFundamentals;
+using Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
 using Meezan.Domain.App;
 using Meezan.Domain.Market;
+using Meezan.Infrastructure.DataSources.Indices.Values;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,7 +31,7 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         });
         Sources.Answer(Scanner, Scan([stock.Ticker, 22m, 10m, 999m, "EGP", 50m, 9m, 20m, 22m, 19m]));
 
-        var result = await SendAsync(new RefreshQuotesCommand([stock.Ticker]));
+        var result = await SendAsync(new RefreshStockQuotesCommand([stock.Ticker]));
 
         Assert.True(result.IsSuccess, result.Message);
         var saved = await ReadStockAsync(stock.Ticker);
@@ -79,7 +80,7 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         var split = await AddStockAsync(x => x.Quote = new StockQuote { Price = 40, AsOf = Yesterday, Source = "x" });
         Sources.Answer(Scanner, Scan([idle.Ticker, 5m, 2m, null, "EGP", null, null, null, null, null], [split.Ticker, 10m, 0m, null, "EGP", null, null, null, null, null]));
 
-        var result = await SendAsync(new RefreshQuotesCommand([idle.Ticker, split.Ticker]));
+        var result = await SendAsync(new RefreshStockQuotesCommand([idle.Ticker, split.Ticker]));
 
         Assert.Equal(0, (await ReadStockAsync(idle.Ticker)).Quote!.ChangePct);
         Assert.Contains("REVIEW", Assert.Single(result.Data!.Notes));
@@ -94,7 +95,7 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
             <span>القيمة الاسمية</span><span>1.00</span><span>عدد أسهم الشركة الحالي</span><span>1,000,000</span></div></body></html>
             """);
 
-        var result = await SendAsync(new RefreshAccountsCommand());
+        var result = await SendAsync(new RefreshStockFundamentalsCommand());
 
         Assert.True(result.IsSuccess);
         var saved = await ReadStockAsync(stock.Ticker);

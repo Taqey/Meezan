@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
+using Meezan.Application.Common.Interfaces.Caching;
 using ZiggyCreatures.Caching.Fusion;
 
 namespace Meezan.Infrastructure.CachingV1;

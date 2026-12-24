@@ -1,5 +1,6 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
 using Meezan.Domain.Market;
 using Meezan.V1.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;

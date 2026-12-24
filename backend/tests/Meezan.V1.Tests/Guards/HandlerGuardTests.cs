@@ -1,7 +1,7 @@
 using MediatR;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Identity;
+using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Interfaces.Security;
-using Meezan.Application.V1.Auth.Interfaces;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -9,10 +9,12 @@ namespace Meezan.V1.Tests.Guards;
 
 public sealed class HandlerGuardTests
 {
-    private static readonly Type[] Handlers = [.. typeof(IUserAccounts).Assembly.GetTypes().Where(t => t is { IsClass: true, IsAbstract: false } && Application.V1.DependencyInjection.IsV1(t) && RequestOf(t) is not null)];
+    private static readonly Type[] Handlers = [.. typeof(IUserAccounts).Assembly.GetTypes().Where(t => t is { IsClass: true, IsAbstract: false } && RequestOf(t) is not null)];
 
-    /// <summary>Not storage: sign-in, email, and readers of files and outside sources. Features declare them under their own Interfaces.</summary>
-    private static bool IsOutsideService(Type type) => type.IsInterface && type.Namespace?.StartsWith("Meezan.Application.V1.", StringComparison.Ordinal) == true && type.Namespace.EndsWith(".Interfaces", StringComparison.Ordinal);
+    private static readonly string[] OutsideServices = [.. new[] { "DataSources", "Files", "Identity", "Jobs" }.Select(x => $"Meezan.Application.Common.Interfaces.{x}")];
+
+    /// <summary>Not storage: sign-in, email, and readers of files and outside sources. They live in Common/Interfaces, beside Repositories and ReadServices.</summary>
+    private static bool IsOutsideService(Type type) => type.IsInterface && OutsideServices.Contains(type.Namespace);
 
     [Fact]
     public void Commands_write_through_the_unit_of_work_only()

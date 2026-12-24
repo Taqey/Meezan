@@ -1,6 +1,6 @@
 using MediatR;
-using Meezan.Application.Common.Models.Response;
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Common.Dtos;
 using Meezan.Infrastructure.AdminV1.Jobs;
 using Meezan.Infrastructure.AdminV1.Sources;
 using Meezan.V1.Tests.Support;

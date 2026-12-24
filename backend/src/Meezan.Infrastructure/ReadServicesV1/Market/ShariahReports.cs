@@ -1,5 +1,5 @@
-using Meezan.Application.V1.Common.Text;
-using Meezan.Application.V1.Contracts.Market;
+using Meezan.Application.Common.Text;
+using Meezan.Application.Features.Shariah.Queries.GetStockShariah;
 using Meezan.Domain.Market;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.ReadServicesV1.Market.Rows;

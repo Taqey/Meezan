@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Domain.Money;
 using Microsoft.EntityFrameworkCore;
 

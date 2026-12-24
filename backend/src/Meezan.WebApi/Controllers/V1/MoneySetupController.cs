@@ -1,9 +1,9 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Money;
-using Meezan.Application.V1.Money.Commands.UpdateIncomeSources;
-using Meezan.Application.V1.Money.Commands.UpdateSetup;
-using Meezan.Application.V1.Money.Queries.GetIncomeSources;
-using Meezan.Application.V1.Money.Queries.GetSetup;
+using Meezan.Application.Features.Income.Commands.UpdateIncomeSources;
+using Meezan.Application.Features.Income.Commands.UpdateSetup;
+using Meezan.Application.Features.Income.Common.Dtos;
+using Meezan.Application.Features.Income.Queries.GetIncomeSources;
+using Meezan.Application.Features.Income.Queries.GetSetup;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

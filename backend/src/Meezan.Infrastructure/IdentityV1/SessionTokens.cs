@@ -1,5 +1,6 @@
-using Meezan.Application.V1.Auth.Interfaces;
-using Meezan.Application.V1.Contracts.Account;
+using Meezan.Application.Common.Interfaces.Identity;
+using Meezan.Application.Features.Auth.Common.Dtos;
+using Meezan.Application.Features.Auth.Common.Models;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;

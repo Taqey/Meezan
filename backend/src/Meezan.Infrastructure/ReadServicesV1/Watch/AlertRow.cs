@@ -1,4 +1,5 @@
-using Meezan.Application.V1.Contracts.Account;
+using Meezan.Application.Features.Watchlist.Common.Dtos;
+using Meezan.Application.Features.Watchlist.Queries.GetAlerts;
 using Meezan.Domain.App;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Watch;

@@ -1,8 +1,8 @@
 using MediatR;
-using Meezan.Application.V1.Contracts.Market;
-using Meezan.Application.V1.Portfolio.Commands.UpdatePicks;
-using Meezan.Application.V1.Portfolio.Queries.GetPicks;
-using Meezan.Application.V1.Portfolio.Queries.OptimizePortfolio;
+using Meezan.Application.Features.Portfolio.Commands.UpdatePicks;
+using Meezan.Application.Features.Portfolio.Common.Dtos;
+using Meezan.Application.Features.Portfolio.Queries.GetPicks;
+using Meezan.Application.Features.Portfolio.Queries.OptimizePortfolio;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

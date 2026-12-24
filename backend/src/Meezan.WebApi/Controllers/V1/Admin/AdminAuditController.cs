@@ -1,7 +1,6 @@
 using MediatR;
-using Meezan.Application.V1.Admin.Audit.Queries.GetAudit;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.AuditLogs.Queries.GetAudit;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

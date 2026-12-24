@@ -1,4 +1,5 @@
-using Meezan.Application.V1.Admin.Sync.Interfaces;
+using Meezan.Application.Common.Interfaces.DataSources;
+using Meezan.Application.Features.DataSources.Common.Models;
 
 namespace Meezan.Infrastructure.AdminV1.Sources;
 

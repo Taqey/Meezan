@@ -1,5 +1,6 @@
 using ClosedXML.Excel;
-using Meezan.Application.Common.Services.Text;
+using Meezan.Application.Common.Text;
+using Meezan.Infrastructure.Integrations.Excel;
 
 namespace Meezan.Infrastructure.Tests.Features.Stocks;
 

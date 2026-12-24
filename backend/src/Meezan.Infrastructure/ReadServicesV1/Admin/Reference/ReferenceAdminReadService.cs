@@ -1,6 +1,6 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Reference.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Settings.Queries.GetReference;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Reference;

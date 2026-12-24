@@ -1,5 +1,5 @@
 using ClosedXML.Excel;
-using Meezan.Application.Common.Models.Stocks;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 
 namespace Meezan.Infrastructure.Integrations.Excel;
 

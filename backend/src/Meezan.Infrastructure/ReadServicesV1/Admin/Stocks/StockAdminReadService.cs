@@ -1,7 +1,10 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Stocks.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Stocks.Common.Models;
+using Meezan.Application.Features.Stocks.Queries.GetAdminSectors;
+using Meezan.Application.Features.Stocks.Queries.GetAdminStock;
+using Meezan.Application.Features.Stocks.Queries.GetAdminStocks;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Stocks;
@@ -39,7 +42,7 @@ internal sealed class StockAdminReadService(ISqlConnectionFactory connections) :
         FROM market.Sectors c ORDER BY c.NameEn;
         """;
 
-    public async Task<PageDto<AdminStockRowDto>> GetStocksAsync(StockFilter filter, DateTime staleBefore, CancellationToken cancellationToken = default)
+    public async Task<PageDto<AdminStockRowDto>> GetStocksAsync(AdminStockFilter filter, DateTime staleBefore, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         var parameters = new

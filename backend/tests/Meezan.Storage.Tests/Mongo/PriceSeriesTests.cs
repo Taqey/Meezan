@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Models;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Storage.Tests.Support;
 using MongoDB.Bson;

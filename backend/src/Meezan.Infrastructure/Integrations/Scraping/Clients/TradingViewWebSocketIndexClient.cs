@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Integrations;
+using Meezan.Infrastructure.DataSources.Indices.Values;
 using Microsoft.Extensions.Logging;
 using System.Globalization;
 using System.Net.WebSockets;

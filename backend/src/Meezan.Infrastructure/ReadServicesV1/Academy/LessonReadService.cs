@@ -1,8 +1,10 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.V1.Academy.ReadServices;
-using Meezan.Application.V1.Contracts.Academy;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Lessons.Common.Dtos;
+using Meezan.Application.Features.Lessons.Queries.GetAdminLessons;
+using Meezan.Application.Features.Lessons.Queries.GetLesson;
+using Meezan.Application.Features.Lessons.Queries.GetLessons;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.ReadServicesV1.Common;

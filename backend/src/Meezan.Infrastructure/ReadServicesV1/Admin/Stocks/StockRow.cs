@@ -1,4 +1,5 @@
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Features.Stocks.Common.Dtos;
+using Meezan.Application.Features.Stocks.Queries.GetAdminStocks;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Stocks;
 

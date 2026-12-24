@@ -1,5 +1,4 @@
-using Meezan.Application.Common.Interfaces.Integrations;
-using Meezan.Application.Common.Models.Stocks;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using System.Text;
 
 namespace Meezan.Infrastructure.Integrations.Excel;

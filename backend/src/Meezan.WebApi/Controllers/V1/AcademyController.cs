@@ -1,8 +1,7 @@
 using MediatR;
-using Meezan.Application.V1.Academy.Queries.GetLesson;
-using Meezan.Application.V1.Academy.Queries.GetLessons;
-using Meezan.Application.V1.Contracts.Academy;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Lessons.Queries.GetLesson;
+using Meezan.Application.Features.Lessons.Queries.GetLessons;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Mvc;

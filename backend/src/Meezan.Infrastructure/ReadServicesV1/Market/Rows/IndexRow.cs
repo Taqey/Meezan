@@ -1,5 +1,5 @@
-using Meezan.Application.V1.Contracts.Market;
-using Meezan.Application.V1.Market.Helpers;
+using Meezan.Application.Features.Indices.Common.Dtos;
+using Meezan.Application.Features.Indices.Common.Helpers;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Market.Rows;
 

@@ -1,7 +1,12 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Funds.ReadServices;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Funds.Common.Models;
+using Meezan.Application.Features.Funds.Queries.GetAdminFund;
+using Meezan.Application.Features.Funds.Queries.GetAdminFundCategories;
+using Meezan.Application.Features.Funds.Queries.GetAdminFunds;
+using Meezan.Application.Features.Funds.Queries.GetFundManagers;
+using Meezan.Application.Features.Funds.Queries.GetFundSummary;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 using MongoDB.Driver;

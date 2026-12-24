@@ -1,5 +1,6 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Contracts.Market;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Market.Common.Dtos;
 using Meezan.Domain.Market.Rules;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Market;

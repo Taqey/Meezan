@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Interfaces.Integrations;
+using Meezan.Infrastructure.DataSources.Stocks.Page;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using System.Net;

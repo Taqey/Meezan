@@ -1,6 +1,6 @@
 using MediatR;
-using Meezan.Application.V1.Account.Helpers;
-using Meezan.Application.V1.Account.Queries.ExportData;
+using Meezan.Application.Features.Users.Common.Helpers;
+using Meezan.Application.Features.Users.Queries.ExportData;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

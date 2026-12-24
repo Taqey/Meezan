@@ -1,7 +1,9 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Contracts.Market;
-using Meezan.Application.V1.Market.ReadServices;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Funds.Common.Models;
+using Meezan.Application.Features.Funds.Queries.GetFund;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 using Meezan.Infrastructure.ReadServicesV1.Market.Rows;

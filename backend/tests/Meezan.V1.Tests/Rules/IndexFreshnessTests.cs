@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Market.Helpers;
+using Meezan.Application.Features.Indices.Common.Helpers;
 
 namespace Meezan.V1.Tests.Rules;
 

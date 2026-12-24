@@ -1,8 +1,7 @@
 using MediatR;
-using Meezan.Application.V1.Admin.Reference.Commands.UpdateAssumption;
-using Meezan.Application.V1.Admin.Reference.Commands.UpdateGold;
-using Meezan.Application.V1.Admin.Reference.Queries.GetReference;
-using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.Features.Settings.Commands.UpdateAssumption;
+using Meezan.Application.Features.Settings.Commands.UpdateGold;
+using Meezan.Application.Features.Settings.Queries.GetReference;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

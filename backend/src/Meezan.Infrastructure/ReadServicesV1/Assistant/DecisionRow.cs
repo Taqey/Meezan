@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Contracts.Market;
+using Meezan.Application.Features.Assistant.Queries.GetDecisions;
 using System.Text.Json;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Assistant;

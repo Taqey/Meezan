@@ -1,5 +1,5 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
 using System.Data.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Common;

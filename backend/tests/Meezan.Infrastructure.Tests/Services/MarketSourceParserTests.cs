@@ -1,3 +1,5 @@
+using Meezan.Infrastructure.Integrations.Scraping.Clients;
+
 namespace Meezan.Infrastructure.Tests.Services;
 
 /// <summary>The parsers of the market sources, on recorded answers.</summary>

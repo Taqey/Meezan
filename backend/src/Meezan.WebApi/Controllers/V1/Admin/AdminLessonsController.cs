@@ -1,10 +1,10 @@
 using MediatR;
-using Meezan.Application.V1.Admin.Academy.Commands.DeleteLesson;
-using Meezan.Application.V1.Admin.Academy.Commands.SaveLesson;
-using Meezan.Application.V1.Admin.Academy.Queries.GetAdminLesson;
-using Meezan.Application.V1.Admin.Academy.Queries.GetAdminLessons;
-using Meezan.Application.V1.Contracts.Admin;
-using Meezan.Application.V1.Contracts.Common;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Lessons.Commands.DeleteLesson;
+using Meezan.Application.Features.Lessons.Commands.SaveLesson;
+using Meezan.Application.Features.Lessons.Common.Dtos;
+using Meezan.Application.Features.Lessons.Queries.GetAdminLesson;
+using Meezan.Application.Features.Lessons.Queries.GetAdminLessons;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;

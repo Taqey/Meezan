@@ -1,6 +1,7 @@
-using Meezan.Application.Common.Interfaces.Caching.V1;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Assistant.ReadServices;
+using Meezan.Application.Common.Interfaces.Caching;
+using Meezan.Application.Common.Interfaces.Persistence;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Features.Assistant.Common.Models;
 using Meezan.Domain.Assistant;
 using Meezan.Domain.Money;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
