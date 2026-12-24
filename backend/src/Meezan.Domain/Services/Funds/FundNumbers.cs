@@ -29,7 +29,7 @@ public static class FundNumbers
 
     /// <summary>What the chart of that range shows, or null when the prices do not reach back far enough.</summary>
     public static decimal? Over(ChartSpan span, IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values) =>
-        days.Count > 1 && PriceChart.Offered(days[0], days[^1]).Contains(span) ? PriceChart.Build(span, days, values)?.ChangePct : null;
+        days.Count > 1 && PriceChart.Offered(days[0], days[^2], days[^1]).Contains(span) ? PriceChart.Build(span, days, values)?.ChangePct : null;
 
     /// <summary>For a fund that began inside the year. An old fund whose prices we only started to keep has no return of this year. The rank does not count it, so a good first month never wins.</summary>
     private static decimal? SinceFirst(IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values, DateOnly? startedOn) =>

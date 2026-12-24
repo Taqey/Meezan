@@ -22,8 +22,9 @@ public static class PriceChart
         _ => last.AddDays(-1826),
     };
 
-    public static IReadOnlyList<ChartSpan> Offered(DateOnly first, DateOnly last) =>
-        first >= last ? [] : [.. Enum.GetValues<ChartSpan>().Where(span => span == ChartSpan.Day || first <= From(span, last).AddDays(Slack(span)))];
+    /// <summary>The ranges the history reaches back to and holds two prices in. Every range ends at the last price, so the one before it decides.</summary>
+    public static IReadOnlyList<ChartSpan> Offered(DateOnly first, DateOnly previous, DateOnly last) =>
+        first >= last ? [] : [.. Enum.GetValues<ChartSpan>().Where(span => span == ChartSpan.Day || (first <= From(span, last).AddDays(Slack(span)) && previous >= From(span, last)))];
 
     /// <summary>Null with fewer than two prices in the range.</summary>
     public static PriceChartResult? Build(ChartSpan span, IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values)

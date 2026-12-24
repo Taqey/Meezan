@@ -10,6 +10,6 @@ internal static class ChartRanges
     /// <summary>The ranges the stored history covers.</summary>
     public static async Task<IReadOnlyList<ChartRange>> OfferedAsync(this IPriceSeriesReadService prices, PriceSeriesKind kind, string code, CancellationToken cancellationToken) =>
         await prices.GetSpanAsync(kind, code, cancellationToken) is { } known
-            ? [.. PriceChart.Offered(known.First, known.Last).Select(span => Enum.Parse<ChartRange>(span.ToString()))]
+            ? [.. PriceChart.Offered(known.First, known.Previous, known.Last).Select(span => Enum.Parse<ChartRange>(span.ToString()))]
             : [];
 }
