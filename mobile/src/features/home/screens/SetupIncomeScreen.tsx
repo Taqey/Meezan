@@ -31,7 +31,7 @@ export function SetupIncomeScreen() {
         {first ? null : <Txt style={{ marginBottom: 18 }}>{t('setup.income.oddNote')}</Txt>}
         <View style={{ gap: 10 }}>
           <Btn title={t('setup.income.oddEdit')} onPress={() => setAsked(null)} />
-          <Btn kind="soft" title={t('setup.income.oddOk')} onPress={() => save(asked ?? 0)} />
+          <Btn kind="second" title={t('setup.income.oddOk')} onPress={() => save(asked ?? 0)} />
         </View>
       </BottomSheet>
     </>

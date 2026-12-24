@@ -52,7 +52,7 @@ function Details({ data }: { data: EmergencyDto }) {
   const hasSavings = (useSavings().data ?? []).some((x) => x.amount > 0);
   const askEssentials = told !== true && !later.essentials;
   return (
-    <Screen header={<Header onBack={goBack} />} footer={canMove ? <Btn testID="move" title={t('emergency.move', { amount: money(data.suggestedTransfer) })} phase={phase} onPress={() => move(data.suggestedTransfer)} /> : <Btn kind="soft" title={t('common.done')} onPress={goBack} />}>
+    <Screen header={<Header onBack={goBack} />} footer={canMove ? <Btn testID="move" title={t('emergency.move', { amount: money(data.suggestedTransfer) })} phase={phase} onPress={() => move(data.suggestedTransfer)} /> : <Btn kind="second" title={t('common.done')} onPress={goBack} />}>
       <HiddenBanner />
       <Title title={t('assistant.emergency')} note={t('emergency.note')} />
       <RollingNumber personal value={Math.min(data.saved, data.target)} size={72} />
@@ -66,7 +66,7 @@ function Details({ data }: { data: EmergencyDto }) {
           <Txt size={16} color="muted" style={{ marginTop: 2 }}>{t('essentials.askNote')}</Txt>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
             <Btn testID="essentials-answer" paired small title={t('essentials.answer')} style={{ flex: 1 }} onPress={() => router.push('/setup/essentials')} />
-            <Btn testID="essentials-later" kind="soft" paired small title={t('common.later')} style={{ flex: 1 }} onPress={() => later.putOff({ essentials: true })} />
+            <Btn testID="essentials-later" kind="second" paired small title={t('common.later')} style={{ flex: 1 }} onPress={() => later.putOff({ essentials: true })} />
           </View>
         </Card>
       ) : null}

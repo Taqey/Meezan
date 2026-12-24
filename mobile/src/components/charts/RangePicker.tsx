@@ -1,6 +1,7 @@
 import type { ChartRange } from '@meezan/core/contracts/market/ChartRange';
 import { useWindowDimensions, View } from 'react-native';
 import type { TextKey } from '@/lib/i18n/types';
+import { LEAN } from '@/lib/theme/LEAN';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Tap } from '../ui/Tap';
@@ -25,8 +26,9 @@ export function RangePicker({ value, ranges, available, onChange }: RangePickerP
         const on = range === value;
         const off = !available.includes(range);
         return (
-          <Tap key={range} onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ flexGrow: 1, minHeight: 44, paddingHorizontal: side, borderRadius: 99, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.accent : 'transparent', opacity: off ? 0.38 : 1 }}>
-            <Txt size={size} numberOfLines={1} weight="semibold" align="center" color={on ? 'onAccent' : 'text'} maxFontSizeMultiplier={1}>{t(`range.${range}.short` as TextKey)}</Txt>
+          <Tap key={range} onPress={() => onChange(range)} disabled={off} role="radio" state={{ checked: on }} label={t(`range.${range}` as TextKey)} testID={`range-${range}`} style={{ flexGrow: 1, minHeight: 44, paddingHorizontal: side, alignItems: 'center', justifyContent: 'center', opacity: off ? 0.38 : 1 }}>
+            {on ? <View style={{ position: 'absolute', top: 4, bottom: 4, start: 2, end: 2, borderRadius: 10, transform: [{ skewX: LEAN }], backgroundColor: c.cardSegment }} /> : null}
+            <Txt size={size} numberOfLines={1} weight="semibold" align="center" color="text" maxFontSizeMultiplier={1}>{t(`range.${range}.short` as TextKey)}</Txt>
           </Tap>
         );
       })}

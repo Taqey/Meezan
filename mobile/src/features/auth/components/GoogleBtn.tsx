@@ -13,7 +13,7 @@ export function GoogleBtn({ title }: { title: string }) {
   const { busy, start } = useGoogleLogin();
   return (
     <Btn
-      testID="google" kind="soft" title={title} phase={busy ? 'busy' : 'idle'} style={{ marginTop: 18 }} onPress={() => void start()}
+      testID="google" kind="second" title={title} phase={busy ? 'busy' : 'idle'} style={{ marginTop: 18 }} onPress={() => void start()}
       icon={<Svg width={22} height={22} viewBox="0 0 48 48">{G.map(([color, d]) => <Path key={color} fill={color} d={d} />)}</Svg>}
     />
   );

@@ -64,8 +64,8 @@ export function PurificationScreen() {
   );
   const choose = (next: Method) => { setMethod(next); if (FIELDS[next].some((f) => answers[f] === undefined)) setAsking(''); };
   return (
-    <Screen testID="purify-page" gutter={16} header={<Header onBack={goBack} />}>
-      <Title title={t('purify.title')} note={t('purify.note')} size={28} />
+    <Screen testID="purify-page" header={<Header onBack={goBack} />}>
+      <Title title={t('purify.title')} note={t('purify.note')} />
       <SubjectRow kind="stock" subject={stock && { kind: 'stock', code: stock.ticker, name: stock.name, logo: stock.logo }} onPress={() => setPicking(true)} />
       {body && result.isError ? <Trouble error={result.error} retry={() => void result.refetch()} /> : null}
       {body && !result.data && !result.isError ? <Bone height={150} radius={28} /> : null}

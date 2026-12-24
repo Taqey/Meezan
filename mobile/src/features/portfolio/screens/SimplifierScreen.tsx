@@ -50,10 +50,10 @@ export function SimplifierScreen() {
       <Title title={t('simplifier.title')} note={t('simplifier.note')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
         {tickers.map((x) => <Chip key={x} on title={`${x} ×`} label={t('simplifier.removeOne', { name: x })} onPress={() => toggle(x)} />)}
-        <Btn small paired title={t('simplifier.add')} testID="add-stock" onPress={() => router.push('/markets/stocks/list')} />
+        {tickers.length ? <Btn small paired title={t('simplifier.add')} testID="add-stock" onPress={() => router.push('/markets/stocks/list')} /> : null}
       </View>
       {data?.skipped.length ? <Hint text={t('simplifier.skipped', { names: data.skipped.join('، ') })} style={{ marginTop: 8 }} /> : null}
-      {!tickers.length ? <Txt align="center" color="muted" style={{ marginTop: 36 }}>{t('simplifier.empty')}</Txt> : (
+      {!tickers.length ? <View style={{ gap: 14 }}><Txt color="muted">{t('simplifier.empty')}</Txt><Btn testID="add-stock" title={t('simplifier.add')} onPress={() => router.push('/markets/stocks/list')} /></View> : (
         <View>
           <Group style={{ marginTop: 14 }}>
             <Row testID="split-amount" title={t('simplifier.amount')} value={amount ? formatNumber(amount) : t('simplifier.typeAmount')} onPress={() => setEditing('amount')} />

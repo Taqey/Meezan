@@ -45,7 +45,7 @@ function Ready() {
   const latest = useLatestExpenses();
   const compares = (stats.data?.periods.filter((p) => p.total > 0).length ?? 0) > 1;
   return (
-    <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} small paired style={{ width: 132 }} onPress={() => router.push('/expense')} />}>
+    <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} small paired style={{ width: 138 }} onPress={() => router.push('/expense')} />}>
       <HiddenBanner />
       {compares || !stats.data ? <ExpenseCharts key="year" /> : (
         <View>
@@ -59,7 +59,7 @@ function Ready() {
         {latest.length ? <LinkBtn testID="all-expenses" size={16} title={t('home.all')} onPress={() => router.push('/expense/all')} /> : null}
       </View>
       {latest.length ? <ExpenseFeed items={latest} /> : <Group><Txt color="muted" style={{ paddingHorizontal: 18, paddingVertical: 14 }}>{t('expenses.none')}</Txt></Group>}
-      <Btn kind="soft" testID="month-summary" title={t('month.summary')} style={{ marginTop: 14 }} onPress={() => router.push('/month')} />
+      <Btn kind="second" testID="month-summary" title={t('month.summary')} style={{ marginTop: 14 }} onPress={() => router.push('/month')} />
     </TabScreen>
   );
 }

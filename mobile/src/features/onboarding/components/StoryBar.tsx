@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Tap } from '@/components/ui/Tap';
+import { LEAN } from '@/lib/theme/LEAN';
 import { useTheme } from '@/providers/useTheme';
 
 interface StoryBarProps {
@@ -28,7 +29,7 @@ export function StoryBar({ on, running, duration, onEnd, onPress, label }: Story
   const style = useAnimatedStyle(() => ({ width: `${fill.value * 100}%` }));
   return (
     <Tap onPress={onPress} ripple={false} label={label} state={{ selected: on }} style={{ height: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ width: on ? 44 : 14, height: 6, borderRadius: 9, backgroundColor: c.dot, overflow: 'hidden' }}><Animated.View style={[{ height: 6, borderRadius: 9, backgroundColor: c.text }, style]} /></View>
+      <View style={{ width: on ? 44 : 14, height: 8, borderRadius: 2.5, transform: [{ skewX: LEAN }], backgroundColor: c.dot, overflow: 'hidden' }}><Animated.View style={[{ height: 8, backgroundColor: c.accent }, style]} /></View>
     </Tap>
   );
 }

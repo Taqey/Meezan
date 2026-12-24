@@ -31,7 +31,7 @@ export function EssentialsCard() {
       <Txt size={16} color="muted" style={{ marginTop: 2 }}>{t('essentials.spentNote', { amount: money(setup.essentials) })}</Txt>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
         <Btn testID="essentials-update" paired small title={t('essentials.update')} style={{ flex: 1 }} onPress={() => void answer({ essentials: spent }, t('common.saved'))} />
-        <Btn testID="essentials-keep" kind="soft" paired small title={t('essentials.keep')} style={{ flex: 1 }} onPress={() => void answer({ keepEssentials: true })} />
+        <Btn testID="essentials-keep" kind="second" paired small title={t('essentials.keep')} style={{ flex: 1 }} onPress={() => void answer({ keepEssentials: true })} />
       </View>
     </Card>
   );

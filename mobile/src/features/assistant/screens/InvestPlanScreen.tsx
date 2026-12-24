@@ -82,14 +82,14 @@ function Plan({ plan }: { plan: InvestmentPlanDto }) {
         </View>
       ) : null}
       <PlanDrift rows={rows} />
-      <Btn kind="soft" testID="record-purchase" title={t('plan.record')} style={{ marginTop: 14 }} onPress={() => router.push('/invest/purchase')} />
-      <Btn kind="soft" testID="export-pdf" title={t('pdf.export')} phase={pdf.phase} style={{ marginTop: 10 }} onPress={() => pdf.save(plan, rows)} />
+      <Btn kind="second" testID="record-purchase" title={t('plan.record')} style={{ marginTop: 14 }} onPress={() => router.push('/invest/purchase')} />
+      <Btn kind="second" testID="export-pdf" title={t('pdf.export')} phase={pdf.phase} style={{ marginTop: 10 }} onPress={() => pdf.save(plan, rows)} />
       <PlanHow plan={plan} />
       {!canStocks && plan.stocksPercent > 0 ? <LinkBtn title={t('plan.insist')} style={{ marginTop: 10 }} onPress={() => setInsisting(true)} /> : null}
       <Hint text={t('plan.foot')} />
       <BottomSheet bare open={insisting} onClose={() => setInsisting(false)} title={t('plan.insistTitle')}>
         <Txt style={{ marginBottom: 16 }}>{t('plan.insistNote')}</Txt>
-        <View style={{ gap: 10 }}><Btn title={t('plan.insistStay')} onPress={() => setInsisting(false)} /><Btn kind="soft" title={t('plan.insistGo')} onPress={() => { setInsisting(false); setWay('stocks'); }} /></View>
+        <View style={{ gap: 10 }}><Btn title={t('plan.insistStay')} onPress={() => setInsisting(false)} /><Btn kind="second" title={t('plan.insistGo')} onPress={() => { setInsisting(false); setWay('stocks'); }} /></View>
       </BottomSheet>
     </Screen>
   );

@@ -38,7 +38,7 @@ export function ProfileScreen() {
   const close = () => setSheet(null);
   const signOut = async () => { await useLock.getState().turnOff(); leave(); };
   return (
-    <Screen testID="profile" gutter={20} header={<Header onBack={goBack} />}>
+    <Screen testID="profile" header={<Header onBack={goBack} />}>
       <Load query={account}>{(me) => <ProfileTop account={me} />}</Load>
       <View>
         <Heading title={t('profile.security')} />

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ease } from '@/lib/motion/easing';
+import { LEAN } from '@/lib/theme/LEAN';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Icon } from './icons/Icon';
@@ -16,9 +17,6 @@ export interface DockItem {
   title: string;
   icon: IconName;
 }
-
-/** The lean of the logo's bars. The word and the icon stay upright. */
-const SLANT = '-12deg';
 
 /** Five icons joined to the bottom edge. Only the open section shows its word, and the green slides to it. */
 export function Dock({ items, active, onSelect }: { items: readonly DockItem[]; active: number; onSelect(index: number): void }) {
@@ -35,7 +33,7 @@ export function Dock({ items, active, onSelect }: { items: readonly DockItem[]; 
     x.set(first ? place.x : withTiming(place.x, { duration: 240, easing: ease }));
     width.set(first ? place.width : withTiming(place.width, { duration: 240, easing: ease }));
   }, [place, width, x]);
-  const marker = useAnimatedStyle(() => ({ width: width.value, transform: [{ translateX: x.value }, { skewX: SLANT }] }));
+  const marker = useAnimatedStyle(() => ({ width: width.value, transform: [{ translateX: x.value }, { skewX: LEAN }] }));
   return (
     <View accessibilityRole="tablist" accessibilityLabel={t('dock.label')} style={{ backgroundColor: c.dock, borderTopWidth: 1, borderTopColor: c.separator, paddingBottom: Math.max(edge.bottom, 14), paddingTop: 8 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: 10 }}>

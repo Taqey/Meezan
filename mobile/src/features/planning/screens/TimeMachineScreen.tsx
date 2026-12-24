@@ -59,8 +59,8 @@ export function TimeMachineScreen() {
 
   if (open === 'amount') return <Wizard context={t('machine.title')} only="a" questions={() => [{ key: 'a', kind: 'amount', title: t('machine.amountQ'), quick: [1000, 10000, 50000, 100000] }]} initial={{ a: amount }} onExit={() => setOpen(null)} onDone={(x) => { setAmount(Number(x.a)); setOpen(null); }} />;
   return (
-    <Screen testID="machine-page" gutter={16} header={<Header onBack={goBack} />}>
-      <Title title={t('machine.title')} note={t('machine.note')} size={28} />
+    <Screen testID="machine-page" header={<Header onBack={goBack} />}>
+      <Title title={t('machine.title')} note={t('machine.note')} />
       <Segmented label={t('machine.title')} value={kind} onChange={(next) => { setKind(next); setCode(undefined); }} options={[{ key: 'stock', title: t('subject.stockOne') }, { key: 'fund', title: t('subject.fundOne') }]} style={{ marginTop: 14 }} />
       <SubjectRow kind={kind} subject={subject} onPress={() => setOpen('subject')} />
       <Group style={{ marginTop: 10 }}><Row testID="machine-amount" title={t('machine.amount')} value={n(amount)} onPress={() => setOpen('amount')} /></Group>

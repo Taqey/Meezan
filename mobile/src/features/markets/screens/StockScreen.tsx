@@ -49,7 +49,7 @@ function Details({ stock }: { stock: StockDetailDto }) {
   return (
     <Screen
       gutter={GUTTER} testID="stock-page" header={<Header onBack={goBack} end={<WatchActions item={{ kind: 'stock', code: stock.ticker, name: stock.name, logo: stock.logo, price: stock.price, changePct: stock.changePct }} />} />}
-      footer={<><Btn testID="pick" kind={picked ? 'soft' : 'primary'} title={t(picked ? 'stock.removeFull' : 'stock.addFull')} onPress={() => picks.toggle(stock.ticker)} />{picks.tickers.length ? <LinkBtn title={t('stocks.simplifier')} onPress={() => router.push('/simplifier')} /> : null}</>}
+      footer={<><Btn testID="pick" kind={picked ? 'second' : 'primary'} title={t(picked ? 'stock.removeFull' : 'stock.addFull')} onPress={() => picks.toggle(stock.ticker)} />{picks.tickers.length ? <LinkBtn title={t('stocks.simplifier')} onPress={() => router.push('/simplifier')} /> : null}</>}
     >
       <SubjectTop logo={stock.logo} letter={stock.ticker} code={stock.ticker} name={stock.name} price={stock.price} change={stock.changePct} />
       <ChartCard kind="stocks" code={stock.ticker} ranges={stock.chartRanges} day={<StockDay stock={stock} />} />

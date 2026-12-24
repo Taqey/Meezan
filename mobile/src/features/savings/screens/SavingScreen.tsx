@@ -2,7 +2,6 @@ import type { SavingsBody } from '@meezan/core/contracts/money/SavingsBody';
 import type { SavingsDto } from '@meezan/core/contracts/money/SavingsDto';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Btn } from '@/components/ui/Btn';
 import { Group } from '@/components/ui/Group';
 import { Header } from '@/components/ui/Header';
 import { LinkBtn } from '@/components/ui/LinkBtn';
@@ -44,7 +43,7 @@ function Details({ saving }: { saving: SavingsDto }) {
   }
   const remove = () => void attempt(() => savingsApi.remove(saving.id), () => { goBack(); toast(t('common.deleted'), { undo: () => void savingsApi.add(body).then(refresh) }); });
   return (
-    <Screen header={<Header onBack={goBack} end={<LinkBtn testID="delete" color="negative" title={t('common.delete')} onPress={remove} />} />} footer={<Btn title={t('common.done')} onPress={goBack} />}>
+    <Screen header={<Header onBack={goBack} end={<LinkBtn testID="delete" color="negative" title={t('common.delete')} onPress={remove} />} />}>
       <Title title={t(`savings.kind.${saving.kind}`)} note={t('savings.tapToEdit')} />
       <Group style={{ marginTop: 18 }}>
         <Row title={t('savings.amount')} value={money(saving.amount)} testID="edit-amount" onPress={() => setEditing('amount')} />

@@ -36,7 +36,10 @@ export function CommitmentsScreen() {
   const { t } = useLocale();
   const commitments = useCommitments();
   return (
-    <Screen header={<Header onBack={goBack} />}>
+    <Screen
+      header={<Header onBack={goBack} />}
+      footer={commitments.data ? <Btn testID="add-commitment" title={t(commitments.data.items.length ? 'commitments.addMore' : 'commitments.addFirst')} onPress={() => router.push('/commitments/new')} /> : null}
+    >
       <HiddenBanner />
       <Title title={t('commitments.monthly')} />
       <Load query={commitments} bones={<ListBones figure />}>{(data) => <Content data={data} />}</Load>
@@ -71,7 +74,6 @@ function Content({ data }: { data: CommitmentsDto }) {
       {items.filter((x) => x.canReceivePayout).map((x) => <PayoutCard key={x.id} item={x} onReceive={() => receive(x)} />)}
       {items.filter((x) => x.isDueNow).map((x) => <DueCard key={x.id} item={x} onPay={() => pay(x)} />)}
       {items.length ? <Group style={{ marginTop: 14 }}>{items.map((x) => <Row key={x.id} title={name(x)} note={note(x)} value={money(x.monthlyReserve)} testID={`commitment-${x.type}`} onPress={() => router.push(`/commitments/${x.id}`)} />)}</Group> : null}
-      <Btn kind="soft" testID="add-commitment" title={t(items.length ? 'commitments.addMore' : 'commitments.addFirst')} style={{ marginTop: 12 }} onPress={() => router.push('/commitments/new')} />
       {costly.length ? (
         <>
           <Heading title={t('commitments.order')} />

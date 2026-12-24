@@ -25,8 +25,8 @@ export function CompareScreen() {
   const [open, setOpen] = useState<0 | 1 | null>(null);
   const { subjects, rows, failed, retry } = useCompared(kind, codes);
   return (
-    <Screen testID="compare-page" gutter={16} header={<Header onBack={goBack} />}>
-      <Title title={t('compare.title')} note={t('compare.note')} size={28} />
+    <Screen testID="compare-page" header={<Header onBack={goBack} />}>
+      <Title title={t('compare.title')} note={t('compare.note')} />
       <Segmented label={t('compare.title')} value={kind} onChange={(next) => { setKind(next); setCodes([undefined, undefined]); }} options={[{ key: 'stock', title: t('markets.stocks') }, { key: 'fund', title: t('markets.funds') }]} style={{ marginTop: 14 }} />
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
         {([0, 1] as const).map((i) => <Slot key={i} at={i} kind={kind} code={codes[i]} subject={subjects[i]} onPress={() => setOpen(i)} />)}

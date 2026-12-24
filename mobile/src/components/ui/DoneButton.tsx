@@ -7,7 +7,7 @@ import { Icon } from './icons/Icon';
 import { Tap } from './Tap';
 import { Txt } from './Txt';
 
-const WIDTH = 84;
+const WIDTH = 92;
 const HEIGHT = 38;
 const CIRCLE = 30;
 
@@ -46,7 +46,7 @@ export function DoneButton({ title, done, label, undoLabel, onChange, ask, testI
   return (
     <Tap testID={testID} onPress={() => void press()} ripple={false} scale={0.92} label={shown ? undoLabel : label} state={{ checked: shown, busy: asked !== null }} style={{ width: WIDTH, height: 44, alignItems: 'flex-end', justifyContent: 'center' }}>
       <Animated.View style={[{ borderRadius: 99, backgroundColor: c.accent, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }, box]}>
-        <Animated.View style={words}><View style={{ width: WIDTH }}><Txt size={15.5} weight="display" line={1.3} align="center" color="onAccent" numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.05}>{title}</Txt></View></Animated.View>
+        <Animated.View style={words}><View style={{ width: WIDTH, paddingHorizontal: 8 }}><Txt size={15} weight="display" line={1.3} align="center" color="onAccent" numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.05}>{title}</Txt></View></Animated.View>
         <Animated.View style={[{ position: 'absolute' }, check]}><Icon name="check" size={18} stroke={3.2} color="onAccent" /></Animated.View>
       </Animated.View>
     </Tap>

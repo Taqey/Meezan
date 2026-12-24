@@ -52,7 +52,7 @@ export function EmergencyTask({ part }: { part: EmergencyPartDto }) {
       <BottomSheet open={why} onClose={() => setWhy(false)} title={t('common.howComputed')}>
         {part.percent > 0 ? <Txt weight="semibold" size={18} style={{ marginBottom: 6 }}>{t('emergency.part', { percent })}</Txt> : null}
         <EmergencyFacts facts={facts} />
-        <Btn kind="soft" title={t('division.open')} style={{ marginTop: 16 }} onPress={() => { setWhy(false); router.push('/emergency'); }} />
+        <Btn kind="second" title={t('division.open')} style={{ marginTop: 16 }} onPress={() => { setWhy(false); router.push('/emergency'); }} />
       </BottomSheet>
     </View>
   );

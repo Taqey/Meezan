@@ -14,10 +14,10 @@ import { Txt } from './Txt';
 import { useShort } from './useShort';
 
 export type BtnPhase = 'idle' | 'busy' | 'done';
-/** Green for the action, a light green for the other one beside it. Red only deletes. */
-type Kind = 'primary' | 'soft' | 'panelSoft' | 'danger';
+/** Green for the action, the navy of the brand for any other one, so a screen never has two greens. Red only deletes. */
+type Kind = 'primary' | 'second' | 'panelSecond' | 'danger';
 
-const looks: Record<Kind, [keyof Palette, keyof Palette]> = { primary: ['accent', 'onAccent'], soft: ['accentSoft', 'onAccentSoft'], panelSoft: ['panelSoft', 'onPanelSoft'], danger: ['error', 'onDanger'] };
+const looks: Record<Kind, [keyof Palette, keyof Palette]> = { primary: ['accent', 'onAccent'], second: ['second', 'onSecond'], panelSecond: ['panelSecond', 'onPanelSecond'], danger: ['error', 'onDanger'] };
 
 interface BtnProps {
   title: string;

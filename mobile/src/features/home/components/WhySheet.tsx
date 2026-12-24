@@ -35,7 +35,7 @@ export function WhySheet({ open, onClose, inHand }: { open: boolean; onClose(): 
       <Txt color="muted" style={{ marginTop: 8 }}>{t('why.essentialsAre')}</Txt>
       <Txt color="muted" style={{ marginTop: 8 }}>{t('why.extrasAre')}</Txt>
       <View style={{ gap: 10, marginTop: 18 }}>
-        <Btn kind="soft" title={t('why.edit')} onPress={() => { onClose(); router.push('/budget'); }} />
+        <Btn kind="second" title={t('why.edit')} onPress={() => { onClose(); router.push('/budget'); }} />
         <LinkBtn title={t(hideAmounts ? 'why.show' : 'why.hide')} onPress={() => update({ hideAmounts: !hideAmounts })} />
       </View>
     </BottomSheet>

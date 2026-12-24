@@ -34,8 +34,8 @@ export function FavouritesScreen() {
   const live = alerts.query.data?.find((x) => x.id === open);
   if (live && live !== shown) setShown(live);
   return (
-    <Screen gutter={16} testID="favourites-page" header={<Header onBack={goBack} />}>
-      <Title title={t('favourites.title')} size={28} />
+    <Screen testID="favourites-page" header={<Header onBack={goBack} />}>
+      <Title title={t('favourites.title')} />
       <View>
         <Heading title={t('favourites.saved')} />
         <Load query={favourites.query}>{(list) => (list.length ? (
@@ -46,7 +46,7 @@ export function FavouritesScreen() {
               end={<View style={{ flexShrink: 0, alignItems: 'flex-end' }}><Txt size={16} weight="semibold" align="end" line={1.4}>{x.price === undefined ? '—' : formatNumber(x.price)}</Txt>{x.kind === 'stock' ? <Change value={x.changePct} /> : null}</View>}
             />
           ))}</Group>
-        ) : <Txt>{t('favourites.none')}</Txt>)}</Load>
+        ) : <View style={{ gap: 14 }}><Txt>{t('favourites.none')}</Txt><Btn testID="open-stocks" title={t('favourites.open')} onPress={() => router.push('/markets/stocks/list')} /></View>)}</Load>
       </View>
       <View>
         <Heading title={t('alerts.title')} />

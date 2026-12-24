@@ -24,7 +24,7 @@ export function GapScreen() {
   if (!data) return <Screen header={<Header onBack={goBack} />}>{query.isError ? <Trouble error={query.error} retry={() => void query.refetch()} /> : <ListBones title figure rows={3} />}</Screen>;
   const open = data.shortfall > 0;
   return (
-    <Screen header={<Header onBack={goBack} />} footer={<Btn kind={open ? 'soft' : 'primary'} title={t('common.done')} onPress={goBack} />}>
+    <Screen header={<Header onBack={goBack} />} footer={<Btn kind={open ? 'second' : 'primary'} title={t('common.done')} onPress={goBack} />}>
       <HiddenBanner />
       <Title title={t(open ? 'gap.title' : 'gap.closed')} note={t(open ? 'gap.note' : 'gap.closedNote')} />
       <RollingNumber personal value={data.shortfall} size={84} color={open ? 'negative' : 'positive'} />

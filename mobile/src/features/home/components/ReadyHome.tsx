@@ -44,8 +44,8 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const urgent = gap || over;
   // The division already says it, with its button.
   const move = !over && home.nextStep.code === 'fillEmergency' && (now.division?.emergency?.amount ?? 0) > 0;
-  const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'panelSoft' : 'primary'} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
-  const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'primary' : 'panelSoft'} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
+  const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'panelSecond' : 'primary'} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
+  const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'primary' : 'panelSecond'} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
   return (
     <TabScreen
       tab={0}

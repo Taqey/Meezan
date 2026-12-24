@@ -32,12 +32,12 @@ export function StressTestScreen() {
   const [currency, setCurrency] = useState(20);
   const head = <Header onBack={goBack} />;
   if (!home.data) return <Screen header={head}>{home.isError ? <Trouble error={home.error} retry={() => void home.refetch()} /> : <ListBones title figure />}</Screen>;
-  if (!my.ready) return <Screen header={head} footer={<Btn testID="finish-setup" title={t('stress.setup')} onPress={() => router.navigate('/home')} />}><Title title={t('stress.title')} note={t('stress.need')} size={28} /></Screen>;
+  if (!my.ready) return <Screen header={head} footer={<Btn testID="finish-setup" title={t('stress.setup')} onPress={() => router.navigate('/home')} />}><Title title={t('stress.title')} note={t('stress.need')} /></Screen>;
   const result = stress(shock, shock === 'prices' ? prices : currency);
   return (
-    <Screen testID="stress-page" gutter={16} header={head}>
+    <Screen testID="stress-page" header={head}>
       <HiddenBanner />
-      <Title title={t('stress.title')} note={t('stress.note')} size={28} />
+      <Title title={t('stress.title')} note={t('stress.note')} />
       <Segmented<Shock> label={t('stress.title')} value={shock} onChange={setShock} options={[{ key: 'job', title: t('stress.job') }, { key: 'prices', title: t('stress.prices') }, { key: 'currency', title: t('stress.currency') }]} style={{ marginTop: 14 }} />
       <Panel>
         <Txt weight="semibold" color="onPanel">{result.title}</Txt>

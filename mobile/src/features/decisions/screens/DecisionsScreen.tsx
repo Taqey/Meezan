@@ -30,7 +30,7 @@ export function DecisionsScreen() {
       ) : found.length ? <ToolRows tools={found} /> : (
         <View testID="no-tool" style={{ paddingVertical: 20, gap: 12 }}>
           <Txt size={19} weight="semibold">{t('decisions.noResult')}</Txt>
-          <Btn kind="soft" title={t('markets.clearSearch')} onPress={() => setText('')} />
+          <Btn kind="second" title={t('markets.clearSearch')} onPress={() => setText('')} />
         </View>
       )}
     </TabScreen>

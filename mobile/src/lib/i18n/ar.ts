@@ -514,6 +514,7 @@ export const ar = {
   'favourites.add': "احفظ {name} في المفضلة",
   'favourites.added': "اتحفظ في المفضلة.",
   'favourites.none': "لسه ماحفظتش حاجة. افتح سهم أو صندوق ودوس على النجمة.",
+  'favourites.open': "شوف الأسهم",
   'favourites.note': "اللي حفظته، والتنبيهات اللي طلبتها",
   'favourites.remove': "شيل {name} من المفضلة",
   'favourites.removed': "اتشال من المفضلة.",

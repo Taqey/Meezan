@@ -12,7 +12,7 @@ export function Trouble({ error, retry }: { error: unknown; retry(): void }) {
     <View testID="trouble" accessibilityRole="alert" style={{ gap: 10, paddingVertical: 24 }}>
       <Txt size={20} weight="display">{t(offline ? 'state.offlineTitle' : 'state.errorTitle')}</Txt>
       <Txt color="muted">{offline ? t('state.offlineText') : error instanceof ApiError && error.message ? error.message : t('state.errorText')}</Txt>
-      <Btn kind="soft" title={t('state.retry')} onPress={retry} style={{ marginTop: 8 }} testID="retry" />
+      <Btn kind="second" title={t('state.retry')} onPress={retry} style={{ marginTop: 8 }} testID="retry" />
     </View>
   );
 }

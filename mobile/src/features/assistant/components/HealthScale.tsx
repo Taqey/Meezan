@@ -7,6 +7,7 @@ import { Txt } from '@/components/ui/Txt';
 import { isolate } from '@/lib/i18n/isolate';
 import { ease } from '@/lib/motion/easing';
 import { alpha } from '@/lib/theme/alpha';
+import { LEAN } from '@/lib/theme/LEAN';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { HEALTH_COLORS } from './HEALTH_COLORS';
@@ -19,7 +20,7 @@ export function HealthScale({ score }: { score: number }) {
   const now = healthBand(score);
   const shown = useSharedValue(still ? 1 : 0);
   useEffect(() => { shown.set(withDelay(still ? 0 : 200, withTiming(1, { duration: still ? 0 : 300, easing: ease }))); }, [shown, still]);
-  const mark = useAnimatedStyle(() => ({ opacity: shown.value, transform: [{ scaleY: shown.value }] }));
+  const mark = useAnimatedStyle(() => ({ opacity: shown.value, transform: [{ scaleY: shown.value }, { skewX: LEAN }] }));
   return (
     <View testID="health-scale" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: 'row', gap: 4 }}>
       {HEALTH_BANDS.map(({ code, from, to }) => {
@@ -28,7 +29,7 @@ export function HealthScale({ score }: { score: number }) {
         return (
           <View key={code} style={{ flex: 1 }}>
             <View style={{ height: 22, justifyContent: 'center' }}>
-              <View style={{ height: 10, borderRadius: 3, backgroundColor: here ? c[color] : alpha(c[color], 0.28) }} />
+              <View style={{ height: 10, borderRadius: 3, transform: [{ skewX: LEAN }], backgroundColor: here ? c[color] : alpha(c[color], 0.28) }} />
               {here ? <Animated.View style={[{ position: 'absolute', start: `${((score - from) / (to - from)) * 100}%`, marginStart: -2, width: 4, height: 22, borderRadius: 2, backgroundColor: c.text }, mark]} /> : null}
             </View>
             <Txt size={12} line={1.3} maxFontSizeMultiplier={1.1} color="muted" align="center" style={{ marginTop: 4 }}>{isolate(`${from}–${to}`)}</Txt>

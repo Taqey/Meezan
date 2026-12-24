@@ -67,7 +67,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
                 <Circle cx={x} cy={g.y(value)} r={8} fill={colorOf(value)} stroke={c.surface} strokeWidth={3} />
               </Svg>
               {g.ticks.map((v) => <Txt key={v} size={13} color="placeholder" align="end" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', start: 0, width: PAD.left - 7, top: g.y(v) - 10 }}>{thousands(v)}</Txt>)}
-              {points.map((p, i) => ((last - i) % every === 0 || i === selected) && (i === selected || Math.abs(i - selected) >= every) ? (
+              {points.map((p, i) => ((last - i) % every === 0 || i === selected) && (i === selected || Math.abs(i - selected) >= every + (p.label.length + (points[selected]?.label.length ?? 0) > 13 ? 1 : 0)) ? (
                 <Txt key={p.key} size={13} weight={i === selected ? 'semibold' : 'medium'} color={i === selected ? 'text' : 'placeholder'} align="center" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', width: 72, start: place(g.x(i), 72, 24), top: HEIGHT - 24 }}>{p.label}</Txt>
               ) : null)}
               <View style={{ position: 'absolute', top: 1, start: place(x, bubble), width: bubble, height: 29, borderRadius: 10, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>

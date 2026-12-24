@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { Group } from '@/components/ui/Group';
@@ -16,6 +16,7 @@ import { AdviceCard } from '../components/AdviceCard';
 import { ResultPanel } from '../components/ResultPanel';
 import { useToolInputs } from '../hooks/toolInputsStore';
 import type { ToolInputs } from '../hooks/toolInputsStore';
+import { toolGroups } from '../hooks/toolList';
 import type { ToolKey } from '../hooks/toolList';
 import { useMyMoney } from '@/lib/queries/useMyMoney';
 import { useBorrowAdvice } from '../hooks/useBorrowAdvice';
@@ -24,10 +25,17 @@ import { useToolResult } from '../hooks/useToolResult';
 
 const toInputs = (a: Answers): ToolInputs => Object.fromEntries(Object.entries(a).map(([key, value]) => [key, Number(value ?? 0)]));
 
-/** One template for all the tools: questions first, then the result with every number a tap away. */
+const known = (tool: string | undefined): tool is ToolKey => toolGroups.some((g) => (g.tools as readonly string[]).includes(tool ?? ''));
+
+/** An old link can name a tool that is gone. */
 export function ToolScreen() {
+  const { tool } = useLocalSearchParams<{ tool: string }>();
+  return known(tool) ? <Tool tool={tool} /> : <Redirect href="/decisions" />;
+}
+
+/** One template for all the tools: questions first, then the result with every number a tap away. */
+function Tool({ tool }: { tool: ToolKey }) {
   const { t } = useLocale();
-  const { tool } = useLocalSearchParams<{ tool: ToolKey }>();
   const my = useMyMoney();
   const form = useToolQuestions(tool, my);
   const result = useToolResult(my);

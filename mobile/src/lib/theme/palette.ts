@@ -1,6 +1,6 @@
 /** Colour tokens taken from the approved prototype. Every screen reads colours from here only. */
 const light = {
-  accent: '#10B981', onAccent: '#06150F', accentSoft: '#DDF5EB', onAccentSoft: '#0A6B4C', panelSoft: '#1F4338', onPanelSoft: '#8CEFC8', skin: '#E9B48C', skinShade: '#D79C72', hair: '#14171C', text: '#14171C', bg: '#FFFFFF', surface: '#F4F5F7', primary: '#14171C', onPrimary: '#FFFFFF',
+  accent: '#10B981', onAccent: '#06150F', accentSoft: '#DDF5EB', onAccentSoft: '#0A6B4C', second: '#E3EAF4', onSecond: '#1B3556', panelSecond: '#2C3D57', onPanelSecond: '#E3EDFA', skin: '#E9B48C', skinShade: '#D79C72', hair: '#14171C', text: '#14171C', bg: '#FFFFFF', surface: '#F4F5F7', primary: '#14171C', onPrimary: '#FFFFFF',
   muted: '#4A5058', placeholder: '#575E67', line: '#858B94', separator: '#E3E6EA', segment: '#ECEEF1', cardSegment: '#DDE0E5', thumb: '#FFFFFF',
   dock: '#FFFFFF', dockText: '#575E67', positive: '#0A6B4C', negative: '#A82212', error: '#C42A17', red: '#D6402B', green: '#0B8F63',
   pie1: '#2B6CD9', pie2: '#D97A12', pie3: '#8E44C9', pie4: '#0B8FA0', pie5: '#7E8C85', pie6: '#55635C',
@@ -17,7 +17,7 @@ const light = {
 export type Palette = Record<keyof typeof light, string>;
 
 const dark: Palette = {
-  accent: '#10B981', onAccent: '#06150F', accentSoft: '#17392F', onAccentSoft: '#6EE7B7', panelSoft: '#1F4338', onPanelSoft: '#8CEFC8', skin: '#D9A077', skinShade: '#C08960', hair: '#07090C', text: '#F4F6F8', bg: '#0D1015', surface: '#181C23', primary: '#F4F6F8', onPrimary: '#0D1015',
+  accent: '#10B981', onAccent: '#06150F', accentSoft: '#17392F', onAccentSoft: '#6EE7B7', second: '#26354C', onSecond: '#D6E3F5', panelSecond: '#2C3D57', onPanelSecond: '#E3EDFA', skin: '#D9A077', skinShade: '#C08960', hair: '#07090C', text: '#F4F6F8', bg: '#0D1015', surface: '#181C23', primary: '#F4F6F8', onPrimary: '#0D1015',
   muted: '#AAB2BE', placeholder: '#A2ABB7', line: '#6A7482', separator: '#272D37', segment: '#181C23', cardSegment: '#2B323D', thumb: '#343C49',
   dock: '#1C2129', dockText: '#AAB2BE', positive: '#3DD598', negative: '#FF8F82', error: '#FF7A69', red: '#FF6B57', green: '#2ECC8F',
   pie1: '#5B93F5', pie2: '#D9842A', pie3: '#A264DD', pie4: '#17A0A8', pie5: '#7C8594', pie6: '#9AA3B1',

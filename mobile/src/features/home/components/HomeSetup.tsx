@@ -32,7 +32,7 @@ export function HomeSetup({ pending }: { pending: readonly SetupStep[] }) {
           <Txt size={32} weight="display" color="onPanel" style={{ marginTop: 14 }}>{t('home.setup.start')}</Txt>
           <Txt color="panelMuted" style={{ marginTop: 6 }}>{t(salary ? 'home.setup.note' : 'home.setup.noteOther')}</Txt>
           <Btn testID="setup-go" title={t(salary ? 'home.setup.go' : 'home.setup.goOther')} style={{ marginTop: 14 }} onPress={() => router.push(setupRoute(pending))} />
-          {later.setup ? null : <Btn kind="panelSoft" title={t('common.later')} style={{ marginTop: 10 }} onPress={() => { later.putOff({ setup: true }); toast(t('home.setup.toast')); }} />}
+          {later.setup ? null : <Btn kind="panelSecond" title={t('common.later')} style={{ marginTop: 10 }} onPress={() => { later.putOff({ setup: true }); toast(t('home.setup.toast')); }} />}
         </HomeTop>
       }
     >
