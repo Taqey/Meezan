@@ -22,6 +22,11 @@ describe('structure', () => {
     expect(screens.filter((f) => /#[0-9a-fA-F]{6}\b/.test(f.text) && !drawn.includes(f.name)).map((f) => f.name)).toEqual([]);
   });
 
+  // The session guard lives in (app)/_layout: a route placed beside the groups would skip it.
+  it('keeps every page inside the signed-in or the signed-out group', () => {
+    expect(fs.readdirSync(path.join(src, 'app')).sort()).toEqual(['(app)', '(auth)', '_layout.tsx', 'index.tsx']);
+  });
+
   it('calls the server only through the API client', () => {
     expect(all.filter((f) => /\bfetch\(/.test(f.text) && f.name !== 'lib/api/httpTransport.ts').map((f) => f.name)).toEqual([]);
   });

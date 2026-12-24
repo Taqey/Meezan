@@ -62,7 +62,7 @@ function Content({ list, chart }: { list: SavingsDto[]; chart: boolean }) {
         </Card>
       ) : null}
       {list.length ? <Group style={{ marginTop: 14 }}>{list.map((x) => <Row key={x.id} title={t(`savings.kind.${x.kind}`)} note={placeName(x.place) || undefined} value={money(x.amount)} testID={`saving-${x.kind}`} onPress={() => router.push(`/savings/${x.id}`)} />)}</Group> : null}
-      <Btn kind="soft" title={t('savings.addMore')} style={{ marginTop: 12 }} testID="add-saving" onPress={() => router.push('/savings/new')} />
+      <Btn kind="soft" title={t(list.length ? 'savings.addMore' : 'savings.addFirst')} style={{ marginTop: 12 }} testID="add-saving" onPress={() => router.push('/savings/new')} />
     </View>
   );
 }
