@@ -12,7 +12,7 @@ internal static class MoneyFactsReader
 {
     /// <summary>
     /// @From is the earliest day the current month can start: the last payment that started one, the first of the month for daily income,
-    /// or a little before setup for a salary that has not arrived yet. Spending goes back 90 days more, to know the usual essentials.
+    /// or the setup day while nothing has arrived yet. Spending goes back 90 days more, to know the usual essentials.
     /// </summary>
     public const string Sql = """
         DECLARE @LastStart date, @LastKind nvarchar(24);
@@ -21,10 +21,10 @@ internal static class MoneyFactsReader
 
         DECLARE @From date = COALESCE(@LastStart,
             CASE WHEN EXISTS (SELECT 1 FROM money.IncomeSources i WHERE i.UserId = @UserId AND i.Kind <> N'daily')
-                 THEN DATEADD(day, -62, (SELECT s.SetupOn FROM money.MoneySetups s WHERE s.UserId = @UserId)) END,
+                 THEN (SELECT s.SetupOn FROM money.MoneySetups s WHERE s.UserId = @UserId) END,
             DATEFROMPARTS(YEAR(@Today), MONTH(@Today), 1));
 
-        SELECT s.SetupOn, s.SalaryArrivedOn, s.PlannedEssentials,
+        SELECT s.SetupOn, s.PlannedEssentials,
                d.Dependants, d.HasSecondIncome,
                CAST(CASE WHEN EXISTS (SELECT 1 FROM assistant.Assessments a WHERE a.UserId = @UserId AND a.CompletedAt IS NOT NULL) THEN 1 ELSE 0 END AS bit) AS PlanDone,
                @LastKind AS LastStartKind, @LastStart AS LastStartOn,
@@ -32,7 +32,7 @@ internal static class MoneyFactsReader
         FROM [identity].PersonalDetails d LEFT JOIN money.MoneySetups s ON s.UserId = d.UserId
         WHERE d.UserId = @UserId;
 
-        SELECT i.Kind, i.UsualAmount, i.FromDay, i.ToDay FROM money.IncomeSources i WHERE i.UserId = @UserId ORDER BY i.Id;
+        SELECT i.Kind, i.UsualAmount FROM money.IncomeSources i WHERE i.UserId = @UserId ORDER BY i.Id;
 
         SELECT p.ReceivedOn, p.Kind, p.Amount, p.Destination FROM money.Payments p WHERE p.UserId = @UserId AND p.ReceivedOn >= @From;
 
@@ -66,9 +66,9 @@ internal static class MoneyFactsReader
     public static async Task<MoneyFacts> ReadAsync(SqlMapper.GridReader grid, DateOnly today)
     {
         var setup = await grid.ReadFirstOrDefaultAsync<SetupRow>() ?? new SetupRow();
-        var income = (await grid.ReadAsync<IncomeRow>()).Select(i => new IncomeFact(i.Kind, i.UsualAmount, i.FromDay, i.ToDay)).ToList();
+        var income = (await grid.ReadAsync<IncomeRow>()).Select(i => new IncomeFact(i.Kind, i.UsualAmount)).ToList();
         return new MoneyFacts(
-            today, setup.SetupOn ?? today, income, setup.SalaryArrivedOn, setup.PlannedEssentials,
+            today, setup.SetupOn ?? today, income, setup.PlannedEssentials,
             setup.Dependants, setup.HasSecondIncome, setup.PlanDone,
             setup.LastStartOn is { } on ? new(setup.LastStartKind ?? PaymentKind.Salary, on) : null,
             setup.CarriedIn)

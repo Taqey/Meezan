@@ -2,13 +2,10 @@ using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Domain.Services.Income;
 
-/// <param name="ExpectedEnd">Exclusive: the day the next money is expected.</param>
-/// <param name="Share">The part of a normal month the first period covers, otherwise 1.</param>
+/// <param name="ExpectedEnd">Exclusive. A month started by a payment goes on until the next one, so this is only a month later.</param>
 public sealed record ResolvedPeriod(
     DateOnly Start,
     DateOnly ExpectedEnd,
     int DaysLeft,
     PeriodStart StartedBy,
-    bool IsFirst,
-    bool PaydayWindow,
-    decimal Share);
+    bool IsFirst);

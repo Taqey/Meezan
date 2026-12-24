@@ -9,7 +9,7 @@ const KEY = 'preferences';
 const initial = (): UserSettingsDto => {
   const defaults: UserSettingsDto = {
     lang: getLocales()[0]?.languageCode === 'en' ? 'en' : 'ar',
-    theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true, notifyPayday: true,
+    theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true,
   };
   try {
     return { ...defaults, ...(JSON.parse(kv.get(KEY) ?? '{}') as Partial<UserSettingsDto>) };

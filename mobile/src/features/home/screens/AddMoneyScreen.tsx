@@ -9,7 +9,6 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { newId } from '@/lib/ids/newId';
 import { useAddMoney } from '@/lib/money/addMoneyStore';
-import { useAccount } from '@/lib/queries/useAccount';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useMonth } from '@/lib/queries/useMonth';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
@@ -26,9 +25,8 @@ export function AddMoneyScreen() {
   const refresh = useRefreshMoney();
   const usual = useMoneySetup().data?.usualIncome;
   const month = useMonth().data;
-  const salary = useAccount().data?.details?.incomeKinds.includes('salary') ?? true;
   // Money that was never really received cannot be left over.
-  const left = month && (salary || month.received + month.extraIncome > 0) ? month.left : 0;
+  const left = month && month.received + month.extraIncome > 0 ? month.left : 0;
   const questions = useMoneyInQuestions(left);
   const [source] = useState(() => { const s = useAddMoney.getState().source; useAddMoney.getState().from(undefined); return s; });
   const [clientId] = useState(newId);

@@ -26,9 +26,17 @@ describe('codes this version does not know', () => {
 });
 
 describe('the extras notice', () => {
-  it('follows what is left: nearly, used up, over', async () => {
+  it('comes only after the limit is passed and says by how much', async () => {
     const { result } = await renderHook(() => useNoticeText());
-    const title = (amount: number) => bare(result.current({ code: 'extrasNearLimit', amount, link: 'home' }).title);
-    expect([title(120), title(0), title(-100)]).toEqual([ar['notices.extras'], ar['notices.extrasDone'], 'عدّيت حد الرفاهية بـ 100']);
+    expect(bare(result.current({ code: 'extrasOverLimit', amount: 100, link: 'home' }).title)).toBe('عدّيت حد الرفاهية بـ 100');
+  });
+});
+
+describe('the spending warning', () => {
+  it('speaks of the savings only when they are really hurt', async () => {
+    const { result } = await renderHook(() => useWarningText());
+    const say = (savingsExpected: number) => bare(result.current({ code: 'extrasOverLimit', over: 200, savingsExpected, savingsTarget: 1600 }));
+    expect(say(5400)).not.toContain('الادخار');
+    expect(say(1000)).toContain('الادخار هيبقى 1,000 بدل 1,600');
   });
 });

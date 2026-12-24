@@ -6,16 +6,13 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 export interface Reminder {
   id: string;
   on: Day;
-  kind: 'due' | 'payday';
-  commitment?: CommitmentDto;
+  commitment: CommitmentDto;
 }
 
 const BEFORE = 2;
 
-/** What this phone should remind of: payments two days ahead, and the day the salary is expected. */
-export function remindersFor(items: readonly CommitmentDto[], choices: { due: boolean; payday: boolean }, nextPayday?: Day): Reminder[] {
+/** What this phone should remind of: payments, two days ahead. */
+export function remindersFor(items: readonly CommitmentDto[]): Reminder[] {
   const today = cairoToday();
-  const due = choices.due ? items.filter((x) => x.dueDayKnown && x.paymentsLeft !== 0).map((x): Reminder => ({ id: `due-${x.id}`, on: addDays(x.nextDue, -BEFORE), kind: 'due', commitment: x })) : [];
-  const payday: Reminder[] = choices.payday && nextPayday ? [{ id: 'payday', on: nextPayday, kind: 'payday' }] : [];
-  return [...due, ...payday].filter((x) => x.on > today);
+  return items.filter((x) => x.dueDayKnown && x.paymentsLeft !== 0).map((x) => ({ id: `due-${x.id}`, on: addDays(x.nextDue, -BEFORE), commitment: x })).filter((x) => x.on > today);
 }

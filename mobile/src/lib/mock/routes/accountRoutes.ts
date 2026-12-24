@@ -33,11 +33,8 @@ export function noticesOf(s: MockState, lang: 'ar' | 'en'): NoticeDto[] {
   if (pendingSteps(s).length) return [];
   const p = picture(s);
   const out: NoticeDto[] = soonDue(s, p).map((x) => ({ code: 'dueSoon', name: commitmentName(x, lang), amount: x.amount, days: daysBetween(p.today, x.nextDue), on: x.nextDue, link: 'commitments' }));
-  const left = p.limits.extrasLimit - p.extrasSpent;
-  if (p.limits.extrasLimit > 0 && left / p.limits.extrasLimit < 0.3) out.push({ code: 'extrasNearLimit', amount: left, link: 'home' });
-  const salary = s.details.incomeKinds.includes('salary');
-  if (p.period.paydayWindow && salary) out.push({ code: 'paydayDue', link: 'home' });
-  else if (p.period.daysLeft <= 7) out.push({ code: salary ? 'paydayNear' : 'monthEnding', days: p.period.daysLeft, link: 'month' });
+  const over = p.extrasSpent - p.limits.extrasLimit;
+  if (p.income > 0 && over > 0) out.push({ code: 'extrasOverLimit', amount: over, link: 'home' });
   return out;
 }
 

@@ -24,7 +24,7 @@ public sealed class AccountTests(ApiHost host) : ApiTest(host)
         var caller = await SignUpAsync();
         Assert.Equal("ar", (await caller.GetAsync("/settings")).Ok().Data.Text("lang"));
 
-        (await caller.PutAsync("/settings", new { lang = "en", theme = "dark", hideAmounts = true, notifyDueDates = false, notifyOverspend = true, notifyPayday = true })).Ok();
+        (await caller.PutAsync("/settings", new { lang = "en", theme = "dark", hideAmounts = true, notifyDueDates = false, notifyOverspend = true })).Ok();
 
         var settings = (await caller.GetAsync("/settings")).Ok().Data;
         Assert.Equal(("en", "dark"), (settings.Text("lang"), settings.Text("theme")));

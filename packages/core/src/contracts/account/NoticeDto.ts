@@ -2,7 +2,7 @@ import type { Day } from '../common/Day';
 
 /** The client writes the sentence from the code and its values. */
 export interface NoticeDto {
-  code: 'dueSoon' | 'extrasNearLimit' | 'paydayNear' | 'paydayDue' | 'monthEnding' | 'alert';
+  code: 'dueSoon' | 'extrasOverLimit' | 'alert';
   name?: string;
   amount?: number;
   days?: number;

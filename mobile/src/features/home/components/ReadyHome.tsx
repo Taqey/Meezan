@@ -13,7 +13,6 @@ import { Warn } from '@/components/ui/Warn';
 import { useConnection } from '@/lib/api/connectionStore';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useLocale } from '@/providers/useLocale';
-import { useAskedLater } from '../hooks/useAskedLater';
 import { useHomeNumbers } from '../hooks/useHomeNumbers';
 import { useHomeTitles } from '../hooks/useHomeTitles';
 import { AssistantCard } from './AssistantCard';
@@ -21,7 +20,6 @@ import { CoverSheet } from './CoverSheet';
 import { HomeTop } from './HomeTop';
 import { InHand } from './InHand';
 import { MonthCard } from './MonthCard';
-import { PaydayCard } from './PaydayCard';
 import { TrendCard } from './TrendCard';
 import { WhySheet } from './WhySheet';
 
@@ -31,18 +29,17 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const stepText = useStepText();
   const online = useConnection((s) => s.online);
   const now = useHomeNumbers(home);
-  const { title, next, salary } = useHomeTitles(home.period);
-  const { payday, putOff } = useAskedLater();
+  const { title, next } = useHomeTitles(home.period);
   const [why, setWhy] = useState(false);
   const [covering, setCovering] = useState(false);
   const over = now.inHand < 0;
   const gap = (home.monthlyShortfall ?? 0) > 0;
   const overExtras = now.extrasSpent - home.limits.extrasLimit;
+  const savingsHurt = home.limits.savingsExpected < home.limits.savingsTarget;
   const noIncome = home.nextStep.code === 'recordIncome';
   const urgent = gap || over;
   const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'outline' : 'green'} height={58} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
   const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'green' : 'outline'} height={58} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
-  const askPayday = salary && home.period.paydayWindow && payday !== home.period.start;
   return (
     <TabScreen
       tab={0}
@@ -57,9 +54,8 @@ export function ReadyHome({ home }: { home: HomeDto }) {
       }
     >
       {online ? null : <Txt testID="offline" accessibilityLiveRegion="polite" size={15} weight="semibold" color="muted" style={{ marginBottom: 10 }}>{t('home.offline')}</Txt>}
-      {askPayday ? <PaydayCard onNotYet={() => putOff({ payday: home.period.start })} /> : null}
       <AssistantCard text={over && !noIncome ? t('step.cover.title', { amount: money(-now.inHand) }) : stepText(home.nextStep).title} />
-      {!over && !noIncome && overExtras > 0 ? <View style={{ marginTop: -14, marginBottom: 12 }}><Warn title={t('home.overExtras', { amount: money(overExtras) })} text={t('home.savingsWillBe', { expected: money(home.limits.savingsExpected), target: money(home.limits.savingsTarget) })} /></View> : null}
+      {!over && !noIncome && overExtras > 0 ? <View style={{ marginTop: -14, marginBottom: 12 }}><Warn title={t('home.overExtras', { amount: money(overExtras) })} text={savingsHurt ? t('home.savingsWillBe', { expected: money(home.limits.savingsExpected), target: money(home.limits.savingsTarget) }) : t('home.overExtras.note')} /></View> : null}
       <MonthCard home={home} essentialsSpent={now.essentialsSpent} extrasSpent={now.extrasSpent} onWhy={() => setWhy(true)} />
       {home.monthTrend.length > 1 ? <TrendCard months={home.monthTrend} /> : null}
       {now.recent.length ? (

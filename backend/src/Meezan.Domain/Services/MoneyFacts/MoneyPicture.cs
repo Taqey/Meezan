@@ -13,14 +13,14 @@ public sealed class MoneyPicture
     private MoneyPicture(MoneyFacts facts)
     {
         Facts = facts;
-        Period = ResolvePeriod(facts);
+        Period = MoneyPeriod.Resolve(new(facts.Today, facts.SetupDay, [.. facts.Income.Select(i => i.Kind)], facts.LastStart));
         Payments = [.. facts.Payments.Where(p => InPeriod(p.On))];
         Movements = [.. facts.Movements.Where(m => InPeriod(m.On))];
         Instalments = [.. facts.Instalments.Where(i => InPeriod(i.On))];
         Commitments = [.. facts.Commitments.Select(Picture)];
 
         UsualIncome = facts.Income.Sum(i => i.UsualAmount ?? 0);
-        Income = PeriodIncome.Calculate(new(IsSalaried, Period.IsFirst, Period.Share, UsualIncome, [.. Payments.Select(p => new PeriodPayment(p.Kind, p.Amount, p.Destination))], facts.CarriedIn));
+        Income = PeriodIncome.Calculate(new([.. Payments.Select(p => new PeriodPayment(p.Kind, p.Amount, p.Destination))], facts.CarriedIn));
         EssentialsSpent = facts.Spending.Where(s => InPeriod(s.On)).Sum(s => s.Essentials);
         ExtrasSpent = facts.Spending.Where(s => InPeriod(s.On)).Sum(s => s.Extras);
         CommitmentsPaid = Instalments.Sum(i => i.FromHand);
@@ -29,9 +29,7 @@ public sealed class MoneyPicture
         MonthlyReserve = Commitments.Sum(c => c.MonthlyReserve);
         Reserved = Commitments.Where(c => !c.IsPaid).Sum(c => c.MonthlyReserve);
         Essentials = UsualEssentialsOf(facts, UsualIncome);
-        // The estimate follows what really arrived this month, which can be less than usual.
-        var thisMonth = Period.Share > 0 ? UsualEssentialsOf(facts, Income / Period.Share) : Essentials;
-        LimitsInput = new(Income, thisMonth.Amount, EssentialsSpent, ExtrasSpent, MonthlyReserve, Period.Share);
+        LimitsInput = new(Income, EssentialsSpent, ExtrasSpent, MonthlyReserve);
         Limits = ThreeLimits.Calculate(LimitsInput);
         Usual = UsualMonth.Calculate(new(UsualIncome, Essentials.Amount, MonthlyReserve));
 
@@ -40,7 +38,7 @@ public sealed class MoneyPicture
         Emergency = EmergencyFund.Calculate(new(
             [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, SavedForEmergency, Usual.Surplus));
 
-        Pending = PendingSteps(facts);
+        Pending = UsualIncome > 0 ? [] : [SetupStep.Income];
         TopDebt = Commitments.Where(c => !c.IsFinished && c.YearlyRate > 0).MaxBy(c => c.YearlyRate);
         MovedThisPeriod = Movements.Any(m => m.Kind == SavingsMovementKind.Transfer);
         IsClosed = Movements.Any(m => m.Kind == SavingsMovementKind.Leftover);
@@ -80,10 +78,8 @@ public sealed class MoneyPicture
     public bool MovedThisPeriod { get; }
     public bool IsClosed { get; }
 
-    public bool IsSalaried => Facts.Income.Any(i => i.Kind == IncomeKind.Salary);
-
-    /// <summary>Nobody without a salary has anything left over from a month in which nothing arrived.</summary>
-    public bool CanHaveLeftover => IsSalaried || Payments.Count > 0;
+    /// <summary>Nothing is left over from a month in which nothing arrived.</summary>
+    public bool CanHaveLeftover => Payments.Count > 0;
 
     public bool IsReady => Pending.Count == 0;
 
@@ -101,28 +97,6 @@ public sealed class MoneyPicture
             Emergency.SuggestedTransfer, MovedThisPeriod, Facts.PlanDone,
             due is null ? null : new(nameOf(due), due.Amount, due.NextDue),
             TopDebt is null ? null : new(nameOf(TopDebt.Fact), Rounding.Money(TopDebt.YearlyRate))));
-    }
-
-    private static ResolvedPeriod ResolvePeriod(MoneyFacts facts)
-    {
-        var salary = facts.Income.FirstOrDefault(i => i.Kind == IncomeKind.Salary);
-        var arrived = facts.SalaryArrivedOn is not null ? true : salary is not null && InPaydayRange(facts.SetupDay, salary) ? false : (bool?)null;
-        return MoneyPeriod.Resolve(new(facts.Today, facts.SalaryArrivedOn ?? facts.SetupDay, [.. facts.Income.Select(i => i.Kind)], salary?.FromDay, arrived, facts.LastStart));
-    }
-
-    /// <summary>Inside the range the user was asked whether the salary arrived. The range may cross the end of the month.</summary>
-    private static bool InPaydayRange(DateOnly day, IncomeFact salary)
-    {
-        if (salary is not { FromDay: { } from, ToDay: { } to }) return false;
-        return from <= to ? day.Day >= from && day.Day <= to : day.Day >= from || day.Day <= to;
-    }
-
-    private static List<SetupStep> PendingSteps(MoneyFacts facts)
-    {
-        var pending = new List<SetupStep>();
-        if (facts.Income.Sum(i => i.UsualAmount ?? 0) <= 0) pending.Add(SetupStep.Income);
-        if (facts.Income.Any(i => i is { Kind: IncomeKind.Salary, FromDay: null })) pending.Add(SetupStep.Payday);
-        return pending;
     }
 
     private UsualEssentialsResult UsualEssentialsOf(MoneyFacts facts, decimal income)

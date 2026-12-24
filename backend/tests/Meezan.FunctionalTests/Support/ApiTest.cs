@@ -46,11 +46,11 @@ public abstract class ApiTest
         return caller;
     }
 
-    /// <summary>Usual income 9,000 on the 1st, essentials 3,000, nothing else, and this month's salary recorded.</summary>
+    /// <summary>Usual income 9,000, essentials 3,000, nothing else, and this month's salary recorded.</summary>
     protected async Task<ApiCaller> SalariedAsync(decimal salary = 9000)
     {
         var caller = await SignUpAsync();
-        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 } })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok();
         (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "salary", amount = salary, on = "2026-12-01" })).Ok();
         return caller;
     }

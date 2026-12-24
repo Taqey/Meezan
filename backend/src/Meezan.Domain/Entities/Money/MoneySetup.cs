@@ -7,15 +7,11 @@ public sealed class MoneySetup
 
     public string UserId { get; private set; } = string.Empty;
 
-    /// <summary>First period of users without a salary starts here.</summary>
+    /// <summary>The month starts here until money is recorded.</summary>
     public DateOnly SetupOn { get; private set; }
-    public DateOnly? SalaryArrivedOn { get; private set; }
     /// <summary>Only accounts moved from the old site have it. The app no longer asks.</summary>
     public decimal? PlannedEssentials { get; private set; }
 
-    /// <summary>Not asked any more since 24 December 2026. Drop both columns with the next schema change.</summary>
-    public bool CommitmentsDone { get; private set; }
-    public bool SavingsDone { get; private set; }
     public DateTime UpdatedAt { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
 
@@ -30,6 +26,4 @@ public sealed class MoneySetup
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
         (PlannedEssentials, UpdatedAt) = (amount, now);
     }
-
-    public void SetSalaryArrived(DateOnly? day, DateTime now) => (SalaryArrivedOn, UpdatedAt) = (day, now);
 }

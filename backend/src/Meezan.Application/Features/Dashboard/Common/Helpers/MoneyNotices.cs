@@ -5,11 +5,10 @@ using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Common.Helpers;
 
-/// <summary>Only three things are worth a notice: a payment is near, extras are nearly used up, and the month is ending or the salary is due.</summary>
+/// <summary>Only two things are worth a notice: a payment is near, and extras have passed their limit.</summary>
 public static class MoneyNotices
 {
     private const int NearDays = 3;
-    private const decimal NearLimit = 0.9m;
 
     /// <summary>What the user sees: money notices of the kinds they left on, then alerts.</summary>
     public static IReadOnlyList<NoticeDto> All(MoneyPicture picture, UserSettingsDto? settings, IEnumerable<NoticeDto> alerts) =>
@@ -18,8 +17,7 @@ public static class MoneyNotices
     private static bool IsWanted(NoticeCode code, UserSettingsDto settings) => code switch
     {
         NoticeCode.DueSoon => settings.NotifyDueDates,
-        NoticeCode.ExtrasNearLimit => settings.NotifyOverspend,
-        NoticeCode.PaydayNear or NoticeCode.PaydayDue or NoticeCode.MonthEnding => settings.NotifyPayday,
+        NoticeCode.ExtrasOverLimit => settings.NotifyOverspend,
         _ => true,
     };
 
@@ -34,12 +32,8 @@ public static class MoneyNotices
             if (days <= NearDays) notices.Add(new(NoticeCode.DueSoon, NoticeLink.Commitments, CommitmentNames.Of(commitment.Fact), commitment.Fact.Amount, days, commitment.Fact.NextDue));
         }
 
-        var limit = picture.Limits.ExtrasLimit;
-        if (picture is { Income: > 0, ExtrasSpent: > 0 } && picture.ExtrasSpent >= limit * NearLimit) notices.Add(new(NoticeCode.ExtrasNearLimit, NoticeLink.Home, Amount: limit - picture.ExtrasSpent));
-
-        var period = picture.Period;
-        if (period.PaydayWindow) notices.Add(new(NoticeCode.PaydayDue, NoticeLink.Home));
-        else if (period.DaysLeft <= NearDays) notices.Add(new(picture.Facts.LastStart is null ? NoticeCode.MonthEnding : NoticeCode.PaydayNear, NoticeLink.Month, Days: period.DaysLeft, On: period.ExpectedEnd));
+        var over = picture.ExtrasSpent - picture.Limits.ExtrasLimit;
+        if (picture.Income > 0 && over > 0) notices.Add(new(NoticeCode.ExtrasOverLimit, NoticeLink.Home, Amount: over));
         return notices;
     }
 }

@@ -73,15 +73,15 @@ Admin endpoints live under `/api/v1/admin/...`, role Admin.
 
 Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit. All amounts are EGP rounded to the piaster; shown rounded to the pound.
 
-- **Period.** Starts at the latest `salary`, `job` or `ownerDraw` payment; with only daily income it is the calendar month. Before the first payment a salary user's period starts at the latest `fromDay` (or today when they said the salary arrived), others start on the setup day. Expected end: next `fromDay` at least 16 days after the start; other payment-started periods, one month later. `paydayWindow` is true from the expected end until a new payment. A late payment only extends the period.
-- **income** = payments of this period (bonus, other and daily kept with the user included). In the first period, before any payment: usual income × days left ÷ days in the period.
+- **Period.** Starts at the latest `salary`, `job` or `ownerDraw` payment and goes on until the next one; no payday is asked for or guessed (owner, 2026-12-24). With only daily income it is the calendar month. Before the first payment it starts on the setup day. `expectedEnd` is one month after the start.
+- **income** = payments of this period that stayed with the user, plus what was carried over. **Nothing else: 8,000 recorded shows 8,000**, whatever the kind of income.
 - **reserve of a commitment per month** = `ceil((amount − reservedSoFar) ÷ months until due)`, at least 1 month; monthly ones reserve the amount when due next month or sooner; gam'eya its instalment while running. A paid commitment keeps its reserve for the month and no more.
 - **inHand** = income + taken from savings or borrowed − all expenses − commitments paid this period − moved to savings. It may be negative.
 - **reserved** = this month's reserves not yet paid. Shown under inHand, never subtracted from it.
-- **essentials need** = max(planned essentials, essentials spent) + monthly reserve. In the first period both planned numbers are scaled like income.
+- **essentials need** = essentials spent + monthly reserve. Estimates never enter this month's numbers.
 - **extrasLimit** = max(0, min(30% × income, 80% × income − essentials need)).
-- **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − max(extras spent, extrasLimit)).
-- **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income.
+- **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − extras spent).
+- **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income. The app shows the extras limit only after it is passed. Notices are `dueSoon` and `extrasOverLimit` (`amount` is how much over).
 - **Usual month:** `surplus = usual income − essentials − monthly reserve − usual extras limit`. Negative before extras means a monthly shortfall.
 - **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = cash + currency + money market funds. Share of the surplus that goes there: 0 when full; 1 below one month of need; then .75, .50, .25 as saved passes a third and two thirds of the target. Suggested transfer rounds to 50.
 - **Next step,** first that applies: setup, closeGap (usual shortfall), coverOverspend (inHand < 0), slowExtras (over the limit), dueSoon (within 2 days), payHighDebt (rate > 23% and part of the surplus is free), fillEmergency (not yet moved this period), saveAnything (surplus 0), startInvesting, onTrack.
@@ -93,7 +93,6 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 ### Clarifications
 
 - `everyMonths: 0` means the commitment is paid once; it is allowed everywhere, storage included.
-- `salaryArrived: false` at setup starts the first period at the previous payday.
 - The 3 extra emergency months need dependants as well as no second income.
 - Suggested transfers never pass the surplus or what is missing, even after rounding.
 - Health score (proposal, owner to approve): emergency 30 = saved ÷ target; debt 25 full up to 36% of income and 0 at 50%; surplus 25 full at 20% of income; plan 20 falls as extras pass their limit.
@@ -102,7 +101,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
 - `noCommitments` with either value closes the commitments question in setup.
 - `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. Only `moneyMarket` funds count for the emergency fund.
-- **No invented money.** The estimated income of a first period is only for people with a salary. Freelance, daily and business users start at 0 until they record a payment. When the current period has no real payment, a payment that starts a new period has no leftover question for non-salary users.
+- **No invented money.** Everybody starts at 0 until they record a payment. A month in which nothing arrived has no leftover question.
 - With income 0 there are no limits and no limit warnings (`extrasLimit`, `savingsTarget` and `savingsExpected` are 0), and the next step is `recordIncome`, before `coverOverspend`.
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
 - Weekly statistics leave out rent; weeks start on Saturday. 14 days, 8 weeks, 12 months, 5 years.
@@ -121,7 +120,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
 - **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.
 
-- **Setup asks for the income only** (owner, 2026-12-24): `pending` is `income`, then `payday` for a salary. Essentials are never asked for: `essentials` is the average of what was recorded in the 90 days before the running month, once there are 28 days and 8 days with records. Until then it is half of the income, instalments included, and `essentialsEstimated` / EmergencyDto `isEstimate` say so. Accounts moved from the old site start from the number they gave there. This month's limits use the income that really arrived.
+- **Setup asks for the income only** (owner, 2026-12-24): `pending` is `income` or empty. A salaried user's first `salary` payment answers it: every salary that starts a month becomes the usual income, which feeds the plan only. Essentials are never asked for: `essentials` is the average of what was recorded in the 90 days before the running month, once there are 28 days and 8 days with records. Until then it is half of the income, instalments included, and `essentialsEstimated` / EmergencyDto `isEstimate` say so. Accounts moved from the old site start from the number they gave there.
 - **Daily statistics:** `unit=day` is the last 14 days without rent, and at least 7 days from the first expense on.
 - **A company with its own Shariah board** (ADIB, SAUD, FAIT, FAITA, ATLC, AMIA, or a board note at the source) is compliant. Its report has `hasBoard: true` and no standards, sources or ratios, and StockDetailDto has `hasBoard: true`.
 - **Google:** the app sends the id token; the server checks it with Google's keys. A new account comes back with `needsDetails`. A Gmail or Workspace address joins the account made with the same email; any other address is asked for its password. An account made this way has no password until `/auth/forgot` sets one.

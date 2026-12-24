@@ -18,7 +18,7 @@ public sealed class UpdateSettingsCommandHandler(IUnitOfWork work, ICurrentUser 
         if (settings is null) work.Settings.Add(settings = new UserSettings { UserId = userId });
 
         (settings.Language, settings.Theme, settings.HideAmounts) = (body.Lang, body.Theme, body.HideAmounts);
-        (settings.NotifyDueDates, settings.NotifyOverspend, settings.NotifyPayday, settings.UpdatedAt) = (body.NotifyDueDates, body.NotifyOverspend, body.NotifyPayday, time.UtcNow());
+        (settings.NotifyDueDates, settings.NotifyOverspend, settings.UpdatedAt) = (body.NotifyDueDates, body.NotifyOverspend, time.UtcNow());
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<UserSettingsDto>.Success(body, Messages.Saved);
     }

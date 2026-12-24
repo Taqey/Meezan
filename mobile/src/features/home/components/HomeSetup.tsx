@@ -19,20 +19,19 @@ import { HomeTop } from './HomeTop';
 
 /** Home before the money questions are done: one invitation, and what is open meanwhile. */
 export function HomeSetup({ pending }: { pending: readonly SetupStep[] }) {
-  const { t, count } = useLocale();
+  const { t } = useLocale();
   const account = useAccount();
   const later = useAskedLater();
   const [locked, setLocked] = useState(false);
-  const total = account.data?.details?.incomeKinds.includes('salary') === false ? 1 : 2;
-  const started = pending.length < total;
+  const salary = account.data?.details?.incomeKinds.includes('salary') ?? true;
   return (
     <TabScreen
       tab={0}
       top={
         <HomeTop title={t('home.hello', { name: isolateName(account.data?.details?.firstName ?? '') })} hasNotices={false}>
-          <Txt size={32} weight="display" color="onPanel" style={{ marginTop: 14 }}>{t(started ? 'home.setup.resume' : 'home.setup.start')}</Txt>
-          <Txt color="panelMuted" style={{ marginTop: 6 }}>{started ? t('home.setup.left', { questions: count('question', pending.length) }) : t('home.setup.note')}</Txt>
-          <Btn testID="setup-go" kind="green" height={58} title={t('home.setup.go')} style={{ marginTop: 14 }} onPress={() => router.push(setupRoute(pending))} />
+          <Txt size={32} weight="display" color="onPanel" style={{ marginTop: 14 }}>{t('home.setup.start')}</Txt>
+          <Txt color="panelMuted" style={{ marginTop: 6 }}>{t(salary ? 'home.setup.note' : 'home.setup.noteOther')}</Txt>
+          <Btn testID="setup-go" kind="green" height={58} title={t(salary ? 'home.setup.go' : 'home.setup.goOther')} style={{ marginTop: 14 }} onPress={() => router.push(setupRoute(pending))} />
           {later.setup ? null : <Btn kind="outline" height={58} title={t('common.later')} style={{ marginTop: 10 }} onPress={() => { later.putOff({ setup: true }); toast(t('home.setup.toast')); }} />}
         </HomeTop>
       }
@@ -43,7 +42,7 @@ export function HomeSetup({ pending }: { pending: readonly SetupStep[] }) {
         <Row title={t('dock.decisions')} note={t('home.explore.decisions')} onPress={() => router.navigate('/decisions')} />
         <Row title={t('home.addExpense')} note={t('home.explore.locked')} chevron={false} end={<Icon name="lock" size={20} color="muted" />} onPress={() => setLocked(true)} testID="locked-expense" />
       </Group>
-      <SetupLockSheet open={locked} onClose={() => setLocked(false)} pending={pending} total={total} />
+      <SetupLockSheet open={locked} onClose={() => setLocked(false)} pending={pending} />
     </TabScreen>
   );
 }

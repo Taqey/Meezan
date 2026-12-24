@@ -11,8 +11,6 @@ public sealed class IncomeSource
     public string UserId { get; private set; } = string.Empty;
     public IncomeKind Kind { get; private set; }
     public decimal? UsualAmount { get; private set; }
-    public byte? FromDay { get; private set; }
-    public byte? ToDay { get; private set; }
     public DateTime UpdatedAt { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
 
@@ -26,16 +24,5 @@ public sealed class IncomeSource
     {
         if (amount is { } value) ArgumentOutOfRangeException.ThrowIfNegative(value, nameof(amount));
         (UsualAmount, UpdatedAt) = (amount, now);
-    }
-
-    /// <summary>The days a salary usually arrives. The range may cross the end of the month (28 to 3).</summary>
-    public void SetPayday(int fromDay, int toDay, DateTime now)
-    {
-        if (Kind != IncomeKind.Salary) throw new InvalidOperationException("Only a salary has a payday range.");
-        ArgumentOutOfRangeException.ThrowIfLessThan(fromDay, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(fromDay, 31);
-        ArgumentOutOfRangeException.ThrowIfLessThan(toDay, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(toDay, 31);
-        (FromDay, ToDay, UpdatedAt) = ((byte)fromDay, (byte)toDay, now);
     }
 }

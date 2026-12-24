@@ -13,6 +13,6 @@ public sealed class GetIncomeSourcesQueryHandler(IMoneyReadService money, ICurre
     public async Task<ApiResponse<IReadOnlyList<IncomeSourceDto>>> Handle(GetIncomeSourcesQuery request, CancellationToken cancellationToken)
     {
         var facts = await money.GetFactsAsync(currentUser.RequiredId(), time.CairoToday(), cancellationToken);
-        return ApiResponse<IReadOnlyList<IncomeSourceDto>>.Success([.. facts.Income.Select(i => new IncomeSourceDto(i.Kind, i.UsualAmount ?? 0, i.FromDay, i.ToDay))], Messages.Done);
+        return ApiResponse<IReadOnlyList<IncomeSourceDto>>.Success([.. facts.Income.Select(i => new IncomeSourceDto(i.Kind, i.UsualAmount ?? 0))], Messages.Done);
     }
 }

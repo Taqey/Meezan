@@ -1,6 +1,4 @@
-/** Only the answered part is sent. */
+/** What usually comes in a month, for the plan. It is never shown as money in hand. */
 export interface MoneySetupBody {
   usualIncome?: number;
-  payday?: { fromDay: number; toDay: number };
-  salaryArrived?: boolean;
 }

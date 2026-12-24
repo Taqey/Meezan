@@ -14,7 +14,7 @@ public sealed class LogPrivacyTests(ApiHost host) : ApiTest(host)
         var email = NewEmail();
         var caller = await SignUpAsync(email);
         var userId = await UserIdAsync(email);
-        await caller.PutAsync("/money/setup", new { usualIncome = Amount, payday = new { fromDay = 1, toDay = 5 } });
+        await caller.PutAsync("/money/setup", new { usualIncome = Amount });
         await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "salary", amount = Amount, on = "2026-12-01" });
         var expense = Expense(ReferenceRows.Coffee, Amount);
         await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => caller.PostAsync("/money/expenses", expense)));

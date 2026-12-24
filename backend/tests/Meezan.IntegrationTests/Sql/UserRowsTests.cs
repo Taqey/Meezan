@@ -54,7 +54,6 @@ public sealed class UserRowsTests(SqlDatabase database)
             RecoveryCode.Create(user, "hash", now));
 
         var income = IncomeSource.Create(user, IncomeKind.Salary, now);
-        income.SetPayday(28, 3, now);
         var salary = Payment.Create(user, "p1", PaymentKind.Salary, 30000, today, true, PaymentDestination.Savings, now);
         var savings = SavingsAccount.Create(user, SavingsKind.Funds, 9000, "app", null, true, now);
         var gameya = Commitment.Create(user, new CommitmentTerms(CommitmentType.Gameya, null, 1000, 1, today, true, 10, 10, null, null, 0, new GameyaTerms(today, 10000, today.AddMonths(4))), today, now);

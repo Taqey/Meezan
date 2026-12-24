@@ -6,19 +6,18 @@ namespace Meezan.FunctionalTests.Features.Expenses;
 public sealed class MoneyTests(ApiHost host) : ApiTest(host)
 {
     [Fact]
-    public async Task Setup_keeps_each_answer_and_says_what_is_left()
+    public async Task Setup_asks_for_one_number()
     {
         var caller = await SignUpAsync();
-        Assert.Equal(["income", "payday"], Pending((await caller.GetAsync("/money/setup")).Ok()));
+        Assert.Equal("income", (await caller.GetAsync("/money/setup")).Ok().Data.GetProperty("pending")[0].GetString());
 
-        Assert.Equal(["payday"], Pending((await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok()));
-        var last = (await caller.PutAsync("/money/setup", new { payday = new { fromDay = 25, toDay = 30 } })).Ok();
+        var saved = (await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok().Data;
 
-        Assert.Empty(Pending(last));
-        Assert.Equal(2700, last.Data.Number("extrasLimit"));
-        Assert.Equal(25, last.Data.Number("payday.fromDay"));
-
-        static string[] Pending(ApiReply reply) => [.. reply.Data.GetProperty("pending").EnumerateArray().Select(s => s.GetString()!)];
+        Assert.Equal(0, saved.GetProperty("pending").GetArrayLength());
+        Assert.Equal(2700, saved.Number("extrasLimit"));
+        // It feeds the plan. No money is in hand until it is recorded.
+        var home = (await caller.GetAsync("/home")).Ok().Data;
+        Assert.Equal(("recordIncome", 0), (home.Text("nextStep.code"), home.Number("inHand")));
     }
 
     [Fact]
@@ -33,16 +32,17 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
-    public async Task The_first_month_counts_its_share_until_the_salary_arrives()
+    public async Task The_first_salary_opens_everything_and_stays_whole_until_something_is_spent()
     {
         var caller = await SignUpAsync();
-        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 } })).Ok();
+
+        Assert.Equal(8000, (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "salary", amount = 8000, on = "2026-12-24" })).Ok().Data.Number("inHand"));
 
         var home = (await caller.GetAsync("/home")).Ok().Data;
-
-        Assert.Equal(2322.58m, home.Number("inHand"));
-        Assert.True(home.At("period.isFirst").GetBoolean());
-        Assert.Equal(8, home.Number("period.daysLeft"));
+        Assert.True(home.GetProperty("ready").GetBoolean());
+        Assert.Equal(8000, home.Number("inHand"));
+        Assert.Equal(8000, (await caller.GetAsync("/money/setup")).Ok().Data.Number("usualIncome"));
+        Assert.Equal(7700, (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 300))).Ok().Data.Number("inHand"));
     }
 
     [Fact]
@@ -65,6 +65,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task Passing_the_extras_limit_warns_and_still_saves()
     {
         var caller = await SalariedAsync(6000);
+        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 3000));
         Assert.False((await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 1800))).Ok().Data.Has("warning"));
 
         var warning = (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 200))).Ok().Data.GetProperty("warning");
@@ -196,14 +197,13 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
         await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 1000));
         Host.Time.GoTo(new(2027, 1, 2));
         await RefreshAsync(caller);
-        Assert.True((await caller.GetAsync("/home")).Ok().Data.At("period.paydayWindow").GetBoolean());
 
         var payment = (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "salary", amount = 9500, on = "2027-01-02", leftover = "savings" })).Ok().Data;
 
         Assert.Equal(9500, payment.Number("inHand"));
         var home = (await caller.GetAsync("/home")).Ok().Data;
         Assert.Equal("2027-01-02", home.Text("period.start"));
-        Assert.Equal("2027-02-01", home.Text("period.expectedEnd"));
+        Assert.Equal("2027-02-02", home.Text("period.expectedEnd"));
 
         Assert.Equal(8000, (await caller.DeleteAsync($"/money/payments/{payment.Number("id")}")).Ok().Data.Number("inHand"));
         Assert.Equal("2026-12-01", (await caller.GetAsync("/home")).Ok().Data.Text("period.start"));
@@ -263,13 +263,12 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task Income_sources_are_replaced_as_a_list()
     {
         var caller = await SalariedAsync();
-        (await caller.PutAsync("/money/income-sources", new object[] { new { kind = "salary", usualAmount = 8000, fromDay = 28, toDay = 3 }, new { kind = "freelance", usualAmount = 2000 } })).Ok();
+        (await caller.PutAsync("/money/income-sources", new object[] { new { kind = "salary", usualAmount = 8000 }, new { kind = "freelance", usualAmount = 2000 } })).Ok();
 
         var sources = (await caller.GetAsync("/money/income-sources")).Ok().Data;
         Assert.Equal(2, sources.GetArrayLength());
-        Assert.False(sources[1].Has("fromDay"));
         Assert.Equal(10000, (await caller.GetAsync("/money/setup")).Ok().Data.Number("usualIncome"));
-        (await caller.PutAsync("/money/income-sources", new object[] { new { kind = "daily", usualAmount = 1, fromDay = 28, toDay = 3 } })).Expect(HttpStatusCode.BadRequest);
+        (await caller.PutAsync("/money/income-sources", new object[] { new { kind = "daily", usualAmount = -1 } })).Expect(HttpStatusCode.BadRequest);
         (await caller.PutAsync("/money/income-sources", Array.Empty<object>())).Expect(HttpStatusCode.BadRequest);
     }
 

@@ -56,11 +56,11 @@ public sealed class WatchTests(ApiHost host) : ApiTest(host)
     {
         var caller = await SalariedAsync();
         await caller.PostAsync("/money/commitments", new { type = "mobile", amount = 1500, everyMonths = 1, nextDue = "2026-12-26", dueDayKnown = true, paymentsLeft = 8, alreadyReserved = 0 });
-        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 2600));
-        Assert.Equal(["dueSoon", "extrasNearLimit"], Codes(await caller.GetAsync("/notices")));
+        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 2800));
+        Assert.Equal(["dueSoon", "extrasOverLimit"], Codes(await caller.GetAsync("/notices")));
 
-        (await caller.PutAsync("/settings", new { lang = "ar", theme = "system", hideAmounts = false, notifyDueDates = false, notifyOverspend = true, notifyPayday = true })).Ok();
-        Assert.Equal(["extrasNearLimit"], Codes(await caller.GetAsync("/notices")));
+        (await caller.PutAsync("/settings", new { lang = "ar", theme = "system", hideAmounts = false, notifyDueDates = false, notifyOverspend = true })).Ok();
+        Assert.Equal(["extrasOverLimit"], Codes(await caller.GetAsync("/notices")));
     }
 
     [Fact]

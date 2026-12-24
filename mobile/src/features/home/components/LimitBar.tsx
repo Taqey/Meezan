@@ -3,7 +3,7 @@ import { Bar } from '@/components/ui/Bar';
 import { Tap } from '@/components/ui/Tap';
 import { Txt } from '@/components/ui/Txt';
 
-/** One of the three shares of the month. */
+/** What one side of the spending took of the month's money. */
 export function LimitBar({ title, value, percent, bad, at, onPress }: { title: string; value: string; percent: number; bad?: boolean; at: number; onPress(): void }) {
   return (
     <Tap onPress={onPress} scale={0.99} label={`${title}: ${value}`} style={{ paddingTop: 10, paddingBottom: 12 }}>

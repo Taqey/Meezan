@@ -6,5 +6,4 @@ export interface UserSettingsDto {
   hideAmounts: boolean;
   notifyDueDates: boolean;
   notifyOverspend: boolean;
-  notifyPayday: boolean;
 }

@@ -16,6 +16,5 @@ internal sealed class IncomeSourceConfiguration : IEntityTypeConfiguration<Incom
         builder.Property(x => x.RowVersion).IsRowVersion();
         builder.HasIndex(x => new { x.UserId, x.Kind }).IsUnique();
         builder.HasCheck("Amount", "[UsualAmount] >= 0");
-        builder.HasCheck("Payday", "([FromDay] IS NULL AND [ToDay] IS NULL) OR ([Kind] = N'salary' AND [FromDay] IS NOT NULL AND [ToDay] IS NOT NULL AND [FromDay] BETWEEN 1 AND 31 AND [ToDay] BETWEEN 1 AND 31)");
     }
 }

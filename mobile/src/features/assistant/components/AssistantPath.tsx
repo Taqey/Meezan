@@ -34,7 +34,7 @@ export function AssistantPath({ path, ready, pending }: { path: readonly PathIte
   return (
     <View>
       {path.map((x, i) => { const { open, ...words } = station(x); return <PathStep key={x.code} {...words} at={i + 1} state={x.state} afterDone={path[i - 1]?.state === 'done'} onPress={open} testID={`path-${x.code}`} />; })}
-      <SetupLockSheet open={locked} onClose={() => setLocked(false)} pending={pending} total={5} />
+      <SetupLockSheet open={locked} onClose={() => setLocked(false)} pending={pending} />
     </View>
   );
 }

@@ -11,7 +11,7 @@ public sealed class MoneyPictureTests
     private static readonly DateOnly PayDay = new(2026, 12, 1);
 
     private static readonly MoneyFacts Salaried = new(
-        Today, new(2026, 10, 1), [new(IncomeKind.Salary, 9000, 1, 5)], ToldEssentials: 3000,
+        Today, new(2026, 10, 1), [new(IncomeKind.Salary, 9000)], ToldEssentials: 3000,
         LastStart: new(PaymentKind.Salary, PayDay))
     {
         Payments = [new(PayDay, PaymentKind.Salary, 9000)],
@@ -84,9 +84,7 @@ public sealed class MoneyPictureTests
     [Fact]
     public void Setup_asks_for_the_salary_and_nothing_else()
     {
-        Assert.Equal(
-            [SetupStep.Income, SetupStep.Payday],
-            MoneyPicture.From(new(Today, Today, [new(IncomeKind.Salary)])).Pending);
+        Assert.Equal([SetupStep.Income], MoneyPicture.From(new(Today, Today, [new(IncomeKind.Salary)])).Pending);
         Assert.Equal([SetupStep.Income], MoneyPicture.From(new(Today, Today, [new(IncomeKind.Daily)])).Pending);
     }
 
@@ -106,13 +104,13 @@ public sealed class MoneyPictureTests
     }
 
     [Fact]
-    public void Setup_inside_the_payday_range_waits_for_the_salary()
+    public void Nothing_is_in_hand_before_it_is_recorded_and_no_estimate_takes_from_it()
     {
-        var facts = new MoneyFacts(new(2026, 12, 26), new(2026, 12, 26), [new(IncomeKind.Salary, 9000, 25, 30)]);
-
-        Assert.True(MoneyPicture.From(facts).Period.PaydayWindow);
+        var facts = new MoneyFacts(Today, Today, [new(IncomeKind.Salary, 8000)]);
         Assert.Equal(0, MoneyPicture.From(facts).InHand);
-        Assert.Equal(9000, MoneyPicture.From(facts with { SalaryArrivedOn = facts.Today }).InHand);
+
+        var paid = MoneyPicture.From(facts with { LastStart = new(PaymentKind.Salary, Today), Payments = [new(Today, PaymentKind.Salary, 8000)] });
+        Assert.Equal((8000, 8000, 2400), (paid.InHand, paid.Limits.SavingsExpected, paid.Limits.ExtrasLimit));
     }
 
     [Fact]

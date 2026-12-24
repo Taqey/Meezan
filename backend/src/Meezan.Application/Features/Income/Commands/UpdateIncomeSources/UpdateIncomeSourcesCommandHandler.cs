@@ -22,7 +22,6 @@ public sealed class UpdateIncomeSourcesCommandHandler(IUnitOfWork work, ICurrent
             var source = existing.FirstOrDefault(s => s.Kind == item.Kind);
             if (source is null) work.Money.Add(source = IncomeSource.Create(userId, item.Kind, now));
             source.SetUsualAmount(item.UsualAmount, now);
-            if (item is { FromDay: { } from, ToDay: { } to }) source.SetPayday(from, to, now);
         }
 
         await work.SaveChangesAsync(cancellationToken);

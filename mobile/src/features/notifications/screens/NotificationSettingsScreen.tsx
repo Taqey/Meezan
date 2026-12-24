@@ -12,9 +12,9 @@ import { askPermission } from '../hooks/schedule';
 
 export function NotificationSettingsScreen() {
   const { t } = useLocale();
-  const { notifyDueDates, notifyOverspend, notifyPayday } = usePreferences();
+  const { notifyDueDates, notifyOverspend } = usePreferences();
   const change = useSettingsSync();
-  const set = (key: 'notifyDueDates' | 'notifyOverspend' | 'notifyPayday') => (on: boolean) => {
+  const set = (key: 'notifyDueDates' | 'notifyOverspend') => (on: boolean) => {
     change({ [key]: on });
     if (on) void askPermission().then((ok) => { if (!ok) toast(t('notifications.denied')); });
   };
@@ -24,7 +24,6 @@ export function NotificationSettingsScreen() {
       <Group style={{ marginTop: 18 }}>
         <Toggle title={t('notifications.due')} note={t('notifications.dueNote')} on={notifyDueDates} onChange={set('notifyDueDates')} />
         <Toggle title={t('notifications.extras')} note={t('notifications.extrasNote')} on={notifyOverspend} onChange={set('notifyOverspend')} />
-        <Toggle title={t('notifications.payday')} note={t('notifications.paydayNote')} on={notifyPayday} onChange={set('notifyPayday')} />
       </Group>
     </Screen>
   );

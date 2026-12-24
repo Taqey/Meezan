@@ -26,9 +26,8 @@ const newId = () => ++last;
 const missing = (r: MockRequest) => new MockError(404, { ar: 'مش موجود.', en: 'Not found.' }, r.lang, 'notFound');
 
 const setupOf = (s: MockState): MoneySetupDto => {
-  const salary = s.income.find((x) => x.fromDay !== undefined);
   const { essentials, usual } = picture(s);
-  return { usualIncome: usualIncome(s), payday: salary?.fromDay !== undefined ? { fromDay: salary.fromDay, toDay: salary.toDay ?? salary.fromDay } : undefined, essentials: essentials.amount, essentialsEstimated: essentials.isEstimate || undefined, extrasLimit: usual.extrasLimit, pending: pendingSteps(s) };
+  return { usualIncome: usualIncome(s), essentials: essentials.amount, essentialsEstimated: essentials.isEstimate || undefined, extrasLimit: usual.extrasLimit, pending: pendingSteps(s) };
 };
 
 /** Puts money into cash savings and tells how to take it back out. */
@@ -80,8 +79,6 @@ export const moneyRoutes: MockRoutes = {
     const s = r.state; const b = r.body as MoneySetupBody;
     const kind = s.details.incomeKinds[0] ?? 'salary';
     if (b.usualIncome !== undefined) { const main = s.income[0]; if (main) main.usualAmount = b.usualIncome; else s.income.push({ kind, usualAmount: b.usualIncome }); }
-    if (b.payday) { const main = s.income.find((x) => x.kind === 'salary') ?? s.income[0]; if (main) Object.assign(main, b.payday); else s.income.push({ kind: 'salary', usualAmount: 0, ...b.payday }); }
-    if (b.salaryArrived !== undefined) s.salaryArrived = b.salaryArrived;
     return setupOf(s);
   },
   'GET /money/income-sources': (r) => r.state.income,
@@ -98,6 +95,7 @@ export const moneyRoutes: MockRoutes = {
       if (starts && left > 0) { if (b.leftover === 'savings') payment.leftoverSavingsId = toCash(s, left); payment.carriedOver = b.leftover === 'savings' ? 0 : left; }
       if (b.destination === 'savings') payment.leftoverSavingsId = toCash(s, b.amount);
       s.payments.push(payment);
+      if (b.kind === 'salary') { const main = s.income.find((x) => x.kind === 'salary'); if (main) main.usualAmount = b.amount; else s.income.push({ kind: 'salary', usualAmount: b.amount }); }
       return id;
     });
   },

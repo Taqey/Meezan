@@ -6,5 +6,4 @@ export interface PeriodDto {
   daysLeft?: number;
   startedBy: 'calendar' | 'payment';
   isFirst: boolean;
-  paydayWindow: boolean;
 }

@@ -7,5 +7,4 @@ public sealed record UserSettingsDto(
     AppTheme Theme,
     bool HideAmounts,
     bool NotifyDueDates,
-    bool NotifyOverspend,
-    bool NotifyPayday);
+    bool NotifyOverspend);

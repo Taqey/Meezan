@@ -42,6 +42,14 @@ public static class Payments
         work.Money.Add(Period.Start(payment.UserId, payment.ReceivedOn, PeriodStart.Payment, carried));
     }
 
+    /// <summary>The last salary is the usual one, so nobody is asked for it apart from recording it. The first money recorded also opens the setup.</summary>
+    public static async Task LearnSalaryAsync(IUnitOfWork work, Payment payment, DateOnly today, CancellationToken cancellationToken)
+    {
+        if (payment.Kind != PaymentKind.Salary) return;
+        if (await work.Money.GetSetupAsync(payment.UserId, cancellationToken) is null) work.Money.Add(MoneySetup.Create(payment.UserId, today, payment.CreatedAt));
+        (await work.Money.GetIncomeSourcesAsync(payment.UserId, cancellationToken)).FirstOrDefault(s => s.Kind == IncomeKind.Salary)?.SetUsualAmount(payment.Amount, payment.CreatedAt);
+    }
+
     public static async Task MoveToSavingsAsync(IUnitOfWork work, Payment payment, CancellationToken cancellationToken)
     {
         var cash = await work.Savings.GetCashAccountAsync(payment.UserId, payment.CreatedAt, cancellationToken);

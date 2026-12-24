@@ -23,7 +23,7 @@ internal sealed class AccountReadService(ISqlConnectionFactory connections, IApp
         """;
 
     private const string SettingsSql = """
-        SELECT s.Language AS Lang, s.Theme, s.HideAmounts, s.NotifyDueDates, s.NotifyOverspend, s.NotifyPayday
+        SELECT s.Language AS Lang, s.Theme, s.HideAmounts, s.NotifyDueDates, s.NotifyOverspend
         FROM app.UserSettings s WHERE s.UserId = @UserId;
         """;
 

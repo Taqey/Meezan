@@ -1,9 +1,7 @@
 import type { IncomeKind } from '../account/IncomeKind';
 
-/** Usual income. The range is only for salaries: the days it usually arrives. */
+/** What usually comes in a month. A salary follows the last one recorded. */
 export interface IncomeSourceDto {
   kind: IncomeKind;
   usualAmount: number;
-  fromDay?: number;
-  toDay?: number;
 }

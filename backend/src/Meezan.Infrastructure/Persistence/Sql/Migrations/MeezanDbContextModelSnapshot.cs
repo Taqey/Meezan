@@ -880,9 +880,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<byte?>("FromDay")
-                        .HasColumnType("tinyint");
-
                     b.Property<string>("Kind")
                         .IsRequired()
                         .HasMaxLength(24)
@@ -893,9 +890,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
-
-                    b.Property<byte?>("ToDay")
-                        .HasColumnType("tinyint");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasPrecision(3)
@@ -919,8 +913,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                             t.HasCheckConstraint("CK_IncomeSources_Amount", "[UsualAmount] >= 0");
 
                             t.HasCheckConstraint("CK_IncomeSources_Kind", "[Kind] IN (N'salary', N'freelance', N'daily', N'business')");
-
-                            t.HasCheckConstraint("CK_IncomeSources_Payday", "([FromDay] IS NULL AND [ToDay] IS NULL) OR ([Kind] = N'salary' AND [FromDay] IS NOT NULL AND [ToDay] IS NOT NULL AND [FromDay] BETWEEN 1 AND 31 AND [ToDay] BETWEEN 1 AND 31)");
                         });
                 });
 
@@ -928,9 +920,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
-
-                    b.Property<bool>("CommitmentsDone")
-                        .HasColumnType("bit");
 
                     b.Property<decimal?>("PlannedEssentials")
                         .HasPrecision(18, 2)
@@ -941,12 +930,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
-
-                    b.Property<DateOnly?>("SalaryArrivedOn")
-                        .HasColumnType("date");
-
-                    b.Property<bool>("SavingsDone")
-                        .HasColumnType("bit");
 
                     b.Property<DateOnly>("SetupOn")
                         .HasColumnType("date");
@@ -2245,9 +2228,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .HasColumnType("bit");
 
                     b.Property<bool>("NotifyOverspend")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("NotifyPayday")
                         .HasColumnType("bit");
 
                     b.Property<string>("Theme")

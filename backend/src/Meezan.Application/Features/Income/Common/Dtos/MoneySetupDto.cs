@@ -8,5 +8,4 @@ public sealed record MoneySetupDto(
     decimal Essentials,
     decimal ExtrasLimit,
     IReadOnlyList<SetupStep> Pending,
-    PaydayDto? Payday = null,
     bool? EssentialsEstimated = null);

@@ -32,6 +32,7 @@ public sealed class AddPaymentCommandHandler(IUnitOfWork work, ICurrentUser curr
                 if (startsMonth) await Payments.StartMonthAsync(work, before.Facts, payment, body.Leftover, token);
                 if (destination == PaymentDestination.Savings) await Payments.MoveToSavingsAsync(work, payment, token);
                 work.Money.Add(payment);
+                if (startsMonth) await Payments.LearnSalaryAsync(work, payment, today, token);
                 await work.SaveChangesAsync(token);
             }
 

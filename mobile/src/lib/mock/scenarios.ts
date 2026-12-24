@@ -8,7 +8,7 @@ import { monthIndex } from '@/lib/dates/monthIndex';
 import { categoryId } from './categories';
 import type { MockCommitment, MockState } from './MockState';
 
-export type ScenarioName = 'fresh' | 'new' | 'firstDay' | 'year' | 'over' | 'gap' | 'payday' | 'freelance' | 'investor' | 'beginner' | 'moved';
+export type ScenarioName = 'fresh' | 'new' | 'firstDay' | 'year' | 'over' | 'gap' | 'freelance' | 'investor' | 'beginner' | 'moved';
 
 /** A normal month by item, and how the months of the year differ. Numbers from the approved prototype. */
 const MONTH: Record<string, number> = { rent: 7000, cleaning: 350, supermarket: 2600, produce: 950, meat: 1300, bread: 220, coffee: 700, 'eating-out': 1100, delivery: 950, fuel: 1500, taxi: 420, public: 120, cafe: 650, cinema: 250, club: 400, electricity: 450, water: 90, gas: 110, internet: 400, phone: 300, medicine: 250 };
@@ -24,7 +24,7 @@ export function emptyState(): MockState {
   return {
     email: 'mona@example.com', password: 'mock-pass-1', verified: true, twoFactor: false,
     details: { firstName: 'منى', lastName: 'أحمد', birthYear: dayParts(cairoToday()).year - 29, gender: 'female', incomeKinds: ['salary'], dependants: 2, hasSecondIncome: true },
-    settings: { lang: 'ar', theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true, notifyPayday: true },
+    settings: { lang: 'ar', theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true },
     setupDay: cairoToday(), income: [],
     payments: [], expenses: [], commitments: [], savings: [], movements: [],
     answers: {}, lumpSum: 0, way: 'funds', purchases: [], decisions: [], favourites: [], alerts: [], picks: [],
@@ -36,12 +36,12 @@ export function scenario(name: ScenarioName): MockState {
   const today = cairoToday();
   if (name === 'moved') return { ...s, needsDetails: true };
   if (name === 'fresh' || name === 'new') return s;
-  const ready = (income: number) => Object.assign(s, { income: [{ kind: 'salary', usualAmount: income, fromDay: 1, toDay: 3 }] });
+  const ready = (income: number) => Object.assign(s, { income: [{ kind: 'salary', usualAmount: income }] });
   const paidOn = (on: Day, amount: number, kind: 'salary' | 'job' = 'salary') => { s.setupDay = monthDay(monthIndex(today) - 11); s.payments.push({ id: 1, clientId: 'seed-pay', kind, amount, on, destination: 'keep', carriedOver: 0 }); };
   const start = monthDay(monthIndex(today));
   const save = (list: SavingsBody[]) => { s.savings = list.map((x, i) => ({ ...x, id: i + 1 })); };
   ready(40000);
-  if (name === 'firstDay') { s.setupDay = today; return s; }
+  if (name === 'firstDay') { paidOn(today, 40000); s.setupDay = today; return s; }
   if (name === 'gap') {
     ready(18000); paidOn(start, 18000); save([]);
     s.commitments = [commitment({ id: 1, type: 'car', amount: 6000, everyMonths: 1, nextDue: monthDay(monthIndex(today) + 1, 28), dueDayKnown: true, paymentsLeft: 18, yearlyRate: 26 })];
@@ -49,11 +49,10 @@ export function scenario(name: ScenarioName): MockState {
   }
   s.commitments = usualCommitments(today);
   if (name === 'freelance') { paidOn(addDays(today, -12), 40000, 'job'); s.income = [{ kind: 'freelance', usualAmount: 40000 }]; s.details.incomeKinds = ['freelance']; save(SAVED); return s; }
-  if (name === 'payday') { const p = dayParts(today); paidOn(monthDay(monthIndex(today) - 1, p.day), 40000); s.income = [{ kind: 'salary', usualAmount: 40000, fromDay: p.day, toDay: Math.min(30, p.day + 3) }]; save(SAVED); return s; }
   paidOn(start, 40000);
   save(SAVED);
   if (name === 'over') { s.expenses = [expense(1, 'gifts', 6400, addDays(today, -1)), expense(2, 'eating-out', 1200, today)]; return s; }
-  if (name === 'investor') { s.income = [{ kind: 'salary', usualAmount: 42000, fromDay: 1, toDay: 3 }]; s.payments = s.payments.map((p) => ({ ...p, amount: 42000 })); s.commitments = s.commitments.filter((x) => x.type === 'gameya' || x.type === 'school'); s.answers = INVESTOR; s.picks = ['ABUK', 'SWDY', 'ETEL', 'EFID']; save([{ kind: 'cash', amount: 130000, place: 'bank' }]); return s; }
+  if (name === 'investor') { s.income = [{ kind: 'salary', usualAmount: 42000 }]; s.payments = s.payments.map((p) => ({ ...p, amount: 42000 })); s.commitments = s.commitments.filter((x) => x.type === 'gameya' || x.type === 'school'); s.answers = INVESTOR; s.picks = ['ABUK', 'SWDY', 'ETEL', 'EFID']; save([{ kind: 'cash', amount: 130000, place: 'bank' }]); return s; }
   if (name === 'beginner') { s.answers = BEGINNER; return s; }
   s.expenses = yearOfExpenses(today);
   return s;

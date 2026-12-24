@@ -10,6 +10,5 @@ public sealed class UserSettings
     public bool HideAmounts { get; set; }
     public bool NotifyDueDates { get; set; } = true;
     public bool NotifyOverspend { get; set; } = true;
-    public bool NotifyPayday { get; set; } = true;
     public DateTime UpdatedAt { get; set; }
 }

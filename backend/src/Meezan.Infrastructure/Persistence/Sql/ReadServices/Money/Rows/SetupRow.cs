@@ -3,7 +3,6 @@ namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Money.Rows;
 internal sealed class SetupRow
 {
     public DateOnly? SetupOn { get; init; }
-    public DateOnly? SalaryArrivedOn { get; init; }
     public decimal? PlannedEssentials { get; init; }
     public int Dependants { get; init; }
     public bool? HasSecondIncome { get; init; }

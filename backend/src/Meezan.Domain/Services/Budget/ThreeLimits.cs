@@ -10,9 +10,9 @@ public static class ThreeLimits
 
     public static ThreeLimitsResult Calculate(ThreeLimitsInput input)
     {
-        var need = Rounding.Money(Math.Max(input.PlannedEssentials * input.Share, input.EssentialsSpent) + input.MonthlyReserve * input.Share);
+        var need = Rounding.Money(input.EssentialsSpent + input.MonthlyReserve);
         var limit = ExtrasLimit(input.Income, need);
-        var expected = Rounding.Money(Math.Max(0, input.Income - need - Math.Max(input.ExtrasSpent, limit)));
+        var expected = Rounding.Money(Math.Max(0, input.Income - need - input.ExtrasSpent));
         return new(input.Income, need, input.EssentialsSpent, input.ExtrasSpent, limit, expected, Rounding.Money(input.Income * SavingsShare));
     }
 

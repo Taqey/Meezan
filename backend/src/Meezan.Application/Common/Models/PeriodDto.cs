@@ -6,6 +6,5 @@ public sealed record PeriodDto(
     DateOnly Start,
     PeriodStart StartedBy,
     bool IsFirst,
-    bool PaydayWindow,
     DateOnly? ExpectedEnd = null,
     int? DaysLeft = null);

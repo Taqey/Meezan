@@ -10,7 +10,6 @@ public sealed record MoneyFacts(
     DateOnly Today,
     DateOnly SetupDay,
     IReadOnlyList<IncomeFact> Income,
-    DateOnly? SalaryArrivedOn = null,
     decimal? ToldEssentials = null,
     int Dependants = 0,
     bool? HasSecondIncome = null,

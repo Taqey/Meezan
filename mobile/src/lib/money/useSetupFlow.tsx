@@ -1,58 +1,59 @@
 import type { MoneySetupBody } from '@meezan/core/contracts/money/MoneySetupBody';
-import type { MoneySetupDto } from '@meezan/core/contracts/money/MoneySetupDto';
-import type { SetupStep } from '@meezan/core/contracts/money/SetupStep';
+import type { PaymentBody } from '@meezan/core/contracts/money/PaymentBody';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Dots } from '@/components/ui/Dots';
 import { LinkBtn } from '@/components/ui/LinkBtn';
+import { api } from '@/lib/apiClient';
+import { cairoToday } from '@/lib/dates/cairoToday';
 import { useErrorText } from '@/lib/errors/useErrorText';
+import { newId } from '@/lib/ids/newId';
 import { useAccount } from '@/lib/queries/useAccount';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
+import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { useSaveSetup } from '@/lib/queries/useSaveSetup';
 import { toast } from '@/lib/toast/toast';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
-import { setupRoute } from './setupRoute';
 
-/** The first money questions: save, move to the next one that is still open, and stop at any time. */
-export function useSetupFlow(step: SetupStep) {
+/** The only money question. It can be put off at any time. */
+export function useSetupFlow() {
   const { t } = useLocale();
   const errorText = useErrorText();
   const setup = useMoneySetup();
   const account = useAccount();
   const save = useSaveSetup();
+  const refresh = useRefreshMoney();
+  const [clientId] = useState(newId);
   const [busy, setBusy] = useState(false);
-  const kinds = account.data?.details?.incomeKinds ?? ['salary'];
-  const steps: SetupStep[] = kinds.includes('salary') ? ['income', 'payday'] : ['income'];
-  // Decided once: the last answer must not turn the first run into an edit.
+  // Decided once: the answer must not turn the first run into an edit.
   const [firstRun, setFirstRun] = useState<boolean | null>(null);
   if (firstRun === null && setup.data) setFirstRun(setup.data.pending.length > 0);
   const firstTime = firstRun ?? false;
   const home = () => { if (router.canDismiss()) router.dismissAll(); router.replace('/home'); };
-  const next = (now: MoneySetupDto) => {
-    if (now.pending.length) { router.push(setupRoute(now.pending)); return; }
-    home();
-    toast(t('setup.ready'));
+  const run = async (work: () => Promise<unknown>) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await work();
+      if (firstTime) { home(); toast(t('setup.ready')); } else goBack();
+    } catch (error) {
+      toast(errorText(error));
+    } finally {
+      setBusy(false);
+    }
   };
   return {
     setup: setup.data,
-    kinds,
+    kinds: account.data?.details?.incomeKinds ?? ['salary'],
     firstTime,
     busy,
-    middle: firstTime && steps.length > 1 ? <Dots at={steps.indexOf(step) + 1} of={steps.length} /> : undefined,
     later: firstTime ? <LinkBtn testID="later" title={t('common.later')} onPress={home} /> : undefined,
-    /** Outside the first run an answer is an edit, so it returns where it came from. */
-    submit: async (body: MoneySetupBody) => {
-      if (busy) return;
-      setBusy(true);
-      try {
-        const now = await save(body);
-        if (firstTime) next(now); else goBack();
-      } catch (error) {
-        toast(errorText(error));
-      } finally {
-        setBusy(false);
-      }
-    },
+    submit: (body: MoneySetupBody) => run(() => save(body)),
+    /** The first salary: real money, so all of it is in hand. */
+    receive: (amount: number) => run(async () => {
+      const body: PaymentBody = { clientId, kind: 'salary', amount, on: cairoToday(), destination: 'keep' };
+      await api.post('/money/payments', body);
+      refresh();
+    }),
   };
 }
