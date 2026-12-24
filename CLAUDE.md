@@ -436,9 +436,28 @@ PIN and fingerprint lock stay on the phone and need no backend. New tables need 
 
 **Reads are Dapper only, writes are EF Core through `IUnitOfWork` only. A response carries what its screen shows and nothing more** (owner, 2026-12-24): no `SELECT *`, one DTO per use, lists at most 50 rows a page and under 15 KB, charts at most 250 points.
 
-Dependencies point inward: `Domain` ← `Application` (`V1/<Area>`: handlers, validators, interfaces) ← `Infrastructure` (`Persistence/Sql`, `ReadServicesV1`, `NoSqlV1`, `CachingV1`, `IdentityV1`, `AdminV1`, `Outbox`) ← `WebApi` (`Controllers/V1`, `HostingV1`).
+Dependencies point inward: `Domain` ← `Application` ← `Infrastructure` ← `WebApi`.
 
-1. One type per `.cs` file; namespace equals folder. `IMediator` only; controllers do nothing else.
+**Where a file goes** (owner, 2026-12-24; `FeatureStructureTests` fails the build otherwise). `V1` lives in the route only, never in a folder or a name.
+
+```text
+Domain/          by kind: Entities/<Group>  Enums/<Group>  ValueObjects  Constants  Services/<Topic> (pure rules)  Common
+Application/
+  Features/<Feature>/Commands/<Operation>/   command, handler, validator, and the DTO only it uses
+  Features/<Feature>/Queries/<Operation>/
+  Features/<Feature>/Common/                 Dtos  Helpers  Models  Validation shared inside the feature
+  Common/        Behaviors  Events  Exceptions  Models  Text  Validation  Interfaces/{Repositories,ReadServices,DataSources,...}
+Infrastructure/  by technology: Persistence/{Sql,Mongo}  DataSources  BackgroundJobs  Caching  Identity  Email  Files  Outbox
+  OldSchema/     the old database, only for its migrations and the move tool
+WebApi/          Controllers (and Controllers/Admin)  Requests  Responses  Middleware  Filters  Security  Startup
+tests/           UnitTests  FunctionalTests/Features/<Feature>  IntegrationTests  ArchitectureTests
+```
+
+Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assistant, Stocks, Funds, Indices, Shariah, Market, Portfolio, Watchlist, Lessons, Support, DataSources, Settings, AuditLogs. Admin operations sit in the feature they change; admin reads are called `GetAdmin…`. A feature never uses an operation of another.
+
+**Sources are named after their data** (`StockQuoteSource`, `FundApiClient`), never after a site. Site names and addresses live only in `Infrastructure/DataSources/Catalog`. Support and resistance are worked out from the day's prices, not fetched.
+
+1. One type per `.cs` file; the namespace is the folder. `IMediator` only; controllers do nothing else.
 2. Routes live under `/api/v1`, admin under `/api/v1/admin`. Every route and shape is in `docs/contract.md`; `ContractGuardTests` compares the C# DTOs with `packages/core/src/contracts`.
 3. Query handlers use a ReadService. Command handlers inject one `IUnitOfWork`. Guard tests fail the build otherwise.
 4. A new personal endpoint is closed by default until the account has its details and accepted terms.
@@ -448,7 +467,7 @@ Dependencies point inward: `Domain` ← `Application` (`V1/<Area>`: handlers, va
 8. **No invented money or dates:** someone without a salary starts at 0 until a payment is recorded; a price without a date is never stored as today's; returns come from our own price history by one rule.
 
 **Data**
-- SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `ApplicationDbContext` and `Domain/Entities` are the OLD schema, kept only for its migrations and the move tool.
+- SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `Infrastructure/OldSchema` is the OLD database, kept only for its migrations and the move tool.
 - MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
 - Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
 - Jobs run from one queue, are off by default and are switched on in the admin API.
@@ -483,13 +502,13 @@ Feature-based (Bulletproof React):
 | App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors |
 | Shared rules | `cd packages/core; npx vitest run` | 306 passed |
 | Backend build | `dotnet build backend/Meezan.slnx` | 0 errors |
-| API | `dotnet test backend/tests/Meezan.V1.Tests` | 748 passed |
-| Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.Storage.Tests` | 113 passed |
-| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 12 passed |
-| Source parsers | `dotnet test backend/tests/Meezan.Infrastructure.Tests` | 47 passed |
+| API | `dotnet test backend/tests/Meezan.FunctionalTests` | 360 passed |
+| Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.IntegrationTests` | 113 passed |
+| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 16 passed |
+| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 433 passed |
 | Old web | `cd web; npx vitest run; npx tsc --noEmit` | 102 passed, 0 errors (2026-12-22) |
 
-The backend suites share local test databases: run V1 and storage one after the other.
+The backend suites share local test databases: run functional and integration one after the other.
 
 **Run locally**
 1. Databases, once: `dotnet run --project backend/tools/Meezan.Seed -- --reset --data <folder with the market JSON>`.
