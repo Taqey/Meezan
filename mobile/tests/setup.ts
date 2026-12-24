@@ -3,7 +3,7 @@ process.env.EXPO_PUBLIC_API = 'mock';
 
 jest.mock('react-native-reanimated', () => {
   const mock = jest.requireActual('react-native-reanimated/mock') as Record<string, unknown>;
-  return { ...mock, useReducedMotion: () => true };
+  return { ...mock, useReducedMotion: jest.fn(() => true) };
 });
 jest.mock('expo-sqlite/kv-store', () => {
   const store = new Map<string, string>();

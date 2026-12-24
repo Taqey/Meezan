@@ -4,13 +4,15 @@ import { secureStorage } from '@/lib/storage/secureStorage';
 
 const KEY = 'meezan.session';
 
+type SessionEnd = 'left' | 'deleted' | 'expired';
+
 interface SessionState {
   status: 'loading' | 'out' | 'in';
   session: SessionDto | null;
-  /** Why there is no session: the user left, or the server ended it. */
-  ended: 'left' | 'expired' | null;
+  /** Why there is no session: the user left or deleted the account, or the server ended it. */
+  ended: SessionEnd | null;
   load(): Promise<void>;
-  save(session: SessionDto | null, ended?: 'left' | 'expired'): void;
+  save(session: SessionDto | null, ended?: SessionEnd): void;
 }
 
 /** Tokens live in the phone's encrypted storage; memory holds a copy for requests. */

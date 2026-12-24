@@ -1,5 +1,5 @@
 import { Redirect, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useReturnPath } from '@/lib/session/returnPathStore';
 import { useSession } from '@/lib/session/sessionStore';
 import { useLocale } from '@/providers/useLocale';
@@ -26,8 +26,12 @@ export default function SignedInLayout() {
 function ToLogin() {
   const path = usePathname();
   const params = useGlobalSearchParams<Record<string, string>>();
-  const left = useSession((s) => s.ended === 'left');
+  // Leaving on purpose does not bring anyone back to the page they left from.
+  const [ended] = useState(() => useSession.getState().ended);
   const query = Object.entries(params).filter(([key, value]) => typeof value === 'string' && !path.includes(encodeURIComponent(value)) && !key.startsWith('#')).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
-  useEffect(() => { if (!left) useReturnPath.getState().remember(query ? `${path}?${query}` : path); }, [left, path, query]);
-  return <Redirect href="/login" />;
+  useEffect(() => {
+    if (ended === 'left' || ended === 'deleted') useSession.setState({ ended: null });
+    else useReturnPath.getState().remember(query ? `${path}?${query}` : path);
+  }, [ended, path, query]);
+  return <Redirect href={ended === 'deleted' ? '/intro' : '/login'} />;
 }

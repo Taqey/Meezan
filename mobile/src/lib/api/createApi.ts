@@ -50,7 +50,12 @@ export function createApi(deps: ApiDeps): Api {
       const current = deps.session();
       if (!current) return null;
       const response = await reach({ method: 'POST', path: '/auth/refresh', headers: { 'Accept-Language': deps.lang() }, body: { refreshToken: current.refreshToken } });
-      const next = response.status === 200 ? unwrap<SessionDto>(response.body) : null;
+      const refused = response.status === 400 || response.status === 401 || response.status === 403;
+      // A busy or broken server does not sign anyone out; only a refused token does.
+      if (response.status !== 200 && !refused) throw failure(response);
+      const next = refused ? null : unwrap<SessionDto>(response.body);
+      // The person may have left, or someone else signed in, while this was on its way.
+      if (deps.session() !== current) return deps.session();
       deps.onSession(next);
       return next;
     })().finally(() => { refreshing = null; });
