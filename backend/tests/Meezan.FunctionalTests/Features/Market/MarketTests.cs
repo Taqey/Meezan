@@ -152,6 +152,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
 
         Assert.Equal((4, 3), (categories["equity"].Number("count"), categories["equity"].Number("shariahCount")));
         Assert.Equal(("equity", 3), (categories["equity-active"].Text("parent"), categories["equity-active"].Number("count")));
+        Assert.Equal(("equity-passive", "EGX 30", 0), (categories["equity-passive-egx30"].Text("parent"), categories["equity-passive-egx30"].Text("name"), categories["equity-passive-egx30"].Number("count")));
         Assert.Equal(["F2", "F1", "F3", "F6"], Codes((await Guest().GetAsync("/market/funds?category=equity")).Ok().Data));
         Assert.Equal(["F1", "F3", "F6", "F4"], Codes((await Guest().GetAsync("/market/funds?shariah=true")).Ok().Data));
 

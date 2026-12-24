@@ -12,6 +12,9 @@ internal sealed class FundMove(MeezanDbContext context, MoveReport report, DateT
 {
     private const int Include = 1;
 
+    /// <summary>Equity funds without a class.</summary>
+    private const string Unsorted = "equity";
+
     public async Task RunAsync(OldDatabase old, CancellationToken cancellationToken)
     {
         var funds = await context.Funds.Include(x => x.Category).ToDictionaryAsync(x => x.Code, StringComparer.OrdinalIgnoreCase, cancellationToken);
@@ -26,7 +29,8 @@ internal sealed class FundMove(MeezanDbContext context, MoveReport report, DateT
             }
         }
 
-        var categories = FundCategoryMap.Create(await context.FundCategories.ToDictionaryAsync(x => x.Slug, x => x.Id, cancellationToken));
+        var ids = await context.FundCategories.ToDictionaryAsync(x => x.Slug, x => x.Id, cancellationToken);
+        var (categories, chosen) = (FundCategoryMap.Create(ids), FundCategoryMap.OwnerChoices(ids));
         foreach (var last in old.FundClasses.GroupBy(x => x.Code).Select(x => x.MaxBy(o => o.Id)!).Where(x => x.Action == Include))
         {
             if (!funds.TryGetValue(last.Code, out var fund) || !categories.TryGetValue(last.Slug, out var categoryId))
@@ -35,6 +39,7 @@ internal sealed class FundMove(MeezanDbContext context, MoveReport report, DateT
                 continue;
             }
 
+            if (categoryId == ids[Unsorted] && chosen.ContainsKey(fund.Code)) continue; // The owner gave it a class after the old site left it without one.
             if (fund.Category is { Origin: AssignmentOrigin.Manual } && fund.Category.FundCategoryId == categoryId) continue;
             fund.Category ??= new FundCategoryAssignment();
             (fund.Category.FundCategoryId, fund.Category.Origin) = (categoryId, AssignmentOrigin.Manual);

@@ -25,6 +25,21 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     /// <summary>Types whose price never moves more than a little in a day.</summary>
     private static readonly string[] SteadyCategories = ["money-market", "fixed-income-egp", "fixed-income-usd", "fixed-income-eur"];
 
+    /// <summary>Equity funds without a class wait here for a person.</summary>
+    private const string Unsorted = "equity";
+    private const string PassiveGroup = "equity-passive";
+
+    /// <summary>The index behind a class of the source. The first five are the leaves of the passive funds; the last is an active fund that tries to beat its index.</summary>
+    private static readonly Dictionary<string, string> IndexOfClass = new()
+    {
+        ["index-egx30"] = "EGX30",
+        ["index-egx33"] = "EGX33",
+        ["index-egx35"] = "EGX35-LV",
+        ["index-egx70"] = "EGX70",
+        ["index-egx100"] = "EGX100",
+        ["tracks-egx33"] = "EGX33",
+    };
+
     public async Task RunAsync(CancellationToken cancellationToken)
     {
         var sources = files.Folder("fd").Select(x => x.Data).ToList();
@@ -48,7 +63,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             var leaf = data.Text("classificationSlug") ?? data.RequiredText("typeSlug");
             fund.AssetManagerId = managers[data.RequiredText("assetManagerCode")];
             FillFund(fund, data, names.GetValueOrDefault(code), logos.Find(data.RequiredText("slug")), leaf, indices);
-            FillCategory(fund, categories[leaf], data.Text("classificationSource") == "Manual");
+            FundPlacement.Place(fund, categories[leaf], data.Text("classificationSource") == "Manual", now);
             var history = CleanHistory(fund, data, SteadyCategories.Contains(SlugOf(categories, leaf)));
             FillPerformance(fund, data, history);
             await mongo.PriceSeries.DeleteManyAsync(x => x.Kind == "fund" && x.Code == code, cancellationToken);
@@ -56,6 +71,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             points += history.Count;
         }
 
+        PlaceChosen(known);
+        DividePassive(known.Values, categories, indices);
         await sql.SaveChangesAsync(cancellationToken);
         await WriteDetailsAsync(sources, files.Repository("backend", "data", "seed", "fund-policies.json").Items("funds").ToDictionary(x => x.RequiredText("code")), cancellationToken);
         log.Count("asset managers", managers.Count);
@@ -67,6 +84,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     }
 
     private readonly Dictionary<int, string> _slugs = [];
+
+    private int IdOf(string slug) => _slugs.Single(x => x.Value == slug).Key;
 
     private string SlugOf(IReadOnlyDictionary<string, int> categories, string leaf) => _slugs[categories[leaf]];
 
@@ -106,15 +125,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         fund.ManagementFeePct = data.Number("managementFee") is > 0 and var fee ? fee : null;
         (fund.MinimumAr, fund.MinimumEn) = MinimumInvestment.Read(data.Text("minimumInvestment"), fund.Currency);
         fund.InceptionOn = data.Day("inceptionDate");
-        fund.TracksIndexId = leaf switch
-        {
-            "index-egx33" or "tracks-egx33" => indices["EGX33"],
-            "index-egx30" => indices["EGX30"],
-            "index-egx35" => indices["EGX35-LV"],
-            "index-egx70" => indices["EGX70"],
-            "index-egx100" => indices["EGX100"],
-            _ => null
-        };
+        fund.TracksIndexId = IndexOfClass.TryGetValue(leaf, out var index) ? indices[index] : null;
 
         var isShariah = data.Flag("isIslamic") == true;
         if (!isShariah && fund.TracksIndexId == indices["EGX33"])
@@ -128,11 +139,24 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         fund.Logo = path is not null && !WrongLogos.Contains(path) && files.IsPublicFile(path) ? path : null;
     }
 
-    private void FillCategory(Fund fund, int categoryId, bool byHand)
+    /// <summary>The owner's choices from reference.json. Any other fund without a class is named, never guessed.</summary>
+    private void PlaceChosen(Dictionary<string, Fund> funds)
     {
-        fund.Category ??= new FundCategoryAssignment { AssignedAt = now };
-        fund.Category.FundCategoryId = categoryId;
-        fund.Category.Origin = byHand ? AssignmentOrigin.Manual : AssignmentOrigin.Auto;
+        var unsorted = IdOf(Unsorted);
+        foreach (var (code, categoryId) in FundCategoryMap.OwnerChoices(_slugs.ToDictionary(x => x.Value, x => x.Key)))
+        {
+            if (funds.TryGetValue(code, out var fund)) FundPlacement.Choose(fund, categoryId, unsorted, now);
+        }
+
+        foreach (var fund in funds.Values.Where(x => x.Category?.FundCategoryId == unsorted)) log.Reject($"Fund {fund.Code}: an equity fund without a class, so no list under stocks shows it. Give it a class in admin.");
+    }
+
+    /// <summary>Every fund of the database, also the ones that arrived after the files were taken.</summary>
+    private void DividePassive(IEnumerable<Fund> funds, IReadOnlyDictionary<string, int> categories, Dictionary<string, int> indices)
+    {
+        var group = IdOf(PassiveGroup);
+        var leaves = IndexOfClass.Where(x => x.Key.StartsWith("index-", StringComparison.Ordinal)).ToDictionary(x => indices[x.Value], x => categories[x.Key]);
+        foreach (var fund in funds.Where(x => !FundPlacement.Divide(x, group, leaves))) log.Reject($"Fund {fund.Code}: passive without a known index, so no index list shows it. Give it an index in admin.");
     }
 
     private void FillPerformance(Fund fund, JsonElement data, List<PricePoint> history)

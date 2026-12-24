@@ -11,15 +11,14 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 public static class FundClassifier
 {
     private const string Equity = "equity";
-    private const string Passive = "equity-passive";
 
     private static readonly (string Category, string? Index, string[] Words)[] Signs =
     [
-        (Passive, "EGX30", ["egx30", "egx 30"]),
-        (Passive, "EGX33", ["egx33", "egx 33"]),
-        (Passive, "EGX35-LV", ["egx35", "egx 35"]),
-        (Passive, "EGX70", ["egx70", "egx 70"]),
-        (Passive, "EGX100", ["egx100", "egx 100"]),
+        ("equity-passive-egx30", "EGX30", ["egx30", "egx 30"]),
+        ("equity-passive-egx33", "EGX33", ["egx33", "egx 33"]),
+        ("equity-passive-egx35", "EGX35-LV", ["egx35", "egx 35"]),
+        ("equity-passive-egx70", "EGX70", ["egx70", "egx 70"]),
+        ("equity-passive-egx100", "EGX100", ["egx100", "egx 100"]),
         ("sector-financial", null, ["المالي", "البنوك", "financial", "banks", "bank"]),
         ("sector-real-estate", null, ["عقاري", "عقارات", "real estate"]),
         ("sector-consumer", null, ["استهلاكي", "consumer"]),

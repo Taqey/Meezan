@@ -20,7 +20,7 @@ import type { StockSort } from '@meezan/core/contracts/market/StockSort';
 import type { StockRisk } from '@meezan/core/tools/StockRisk';
 import { addDays } from '@meezan/core/money/dates/addDays';
 import raw from './data/market.json';
-import { fundTree } from './data/fundTree';
+import { fundTree, passiveLeaves } from './data/fundTree';
 
 type Nil<T> = T | null;
 type Cell = Nil<string | number> | unknown[];
@@ -62,7 +62,7 @@ export interface Fund {
 }
 
 export const funds: Fund[] = data.funds.map((r) => ({
-  code: String(r[0]), name: { ar: String(r[1]), en: String(r[2]) }, category: String(r[3]), shariah: r[4] === 1, price: real(r[5]) || undefined, change: real(r[6]), fee: real(r[13]), manager: { ar: String(r[16] ?? ''), en: String(r[17] ?? '') }, logo: r[18] ? `/logos/${String(r[18])}.webp` : undefined,
+  code: String(r[0]), name: { ar: String(r[1]), en: String(r[2]) }, category: r[3] === 'eq-passive' ? (passiveLeaves[String(r[0])] ?? 'equity-passive') : r[3] === 'eq-other' ? 'eq-active' : String(r[3]), shariah: r[4] === 1, price: real(r[5]) || undefined, change: real(r[6]), fee: real(r[13]), manager: { ar: String(r[16] ?? ''), en: String(r[17] ?? '') }, logo: r[18] ? `/logos/${String(r[18])}.webp` : undefined,
 }));
 
 export const stockOf = (ticker: string) => stocks.find((s) => s.ticker === ticker);
@@ -225,7 +225,7 @@ export function mapOf(of: string, lang: Lang): MapTileDto[] {
 }
 
 /** Every category under a slug, itself included. */
-const under = (slug: string): string[] => (slug === 'eq-all' ? ['eq-active', 'eq-passive', 'eq-other', ...under('eq-sector')] : [slug, ...fundTree.filter((n) => n.parent === slug && n.slug !== 'eq-all').flatMap((n) => under(n.slug))]);
+const under = (slug: string): string[] => (slug === 'eq-all' ? ['eq-active', ...under('equity-passive'), ...under('eq-sector')] : [slug, ...fundTree.filter((n) => n.parent === slug && n.slug !== 'eq-all').flatMap((n) => under(n.slug))]);
 export const fundsIn = (slug?: string) => { if (!slug) return funds; const all = under(slug); return funds.filter((f) => all.includes(f.category)); };
 
 export function fundCategories(lang: Lang): FundCategoryDto[] {
