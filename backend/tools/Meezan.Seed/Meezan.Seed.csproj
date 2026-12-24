@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Data\reference.json" LogicalName="reference.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Meezan.Infrastructure\Meezan.Infrastructure.csproj" />
   </ItemGroup>
 

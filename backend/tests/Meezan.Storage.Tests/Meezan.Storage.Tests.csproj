@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Meezan.Infrastructure\Meezan.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\tools\Meezan.Migrate\Meezan.Migrate.csproj" />
     <ProjectReference Include="..\..\tools\Meezan.Seed\Meezan.Seed.csproj" />
   </ItemGroup>
 

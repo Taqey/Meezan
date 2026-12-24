@@ -4,6 +4,7 @@ using Meezan.Domain.Market.Rules;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
+using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
 
@@ -18,7 +19,7 @@ internal sealed class StockSeeder(MeezanDbContext sql, MeezanMongoContext mongo,
 
     public async Task RunAsync(CancellationToken cancellationToken)
     {
-        var reference = files.Repository("backend", "tools", "Meezan.Seed", "Data", "reference.json");
+        var reference = ReferenceFile.Read();
         var sectorSlugs = reference.Items("sectors").ToDictionary(x => (int)x.Number("sourceId")!, x => x.RequiredText("slug"));
         var sectors = await sql.Sectors.ToDictionaryAsync(x => x.Slug, x => x.Id, cancellationToken);
         var names = files.Repository("backend", "data", "seed", "display-names.json").Items("stocks").ToDictionary(x => x.RequiredText("ticker"));
