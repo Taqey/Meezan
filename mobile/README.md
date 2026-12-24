@@ -78,8 +78,18 @@ cd android && ./gradlew assembleRelease
 
 The file is `android/app/build/outputs/apk/release/app-release.apk`. Install it with `adb install -r <file>`.
 
-- Android refuses plain `http` in a release build. Use `https`, or `EXPO_PUBLIC_API=mock` for a demo.
+- Android refuses plain `http` in a release build. Use `https`, or `EXPO_PUBLIC_API=mock` for a demo. To test against the API on this computer over USB, allow `http` for `localhost` only: add `app/src/main/res/xml/local_api.xml` with a `network-security-config` for that one domain, point `android:networkSecurityConfig` in the manifest at it, then run `adb reverse tcp:5080 tcp:5080`. Never ship that build.
 - The generated project signs release builds with the debug key. That is fine for testing. Google Play needs your own key, kept outside the repository.
+- Set `reactNativeArchitectures=arm64-v8a` in `android/gradle.properties` for a phone. An `x86_64` emulator needs its own build.
+- After changing an `EXPO_PUBLIC_` value, delete `android/app/build/generated/assets` and `android/app/build/intermediates/assets`, or the old bundle is reused.
+
+**On Windows** the native build breaks on paths over 260 characters. This worked on 24 December 2026:
+
+1. Use a separate copy of the repository in a short folder, installed flat: `pnpm install --frozen-lockfile --config.node-linker=hoisted`.
+2. Install `cmake;3.31.6` with the SDK manager. Its Ninja accepts long paths, the default one does not. Add `externalNativeBuild { cmake { version '3.31.6' } }` inside `android { }` in `android/app/build.gradle`. `LongPathsEnabled` must be 1 in Windows.
+3. SDK parts used: platform `android-37.0`, build tools `37.0.0`, NDK `27.1.12297006`.
+
+Xiaomi phones refuse `adb install` until **Install via USB** is on in Developer options. Copying the file to the phone and opening it works too.
 
 ## Where things are
 
