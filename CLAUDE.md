@@ -480,7 +480,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
 - Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
-- Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
+- Stock price history covers 247 of 260 stocks to 23 December 2026 (job `stock-history`, off by default; locally `Meezan.Seed -- --fill-stock-history` with the API running). 13 have none. The closes of the first 102 miss some bonus issues, so they differ from the source; replacing them needs the owner. No intraday data.
 - No job has run against a live source yet, only against recorded answers.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
