@@ -1,24 +1,11 @@
+import { moreToolFields } from './moreToolFields';
+import { money, months, percent, years } from './toolField';
+import type { ToolField } from './toolField';
 import type { ToolKey } from './toolList';
-
-export interface ToolField {
-  key: string;
-  kind: 'money' | 'percent' | 'months' | 'years' | 'turn' | 'debts';
-  /** Shown as "for example" for money, used as the starting value for the rest. */
-  start: number;
-  range?: readonly [min: number, max: number, step: number];
-  /** Filled from what the app already knows about the user. */
-  mine?: 'savings' | 'spending' | 'gold';
-  /** Filled from the server's assumptions. */
-  from?: 'inflation' | 'referenceRate';
-}
-
-const money = (key: string, start: number, extra: Partial<ToolField> = {}): ToolField => ({ key, kind: 'money', start, ...extra });
-const percent = (key: string, start: number, range: ToolField['range'] = [0, 60, 0.5], from?: ToolField['from']): ToolField => ({ key, kind: 'percent', start, range, from });
-const months = (key: string, start: number, max: number, min = 1): ToolField => ({ key, kind: 'months', start, range: [min, max, 1] });
-const years = (key: string, start: number, max: number): ToolField => ({ key, kind: 'years', start, range: [1, max, 1] });
 
 /** What each tool asks, in order. */
 export const toolFields: Record<ToolKey, readonly ToolField[]> = {
+  ...moreToolFields,
   inst: [money('p', 10000), money('d', 0), money('m', 1000), months('k', 12, 84)],
   loan: [money('a', 100000), percent('r', 14), years('y', 3, 20), percent('e', 2, [0, 15, 0.5])],
   buy: [money('p', 12000)],

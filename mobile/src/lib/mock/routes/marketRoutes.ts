@@ -44,7 +44,7 @@ export const marketRoutes: MockRoutes = {
     const f = lead(sortFunds(fundsIn().filter((x) => fundMatches(x, q)), 'name', r.lang), (x) => x.code);
     return { stocks: s.slice(0, 5).map((x) => stockRow(x, r.lang)), stocksTotal: s.length, funds: f.slice(0, 5).map((x) => fundRow(x, r.lang)), fundsTotal: f.length };
   },
-  'POST /market/purification': (r) => { const b = r.body as PurificationBody; const rate = stockOf(b.ticker)?.income; return { ...purification({ ...b, rate }), rate }; },
+  'POST /market/purification': (r) => { const b = r.body as PurificationBody; const rate = b.method === 'faisal' || b.method === 'aaoifi' ? undefined : stockOf(b.ticker)?.income; return { ...purification({ ...b, rate }), rate }; },
   'GET /portfolio/picks': (r) => ({ tickers: r.state.picks }),
   'PUT /portfolio/picks': (r) => { r.state.picks = (r.body as { tickers: string[] }).tickers; return { tickers: r.state.picks }; },
   'POST /portfolio/optimize': (r) => {

@@ -1,3 +1,5 @@
+import { extraAr } from './extra.ar';
+
 export const ar = {
   'age.note': "السن بيفرق في طريقة الاستثمار.",
   'age.title': "عندك كام سنة؟",
@@ -1522,4 +1524,5 @@ export const ar = {
   'why.reserved': "منهم محجوز للأقساط",
   'why.rule': "الادخار 20% على الأقل، والرفاهية 30% بالكتير. الأساسي ياخد اللي محتاجه لحد 80%.",
   'why.show': "أظهر الأرقام",
+  ...extraAr,
 } as const;
