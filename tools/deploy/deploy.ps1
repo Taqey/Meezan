@@ -33,7 +33,12 @@ if (-not $values['Session__SigningKey']) {
 }
 
 $optional = @('Google__ClientIds__0')
-$missing = @($values.Keys | Where-Object { -not $values[$_] -and $_ -notin $optional })
+$needed = switch ($Step) {
+    { $_ -in 'check', 'database' } { 'MeezanStorage__Sql', 'MeezanStorage__Mongo', 'MeezanStorage__MongoDatabase' }
+    { $_ -in 'backup', 'site' } { 'WEBDEPLOY_PASSWORD' }
+    default { $values.Keys }
+}
+$missing = @($needed | Where-Object { -not $values[$_] -and $_ -notin $optional })
 if ($missing.Count) { throw "Still empty in the settings file: $($missing -join ', ')" }
 
 function Invoke-Publisher([string[]]$Flags) {
