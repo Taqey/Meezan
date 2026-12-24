@@ -1,5 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { useCallback, useEffect } from 'react';
 import { View } from 'react-native';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -7,7 +5,7 @@ import { Icon } from '@/components/ui/icons/Icon';
 import { LinkBtn } from '@/components/ui/LinkBtn';
 import { Tap } from '@/components/ui/Tap';
 import { LOCK_TRIES, useLock } from '@/lib/lock/lockStore';
-import { useSession } from '@/lib/session/sessionStore';
+import { useSignOut } from '@/lib/session/useSignOut';
 import { toast } from '@/lib/toast/toast';
 import { useLocale } from '@/providers/useLocale';
 import { PinStep } from '../components/PinStep';
@@ -15,16 +13,14 @@ import { PinStep } from '../components/PinStep';
 /** Covers the app until the PIN or the fingerprint is right. */
 export function UnlockScreen() {
   const { t } = useLocale();
-  const client = useQueryClient();
+  const leave = useSignOut();
   const { biometrics, tryBiometrics, isPin, tryPin, turnOff } = useLock();
   const scan = useCallback(() => void tryBiometrics(t('pin.prompt'), t('pin.enter')), [t, tryBiometrics]);
   useEffect(() => { if (biometrics) scan(); }, [biometrics, scan]);
   /** Without the PIN the way back in is the account itself. */
   const signOut = async () => {
     await turnOff();
-    client.clear();
-    useSession.getState().save(null);
-    router.replace('/login');
+    leave();
   };
   return (
     <PinStep

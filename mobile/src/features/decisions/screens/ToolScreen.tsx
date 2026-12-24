@@ -1,0 +1,48 @@
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Disclosure } from '@/components/ui/Disclosure';
+import { Group } from '@/components/ui/Group';
+import { Header } from '@/components/ui/Header';
+import { Heading } from '@/components/ui/Heading';
+import { Hint } from '@/components/ui/Hint';
+import { Row } from '@/components/ui/Row';
+import { Screen } from '@/components/ui/Screen';
+import { Title } from '@/components/ui/Title';
+import { Wizard } from '@/components/wizard/Wizard';
+import type { Answers } from '@/components/wizard/Wizard';
+import { goBack } from '@/lib/nav/goBack';
+import { useLocale } from '@/providers/useLocale';
+import { ResultPanel } from '../components/ResultPanel';
+import { useToolInputs } from '../hooks/toolInputsStore';
+import type { ToolInputs } from '../hooks/toolInputsStore';
+import type { ToolKey } from '../hooks/toolList';
+import { useMyMoney } from '../hooks/useMyMoney';
+import { useToolQuestions } from '../hooks/useToolQuestions';
+import { useToolResult } from '../hooks/useToolResult';
+
+const toInputs = (a: Answers): ToolInputs => Object.fromEntries(Object.entries(a).map(([key, value]) => [key, Number(value ?? 0)]));
+
+/** One template for all eleven tools: questions first, then the result with every number a tap away. */
+export function ToolScreen() {
+  const { t } = useLocale();
+  const { tool } = useLocalSearchParams<{ tool: ToolKey }>();
+  const my = useMyMoney();
+  const form = useToolQuestions(tool, my);
+  const result = useToolResult(my);
+  const { inputs: saved, save } = useToolInputs();
+  const [editing, setEditing] = useState<string | null>(null);
+  const inputs = saved[tool];
+  const title = t(`tool.${tool}`);
+  if (!inputs) return <Wizard key={my.assumptions ? 'ready' : 'waiting'} context={title} questions={form.questions} initial={form.initial()} onExit={goBack} onDone={(a) => save(tool, toInputs(a))} />;
+  if (editing) return <Wizard context={title} questions={form.questions} initial={inputs} only={editing} onExit={() => setEditing(null)} onDone={(a) => { save(tool, toInputs(a)); setEditing(null); }} />;
+  return (
+    <Screen testID="tool-page" header={<Header onBack={goBack} />}>
+      <Title title={title} size={28} />
+      <ResultPanel result={result(tool, inputs)} />
+      <Heading title={t('decisions.yours')} />
+      <Group>{form.fields.map((f) => <Row key={f.key} testID={`input-${f.key}`} title={form.label(f)} value={form.text(f, inputs)} onPress={() => setEditing(f.key)} />)}</Group>
+      <Disclosure title={t('common.howComputed')}>{t(`tool.${tool}.how`)}</Disclosure>
+      <Hint text={t('decisions.foot')} />
+    </Screen>
+  );
+}

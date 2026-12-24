@@ -10,6 +10,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { Txt } from '@/components/ui/Txt';
 import { useLocale } from '@/providers/useLocale';
+import { useNoticeText } from '../hooks/useNoticeText';
 import { useNotices } from '../hooks/useNotices';
 import { goBack } from '@/lib/nav/goBack';
 
@@ -17,8 +18,9 @@ const LINKS: Record<NoticeDto['link'], '/commitments' | '/home' | '/month' | '/m
 
 export function NoticesScreen() {
   const { t } = useLocale();
-  const { query, words } = useNotices();
-  const open = (n: NoticeDto) => { const to = LINKS[n.link]; if (to === '/home' || to === '/markets') router.dismissTo(to); else router.push(to); };
+  const query = useNotices();
+  const words = useNoticeText();
+  const open = (n: NoticeDto) => { const to = LINKS[n.link] ?? '/home'; if (to === '/home' || to === '/markets') router.dismissTo(to); else router.push(to); };
   return (
     <Screen header={<Header onBack={goBack} end={<LinkBtn title={t('notices.settings')} onPress={() => router.push('/notices/settings')} />} />}>
       <HiddenBanner />

@@ -3,6 +3,8 @@ import type { MoneyWriteResultDto } from '@meezan/core/contracts/money/MoneyWrit
 import { create } from 'zustand';
 import { ApiError } from '@/lib/api/ApiError';
 import { api } from '@/lib/apiClient';
+import { useSession } from '@/lib/session/sessionStore';
+import { userIdOf } from '@/lib/session/userIdOf';
 import { outboxStorage } from './outboxStorage';
 
 /** `saved` is false while the expense still waits for a network. */
@@ -29,13 +31,17 @@ let round: Promise<number> | null = null;
 
 const RETRY = [401, 408, 429];
 
-/** Expenses survive a missing network: the client id makes a retry the same expense, never a second one. */
+const me = () => userIdOf(useSession.getState().session);
+const mine = () => { const user = me(); return user ? outboxStorage.list(user) : []; };
+
+/** Expenses survive a missing network: the client id makes a retry the same expense, never a second one. They stay with the user who wrote them. */
 export const useOutbox = create<OutboxState>((set, get) => {
   const drop = (clientId: string) => {
     outboxStorage.remove(clientId);
     set({ waiting: get().waiting.filter((x) => x.clientId !== clientId) });
   };
-  const post = async (expense: ExpenseBody): Promise<SendOutcome> => {
+  const post = async (expense: ExpenseBody, owner: string | null): Promise<SendOutcome> => {
+    if (!owner || owner !== me()) return { saved: false };
     try {
       const result = await api.post<MoneyWriteResultDto>('/money/expenses', expense);
       drop(expense.clientId);
@@ -51,14 +57,16 @@ export const useOutbox = create<OutboxState>((set, get) => {
   const send = (expense: ExpenseBody): Promise<SendOutcome> => {
     const known = sending.get(expense.clientId);
     if (known) return known;
-    const request = post(expense).finally(() => sending.delete(expense.clientId));
+    const request = post(expense, me()).finally(() => sending.delete(expense.clientId));
     sending.set(expense.clientId, request);
     return request;
   };
   return {
-    waiting: outboxStorage.list(),
+    waiting: mine(),
     add: async (expense) => {
-      outboxStorage.put(expense);
+      const user = me();
+      if (!user) return { saved: false };
+      outboxStorage.put(user, expense);
       set({ waiting: [...get().waiting.filter((x) => x.clientId !== expense.clientId), expense] });
       return send(expense);
     },
@@ -76,6 +84,11 @@ export const useOutbox = create<OutboxState>((set, get) => {
       })().finally(() => { round = null; });
       return round;
     },
-    clear: () => { outboxStorage.clear(); set({ waiting: [] }); },
+    clear: () => { const user = me(); if (user) outboxStorage.clear(user); set({ waiting: [] }); },
   };
+});
+
+/** Another account sees its own waiting expenses only. */
+useSession.subscribe((now, before) => {
+  if (userIdOf(now.session) !== userIdOf(before.session)) useOutbox.setState({ waiting: mine() });
 });

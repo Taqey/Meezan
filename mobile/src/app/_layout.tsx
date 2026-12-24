@@ -14,6 +14,8 @@ import { AppProviders } from '@/providers/AppProviders';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 
+export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
+
 void SplashScreen.preventAutoHideAsync();
 // The root view decides the direction, so the phone's own one must not mirror things twice.
 if (Platform.OS !== 'web') {
@@ -37,8 +39,7 @@ function Pages() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: side }}>
       <Stack.Screen name="index" options={{ animation: 'none' }} />
-      <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-      <Stack.Screen name="expense/index" options={{ animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="(app)" options={{ animation: 'fade' }} />
     </Stack>
   );
 }

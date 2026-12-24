@@ -35,7 +35,7 @@ export function Row({ title, note, value, valueColor = 'muted', valueWeight = 'm
         {note ? <Txt size={tall ? 15 : 14.5} color="muted" line={1.4}>{note}</Txt> : null}
         {children}
       </View>
-      {value !== undefined ? <Txt size={tall ? 16 : 15} color={valueColor} weight={valueWeight} align="end" style={{ flexShrink: 0, maxWidth: '55%' }}>{value}</Txt> : null}
+      {value !== undefined ? <Txt size={tall ? 16 : 15} color={valueColor} weight={valueWeight} align="end" style={{ flexShrink: 0, maxWidth: icon ? '44%' : '55%' }}>{value}</Txt> : null}
       {end}
       {onPress && chevron && !disabled ? <Icon name="chevron" size={18} color="muted" flip /> : null}
     </View>

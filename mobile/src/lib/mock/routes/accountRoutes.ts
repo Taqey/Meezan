@@ -17,7 +17,8 @@ import { pendingSteps, picture, soonDue } from '../money';
 import { emptyState, scenario } from '../scenarios';
 import { daysBetween } from '@meezan/core/money/dates/daysBetween';
 
-const session = (): SessionDto => ({ accessToken: `mock-access-${Date.now()}`, refreshToken: `mock-refresh-${Date.now()}`, expiresAt: new Date(Date.now() + 15 * 60_000).toISOString() });
+/** Shaped like a real token, so the app can read whose it is. */
+const session = ({ state }: MockRequest): SessionDto => ({ accessToken: `mock.${btoa(JSON.stringify({ sub: `user-${state.email}` }))}.${Date.now()}`, refreshToken: `mock-refresh-${Date.now()}`, expiresAt: new Date(Date.now() + 15 * 60_000).toISOString() });
 const RECOVERY = ['4F7K-92QD', '8MXR-31LP', 'C6TW-75HN', '9ZBA-48VE', '2JGY-60SK', 'X5PD-17MC', 'R3NU-84FQ', '7HLE-29TB'];
 
 const checkCode = (code: string, r: MockRequest) => {
@@ -46,7 +47,7 @@ export const accountRoutes: MockRoutes = {
     const next = emptyState();
     r.replace({ ...next, email, password, verified: false, details, settings: { ...next.settings, lang }, setupDay: cairoToday() });
   },
-  'POST /auth/verify-email': (r) => { checkCode((r.body as VerifyCodeBody).code, r); r.state.verified = true; return session(); },
+  'POST /auth/verify-email': (r) => { checkCode((r.body as VerifyCodeBody).code, r); r.state.verified = true; return session(r); },
   'POST /auth/resend-code': () => undefined,
   'POST /auth/login': (r): LoginResultDto => {
     const { email, password } = r.body as LoginBody;
@@ -55,14 +56,14 @@ export const accountRoutes: MockRoutes = {
     if (known && !r.state.verified) return { emailUnverified: true };
     // Any other email opens the sample account, so there is always something to look at.
     if (!known && !r.state.twoFactor) r.replace({ ...scenario('year'), email });
-    return r.state.twoFactor ? { challengeToken: 'mock-challenge' } : { session: session() };
+    return r.state.twoFactor ? { challengeToken: 'mock-challenge' } : { session: session({ ...r, state: { ...r.state, email } }) };
   },
-  'POST /auth/2fa/login': (r) => { const { code } = r.body as TwoFactorLoginBody; if (!RECOVERY.includes(code)) checkCode(code, r); return session(); },
-  'POST /auth/refresh': () => session(),
+  'POST /auth/2fa/login': (r) => { const { code } = r.body as TwoFactorLoginBody; if (!RECOVERY.includes(code)) checkCode(code, r); return session(r); },
+  'POST /auth/refresh': (r) => session(r),
   'POST /auth/logout': () => undefined,
   'POST /auth/forgot': () => undefined,
   'POST /auth/reset/verify': (r) => { checkCode((r.body as VerifyCodeBody).code, r); return { resetToken: 'mock-reset' }; },
-  'POST /auth/reset': (r) => { r.state.password = (r.body as { password: string }).password; return r.state.twoFactor ? undefined : session(); },
+  'POST /auth/reset': (r) => { r.state.password = (r.body as { password: string }).password; return r.state.twoFactor ? undefined : session(r); },
   'POST /auth/password': (r) => { const { current, next } = r.body as { current: string; next: string }; checkPassword(current, r); r.state.password = next; },
   'POST /auth/2fa/setup': (r) => ({ key: 'JB4X QK2M 7TPL W9RD', uri: `otpauth://totp/Meezan:${encodeURIComponent(r.state.email)}?secret=JB4XQK2M7TPLW9RD&issuer=Meezan` }),
   'POST /auth/2fa/enable': (r) => { checkCode((r.body as { code: string }).code, r); r.state.twoFactor = true; return { recoveryCodes: RECOVERY }; },

@@ -15,8 +15,8 @@ jest.mock('expo-sqlite', () => {
   return {
     openDatabaseSync: () => ({
       execSync: () => undefined,
-      getAllSync: () => [...rows.values()].map(([client_id, amount, category_id, on_day, note]) => ({ client_id, amount, category_id, on_day, note })),
-      runSync: (sql: string, ...args: unknown[]) => { if (sql.startsWith('INSERT')) rows.set(String(args[0]), args); else if (args.length) rows.delete(String(args[0])); else rows.clear(); },
+      getAllSync: (_sql: string, user: string) => [...rows.values()].filter((r) => r[1] === user).map(([client_id, , amount, category_id, on_day, note]) => ({ client_id, amount, category_id, on_day, note })),
+      runSync: (sql: string, ...args: unknown[]) => { if (sql.startsWith('INSERT')) rows.set(String(args[0]), args); else if (sql.includes('client_id = ?')) rows.delete(String(args[0])); else rows.forEach((r, k) => { if (r[1] === args[0]) rows.delete(k); }); },
     }),
   };
 });

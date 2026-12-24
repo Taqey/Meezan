@@ -5,6 +5,7 @@ using Meezan.Domain.Market;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
+using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
 
@@ -63,25 +64,14 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
 
     private readonly Dictionary<int, string> _slugs = [];
 
-    private string SlugOf(Dictionary<string, int> categories, string leaf) => _slugs[categories[leaf]];
+    private string SlugOf(IReadOnlyDictionary<string, int> categories, string leaf) => _slugs[categories[leaf]];
 
     /// <summary>From the class names of the source to the node of our tree.</summary>
-    private async Task<Dictionary<string, int>> MapCategoriesAsync(CancellationToken cancellationToken)
+    private async Task<IReadOnlyDictionary<string, int>> MapCategoriesAsync(CancellationToken cancellationToken)
     {
         var ids = await sql.FundCategories.ToDictionaryAsync(x => x.Slug, x => x.Id, cancellationToken);
         foreach (var (slug, id) in ids) _slugs[id] = slug;
-        var map = new Dictionary<string, int>();
-        Walk(files.Repository("backend", "tools", "Meezan.Seed", "Data", "reference.json").Items("fundCategories"));
-        return map;
-
-        void Walk(IEnumerable<JsonElement> level)
-        {
-            foreach (var node in level)
-            {
-                foreach (var source in node.Items("sourceSlugs")) map[source.GetString()!] = ids[node.RequiredText("slug")];
-                Walk(node.Items("children"));
-            }
-        }
+        return FundCategoryMap.Create(ids);
     }
 
     private async Task<Dictionary<string, int>> SeedManagersAsync(List<JsonElement> sources, CancellationToken cancellationToken)
