@@ -72,7 +72,7 @@ public sealed class MoneyPicture
     /// <summary>The part of it that is not paid yet.</summary>
     public decimal Reserved { get; }
 
-    /// <summary>What essentials take in a normal month, worked out and never asked for.</summary>
+    /// <summary>What essentials take in a normal month, told, recorded or guessed, without instalments.</summary>
     public UsualEssentialsResult Essentials { get; }
 
     public ThreeLimitsInput LimitsInput { get; }
