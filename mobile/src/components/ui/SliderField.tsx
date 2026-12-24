@@ -66,7 +66,7 @@ export function SliderField({ value, onChange, min, max, step, unit, label }: Sl
         <Txt size={15} color="muted">{formatNumber(min)}</Txt><Txt size={15} color="muted">{formatNumber(top)}</Txt>
       </View>
       {top >= 60 && step === 1 && min <= 6 ? (
-        <View style={{ flexDirection: 'row', gap: 8, marginTop: 18, alignSelf: 'stretch' }}>{[6, 12, 24, 36].map((v) => <Chip key={v} title={String(v)} onPress={() => set(v)} style={{ flex: 1, minHeight: 44, paddingHorizontal: 4 }} />)}</View>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 18, alignSelf: 'stretch' }}>{[6, 12, 24, 36].map((v) => <Chip key={v} tight title={String(v)} onPress={() => set(v)} style={{ flex: 1, minHeight: 44, paddingHorizontal: 4 }} />)}</View>
       ) : null}
     </View>
   );

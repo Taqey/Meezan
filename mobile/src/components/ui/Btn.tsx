@@ -72,7 +72,7 @@ export function Btn({ title, onPress, kind = 'primary', phase = 'idle', disabled
           {phase === 'busy' ? <Spinner color={front} /> : done ? <Icon name="check" size={28} stroke={3} color="onAccent" /> : (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               {icon}
-              <Txt numberOfLines={paired ? 1 : 2} align="center" size={paired ? Math.min(size ?? (plain ? 17 : 18), screen * 0.045) : (size ?? (plain ? 17 : 18))} weight={plain ? 'semibold' : 'display'} color={disabled ? 'onDisabled' : front} style={{ flexShrink: 1 }}>{title}</Txt>
+              <Txt numberOfLines={paired ? 1 : 2} adjustsFontSizeToFit={paired} maxFontSizeMultiplier={paired ? 1.05 : 1.3} align="center" size={paired ? Math.min(size ?? (plain ? 17 : 18), screen * 0.045) : (size ?? (plain ? 17 : 18))} weight={plain ? 'semibold' : 'display'} color={disabled ? 'onDisabled' : front} style={{ flexShrink: 1 }}>{title}</Txt>
             </View>
           )}
         </Tap>

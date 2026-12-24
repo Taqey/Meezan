@@ -14,6 +14,7 @@ import { isEmail } from '@/lib/profile/validators';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
+import { features } from '@/lib/features';
 import { GoogleBtn } from '../components/GoogleBtn';
 import { OrLine } from '../components/OrLine';
 import { useAuthFlow } from '../hooks/authFlowStore';
@@ -51,8 +52,7 @@ export function LoginScreen() {
       footer={<><Btn testID="submit" title={t('login.submit')} phase={phase} onPress={send} /><LinkBtn testID="no-account" title={t('login.noAccount')} onPress={noAccount} /></>}
     >
       <Title title={t('login.title')} />
-      <GoogleBtn title={t('login.google')} />
-      <OrLine text={t('register.orEmail')} />
+      {features.googleSignIn ? <><GoogleBtn title={t('login.google')} /><OrLine text={t('register.orEmail')} /></> : null}
       <Field testID="email" latin label={t('email.label')} value={email} onChange={(v) => { setEmail(v); setErrors({}); }} good={isEmail(email)} error={errors.email} keyboardType="email-address" inputMode="email" autoComplete="email" returnKeyType="next" onSubmitEditing={() => passwordRef.current?.focus()} />
       <Field testID="password" ref={passwordRef} secret latin label={t('password.label')} value={password} onChange={(v) => { setPassword(v); setErrors({}); }} error={errors.password} autoComplete="current-password" returnKeyType="done" onSubmitEditing={send} />
       <LinkBtn title={t('login.forgot')} onPress={() => router.push('/forgot')} style={{ alignSelf: 'flex-start', marginTop: 4 }} />

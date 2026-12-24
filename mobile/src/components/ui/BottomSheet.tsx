@@ -53,7 +53,7 @@ function Sheet({ open, onClose, title, children, footer, tall, bare, gone }: Bot
   const shade = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, y.value / (height * 0.7)) }));
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[StyleSheet.absoluteFill, { justifyContent: 'flex-end' }]} accessibilityViewIsModal {...{ 'aria-modal': true }}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim }, shade]}><Pressable accessibilityLabel={t('common.close')} onPress={onClose} style={{ flex: 1 }} /></Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim }, shade]}><Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={onClose} style={{ flex: 1 }} /></Animated.View>
       <Animated.View testID="sheet" style={[{ backgroundColor: c.sheet, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingTop: 10, maxHeight: '88%' }, tall && { height: '86%' }, panel]}>
         <GestureDetector gesture={drag}>
           <View style={{ paddingHorizontal: 20 }}>
