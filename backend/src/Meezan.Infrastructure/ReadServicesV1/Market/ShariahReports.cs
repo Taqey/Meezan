@@ -30,5 +30,5 @@ internal static class ShariahReports
 
     private static StandardResult Result(string result) => result switch { "pass" => StandardResult.Pass, "fail" => StandardResult.Fail, _ => StandardResult.NoData };
 
-    private static string Name(string key) => Messages.Find($"Source_{key}") ?? key;
+    private static string Name(string key) => Messages.Find($"Source_{key}") ?? Messages.Find($"Standard_{key}") ?? key;
 }

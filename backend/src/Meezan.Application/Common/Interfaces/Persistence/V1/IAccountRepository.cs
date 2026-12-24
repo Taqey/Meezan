@@ -6,9 +6,11 @@ namespace Meezan.Application.Common.Interfaces.Persistence.V1;
 public interface IAccountRepository
 {
     Task<PersonalDetails?> GetDetailsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<bool> HasDetailsAsync(string userId, CancellationToken cancellationToken = default);
     Task<RefreshToken?> GetRefreshTokenAsync(string tokenHash, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RecoveryCode>> GetUnusedRecoveryCodesAsync(string userId, CancellationToken cancellationToken = default);
     Task<LegalDocument?> GetLegalDocumentAsync(LegalKind kind, int version, CancellationToken cancellationToken = default);
+    Task<LegalDocument?> GetCurrentLegalDocumentAsync(LegalKind kind, CancellationToken cancellationToken = default);
     Task<DeviceToken?> GetDeviceAsync(string token, CancellationToken cancellationToken = default);
     void Add(PersonalDetails details);
     void Add(RefreshToken token);

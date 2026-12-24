@@ -26,7 +26,7 @@ export function BudgetScreen() {
   const { t } = useLocale();
   const money = useMoney();
   const setup = useMoneySetup();
-  const kinds = useAccount().data?.details.incomeKinds ?? ['salary'];
+  const kinds = useAccount().data?.details?.incomeKinds ?? ['salary'];
   const reserve = useCommitments().data?.monthlyReserve ?? 0;
   const home = useHome().data;
   const [why, setWhy] = useState(false);

@@ -21,7 +21,7 @@ public sealed class EnableTwoFactorCommandHandler(IUnitOfWork work, IUserAccount
 
         var check = await accounts.CheckAuthenticatorCodeAsync(userId, request.Code);
         if (check == SecretCheck.LockedOut) return ApiResponse<RecoveryCodesDto>.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-        if (check == SecretCheck.Wrong) return ApiResponse<RecoveryCodesDto>.Failure(Messages.CodeWrong);
+        if (check == SecretCheck.Wrong) return ApiResponse<RecoveryCodesDto>.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
 
         var codes = RecoveryCodes.Generate();
         await work.ExecuteInTransactionAsync(async token =>

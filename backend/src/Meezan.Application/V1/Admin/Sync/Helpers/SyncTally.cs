@@ -22,5 +22,6 @@ public sealed class SyncTally(string source, DateTime startedAt)
 
     public SyncResultDto ToResult() => new(Updated.Count, _skipped, [.. _notes.Take(AdminRules.MaxTickers)]);
 
-    public SyncRunRecorded ToRun(DateTime finishedAt) => new(source, startedAt, finishedAt, Updated.Count > 0, Updated.Count, _skipped, _notes);
+    /// <param name="succeeded">Said out loud when "nothing to do" is also a good result.</param>
+    public SyncRunRecorded ToRun(DateTime finishedAt, bool? succeeded = null) => new(source, startedAt, finishedAt, succeeded ?? Updated.Count > 0, Updated.Count, _skipped, _notes);
 }

@@ -21,7 +21,7 @@ public sealed class RefreshCommandHandler(IUnitOfWork work, IUserAccounts accoun
         if (!stored.IsActive(now) || await accounts.FindByIdAsync(stored.UserId) is not { } user) return ApiResponse<SessionDto>.Unauthorized(Messages.SessionExpired);
 
         stored.Revoke(now);
-        var session = SessionStart.Queue(work, tokens, user, await accounts.GetRolesAsync(user.Id), stored.FamilyId, now);
+        var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(user.Id), stored.FamilyId, now, cancellationToken);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<SessionDto>.Success(session, Messages.Done);
     }

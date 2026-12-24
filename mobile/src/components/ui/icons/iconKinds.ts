@@ -8,6 +8,7 @@ export const iconKinds = {
   'stocks': ['chart-candlestick', 1],
   'funds': ['layers', 2],
   'indices': ['activity', 3],
+  'favourites': ['star', 2],
   'simplifier': ['sliders-horizontal', 4],
   'shariah': ['moon-star', 0],
   'sectors': ['layout-grid', 5],

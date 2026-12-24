@@ -19,7 +19,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | POST `/auth/forgot`, `/auth/reset/verify`, `/auth/reset` | `{ email }`; VerifyCodeBody → `{ resetToken }`; `{ email, resetToken, password }` → SessionDto |
 | POST `/auth/password` | `{ current, next }` → message |
 | POST `/auth/2fa/setup`, `/auth/2fa/enable`, `/auth/2fa/disable` | → TwoFactorSetupDto; `{ code }` → `{ recoveryCodes: string[] }`; `{ password, code }` → message |
-| GET, PUT `/me` | AccountDto; PersonalDetailsDto |
+| GET, PUT `/me` | AccountDto; UpdateAccountBody (PersonalDetailsDto plus `acceptedTermsVersion` and `acceptedPrivacyVersion`, required only while `needsDetails` is true) → message |
 | DELETE `/me` | `{ password }` → message |
 | GET `/me/export?parts=expenses,commitments,savings,profile` | text/csv, UTF-8 with BOM |
 | GET, PUT `/settings` | UserSettingsDto |
@@ -110,6 +110,14 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - Google sign-in has no endpoint yet; the button says it is coming.
 - `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.
 - `capacityReasons`: needSoon, horizon, income, onlyIncome, age, emergency.
+
+- **Users moved from the old site** have no name, birth year or gender and accepted no terms. Every SessionDto and `GET /me` then carries `needsDetails: true` (omitted otherwise) and AccountDto has no `details`. `PUT /me` with the current terms and privacy versions opens everything at once, with no new sign-in; missing or old versions answer 400 `termsRequired`. Until then every personal endpoint answers 409 `detailsRequired`, never a session error, and a new personal endpoint is closed by default. Open: `/auth/*`, `/me`, public `/market`, `/legal`, `/assumptions`, `/admin/*`.
+
+- **Fund returns** follow one rule everywhere (list, page, sort, recommendations, FairScore): the chart's window over our own cleaned prices. `return1YSource` and `return3YSource` say `history`, or `provider` when our history is too short. `priceOn` is the day of the price; the app shows it and never presents an old change as today's.
+- **Indices:** `changePct` is omitted when an index falls behind the others or is over 10 days old.
+
+- **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
+- **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.
 
 ## 3. Storage
 

@@ -17,13 +17,13 @@ public sealed class ResetPasswordCommandHandler(IUnitOfWork work, IUserAccounts 
         var now = time.UtcNow();
         if (await accounts.FindByEmailAsync(request.Email) is not { } user || !await accounts.ResetPasswordAsync(user.Id, request.ResetToken, request.Password))
         {
-            return ApiResponse<SessionDto>.Failure(Messages.CodeWrong);
+            return ApiResponse<SessionDto>.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
         }
 
         await work.Accounts.RevokeRefreshTokensAsync(user.Id, null, now, cancellationToken);
         if (user.TwoFactorEnabled) return ApiResponse<SessionDto>.Success(null!, Messages.PasswordChangedSignIn);
 
-        var session = SessionStart.Queue(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), now);
+        var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), now, cancellationToken);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<SessionDto>.Success(session, Messages.PasswordChanged);
     }

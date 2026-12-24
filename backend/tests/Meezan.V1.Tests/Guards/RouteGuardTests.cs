@@ -10,7 +10,7 @@ namespace Meezan.V1.Tests.Guards;
 
 public sealed partial class RouteGuardTests(ApiHost host) : ApiTest(host)
 {
-    private static readonly string[] Public = ["market", "legal", "assumptions", "auth"];
+    private static readonly string[] Public = ["market", "legal", "assumptions", "academy", "auth"];
 
     [Fact]
     public void Every_path_of_the_contract_exists()
@@ -23,7 +23,7 @@ public sealed partial class RouteGuardTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
-    public void Only_market_legal_assumptions_and_sign_in_are_open() =>
+    public void Only_market_academy_legal_assumptions_and_sign_in_are_open() =>
         Assert.Empty(Actions().Where(a => !Public.Contains(a.RelativePath!.Split('/')[2]) && !NeedsUser(a)).Select(a => a.RelativePath));
 
     [Fact]

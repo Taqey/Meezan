@@ -53,6 +53,7 @@ function answer({ method, path, headers, body }: TransportRequest): TransportRes
   if (!found) return { status: 404, body: { message: `${method} ${route}`, traceId } };
   if (mockServer.endSession && (!found.open || route === '/auth/refresh')) return { status: 401, body: { message: '', traceId } };
   if (!found.open && !signedIn) return { status: 401, body: { message: '', traceId } };
+  if (state.needsDetails && !found.open && route !== '/me' && !route.startsWith('/auth/')) return { status: 409, body: { message: lang === 'ar' ? 'كمّل بياناتك الأول.' : 'Complete your details first.', traceId, code: 'detailsRequired' } };
   try {
     const params = (found.pattern.exec(route) ?? []).slice(1).map(decodeURIComponent);
     const data = found.handler({ state, lang, body: structuredCopy(body), query: new URLSearchParams(search), params, signedIn, replace: (next) => { state = next; } });

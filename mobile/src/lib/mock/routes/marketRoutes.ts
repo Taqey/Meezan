@@ -59,7 +59,7 @@ export const marketRoutes: MockRoutes = {
   'POST /favourites': (r) => { const b = r.body as { kind: FavouriteKind; code: string }; if (!r.state.favourites.some((f) => f.kind === b.kind && f.code === b.code)) r.state.favourites.push(b); },
   'DELETE /favourites/:kind/:code': (r) => { r.state.favourites = r.state.favourites.filter((f) => !(f.kind === r.params[0] && f.code === r.params[1])); },
   'GET /alerts': (r) => r.state.alerts,
-  'POST /alerts': (r) => { const b = r.body as Omit<AlertDto, 'id' | 'name' | 'isOn'>; const made: AlertDto = { ...b, id: ++last, isOn: true, name: stockOf(b.code)?.name[r.lang] ?? fundOf(b.code)?.name[r.lang] ?? b.code }; r.state.alerts.push(made); return made; },
+  'POST /alerts': (r) => { const b = r.body as Omit<AlertDto, 'id' | 'name' | 'isOn'>; const made: AlertDto = { ...b, id: ++last, isOn: true, name: stockOf(b.code)?.name[r.lang] ?? fundOf(b.code)?.name[r.lang] ?? b.code }; r.state.alerts.push(made); return { id: made.id }; },
   'PUT /alerts/:id': (r) => { r.state.alerts = r.state.alerts.map((a) => (a.id === Number(r.params[0]) ? { ...a, ...(r.body as { isOn: boolean }) } : a)); },
   'DELETE /alerts/:id': (r) => { r.state.alerts = r.state.alerts.filter((a) => a.id !== Number(r.params[0])); },
 };

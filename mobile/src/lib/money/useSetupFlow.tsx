@@ -22,7 +22,7 @@ export function useSetupFlow(step: SetupStep) {
   const account = useAccount();
   const save = useSaveSetup();
   const [busy, setBusy] = useState(false);
-  const kinds = account.data?.details.incomeKinds ?? ['salary'];
+  const kinds = account.data?.details?.incomeKinds ?? ['salary'];
   const steps: SetupStep[] = kinds.includes('salary') ? ['income', 'payday', 'essentials', 'commitments', 'savings'] : ['income', 'essentials', 'commitments', 'savings'];
   // Decided once: the last answer must not turn the first run into an edit.
   const [firstRun, setFirstRun] = useState<boolean | null>(null);

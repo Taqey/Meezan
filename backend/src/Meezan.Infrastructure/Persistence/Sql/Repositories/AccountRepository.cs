@@ -16,6 +16,11 @@ internal sealed class AccountRepository(MeezanDbContext context) : IAccountRepos
     public async Task<IReadOnlyList<RecoveryCode>> GetUnusedRecoveryCodesAsync(string userId, CancellationToken cancellationToken = default) =>
         await context.RecoveryCodes.Where(x => x.UserId == userId && x.UsedAt == null).ToListAsync(cancellationToken);
 
+    public Task<bool> HasDetailsAsync(string userId, CancellationToken cancellationToken = default) => context.PersonalDetails.AnyAsync(x => x.UserId == userId, cancellationToken);
+
+    public Task<LegalDocument?> GetCurrentLegalDocumentAsync(LegalKind kind, CancellationToken cancellationToken = default) =>
+        context.LegalDocuments.Where(x => x.Kind == kind).OrderByDescending(x => x.Version).FirstOrDefaultAsync(cancellationToken);
+
     public Task<LegalDocument?> GetLegalDocumentAsync(LegalKind kind, int version, CancellationToken cancellationToken = default) =>
         context.LegalDocuments.SingleOrDefaultAsync(x => x.Kind == kind && x.Version == version, cancellationToken);
 

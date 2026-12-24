@@ -42,6 +42,18 @@ public abstract class AdminTest(ApiHost host) : ApiTest(host)
         return stock;
     }
 
+    /// <summary>Hidden from the app, so the lists other tests read stay the same.</summary>
+    protected static async Task<string> AddFundAsync(Action<Fund>? change = null)
+    {
+        await using var context = TestDatabases.NewContext();
+        var code = NewTicker();
+        var fund = new Fund { Code = code, OfficialNameAr = "صندوق " + code, OfficialNameEn = "Fund " + code, AssetManagerId = (await context.AssetManagers.SingleAsync(x => x.Code == "M")).Id, IsActive = false };
+        change?.Invoke(fund);
+        context.Add(fund);
+        await context.SaveChangesAsync();
+        return code;
+    }
+
     protected static async Task<Stock> ReadStockAsync(string ticker)
     {
         await using var context = TestDatabases.NewContext();
