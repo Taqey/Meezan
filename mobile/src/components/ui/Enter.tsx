@@ -1,8 +1,6 @@
-import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
-import { ease } from '@/lib/motion/easing';
+import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
 import { useLocale } from '@/providers/useLocale';
 
 interface EnterProps {
@@ -16,17 +14,20 @@ interface EnterProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Content slides into place once, when it first appears. All of it is there within a third of a second: motion must never feel like waiting. */
+const land = cubicBezier(0.22, 1, 0.36, 1);
+
+/**
+ * Content slides into place once, when it first appears. All of it is there within a third of a second: motion must never feel like waiting.
+ * The phone plays it by itself, so a page of many parts opens without setting up anything for each one.
+ */
 export function Enter({ children, at = 0, from = 'side', distance = 22, way = 1, style }: EnterProps) {
   const { rtl } = useLocale();
   const still = useReducedMotion();
-  const move = useSharedValue(still ? 1 : 0);
-  useEffect(() => { move.set(withDelay(Math.min(at, 5) * 18, withTiming(1, { duration: 230, easing: ease }))); }, [at, move]);
   const offset = distance * way * (from === 'above' ? -1 : from === 'below' ? 1 : rtl ? -1 : 1);
-  const side = from === 'side';
-  const animated = useAnimatedStyle(() => {
-    const rest = offset * (1 - move.value);
-    return { opacity: move.value, transform: side ? [{ translateX: rest }] : [{ translateY: rest }] };
-  });
-  return <Animated.View style={[style, animated]}>{children}</Animated.View>;
+  const start = from === 'side' ? { translateX: offset } : { translateY: offset };
+  return (
+    <Animated.View style={[style, still ? null : { animationName: { from: { opacity: 0, transform: [start] } }, animationDuration: 230, animationDelay: Math.min(at, 5) * 18, animationFillMode: 'backwards', animationTimingFunction: land }]}>
+      {children}
+    </Animated.View>
+  );
 }

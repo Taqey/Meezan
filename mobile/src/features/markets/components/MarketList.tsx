@@ -27,7 +27,7 @@ export function MarketList<T>({ items, keyOf, row, top, empty, more, endText }: 
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: edge.top }}>
       <View style={{ paddingHorizontal: 24 }}><Header onBack={goBack} /></View>
       <FlatList
-        testID="market-list" data={items} keyExtractor={keyOf} initialNumToRender={12} windowSize={9} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: edge.bottom + 28 }}
+        testID="market-list" data={items} keyExtractor={keyOf} initialNumToRender={8} maxToRenderPerBatch={6} windowSize={5} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: edge.bottom + 28 }}
         onEndReachedThreshold={1} onEndReached={() => { if (more.has && !more.loading) more.load(); }} ListHeaderComponent={<View style={{ paddingHorizontal: 24 }}>{top}</View>} ListEmptyComponent={<View style={{ paddingHorizontal: 24 }}>{empty}</View>}
         ListFooterComponent={more.loading ? <View style={{ alignItems: 'center', padding: 16 }}><Spinner color="muted" /></View> : !more.has && items.length > 7 && endText ? <Hint center text={endText} style={{ marginHorizontal: 24 }} /> : undefined}
         renderItem={({ item, index }) => (
