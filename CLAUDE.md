@@ -407,7 +407,7 @@ Already exists: register, login, refresh, logout, email verification code, passw
 | Terms and privacy | Versioned texts and the version each user accepted | Missing |
 | Stock and fund lists | Paging, sort and filter on the server, with the count per option; clean Arabic names (97 of 260 needed fixing, 7 have none) | Missing |
 | Sector medians | Median P/E, PEG and P/B per sector | Missing |
-| Fund tree in Markets | Tree already in `effectiveClassification`; 7 equity funds have no active, passive or sector class | Partly |
+| Fund tree in Markets | Tree already in `effectiveClassification`; every equity fund has a class; the owner made ATE, AXF, BEF, BM4, EBK, NHE and TAM active (2026-12-24, `chosenFunds` in `reference.json`), and a new fund without a class waits for an admin | Partly |
 | Savings by kind and covering an overspend | `Savings` (kind, amount, place, maturity) and `SavingsMovements` (from, amount, month, reason), with undo; borrowing as a debt | Missing |
 | Decision tools | Default rates (inflation, returns, gold gram price) from admin settings; saved decisions per user | Missing |
 | Installments, gam'eya, dated expenses and monthly reserve | `Commitments` (type, name, amount, period, next month, day of month, payments left and total, rate, cash price, already reserved; for a gam'eya start, payout and payout month) and `CommitmentPayments` (paid, reserved, taken from reserve), with undo | Missing |

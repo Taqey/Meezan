@@ -15,6 +15,16 @@ public static class FundPlacement
         fund.Category.Origin = byHand ? AssignmentOrigin.Manual : AssignmentOrigin.Auto;
     }
 
+    /// <summary>The owner's own choice for a fund the source gives no class. It counts as made by hand, so no refresh moves it; only an admin's choice of a real class beats it.</summary>
+    /// <param name="unsortedId">The group that means "no class yet". Leaving a fund there is not a choice.</param>
+    public static void Choose(Fund fund, int categoryId, int unsortedId, DateTime now)
+    {
+        if (fund.Category is { Origin: AssignmentOrigin.Manual, AssignedBy: not null } chosen && chosen.FundCategoryId != unsortedId) return;
+        fund.Category ??= new FundCategoryAssignment();
+        if (fund.Category.FundCategoryId != categoryId) fund.Category.AssignedAt = now;
+        (fund.Category.FundCategoryId, fund.Category.Origin, fund.Category.AssignedBy) = (categoryId, AssignmentOrigin.Manual, null);
+    }
+
     /// <summary>
     /// Passive funds are divided by index, so one that still sits on the group itself goes to the leaf of its index, even when an admin put it on the group: it stays passive and stays theirs.
     /// </summary>
