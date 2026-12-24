@@ -62,7 +62,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
                 {g.ticks.map((v) => <Path key={v} d={`M${PAD.left} ${g.y(v)}H${width}`} stroke={c.separator} />)}
                 <Path d={`M${PAD.left} ${g.y(average)}H${width}`} stroke={c.text} strokeWidth={1.5} strokeDasharray="6 5" />
                 <Path d={`M${x} 30V${HEIGHT - PAD.bottom}`} stroke={c.text} strokeOpacity={0.25} strokeWidth={1.5} />
-                <TwoTone scale={g} values={values} average={average} width={width} height={HEIGHT} wash stroke={3.5} reveal={reveal} />
+                <TwoTone scale={g} values={values} average={average} width={width} wash stroke={3.5} reveal={reveal} />
                 {values.map((v, i) => <Circle key={i} cx={g.x(i)} cy={g.y(v)} r={4.5} fill={v > average ? c.red : c.green} stroke={c.surface} strokeWidth={2} opacity={reveal * values.length > i ? 1 : 0} />)}
                 <Circle cx={x} cy={g.y(value)} r={8} fill={value > average ? c.red : c.green} stroke={c.surface} strokeWidth={3} />
               </Svg>

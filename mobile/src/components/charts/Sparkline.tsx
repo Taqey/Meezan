@@ -20,7 +20,7 @@ export function Sparkline({ values }: { values: readonly number[] }) {
       {width > 0 ? (
         <Svg width={width} height={HEIGHT}>
           <Path d={`M0 ${g.y(average)}H${width}`} stroke={c.placeholder} strokeWidth={1.5} strokeDasharray="6 4" />
-          <TwoTone scale={g} values={values} average={average} width={width} height={HEIGHT} />
+          <TwoTone scale={g} values={values} average={average} width={width} />
           <Circle cx={g.x(values.length - 1)} cy={g.y(last)} r={5} fill={last > average ? c.red : c.green} stroke={c.surface} strokeWidth={2} />
         </Svg>
       ) : null}
