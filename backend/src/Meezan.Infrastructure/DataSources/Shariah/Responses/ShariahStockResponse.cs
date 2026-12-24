@@ -1,0 +1,37 @@
+namespace Meezan.Infrastructure.DataSources.Shariah.Responses;
+
+public class ShariahStockResponse
+{
+    public string? Id { get; set; }
+    public string Symbol { get; set; } = string.Empty;
+    public string? NameEn { get; set; }
+    public string? NameAr { get; set; }
+    public string? Market { get; set; }
+    public DateTime? LastUpdated { get; set; }
+    public DateTime? CreatedAt { get; set; }
+    public DateTime? UpdatedAt { get; set; }
+    public string? Currency { get; set; }
+    public decimal? Zakat { get; set; }
+    public decimal? SpHaramEarningPercentage { get; set; }
+    public decimal? AaoifiHaramEarningPerShare { get; set; }
+    public decimal? HaramEarningsPercentage { get; set; }
+    public decimal? LoansPercentage { get; set; }
+    public decimal? FairValueValuation { get; set; }
+    public decimal? BookValue { get; set; }
+    public decimal? Profit { get; set; }
+    public decimal? Dividend { get; set; }
+    public string? DividendType { get; set; }
+    public bool? CoreActivityCompliant { get; set; }
+    public bool? CashLiquidityCompliant { get; set; }
+    public bool? HaramInvestmentsCompliant { get; set; }
+    public string? Category { get; set; }
+    public string? CategoryAr { get; set; }
+
+    public ShariahOpinionResponse? HalalBourse { get; set; }
+    public ShariahOpinionResponse? Musaffa { get; set; }
+    public ShariahOpinionResponse? Kashif { get; set; }
+    public ShariahOpinionResponse? HalalInvest { get; set; }
+    public ShariahOpinionResponse? FaisalBank { get; set; }
+    public ShariahOpinionResponse? Ostoul { get; set; }
+    public ShariahOpinionResponse? Thndr { get; set; }
+}

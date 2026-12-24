@@ -1,7 +1,8 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules.Facts;
-using Meezan.Infrastructure.ReadServicesV1.Money;
+using Meezan.Application.Common.Interfaces.Repositories;
+using Meezan.Application.Common.Models;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Services.MoneyFacts;
+using Meezan.Infrastructure.Persistence.Sql.ReadServices.Money;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 

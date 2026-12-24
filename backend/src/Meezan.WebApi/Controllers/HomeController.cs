@@ -1,0 +1,22 @@
+using MediatR;
+using Meezan.Application.Features.Dashboard.Queries.GetHome;
+using Meezan.WebApi.Responses;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Meezan.WebApi.Controllers;
+
+/// <summary>The first screen of the app.</summary>
+[ApiController]
+[Route("api/v1/home")]
+[Produces("application/json")]
+[Authorize]
+public sealed class HomeController(IMediator mediator, ILogger<HomeController> logger) : ControllerBase
+{
+    /// <summary>Everything the first screen shows, in one answer.</summary>
+    [HttpGet]
+    [ProducesResponseType<ApiHttpResponse<HomeDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpResponse<HomeDto>>> Get(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetHomeQuery(), cancellationToken), logger);
+}

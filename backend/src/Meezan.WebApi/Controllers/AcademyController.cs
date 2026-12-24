@@ -1,0 +1,29 @@
+using MediatR;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.Lessons.Queries.GetLesson;
+using Meezan.Application.Features.Lessons.Queries.GetLessons;
+using Meezan.WebApi.Responses;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Meezan.WebApi.Controllers;
+
+/// <summary>The academy of the website, open to everyone.</summary>
+[ApiController]
+[Route("api/v1/academy")]
+[Produces("application/json")]
+public sealed class AcademyController(IMediator mediator, ILogger<AcademyController> logger) : ControllerBase
+{
+    /// <summary>Published lessons in the order of the tracks, without their text.</summary>
+    [HttpGet("lessons")]
+    [ProducesResponseType<ApiHttpResponse<PageDto<LessonRowDto>>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<PageDto<LessonRowDto>>>> GetLessons([FromQuery] GetLessonsQuery query, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(query, cancellationToken), logger);
+
+    /// <summary>A lesson with its text and questions.</summary>
+    [HttpGet("lessons/{slug}")]
+    [ProducesResponseType<ApiHttpResponse<LessonDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<LessonDto>>> GetLesson(string slug, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetLessonQuery(slug), cancellationToken), logger);
+}

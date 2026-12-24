@@ -1,0 +1,64 @@
+using Meezan.Application.Common.Interfaces.DataSources;
+using Meezan.Application.Common.Interfaces.Files;
+using Meezan.Application.Common.Interfaces.Jobs;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Infrastructure.BackgroundJobs;
+using Meezan.Infrastructure.DataSources.Funds;
+using Meezan.Infrastructure.DataSources.Http;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
+using Meezan.Infrastructure.DataSources.Indices.Values;
+using Meezan.Infrastructure.DataSources.Shariah;
+using Meezan.Infrastructure.DataSources.Stocks.Fundamentals;
+using Meezan.Infrastructure.DataSources.Stocks.Page;
+using Meezan.Infrastructure.DataSources.Stocks.Quotes;
+using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
+using Meezan.Infrastructure.DataSources.Stocks.Quotes.Table;
+using Meezan.Infrastructure.Files;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Meezan.Infrastructure.DataSources;
+
+public static class DependencyInjection
+{
+    private static readonly TimeSpan SourceTimeout = TimeSpan.FromSeconds(30);
+    private static readonly SourcePace RobotsPace = new(TimeSpan.FromSeconds(5));
+
+    /// <summary>Files, sources and jobs behind /api/v1/admin.</summary>
+    /// <param name="jobsOn">False in Local: then nothing starts by itself, and starting a job by hand is refused.</param>
+    public static IServiceCollection AddDataSources(this IServiceCollection services, string filesFolder, bool jobsOn)
+    {
+        services.AddSingleton<IIndexFileParser, IndexFileParser>();
+        services.AddSingleton<IIndexFileReader, IndexFileReader>();
+        var reports = new ReportFiles(Path.Combine(filesFolder, "shariah"));
+        services.AddSingleton<IReportFiles>(reports);
+        services.AddSingleton<IReportFileReadService>(reports);
+        AddSources(services);
+
+        services.AddSingleton(new JobOptions(jobsOn));
+        services.AddSingleton<IJobRunner, JobRunner>();
+        if (jobsOn) services.AddHostedService<JobScheduler>();
+        return services;
+    }
+
+    private static void AddSources(IServiceCollection services)
+    {
+        services.AddSingleton(RobotsPace);
+        services.AddTransient<SourceGate>();
+        services.AddTransient<RawImportHandler>();
+        AddClient<MarketScanClient>(services);
+        AddClient<StockQuoteTableSource>(services);
+        AddClient<StockPageClient>(services);
+        AddClient<FundApiClient>(services);
+        AddClient<ShariahApiClient>(services);
+        services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
+        services.AddTransient<IStockQuoteSource, StockQuoteSource>();
+        services.AddTransient<IStockFundamentalsSource, StockFundamentalsSource>();
+        services.AddTransient<IIndexValueSource, IndexValueSource>();
+        services.AddTransient<IFundSource, FundSource>();
+        services.AddTransient<IPriceGaps, PriceGaps>();
+        services.AddTransient<IShariahSource, ShariahSource>();
+    }
+
+    private static void AddClient<T>(IServiceCollection services) where T : class =>
+        services.AddHttpClient<T>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>().AddHttpMessageHandler<RawImportHandler>();
+}

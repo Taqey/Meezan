@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.NoSqlV1;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Seed.Market;
 using Meezan.Seed.Reference;

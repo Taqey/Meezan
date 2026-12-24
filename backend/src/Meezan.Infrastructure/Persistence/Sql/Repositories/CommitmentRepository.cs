@@ -1,5 +1,6 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Domain.Money;
+using Meezan.Application.Common.Interfaces.Repositories;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Repositories;

@@ -1,5 +1,6 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Domain.Market.Rules;
+using Meezan.Application.Common.Interfaces.ReadServices;
+using Meezan.Application.Common.Models;
+using Meezan.Domain.Services.Funds;
 using Meezan.Infrastructure.Persistence.Sql;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

@@ -1,5 +1,4 @@
-using Meezan.Domain.Market;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Stocks;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

@@ -127,7 +127,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 
 ## 3. Storage
 
-New SQL schema in a new `MeezanDbContext` (`Infrastructure/Persistence/Sql`), local database `MeezanDev`; Mongo database `meezan_dev`. Table list and rules: `plan.md` §4.3 and §4.4. Entities live in `Meezan.Domain/{Identity,Market,Money,Assistant,App}`, one type per file, namespace = folder. The old `ApplicationDbContext`, its entities and both Mongo classes stay until the last old handler is gone, then are deleted.
+New SQL schema in a new `MeezanDbContext` (`Infrastructure/Persistence/Sql`), local database `MeezanDev`; Mongo database `meezan_dev`. Table list and rules: `plan.md` §4.3 and §4.4. Entities live in `Meezan.Domain/Entities/<Group>`, one type per file, namespace = folder. The old database's classes are in `Infrastructure/OldSchema`, for its migrations and the move tool only.
 
 - Keys: `int` for market tables, `bigint` for user rows, natural key where it is stable and small. User rows carry `UserId nvarchar(450)` with cascade delete.
 - SQL schemas: `identity`, `market`, `money`, `assistant`, `app`.
@@ -168,7 +168,7 @@ Price history is read through `IPriceSeriesReadService.ReadAsync(kind, code, fro
 
 ## 4. Backend rules
 
-`CLAUDE.md` §7, plus: queries use a ReadService that writes its own SQL with named columns and never a `DbContext` or repository; commands take `IUnitOfWork`, `ICurrentUser`, `TimeProvider` and pure services only; handlers hold a constructor and `Handle`; pure money and assistant maths live in `Meezan.Domain/Money/Rules` and `Meezan.Domain/Assistant/Rules` with no I/O. Validation messages in both languages through resource files. Never log bodies, tokens, codes or amounts.
+`CLAUDE.md` §7, plus: queries use a ReadService that writes its own SQL with named columns and never a `DbContext` or repository; commands take `IUnitOfWork`, `ICurrentUser`, `TimeProvider` and pure services only; handlers hold a constructor and `Handle`; pure money and assistant maths live in `Meezan.Domain/Services` with no I/O. Validation messages in both languages through resource files. Never log bodies, tokens, codes or amounts.
 
 Local settings: `appsettings.Local.json` (git-ignored) with environment name `Local`. Startup stops with an error in `Local` unless every SQL, Mongo and Redis host is this machine. In `Local` emails are written to `backend/.local/mail/` instead of being sent, and all hosted jobs are off. Local API: `http://localhost:5080`.
 
@@ -176,12 +176,6 @@ Local settings: `appsettings.Local.json` (git-ignored) with environment name `Lo
 
 `plan.md` §3 and `CLAUDE.md` §5.1. Expo SDK 58, Expo Go compatible, no custom native modules. Requests only through `src/lib/apiClient.ts`. With `EXPO_PUBLIC_API=mock` the same client answers from `src/lib/mock/` in the shapes above, so screens never know the difference. Default API base for a real device is `EXPO_PUBLIC_API_URL`.
 
-## 6. Ownership
+## 6. Where the code is
 
-| Part | Branch | Writes only in |
-| :-- | :-- | :-- |
-| A storage | `mobile/storage` | `backend/src/Meezan.Domain/{Identity,Market,Money,Assistant,App}` (entities, not `Rules`), `backend/src/Meezan.Infrastructure/{Persistence/Sql,NoSqlV1,CachingV1,Outbox}`, `backend/src/Meezan.Application/Common/Interfaces/{Persistence,Caching}`, `backend/tools/Meezan.Seed`, `backend/tests/Meezan.Storage.Tests` |
-| B app | `mobile/app` | `mobile/` |
-| C logic | `mobile/logic` | `packages/core/src/{money,assistant,tools}` and tests, `backend/src/Meezan.Domain/*/Rules`, `backend/src/Meezan.Application/V1`, `backend/src/Meezan.Infrastructure/ReadServicesV1`, `backend/src/Meezan.WebApi/{Controllers/V1,Contracts/V1}`, `backend/tests/Meezan.V1.Tests` |
-
-Shared files (`.slnx`, `Program.cs`, `DependencyInjection.cs`, root `package.json`): each part adds one line that calls its own extension method. Anything else outside the list goes through the integrator. One commit per finished change, named for what it does, never a push.
+The folders are described in `CLAUDE.md` §7. Change this contract first, then `packages/core/src/contracts`, then both sides.

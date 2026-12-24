@@ -1,4 +1,4 @@
-using Meezan.Application.V1.Admin.Shariah.Helpers;
+using Meezan.Application.Features.Shariah.Common.Helpers;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Migrate.Old;
 using Microsoft.EntityFrameworkCore;

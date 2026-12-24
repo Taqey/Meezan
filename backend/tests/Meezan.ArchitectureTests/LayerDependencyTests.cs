@@ -1,7 +1,7 @@
-using Meezan.Application.Common.Models.Response;
-using Meezan.Domain.Primitives;
-using Meezan.Infrastructure.Persistence;
-using Meezan.WebApi.Controllers.V1;
+using Meezan.Application.Common.Models;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Infrastructure.OldSchema;
+using Meezan.WebApi.Controllers;
 using NetArchTest.Rules;
 using System.Reflection;
 
@@ -9,7 +9,7 @@ namespace Meezan.ArchitectureTests;
 
 public sealed class LayerDependencyTests
 {
-    private static readonly Assembly DomainAssembly = typeof(IDomainEvent).Assembly;
+    private static readonly Assembly DomainAssembly = typeof(Stock).Assembly;
     private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ApplicationDbContext).Assembly;
     private static readonly Assembly WebApiAssembly = typeof(StocksController).Assembly;
@@ -66,7 +66,7 @@ public sealed class LayerDependencyTests
             .ShouldNot()
             .HaveDependencyOnAny(
                 "Microsoft.EntityFrameworkCore",
-                "Meezan.Infrastructure.Persistence.ApplicationDbContext")
+                "Meezan.Infrastructure.OldSchema.ApplicationDbContext")
             .GetResult();
 
         Assert.True(result.IsSuccessful, FormatFailures(result));

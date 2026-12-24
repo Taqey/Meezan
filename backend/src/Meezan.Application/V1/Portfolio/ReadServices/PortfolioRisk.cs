@@ -1,6 +1,0 @@
-using Meezan.Domain.Market.Rules;
-
-namespace Meezan.Application.V1.Portfolio.ReadServices;
-
-/// <param name="Stocks">Only those with a price and enough history.</param>
-public sealed record PortfolioRisk(IReadOnlyList<StockRisk> Stocks, double MarketVariance);

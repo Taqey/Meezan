@@ -1,7 +1,6 @@
 using FluentValidation;
 using MediatR;
-using Meezan.Application.Common.Models.Response;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models;
 
 namespace Meezan.Application.Common.Behaviors;
 

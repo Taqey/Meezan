@@ -1,7 +1,8 @@
-using Meezan.Application.V1.Money.Helpers;
-using Meezan.Domain.App;
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Money;
+using Meezan.Application.Features.Savings.Common.Helpers;
+using Meezan.Domain.Entities.Assistant;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Money;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Meezan.Migrate.Old;
@@ -55,7 +56,7 @@ internal sealed class PersonalMove(MeezanDbContext context, MoveReport report, D
         if (found.Answers.Count > 0)
         {
             var assessment = Assessment.Start(profile.UserId, 1, profile.UpdatedAtUtc);
-            assessment.SaveAnswers(Meezan.Application.V1.Assistant.Helpers.Assessments.Write(found.Answers), isComplete: false, profile.UpdatedAtUtc);
+            assessment.SaveAnswers(Meezan.Application.Features.Assistant.Common.Helpers.Assessments.Write(found.Answers), isComplete: false, profile.UpdatedAtUtc);
             context.Add(assessment);
             report.Count("investing answers");
         }

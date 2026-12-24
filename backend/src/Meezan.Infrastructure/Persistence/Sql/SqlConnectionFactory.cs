@@ -1,5 +1,5 @@
 using Dapper;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Persistence;
 using Microsoft.Data.SqlClient;
 using System.Data.Common;
 

@@ -1,5 +1,5 @@
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.V1.Admin.Sync.Helpers;
+using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Common.Helpers;
 
 namespace Meezan.Seed.Market;
 
