@@ -14,7 +14,7 @@ export const startsMonth = (kind: PaymentKind | undefined): boolean => kind !== 
 export function useMoneyInQuestions(left: number): (answers: Answers) => Question[] {
   const { t } = useLocale();
   const money = useMoney();
-  const kinds = useAccount().data?.details.incomeKinds ?? ['salary'];
+  const kinds = useAccount().data?.details?.incomeKinds ?? ['salary'];
   const borrowed = (useCommitments().data?.items ?? []).filter((x) => x.type === 'borrowed').reduce((sum, x) => sum + x.amount * (x.paymentsLeft ?? 0), 0);
   const option = (value: PaymentKind, note: TextKey) => ({ value, title: t(`money.in.kind.${value}`), note: t(note) });
   const sources = [

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { kv } from '@/lib/storage/kv';
+import { userKv } from '@/lib/session/userKv';
 
 const KEY = 'askedLater';
 
@@ -12,7 +12,7 @@ interface Answers {
 
 const saved = (): Answers => {
   try {
-    return { setup: false, payday: '', ...(JSON.parse(kv.get(KEY) ?? '{}') as Partial<Answers>) };
+    return { setup: false, payday: '', ...(JSON.parse(userKv.get(KEY) ?? '{}') as Partial<Answers>) };
   } catch {
     return { setup: false, payday: '' };
   }
@@ -20,5 +20,7 @@ const saved = (): Answers => {
 
 export const useAskedLater = create<Answers & { putOff(change: Partial<Answers>): void }>((set, get) => ({
   ...saved(),
-  putOff: (change) => { set(change); const { setup, payday } = get(); kv.set(KEY, JSON.stringify({ setup, payday })); },
+  putOff: (change) => { set(change); const { setup, payday } = get(); userKv.set(KEY, JSON.stringify({ setup, payday })); },
 }));
+
+userKv.keep(KEY, () => useAskedLater.setState(saved()));

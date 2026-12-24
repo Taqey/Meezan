@@ -10,6 +10,7 @@ using Meezan.Application.V1.Admin.Sync.Interfaces;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Application.V1.Contracts.Admin;
+using Meezan.Application.V1.Market.Helpers;
 
 namespace Meezan.Application.V1.Admin.Sync.Commands.RefreshIndices;
 
@@ -28,8 +29,10 @@ public sealed class RefreshIndicesCommandHandler(IUnitOfWork work, IIndexValueSo
                 continue;
             }
 
-            (index.Value, index.ChangePct, index.AsOf, index.Source) = (value.Value, value.ChangePct, time.UtcNow(), value.Source);
-            work.Enqueue(new PricesRecorded(PriceSeriesKind.Index, index.Code, [new(time.CairoToday(), value.Value)]));
+            var at = IndexFreshness.TimeOf(value.Value, value.TradedAt, index.Value, index.AsOf, time.UtcNow());
+            if (CairoTime.DayOf(at) < time.CairoToday()) tally.Note($"{index.Code}: the source still serves the value of {CairoTime.DayOf(at):yyyy-MM-dd}.");
+            (index.Value, index.ChangePct, index.AsOf, index.Source) = (value.Value, value.ChangePct, at, value.Source);
+            work.Enqueue(new PricesRecorded(PriceSeriesKind.Index, index.Code, [new(CairoTime.DayOf(at), value.Value)]));
             tally.Updated.Add(index.Code);
         }
 

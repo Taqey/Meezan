@@ -1,5 +1,7 @@
 import * as LocalAuthentication from 'expo-local-authentication';
 import { create } from 'zustand';
+import { useSession } from '@/lib/session/sessionStore';
+import { userIdOf } from '@/lib/session/userIdOf';
 import { kv } from '@/lib/storage/kv';
 import { secureStorage } from '@/lib/storage/secureStorage';
 
@@ -10,6 +12,8 @@ export const LOCK_TRIES = 5;
 interface Flags {
   enabled: boolean;
   biometrics: boolean;
+  /** Whose PIN it is. */
+  owner?: string;
 }
 
 interface LockState extends Flags {
@@ -42,8 +46,8 @@ export const useLock = create<LockState>((set, get) => {
     ...flags,
     locked: flags.enabled,
     triesLeft: LOCK_TRIES,
-    turnOn: async (pin, biometrics) => { await secureStorage.set(PIN, pin); keep({ enabled: true, biometrics }); set({ locked: false, triesLeft: LOCK_TRIES }); },
-    turnOff: async () => { await secureStorage.remove(PIN); keep({ enabled: false, biometrics: false }); set({ locked: false, triesLeft: LOCK_TRIES }); },
+    turnOn: async (pin, biometrics) => { await secureStorage.set(PIN, pin); keep({ enabled: true, biometrics, owner: userIdOf(useSession.getState().session) ?? undefined }); set({ locked: false, triesLeft: LOCK_TRIES }); },
+    turnOff: async () => { await secureStorage.remove(PIN); keep({ enabled: false, biometrics: false, owner: undefined }); set({ locked: false, triesLeft: LOCK_TRIES }); },
     lock: () => { if (get().enabled) set({ locked: true }); },
     isPin,
     tryPin: async (pin) => {
@@ -57,4 +61,11 @@ export const useLock = create<LockState>((set, get) => {
       return result.success;
     },
   };
+});
+
+/** Someone else signing in on this phone is never asked for the first person's PIN. */
+useSession.subscribe(({ session }) => {
+  const user = userIdOf(session);
+  const { owner, turnOff } = useLock.getState();
+  if (user && owner && user !== owner) void turnOff();
 });

@@ -1,5 +1,9 @@
+using Meezan.Domain.Market;
+
 namespace Meezan.Application.V1.Contracts.Market;
 
+/// <param name="PriceOn">The day of the price: fund prices can be days old.</param>
+/// <param name="Return1YSource">history when it is our number, the same as the chart; provider when our prices do not reach back far enough.</param>
 public sealed record FundDetailDto(
     string Code,
     string Name,
@@ -20,4 +24,7 @@ public sealed record FundDetailDto(
     decimal? Fee = null,
     string? Minimum = null,
     int? StartYear = null,
-    bool? IsFavourite = null);
+    bool? IsFavourite = null,
+    DateOnly? PriceOn = null,
+    ReturnSource? Return1YSource = null,
+    ReturnSource? Return3YSource = null);

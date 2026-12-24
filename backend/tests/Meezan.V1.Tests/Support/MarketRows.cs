@@ -20,7 +20,7 @@ public static class MarketRows
     {
         var food = new Sector { Slug = "food", NameAr = "أغذية", NameEn = "Food", Icon = "utensils" };
         var banks = new Sector { Slug = "banks", NameAr = "بنوك", NameEn = "Banks", Icon = "landmark", IsFinancial = true };
-        var egx30 = new MarketIndex { Code = "EGX30", OfficialNameAr = "EGX 30", NameAr = "EGX 30", NameEn = "EGX 30", Value = 30000, ChangePct = 0.5m };
+        var egx30 = new MarketIndex { Code = "EGX30", OfficialNameAr = "EGX 30", NameAr = "EGX 30", NameEn = "EGX 30", Value = 30000, ChangePct = 0.5m, AsOf = Now };
         var egx33 = new MarketIndex { Code = "EGX33", OfficialNameAr = "EGX 33", NameAr = "EGX 33", NameEn = "EGX 33" };
         sql.AddRange(food, banks, egx30, egx33);
         await sql.SaveChangesAsync();
