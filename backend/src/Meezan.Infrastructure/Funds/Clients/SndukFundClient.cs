@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Models.Funds;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
