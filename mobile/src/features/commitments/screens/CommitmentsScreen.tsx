@@ -21,6 +21,7 @@ import { useDates } from '@/lib/dates/useDates';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { formatPercent } from '@/lib/format/formatPercent';
 import { isolate } from '@/lib/i18n/isolate';
+import { commitmentPayments } from '@/lib/money/commitmentPayments';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useCommitments } from '@/lib/queries/useCommitments';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
@@ -52,7 +53,7 @@ function Content({ data }: { data: CommitmentsDto }) {
   const { items } = data;
   const name = (x: CommitmentDto) => x.name || t(`commitment.${x.type}`);
   const failed = (error: unknown) => toast(errorText(error));
-  const pay = (x: CommitmentDto) => void commitmentsApi.pay(x.id).then(() => { refresh(); toast(t(x.paymentsLeft === 1 ? 'commitments.paidLast' : 'commitments.paid'), { undo: () => void commitmentsApi.undoPay(x.id).then(refresh, failed) }); }, failed);
+  const pay = (x: CommitmentDto) => void commitmentPayments.pay(x.id).then(() => { refresh(); toast(t(x.paymentsLeft === 1 ? 'commitments.paidLast' : 'commitments.paid'), { undo: () => void commitmentPayments.undoPay(x.id).then(refresh, failed) }); }, failed);
   const receive = (x: CommitmentDto) => void commitmentsApi.receivePayout(x.id).then(() => { refresh(); toast(t('commitments.payoutDone')); }, failed);
   const note = (x: CommitmentDto) => {
     if (x.gameya) return x.paymentsLeft ? t('commitments.rowGameya', { payments: count('payment', x.paymentsLeft), date: dates.monthYear(x.gameya.payoutMonth) }) : t('commitments.finishedGameya');

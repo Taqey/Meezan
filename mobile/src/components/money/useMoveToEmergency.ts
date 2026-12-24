@@ -1,5 +1,5 @@
 import { useErrorText } from '@/lib/errors/useErrorText';
-import { moveToEmergency } from '@/lib/money/moveToEmergency';
+import { emergencyFund } from '@/lib/money/emergencyFund';
 import { undoMovement } from '@/lib/money/undoMovement';
 import { useBusy } from '@/lib/motion/useBusy';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
@@ -12,6 +12,6 @@ export function useMoveToEmergency() {
   const errorText = useErrorText();
   const refresh = useRefreshMoney();
   const { phase, run } = useBusy();
-  const move = (amount: number) => void run(() => moveToEmergency(amount), ({ id }) => { refresh(); toast(t('assistant.moved'), { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) }); }, (error) => toast(errorText(error)));
+  const move = (amount: number) => void run(() => emergencyFund.transfer(amount), ({ id }) => { refresh(); toast(t('assistant.moved'), { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) }); }, (error) => toast(errorText(error)));
   return { phase, move };
 }

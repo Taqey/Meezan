@@ -17,9 +17,9 @@ export function useHomeNumbers(home: HomeDto) {
   const recent: FeedItem[] = [...waiting, ...home.recentExpenses.filter((x) => !waiting.some((w) => w.clientId === x.clientId))].sort((a, b) => b.on.localeCompare(a.on));
   const inHand = home.inHand - essentials - extras;
   const due = home.division?.emergency?.amount ?? 0;
-  const { emergency, left, toCover } = divideMoney({ income: home.limits.income, inHand, reserved: home.division?.reserved ?? 0, emergencyDue: due });
+  const { emergency, left, toCover } = divideMoney({ income: home.limits.income, inHand, reserved: home.division?.reserved ?? 0, emergencyDue: due, notIncome: 0 });
   const part = home.division?.emergency;
-  const division: MoneyDivisionDto | undefined = home.division && { reserved: home.division.reserved, left, emergency: part && { ...part, amount: emergency, facts: emergency < due && !part.facts.includes('spent') ? [...part.facts, 'spent'] : part.facts } };
+  const division: MoneyDivisionDto | undefined = home.division && { ...home.division, left, toCover: undefined, emergency: part && { ...part, amount: emergency, facts: emergency < due && !part.facts.includes('spent') ? [...part.facts, 'spent'] : part.facts } };
   return {
     inHand,
     division,

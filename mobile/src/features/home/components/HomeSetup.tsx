@@ -10,11 +10,11 @@ import { Row } from '@/components/ui/Row';
 import { TabScreen } from '@/components/ui/TabScreen';
 import { Txt } from '@/components/ui/Txt';
 import { isolateName } from '@/lib/i18n/isolateName';
+import { useAskedLater } from '@/lib/money/useAskedLater';
 import { setupRoute } from '@/lib/money/setupRoute';
 import { useAccount } from '@/lib/queries/useAccount';
 import { toast } from '@/lib/toast/toast';
 import { useLocale } from '@/providers/useLocale';
-import { useAskedLater } from '../hooks/useAskedLater';
 import { HomeTop } from './HomeTop';
 
 /** Home before the money questions are done: one invitation, and what is open meanwhile. */

@@ -16,16 +16,22 @@ export interface MockCommitment extends CommitmentBody {
   id: number;
   reservedSoFar: number;
   /** This month's payment, with what the commitment looked like before it. */
-  paid?: { on: Day; reserve: number; before: { nextDue: Day; paymentsLeft?: number; reservedSoFar: number } };
+  paid?: { on: Day; reserve: number; amount: number; before: { nextDue: Day; paymentsLeft?: number; reservedSoFar: number } };
   payoutReceived?: boolean;
+  /** The day this month's share was put aside. */
+  setAside?: Day;
+  /** Borrowed this month: asks for nothing before its own month. */
+  startsAfter?: Day;
 }
 
 export interface MockMovement {
   id: number;
   on: Day;
   /** Money that came back from savings, a reserve or a loan, or money sent to savings. */
-  way: 'taken' | 'moved';
+  way: 'taken' | 'moved' | 'shift';
   amount: number;
+  /** What it changed in the emergency fund. */
+  emergency?: number;
   savingsId?: number;
   commitmentId?: number;
   borrowed?: boolean;
@@ -47,6 +53,10 @@ export interface MockState {
   expenses: ExpenseDto[];
   commitments: MockCommitment[];
   savings: (SavingsBody & { id: number })[];
+  /** The emergency fund's own balance. */
+  emergency: number;
+  told?: number;
+  essentialsKept?: boolean;
   movements: MockMovement[];
   closedPeriod?: Day;
   answers: Record<string, string | number>;

@@ -6,6 +6,7 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 import { useAccount } from '@/lib/queries/useAccount';
 import { useAssumptions } from '@/lib/queries/useAssumptions';
 import { useCommitments } from '@/lib/queries/useCommitments';
+import { useEmergency } from '@/lib/queries/useEmergency';
 import { useHome } from '@/lib/queries/useHome';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useSavings } from '@/lib/queries/useSavings';
@@ -23,7 +24,10 @@ export function useMyMoney() {
   const essentials = setup?.essentials ?? 0;
   const monthlyReserve = commitments?.monthlyReserve ?? 0;
   const surplus = usualMonth({ usualIncome: income, essentials, monthlyReserve }).surplus;
-  const usable = savings.filter((x) => x.countsForEmergency).reduce((sum, x) => sum + x.amount, 0);
+  const usable = useEmergency().data?.saved ?? 0;
+  const inSavings = savings.reduce((sum, x) => sum + x.amount, 0);
+  // Within reach in days, without breaking or selling anything slowly.
+  const reachable = savings.filter((x) => x.kind === 'cash' || x.kind === 'currency' || x.place === 'moneyMarket').reduce((sum, x) => sum + x.amount, 0);
   const of = (kind: SavingsKind) => savings.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0);
   const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, saved: usable });
   const owed = (withinMonths?: number) => (commitments?.items ?? []).reduce((sum, x) => sum + amountOwed({ ...x, today, withinMonths, paidReserve: x.isPaidThisMonth ? x.monthlyReserve : undefined }), 0);
@@ -34,14 +38,16 @@ export function useMyMoney() {
     income,
     surplus,
     extrasLeft,
-    savings: savings.reduce((sum, x) => sum + x.amount, 0),
-    freeSavings: Math.max(0, usable - emergency.target),
+    /** Everything the person has put away, the emergency fund with it: for zakat and long-term totals. */
+    savings: inSavings + usable,
+    freeSavings: Math.max(0, reachable - Math.max(0, emergency.target - usable)),
     essentials,
     extras: setup?.extrasLimit ?? 0,
     reserve: monthlyReserve,
+    /** The emergency fund. */
     usable,
     safeMonths: emergency.months,
-    pounds: of('cash') + of('certificate'),
+    pounds: of('cash') + of('certificate') + usable,
     foreign: of('currency'),
     spending: essentials + (setup?.extrasLimit ?? 0),
     debtYear: owed(12),

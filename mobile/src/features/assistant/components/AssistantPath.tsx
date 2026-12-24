@@ -26,8 +26,8 @@ export function AssistantPath({ path, ready, pending }: { path: readonly PathIte
     const amount = money(x.amount ?? 0);
     switch (x.code) {
       case 'budget': return { title: t('assistant.budget'), note: !ready ? t('assistant.budgetStart') : t(x.state === 'problem' ? 'assistant.budgetShort' : 'assistant.budgetLeft', { amount }), open: () => router.push(ready ? '/budget' : setupRoute(pending)) };
-      case 'emergency': return { title: t('assistant.emergency'), note: ready ? t('assistant.emergencyOf', { saved: amount, target: money(x.target ?? 0) }) : t('assistant.emergencyStart'), percent: ready && x.target ? ((x.amount ?? 0) / x.target) * 100 : undefined, open: ready ? () => router.push('/emergency') : lock };
-      case 'debts': return { title: t('assistant.debts'), note: !ready ? t('assistant.debtsStart') : x.state === 'done' ? t('assistant.debtsNone') : t(x.hasHighDebt ? 'assistant.debtsHigh' : 'assistant.debtsSet', { amount }), open: ready ? () => router.push('/commitments') : lock };
+      case 'emergency': return { title: t('assistant.emergency'), note: x.isMonthDone ? t('assistant.monthDone') : ready ? t('assistant.emergencyOf', { saved: amount, target: money(x.target ?? 0) }) : t('assistant.emergencyStart'), percent: ready && x.target && !x.isMonthDone ? ((x.amount ?? 0) / x.target) * 100 : undefined, open: ready ? () => router.push('/emergency') : lock };
+      case 'debts': return { title: t('assistant.debts'), note: x.isMonthDone ? t('assistant.monthDone') : !ready ? t('assistant.debtsStart') : x.state === 'done' ? t('assistant.debtsNone') : t(x.hasHighDebt ? 'assistant.debtsHigh' : 'assistant.debtsSet', { amount }), open: ready ? () => router.push('/commitments') : lock };
       case 'invest': return { title: t('assistant.invest'), note: x.band ? t('assistant.investPlan', { band: t(`band.${x.band}`) }) : t(x.started ? 'assistant.investResume' : 'assistant.investStart'), open: () => router.push(x.state === 'done' ? '/invest' : '/invest/questions') };
     }
   };

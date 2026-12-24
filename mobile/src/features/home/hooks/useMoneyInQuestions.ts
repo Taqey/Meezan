@@ -1,7 +1,9 @@
 import type { PaymentKind } from '@meezan/core/contracts/money/PaymentKind';
+import type { SavingsDto } from '@meezan/core/contracts/money/SavingsDto';
 import type { Question } from '@/components/wizard/Question';
 import type { Answers } from '@/components/wizard/Wizard';
 import type { TextKey } from '@/lib/i18n/types';
+import type { MoneyFrom } from '@/lib/money/MoneyFrom';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useAccount } from '@/lib/queries/useAccount';
 import { useCommitments } from '@/lib/queries/useCommitments';
@@ -11,7 +13,7 @@ const STARTS: readonly PaymentKind[] = ['salary', 'job', 'ownerDraw'];
 export const startsMonth = (kind: PaymentKind | undefined): boolean => kind !== undefined && STARTS.includes(kind);
 
 /** Only the sources that fit how this person earns, then only the questions that still matter. */
-export function useMoneyInQuestions(left: number): (answers: Answers) => Question[] {
+export function useMoneyInQuestions(left: number, savings: readonly SavingsDto[], fund: number): (answers: Answers) => Question[] {
   const { t } = useLocale();
   const money = useMoney();
   const kinds = useAccount().data?.details?.incomeKinds ?? ['salary'];
@@ -23,12 +25,43 @@ export function useMoneyInQuestions(left: number): (answers: Answers) => Questio
     ...(kinds.includes('business') ? [option('ownerDraw', 'money.in.note.newMonth')] : []),
     ...(kinds.includes('daily') ? [option('daily', 'money.in.note.daily')] : []),
     option('other', 'money.in.note.other'),
+    { value: 'notIncome', title: t('money.in.notIncome'), note: t('money.in.notIncomeNote') },
   ];
+  const own = savings.filter((x) => x.amount > 0);
+  const froms = [
+    ...(fund > 0 ? [{ value: 'emergency', title: t('money.from.emergency'), note: t('emergency.available', { amount: money(fund) }) }] : []),
+    ...(own.length ? [{ value: 'savings', title: t('money.from.savings') }] : []),
+    { value: 'loan', title: t('money.from.loan') }, { value: 'card', title: t('money.from.card') }, { value: 'person', title: t('money.from.person') },
+  ];
+  const day: Question = { key: 'day', kind: 'day', title: t('commitments.q.day'), note: t('commitments.q.dayNote') };
+  const months = { kind: 'slider', min: 1, max: 60, step: 1, unit: t('commitments.unit') } as const;
+  /** Money that came from somewhere else: where, how much, then how it is paid back when it is borrowed. */
+  const notIncome = (a: Answers): Question[] => {
+    const from = a.from as MoneyFrom | undefined;
+    const account = own.find((x) => x.id === Number(a.account)) ?? own[0];
+    const most = from === 'emergency' ? fund : from === 'savings' ? account?.amount : undefined;
+    const list: Question[] = [{ key: 'from', kind: 'choice', title: t('money.from.title'), note: t('money.from.note'), options: froms }];
+    if (from === 'savings' && own.length > 1) list.push({ key: 'account', kind: 'choice', title: t('emergency.moveFrom'), options: own.map((x) => ({ value: x.id, title: t(`savings.kind.${x.kind}`), note: money(x.amount) })) });
+    list.push({ key: 'amount', kind: 'amount', title: t('money.from.amount'), note: most === undefined ? undefined : t('emergency.available', { amount: money(most) }), quick: [1000, 3000, 5000, 10000] });
+    if (!from || from === 'emergency' || from === 'savings') return list;
+    list.push({ key: 'terms', kind: 'choice', title: t('money.from.terms'), options: [{ value: 'now', title: t('money.from.termsNow') }, { value: 'later', title: t('common.later'), note: t('money.from.termsLater') }] });
+    if (a.terms !== 'now') return list;
+    if (from === 'loan') {
+      list.push({ key: 'every', kind: 'choice', title: t('commitments.q.every'), options: ([1, 3, 0] as const).map((value) => ({ value, title: t(`commitments.every.${value}`) })) });
+      list.push({ key: 'repay', kind: 'amount', title: t(a.every === 0 ? 'money.from.repayOnce' : 'commitments.q.amount'), note: t('money.from.repayNote'), quick: [500, 1000, 2000, 5000] });
+      if (a.every !== 0) list.push({ key: 'left', ...months, title: t('money.from.payments') });
+    }
+    if (from === 'card') list.push({ key: 'left', ...months, title: t('money.from.cardMonths') }, { key: 'rate', kind: 'slider', min: 0, max: 60, step: 0.5, unit: '%', title: t('commitments.q.rate'), note: t('commitments.q.rateNote') });
+    list.push({ key: 'next', kind: 'month', title: t(from === 'person' ? 'money.from.when' : 'commitments.q.next') }, day);
+    return list;
+  };
   const where = [
     { value: 'keep', title: t('money.in.keep'), note: t('money.in.keepNote') }, { value: 'savings', title: t('money.in.toSavings'), note: t('money.in.toSavingsNote') },
     ...(borrowed > 0 ? [{ value: 'debt', title: t('money.in.debt'), note: money(borrowed) }] : []),
   ];
-  return ({ source }) => {
+  return (answers) => {
+    const { source } = answers;
+    if (source === 'notIncome') return [{ key: 'source', kind: 'choice', title: t('money.in.source'), options: sources }, ...notIncome(answers)];
     const kind = source as PaymentKind | undefined;
     const list: Question[] = [
       { key: 'source', kind: 'choice', title: t('money.in.source'), options: sources },

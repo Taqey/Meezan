@@ -15,7 +15,7 @@ import { toast } from '@/lib/toast/toast';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 
-/** The only money question. It can be put off at any time. */
+/** The income question; the essentials follow it the first time. Both can be put off. */
 export function useSetupFlow() {
   const { t } = useLocale();
   const errorText = useErrorText();
@@ -35,7 +35,7 @@ export function useSetupFlow() {
     setBusy(true);
     try {
       await work();
-      if (firstTime) { home(); toast(t('setup.ready')); } else goBack();
+      if (firstTime) router.replace('/setup/essentials?first=1'); else goBack();
     } catch (error) {
       toast(errorText(error));
     } finally {

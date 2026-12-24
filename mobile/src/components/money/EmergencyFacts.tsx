@@ -2,7 +2,7 @@ import type { EmergencyFact } from '@meezan/core/contracts/money/EmergencyFact';
 import { Txt } from '@/components/ui/Txt';
 import { useLocale } from '@/providers/useLocale';
 
-const KNOWN: readonly EmergencyFact[] = ['underMonth', 'underThird', 'underTwoThirds', 'nearlyFull', 'irregular', 'heavyReserve', 'veryHeavyReserve', 'costlyDebt', 'tight', 'spent'];
+const KNOWN: readonly EmergencyFact[] = ['underMonth', 'underThird', 'underTwoThirds', 'nearlyFull', 'irregular', 'heavyReserve', 'veryHeavyReserve', 'overHalfReserve', 'costlyDebt', 'tight', 'waitsForMore', 'spent', 'taken'];
 
 /** Why the emergency part is this much: where the percentage starts, then what changed it. */
 export function EmergencyFacts({ facts }: { facts: readonly EmergencyFact[] }) {

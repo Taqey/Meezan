@@ -2,12 +2,15 @@ import type { BulkExpensesBody } from '@meezan/core/contracts/money/BulkExpenses
 import type { CommitmentBody } from '@meezan/core/contracts/money/CommitmentBody';
 import type { CommitmentDto } from '@meezan/core/contracts/money/CommitmentDto';
 import type { CoverBody } from '@meezan/core/contracts/money/CoverBody';
+import type { EmergencyMoveBody } from '@meezan/core/contracts/money/EmergencyMoveBody';
 import type { ExpenseBody } from '@meezan/core/contracts/money/ExpenseBody';
 import type { IncomeSourceDto } from '@meezan/core/contracts/money/IncomeSourceDto';
 import type { MoneySetupBody } from '@meezan/core/contracts/money/MoneySetupBody';
 import type { MoneySetupDto } from '@meezan/core/contracts/money/MoneySetupDto';
+import type { PayCommitmentBody } from '@meezan/core/contracts/money/PayCommitmentBody';
 import type { PaymentBody } from '@meezan/core/contracts/money/PaymentBody';
 import type { SavingsBody } from '@meezan/core/contracts/money/SavingsBody';
+import type { TransferBody } from '@meezan/core/contracts/money/TransferBody';
 import type { StatsUnit } from '@meezan/core/contracts/money/StatsUnit';
 import { addMonths } from '@meezan/core/money/dates/addMonths';
 import { earlyPaymentSaving } from '@meezan/core/money/earlyPaymentSaving';
@@ -17,17 +20,18 @@ import { commitmentName } from '../commitmentName';
 import type { MockRequest, MockRoutes } from '../MockContext';
 import { MockError } from '../MockError';
 import type { MockCommitment, MockState } from '../MockState';
-import { homeOf, isMoneyMarket, monthOf, monthsAway, pendingSteps, picture, rateOf, usualIncome, write } from '../money';
+import { homeOf, monthOf, monthsAway, pendingSteps, picture, rateOf, usualIncome, write } from '../money';
 import { breakdownOf, statsOf } from '../stats';
 import { noticesOf } from './accountRoutes';
 
 let last = 10_000;
 const newId = () => ++last;
+const tooMuch = (r: MockRequest) => new MockError(422, { ar: 'المبلغ أكبر من اللي متاح هناك.', en: 'The amount is larger than what is there.' }, r.lang);
 const missing = (r: MockRequest) => new MockError(404, { ar: 'مش موجود.', en: 'Not found.' }, r.lang, 'notFound');
 
 const setupOf = (s: MockState): MoneySetupDto => {
   const { essentials, usual } = picture(s);
-  return { usualIncome: usualIncome(s), essentials: essentials.amount, essentialsEstimated: essentials.isEstimate || undefined, extrasLimit: usual.extrasLimit, pending: pendingSteps(s) };
+  return { usualIncome: usualIncome(s), essentials: essentials.amount, essentialsEstimated: essentials.isEstimate || undefined, essentialsTold: s.told !== undefined || undefined, essentialsSpent: s.essentialsKept ? undefined : essentials.spent, extrasLimit: usual.extrasLimit, pending: pendingSteps(s) };
 };
 
 /** Puts money into cash savings and tells how to take it back out. */
@@ -66,7 +70,7 @@ const fromBody = (body: CommitmentBody, id: number, today: string): MockCommitme
   const { paidThisMonth, ...rest } = body;
   const made: MockCommitment = { ...rest, id, reservedSoFar: body.alreadyReserved };
   if (body.gameya) made.nextDue = paidThisMonth ? addMonths(body.nextDue, 1) : body.nextDue;
-  if (paidThisMonth) made.paid = { on: today, reserve: body.amount, before: { nextDue: body.nextDue, reservedSoFar: 0 } };
+  if (paidThisMonth) made.paid = { on: today, amount: body.amount, reserve: body.amount, before: { nextDue: body.nextDue, reservedSoFar: 0 } };
   return made;
 };
 
@@ -79,6 +83,7 @@ export const moneyRoutes: MockRoutes = {
     const s = r.state; const b = r.body as MoneySetupBody;
     const kind = s.details.incomeKinds[0] ?? 'salary';
     if (b.usualIncome !== undefined) { const main = s.income[0]; if (main) main.usualAmount = b.usualIncome; else s.income.push({ kind, usualAmount: b.usualIncome }); }
+    if (b.essentials !== undefined) { s.told = b.essentials; s.essentialsKept = undefined; } else if (b.keepEssentials) s.essentialsKept = true;
     return setupOf(s);
   },
   'GET /money/income-sources': (r) => r.state.income,
@@ -126,23 +131,40 @@ export const moneyRoutes: MockRoutes = {
   'DELETE /money/commitments/:id': (r) => { const old = find(r); r.state.commitments = r.state.commitments.filter((x) => x !== old); },
   'POST /money/commitments/:id/payment': (r) => { const x = find(r); return write(r.state, () => {
     const p = picture(r.state);
-    x.paid = { on: p.today, reserve: p.reserveOf(x), before: { nextDue: x.nextDue, paymentsLeft: x.paymentsLeft, reservedSoFar: x.reservedSoFar } };
+    const amount = (r.body as PayCommitmentBody | undefined)?.amount ?? x.amount;
+    x.paid = { on: p.today, amount, reserve: x.type === 'creditCard' ? amount : p.reserveOf(x), before: { nextDue: x.nextDue, paymentsLeft: x.paymentsLeft, reservedSoFar: x.reservedSoFar } };
     if (x.paymentsLeft) x.paymentsLeft--;
     x.reservedSoFar = 0;
     if (x.everyMonths) x.nextDue = addMonths(x.nextDue, x.everyMonths); else x.paymentsLeft = 0;
     return x.id;
   }); },
   'DELETE /money/commitments/:id/payment': (r) => { const x = find(r); return write(r.state, () => { if (x.paid) Object.assign(x, x.paid.before); x.paid = undefined; return x.id; }); },
+  'POST /money/commitments/:id/set-aside': (r) => { const x = find(r); return write(r.state, () => { x.setAside = picture(r.state).today; return x.id; }); },
+  'DELETE /money/commitments/:id/set-aside': (r) => { const x = find(r); return write(r.state, () => { x.setAside = undefined; return x.id; }); },
   'POST /money/commitments/:id/payout': (r) => { const x = find(r); return write(r.state, () => { x.payoutReceived = true; if (x.gameya) toCash(r.state, x.gameya.payout); return x.id; }); },
-  'GET /money/savings': (r) => r.state.savings.map((x) => ({ ...x, countsForEmergency: x.kind === 'cash' || x.kind === 'currency' || (x.kind === 'funds' && isMoneyMarket(x.place)) })),
+  'GET /money/savings': (r) => r.state.savings,
   'POST /money/savings': (r) => { const id = newId(); r.state.savings.push({ ...(r.body as SavingsBody), id }); return { id }; },
   'PUT /money/savings/:id': (r) => { const id = Number(r.params[0]); r.state.savings = r.state.savings.map((x) => (x.id === id ? { ...(r.body as SavingsBody), id } : x)); return { id }; },
   'DELETE /money/savings/:id': (r) => { r.state.savings = r.state.savings.filter((x) => x.id !== Number(r.params[0])); },
-  'POST /money/savings/transfer': (r) => write(r.state, () => { const { amount } = r.body as { amount: number }; const id = newId(); r.state.movements.push({ id, on: picture(r.state).today, way: 'moved', amount, savingsId: toCash(r.state, amount) }); return id; }),
+  'PUT /money/emergency': (r) => { r.state.emergency = (r.body as TransferBody).amount; },
+  'POST /money/emergency/transfer': (r) => write(r.state, () => { const { amount } = r.body as TransferBody; const id = newId(); r.state.emergency += amount; r.state.movements.push({ id, on: picture(r.state).today, way: 'moved', amount, emergency: amount }); return id; }),
+  'POST /money/emergency/move': (r) => write(r.state, () => {
+    const s = r.state; const { way, amount, savingsId } = r.body as EmergencyMoveBody; const id = newId();
+    const into = way === 'in' ? amount : -amount;
+    if (s.emergency + into < 0) throw tooMuch(r);
+    s.emergency += into;
+    const account = savingsId ?? toCash(s, 0);
+    s.savings = s.savings.map((x) => (x.id === account ? { ...x, amount: x.amount - into } : x));
+    s.movements.push({ id, on: picture(s).today, way: 'shift', amount, emergency: into, savingsId: account });
+    return id;
+  }),
   'DELETE /money/movements/:id': (r) => write(r.state, () => {
     const s = r.state; const m = s.movements.find((x) => x.id === Number(r.params[0]));
     if (!m) return undefined;
     s.movements = s.movements.filter((x) => x !== m);
+    s.emergency -= m.emergency ?? 0;
+    if (m.way === 'shift') { s.savings = s.savings.map((x) => (x.id === m.savingsId ? { ...x, amount: x.amount + (m.emergency ?? 0) } : x)); return undefined; }
+    if (m.emergency) return undefined;
     if (m.way === 'moved') { takeBack(s, m.savingsId, m.amount); s.closedPeriod = undefined; }
     else if (m.borrowed) s.commitments = s.commitments.filter((x) => x.id !== m.commitmentId);
     else if (m.savingsId) s.savings = s.savings.map((x) => (x.id === m.savingsId ? { ...x, amount: x.amount + m.amount } : x));
@@ -152,9 +174,10 @@ export const moneyRoutes: MockRoutes = {
   'POST /money/cover': (r) => write(r.state, () => {
     const s = r.state; const b = r.body as CoverBody; const today = picture(s).today; const id = newId();
     const base = { id, on: today, way: 'taken' as const, amount: b.amount };
-    if (b.from === 'savings') { s.savings = s.savings.map((x) => (x.id === b.sourceId ? { ...x, amount: x.amount - b.amount } : x)); s.movements.push({ ...base, savingsId: b.sourceId }); }
+    if (b.from === 'emergency') { if (s.emergency < b.amount) throw tooMuch(r); s.emergency -= b.amount; s.movements.push({ ...base, emergency: -b.amount }); }
+    else if (b.from === 'savings') { s.savings = s.savings.map((x) => (x.id === b.sourceId ? { ...x, amount: x.amount - b.amount } : x)); s.movements.push({ ...base, savingsId: b.sourceId }); }
     else if (b.from === 'reserve') { s.commitments = s.commitments.map((x) => (x.id === b.sourceId ? { ...x, reservedSoFar: x.reservedSoFar - b.amount } : x)); s.movements.push({ ...base, commitmentId: b.sourceId }); }
-    else { const debt = newId(); s.commitments.push({ id: debt, type: 'borrowed', amount: b.amount, everyMonths: 0, nextDue: addMonths(today, 1), dueDayKnown: false, paymentsLeft: 1, alreadyReserved: 0, reservedSoFar: 0 }); s.movements.push({ ...base, commitmentId: debt, borrowed: true }); }
+    else { const debt = newId(); s.commitments.push({ ...(b.debt ?? { type: 'borrowed', amount: b.amount, everyMonths: 0, nextDue: addMonths(today, 1), dueDayKnown: false, paymentsLeft: 1, alreadyReserved: 0 }), id: debt, reservedSoFar: 0, startsAfter: today }); s.movements.push({ ...base, commitmentId: debt, borrowed: true }); }
     return id;
   }),
 };

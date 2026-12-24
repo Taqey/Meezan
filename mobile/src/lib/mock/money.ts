@@ -12,6 +12,7 @@ import { emergencyTransfer } from '@meezan/core/money/emergencyTransfer';
 import { emergencyFund } from '@meezan/core/money/emergencyFund';
 import { limitWarning } from '@meezan/core/money/limitWarning';
 import { moneyInHand } from '@meezan/core/money/moneyInHand';
+import { monthTasks } from '@meezan/core/money/monthTasks';
 import { nextStep } from '@meezan/core/money/nextStep';
 import { periodIncome } from '@meezan/core/money/periodIncome';
 import { resolvePeriod } from '@meezan/core/money/resolvePeriod';
@@ -29,8 +30,6 @@ const sum = (list: readonly { amount: number }[]) => list.reduce((total, x) => t
 export const QUESTIONS = 13;
 
 export const usualIncome = (s: MockState) => s.income.reduce((total, x) => total + x.usualAmount, 0);
-export const isMoneyMarket = (place?: string) => place === 'moneyMarket';
-export const emergencySaved = (s: MockState) => sum(s.savings.filter((x) => x.kind === 'cash' || x.kind === 'currency' || (x.kind === 'funds' && isMoneyMarket(x.place))));
 
 export const pendingSteps = (s: MockState): SetupStep[] => (usualIncome(s) > 0 ? [] : ['income']);
 
@@ -46,7 +45,8 @@ export function picture(s: MockState) {
   const payments = lastStart ? s.payments.slice(s.payments.indexOf(lastStart)) : inside(s.payments);
   const income = periodIncome({ payments, carriedOver: lastStart?.carriedOver });
   const isPaid = (x: MockCommitment) => x.paid !== undefined && x.paid.on >= period.start;
-  const reserveOf = (x: MockCommitment) => commitmentReserve({ ...x, today, paidReserve: isPaid(x) ? x.paid?.reserve : undefined });
+  const monthEnd = period.expectedEnd ?? today;
+  const reserveOf = (x: MockCommitment) => x.startsAfter && x.startsAfter >= period.start && !isPaid(x) && x.nextDue >= monthEnd ? 0 : commitmentReserve({ ...x, today, paidReserve: isPaid(x) ? x.paid?.reserve : undefined });
   const monthlyReserve = s.commitments.reduce((total, x) => total + reserveOf(x), 0);
   const commitmentsPaid = s.commitments.filter(isPaid).reduce((total, x) => total + (x.paid?.reserve ?? 0), 0);
   const expenses = inside(s.expenses);
@@ -55,22 +55,26 @@ export function picture(s: MockState) {
   const moves = inside(s.movements);
   const taken = sum(moves.filter((m) => m.way === 'taken'));
   const moved = sum(moves.filter((m) => m.way === 'moved'));
+  const toFund = sum(moves.filter((m) => m.way === 'moved' && m.emergency));
+  const fromFund = sum(moves.filter((m) => m.way === 'taken' && m.emergency));
   const before = s.expenses.filter((x) => x.on < period.start && daysBetween(x.on, period.start) <= 90);
   const essentials = usualEssentials({
-    usualIncome: usualIncome(s), monthlyReserve, recorded: sum(before.filter((x) => isEssential(x.categoryId))), daysWithRecords: new Set(before.map((x) => x.on)).size,
-    recordedDays: before.reduce((most, x) => Math.max(most, daysBetween(x.on, period.start)), 0),
+    usualIncome: usualIncome(s), monthlyReserve, recorded: sum(before.filter((x) => isEssential(x.categoryId))), daysWithRecords: new Set(before.filter((x) => isEssential(x.categoryId)).map((x) => x.on)).size,
+    recordedDays: before.reduce((most, x) => Math.max(most, daysBetween(x.on, period.start)), 0), told: s.told,
   });
   const guard: ThreeLimitsInput = { income, essentialsSpent, extrasSpent, monthlyReserve };
   const usual = usualMonth({ usualIncome: usualIncome(s), essentials: essentials.amount, monthlyReserve });
-  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: essentials.amount, monthlyReserve, saved: emergencySaved(s) });
+  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: essentials.amount, monthlyReserve, saved: s.emergency });
   const inHand = moneyInHand({ income, taken, expenses: essentialsSpent + extrasSpent, commitmentsPaid, movedToSavings: moved });
   const debt = topDebt(s);
   const reserved = Math.max(0, monthlyReserve - commitmentsPaid);
   const carriedOver = lastStart?.carriedOver ?? 0;
-  const transfer = emergencyTransfer({ incomeKinds: s.details.incomeKinds, income: income - carriedOver, carriedOver, usualIncome: usualIncome(s), essentials: essentials.amount, isEstimate: essentials.isEstimate, monthlyReserve, monthlyNeed: emergency.monthlyNeed, target: emergency.target, saved: emergencySaved(s), moved, topDebtRate: debt ? rateOf(debt) : 0 });
-  const division = divideMoney({ income, inHand, reserved, emergencyDue: transfer.due });
-  const facts: EmergencyFact[] = division.emergency < transfer.due ? [...transfer.facts, 'spent'] : transfer.facts;
-  return { transfer, division, facts, today, period, payments, income, monthlyReserve, commitmentsPaid, reserved, essentialsSpent, extrasSpent, taken, moved, essentials, guard, limits: threeLimits(guard), usual, emergency, inHand, isPaid, reserveOf };
+  const transfer = emergencyTransfer({ incomeKinds: s.details.incomeKinds, income: income - carriedOver, carriedOver, usualIncome: usualIncome(s), essentials: essentials.amount, isEstimate: essentials.isEstimate, monthlyReserve, monthlyNeed: emergency.monthlyNeed, target: emergency.target, saved: s.emergency, moved: toFund, taken: fromFund, topDebtRate: debt ? rateOf(debt) : 0 });
+  const closed = s.closedPeriod === period.start;
+  const division = divideMoney({ income, inHand, reserved, emergencyDue: closed ? 0 : transfer.due, notIncome: taken });
+  const facts: EmergencyFact[] = !closed && division.emergency < transfer.due ? [...transfer.facts, 'spent'] : transfer.facts;
+  const isFundFull = emergency.target > 0 && s.emergency >= emergency.target;
+  return { transfer, division, facts, closed, isFundFull, toFund, fromFund, monthEnd, today, period, payments, income, monthlyReserve, commitmentsPaid, reserved, essentialsSpent, extrasSpent, taken, moved, essentials, guard, limits: threeLimits(guard), usual, emergency, inHand, isPaid, reserveOf };
 }
 
 export type Picture = ReturnType<typeof picture>;
@@ -89,15 +93,28 @@ export function nextStepOf(s: MockState, p: Picture, name: (x: MockCommitment) =
   return nextStep({
     today: p.today, setupDone: pendingSteps(s).length === 0, usualSurplus: p.usual.surplus, income: p.income, toCover: p.division.toCover, extrasSpent: p.extrasSpent, extrasLimit: p.limits.extrasLimit,
     savingsExpected: p.limits.savingsExpected, savingsTarget: p.limits.savingsTarget, due: due ? { name: name(due), amount: due.amount, on: due.nextDue } : undefined,
-    topDebt: debt ? { name: name(debt), rate: rateOf(debt) } : undefined, emergencyTransfer: p.division.emergency, hasFirstMonth: emergencySaved(s) >= p.emergency.monthlyNeed, extraForDebt: Math.min(p.transfer.forDebt, Math.max(0, p.division.left)), planDone: Object.keys(s.answers).length >= QUESTIONS,
+    topDebt: debt ? { name: name(debt), rate: rateOf(debt) } : undefined, emergencyTransfer: p.division.emergency, hasFirstMonth: s.emergency >= p.emergency.monthlyNeed, extraForDebt: Math.min(p.transfer.forDebt, Math.max(0, p.division.left)), planDone: Object.keys(s.answers).length >= QUESTIONS,
   });
 }
 
-function divisionOf(p: Picture): HomeDto['division'] {
-  if (p.income <= 0) return undefined;
+/** The commitments of the month in the order to do them, done ones included. */
+export const tasksOf = (s: MockState, p: Picture, name: (x: MockCommitment) => string) => monthTasks({
+  today: p.today, monthEnd: p.monthEnd,
+  items: s.commitments.map((x) => ({
+    id: x.id, type: x.type, name: name(x), amount: x.amount, everyMonths: x.everyMonths, nextDue: x.nextDue, dueDayKnown: x.dueDayKnown, monthlyReserve: p.reserveOf(x), reservedSoFar: x.reservedSoFar, isFinished: x.paymentsLeft === 0,
+    yearlyRate: rateOf(x), isSetAside: x.setAside !== undefined && x.setAside >= p.period.start, paid: p.isPaid(x) && x.paid ? { on: x.paid.on, dueOn: x.paid.before.nextDue, amount: x.paid.amount } : undefined,
+  })),
+});
+
+function divisionOf(s: MockState, p: Picture, name: (x: MockCommitment) => string): HomeDto['division'] {
+  if (p.income <= 0 && p.inHand <= 0) return undefined;
   const { reserved, emergency, left, toCover } = p.division;
-  const isFull = p.transfer.facts.length === 0 && p.moved === 0;
-  return { reserved, left, toCover: toCover || undefined, emergency: isFull ? undefined : { amount: emergency, moved: p.moved, percent: p.transfer.percent, facts: p.facts } };
+  const quiet = (p.income <= 0 || p.isFundFull || p.closed) && p.toFund === 0;
+  const movementId = [...s.movements].reverse().find((m) => m.way === 'moved' && m.emergency && m.on >= p.period.start)?.id;
+  return {
+    tasks: tasksOf(s, p, name), reserved, left, toCover: toCover || undefined, isFundFull: p.isFundFull || undefined, isOverHalf: p.monthlyReserve * 2 > Math.max(usualIncome(s), p.income) || undefined,
+    emergency: quiet ? undefined : { amount: emergency, moved: p.toFund, percent: p.transfer.percent, facts: p.facts, movementId, taken: p.fromFund || undefined },
+  };
 }
 
 export function homeOf(s: MockState, name: (x: MockCommitment) => string, hasNotices: boolean): HomeDto {
@@ -105,7 +122,7 @@ export function homeOf(s: MockState, name: (x: MockCommitment) => string, hasNot
   const pending = pendingSteps(s);
   const { essentialsNeed: _, ...limits } = p.limits;
   return {
-    ready: pending.length === 0, pending, period: p.period, inHand: p.inHand, division: divisionOf(p), monthlyShortfall: p.usual.shortfall || undefined, limits,
+    ready: pending.length === 0, pending, period: p.period, inHand: p.inHand, division: divisionOf(s, p, name), monthlyShortfall: p.usual.shortfall || undefined, limits,
     nextStep: nextStepOf(s, p, name), recentExpenses: [...s.expenses].sort((a, b) => b.on.localeCompare(a.on) || b.id - a.id).slice(0, 3), monthTrend: monthTotals(s, p.today).slice(-6).map((m) => m.total), hasNotices,
   };
 }
@@ -113,7 +130,7 @@ export function homeOf(s: MockState, name: (x: MockCommitment) => string, hasNot
 export function monthOf(s: MockState): MonthSummaryDto {
   const p = picture(s);
   const extraIncome = sum(p.payments.filter((x) => (x.kind === 'bonus' || x.kind === 'other') && (x.destination ?? 'keep') === 'keep'));
-  return { period: p.period, received: p.income - extraIncome, extraIncome, fromSavings: p.taken, essentials: p.essentialsSpent, extras: p.extrasSpent, commitments: p.monthlyReserve, movedToSavings: p.moved, left: Math.max(0, p.inHand - p.reserved), isClosed: s.closedPeriod === p.period.start };
+  return { period: p.period, received: p.income - extraIncome, extraIncome, fromSavings: p.taken, essentials: p.essentialsSpent, extras: p.extrasSpent, commitments: p.monthlyReserve, movedToSavings: p.moved - p.toFund, movedToEmergency: p.toFund, left: Math.max(0, p.inHand - p.reserved), isClosed: s.closedPeriod === p.period.start };
 }
 
 /** Runs a write and tells whether it crossed a limit. */

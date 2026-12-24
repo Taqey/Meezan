@@ -21,8 +21,8 @@ export function WhySheet({ open, onClose, inHand }: { open: boolean; onClose(): 
     <BottomSheet open={open} onClose={onClose} title={t('common.howComputed')}>
       <Load query={month}>{(m) => {
         const received = m.received + m.extraIncome;
-        const paid = Math.max(0, received + m.fromSavings - m.essentials - m.extras - m.movedToSavings - inHand);
-        const lines = [['why.fromSavings', m.fromSavings], ['why.essentials', -m.essentials], ['why.extras', -m.extras], ['why.commitments', -paid], ['why.moved', -m.movedToSavings]] as const;
+        const paid = Math.max(0, received + m.fromSavings - m.essentials - m.extras - m.movedToSavings - m.movedToEmergency - inHand);
+        const lines = [['why.fromSavings', m.fromSavings], ['why.essentials', -m.essentials], ['why.extras', -m.extras], ['why.commitments', -paid], ['why.moved', -m.movedToSavings], ['why.movedEmergency', -m.movedToEmergency]] as const;
         return (
           <View>
             <Fact first title={t('why.received')} value={money(received)} />

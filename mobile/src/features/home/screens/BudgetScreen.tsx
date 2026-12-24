@@ -31,6 +31,7 @@ export function BudgetScreen() {
         {setup.data ? (
           <Group>
             <Row testID="budget-income" title={t(salary ? 'budget.salary' : 'budget.income')} note={salary ? t('budget.salaryNote') : undefined} value={money(setup.data.usualIncome)} onPress={() => router.push('/setup/income')} />
+            <Row testID="budget-essentials" title={t('budget.essentials')} note={t(setup.data.essentialsTold ? 'budget.essentialsNote' : setup.data.essentialsEstimated ? 'budget.essentialsGuess' : 'budget.essentialsSeen')} value={money(setup.data.essentials)} onPress={() => router.push('/setup/essentials')} />
             <Row title={t('budget.commitments')} value={money(reserve)} onPress={() => router.push('/commitments')} />
             <Row title={t('budget.kinds')} note={kinds.map((k) => t(`incomeKind.${k}`)).join('، ')} onPress={() => router.push('/profile/edit/income')} />
           </Group>

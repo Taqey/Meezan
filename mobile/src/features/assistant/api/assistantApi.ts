@@ -1,7 +1,6 @@
 import type { AssessmentDto } from '@meezan/core/contracts/assistant/AssessmentDto';
 import type { AssistantDto } from '@meezan/core/contracts/assistant/AssistantDto';
 import type { Bucket } from '@meezan/core/contracts/assistant/Bucket';
-import type { EmergencyDto } from '@meezan/core/contracts/assistant/EmergencyDto';
 import type { FundPickDto } from '@meezan/core/contracts/assistant/FundPickDto';
 import type { GapDto } from '@meezan/core/contracts/assistant/GapDto';
 import type { HealthDto } from '@meezan/core/contracts/assistant/HealthDto';
@@ -12,7 +11,6 @@ import { api } from '@/lib/apiClient';
 
 export const assistantApi = {
   overview: (signal?: AbortSignal) => api.get<AssistantDto>('/assistant', { signal }),
-  emergency: (signal?: AbortSignal) => api.get<EmergencyDto>('/assistant/emergency', { signal }),
   gap: (signal?: AbortSignal) => api.get<GapDto>('/assistant/gap', { signal }),
   health: (signal?: AbortSignal) => api.get<HealthDto>('/assistant/health', { signal }),
   assessment: (signal?: AbortSignal) => api.get<AssessmentDto>('/assistant/assessment', { signal }),

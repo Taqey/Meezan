@@ -15,7 +15,7 @@ const MONTH: Record<string, number> = { rent: 7000, cleaning: 350, supermarket: 
 const SEASON = [0.94, 0.9, 1.12, 1.06, 0.97, 1.02, 1.08, 1.1, 1.04, 0.95, 1.05, 0.86];
 const EXTRA: Record<string, number>[] = [{}, { clothing: 900 }, { clothing: 2600, gifts: 1500 }, { occasions: 1200 }, { doctor: 600 }, { electricity: 500 }, { travel: 5200, electricity: 700 }, { travel: 1800, electricity: 650 }, { school: 4800, books: 700 }, { 'car-care': 1400 }, { clothing: 1300, gifts: 600 }, {}];
 
-const SAVED: SavingsBody[] = [{ kind: 'cash', amount: 20000, place: 'bank' }, { kind: 'gold', amount: 35000, place: 'bars' }, { kind: 'certificate', amount: 60000, place: 'later' }];
+const SAVED: SavingsBody[] = [{ kind: 'cash', amount: 8000, place: 'bank' }, { kind: 'gold', amount: 35000, place: 'bars' }, { kind: 'certificate', amount: 60000, place: 'later' }];
 
 export const INVESTOR = { g: 'grw', n: 'no', h: 7, s1: 10, s2: 5, s3: 10, s4: 10, s5: 10, s6: 5, s7: 10, gd: 'yes', sh: 'sh', tm: 'self' };
 const BEGINNER = { g: 'flt', n: 'no', h: 4, s1: 5, s2: 5, s3: 0, s4: 5, s5: 5, s6: 5, s7: 5, gd: 'yes', sh: 'all', tm: 'off' };
@@ -26,7 +26,7 @@ export function emptyState(): MockState {
     details: { firstName: 'منى', lastName: 'أحمد', birthYear: dayParts(cairoToday()).year - 29, gender: 'female', incomeKinds: ['salary'], dependants: 2, hasSecondIncome: true },
     settings: { lang: 'ar', theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true },
     setupDay: cairoToday(), income: [],
-    payments: [], expenses: [], commitments: [], savings: [], movements: [],
+    payments: [], expenses: [], commitments: [], savings: [], emergency: 0, movements: [],
     answers: {}, lumpSum: 0, way: 'funds', purchases: [], decisions: [], favourites: [], alerts: [], picks: [],
   };
 }
@@ -48,11 +48,12 @@ export function scenario(name: ScenarioName): MockState {
     return s;
   }
   s.commitments = usualCommitments(today);
-  if (name === 'freelance') { paidOn(addDays(today, -12), 40000, 'job'); s.income = [{ kind: 'freelance', usualAmount: 40000 }]; s.details.incomeKinds = ['freelance']; save(SAVED); return s; }
+  if (name === 'freelance') { paidOn(addDays(today, -12), 40000, 'job'); s.income = [{ kind: 'freelance', usualAmount: 40000 }]; s.details.incomeKinds = ['freelance']; save(SAVED); s.emergency = 12000; return s; }
   paidOn(start, 40000);
   save(SAVED);
+  s.emergency = 12000;
   if (name === 'over') { s.expenses = [expense(1, 'gifts', 6400, addDays(today, -1)), expense(2, 'eating-out', 1200, today)]; return s; }
-  if (name === 'investor') { s.income = [{ kind: 'salary', usualAmount: 42000 }]; s.payments = s.payments.map((p) => ({ ...p, amount: 42000 })); s.commitments = s.commitments.filter((x) => x.type === 'gameya' || x.type === 'school'); s.answers = INVESTOR; s.picks = ['ABUK', 'SWDY', 'ETEL', 'EFID']; save([{ kind: 'cash', amount: 130000, place: 'bank' }]); return s; }
+  if (name === 'investor') { s.income = [{ kind: 'salary', usualAmount: 42000 }]; s.payments = s.payments.map((p) => ({ ...p, amount: 42000 })); s.commitments = s.commitments.filter((x) => x.type === 'gameya' || x.type === 'school'); s.answers = INVESTOR; s.picks = ['ABUK', 'SWDY', 'ETEL', 'EFID']; save([{ kind: 'cash', amount: 30000, place: 'bank' }]); s.emergency = 100000; return s; }
   if (name === 'beginner') { s.answers = BEGINNER; return s; }
   s.expenses = yearOfExpenses(today);
   return s;
@@ -64,7 +65,7 @@ const expense = (id: number, slug: string, amount: number, on: Day) => ({ id, cl
 function usualCommitments(today: Day): MockCommitment[] {
   const now = monthIndex(today);
   return [
-    commitment({ id: 1, type: 'gameya', amount: 2000, everyMonths: 1, nextDue: monthDay(now + 1, 5), dueDayKnown: true, gameya: { startMonth: monthDay(now - 3), payout: 24000, payoutMonth: monthDay(now + 3) }, paid: { on: monthDay(now), reserve: 2000, before: { nextDue: monthDay(now, 5), reservedSoFar: 0 } } }),
+    commitment({ id: 1, type: 'gameya', amount: 2000, everyMonths: 1, nextDue: monthDay(now + 1, 5), dueDayKnown: true, gameya: { startMonth: monthDay(now - 3), payout: 24000, payoutMonth: monthDay(now + 3) }, paid: { on: monthDay(now), amount: 2000, reserve: 2000, before: { nextDue: monthDay(now, 5), reservedSoFar: 0 } } }),
     commitment({ id: 2, type: 'mobile', amount: 1500, everyMonths: 1, nextDue: monthDay(now + 1, 1), dueDayKnown: true, paymentsLeft: 8, cashPrice: 15000, paymentsTotal: 12 }),
     commitment({ id: 3, type: 'school', amount: 15000, everyMonths: 12, nextDue: monthDay(now + 6, 15), dueDayKnown: true, paymentsLeft: 3 }),
     commitment({ id: 4, type: 'car', amount: 3000, everyMonths: 1, nextDue: monthDay(now + 1, 3), dueDayKnown: true, paymentsLeft: 18, yearlyRate: 26 }),

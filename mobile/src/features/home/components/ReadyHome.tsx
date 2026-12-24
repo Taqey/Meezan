@@ -17,10 +17,11 @@ import { useHomeNumbers } from '../hooks/useHomeNumbers';
 import { useHomeTitles } from '../hooks/useHomeTitles';
 import { AssistantCard } from './AssistantCard';
 import { CoverSheet } from './CoverSheet';
+import { EssentialsCard } from './EssentialsCard';
 import { HomeTop } from './HomeTop';
 import { InHand } from './InHand';
-import { MoneyDivision } from './MoneyDivision';
 import { MonthCard } from './MonthCard';
+import { MonthTasks } from './MonthTasks';
 import { TrendCard } from './TrendCard';
 import { WhySheet } from './WhySheet';
 
@@ -49,15 +50,16 @@ export function ReadyHome({ home }: { home: HomeDto }) {
       top={
         <HomeTop title={title} hasNotices={home.hasNotices}>
           <InHand amount={now.inHand} next={next} onWhy={() => setWhy(true)} />
-          {now.division ? <MoneyDivision division={now.division} /> : null}
           {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
             {noIncome ? [receive, record] : [record, receive]}
           </View>
+          {now.division ? <MonthTasks division={now.division} /> : null}
         </HomeTop>
       }
     >
       {online ? null : <Txt testID="offline" accessibilityLiveRegion="polite" size={15} weight="semibold" color="muted" style={{ marginBottom: 10 }}>{t('home.offline')}</Txt>}
+      <EssentialsCard />
       {move ? null : <AssistantCard text={over && !noIncome ? t('step.cover.title', { amount: money(now.toCover) }) : stepText(home.nextStep).title} />}
       {!over && !noIncome && overExtras > 0 ? <View style={{ marginTop: -14, marginBottom: 12 }}><Warn title={t('home.overExtras', { amount: money(overExtras) })} text={savingsHurt ? t('home.savingsWillBe', { expected: money(home.limits.savingsExpected), target: money(home.limits.savingsTarget) }) : t('home.overExtras.note')} /></View> : null}
       <MonthCard home={home} essentialsSpent={now.essentialsSpent} extrasSpent={now.extrasSpent} onWhy={() => setWhy(true)} />

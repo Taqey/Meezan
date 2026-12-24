@@ -12,7 +12,7 @@ import { useLocale } from '@/providers/useLocale';
 import { planHtml } from './planHtml';
 import { bucketColor } from './planRows';
 import type { PlanRow } from './planRows';
-import { useEmergency } from './useAssistantData';
+import { useEmergency } from '@/lib/queries/useEmergency';
 import { usePlanLines } from './usePlanLines';
 
 /** The plan as a PDF, drawn on the phone. Hidden amounts stay hidden, and own stocks are a percentage without names. */

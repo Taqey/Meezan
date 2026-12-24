@@ -1,3 +1,4 @@
+import type { CoverBody } from '@meezan/core/contracts/money/CoverBody';
 import type { PaymentBody } from '@meezan/core/contracts/money/PaymentBody';
 import type { PaymentDestination } from '@meezan/core/contracts/money/PaymentDestination';
 import type { PaymentKind } from '@meezan/core/contracts/money/PaymentKind';
@@ -9,12 +10,18 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { newId } from '@/lib/ids/newId';
 import { useAddMoney } from '@/lib/money/addMoneyStore';
+import { debtBody } from '@/lib/money/debtBody';
+import type { MoneyFrom } from '@/lib/money/MoneyFrom';
+import { undoMovement } from '@/lib/money/undoMovement';
+import { useEmergency } from '@/lib/queries/useEmergency';
+import { useSavings } from '@/lib/queries/useSavings';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useMonth } from '@/lib/queries/useMonth';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
+import { coverSpending } from '../api/coverSpending';
 import { addPayment, undoPayment } from '../api/payments';
 import { startsMonth, useMoneyInQuestions } from '../hooks/useMoneyInQuestions';
 
@@ -27,13 +34,24 @@ export function AddMoneyScreen() {
   const month = useMonth().data;
   // Money that was never really received cannot be left over.
   const left = month && month.received + month.extraIncome > 0 ? month.left : 0;
-  const questions = useMoneyInQuestions(left);
-  const [source] = useState(() => { const s = useAddMoney.getState().source; useAddMoney.getState().from(undefined); return s; });
+  const savings = useSavings().data ?? [];
+  const questions = useMoneyInQuestions(left, savings, useEmergency().data?.saved ?? 0);
+  const [known] = useState(() => { const { known: k, open } = useAddMoney.getState(); open({}); return k; });
   const [clientId] = useState(newId);
   const [busy, setBusy] = useState(false);
+  /** Not income: the money in hand grows and nothing else changes. The same call covers an overspend. */
+  const takeFrom = async (a: Answers) => {
+    const from = a.from as MoneyFrom;
+    const body: CoverBody = { from: from === 'emergency' || from === 'savings' ? from : 'borrow', amount: Number(a.amount), sourceId: from === 'savings' ? Number(a.account ?? savings.find((x) => x.amount > 0)?.id) : undefined, debt: debtBody(from, a, cairoToday()) };
+    const { id } = await coverSpending(body);
+    refresh();
+    router.dismissTo('/home');
+    toast(t(`money.from.done.${from}`), { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) });
+  };
   const done = async (a: Answers) => {
     if (busy) return;
     setBusy(true);
+    if (a.source === 'notIncome') { try { await takeFrom(a); } catch (error) { toast(errorText(error)); setBusy(false); } return; }
     const kind = a.source as PaymentKind;
     const starts = startsMonth(kind);
     const destination = (a.destination as PaymentDestination | undefined) ?? 'keep';
@@ -50,8 +68,8 @@ export function AddMoneyScreen() {
   };
   return (
     <Wizard
-      key={usual === undefined ? 'waiting' : 'ready'} questions={questions} context={t('home.gotMoney')} initial={source ? { source, amount: source === 'salary' ? usual : undefined } : {}} startAt={source ? 1 : 0} phase={busy ? 'busy' : 'idle'}
-      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined } : a)} onDone={(a) => void done(a)} onExit={goBack}
+      key={usual === undefined ? 'waiting' : 'ready'} questions={questions} context={t('home.gotMoney')} initial={{ ...known, amount: known.amount ?? (known.source === 'salary' ? usual : undefined) }} startAt={known.from ? 2 : known.source ? 1 : 0} phase={busy ? 'busy' : 'idle'}
+      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined, from: undefined } : key === 'from' ? { ...a, account: undefined, amount: undefined, terms: undefined } : a)} onDone={(a) => void done(a)} onExit={goBack}
     />
   );
 }

@@ -40,7 +40,7 @@ function Summary({ month: m }: { month: MonthSummaryDto }) {
   const { phase, run } = useBusy();
   const home = () => router.dismissTo('/home');
   const close = () => void run(expensesApi.closeMonth, ({ id }) => { refresh(); toast(t('month.moved'), { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) }); }, (error) => toast(errorText(error)));
-  const lines = [['month.received', m.received], ['month.reserved', -m.commitments], ['why.moved', -m.movedToSavings], ['why.essentials', -m.essentials], ['why.extras', -m.extras], ['month.extraIncome', m.extraIncome], ['why.fromSavings', m.fromSavings]] as const;
+  const lines = [['month.received', m.received], ['month.reserved', -m.commitments], ['why.moved', -m.movedToSavings], ['why.movedEmergency', -m.movedToEmergency], ['why.essentials', -m.essentials], ['why.extras', -m.extras], ['month.extraIncome', m.extraIncome], ['why.fromSavings', m.fromSavings]] as const;
   return (
     <Screen header={<Header onBack={goBack} />} footer={m.isClosed || m.left <= 0 ? <Btn title={t('common.done')} onPress={home} /> : <><Btn testID="close-month" title={t('month.move', { amount: money(m.left) })} phase={phase} onPress={close} /><LinkBtn title={t('month.keep')} onPress={home} /></>}>
       <HiddenBanner />
