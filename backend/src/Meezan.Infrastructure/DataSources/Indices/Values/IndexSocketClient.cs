@@ -1,6 +1,6 @@
 using Meezan.Infrastructure.DataSources.Catalog;
+using Meezan.Infrastructure.DataSources.Http;
 using Microsoft.Extensions.Logging;
-using System.Globalization;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -64,9 +64,9 @@ internal static class IndexSocketClient
                 if (result.MessageType == WebSocketMessageType.Close) break;
 
                 var raw = Encoding.UTF8.GetString(ms.ToArray());
-                foreach (var payload in ExtractTvPayloads(raw))
+                foreach (var payload in SocketFrames.Unwrap(raw))
                 {
-                    if (payload.StartsWith("~h~", StringComparison.Ordinal))
+                    if (SocketFrames.IsHeartbeat(payload))
                     {
                         await SendTvFrameAsync(ws, payload, token);
                         continue;
@@ -132,26 +132,7 @@ internal static class IndexSocketClient
 
     private static Task SendTvFrameAsync(ClientWebSocket ws, string payload, CancellationToken ct)
     {
-        var frame = $"~m~{payload.Length}~m~{payload}";
-        var bytes = Encoding.UTF8.GetBytes(frame);
+        var bytes = Encoding.UTF8.GetBytes(SocketFrames.Wrap(payload));
         return ws.SendAsync(new ArraySegment<byte>(bytes), WebSocketMessageType.Text, true, ct);
-    }
-
-    private static IEnumerable<string> ExtractTvPayloads(string raw)
-    {
-        var idx = 0;
-        while (idx < raw.Length)
-        {
-            if (!raw.AsSpan(idx).StartsWith("~m~")) break;
-            var lenStart = idx + 3;
-            var lenEnd = raw.IndexOf("~m~", lenStart, StringComparison.Ordinal);
-            if (lenEnd < 0) break;
-            if (!int.TryParse(raw.AsSpan(lenStart, lenEnd - lenStart), NumberStyles.None, CultureInfo.InvariantCulture, out var len))
-                break;
-            var payloadStart = lenEnd + 3;
-            if (payloadStart + len > raw.Length) break;
-            yield return raw.Substring(payloadStart, len);
-            idx = payloadStart + len;
-        }
     }
 }

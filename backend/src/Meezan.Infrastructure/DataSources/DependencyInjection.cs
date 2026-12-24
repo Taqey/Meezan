@@ -9,6 +9,7 @@ using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using Meezan.Infrastructure.DataSources.Indices.Values;
 using Meezan.Infrastructure.DataSources.Shariah;
 using Meezan.Infrastructure.DataSources.Stocks.Fundamentals;
+using Meezan.Infrastructure.DataSources.Stocks.History;
 using Meezan.Infrastructure.DataSources.Stocks.Page;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
@@ -52,6 +53,9 @@ public static class DependencyInjection
         AddClient<ShariahApiClient>(services);
         services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
         services.AddTransient<IStockQuoteSource, StockQuoteSource>();
+        services.AddTransient<StockHistoryClient>();
+        services.AddTransient<IStockPriceGaps, StockPriceGaps>();
+        services.AddTransient<IStockHistorySource, StockHistorySource>();
         services.AddTransient<IStockFundamentalsSource, StockFundamentalsSource>();
         services.AddTransient<IIndexValueSource, IndexValueSource>();
         services.AddTransient<IFundSource, FundSource>();

@@ -23,14 +23,19 @@ public sealed record SeedOptions(string Repository, string MarketData, bool Rese
         }, args.Contains("--added-funds"));
     }
 
-    /// <summary>The machine is shared with other databases, so both the host and the names are checked before anything is touched.</summary>
     public void EnsureSafe()
+    {
+        EnsureOwnDatabases();
+        if (!Directory.Exists(Path.Combine(MarketData, "sd"))) throw new InvalidOperationException($"No market data in {MarketData}. Pass --data <folder>.");
+    }
+
+    /// <summary>The machine is shared with other databases, so both the host and the names are checked before anything is touched.</summary>
+    public void EnsureOwnDatabases()
     {
         if (Storage.AllowRemoteHosts) throw new InvalidOperationException("The seed tool never works on another machine.");
         LocalHostGuard.EnsureLocal(Storage);
         var sql = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(Storage.Sql).InitialCatalog;
         if (!OwnSqlDatabases.Contains(sql) || !OwnMongoDatabases.Contains(Storage.MongoDatabase)) throw new InvalidOperationException("The seed tool only touches the Meezan development databases.");
-        if (!Directory.Exists(Path.Combine(MarketData, "sd"))) throw new InvalidOperationException($"No market data in {MarketData}. Pass --data <folder>.");
     }
 
     private static string? ValueOf(string[] args, string name)

@@ -33,6 +33,18 @@ public sealed class PriceSeriesTests(MongoDatabase database)
     }
 
     [Fact]
+    public async Task Replacing_leaves_no_old_day_and_no_old_year()
+    {
+        await _store.UpsertAsync(PriceSeriesKind.Stock, "NEW", [new(new(2024, 5, 1), 20), new(new(2025, 5, 1), 21), new(new(2025, 5, 4), 22)]);
+        await _store.UpsertAsync(PriceSeriesKind.Fund, "NEW", [new(new(2024, 5, 1), 7)]);
+
+        await _store.ReplaceAsync(PriceSeriesKind.Stock, "new", [new(new(2025, 5, 4), 11), new(new(2026, 1, 4), 12)]);
+
+        Assert.Equal([new(new(2025, 5, 4), 11), new(new(2026, 1, 4), 12)], await ReadAllAsync(PriceSeriesKind.Stock, "NEW"));
+        Assert.Single(await ReadAllAsync(PriceSeriesKind.Fund, "NEW"));
+    }
+
+    [Fact]
     public async Task Reads_only_the_asked_range_across_a_leap_year()
     {
         await _store.UpsertAsync(PriceSeriesKind.Stock, "LEAP", [new(new(2024, 2, 29), 1), new(new(2024, 12, 31), 2), new(new(2025, 1, 1), 3), new(new(2025, 1, 2), 4)]);

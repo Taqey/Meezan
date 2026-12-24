@@ -18,6 +18,7 @@ import { goBack } from '@/lib/nav/goBack';
 import { usePicks } from '@/lib/portfolio/usePicks';
 import { useLocale } from '@/providers/useLocale';
 import { ChartCard } from '../components/ChartCard';
+import { DividendsCard } from '../components/DividendsCard';
 import { FairValueCard } from '../components/FairValueCard';
 import { FigureGrid } from '../components/FigureGrid';
 import { FigureSheet } from '../components/FigureSheet';
@@ -56,6 +57,7 @@ function Details({ stock }: { stock: StockDetailDto }) {
       <Later>
         <View><Heading title={t('figures.title')} /><FigureGrid stock={stock} onOpen={setFigure} /></View>
         <FairValueCard stock={stock} onOpen={setFigure} />
+        {stock.dividends?.length ? <DividendsCard dividends={stock.dividends} /> : null}
         {stock.levels ? <LevelsCard levels={stock.levels} /> : null}
         <Card style={{ paddingVertical: 4 }}>
           <Fact first title={t('stock.sector')} value={stock.sector ?? t('common.notAvailable')} />

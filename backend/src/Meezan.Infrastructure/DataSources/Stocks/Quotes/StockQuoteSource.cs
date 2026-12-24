@@ -31,7 +31,7 @@ internal sealed class StockQuoteSource(MarketScanClient scanner, StockQuoteTable
     private static SourceStockQuote? FromScanner(string ticker, Dictionary<string, MarketScanRow> rows)
     {
         var row = rows.GetValueOrDefault(ticker) ?? rows.GetValueOrDefault(TickerAliases.MarketScan.GetValueOrDefault(ticker, ticker));
-        return row?.Close is > 0 and var price ? new(ticker, price, row.ChangePct, row.Open, row.High, row.Low, row.MarketCap, row.PeRatio, row.PbRatio, MarketScanProvider.Name) : null;
+        return row?.Close is > 0 and var price ? new(ticker, price, row.ChangePct, row.Open, row.High, row.Low, row.MarketCap, row.PeRatio, row.PbRatio, MarketScanProvider.Name, row.Dividends) : null;
     }
 
     private async Task<SourceStockQuote?> FromPageAsync(string ticker, CancellationToken cancellationToken)

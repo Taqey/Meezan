@@ -32,6 +32,9 @@ public static class MeezanStorageExtensions
         services.AddSingleton<PriceSeriesStore>();
         services.AddSingleton<IPriceSeriesReadService>(provider => provider.GetRequiredService<PriceSeriesStore>());
         services.AddSingleton<IPriceSeriesWriter>(provider => provider.GetRequiredService<PriceSeriesStore>());
+        services.AddSingleton<StockEventStore>();
+        services.AddSingleton<IStockEventReadService>(provider => provider.GetRequiredService<StockEventStore>());
+        services.AddSingleton<IStockEventWriter>(provider => provider.GetRequiredService<StockEventStore>());
         services.AddHostedService<MongoIndexWorker>();
 
         services.AddAppCache(options.Redis);

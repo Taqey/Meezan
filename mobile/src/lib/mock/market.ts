@@ -1,3 +1,4 @@
+import { dividendsOf } from './data/stockEvents';
 import type { FundPickDto } from '@meezan/core/contracts/assistant/FundPickDto';
 import type { Bucket } from '@meezan/core/contracts/assistant/Bucket';
 import type { Lang } from '@meezan/core/contracts/common/Lang';
@@ -186,7 +187,7 @@ export function stockDetail(s: Stock, lang: Lang): StockDetailDto {
   return {
     ticker: s.ticker, name: s.name[lang], logo: s.logo, sector: sector?.name[lang], sectorId: sector?.id, isFinancial: sector?.icon === 'landmark', indices: s.indices, price: s.price, changePct: s.change, open: s.open, high: s.high, low: s.low,
     pe: s.oddUnit ? undefined : s.pe, peg: s.peg, pb: s.oddUnit ? undefined : s.pb, eps: s.eps, bvps: s.bvps, earningsGrowth: s.earnings, revenueGrowth: s.revenue, marketCap: s.cap, fair: fairOf(s),
-    levels: s2 !== undefined && s1 !== undefined && pivot !== undefined && r1 !== undefined && r2 !== undefined ? { s2, s1, pivot, r1, r2 } : undefined, shariah: s.state, hasBoard: s.board || undefined, growthAsOf: '2026-12-03', chartRanges: rangesOf(`s:${s.ticker}`, ['day']),
+    levels: s2 !== undefined && s1 !== undefined && pivot !== undefined && r1 !== undefined && r2 !== undefined ? { s2, s1, pivot, r1, r2 } : undefined, shariah: s.state, hasBoard: s.board || undefined, growthAsOf: '2026-12-03', dividends: dividendsOf(s.ticker, s.price), chartRanges: rangesOf(`s:${s.ticker}`, ['day']),
   };
 }
 
