@@ -472,7 +472,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 - SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `Infrastructure/OldSchema` is the OLD database, kept only for its migrations and the move tool.
 - MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
 - Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
-- Jobs run from one queue, are off by default and are switched on in the admin API.
+- Jobs run from one queue, one at a time, are off by default and are switched on in the admin API. Funds are read at night, Cairo time (owner, 2026-12-24): prices 01:00 and new funds 01:30 every night, details 01:45 on Friday, full history 01:45 on Saturday. A night missed because the server was off is read once when it is back, within 23 hours; other jobs within 6. In `Local` no job runs.
 
 **Security:** access and refresh tokens, one-time email codes, 2FA with recovery codes. Limits: 300 requests a minute per address, 20 on sign-in routes.
 
@@ -481,7 +481,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
 - Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
 - Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
-- No job has run against a live source yet, only against recorded answers.
+- No job has run against a live source yet, only against recorded answers. **The robots.txt of the funds source forbids automated access to `/api/*`, the part we read (seen 2026-12-24)**, so nothing was pulled: keep the fund jobs off until the owner has its permission or another source.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.
