@@ -1450,16 +1450,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1800
+        "saved": 0
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 1800,
-        "monthsToFinish": 7
+        "share": 1
       }
     },
     {
@@ -1471,16 +1468,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 4,
         "monthlyNeed": 4000,
         "target": 16000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 16
+        "share": 1
       }
     },
     {
@@ -1492,16 +1486,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 9,
         "monthlyNeed": 4000,
         "target": 36000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 36
+        "share": 1
       }
     },
     {
@@ -1513,16 +1504,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 9,
         "monthlyNeed": 4000,
         "target": 36000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 36
+        "share": 1
       }
     },
     {
@@ -1535,16 +1523,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 12
+        "share": 1
       }
     },
     {
@@ -1557,16 +1542,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 9,
         "monthlyNeed": 4000,
         "target": 36000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 36
+        "share": 1
       }
     },
     {
@@ -1579,16 +1561,13 @@
         "essentials": 4000,
         "monthlyReserve": 1000,
         "saved": 0,
-        "surplus": 1000,
         "hasSecondIncome": true
       },
       "expected": {
         "months": 6,
         "monthlyNeed": 5000,
         "target": 30000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 30
+        "share": 1
       }
     },
     {
@@ -1601,16 +1580,13 @@
         "essentials": 4000,
         "monthlyReserve": 1000,
         "saved": 0,
-        "surplus": 1000,
         "hasSecondIncome": false
       },
       "expected": {
         "months": 9,
         "monthlyNeed": 5000,
         "target": 45000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 45
+        "share": 1
       }
     },
     {
@@ -1623,16 +1599,13 @@
         "essentials": 4000,
         "monthlyReserve": 0,
         "saved": 0,
-        "surplus": 1000,
         "hasSecondIncome": false
       },
       "expected": {
         "months": 12,
         "monthlyNeed": 4000,
         "target": 48000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 48
+        "share": 1
       }
     },
     {
@@ -1645,20 +1618,17 @@
         "essentials": 4000,
         "monthlyReserve": 0,
         "saved": 0,
-        "surplus": 1000,
         "hasSecondIncome": false
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 1000,
-        "monthsToFinish": 12
+        "share": 1
       }
     },
     {
-      "name": "three quarters below a third",
+      "name": "irregular income keeps the whole surplus below a third",
       "input": {
         "incomeKinds": [
           "freelance"
@@ -1666,16 +1636,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 4000,
-        "surplus": 1000
+        "saved": 4000
       },
       "expected": {
         "months": 9,
         "monthlyNeed": 4000,
         "target": 36000,
-        "share": 0.75,
-        "suggestedTransfer": 750,
-        "monthsToFinish": 43
+        "share": 1
       }
     },
     {
@@ -1687,16 +1654,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 4000,
-        "surplus": 1000
+        "saved": 4000
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 0.5,
-        "suggestedTransfer": 500,
-        "monthsToFinish": 16
+        "share": 0.5
       }
     },
     {
@@ -1708,16 +1672,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 8000,
-        "surplus": 1000
+        "saved": 8000
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 0.25,
-        "suggestedTransfer": 250,
-        "monthsToFinish": 16
+        "share": 0.25
       }
     },
     {
@@ -1729,118 +1690,13 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 12000,
-        "surplus": 1000
+        "saved": 12000
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 4000,
         "target": 12000,
-        "share": 0,
-        "suggestedTransfer": 0
-      }
-    },
-    {
-      "name": "rounds to 50",
-      "input": {
-        "incomeKinds": [
-          "salary"
-        ],
-        "dependants": 0,
-        "essentials": 4000,
-        "monthlyReserve": 0,
-        "saved": 4000,
-        "surplus": 1530
-      },
-      "expected": {
-        "months": 3,
-        "monthlyNeed": 4000,
-        "target": 12000,
-        "share": 0.5,
-        "suggestedTransfer": 750,
-        "monthsToFinish": 11
-      }
-    },
-    {
-      "name": "no surplus",
-      "input": {
-        "incomeKinds": [
-          "salary"
-        ],
-        "dependants": 0,
-        "essentials": 4000,
-        "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 0
-      },
-      "expected": {
-        "months": 3,
-        "monthlyNeed": 4000,
-        "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 0
-      }
-    },
-    {
-      "name": "shortfall suggests nothing",
-      "input": {
-        "incomeKinds": [
-          "salary"
-        ],
-        "dependants": 0,
-        "essentials": 4000,
-        "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": -500
-      },
-      "expected": {
-        "months": 3,
-        "monthlyNeed": 4000,
-        "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 0
-      }
-    },
-    {
-      "name": "never more than what is missing",
-      "input": {
-        "incomeKinds": [
-          "salary"
-        ],
-        "dependants": 0,
-        "essentials": 4000,
-        "monthlyReserve": 0,
-        "saved": 11900,
-        "surplus": 4000
-      },
-      "expected": {
-        "months": 3,
-        "monthlyNeed": 4000,
-        "target": 12000,
-        "share": 0.25,
-        "suggestedTransfer": 100,
-        "monthsToFinish": 1
-      }
-    },
-    {
-      "name": "never more than the surplus",
-      "input": {
-        "incomeKinds": [
-          "salary"
-        ],
-        "dependants": 0,
-        "essentials": 4000,
-        "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 30
-      },
-      "expected": {
-        "months": 3,
-        "monthlyNeed": 4000,
-        "target": 12000,
-        "share": 1,
-        "suggestedTransfer": 30,
-        "monthsToFinish": 400
+        "share": 0
       }
     },
     {
@@ -1852,15 +1708,32 @@
         "dependants": 0,
         "essentials": 0,
         "monthlyReserve": 0,
-        "saved": 0,
-        "surplus": 1000
+        "saved": 0
       },
       "expected": {
         "months": 3,
         "monthlyNeed": 0,
         "target": 0,
-        "share": 0,
-        "suggestedTransfer": 0
+        "share": 0
+      }
+    },
+    {
+      "name": "three quarters below a third",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "dependants": 2,
+        "hasSecondIncome": true,
+        "essentials": 4000,
+        "monthlyReserve": 0,
+        "saved": 4000
+      },
+      "expected": {
+        "months": 6,
+        "monthlyNeed": 4000,
+        "target": 24000,
+        "share": 0.75
       }
     }
   ],
@@ -1910,14 +1783,15 @@
         "setupDone": false,
         "income": 0,
         "usualSurplus": -5,
-        "inHand": -5,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 5,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "setup"
@@ -1930,14 +1804,15 @@
         "setupDone": true,
         "income": 0,
         "usualSurplus": -1500,
-        "inHand": -20,
         "extrasSpent": 50,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 20,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "recordIncome"
@@ -1950,14 +1825,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": -1500,
-        "inHand": -20,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 20,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "closeGap",
@@ -1971,14 +1847,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": -200,
         "extrasSpent": 1900,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 200,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "coverOverspend",
@@ -1992,14 +1869,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 2000,
         "extrasLimit": 1800,
         "savingsExpected": 1000,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "slowExtras",
@@ -2015,19 +1893,20 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
         "planDone": true,
         "due": {
           "name": "mobile",
           "amount": 1500,
           "on": "2026-12-26"
-        }
+        },
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "dueSoon",
@@ -2043,19 +1922,20 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
         "planDone": true,
         "due": {
           "name": "mobile",
           "amount": 1500,
           "on": "2026-12-27"
-        }
+        },
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "onTrack"
@@ -2068,44 +1948,47 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 900,
-        "movedThisPeriod": false,
         "planDone": true,
         "topDebt": {
           "name": "car",
           "rate": 26
-        }
+        },
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 900
       },
       "expected": {
         "code": "payHighDebt",
         "name": "car",
-        "rate": 26
+        "rate": 26,
+        "amount": 900
       }
     },
     {
-      "name": "high debt waits while the whole surplus goes to safety",
+      "name": "high debt waits for the first month of safety",
       "input": {
         "today": "2026-12-24",
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 1800,
-        "movedThisPeriod": false,
         "planDone": true,
         "topDebt": {
           "name": "car",
           "rate": 26
-        }
+        },
+        "toCover": 0,
+        "hasFirstMonth": false,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "fillEmergency",
@@ -2119,18 +2002,19 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
         "planDone": true,
         "topDebt": {
           "name": "car",
           "rate": 23
-        }
+        },
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "onTrack"
@@ -2143,14 +2027,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 900,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "fillEmergency",
@@ -2164,14 +2049,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
-        "emergencyTransfer": 900,
-        "movedThisPeriod": true,
-        "planDone": true
+        "emergencyTransfer": 0,
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "onTrack"
@@ -2184,14 +2070,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 0,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "saveAnything"
@@ -2204,14 +2091,15 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": false
+        "planDone": false,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "startInvesting"
@@ -2224,17 +2112,70 @@
         "setupDone": true,
         "income": 9000,
         "usualSurplus": 1800,
-        "inHand": 3000,
         "extrasSpent": 500,
         "extrasLimit": 1800,
         "savingsExpected": 1200,
         "savingsTarget": 1200,
         "emergencyTransfer": 0,
-        "movedThisPeriod": false,
-        "planDone": true
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0
       },
       "expected": {
         "code": "onTrack"
+      }
+    },
+    {
+      "name": "high debt when the first month cannot grow now",
+      "input": {
+        "today": "2026-12-24",
+        "setupDone": true,
+        "income": 9000,
+        "usualSurplus": 1800,
+        "extrasSpent": 500,
+        "extrasLimit": 1800,
+        "savingsExpected": 1200,
+        "savingsTarget": 1200,
+        "emergencyTransfer": 0,
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": false,
+        "extraForDebt": 0,
+        "topDebt": {
+          "name": "card",
+          "rate": 30
+        }
+      },
+      "expected": {
+        "code": "payHighDebt",
+        "name": "card",
+        "rate": 30
+      }
+    },
+    {
+      "name": "high debt without a surplus",
+      "input": {
+        "today": "2026-12-24",
+        "setupDone": true,
+        "income": 9000,
+        "usualSurplus": 0,
+        "extrasSpent": 500,
+        "extrasLimit": 1800,
+        "savingsExpected": 1200,
+        "savingsTarget": 1200,
+        "emergencyTransfer": 0,
+        "planDone": true,
+        "toCover": 0,
+        "hasFirstMonth": true,
+        "extraForDebt": 0,
+        "topDebt": {
+          "name": "card",
+          "rate": 30
+        }
+      },
+      "expected": {
+        "code": "saveAnything"
       }
     }
   ],
@@ -2413,6 +2354,893 @@
       "expected": {
         "amount": 0,
         "isEstimate": true
+      }
+    }
+  ],
+  "emergencyTransfer": [
+    {
+      "name": "8,000, no commitments, nothing saved",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 1600,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "8,000 with an instalment of 1,500",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 2500,
+        "isEstimate": true,
+        "monthlyReserve": 1500,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 1600,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "8,000 with instalments of 3,200: half",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 800,
+        "isEstimate": true,
+        "monthlyReserve": 3200,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 800,
+        "due": 800,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "heavyReserve"
+        ]
+      }
+    },
+    {
+      "name": "8,000 with instalments of 4,000: a quarter",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 0,
+        "isEstimate": true,
+        "monthlyReserve": 4000,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 5,
+        "planned": 400,
+        "due": 400,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "veryHeavyReserve"
+        ]
+      }
+    },
+    {
+      "name": "36% is still safe",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 1120,
+        "isEstimate": true,
+        "monthlyReserve": 2880,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 1600,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "43% is still halved",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 560,
+        "isEstimate": true,
+        "monthlyReserve": 3440,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 800,
+        "due": 800,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "heavyReserve"
+        ]
+      }
+    },
+    {
+      "name": "25,000 with 40% saved",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 25000,
+        "carriedOver": 0,
+        "usualIncome": 25000,
+        "essentials": 12500,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 12500,
+        "target": 37500,
+        "saved": 15000,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 2500,
+        "due": 2500,
+        "forDebt": 0,
+        "facts": [
+          "underTwoThirds"
+        ]
+      }
+    },
+    {
+      "name": "between a month and a third",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 24000,
+        "saved": 4000,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 15,
+        "planned": 1200,
+        "due": 1200,
+        "forDebt": 0,
+        "facts": [
+          "underThird"
+        ]
+      }
+    },
+    {
+      "name": "exactly a third",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 24000,
+        "saved": 8000,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 800,
+        "due": 800,
+        "forDebt": 0,
+        "facts": [
+          "underTwoThirds"
+        ]
+      }
+    },
+    {
+      "name": "exactly two thirds",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 8000,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 5,
+        "planned": 400,
+        "due": 400,
+        "forDebt": 0,
+        "facts": [
+          "nearlyFull"
+        ]
+      }
+    },
+    {
+      "name": "freelance, nothing saved",
+      "input": {
+        "incomeKinds": [
+          "freelance"
+        ],
+        "income": 15000,
+        "carriedOver": 0,
+        "usualIncome": 15000,
+        "essentials": 7500,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 7500,
+        "target": 67500,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 25,
+        "planned": 3750,
+        "due": 3750,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "irregular"
+        ]
+      }
+    },
+    {
+      "name": "irregular income from three months on",
+      "input": {
+        "incomeKinds": [
+          "freelance"
+        ],
+        "income": 15000,
+        "carriedOver": 0,
+        "usualIncome": 15000,
+        "essentials": 7500,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 7500,
+        "target": 67500,
+        "saved": 22500,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 1500,
+        "due": 1500,
+        "forDebt": 0,
+        "facts": [
+          "underTwoThirds"
+        ]
+      }
+    },
+    {
+      "name": "salary beside freelance is regular",
+      "input": {
+        "incomeKinds": [
+          "freelance",
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 1600,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "full",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 12000,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": []
+      }
+    },
+    {
+      "name": "nothing arrived",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 0,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": []
+      }
+    },
+    {
+      "name": "never more than what is missing",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 11900,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 1,
+        "planned": 100,
+        "due": 100,
+        "forDebt": 0,
+        "facts": [
+          "nearlyFull"
+        ]
+      }
+    },
+    {
+      "name": "recorded essentials lower it to half of what is left",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 6000,
+        "carriedOver": 0,
+        "usualIncome": 6000,
+        "essentials": 5000,
+        "isEstimate": false,
+        "monthlyReserve": 0,
+        "monthlyNeed": 5000,
+        "target": 30000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 8,
+        "planned": 500,
+        "due": 500,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "tight"
+        ]
+      }
+    },
+    {
+      "name": "recorded essentials leave nothing",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 6000,
+        "carriedOver": 0,
+        "usualIncome": 6000,
+        "essentials": 6100,
+        "isEstimate": false,
+        "monthlyReserve": 0,
+        "monthlyNeed": 6100,
+        "target": 36600,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "tight"
+        ]
+      }
+    },
+    {
+      "name": "what was left from last month widens the room and has no part of its own",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 6000,
+        "carriedOver": 2000,
+        "usualIncome": 6000,
+        "essentials": 5000,
+        "isEstimate": false,
+        "monthlyReserve": 0,
+        "monthlyNeed": 5000,
+        "target": 30000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1200,
+        "due": 1200,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "a costly debt takes half once a month is covered",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 2000,
+        "isEstimate": true,
+        "monthlyReserve": 2000,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 4000,
+        "moved": 0,
+        "topDebtRate": 30
+      },
+      "expected": {
+        "percent": 5,
+        "planned": 400,
+        "due": 400,
+        "forDebt": 400,
+        "facts": [
+          "underTwoThirds",
+          "costlyDebt"
+        ]
+      }
+    },
+    {
+      "name": "a costly debt waits for the first month",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 2000,
+        "isEstimate": true,
+        "monthlyReserve": 2000,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 30
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 1600,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "23% is not costly",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 4000,
+        "moved": 0,
+        "topDebtRate": 23
+      },
+      "expected": {
+        "percent": 10,
+        "planned": 800,
+        "due": 800,
+        "forDebt": 0,
+        "facts": [
+          "underTwoThirds"
+        ]
+      }
+    },
+    {
+      "name": "moved: nothing is due, and the percentage stays",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 1600,
+        "moved": 1600,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "later income in the same month adds its own part",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 10000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 1600,
+        "moved": 1600,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 2000,
+        "due": 400,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "a tiny income",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 100,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "tight"
+        ]
+      }
+    },
+    {
+      "name": "a quarter with a piaster",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8250.75,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1650,
+        "due": 1650,
+        "forDebt": 0,
+        "facts": [
+          "underMonth"
+        ]
+      }
+    }
+  ],
+  "divideMoney": [
+    {
+      "name": "nothing reserved",
+      "input": {
+        "income": 8000,
+        "inHand": 8000,
+        "reserved": 0,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 0,
+        "emergency": 1600,
+        "left": 6400,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "commitments, safety, then the month",
+      "input": {
+        "income": 8000,
+        "inHand": 8000,
+        "reserved": 1500,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 1600,
+        "left": 4900,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "expenses take from the month first",
+      "input": {
+        "income": 8000,
+        "inHand": 5000,
+        "reserved": 1500,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 1600,
+        "left": 1900,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "then from the emergency part",
+      "input": {
+        "income": 8000,
+        "inHand": 2620,
+        "reserved": 1500,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 1100,
+        "left": 20,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "then from the commitments, and that is to cover",
+      "input": {
+        "income": 8000,
+        "inHand": 1200,
+        "reserved": 1500,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 0,
+        "left": -300,
+        "toCover": 300
+      }
+    },
+    {
+      "name": "spent more than there is",
+      "input": {
+        "income": 8000,
+        "inHand": -200,
+        "reserved": 1500,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 0,
+        "left": -1700,
+        "toCover": 1700
+      }
+    },
+    {
+      "name": "the money for the commitments has not arrived yet",
+      "input": {
+        "income": 300,
+        "inHand": 300,
+        "reserved": 1500,
+        "emergencyDue": 50
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 0,
+        "left": -1200,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "not arrived and overspent",
+      "input": {
+        "income": 300,
+        "inHand": -100,
+        "reserved": 1500,
+        "emergencyDue": 0
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 0,
+        "left": -1600,
+        "toCover": 100
+      }
+    },
+    {
+      "name": "all paid and moved",
+      "input": {
+        "income": 8000,
+        "inHand": 4900,
+        "reserved": 0,
+        "emergencyDue": 0
+      },
+      "expected": {
+        "reserved": 0,
+        "emergency": 0,
+        "left": 4900,
+        "toCover": 0
+      }
+    },
+    {
+      "name": "to the piaster",
+      "input": {
+        "income": 8000.5,
+        "inHand": 6100.35,
+        "reserved": 1500.1,
+        "emergencyDue": 1600
+      },
+      "expected": {
+        "reserved": 1500.1,
+        "emergency": 1600,
+        "left": 3000.25,
+        "toCover": 0
       }
     }
   ]

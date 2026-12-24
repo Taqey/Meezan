@@ -7,16 +7,15 @@ public static class EmergencyFund
 {
     private const int MaxMonths = 12;
 
+    /// <summary>The usual surplus is a fifth of the income, so 20% of the income is all of it.</summary>
+    private const decimal FullRate = 20;
+
     public static EmergencyFundResult Calculate(EmergencyFundInput input)
     {
-        var surplus = Math.Max(0, input.Surplus);
         var months = Months(input.IncomeKinds, input.Dependants, input.HasSecondIncome);
         var need = Rounding.Money(input.Essentials + input.MonthlyReserve);
         var target = need * months;
-        var share = Share(input.Saved, target, need);
-        var missing = Math.Max(0, target - input.Saved);
-        var transfer = Rounding.Money(Math.Min(Rounding.To50(surplus * share), Math.Min(surplus, missing)));
-        return new(months, need, target, share, transfer, transfer > 0 ? (int)Math.Ceiling(missing / transfer) : null);
+        return new(months, need, target, Math.Min(1, EmergencyRate.Of(input.IncomeKinds, input.Saved, target, need).Percent / FullRate));
     }
 
     /// <summary>Only what can be used within days: cash, currency and money market funds.</summary>
@@ -29,13 +28,5 @@ public static class EmergencyFund
         var byIncome = kinds.Count == 0 || kinds.Contains(IncomeKind.Salary) ? 3 : kinds.All(k => k == IncomeKind.Daily) ? 4 : 9;
         if (dependants == 0) return byIncome;
         return Math.Min(MaxMonths, Math.Max(byIncome, 6) + (hasSecondIncome == false ? 3 : 0));
-    }
-
-    private static decimal Share(decimal saved, decimal target, decimal monthlyNeed)
-    {
-        if (saved >= target) return 0;
-        if (saved < monthlyNeed) return 1;
-        if (saved * 3 < target) return 0.75m;
-        return saved * 3 < target * 2 ? 0.5m : 0.25m;
     }
 }

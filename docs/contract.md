@@ -78,13 +78,21 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **reserve of a commitment per month** = `ceil((amount − reservedSoFar) ÷ months until due)`, at least 1 month; monthly ones reserve the amount when due next month or sooner; gam'eya its instalment while running. A paid commitment keeps its reserve for the month and no more.
 - **inHand** = income + taken from savings or borrowed − all expenses − commitments paid this period − moved to savings. It may be negative.
 - **reserved** = this month's reserves not yet paid. Shown under inHand, never subtracted from it.
+- **Division of the money in hand** (owner, 2026-12-24; HomeDto `division`, omitted before any income is recorded): `reserved` + `emergency.amount` + `left` = inHand, always. It is a division, not a deduction. `emergency` is omitted when the fund is full and nothing moved this month. Spending takes from `left`, then from the emergency part (fact `spent`), then `left` turns negative. `toCover` is what spending took from the commitments or beyond the money in hand; money for commitments that has not arrived yet is not an overspend. Rule: `divideMoney`.
 - **essentials need** = essentials spent + monthly reserve. Estimates never enter this month's numbers.
 - **extrasLimit** = max(0, min(30% × income, 80% × income − essentials need)).
 - **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − extras spent).
 - **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income. The app shows the extras limit only after it is passed. Notices are `dueSoon` and `extrasOverLimit` (`amount` is how much over).
 - **Usual month:** `surplus = usual income − essentials − monthly reserve − usual extras limit`. Negative before extras means a monthly shortfall.
-- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = cash + currency + money market funds. Share of the surplus that goes there: 0 when full; 1 below one month of need; then .75, .50, .25 as saved passes a third and two thirds of the target. Suggested transfer rounds to 50.
-- **Next step,** first that applies: setup, closeGap (usual shortfall), coverOverspend (inHand < 0), slowExtras (over the limit), dueSoon (within 2 days), payHighDebt (rate > 23% and part of the surplus is free), fillEmergency (not yet moved this period), saveAnything (surplus 0), startInvesting, onTrack.
+- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = cash + currency + money market funds.
+- **Emergency transfer** (`emergencyTransfer`, the only source of the amount on home, in the assistant and on the emergency page) = a percentage of what arrived this month and stayed, without what was carried over, rounded to 50.
+  - 20% below one month of need, 15% below a third of the target, 10% below two thirds, then 5%, 0 when full. Without a salary, 5 points more until three months are covered. Coverage is measured before this month's transfer.
+  - A monthly reserve above 36% of the income halves it, above 43% quarters it (the larger of the usual income and what is there this month).
+  - Never more than half of what is left after the reserve and the usual essentials. While essentials are an estimate, half of what arrived stands in for them. The estimate is used only here.
+  - A debt above 23%, once a month is covered, takes half: `payHighDebt` carries that half in `amount`.
+  - Due = planned − already moved this month, so later income adds only its own part. `facts` say why.
+  - The investing plan keeps the share `min(1, percentage ÷ 20)` of the usual surplus for the fund.
+- **Next step,** first that applies: setup, closeGap (usual shortfall), coverOverspend (`toCover` above 0), slowExtras (over the limit), dueSoon (within 2 days), payHighDebt (rate > 23%, a surplus, and either a month is covered or nothing is due to the fund), fillEmergency (the amount in `division.emergency`), saveAnything (surplus 0), startInvesting, onTrack.
 - **Editing old data:** an expense dated in an earlier period changes that period only.
 - **Investment plan:** `CLAUDE.md` §4.1 to §4.3; reference implementation is `alloc()` in the prototype.
 - **Fair value:** PEG value = price ÷ PEG when PEG and growth are positive, otherwise Graham `√(22.5 × EPS × BVPS)`. No ratio when P/E is under 1 or the share is quoted in dollars.
@@ -94,7 +102,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 
 - `everyMonths: 0` means the commitment is paid once; it is allowed everywhere, storage included.
 - The 3 extra emergency months need dependants as well as no second income.
-- Suggested transfers never pass the surplus or what is missing, even after rounding.
+- Suggested transfers never pass what is missing in the fund or what is in hand after the commitments, even after rounding.
 - Health score (proposal, owner to approve): emergency 30 = saved ÷ target; debt 25 full up to 36% of income and 0 at 50%; surplus 25 full at 20% of income; plan 20 falls as extras pass their limit.
 - `POST /auth/reset` returns no `data` when the account has 2FA: the password is changed and the user signs in normally.
 - A payment that starts a period without `leftover` carries nothing over, so the app always asks and sends it.
