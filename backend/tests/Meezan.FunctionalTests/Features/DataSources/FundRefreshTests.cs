@@ -176,15 +176,18 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 
     [Theory]
     [InlineData("equity-active", AssignmentOrigin.Auto, "equity", "equity-active")]
+    [InlineData("equity-passive-egx30", AssignmentOrigin.Auto, "equity", "equity-passive-egx30")]
+    [InlineData("equity-passive", AssignmentOrigin.Manual, "equity", "equity-passive", "EGX30 Fund")]
+    [InlineData("equity-passive", AssignmentOrigin.Auto, "equity", "equity-passive-egx30", "EGX30 Fund")]
     [InlineData("money-market", AssignmentOrigin.Manual, "equity", "money-market")]
     [InlineData("money-market", AssignmentOrigin.Auto, "equity", "equity")]
     [InlineData("money-market", AssignmentOrigin.Auto, "something new", "money-market")]
-    public async Task The_automatic_category_respects_people_and_exact_choices(string before, AssignmentOrigin origin, string kind, string after)
+    public async Task The_automatic_category_respects_people_and_exact_choices(string before, AssignmentOrigin origin, string kind, string after, string nameEn = "Source name")
     {
         int category;
         await using (var context = TestDatabases.NewContext()) category = (await context.FundCategories.SingleAsync(x => x.Slug == before)).Id;
         var code = await AddFundAsync(f => f.Category = new FundCategoryAssignment { FundCategoryId = category, Origin = origin, AssignedBy = origin == AssignmentOrigin.Manual ? "test" : null, AssignedAt = DateTime.UtcNow });
-        Sources.Answer(List, Funds(Fund(code, "100", kind)));
+        Sources.Answer(List, Funds(Fund(code, "100", kind, nameEn: nameEn)));
 
         Assert.True((await SendAsync(new RefreshFundDetailsCommand([code]))).IsSuccess);
         Assert.Equal(after, await CategoryOfAsync(code));
@@ -229,12 +232,12 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 
     private static FundPerformance Numbers(decimal price) => new() { Price = price, Return3Y = 90, Return3YSource = ReturnSource.Provider, PriceOn = new(2026, 12, 20), UpdatedAt = DateTime.UtcNow };
 
-    private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true) => new
+    private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true, string nameEn = "Source name") => new
     {
         id = 7,
         code,
         name = "اسم المصدر",
-        nameEn = "Source name",
+        nameEn,
         type = kind,
         isIslamic = false,
         isActive,
