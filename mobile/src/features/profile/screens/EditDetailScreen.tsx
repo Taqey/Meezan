@@ -20,7 +20,7 @@ type Part = 'name' | 'age' | 'gender' | 'income' | 'dependants';
 export function EditDetailScreen() {
   const { part } = useLocalSearchParams<{ part: Part }>();
   const account = useAccount();
-  if (!account.data) return <Screen header={<Header onBack={goBack} />}><Load query={account}>{() => null}</Load></Screen>;
+  if (!account.data?.details) return <Screen header={<Header onBack={goBack} />}><Load query={account}>{() => null}</Load></Screen>;
   return <Edit part={part} details={account.data.details} />;
 }
 

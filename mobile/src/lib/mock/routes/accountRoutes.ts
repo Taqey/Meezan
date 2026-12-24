@@ -1,10 +1,10 @@
 import type { LoginBody } from '@meezan/core/contracts/account/LoginBody';
 import type { LoginResultDto } from '@meezan/core/contracts/account/LoginResultDto';
 import type { NoticeDto } from '@meezan/core/contracts/account/NoticeDto';
-import type { PersonalDetailsDto } from '@meezan/core/contracts/account/PersonalDetailsDto';
 import type { RegisterBody } from '@meezan/core/contracts/account/RegisterBody';
 import type { SessionDto } from '@meezan/core/contracts/account/SessionDto';
 import type { TwoFactorLoginBody } from '@meezan/core/contracts/account/TwoFactorLoginBody';
+import type { UpdateAccountBody } from '@meezan/core/contracts/account/UpdateAccountBody';
 import type { VerifyCodeBody } from '@meezan/core/contracts/account/VerifyCodeBody';
 import { cairoToday } from '@/lib/dates/cairoToday';
 import { commitmentName } from '../commitmentName';
@@ -18,7 +18,8 @@ import { emptyState, scenario } from '../scenarios';
 import { daysBetween } from '@meezan/core/money/dates/daysBetween';
 
 /** Shaped like a real token, so the app can read whose it is. */
-const session = ({ state }: MockRequest): SessionDto => ({ accessToken: `mock.${btoa(JSON.stringify({ sub: `user-${state.email}` }))}.${Date.now()}`, refreshToken: `mock-refresh-${Date.now()}`, expiresAt: new Date(Date.now() + 15 * 60_000).toISOString() });
+const session = ({ state }: MockRequest): SessionDto => ({ accessToken: `mock.${btoa(JSON.stringify({ sub: `user-${state.email}` }))}.${Date.now()}`, refreshToken: `mock-refresh-${Date.now()}`, expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(), ...(state.needsDetails ? { needsDetails: true } : {}) });
+const LEGAL_VERSION = 1;
 const RECOVERY = ['4F7K-92QD', '8MXR-31LP', 'C6TW-75HN', '9ZBA-48VE', '2JGY-60SK', 'X5PD-17MC', 'R3NU-84FQ', '7HLE-29TB'];
 
 const checkCode = (code: string, r: MockRequest) => {
@@ -68,8 +69,13 @@ export const accountRoutes: MockRoutes = {
   'POST /auth/2fa/setup': (r) => ({ key: 'JB4X QK2M 7TPL W9RD', uri: `otpauth://totp/Meezan:${encodeURIComponent(r.state.email)}?secret=JB4XQK2M7TPLW9RD&issuer=Meezan` }),
   'POST /auth/2fa/enable': (r) => { checkCode((r.body as { code: string }).code, r); r.state.twoFactor = true; return { recoveryCodes: RECOVERY }; },
   'POST /auth/2fa/disable': (r) => { const { password, code } = r.body as { password: string; code: string }; checkPassword(password, r); checkCode(code, r); r.state.twoFactor = false; },
-  'GET /me': (r) => ({ email: r.state.email, twoFactorEnabled: r.state.twoFactor, details: r.state.details }),
-  'PUT /me': (r) => { r.state.details = r.body as PersonalDetailsDto; return { email: r.state.email, twoFactorEnabled: r.state.twoFactor, details: r.state.details }; },
+  'GET /me': ({ state: s }) => ({ email: s.email, twoFactorEnabled: s.twoFactor, ...(s.needsDetails ? { needsDetails: true } : { details: s.details }) }),
+  'PUT /me': (r) => {
+    const { acceptedTermsVersion, acceptedPrivacyVersion, ...details } = r.body as UpdateAccountBody;
+    if (r.state.needsDetails && (acceptedTermsVersion !== LEGAL_VERSION || acceptedPrivacyVersion !== LEGAL_VERSION)) throw new MockError(400, { ar: 'لازم توافق على الشروط الحالية.', en: 'Accept the current terms first.' }, r.lang, 'termsRequired');
+    r.state.details = details;
+    delete r.state.needsDetails;
+  },
   'DELETE /me': (r) => { checkPassword((r.body as { password: string }).password, r); r.replace(emptyState()); },
   'GET /me/export': (r) => {
     const parts = (r.query.get('parts') ?? '').split(',');
@@ -87,5 +93,5 @@ export const accountRoutes: MockRoutes = {
   'GET /notices': (r) => noticesOf(r.state, r.lang),
   'POST /support': () => undefined,
   'POST /devices': () => undefined,
-  'GET /legal/:kind': (r) => ({ kind: r.params[0], version: 1, sections: legalText[r.params[0] === 'privacy' ? 'privacy' : 'terms'][r.lang] }),
+  'GET /legal/:kind': (r) => ({ kind: r.params[0], version: LEGAL_VERSION, sections: legalText[r.params[0] === 'privacy' ? 'privacy' : 'terms'][r.lang] }),
 };

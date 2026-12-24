@@ -39,7 +39,7 @@ describe('a refresh that does not work', () => {
   const old: SessionDto = { accessToken: 'a', refreshToken: 'r', expiresAt: '2000-01-01T00:00:00Z' };
   const setup = (status: number) => {
     const onSession = jest.fn();
-    const api = createApi({ transport: async () => ({ status, body: {} }), lang: () => 'ar', session: () => old, onSession, onReach: () => undefined });
+    const api = createApi({ transport: async () => ({ status, body: {} }), lang: () => 'ar', session: () => old, onSession, onNeedsDetails: () => undefined, onReach: () => undefined });
     return { api, onSession };
   };
 

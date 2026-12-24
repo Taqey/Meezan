@@ -1,14 +1,13 @@
-import type { AccountDto } from '@meezan/core/contracts/account/AccountDto';
 import type { LegalDocumentDto } from '@meezan/core/contracts/account/LegalDocumentDto';
-import type { PersonalDetailsDto } from '@meezan/core/contracts/account/PersonalDetailsDto';
 import type { SupportMessageBody } from '@meezan/core/contracts/account/SupportMessageBody';
 import type { TwoFactorSetupDto } from '@meezan/core/contracts/account/TwoFactorSetupDto';
+import type { UpdateAccountBody } from '@meezan/core/contracts/account/UpdateAccountBody';
 import { api } from '@/lib/apiClient';
 
 export type ExportPart = 'expenses' | 'commitments' | 'savings' | 'profile';
 
 export const profileApi = {
-  update: (body: PersonalDetailsDto) => api.put<AccountDto>('/me', body),
+  update: (body: UpdateAccountBody) => api.put('/me', body),
   remove: (password: string) => api.delete('/me', { password }),
   exportCsv: (parts: readonly ExportPart[]) => api.text('/me/export', { parts: parts.join(',') }),
   countExpenses: async () => (await api.get<{ totalItems: number }>('/money/expenses', { query: { page: 1, pageSize: 1 } })).totalItems,

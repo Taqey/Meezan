@@ -1,5 +1,7 @@
 import { Redirect, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { CompleteDetailsScreen } from '@/features/profile/screens/CompleteDetailsScreen';
 import { useReturnPath } from '@/lib/session/returnPathStore';
 import { useSession } from '@/lib/session/sessionStore';
 import { useLocale } from '@/providers/useLocale';
@@ -13,13 +15,21 @@ export default function SignedInLayout() {
   const { c } = useTheme();
   const { rtl } = useLocale();
   const status = useSession((s) => s.status);
+  const needsDetails = useSession((s) => s.session?.needsDetails);
   if (status === 'loading') return null;
   if (status === 'out') return <ToLogin />;
-  return (
+  const stack = (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="expense/index" options={{ animation: 'slide_from_bottom' }} />
     </Stack>
+  );
+  // The questions lie over the page that was asked for, so it is still there afterwards.
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} aria-hidden={needsDetails} importantForAccessibility={needsDetails ? 'no-hide-descendants' : 'auto'}>{stack}</View>
+      {needsDetails ? <View style={StyleSheet.absoluteFill}><CompleteDetailsScreen /></View> : null}
+    </View>
   );
 }
 

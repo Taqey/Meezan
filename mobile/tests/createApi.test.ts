@@ -9,7 +9,7 @@ function setup(answer: (r: TransportRequest) => TransportResponse | Promise<Tran
   let current = start;
   const reached: boolean[] = [];
   const sent: TransportRequest[] = [];
-  const api = createApi({ transport: async (r) => { sent.push(r); return answer(r); }, lang: () => 'ar', session: () => current, onSession: (s) => { current = s; }, onReach: (x) => reached.push(x) });
+  const api = createApi({ transport: async (r) => { sent.push(r); return answer(r); }, lang: () => 'ar', session: () => current, onSession: (s) => { current = s; }, onNeedsDetails: () => undefined, onReach: (x) => reached.push(x) });
   return { api, sent, reached, session: () => current };
 }
 

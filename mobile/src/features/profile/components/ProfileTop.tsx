@@ -6,6 +6,7 @@ import { useTheme } from '@/providers/useTheme';
 /** The first letter stands for a photo. */
 export function ProfileTop({ account: { email, details } }: { account: AccountDto }) {
   const { c } = useTheme();
+  if (!details) return null;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 4 }}>
       <View aria-hidden style={{ width: 72, height: 72, borderRadius: 72, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
