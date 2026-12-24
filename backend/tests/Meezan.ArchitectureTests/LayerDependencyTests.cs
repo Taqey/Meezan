@@ -1,7 +1,7 @@
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Primitives;
 using Meezan.Infrastructure.Persistence;
-using Meezan.WebApi.Controllers.Public;
+using Meezan.WebApi.Controllers.V1;
 using NetArchTest.Rules;
 using System.Reflection;
 
@@ -10,7 +10,7 @@ namespace Meezan.ArchitectureTests;
 public sealed class LayerDependencyTests
 {
     private static readonly Assembly DomainAssembly = typeof(IDomainEvent).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(Result).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ApplicationDbContext).Assembly;
     private static readonly Assembly WebApiAssembly = typeof(StocksController).Assembly;
 
@@ -72,22 +72,6 @@ public sealed class LayerDependencyTests
         Assert.True(result.IsSuccessful, FormatFailures(result));
     }
 
-    [Fact]
-    public void Consumers_Should_DependOnFundSyncRoleInterfaces_NotTheAggregate()
-    {
-        const string aggregate = "Meezan.Application.Common.Interfaces.Repositories.Funds.IFundSyncService";
-
-        var application = Types.InAssembly(ApplicationAssembly)
-            .ShouldNot().HaveDependencyOn(aggregate)
-            .GetResult();
-        var controllers = Types.InAssembly(WebApiAssembly)
-            .That().ResideInNamespace("Meezan.WebApi.Controllers")
-            .ShouldNot().HaveDependencyOn(aggregate)
-            .GetResult();
-
-        Assert.True(application.IsSuccessful, FormatFailures(application));
-        Assert.True(controllers.IsSuccessful, FormatFailures(controllers));
-    }
 
     private static string FormatFailures(TestResult result)
         => result.FailingTypeNames is { Count: > 0 }

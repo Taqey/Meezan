@@ -122,7 +122,7 @@
   <data name="Source_HalalInvest" xml:space="preserve"><value>حلال إنفست</value></data>
   <data name="Source_Thndr" xml:space="preserve"><value>ثندر</value></data>
   <data name="Source_Ostoul" xml:space="preserve"><value>أسطول</value></data>
-  <data name="Source_egx33" xml:space="preserve"><value>EGX 33</value></data>
+  <data name="Standard_egx33" xml:space="preserve"><value>EGX 33</value></data>
   <data name="Source_dfm" xml:space="preserve"><value>سوق دبي المالي</value></data>
   <data name="Source_aaoifi" xml:space="preserve"><value>أيوفي (AAOIFI)</value></data>
   <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
@@ -179,4 +179,8 @@
   <data name="AuditRule" xml:space="preserve"><value>اختار نوع السجل.</value></data>
   <data name="FewFundsRule" xml:space="preserve"><value>ابعت من صندوق واحد لـ 3 صناديق في المرة.</value></data>
   <data name="DetailsRequired" xml:space="preserve"><value>كمّل بياناتك ووافق على الشروط الأول.</value></data>
+  <data name="LessonBodyRule" xml:space="preserve"><value>راجع الدرس: المسار والعنوان والنص، وكل سؤال له اختيارين على الأقل وإجابة صح.</value></data>
+  <data name="LessonNotFound" xml:space="preserve"><value>الدرس ده مش موجود.</value></data>
+  <data name="RateRule" xml:space="preserve"><value>اكتب نسبة من 0 لـ 1000.</value></data>
+  <data name="SourceRule" xml:space="preserve"><value>اكتب المصدر وتاريخه.</value></data>
 </root>

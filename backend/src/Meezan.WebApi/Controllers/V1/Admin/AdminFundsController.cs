@@ -55,7 +55,7 @@ public sealed class AdminFundsController(IMediator mediator, ILogger<AdminFundsC
     public async Task<ActionResult<ApiHttpMessageResponse>> UpdateFund(string code, SaveFundBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new UpdateFundCommand(code, body), cancellationToken), logger);
 
-    /// <summary>Fetches today's prices of these funds now. The job of the same name does them all.</summary>
+    /// <summary>Fetches the latest prices of up to three funds now.</summary>
     [HttpPost("funds/refresh/prices")]
     [ProducesResponseType<ApiHttpResponse<SyncResultDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]

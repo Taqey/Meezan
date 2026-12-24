@@ -11,11 +11,11 @@ public sealed class VerifyResetCodeCommandHandler(IUserAccounts accounts) : IReq
 {
     public async Task<ApiResponse<ResetTokenDto>> Handle(VerifyResetCodeCommand request, CancellationToken cancellationToken)
     {
-        if (await accounts.FindByEmailAsync(request.Body.Email) is not { EmailConfirmed: true } user) return ApiResponse<ResetTokenDto>.Failure(Messages.CodeWrong);
+        if (await accounts.FindByEmailAsync(request.Body.Email) is not { EmailConfirmed: true } user) return ApiResponse<ResetTokenDto>.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
 
         var check = await accounts.CheckEmailCodeAsync(user.Id, EmailCodePurpose.ResetPassword, request.Body.Code);
         if (check == SecretCheck.LockedOut) return ApiResponse<ResetTokenDto>.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-        if (check == SecretCheck.Wrong) return ApiResponse<ResetTokenDto>.Failure(Messages.CodeWrong);
+        if (check == SecretCheck.Wrong) return ApiResponse<ResetTokenDto>.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
         return ApiResponse<ResetTokenDto>.Success(new(await accounts.CreateResetTokenAsync(user.Id)), Messages.Done);
     }
 }

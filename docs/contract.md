@@ -116,6 +116,9 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **Fund returns** follow one rule everywhere (list, page, sort, recommendations, FairScore): the chart's window over our own cleaned prices. `return1YSource` and `return3YSource` say `history`, or `provider` when our history is too short. `priceOn` is the day of the price; the app shows it and never presents an old change as today's.
 - **Indices:** `changePct` is omitted when an index falls behind the others or is over 10 days old.
 
+- **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
+- **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.
+
 ## 3. Storage
 
 New SQL schema in a new `MeezanDbContext` (`Infrastructure/Persistence/Sql`), local database `MeezanDev`; Mongo database `meezan_dev`. Table list and rules: `plan.md` §4.3 and §4.4. Entities live in `Meezan.Domain/{Identity,Market,Money,Assistant,App}`, one type per file, namespace = folder. The old `ApplicationDbContext`, its entities and both Mongo classes stay until the last old handler is gone, then are deleted.

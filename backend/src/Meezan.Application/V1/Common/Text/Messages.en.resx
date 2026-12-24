@@ -122,7 +122,7 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Source_HalalInvest" xml:space="preserve"><value>Halal Invest</value></data>
   <data name="Source_Thndr" xml:space="preserve"><value>Thndr</value></data>
   <data name="Source_Ostoul" xml:space="preserve"><value>Ostoul</value></data>
-  <data name="Source_egx33" xml:space="preserve"><value>EGX 33</value></data>
+  <data name="Standard_egx33" xml:space="preserve"><value>EGX 33</value></data>
   <data name="Source_dfm" xml:space="preserve"><value>Dubai Financial Market</value></data>
   <data name="Source_aaoifi" xml:space="preserve"><value>AAOIFI</value></data>
   <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
@@ -179,4 +179,8 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="AuditRule" xml:space="preserve"><value>Choose which log to read.</value></data>
   <data name="FewFundsRule" xml:space="preserve"><value>Send from 1 to 3 funds at a time.</value></data>
   <data name="DetailsRequired" xml:space="preserve"><value>Complete your details and accept the terms first.</value></data>
+  <data name="LessonBodyRule" xml:space="preserve"><value>Check the lesson: track, title and text, and every question with at least two options and a right answer.</value></data>
+  <data name="LessonNotFound" xml:space="preserve"><value>This lesson does not exist.</value></data>
+  <data name="RateRule" xml:space="preserve"><value>Write a rate from 0 to 1000.</value></data>
+  <data name="SourceRule" xml:space="preserve"><value>Write the source and its date.</value></data>
 </root>

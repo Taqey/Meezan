@@ -23,6 +23,7 @@ public sealed class AddNewFundsCommandHandler(IUnitOfWork work, IFundSource sour
         var known = (await work.Funds.GetAllCodesAsync(cancellationToken)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var managers = (await work.Funds.GetManagersAsync(cancellationToken)).ToDictionary(m => m.Code, StringComparer.OrdinalIgnoreCase);
         var categories = await work.Funds.GetCategoriesAsync(cancellationToken);
+        var indices = await work.Indices.GetAllAsync(cancellationToken);
         foreach (var from in found.Where(f => !known.Contains(f.Code)))
         {
             if (from.ManagerCode is not { } managerCode || from.Code.Length > 16)
@@ -37,10 +38,11 @@ public sealed class AddNewFundsCommandHandler(IUnitOfWork work, IFundSource sour
             }
 
             var fund = new Fund { Code = from.Code, OfficialNameAr = from.NameAr, AssetManager = manager, IsShariah = from.IsShariah == true, IsActive = from.IsActive };
-            var history = FundHistory.Clean(await source.GetHistoryAsync(from.Id, cancellationToken), from.Price, from.Kind, tally.Note);
-            if (FundUpdate.ApplyPrice(fund, from, time.CairoToday(), time.UtcNow()) is { } note) tally.Note(note);
+            var history = FundHistory.Clean(await source.GetHistoryAsync(from.Id, onlyRecent: false, cancellationToken), time.CairoToday(), from.Price, from.Kind, tally.Note);
+            if (history.Count > 0) fund.Performance = new() { Price = history[^1].Price, PriceOn = history[^1].Day, UpdatedAt = time.UtcNow() };
+            else tally.Note($"{fund.Code}: REVIEW, it came without a price that has a date.");
             FundUpdate.ApplyDetails(fund, from);
-            FundUpdate.ApplyCategory(fund, from.Kind, categories, time.UtcNow());
+            FundUpdate.ApplyCategory(fund, from, categories, indices, time.UtcNow());
             work.Funds.Add(fund);
             if (history.Count > 0) work.Enqueue(new PricesRecorded(PriceSeriesKind.Fund, fund.Code, history));
             work.Enqueue(new FundDetailsFetched(fund.Code, from.DescriptionAr, from.DescriptionEn, null, [], time.UtcNow()));

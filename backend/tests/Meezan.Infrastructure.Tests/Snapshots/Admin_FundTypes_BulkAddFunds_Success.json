@@ -1,7 +1,0 @@
-{
-  "StatusCode": 200,
-  "BodyShape": {
-    "added": "number:int",
-    "failed": []
-  }
-}

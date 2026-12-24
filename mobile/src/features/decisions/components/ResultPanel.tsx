@@ -3,7 +3,7 @@ import { Panel } from '@/components/ui/Panel';
 import { PanelFact } from '@/components/ui/PanelFact';
 import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Txt } from '@/components/ui/Txt';
-import type { ToolResult } from '../hooks/useToolResult';
+import type { ToolResult } from '../hooks/toolResult';
 
 /** The answer on top of every tool. */
 export function ResultPanel({ result: r }: { result: ToolResult }) {

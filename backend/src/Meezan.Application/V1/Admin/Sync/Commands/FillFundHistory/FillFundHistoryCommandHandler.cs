@@ -29,7 +29,7 @@ public sealed class FillFundHistoryCommandHandler(IUnitOfWork work, IFundSource 
                 continue;
             }
 
-            var points = FundHistory.Clean(await source.GetHistoryAsync(from.Id, cancellationToken), fund.Performance?.Price ?? from.Price, from.Kind, text => tally.Note($"{fund.Code}: {text}"));
+            var points = FundHistory.Clean(await source.GetHistoryAsync(from.Id, onlyRecent: false, cancellationToken), time.CairoToday(), fund.Performance?.Price ?? from.Price, from.Kind, text => tally.Note($"{fund.Code}: {text}"));
             var result = await gaps.CompareAsync(fund.Code, points, cancellationToken);
             if (result.Different.Count > 0) tally.Note($"{fund.Code}: {result.Different.Count} days differ from the source{(request.Overwrite ? " and were replaced" : "")}.");
             List<PricePoint> days = [.. result.Missing, .. request.Overwrite ? result.Different : []];

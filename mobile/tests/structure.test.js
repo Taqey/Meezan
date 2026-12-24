@@ -27,6 +27,13 @@ describe('structure', () => {
     expect(fs.readdirSync(path.join(src, 'app')).sort()).toEqual(['(app)', '(auth)', '_layout.tsx', 'index.tsx']);
   });
 
+  it('has a route for every page listed with the tools', () => {
+    const list = all.find((f) => f.name === 'features/decisions/hooks/toolList.ts').text;
+    const pages = [...list.matchAll(/href: '\/([\w-]+)'/g)].map((m) => m[1]);
+    expect(pages).toHaveLength(4);
+    expect(pages.filter((page) => !all.some((f) => f.name === `app/(app)/${page}.tsx`))).toEqual([]);
+  });
+
   it('calls the server only through the API client', () => {
     expect(all.filter((f) => /\bfetch\(/.test(f.text) && f.name !== 'lib/api/httpTransport.ts').map((f) => f.name)).toEqual([]);
   });

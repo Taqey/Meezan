@@ -110,6 +110,18 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
         Assert.False(medians.Has("peg"));
     }
 
+    /// <summary>The first seven stocks are in food: worth 500 million × 3^(i % 5), changed by i − 5 percent. The fourth has no price.</summary>
+    [Fact]
+    public async Task A_sectors_change_is_weighted_by_market_value()
+    {
+        var priced = Enumerable.Range(0, 7).Where(i => i != 3).Select(i => (Value: (decimal)Math.Pow(3, i % 5), Change: i - 5m)).ToList();
+        var expected = priced.Sum(x => x.Value * x.Change) / priced.Sum(x => x.Value);
+
+        var food = (await Guest().GetAsync("/market/sectors")).Ok().Data.EnumerateArray().Single(x => x.GetProperty("name").GetString() == "أغذية");
+
+        Assert.InRange(food.GetProperty("changePct").GetDecimal(), expected - 0.05m, expected + 0.05m);
+    }
+
     [Fact]
     public async Task Maps_open_from_indices_to_stocks()
     {

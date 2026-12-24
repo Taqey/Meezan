@@ -3,7 +3,6 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models.Response;
-using Meezan.Application.Common.Results;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Application.V1.Contracts.Account;
@@ -28,7 +27,7 @@ public sealed class UpdateAccountCommandHandler(IUnitOfWork work, ICurrentUser c
             : (null, null);
         if (isFirstTime && (terms is null || privacy is null || terms.Version != body.AcceptedTermsVersion || privacy.Version != body.AcceptedPrivacyVersion))
         {
-            return new() { Message = Messages.TermsRequired, ErrorType = ErrorType.Validation, Code = AccountCodes.TermsRequired };
+            return ApiResponse.Refused(Messages.TermsRequired, AccountCodes.TermsRequired);
         }
 
         await work.ExecuteOnceAsync(async token =>

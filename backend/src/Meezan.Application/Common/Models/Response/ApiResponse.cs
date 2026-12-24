@@ -20,6 +20,10 @@ public sealed class ApiResponse : IApiResponse
     public static ApiResponse Failure(string message, ErrorType errorType)
         => new() { IsSuccess = false, Message = message, ErrorType = errorType };
 
+    /// <summary>A refusal the app acts on by its code.</summary>
+    public static ApiResponse Refused(string message, string code)
+        => new() { IsSuccess = false, Message = message, ErrorType = Results.ErrorType.Validation, Code = code };
+
     public static ApiResponse NotFound(string message)
         => Failure(message, Results.ErrorType.NotFound);
 

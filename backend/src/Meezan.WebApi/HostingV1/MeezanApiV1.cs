@@ -7,13 +7,14 @@ using Meezan.Application.V1;
 using Meezan.Infrastructure.AdminV1;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.Infrastructure.IdentityV1;
+using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
 using Meezan.Infrastructure.ReadServicesV1;
 using Meezan.WebApi.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Meezan.WebApi.HostingV1;
@@ -23,15 +24,25 @@ public static class MeezanApiV1
 {
     private const string LocalUrl = "http://localhost:5080";
     private static readonly TimeSpan ClockSkew = TimeSpan.FromSeconds(30);
-    private const string LocalOrigins = "local-origins";
+    private const string Browsers = "browsers";
 
     public static async Task RunAsync(WebApplicationBuilder builder)
     {
         var isLocal = builder.Environment.IsEnvironment(LocalMachine.EnvironmentName);
+        if (!isLocal) RequiredSettings.Check(builder.Configuration);
         AddServices(builder, isLocal);
         var app = builder.Build();
+        if (!isLocal) await RefuseOldDatabaseAsync(app);
         UsePipeline(app, isLocal);
         await app.RunAsync();
+    }
+
+    /// <summary>A new version on an old database fails in the middle of a request, so it does not start at all.</summary>
+    private static async Task RefuseOldDatabaseAsync(WebApplication app)
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        var waiting = (await scope.ServiceProvider.GetRequiredService<MeezanDbContext>().Database.GetPendingMigrationsAsync()).ToList();
+        if (waiting.Count > 0) throw new InvalidOperationException($"The API does not start: the database misses {waiting.Count} migrations, from {waiting[0]} to {waiting[^1]}. See docs/deploy.md.");
     }
 
     private static void AddServices(WebApplicationBuilder builder, bool isLocal)
@@ -39,7 +50,7 @@ public static class MeezanApiV1
         var (services, configuration) = (builder.Services, builder.Configuration);
         var session = configuration.GetSection(SessionSettings.SectionName).Get<SessionSettings>() ?? new();
         string? mailFolder = null;
-        var filesFolder = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+        var filesFolder = configuration[RequiredSettings.FilesFolder] ?? string.Empty;
         if (isLocal)
         {
             if (configuration.GetValue<bool>("MeezanStorage:AllowRemoteHosts")) throw new InvalidOperationException("The Local environment only accepts databases on this machine.");
@@ -47,7 +58,11 @@ public static class MeezanApiV1
             (mailFolder, filesFolder) = (machine.MailFolder, machine.FilesFolder);
             if (string.IsNullOrEmpty(session.SigningKey)) session.SigningKey = machine.SigningKey();
             if (string.IsNullOrEmpty(configuration["urls"])) builder.WebHost.UseUrls(LocalUrl);
-            services.AddCors(cors => cors.AddPolicy(LocalOrigins, policy => policy.SetIsOriginAllowed(origin => new Uri(origin).IsLoopback).AllowAnyHeader().AllowAnyMethod()));
+            services.AddCors(cors => cors.AddPolicy(Browsers, policy => policy.SetIsOriginAllowed(origin => new Uri(origin).IsLoopback).AllowAnyHeader().AllowAnyMethod()));
+        }
+        else
+        {
+            services.AddCors(cors => cors.AddPolicy(Browsers, policy => policy.WithOrigins(RequiredSettings.ReadOrigins(configuration)).AllowAnyHeader().AllowAnyMethod()));
         }
 
         KeepUsersOutOfLogs(builder.Logging);
@@ -93,11 +108,6 @@ public static class MeezanApiV1
     {
         services.ConfigureHttpJsonOptions(options => UseContractJson(options.SerializerOptions));
         services.AddControllers(options => options.Filters.Add<DetailsFilter>())
-            .ConfigureApplicationPartManager(parts =>
-            {
-                foreach (var provider in parts.FeatureProviders.OfType<ControllerFeatureProvider>().ToList()) parts.FeatureProviders.Remove(provider);
-                parts.FeatureProviders.Add(new V1ControllersOnly(isV1: true));
-            })
             .AddJsonOptions(options => UseContractJson(options.JsonSerializerOptions));
 
         // Bodies are checked by the validators, which answer in the user's language.
@@ -158,7 +168,7 @@ public static class MeezanApiV1
         }
 
         app.UseRouting();
-        if (isLocal) app.UseCors(LocalOrigins);
+        app.UseCors(Browsers);
         app.UseRateLimiter();
         app.UseAuthentication();
         app.UseAuthorization();
