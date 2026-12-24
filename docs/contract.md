@@ -62,7 +62,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET, PUT `/portfolio/picks` | `{ tickers: string[] }` |
 | POST `/portfolio/optimize` | OptimizeBody → OptimizeDto |
 | GET, POST `/favourites`; DELETE `/favourites/{kind}/{code}` | FavouriteDto[]; `{ kind, code }` |
-| GET `/favourites/dividends` | FavouriteDividendDto[]: coming dividends of the saved stocks, nearest first |
+| GET `/favourites/dividends` | FavouriteDividendDto[]: coming dividends of the saved stocks, nearest first. The app decides when to tell; the switch lives on the phone |
 | GET, POST `/alerts`; PUT, DELETE `/alerts/{id}` | AlertDto[]; `{ kind, code, rule, threshold }`; `{ isOn }` |
 | GET `/notices` | NoticeDto[] |
 | POST `/support`; POST `/devices` | SupportMessageBody; `{ token, platform }` |

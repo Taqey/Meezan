@@ -19,6 +19,7 @@ export function useFavourites() {
   const save = useMutation({
     scope: { id: 'favourites' },
     mutationFn: ({ item, on }: { item: Watched; on: boolean }) => (on ? api.post('/favourites', { kind: item.kind, code: item.code }) : api.delete(`/favourites/${item.kind}/${encodeURIComponent(item.code)}`)),
+    onSuccess: (_, { item }) => { if (item.kind === 'stock') void client.invalidateQueries({ queryKey: keys.favouriteDividends }); },
     onError: (error) => { toast(errorText(error)); void client.invalidateQueries({ queryKey: keys.favourites }); },
   });
   const set = (item: Watched, on: boolean) => {
