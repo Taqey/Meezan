@@ -20,7 +20,9 @@ import type { StockRowDto } from '@meezan/core/contracts/market/StockRowDto';
 import type { StockSort } from '@meezan/core/contracts/market/StockSort';
 import type { StockRisk } from '@meezan/core/tools/StockRisk';
 import { addDays } from '@meezan/core/money/dates/addDays';
+import type { StockRefusal } from '@meezan/core/contracts/market/StockRefusal';
 import raw from './data/market.json';
+import refusals from './data/refusals.json';
 import { fundTree, passiveLeaves } from './data/fundTree';
 
 type Nil<T> = T | null;
@@ -71,6 +73,8 @@ export const fundOf = (code: string) => funds.find((f) => f.code === code);
 export const sectors = data.sectors.map(([id, ar, en, icon]) => ({ id, name: { ar, en }, icon }));
 export const indices = data.indices.map(([code, ar, en, count, value, change]) => ({ code, name: { ar, en }, count, value: value ?? undefined, change: change ?? undefined }));
 export const marketVariance = data.marketVariance;
+/** About the average between large shares, worked out on 2026-12-24. */
+export const marketCorrelation = 0.25;
 
 /** Search ignores the letters people write in more than one way. */
 export const plain = (text: string) => text.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652]/g, '').trim();
@@ -250,6 +254,9 @@ export function fundDetail(f: Fund, lang: Lang): FundDetailDto {
 }
 
 export const picksFor = (bucket: Bucket, shariahOnly: boolean, lang: Lang): FundPickDto[] => (data.rec[shariahOnly ? 1 : 0]?.[bucket] ?? []).map(fundOf).filter((f): f is Fund => f !== undefined).slice(0, 6).map((f) => fundPick(f, lang));
+
+const REFUSALS = refusals as Record<string, StockRefusal>;
+export const refusalOf = (ticker: string): StockRefusal => REFUSALS[ticker] ?? 'noHistory';
 
 export function riskOf(ticker: string): StockRisk | undefined {
   const s = stockOf(ticker);
