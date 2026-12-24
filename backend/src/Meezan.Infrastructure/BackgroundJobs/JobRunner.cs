@@ -11,9 +11,11 @@ using System.Collections.Concurrent;
 
 namespace Meezan.Infrastructure.BackgroundJobs;
 
+/// <summary>One job at a time, so runs that were missed together never ask one source at once.</summary>
 internal sealed class JobRunner(IServiceScopeFactory scopes, JobOptions options, TimeProvider time, IHostApplicationLifetime lifetime, ILogger<JobRunner> logger) : IJobRunner
 {
     private readonly ConcurrentDictionary<string, byte> _running = new();
+    private readonly SemaphoreSlim _turn = new(1, 1);
 
     public bool IsOn => options.IsOn;
 
@@ -22,8 +24,30 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobOptions options,
     public bool TryStart(JobDefinition job)
     {
         if (!IsOn || !_running.TryAdd(job.Name, 0)) return false;
-        _ = Task.Run(() => RunAsync(job, lifetime.ApplicationStopping));
+        _ = Task.Run(() => RunInTurnAsync(job, lifetime.ApplicationStopping));
         return true;
+    }
+
+    private async Task RunInTurnAsync(JobDefinition job, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _turn.WaitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            _running.TryRemove(job.Name, out _);
+            return;
+        }
+
+        try
+        {
+            await RunAsync(job, cancellationToken);
+        }
+        finally
+        {
+            _turn.Release();
+        }
     }
 
     private async Task RunAsync(JobDefinition job, CancellationToken cancellationToken)
