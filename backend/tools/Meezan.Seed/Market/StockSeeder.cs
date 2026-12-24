@@ -141,13 +141,16 @@ internal sealed class StockSeeder(MeezanDbContext sql, MeezanMongoContext mongo,
         var standards = Standards(data).Select(x => new ShariahView(x.Key, x.Result switch { "pass" => OpinionState.Compliant, "fail" => OpinionState.NonCompliant, _ => OpinionState.Unknown })).ToList();
         var metrics = data.Find("shariahMetrics") ?? default;
         var activityOk = data.Flag("activityCompliant");
-        var decision = ShariahDecision.Decide(views, standards, activityOk);
+        var hasBoard = data.Flag("hasShariahBoard") == true || ShariahBoards.Has(stock.Ticker);
+        var decision = ShariahDecision.Decide(views, standards, activityOk, hasBoard);
         var verdict = stock.Shariah;
         if (verdict is null) sql.Add(verdict = stock.Shariah = new ShariahVerdict { StockId = stock.Id });
         if (verdict.IsManual) return;
 
         (verdict.State, verdict.DecidedBy, verdict.ActivityOk, verdict.DecidedAt) = (decision.State, [.. decision.DecidedBy], activityOk, now);
-        (verdict.ActivityAr, verdict.ActivityEn, verdict.HasBoard) = (data.Text("activityClassification"), metrics.Text("categoryEn"), data.Flag("hasShariahBoard") == true);
+        (verdict.ActivityAr, verdict.ActivityEn, verdict.HasBoard) = (data.Text("activityClassification"), metrics.Text("categoryEn"), hasBoard);
+        // Its board follows these, so there is nothing to purify by our numbers.
+        if (hasBoard) return;
         (verdict.ProhibitedIncomePct, verdict.InterestDebtPct) = (metrics.Number("spHaramEarningPercentage"), metrics.Number("loansPercentage"));
         (verdict.MusaffaRatePct, verdict.SpRatePct, verdict.AaoifiIncomePerShare) = (metrics.Number("haramEarningsPercentage"), metrics.Number("spHaramEarningPercentage"), metrics.Number("aaoifiHaramEarningPerShare"));
     }

@@ -2,6 +2,7 @@ using Meezan.Domain.Market;
 
 namespace Meezan.Application.V1.Contracts.Market;
 
+/// <param name="HasBoard">The company has its own Shariah board, so there is no report to open.</param>
 public sealed record StockDetailDto(
     string Ticker,
     string Name,
@@ -29,4 +30,5 @@ public sealed record StockDetailDto(
     LevelsDto? Levels = null,
     DateOnly? GrowthAsOf = null,
     bool? IsFavourite = null,
-    bool? IsPicked = null);
+    bool? IsPicked = null,
+    bool? HasBoard = null);

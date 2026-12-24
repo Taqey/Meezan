@@ -29,7 +29,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
         SELECT s.Ticker, CASE WHEN @Lang = 'en' THEN s.NameEn ELSE s.NameAr END AS Name, s.Logo, s.Currency, s.SectorId,
                CASE WHEN @Lang = 'en' THEN x.NameEn ELSE x.NameAr END AS Sector, x.IsFinancial,
                q.Price, q.ChangePct, q.[Open], q.High, q.Low, q.MarketCap, f.Eps, f.Bvps, f.Pe, f.Pb, f.Peg, f.EarningsGrowthPct, f.RevenueGrowthPct, f.GrowthAsOf,
-               l.S2, l.S1, l.[Pivot], l.R1, l.R2, h.State
+               l.S2, l.S1, l.[Pivot], l.R1, l.R2, h.State, h.HasBoard
         FROM market.Stocks s
         LEFT JOIN market.Sectors x ON x.Id = s.SectorId
         LEFT JOIN market.StockQuotes q ON q.StockId = s.Id

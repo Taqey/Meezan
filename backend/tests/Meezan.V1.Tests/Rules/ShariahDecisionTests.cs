@@ -37,6 +37,17 @@ public sealed class ShariahDecisionTests
     }
 
     [Fact]
+    public void The_companys_own_board_settles_it()
+    {
+        var decision = ShariahDecision.Decide([new("Kashif", OpinionState.NonCompliant)], [new("egx33", OpinionState.NonCompliant)], activityOk: false, hasBoard: true);
+
+        Assert.Equal(ShariahState.Compliant, decision.State);
+        Assert.Equal(["board"], decision.DecidedBy);
+        Assert.All(new[] { "ADIB", "SAUD", "FAIT", "FAITA", "ATLC", "AMIA" }, ticker => Assert.True(ShariahBoards.Has(ticker)));
+        Assert.False(ShariahBoards.Has("COMI"));
+    }
+
+    [Fact]
     public void A_source_that_says_no_decides_when_nobody_says_yes() =>
         Assert.Equal(ShariahState.NonCompliant, Decide([new("Kashif", OpinionState.NonCompliant)], []).State);
 

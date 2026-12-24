@@ -51,7 +51,7 @@ function Details({ stock }: { stock: StockDetailDto }) {
     >
       <SubjectTop logo={stock.logo} letter={stock.ticker} code={stock.ticker} name={stock.name} price={stock.price} change={stock.changePct} />
       <ChartCard kind="stocks" code={stock.ticker} ranges={stock.chartRanges} day={<StockDay stock={stock} />} />
-      <ShariahBtn state={stock.shariah} text={t(`shariah.${stock.shariah}`)} onPress={() => setShariah(true)} />
+      <ShariahBtn state={stock.shariah} text={t(`shariah.${stock.shariah}`)} settled={stock.hasBoard ? t('shariah.board') : undefined} onPress={() => setShariah(true)} />
       <View><Heading title={t('figures.title')} /><FigureGrid stock={stock} onOpen={setFigure} /></View>
       <FairValueCard stock={stock} onOpen={setFigure} />
       {stock.levels ? <LevelsCard levels={stock.levels} /> : null}

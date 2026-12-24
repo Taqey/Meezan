@@ -26,9 +26,10 @@ const tone = (state: string): keyof Palette => (state === 'compliant' || state =
 /** Verdict, who gave it, the numbers behind it, the six standards and what each source says. */
 function Report({ report: r }: { report: ShariahReportDto }) {
   const { t } = useLocale();
+  if (r.hasBoard) return <View><Txt size={32} weight="display" color="positive">{t('shariah.compliant')}</Txt><Txt>{t('shariah.board')}</Txt></View>;
   const percent = (v: number) => isolate(formatPercent(v));
   const passed = r.standards.filter((s) => s.result === 'pass').length;
-  const reason = r.hasBoard ? t('shariah.board') : r.activityOk === false ? t('shariah.activityBad') : r.standards.length ? t('shariah.passed', { n: passed, of: r.standards.length }) : t('shariah.noRatios');
+  const reason = r.activityOk === false ? t('shariah.activityBad') : r.standards.length ? t('shariah.passed', { n: passed, of: r.standards.length }) : t('shariah.noRatios');
   const standard = (key: string) => (`shariah.standard.${key}` in ar ? t(`shariah.standard.${key}` as TextKey) : key);
   const card = { marginTop: 0, paddingVertical: 4 };
   return (

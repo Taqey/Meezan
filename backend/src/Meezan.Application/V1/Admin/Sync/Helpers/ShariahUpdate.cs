@@ -2,6 +2,7 @@ using Meezan.Application.Common.Services.Shariah;
 using Meezan.Application.V1.Admin.Shariah.Helpers;
 using Meezan.Application.V1.Admin.Sync.Interfaces;
 using Meezan.Domain.Market;
+using Meezan.Domain.Market.Rules;
 
 namespace Meezan.Application.V1.Admin.Sync.Helpers;
 
@@ -18,7 +19,7 @@ public static class ShariahUpdate
         }
 
         var verdict = book.Verdict(stock);
-        verdict.HasBoard |= source.Opinions.Any(x => ShariahBoardDetector.IsBoardNote(x.Note));
+        verdict.HasBoard |= ShariahBoards.Has(stock.Ticker) || source.Opinions.Any(x => ShariahBoardDetector.IsBoardNote(x.Note));
         if (!verdict.IsManual && !verdict.HasBoard) UseRatios(verdict, source);
         book.Revise(stock);
     }

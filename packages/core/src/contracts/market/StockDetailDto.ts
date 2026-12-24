@@ -28,6 +28,8 @@ export interface StockDetailDto {
   fair: FairValueDto[];
   levels?: LevelsDto;
   shariah: ShariahState;
+  /** The company has its own Shariah board, so there is no report to open. */
+  hasBoard?: boolean;
   growthAsOf?: Day;
   chartRanges: ChartRange[];
   isFavourite?: boolean;

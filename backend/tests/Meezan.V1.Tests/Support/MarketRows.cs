@@ -70,7 +70,7 @@ public static class MarketRows
                 DecidedBy = i is 0 or 1 or 7 ? ["Musaffa", "egx33"] : [],
                 MusaffaRatePct = i == 0 ? 3 : null,
                 ProhibitedIncomePct = i == 0 ? 2.5m : null,
-                HasBoard = i == 0,
+                HasBoard = i == 1,
                 DecidedAt = Now,
             },
         };

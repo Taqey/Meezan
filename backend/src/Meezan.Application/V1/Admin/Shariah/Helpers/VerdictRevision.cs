@@ -11,7 +11,7 @@ public static class VerdictRevision
     public static bool Revise(ShariahVerdict verdict, IEnumerable<ShariahOpinion> opinions, DateTime now, bool keepsState = false)
     {
         if (keepsState) return false;
-        var decision = ShariahDecision.Decide([.. opinions.Select(x => new ShariahView(x.Source, x.State))], [.. Standards(verdict).Select(x => new ShariahView(x.Standard.Key, x.Result))], verdict.ActivityOk);
+        var decision = ShariahDecision.Decide([.. opinions.Select(x => new ShariahView(x.Source, x.State))], [.. Standards(verdict).Select(x => new ShariahView(x.Standard.Key, x.Result))], verdict.ActivityOk, verdict.HasBoard);
         if (verdict.State == decision.State && verdict.DecidedBy.SequenceEqual(decision.DecidedBy)) return false;
         (verdict.State, verdict.DecidedBy, verdict.DecidedAt) = (decision.State, [.. decision.DecidedBy], now);
         return true;

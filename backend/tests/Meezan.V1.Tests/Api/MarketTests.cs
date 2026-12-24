@@ -102,6 +102,18 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
+    public async Task A_company_with_its_own_board_shows_no_standards()
+    {
+        var report = (await Guest().GetAsync("/market/stocks/AAA1/shariah")).Ok().Data;
+
+        Assert.Equal(("compliant", true), (report.Text("state"), report.GetProperty("hasBoard").GetBoolean()));
+        Assert.All(new[] { "decidedBy", "standards", "opinions" }, name => Assert.Equal(0, report.GetProperty(name).GetArrayLength()));
+        Assert.False(report.Has("prohibitedIncome"));
+        Assert.True((await Guest().GetAsync("/market/stocks/AAA1")).Ok().Data.GetProperty("hasBoard").GetBoolean());
+        Assert.False((await Guest().GetAsync("/market/stocks/AAA0")).Ok().Data.Has("hasBoard"));
+    }
+
+    [Fact]
     public async Task Medians_need_five_values()
     {
         var medians = (await Guest().GetAsync("/market/stocks/AAA0/sector-medians")).Ok().Data;

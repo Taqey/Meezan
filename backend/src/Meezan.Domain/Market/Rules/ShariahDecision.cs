@@ -1,10 +1,11 @@
 namespace Meezan.Domain.Market.Rules;
 
-/// <summary>One trusted source or one standard is enough, unless the core activity itself is prohibited.</summary>
+/// <summary>A company's own Shariah board settles it. Otherwise one trusted source or one standard is enough, unless the core activity itself is prohibited.</summary>
 public static class ShariahDecision
 {
-    public static ShariahDecisionResult Decide(IReadOnlyCollection<ShariahView> sources, IReadOnlyCollection<ShariahView> standards, bool? activityOk)
+    public static ShariahDecisionResult Decide(IReadOnlyCollection<ShariahView> sources, IReadOnlyCollection<ShariahView> standards, bool? activityOk, bool hasBoard = false)
     {
+        if (hasBoard) return new(ShariahState.Compliant, [ShariahBoards.Key]);
         if (activityOk == false) return new(ShariahState.NonCompliant, []);
 
         string[] decidedBy = [.. sources.Concat(standards).Where(v => v.State == OpinionState.Compliant).Select(v => v.Key)];

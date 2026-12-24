@@ -40,6 +40,9 @@ export interface Stock {
 const compliant = (v: string | null) => /^(compliant|halal)$/i.test((v ?? '').replace(/[-_ ]/g, ''));
 const against = (v: string | null) => /^(noncompliant|haram)$/i.test((v ?? '').replace(/[-_ ]/g, ''));
 
+/** The same list as ShariahBoards on the server. */
+const BOARDS = ['ADIB', 'SAUD', 'FAIT', 'FAITA', 'ATLC', 'AMIA'];
+
 export const stocks: Stock[] = data.stocks.map((r) => {
   const at = (i: number) => real(r[i]);
   const opinions = (r[25] ?? []) as [string, string | null, number][];
@@ -49,8 +52,8 @@ export const stocks: Stock[] = data.stocks.map((r) => {
   return {
     ticker: String(r[0]), name: { ar: String(r[1]), en: String(r[2]) }, sectorId: at(3) ?? 0, price: at(4), change: at(5), indices: r[6] as string[], logo: r[7] ? `/logos/stocks/${String(r[0])}.webp` : undefined, oddUnit: r[8] === 1 || (at(12) ?? 9) < 1,
     eps: at(10), bvps: at(11), pe: at(12), pb: at(13), peg: at(14), earnings: at(15), revenue: at(16), high: at(17), low: at(18), open: at(19), cap: at(20), graham: at(21),
-    income: at(22), debt: at(23), standards, opinions, active: activity, board: r[27] === 1, levels: (r[29] as number[] | null) ?? undefined, risk: (r[30] as [number, number, number, number] | null) ?? undefined,
-    state: yes ? 'compliant' : r[9] === 0 || opinions.some((o) => against(o[1])) ? 'nonCompliant' : 'unknown',
+    income: at(22), debt: at(23), standards, opinions, active: activity, board: r[27] === 1 || BOARDS.includes(String(r[0])), levels: (r[29] as number[] | null) ?? undefined, risk: (r[30] as [number, number, number, number] | null) ?? undefined,
+    state: yes || BOARDS.includes(String(r[0])) ? 'compliant' : r[9] === 0 || opinions.some((o) => against(o[1])) ? 'nonCompliant' : 'unknown',
   };
 });
 
@@ -184,7 +187,7 @@ export function stockDetail(s: Stock, lang: Lang): StockDetailDto {
   return {
     ticker: s.ticker, name: s.name[lang], logo: s.logo, sector: sector?.name[lang], sectorId: sector?.id, isFinancial: sector?.icon === 'landmark', indices: s.indices, price: s.price, changePct: s.change, open: s.open, high: s.high, low: s.low,
     pe: s.oddUnit ? undefined : s.pe, peg: s.peg, pb: s.oddUnit ? undefined : s.pb, eps: s.eps, bvps: s.bvps, earningsGrowth: s.earnings, revenueGrowth: s.revenue, marketCap: s.cap, fair: fairOf(s),
-    levels: s2 !== undefined && s1 !== undefined && pivot !== undefined && r1 !== undefined && r2 !== undefined ? { s2, s1, pivot, r1, r2 } : undefined, shariah: s.state, growthAsOf: '2026-12-03', chartRanges: rangesOf(`s:${s.ticker}`, ['day']),
+    levels: s2 !== undefined && s1 !== undefined && pivot !== undefined && r1 !== undefined && r2 !== undefined ? { s2, s1, pivot, r1, r2 } : undefined, shariah: s.state, hasBoard: s.board || undefined, growthAsOf: '2026-12-03', chartRanges: rangesOf(`s:${s.ticker}`, ['day']),
   };
 }
 
@@ -195,10 +198,11 @@ const SOURCES: Record<string, Record<Lang, string>> = {
 const STANDARDS: Record<string, Record<Lang, string>> = { egx33: { ar: 'EGX 33', en: 'EGX 33' }, dfm: { ar: 'سوق دبي المالي', en: 'Dubai Financial Market' }, aaoifi: { ar: 'أيوفي (AAOIFI)', en: 'AAOIFI' }, sp: { ar: 'S&P Shariah', en: 'S&P Shariah' }, klsi: { ar: 'بورصة ماليزيا', en: 'Bursa Malaysia' }, scholars: { ar: 'علماء أفراد', en: 'Individual scholars' } };
 
 export function shariahOf(s: Stock, lang: Lang): ShariahReportDto {
+  if (s.board) return { state: s.state, decidedBy: [], hasBoard: true, standards: [], opinions: [] };
   const sources = s.opinions.filter((o) => compliant(o[1])).map((o) => SOURCES[o[0]]?.[lang] ?? o[0]);
   const passed = s.standards.map((r, i) => (r === 1 ? STANDARDS[data.standards[i]?.[0] ?? '']?.[lang] : undefined)).filter((x) => x !== undefined);
   return {
-    state: s.state, decidedBy: s.state === 'compliant' ? (sources.length ? sources : passed) : [], hasBoard: s.board, activityOk: s.active === undefined ? undefined : s.active === 1, prohibitedIncome: s.income, interestDebt: s.debt,
+    state: s.state, decidedBy: s.state === 'compliant' ? (sources.length ? sources : passed) : [], hasBoard: false, activityOk: s.active === undefined ? undefined : s.active === 1, prohibitedIncome: s.income, interestDebt: s.debt,
     standards: s.standards.length ? data.standards.map(([key, maxIncome, maxDebt], i) => ({ key, result: s.standards[i] === 1 ? 'pass' : s.standards[i] === 2 ? 'noData' : 'fail', maxIncome: maxIncome || undefined, maxDebt })) : [],
     opinions: s.opinions.map(([source, state, note]) => ({ source: SOURCES[source]?.[lang] ?? source, state: compliant(state) ? 'compliant' : against(state) ? 'nonCompliant' : /^(doubtful|mixed)$/i.test(state ?? '') ? 'mixed' : 'unknown', note: lang === 'ar' ? data.notes[note] : undefined })),
   };

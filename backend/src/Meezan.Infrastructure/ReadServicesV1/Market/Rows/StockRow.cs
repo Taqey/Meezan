@@ -33,6 +33,7 @@ internal sealed class StockRow
     public decimal? R1 { get; init; }
     public decimal? R2 { get; init; }
     public ShariahState? State { get; init; }
+    public bool? HasBoard { get; init; }
 
     public StockDetailDto ToDto(IReadOnlyList<string> indices, IReadOnlyList<ChartRange> ranges)
     {
@@ -58,6 +59,7 @@ internal sealed class StockRow
             RevenueGrowth = RevenueGrowthPct,
             MarketCap = MarketCap,
             GrowthAsOf = GrowthAsOf,
+            HasBoard = HasBoard == true ? true : null,
             Levels = Pivot is null ? null : new(S2!.Value, S1!.Value, Pivot.Value, R1!.Value, R2!.Value),
         };
     }
