@@ -8,7 +8,11 @@ namespace Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 internal sealed class MarketScanClient(HttpClient http, ILogger<MarketScanClient> logger)
 {
     private const int MostRows = 400;
-    private static readonly string[] Columns = ["name", "close", "change", "market_cap_basic", "currency", "price_earnings_ttm", "price_book_fq", "open", "high", "low"];
+    private static readonly string[] Columns =
+    [
+        "name", "close", "change", "market_cap_basic", "currency", "price_earnings_ttm", "price_book_fq", "open", "high", "low",
+        "dividend_amount_recent", "dividend_ex_date_recent", "dividend_payment_date_recent", "dividend_amount_upcoming", "dividend_ex_date_upcoming", "dividend_payment_date_upcoming"
+    ];
 
     public Task<IReadOnlyList<MarketScanRow>> GetSharesAsync(CancellationToken cancellationToken) =>
         ScanAsync(new { filter = new[] { new { left = "exchange", operation = "equal", right = "EGX" } }, options = new { lang = "en" }, columns = Columns, range = new[] { 0, MostRows } }, cancellationToken);

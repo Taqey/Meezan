@@ -3552,6 +3552,131 @@
    "code": "EBF",
    "aboutAr": "صندوق متوازن متوافق مع الشريعة، يجمع بين الأسهم وأدوات مالية إسلامية.",
    "aboutEn": "A Shariah-compliant balanced fund that combines stocks and Islamic instruments."
+  },
+  {
+   "code": "EAL",
+   "aboutAr": "صندوق دخل ثابت بالجنيه من البنك العقاري المصري العربي، يستثمر في أدوات الدين ولا يستثمر في الأسهم، وعائده تراكمي.",
+   "aboutEn": "A fixed income fund in Egyptian pounds from the Egyptian Arab Land Bank that invests in debt and never in stocks, with a cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1795509963772-x7hc1xsy0ee.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MIA",
+   "aboutAr": "صندوق نقدي من مصر للتأمين، يستثمر في أدوات مالية قصيرة الأجل ولا يستثمر في الأسهم، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund from Misr Insurance that invests in short-term instruments and never in stocks, with a daily cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794468804138-ygj4rteva5h.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ABM",
+   "aboutAr": "صندوق نقدي من بنك الإسكندرية، يستثمر في أدوات الدين قصيرة الأجل ولا يستثمر في الأسهم، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund from AlexBank that invests in short-term debt and never in stocks, with a daily cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794318056385-dq6ioazjcda.pdf"
+    }
+   ]
+  },
+  {
+   "code": "PAM",
+   "aboutAr": "صندوق نقدي بالجنيه من أمان، يستثمر في أدوات سوق النقد والدخل الثابت قصيرة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from Aman that invests in money market and short-term fixed income instruments, with a daily cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1795691242439-n450ndnpybp.pdf"
+    }
+   ]
+  },
+  {
+   "code": "RAB",
+   "aboutAr": "صندوق دخل ثابت بالجنيه من بنك SAIB، يستثمر في أدوات الدين متوسطة وطويلة الأجل ولا يستثمر في الأسهم، وعائده دوري.",
+   "aboutEn": "A fixed income fund in Egyptian pounds from SAIB that invests in medium and long-term debt and never in stocks, with a regular return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794326823985-pb6i4x3jwtf.pdf"
+    }
+   ]
+  },
+  {
+   "code": "GIG",
+   "aboutAr": "صندوق أسهم من جي أي جي للتأمين، يستثمر في الأسهم المقيدة بالبورصة المصرية مع جزء في أدوات الدين، وعائده تراكمي ودوري.",
+   "aboutEn": "A stock fund from GIG Insurance Egypt that invests in stocks listed in Egypt, with a share in debt, and cumulative and regular returns.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1796651119799-wf76wdo70km.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BTO",
+   "aboutAr": "صندوق أسهم من بلتون متخصص في الطروحات الأولية والثانوية بالسوق المصري، مع جزء في الدخل الثابت.",
+   "aboutEn": "A stock fund from Beltone that specialises in initial and secondary public offerings in Egypt, with a share in fixed income."
+  },
+  {
+   "code": "THG",
+   "aboutAr": "صندوق متوافق مع الشريعة من ثاندر يستثمر أساسًا في سبائك الذهب الفعلية، وعائده تراكمي.",
+   "aboutEn": "A Shariah-compliant fund from Thndr that invests mainly in physical gold bars, with a cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794064143719-zkhe5fm6vf.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ZKY",
+   "aboutAr": "صندوق نقدي بالجنيه من بنك أبوظبي التجاري مصر، يستثمر في أدوات سائلة قصيرة الأجل، وعائده يومي تراكمي.",
+   "aboutEn": "A money market fund in Egyptian pounds from ADCB Egypt that invests in short-term liquid instruments, with a daily cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794323376121-mydhw0w85jb.pdf"
+    }
+   ]
+  },
+  {
+   "code": "IQT",
+   "aboutAr": "صندوق من أكيومن يجمع بين الأسهم المصرية وأدوات الدخل الثابت، ومديره يغيّر نسبة كل منهما حسب السوق.",
+   "aboutEn": "A fund from Acumen that combines Egyptian stocks with fixed income, where the manager changes the share of each with the market.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794340755893-1yevkaan8oq.pdf"
+    }
+   ]
+  },
+  {
+   "code": "HAR",
+   "aboutAr": "صندوق عقاري خاص ومغلق من حالا وأزيموت، يشتري وحدات إدارية جاهزة في القاهرة ويؤجرها.",
+   "aboutEn": "A private, closed real estate fund from Halan and Azimut that buys finished office units in Cairo and rents them out."
+  },
+  {
+   "code": "ZSK",
+   "aboutAr": "صندوق دخل ثابت بالجنيه من زالدي، يستثمر في أدوات الدين ولا يستثمر في الأسهم، وعائده يومي تراكمي مع توزيع دوري.",
+   "aboutEn": "A fixed income fund in Egyptian pounds from Zaldi that invests in debt and never in stocks, with a daily cumulative return and regular payouts.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1797244606667-dk9iu8lkf2p.pdf"
+    }
+   ]
+  },
+  {
+   "code": "TSF",
+   "aboutAr": "صندوق دخل ثابت بالدولار من تارجت، يستثمر في أوراق مالية دولارية من الحكومة والشركات المصرية، وعائده يومي تراكمي.",
+   "aboutEn": "A fixed income fund in US dollars from Target that invests in dollar securities of the Egyptian government and companies, with a daily cumulative return.",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1797523767025-l37brun5ay.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BCS",
+   "aboutAr": "صندوق دخل ثابت متوافق مع الشريعة من بلتون، يستثمر أساسًا في صكوك الحكومة والشركات، وعائده يومي تراكمي مع توزيع دوري.",
+   "aboutEn": "A Shariah-compliant fixed income fund from Beltone that invests mainly in government and corporate sukuk, with a daily cumulative return and regular payouts."
   }
  ]
 }

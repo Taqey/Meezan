@@ -10,7 +10,7 @@ import { Tap } from '../ui/Tap';
 
 const ROUND = { width: 46, height: 46, borderRadius: 46, alignItems: 'center', justifyContent: 'center' } as const;
 
-/** Save it, or ask for an alert about it. */
+/** Save it, or ask for an alert about it. A fund is watched by its price only, so one without a price has no bell. */
 export function WatchActions({ item }: { item: Watched }) {
   const { t } = useLocale();
   const { c } = useTheme();
@@ -19,7 +19,7 @@ export function WatchActions({ item }: { item: Watched }) {
   const name = isolateName(item.name);
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
-      <Tap testID="alert" label={t('alerts.for', { name })} onPress={() => router.push({ pathname: '/markets/alert', params: { kind: item.kind, code: item.code } })} style={{ ...ROUND, backgroundColor: c.field }}><Icon name="bell" size={22} /></Tap>
+      {item.kind === 'fund' && item.price === undefined ? null : <Tap testID="alert" label={t('alerts.for', { name })} onPress={() => router.push({ pathname: '/markets/alert', params: { kind: item.kind, code: item.code } })} style={{ ...ROUND, backgroundColor: c.field }}><Icon name="bell" size={22} /></Tap>}
       <Tap testID="favourite" disabled={!query.data} label={t(on ? 'favourites.remove' : 'favourites.add', { name })} state={{ selected: on }} onPress={() => toggle(item)} style={{ ...ROUND, backgroundColor: on ? c.accent : c.field }}><Icon name="star" size={22} color={on ? 'onAccent' : 'text'} /></Tap>
     </View>
   );

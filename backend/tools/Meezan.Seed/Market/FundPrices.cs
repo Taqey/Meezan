@@ -9,6 +9,10 @@ namespace Meezan.Seed.Market;
 /// </summary>
 public static class FundPrices
 {
+    /// <summary>Days that were read from the source after the download stay: the download would only take them back.</summary>
+    public static List<PricePoint> WithNewer(IReadOnlyList<PricePoint> downloaded, IReadOnlyList<PricePoint> stored) =>
+        [.. downloaded, .. stored.Where(x => downloaded.Count == 0 || x.Day > downloaded[^1].Day).OrderBy(x => x.Day)];
+
     public static List<PricePoint> Clean(IReadOnlyList<PricePoint> raw, decimal current, bool mixesUnits, bool isSteady, Action<string> report)
     {
         var points = mixesUnits ? PriceCleaner.FixUnits(raw, current, report) : raw;

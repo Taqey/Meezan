@@ -9,6 +9,7 @@ using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using Meezan.Infrastructure.DataSources.Indices.Values;
 using Meezan.Infrastructure.DataSources.Shariah;
 using Meezan.Infrastructure.DataSources.Stocks.Fundamentals;
+using Meezan.Infrastructure.DataSources.Stocks.History;
 using Meezan.Infrastructure.DataSources.Stocks.Page;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
@@ -48,14 +49,18 @@ public static class DependencyInjection
         AddClient<MarketScanClient>(services);
         AddClient<StockQuoteTableSource>(services);
         AddClient<StockPageClient>(services);
-        AddClient<FundApiClient>(services);
+        services.AddHttpClient<FundPageClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>(); // A page is 300 KB, so it is not kept.
         AddClient<ShariahApiClient>(services);
         services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
         services.AddTransient<IStockQuoteSource, StockQuoteSource>();
+        services.AddTransient<StockHistoryClient>();
+        services.AddTransient<IStockPriceGaps, StockPriceGaps>();
+        services.AddTransient<IStockHistorySource, StockHistorySource>();
         services.AddTransient<IStockFundamentalsSource, StockFundamentalsSource>();
         services.AddTransient<IIndexValueSource, IndexValueSource>();
         services.AddTransient<IFundSource, FundSource>();
         services.AddTransient<IPriceGaps, PriceGaps>();
+        services.AddTransient<IFoundFunds, FoundFunds>();
         services.AddTransient<IShariahSource, ShariahSource>();
     }
 

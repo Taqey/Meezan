@@ -11,9 +11,12 @@ internal static class OutboxSerializer
     {
         ["cache.tags-changed"] = typeof(CacheTagsChanged),
         ["prices.recorded"] = typeof(PricesRecorded),
+        ["prices.replaced"] = typeof(PricesReplaced),
+        ["stocks.events-recorded"] = typeof(StockEventsRecorded),
         ["shariah.report-changed"] = typeof(ShariahReportChanged),
         ["fund.description-changed"] = typeof(FundDescriptionChanged),
         ["fund.details-fetched"] = typeof(FundDetailsFetched),
+        ["funds.found"] = typeof(FundsFound),
         ["lesson.saved"] = typeof(LessonSaved),
         ["lesson.deleted"] = typeof(LessonDeleted),
         ["sync.run-recorded"] = typeof(SyncRunRecorded),

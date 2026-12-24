@@ -18,6 +18,7 @@ export const keys = {
   notices: ['me', 'notices'],
   picks: ['me', 'picks'],
   favourites: ['me', 'favourites'],
+  favouriteDividends: ['me', 'favouriteDividends'],
   alerts: ['me', 'alerts'],
   settings: ['me', 'settings'],
   categories: ['reference', 'categories'],

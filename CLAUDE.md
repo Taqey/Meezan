@@ -49,12 +49,14 @@ packages/core/  shared pure TypeScript: contracts, money rules, assistant engine
 backend/      .NET 10: Meezan.slnx, src/{Domain,Application,Infrastructure,WebApi}, tests/
   tools/Meezan.Seed     builds and fills the local databases
   tools/Meezan.Migrate  moves accounts from the old database (never run on real data yet)
+  tools/Meezan.Publish  creates the schema on a server and copies the market there, never accounts
   tools/smoke           a quick run through the real API
 docs/contract.md   THE API CONTRACT between app and backend. Change it first, then both sides.
 docs/deploy.md     server settings, names only      docs/removed-code.md   what replaced the old backend
 docs/reference/app-prototype/   the approved app prototype
 frontend/     start of the new website (Next.js 16.5), no pages yet.
 web/          OLD website, live in production (Vercel). Works only with the OLD API that is still deployed.
+tools/deploy/  the deployment script and its settings example (docs/deploy.md)
 tools/ scripts/   old index, audit and scraping helpers; some no longer build against the new backend
 graphify-out/     generated code graph
 ```
@@ -366,6 +368,8 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
   - Ratios explain themselves on tap, with the sector median. Graham's value warns that it does not suit banks and financial companies. Index names are written one way (EGX 30, EGX 30 TR). Map tiles are at least 44px; the rest fold into one tile that opens the list. Fund types with no funds sit last, disabled, marked «قريب».
   - Tapping الشريعة opens a sheet: verdict and reason, prohibited income and debt, the six standards with their limits, and what each source says.
   - Funds: نقدية ودخل ثابت (سوق نقد; دخل ثابت in pounds, dollars, euros) · أسهم (نشطة، سلبية then the index, قطاعية then the sector, all) · متوازنة · معادن (دهب، فضة) · **عقارية (buys metres or REIT, not shares of property companies)** · صكوك · حماية رأس المال. Then Shariah or conventional, asked only when both exist and the user has not already answered it, and never under سلبية, which is divided by index only (owner, 2026-12-24). T-bills and bonds are a description, not a choice: the data does not say how much each fund holds.
+- **Dividends on the stock page** (owner, 2026-12-24): «التوزيعات», the coming one first, then the last ones: amount a share, «للي معاه السهم قبل {اليوم}», the day of payment, share of the current price. The stated ex-date is the first day the share trades without the cash (closes fall by the amount on that very day). Nothing is shown when nothing is known, never "does not pay", and never a reason to buy. Saved stocks get a notice when a dividend appears and two **sessions** before its day, and a phone reminder; the switch lives on the phone only.
+- **Marks on stock charts:** one small neutral circle at the bottom on the day of a dividend, bonus issue or split; touching it says what it was. Bonus issues and splits are worked out from prices and say so.
 - **Portfolio simplifier («مبسّط المحفظة», inside Markets):** the user adds stocks with + in the list or on the stock page. Single index model on 3 years of prices, 40% cap per stock (editable), **whole shares** and leftover cash, formula hidden under «اتحسبت إزاي؟».
 - **Installments and reserve («الأقساط والمحجوز»):** each commitment is separate, with a type (school, gam'eya, phone, appliances, fittings, car, flat, loan, credit card, borrowed from someone) or a dated expense (car licence, insurance, Eid, Ramadan, summer, anything). Amount, every how long, next date with the exact day, payments left; interest is optional, or computed from the cash price and number of payments.
   - **Everything known is set aside first, every month, before any spending:** 15,000 due in 6 months is 2,500 a month. Reserved money is never in «فاضلك للرفاهية الشهر ده», savings or the emergency fund. Taking from it is allowed and shows how much the next months rise.
@@ -463,7 +467,7 @@ tests/           UnitTests  FunctionalTests/Features/<Feature>  IntegrationTests
 
 Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assistant, Stocks, Funds, Indices, Shariah, Market, Portfolio, Watchlist, Lessons, Support, DataSources, Settings, AuditLogs. Admin operations sit in the feature they change; admin reads are called `GetAdmin…`. A feature never uses an operation of another.
 
-**Sources are named after their data** (`StockQuoteSource`, `FundApiClient`), never after a site. Site names and addresses live only in `Infrastructure/DataSources/Catalog`. Support and resistance are worked out from the day's prices, not fetched.
+**Sources are named after their data** (`StockQuoteSource`, `FundPageClient`), never after a site. Site names and addresses live only in `Infrastructure/DataSources/Catalog`. Support and resistance are worked out from the day's prices, not fetched.
 
 1. One type per `.cs` file; the namespace is the folder. `IMediator` only; controllers do nothing else.
 2. Routes live under `/api/v1`, admin under `/api/v1/admin`. Every route and shape is in `docs/contract.md`; `ContractGuardTests` compares the C# DTOs with `packages/core/src/contracts`.
@@ -476,18 +480,22 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 **Data**
 - SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `Infrastructure/OldSchema` is the OLD database, kept only for its migrations and the move tool.
-- MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
+- MongoDB: `price_series`, `fund_details`, `source_funds`, `shariah_reports`, `lessons`, `sync_runs`, `stock_events` (dividends and detected splits), `raw_imports`, `audit_logs`.
 - Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
-- Jobs run from one queue, are off by default and are switched on in the admin API.
+- Jobs run from one queue, one at a time, are off by default and are switched on in the admin API. Funds have two jobs, every night, Cairo time (owner, 2026-12-24): prices 01:00, one public page for each fund, which store the price on the day the page gives it and nothing else about a fund, and the check for new funds 01:30, which reports each fund we do not have once (`sync-runs?source=new-funds`), as new or as probably the same as one of ours. An admin adds it by its code (`funds/found/add`) or closes it. Descriptions, fees, categories and analysis are not pulled. A night missed because the server was off is read once when it is back, within 23 hours; other jobs within 6. In `Local` no job runs.
 
 **Security:** access and refresh tokens, one-time email codes, 2FA with recovery codes. Limits: 300 requests a minute per address, 20 on sign-in routes.
 
 ## 8. Known gaps (2026-12-24)
 
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
-- Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
-- Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
-- No job has run against a live source yet, only against recorded answers.
+- 14 funds were added on 24 December 2026 (`backend/data/seed/added-funds.json`): their prices start then, so they have no return, chart or FairScore yet, and are not recommended. THG has no price at the source. IQT is hidden until the owner chooses between active stocks and balanced. 41 of 186 funds have no yearly return.
+- A change from a price more than 10 days older is not shown as a daily change.
+- Volatility, consistency and largest drop of a fund came from the source's analysis, which is no longer pulled: they stay as of the last seed, and a newly added fund has none, so it has no FairScore.
+- No job has run against a live source yet, only against recorded answers. The exception is funds: the public pages of the source were read once into the local databases on 24 December 2026.
+- **The funds source:** its robots.txt allows the public pages and forbids `/api/*`, so only `/eg/funds` pages are read, 5 seconds apart, as `MeezanFunds/1.0`, and a refusal stops the run (owner, 2026-12-24). Its terms page shows headings without their text, so nobody has read the terms. The pages carry the latest price only: the days between our last download and the first run stay empty. The check for new funds reads the sitemap that robots.txt points to: one request, all 186 funds.
+- Stock price history covers 247 of 260 stocks to 23 December 2026; 13 have none, no intraday data. **One series holds one price level:** the job `stock-history` (off by default; locally `Meezan.Seed -- --fill-stock-history` with the API running) adds missing days, and replaces the whole history when the source corrected it by one ratio. 37 old histories were replaced on 2026-12-24; 24 differ without a pattern (ours often repeats a price on days the share moved) or the source is broken there, and wait for the owner.
+- Dividends come with the daily quotes. Shares priced in dollars and amounts above half of the price are left out. There is no source for announced bonus issues.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.

@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Market.Common.Dtos;
 using Meezan.Application.Features.Stocks.Queries.GetStock;
 using Meezan.Domain.Entities.Stocks;
@@ -38,7 +39,7 @@ internal sealed class StockRow
     public ShariahState? State { get; init; }
     public bool? HasBoard { get; init; }
 
-    public StockDetailDto ToDto(IReadOnlyList<string> indices, IReadOnlyList<ChartRange> ranges)
+    public StockDetailDto ToDto(IReadOnlyList<string> indices, IReadOnlyList<ChartRange> ranges, IReadOnlyList<StockEvent> dividends)
     {
         var input = new FairValueInput(Price, Pe, Peg, EarningsGrowthPct, Eps, Bvps, Currency != "EGP");
         var hasRatios = !FairValue.HasMixedUnits(input);
@@ -62,6 +63,7 @@ internal sealed class StockRow
             RevenueGrowth = RevenueGrowthPct,
             MarketCap = MarketCap,
             GrowthAsOf = GrowthAsOf,
+            Dividends = dividends.Count == 0 ? null : [.. dividends.Select(x => new StockDividendDto(x.Day, x.Amount ?? 0, x.PaidOn, Price > 0 ? decimal.Round((x.Amount ?? 0) / Price.Value * 100, 1) : null))],
             HasBoard = HasBoard == true ? true : null,
             Levels = Pivot is null ? null : new(S2!.Value, S1!.Value, Pivot.Value, R1!.Value, R2!.Value),
         };

@@ -7,6 +7,7 @@ namespace Meezan.FunctionalTests.Features.DataSources;
 public sealed class JobTimingTests
 {
     private const string AfterClose = "0 16 * * 0-4";
+    private static readonly TimeSpan SixHours = TimeSpan.FromHours(6);
 
     [Theory]
     [InlineData("2026-12-24T13:59:59", null, false)]
@@ -19,18 +20,18 @@ public sealed class JobTimingTests
     [InlineData("2027-07-01T13:00:10", null, true)]
     [InlineData("2027-07-01T12:59:10", null, false)]
     public void Runs_once_after_its_cairo_time_and_catches_up_for_six_hours(string now, string? lastRun, bool expected) =>
-        Assert.Equal(expected, JobTiming.IsDue(Job(lastRun), Utc(now)));
+        Assert.Equal(expected, JobTiming.IsDue(Job(lastRun), Utc(now), SixHours));
 
     [Fact]
     public void A_job_that_is_off_or_was_just_turned_on_waits()
     {
         var off = Job(null);
         off.IsEnabled = false;
-        Assert.False(JobTiming.IsDue(off, Utc("2026-12-24T14:00:10")));
+        Assert.False(JobTiming.IsDue(off, Utc("2026-12-24T14:00:10"), SixHours));
 
         var justOn = Job(null);
         justOn.UpdatedAt = Utc("2026-12-24T15:00:00");
-        Assert.False(JobTiming.IsDue(justOn, Utc("2026-12-24T15:00:30")));
+        Assert.False(JobTiming.IsDue(justOn, Utc("2026-12-24T15:00:30"), SixHours));
     }
 
     [Theory]

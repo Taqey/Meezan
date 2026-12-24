@@ -30,9 +30,11 @@ public sealed class PriceSeriesStore(MeezanMongoContext mongo) : IPriceSeriesRea
         var first = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
             .SortBy(x => x.Year).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, 1)).FirstOrDefaultAsync(cancellationToken);
         if (first is null) return null;
-        var last = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
-            .SortByDescending(x => x.Year).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, -1)).FirstAsync(cancellationToken);
-        return new PriceSeriesSpan(ToPoint(first.Year, first.Days[0]).Day, ToPoint(last.Year, last.Days[^1]).Day);
+        // Two years, because the last price may be the first of its year.
+        var latest = await mongo.PriceSeries.Find(x => x.Kind == kindName && x.Code == codeName)
+            .SortByDescending(x => x.Year).Limit(2).Project<PriceSeriesDocument>(projection.Slice(x => x.Days, -2)).ToListAsync(cancellationToken);
+        var days = latest.SelectMany(year => year.Days.Select(day => ToPoint(year.Year, day).Day)).OrderDescending().ToList();
+        return new PriceSeriesSpan(ToPoint(first.Year, first.Days[0]).Day, days.Count > 1 ? days[1] : days[0], days[0]);
     }
 
     public async Task UpsertAsync(PriceSeriesKind kind, string code, IReadOnlyCollection<PricePoint> points, CancellationToken cancellationToken = default)
@@ -49,6 +51,27 @@ public sealed class PriceSeriesStore(MeezanMongoContext mongo) : IPriceSeriesRea
             // Two writers created the same new year at once. The document exists now, so the same merge updates it.
             await mongo.PriceSeries.BulkWriteAsync(updates, cancellationToken: cancellationToken);
         }
+    }
+
+    public async Task ReplaceAsync(PriceSeriesKind kind, string code, IReadOnlyCollection<PricePoint> points, CancellationToken cancellationToken = default)
+    {
+        if (points.Count == 0 || points.Any(x => x.Price <= 0)) throw new ArgumentException("A history needs days, and prices above zero.", nameof(points));
+        var (kindName, codeName) = (Name(kind), code.ToUpperInvariant());
+        var years = points.GroupBy(x => x.Day.Year).Select(year => new PriceSeriesDocument
+        {
+            Id = $"{kindName}:{codeName}:{year.Key}",
+            Kind = kindName,
+            Code = codeName,
+            Year = year.Key,
+            Days = [.. year.GroupBy(x => x.Day.DayOfYear).OrderBy(x => x.Key).Select(x => new PriceDay { D = x.Key, V = (double)x.Last().Price })]
+        }).ToList();
+        var kept = years.ConvertAll(x => x.Id);
+        List<WriteModel<PriceSeriesDocument>> writes =
+        [
+            .. years.Select(x => new ReplaceOneModel<PriceSeriesDocument>(Builders<PriceSeriesDocument>.Filter.Eq(y => y.Id, x.Id), x) { IsUpsert = true }),
+            new DeleteManyModel<PriceSeriesDocument>(Builders<PriceSeriesDocument>.Filter.Where(x => x.Kind == kindName && x.Code == codeName && !kept.Contains(x.Id)))
+        ];
+        await mongo.PriceSeries.BulkWriteAsync(writes, cancellationToken: cancellationToken);
     }
 
     /// <summary>One atomic update: drop the days being replaced, add the new ones, keep the list in order.</summary>

@@ -1,3 +1,4 @@
+import type { ChartEventDto } from './ChartEventDto';
 import type { ChartRange } from './ChartRange';
 import type { Day } from '../common/Day';
 
@@ -9,4 +10,6 @@ export interface ChartDto {
   high: number;
   t: Day[];
   v: number[];
+  /** Stocks only: what happened inside the range, oldest first. */
+  events?: ChartEventDto[];
 }

@@ -11,6 +11,7 @@ import { TabScreen } from '@/components/ui/TabScreen';
 import { Txt } from '@/components/ui/Txt';
 import { Warn } from '@/components/ui/Warn';
 import { useConnection } from '@/lib/api/connectionStore';
+import { useDividendNews } from '@/lib/dividends/useDividendNews';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useLocale } from '@/providers/useLocale';
 import { useHomeNumbers } from '../hooks/useHomeNumbers';
@@ -30,6 +31,7 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const money = useMoney();
   const stepText = useStepText();
   const online = useConnection((s) => s.online);
+  const news = useDividendNews();
   const now = useHomeNumbers(home);
   const { title, next } = useHomeTitles(home.period);
   const [why, setWhy] = useState(false);
@@ -48,7 +50,7 @@ export function ReadyHome({ home }: { home: HomeDto }) {
     <TabScreen
       tab={0}
       top={
-        <HomeTop title={title} hasNotices={home.hasNotices}>
+        <HomeTop title={title} hasNotices={home.hasNotices || news.length > 0}>
           <InHand amount={now.inHand} next={next} onWhy={() => setWhy(true)} />
           {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>

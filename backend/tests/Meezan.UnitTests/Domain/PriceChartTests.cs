@@ -6,6 +6,7 @@ namespace Meezan.UnitTests.Domain;
 public sealed class PriceChartTests
 {
     private static readonly DateOnly Last = new(2026, 12, 23);
+    private static readonly DateOnly Before = new(2026, 12, 22);
 
     [Fact]
     public void A_range_starts_at_its_first_day_and_measures_the_change()
@@ -52,11 +53,23 @@ public sealed class PriceChartTests
     [Fact]
     public void Only_ranges_the_history_covers_are_offered()
     {
-        Assert.Equal([ChartSpan.Day, ChartSpan.Week, ChartSpan.Month], PriceChart.Offered(new(2026, 11, 20), Last));
+        Assert.Equal([ChartSpan.Day, ChartSpan.Week, ChartSpan.Month], PriceChart.Offered(new(2026, 11, 20), Before, Last));
         Assert.Equal(
             [ChartSpan.Day, ChartSpan.Week, ChartSpan.Month, ChartSpan.SixMonths, ChartSpan.ThisYear, ChartSpan.Year],
-            PriceChart.Offered(new(2025, 12, 1), Last));
-        Assert.Equal(8, PriceChart.Offered(new(2020, 1, 1), Last).Count);
-        Assert.Empty(PriceChart.Offered(Last, Last));
+            PriceChart.Offered(new(2025, 12, 1), Before, Last));
+        Assert.Equal(8, PriceChart.Offered(new(2020, 1, 1), Before, Last).Count);
+        Assert.Empty(PriceChart.Offered(Last, Last, Last));
+    }
+
+    [Fact]
+    public void A_range_with_only_the_last_price_in_it_is_not_offered()
+    {
+        var days = new DateOnly[] { new(2020, 1, 1), new(2026, 11, 4), Last };
+        var offered = PriceChart.Offered(days[0], days[1], Last);
+
+        Assert.DoesNotContain(ChartSpan.Week, offered);
+        Assert.DoesNotContain(ChartSpan.Month, offered);
+        Assert.Contains(ChartSpan.SixMonths, offered);
+        Assert.All(offered, span => Assert.NotNull(PriceChart.Build(span, days, [1, 2, 3])));
     }
 }

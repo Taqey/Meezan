@@ -1,11 +1,11 @@
 import * as Notifications from 'expo-notifications';
 import { dayParts } from '@/lib/dates/dayParts';
-import type { Reminder } from './reminders';
+import type { PhoneNotice } from './PhoneNotice';
 
 const HOUR = 10;
 
 /** Replaces every reminder on this phone with the given ones. */
-export async function schedule(list: readonly (Reminder & { title: string; body: string })[]): Promise<void> {
+export async function schedule(list: readonly PhoneNotice[]): Promise<void> {
   const { granted } = await Notifications.getPermissionsAsync();
   if (!granted) return;
   await Notifications.cancelAllScheduledNotificationsAsync();

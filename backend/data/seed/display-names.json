@@ -2163,6 +2163,76 @@
    "code": "BPM",
    "displayName": "بوليون دهب وفضة",
    "displayNameEn": "Bullion Precious Metals Fund"
+  },
+  {
+   "code": "EAL",
+   "displayName": "المصري - البنك العقاري",
+   "displayNameEn": "Al Masry Fund"
+  },
+  {
+   "code": "MIA",
+   "displayName": "مصر للتأمين الحصن اليومي",
+   "displayNameEn": "Misr Insurance Alhesn Alyoumi"
+  },
+  {
+   "code": "ABM",
+   "displayName": "بنك الإسكندرية الثاني النقدي",
+   "displayNameEn": "AlexBank Money Market Fund"
+  },
+  {
+   "code": "PAM",
+   "displayName": "أمان النقدي",
+   "displayNameEn": "Aman Money Market Fund"
+  },
+  {
+   "code": "RAB",
+   "displayName": "الرابح",
+   "displayNameEn": "El Rabeh Fund"
+  },
+  {
+   "code": "GIG",
+   "displayName": "جي أي جي للتأمين للأسهم",
+   "displayNameEn": "GIG Insurance Egypt Equity Fund"
+  },
+  {
+   "code": "BTO",
+   "displayName": "بلتون طروحات",
+   "displayNameEn": "Beltone Torohat Fund"
+  },
+  {
+   "code": "THG",
+   "displayName": "ثاندر للذهب",
+   "displayNameEn": "Thndr Gold Fund"
+  },
+  {
+   "code": "ZKY",
+   "displayName": "زايد كل يوم",
+   "displayNameEn": "Zayed Kol Youm Money Market Fund"
+  },
+  {
+   "code": "IQT",
+   "displayName": "أكيومن اقتناص",
+   "displayNameEn": "Acumen Iqtinas Fund"
+  },
+  {
+   "code": "HAR",
+   "displayName": "عقاري - حالا وأزيموت",
+   "displayNameEn": "Akary Halan AZ Real Estate Fund"
+  },
+  {
+   "code": "ZSK",
+   "displayName": "زالدي صقر",
+   "displayNameEn": "Zaldi Sakr Fund"
+  },
+  {
+   "code": "TSF",
+   "displayName": "تارجت الثاني للدخل الثابت دولار",
+   "displayNameEn": "Target Second Fixed Income USD Fund"
+  },
+  {
+   "code": "BCS",
+   "displayName": "بلتون B-Cobonat الشريعة",
+   "displayNameEn": "Beltone B-Cobonat Sharia Fund"
   }
  ]
 }

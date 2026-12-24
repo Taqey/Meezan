@@ -16,19 +16,23 @@ public sealed class MeezanMongoContext
 
     public IMongoDatabase Database { get; }
     public IMongoCollection<PriceSeriesDocument> PriceSeries => Database.GetCollection<PriceSeriesDocument>("price_series");
+    public IMongoCollection<StockEventDocument> StockEvents => Database.GetCollection<StockEventDocument>("stock_events");
     public IMongoCollection<FundDetailsDocument> FundDetails => Database.GetCollection<FundDetailsDocument>("fund_details");
+    public IMongoCollection<SourceFundDocument> SourceFunds => Database.GetCollection<SourceFundDocument>("source_funds");
     public IMongoCollection<ShariahReportDocument> ShariahReports => Database.GetCollection<ShariahReportDocument>("shariah_reports");
     public IMongoCollection<LessonDocument> Lessons => Database.GetCollection<LessonDocument>("lessons");
     public IMongoCollection<SyncRunDocument> SyncRuns => Database.GetCollection<SyncRunDocument>("sync_runs");
     public IMongoCollection<RawImportDocument> RawImports => Database.GetCollection<RawImportDocument>("raw_imports");
     public IMongoCollection<AuditLogDocument> AuditLogs => Database.GetCollection<AuditLogDocument>("audit_logs");
 
-    /// <summary>Safe to run on every start. Fund details and lessons are found by _id, which is always unique.</summary>
+    /// <summary>Safe to run on every start. Fund details, funds of the source and lessons are found by _id, which is always unique.</summary>
     public async Task EnsureIndexesAsync(CancellationToken cancellationToken = default)
     {
         await PriceSeries.Indexes.CreateOneAsync(new CreateIndexModel<PriceSeriesDocument>(
             Builders<PriceSeriesDocument>.IndexKeys.Ascending(x => x.Kind).Ascending(x => x.Code).Ascending(x => x.Year),
             new CreateIndexOptions { Unique = true }), cancellationToken: cancellationToken);
+        await StockEvents.Indexes.CreateOneAsync(new CreateIndexModel<StockEventDocument>(
+            Builders<StockEventDocument>.IndexKeys.Ascending(x => x.Ticker).Descending(x => x.Day)), cancellationToken: cancellationToken);
         await ShariahReports.Indexes.CreateOneAsync(new CreateIndexModel<ShariahReportDocument>(
             Builders<ShariahReportDocument>.IndexKeys.Ascending(x => x.Ticker).Descending(x => x.On)), cancellationToken: cancellationToken);
         await Lessons.Indexes.CreateOneAsync(new CreateIndexModel<LessonDocument>(

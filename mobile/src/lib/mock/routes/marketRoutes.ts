@@ -9,6 +9,7 @@ import type { StockRisk } from '@meezan/core/tools/StockRisk';
 import { optimizePortfolio } from '@meezan/core/tools/optimizePortfolio';
 import { purification } from '@meezan/core/tools/purification';
 import { aboutFund } from '../data/fundAbout';
+import { comingOf, eventsOf } from '../data/stockEvents';
 import { chartOf, facetsOf, fundCategories, fundDetail, fundMatches, fundOf, fundPick, fundRow, fundsIn, indices, listStocks, mapOf, marketVariance, mediansOf, riskOf, sectorRows, shariahOf, sortFunds, stockDetail, stockOf, stockRow } from '../market';
 import type { StockFilter } from '../market';
 import type { MockRequest, MockRoutes } from '../MockContext';
@@ -27,7 +28,7 @@ export const marketRoutes: MockRoutes = {
   'GET /market/stocks': (r) => { const sort = (r.query.get('sort') ?? 'name') as StockSort; return page(r, listStocks(filterOf(r), sort, r.lang), (s) => stockRow(s, r.lang, sort)); },
   'GET /market/stocks/facets': (r) => facetsOf(filterOf(r), r.lang),
   'GET /market/stocks/:ticker': (r) => { const s = stock(r); return { ...stockDetail(s, r.lang), ...(r.signedIn ? { isFavourite: r.state.favourites.some((f) => f.kind === 'stock' && f.code === s.ticker), isPicked: r.state.picks.includes(s.ticker) } : {}) }; },
-  'GET /market/stocks/:ticker/chart': (r) => chart(r, `s:${stock(r).ticker}`),
+  'GET /market/stocks/:ticker/chart': (r) => { const { ticker } = stock(r); const c = chart(r, `s:${ticker}`); return { ...c, events: eventsOf(ticker, c.t[0] ?? '', c.t[c.t.length - 1] ?? '') }; },
   'GET /market/stocks/:ticker/shariah': (r) => shariahOf(stock(r), r.lang),
   'GET /market/stocks/:ticker/sector-medians': (r) => mediansOf(stock(r), r.lang),
   'GET /market/indices': (r) => indices.map((i) => ({ code: i.code, name: i.name[r.lang], value: i.value, changePct: i.change, stocks: i.count })),
@@ -57,6 +58,7 @@ export const marketRoutes: MockRoutes = {
     return { ...dto, rows: dto.rows.map((x) => ({ ...x, name: stockOf(x.ticker)?.name[r.lang] ?? x.ticker })), skipped: tickers.filter((t) => !known.some((k) => k.ticker === t)) };
   },
   'GET /favourites': (r) => r.state.favourites.map(({ kind, code }) => { const s = kind === 'stock' ? stockOf(code) : undefined; const f = kind === 'fund' ? fundOf(code) : undefined; return { kind, code, name: s?.name[r.lang] ?? f?.name[r.lang] ?? code, logo: s?.logo ?? f?.logo, price: s?.price ?? f?.price, changePct: s?.change ?? f?.change }; }),
+  'GET /favourites/dividends': (r) => r.state.favourites.flatMap(({ kind, code }) => { const x = kind === 'stock' ? comingOf(code) : undefined; return x ? [{ code, name: stockOf(code)?.name[r.lang] ?? code, ...x }] : []; }),
   'POST /favourites': (r) => { const b = r.body as { kind: FavouriteKind; code: string }; if (!r.state.favourites.some((f) => f.kind === b.kind && f.code === b.code)) r.state.favourites.push(b); },
   'DELETE /favourites/:kind/:code': (r) => { r.state.favourites = r.state.favourites.filter((f) => !(f.kind === r.params[0] && f.code === r.params[1])); },
   'GET /alerts': (r) => r.state.alerts,

@@ -19,6 +19,13 @@ public sealed class Seeder(SeedOptions options)
         var mongo = new MeezanMongoContext(client, options.Storage.MongoDatabase);
         await using var sql = new MeezanDbContext(new DbContextOptionsBuilder<MeezanDbContext>().UseMeezanSqlServer(options.Storage.Sql).Options);
 
+        if (options.OnlyAddedFunds)
+        {
+            await new FundSeeder(sql, mongo, new PriceSeriesStore(mongo), files, log, started).RunAsync(onlyAdded: true, cancellationToken);
+            Report(log, started);
+            return log;
+        }
+
         if (options.Reset)
         {
             Console.WriteLine("Dropping the development databases");
@@ -34,8 +41,8 @@ public sealed class Seeder(SeedOptions options)
         Console.WriteLine("Rows");
         await new ReferenceSeeder(sql, files, log, started).RunAsync(cancellationToken);
         await new StockSeeder(sql, mongo, files, log, started).RunAsync(cancellationToken);
-        await new FundSeeder(sql, mongo, prices, files, log, started).RunAsync(cancellationToken);
-        await new StockHistorySeeder(sql, mongo, prices, files, log, started).RunAsync(cancellationToken);
+        await new FundSeeder(sql, mongo, prices, files, log, started).RunAsync(onlyAdded: false, cancellationToken);
+        await new StockHistorySeeder(sql, prices, new StockEventStore(mongo), files, log).RunAsync(cancellationToken);
 
         var stored = await mongo.PriceSeries.Aggregate().Group(_ => 1, group => new { Years = group.Count(), Days = group.Sum(x => x.Days.Count) }).SingleAsync(cancellationToken);
         log.Count("stored price years", stored.Years);

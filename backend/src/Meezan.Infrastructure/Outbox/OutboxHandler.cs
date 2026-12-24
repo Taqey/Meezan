@@ -9,7 +9,7 @@ using MongoDB.Driver;
 namespace Meezan.Infrastructure.Outbox;
 
 /// <summary>Does what a message says. Running the same message twice leaves the same result.</summary>
-internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, FundNumbersRefresher funds, MeezanMongoContext mongo)
+internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, IStockEventWriter events, FundNumbersRefresher funds, MeezanMongoContext mongo)
 {
     public async Task HandleAsync(OutboxRow row, CancellationToken cancellationToken)
     {
@@ -26,7 +26,15 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
                     await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
                 }
 
-                await cache.RemoveByTagAsync(HistoryTag(recorded), cancellationToken);
+                await cache.RemoveByTagAsync(HistoryTag(recorded.Kind, recorded.Code), cancellationToken);
+                break;
+            case PricesReplaced replaced:
+                await prices.ReplaceAsync(replaced.Kind, replaced.Code, replaced.Points, cancellationToken);
+                await cache.RemoveByTagAsync(HistoryTag(replaced.Kind, replaced.Code), cancellationToken);
+                break;
+            case StockEventsRecorded recorded:
+                await events.RecordAsync(recorded.Events, recorded.Checked, recorded.SeenAt, cancellationToken);
+                foreach (var ticker in recorded.Events.Select(x => x.Ticker).Concat(recorded.Checked).Distinct()) await cache.RemoveByTagAsync(CacheTags.Stock(ticker), cancellationToken);
                 break;
             case ShariahReportChanged report:
                 await WriteReportAsync(report, cancellationToken);
@@ -36,6 +44,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
                 break;
             case FundDetailsFetched details:
                 await WriteDetailsAsync(details, cancellationToken);
+                break;
+            case FundsFound found:
+                await WriteFoundFundsAsync(found, cancellationToken);
                 break;
             case LessonSaved lesson:
                 await WriteLessonAsync(lesson, cancellationToken);
@@ -53,10 +64,10 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         }
     }
 
-    private static string HistoryTag(PricesRecorded recorded) => recorded.Kind switch
+    private static string HistoryTag(PriceSeriesKind kind, string code) => kind switch
     {
-        PriceSeriesKind.Stock => CacheTags.Stock(recorded.Code),
-        PriceSeriesKind.Fund => CacheTags.Fund(recorded.Code),
+        PriceSeriesKind.Stock => CacheTags.Stock(code),
+        PriceSeriesKind.Fund => CacheTags.Fund(code),
         PriceSeriesKind.Index => CacheTags.Indices,
         _ => CacheTags.Assumptions
     };
@@ -75,17 +86,17 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     private async Task WriteDetailsAsync(FundDetailsFetched details, CancellationToken cancellationToken)
     {
         var (set, fund) = (Builders<FundDetailsDocument>.Update, details.Code);
-        var update = set.Set(x => x.UpdatedAt, details.FetchedAt);
-        if (details.Analysis is { } a) update = update.Set(x => x.Analysis, new FundAnalysis { Performance = a.Performance, Risk = a.Risk, Cost = a.Cost, Stability = a.Stability, Total = a.Total, Cagr = a.Cagr, Sharpe = a.Sharpe });
-        if (details.Similar.Count > 0) update = update.Set(x => x.Similar, [.. details.Similar]);
-        await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
+        await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, set.Set(x => x.UpdatedAt, details.FetchedAt), new UpdateOptions { IsUpsert = true }, cancellationToken);
         if (details.DescriptionAr is not null) await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund && !x.IsWrittenByHand, set.Set(x => x.DescriptionAr, details.DescriptionAr).Set(x => x.DescriptionEn, details.DescriptionEn), cancellationToken: cancellationToken);
-
-        // The rank uses the consistency and volatility that came with these details.
-        await funds.RefreshAsync(fund, cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Fund(fund), cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
     }
+
+    private Task WriteFoundFundsAsync(FundsFound found, CancellationToken cancellationToken) => found.Funds.Count == 0 ? Task.CompletedTask : mongo.SourceFunds.BulkWriteAsync(
+        found.Funds.Select(x => new ReplaceOneModel<SourceFundDocument>(
+            Builders<SourceFundDocument>.Filter.Eq(d => d.Id, x.Key),
+            new SourceFundDocument { Id = x.Key, Code = x.Code, Name = x.Name, State = x.State.ToString(), OurCode = x.OurCode, Page = x.Page, UpdatedAt = found.At }) { IsUpsert = true }),
+        cancellationToken: cancellationToken);
 
     private async Task WriteLessonAsync(LessonSaved lesson, CancellationToken cancellationToken)
     {

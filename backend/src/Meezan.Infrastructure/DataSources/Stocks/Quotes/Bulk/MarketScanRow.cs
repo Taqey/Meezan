@@ -1,3 +1,5 @@
+using Meezan.Application.Features.DataSources.Common.Models;
+
 namespace Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 
 public sealed record MarketScanRow(
@@ -10,4 +12,5 @@ public sealed record MarketScanRow(
     decimal? PbRatio,
     decimal? Open = null,
     decimal? High = null,
-    decimal? Low = null);
+    decimal? Low = null,
+    IReadOnlyList<SourceDividend>? Dividends = null);
