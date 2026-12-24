@@ -3640,8 +3640,24 @@
   },
   {
    "code": "IQT",
-   "aboutAr": "صندوق من أكيومن يجمع بين الأسهم المصرية وأدوات الدخل الثابت، ومديره يغيّر نسبة كل منهما حسب السوق.",
-   "aboutEn": "A fund from Acumen that combines Egyptian stocks with fixed income, where the manager changes the share of each with the market.",
+   "aboutAr": "صندوق أسهم نشط من أكيومن، يستثمر أغلبه في الأسهم المصرية، ومديره يحوّل أغلبه لسيولة وأدوات دخل ثابت وقت الأزمات.",
+   "aboutEn": "An active stock fund from Acumen that holds mostly Egyptian stocks, and whose manager moves most of it to cash and fixed income when the market is rough.",
+   "limits": [
+    {
+     "nameAr": "الأسهم",
+     "nameEn": "Stocks",
+     "min": 10,
+     "max": 90,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدوات الدخل الثابت",
+     "nameEn": "Cash and fixed income",
+     "min": 10,
+     "max": 90,
+     "isDefensive": true
+    }
+   ],
    "documents": [
     {
      "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1794340755893-1yevkaan8oq.pdf"

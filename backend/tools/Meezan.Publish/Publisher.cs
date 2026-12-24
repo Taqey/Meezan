@@ -36,6 +36,12 @@ public sealed class Publisher(PublishOptions options)
 
         var waiting = (await context.Database.GetPendingMigrationsAsync(cancellationToken)).Count();
         output.WriteLine($"Both databases answer. Migrations to apply: {waiting}.");
+        if (options.Fund is { } code)
+        {
+            await new FundPublisher(from, options.Target.Sql, fromMongo, toMongo).RunAsync(code, options.Write, output, cancellationToken);
+            return;
+        }
+
         if (!options.Write)
         {
             foreach (var table in Tables) output.WriteLine($"  {table}: {await CountAsync(from, null, table, cancellationToken)}");
