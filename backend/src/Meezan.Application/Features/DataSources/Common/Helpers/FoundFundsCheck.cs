@@ -8,25 +8,29 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 /// <summary>Which funds of the source are not ours. Each one is told once, until its code or its number changes.</summary>
 public static class FoundFundsCheck
 {
+    private const string Egypt = "EG";
+
+    /// <param name="source">Those whose pages are not known yet.</param>
     public static FoundFundsReport Run(IReadOnlyList<SourceFund> source, IReadOnlyList<FundIdentity> ours, IReadOnlyList<FoundFund> remembered)
     {
         var codes = ours.Select(x => x.Code).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var byKey = remembered.ToDictionary(x => x.Key);
         var byCode = remembered.Where(x => x.State != FoundFundState.Ours).GroupBy(x => x.Code, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
         var matcher = new FundMatcher(ours);
-        var (remember, reported, notes, waiting) = (new List<FoundFund>(), new List<string>(), new List<string>(), 0);
+        var (remember, reported, notes, waiting) = (new List<FoundFund>(), new List<string>(), new List<string>(), remembered.Count(x => x.State == FoundFundState.Reported && !codes.Contains(x.Code)));
         foreach (var fund in source)
         {
             var known = byKey.GetValueOrDefault(KeyOf(fund)) ?? byCode.GetValueOrDefault(fund.Code);
             if (codes.Contains(fund.Code))
             {
-                if (known is not { State: FoundFundState.Ours } || known.OurCode != fund.Code) remember.Add(ToFound(fund, FoundFundState.Ours, fund.Code));
+                if (known is not { State: FoundFundState.Ours } || known.OurCode != fund.Code || known.Page != fund.Page) remember.Add(ToFound(fund, FoundFundState.Ours, fund.Code));
                 continue;
             }
 
-            if (known is { State: not FoundFundState.Ours })
+            if (known is { State: not FoundFundState.Ours }) continue;
+            if (fund.Country is { } country && country != Egypt)
             {
-                if (known.State == FoundFundState.Reported) waiting++;
+                remember.Add(ToFound(fund, FoundFundState.Ignored, null));
                 continue;
             }
 
@@ -50,7 +54,7 @@ public static class FoundFundsCheck
         };
     }
 
-    public static FoundFund ToFound(SourceFund fund, FoundFundState state, string? ourCode) => new(KeyOf(fund), fund.Code, fund.NameAr, state, ourCode);
+    public static FoundFund ToFound(SourceFund fund, FoundFundState state, string? ourCode) => new(KeyOf(fund), fund.Code, fund.NameAr, state, ourCode, fund.Page ?? "");
 
     public static FundIdentity ToIdentity(SourceFund fund) =>
         new(fund.Code, fund.NameAr, fund.NameEn, fund.Currency, fund.ManagerCode, fund.IsShariah, FundClassifier.Classify(fund.Kind, fund.Currency, fund.NameAr, fund.NameEn, null)?.Top);

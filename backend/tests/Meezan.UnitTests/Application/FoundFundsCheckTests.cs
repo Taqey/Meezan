@@ -45,6 +45,14 @@ public sealed class FoundFundsCheckTests
     }
 
     [Fact]
+    public void Funds_of_other_countries_are_remembered_without_a_word()
+    {
+        var report = FoundFundsCheck.Run([Source(9, "SPWO", "صندوق SP للأسهم العالمية", "SP Funds World ETF", country: "US")], OurFunds.All, []);
+
+        Assert.Equal((0, FoundFundState.Ignored), (report.Reported.Count, Assert.Single(report.ToRemember).State));
+    }
+
+    [Fact]
     public void A_fund_that_was_added_since_is_ours()
     {
         var remembered = FoundFundsCheck.Run([New], OurFunds.All, []).ToRemember;
@@ -54,6 +62,6 @@ public sealed class FoundFundsCheckTests
         Assert.Equal((0, FoundFundState.Ours), (report.Reported.Count, Assert.Single(report.ToRemember).State));
     }
 
-    private static SourceFund Source(long id, string code, string nameAr, string nameEn, bool isShariah = false) =>
-        new(id, code, nameAr, nameEn, "equity", "EGP", isShariah, true, null, null, null, null, "BELTONE", null, null, null, null, 10, null, null, null);
+    private static SourceFund Source(long id, string code, string nameAr, string nameEn, bool isShariah = false, string country = "EG") =>
+        new(id, code, nameAr, nameEn, "equity", "EGP", isShariah, true, null, null, null, null, "BELTONE", null, null, null, null, 10, new(2026, 12, 23), code.ToLowerInvariant(), null, country);
 }

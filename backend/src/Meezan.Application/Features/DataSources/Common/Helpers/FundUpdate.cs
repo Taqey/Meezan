@@ -14,52 +14,42 @@ public static class FundUpdate
     /// <summary>Past this many times the last price it is a mix-up of pounds and piasters, not a move.</summary>
     private const decimal WrongUnit = 10;
 
-    /// <summary>With less than half of our funds, or half of them without a price, the answer is broken and nothing is written.</summary>
-    public static bool IsUsable(IReadOnlyCollection<Fund> funds, IReadOnlyDictionary<string, SourceFund> source)
-    {
-        var known = funds.Where(f => source.ContainsKey(f.Code)).ToList();
-        return known.Count > 0 && known.Count * 2 >= funds.Count && known.Count(f => source[f.Code].Price is null) * 2 <= known.Count;
-    }
+    /// <summary>A fund that moved more than this since our last price is looked at by a person first.</summary>
+    private const decimal WildMove = 0.30m;
+    private const decimal WildSteadyMove = 0.10m;
 
-    /// <summary>The source is asked for one month, or for everything when our last price is close to a month old, so no hole is left.</summary>
-    public static bool NeedsOnlyLastMonth(Fund fund, DateOnly today) => fund.Performance is { } ours && ours.PriceOn > today.AddDays(-25);
+    /// <summary>After this long the fund may really have moved that far, and it must not stay stuck.</summary>
+    private const int LongGapDays = 90;
 
-    /// <summary>
-    /// The days to store out of the source's recent history. Its undated current price is never used: in December it was still the one of October.
-    /// Nothing comes back, and the note says why, when the prices cannot be believed or are older than ours.
-    /// </summary>
-    public static async Task<IReadOnlyList<PricePoint>> NewDaysAsync(Fund fund, IReadOnlyList<PricePoint> points, IPriceGaps gaps, Action<string> skip, CancellationToken cancellationToken)
+    /// <summary>The price of the page, when it is one to store. Otherwise the note says why not, or nothing when we already have it.</summary>
+    public static async Task<PricePoint?> NewDayAsync(Fund fund, SourceFund from, DateOnly today, IPriceGaps gaps, Action<string> note, Action<string> skip, CancellationToken cancellationToken)
     {
         var ours = fund.Performance;
-        if (points.Count == 0)
+        if (from.Price is not { } value || from.PriceOn is not { } day)
         {
-            skip($"{fund.Code}: REVIEW, no price with a date at the source{(ours is null ? "" : $", so the one of {ours.PriceOn:yyyy-MM-dd} stays")}.");
-            return [];
+            skip($"{fund.Code}: REVIEW, no price with a day at the source{(ours is null ? "" : $", so the one of {ours.PriceOn:yyyy-MM-dd} stays")}.");
+            return null;
         }
 
-        var last = points[^1];
-        if (ours is not null && last.Day < ours.PriceOn)
+        var point = PriceCleaner.FixUnits([new(day, value)], ours?.Price ?? value, text => note($"{fund.Code}: {text}"))[0];
+        if (Refusal(fund.Code, ours, point, from.Kind, today) is { } reason)
         {
-            skip($"{fund.Code}: the last price at the source is of {last.Day:yyyy-MM-dd}, older than ours of {ours.PriceOn:yyyy-MM-dd}.");
-            return [];
+            skip(reason);
+            return null;
         }
 
-        if (ours is not null && (last.Price > ours.Price * WrongUnit || last.Price < ours.Price / WrongUnit))
-        {
-            skip($"{fund.Code}: REVIEW, the source says {last.Price:0.####} and our last price is {ours.Price:0.####}.");
-            return [];
-        }
-
-        // An older day that differs stays as we cleaned it; the last one may have been corrected at the source.
-        var found = await gaps.CompareAsync(fund.Code, points, cancellationToken);
-        return [.. found.Missing, .. found.Different.Where(p => p.Day == last.Day)];
+        var found = await gaps.CompareAsync(fund.Code, [point], cancellationToken);
+        return found.Missing.Concat(found.Different).Cast<PricePoint?>().FirstOrDefault();
     }
 
-    /// <summary>The source's own returns, only until our prices reach back far enough. The stored prices replace them by the rule of the chart.</summary>
-    private static void ApplyProviderReturns(FundPerformance numbers, SourceFund from)
+    private static string? Refusal(string code, FundPerformance? ours, PricePoint point, string? kind, DateOnly today)
     {
-        if (numbers.Return1YSource != ReturnSource.History && from.Return1Y is { } year) (numbers.Return1Y, numbers.Return1YSource) = (year, ReturnSource.Provider);
-        if (numbers.Return3YSource != ReturnSource.History && from.Return3Y is { } three) (numbers.Return3Y, numbers.Return3YSource) = (three, ReturnSource.Provider);
+        if (point.Day > today) return $"{code}: REVIEW, the price is of {point.Day:yyyy-MM-dd}, which has not come.";
+        if (ours is null) return null;
+        if (point.Day < ours.PriceOn) return $"{code}: the last price at the source is of {point.Day:yyyy-MM-dd}, older than ours of {ours.PriceOn:yyyy-MM-dd}.";
+        var (move, limit) = (Math.Abs(point.Price / ours.Price - 1), FundKinds.IsSteady(kind) ? WildSteadyMove : WildMove);
+        var isWild = move > limit && point.Day.DayNumber - ours.PriceOn.DayNumber < LongGapDays;
+        return isWild || point.Price > ours.Price * WrongUnit || point.Price < ours.Price / WrongUnit ? $"{code}: REVIEW, the source says {point.Price:0.####} on {point.Day:yyyy-MM-dd} and our last price is {ours.Price:0.####} on {ours.PriceOn:yyyy-MM-dd}." : null;
     }
 
     /// <summary>For a fund that is being added: official names, and risk, fee and minimum where it has none.</summary>
@@ -68,9 +58,7 @@ public static class FundUpdate
         (fund.OfficialNameAr, fund.OfficialNameEn, fund.Currency) = (from.NameAr, from.NameEn ?? fund.OfficialNameEn, from.Currency);
         (fund.RiskLevel, fund.ManagementFeePct, fund.InceptionOn) = (fund.RiskLevel ?? from.RiskLevel, fund.ManagementFeePct ?? from.FeePct, fund.InceptionOn ?? from.InceptionOn);
         if (fund.MinimumAr is null) (fund.MinimumAr, fund.MinimumEn) = MinimumInvestment.Read(from.Minimum, from.Currency);
-        if (fund.Performance is not { } numbers) return;
-        numbers.Size = from.Size ?? numbers.Size;
-        ApplyProviderReturns(numbers, from);
+        if (fund.Performance is { } numbers) numbers.Size = from.Size ?? numbers.Size;
     }
 
     /// <summary>Leaves a hand-made choice alone, and one that is already more exact than what the source tells, unless the kind itself changed.</summary>

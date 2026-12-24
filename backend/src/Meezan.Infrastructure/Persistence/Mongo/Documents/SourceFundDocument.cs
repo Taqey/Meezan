@@ -9,5 +9,8 @@ public sealed class SourceFundDocument
     public required string Name { get; init; }
     public required string State { get; init; }
     public string? OurCode { get; init; }
+
+    /// <summary>The last part of its address.</summary>
+    public required string Page { get; init; }
     public DateTime UpdatedAt { get; init; }
 }

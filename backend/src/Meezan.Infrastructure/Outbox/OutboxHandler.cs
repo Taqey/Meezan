@@ -87,7 +87,7 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     private Task WriteFoundFundsAsync(FundsFound found, CancellationToken cancellationToken) => found.Funds.Count == 0 ? Task.CompletedTask : mongo.SourceFunds.BulkWriteAsync(
         found.Funds.Select(x => new ReplaceOneModel<SourceFundDocument>(
             Builders<SourceFundDocument>.Filter.Eq(d => d.Id, x.Key),
-            new SourceFundDocument { Id = x.Key, Code = x.Code, Name = x.Name, State = x.State.ToString(), OurCode = x.OurCode, UpdatedAt = found.At }) { IsUpsert = true }),
+            new SourceFundDocument { Id = x.Key, Code = x.Code, Name = x.Name, State = x.State.ToString(), OurCode = x.OurCode, Page = x.Page, UpdatedAt = found.At }) { IsUpsert = true }),
         cancellationToken: cancellationToken);
 
     private async Task WriteLessonAsync(LessonSaved lesson, CancellationToken cancellationToken)

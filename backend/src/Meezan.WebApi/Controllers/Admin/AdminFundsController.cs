@@ -2,7 +2,6 @@ using MediatR;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.DataSources.Commands.AddFunds;
 using Meezan.Application.Features.DataSources.Commands.DecideFoundFund;
-using Meezan.Application.Features.DataSources.Commands.FillFundHistory;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Application.Features.DataSources.Common.Dtos;
 using Meezan.Application.Features.Funds.Commands.EvictFundCache;
@@ -77,14 +76,6 @@ public sealed class AdminFundsController(IMediator mediator, ILogger<AdminFundsC
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpMessageResponse>> DecideFound(string code, DecideFoundFundBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new DecideFoundFundCommand(code, body.SameAs), cancellationToken), logger);
-
-    /// <summary>Adds the missing days of up to three funds now.</summary>
-    [HttpPost("funds/refresh/history")]
-    [ProducesResponseType<ApiHttpResponse<SyncResultDto>>(StatusCodes.Status200OK)]
-    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> FillHistory(FillHistoryBody body, CancellationToken cancellationToken) =>
-        this.Reply(await mediator.Send(new FillFundHistoryCommand(body.Codes ?? [], body.Overwrite), cancellationToken), logger);
 
     /// <summary>Drops every cached answer about funds, after a change made outside this API.</summary>
     [HttpDelete("funds/cache")]
