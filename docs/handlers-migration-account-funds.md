@@ -37,17 +37,17 @@ Categories, types and classification nodes said the same thing three times. `mar
 
 | Old handler | Now | Notes |
 | :-- | :-- | :-- |
-| `RunFundPriceSync` | `Sync/RefreshFundPrices`, job `fund-prices` · `POST funds/refresh/prices` | Stores the days we miss from the source's dated history, never its undated current price; returns and rank follow from the stored prices. Writes nothing when less than half of our funds arrive. A price 10 times away from the last one is reported, not stored |
+| `RunFundPriceSync` | `Sync/RefreshFundPrices`, job `fund-prices` · `POST funds/refresh/prices` | Stores the price of the public page of each fund on the day the page says. Without a day nothing is stored; a price too far from ours is reported, not stored. Stops when the site refuses |
 | `RunFundSync` | Removed | Only prices are pulled (owner, 24 December). See `removed-code.md` |
 | `CheckNewFunds` | `Sync/CheckNewFunds`, job `new-funds`; `Sync/AddFunds` · `POST funds/found/add` `{ codes, evenIfSame }`; `Sync/DecideFoundFund` · `PUT funds/found/{code}` `{ sameAs }` | The check only reports, each fund once: read it in `GET sync-runs?source=new-funds`. Adding is by code, up to 3 at once, and one that is probably ours needs `evenIfSame`. Closing without `sameAs` means not wanted |
-| `BackfillFundPriceHistory`, `FetchFundMissingPrices`, `CommitFundHistoricalData`, `PreviewFundHistoricalData` | `Sync/FillFundHistory` · `POST funds/refresh/history` | By hand only, up to 3 funds at once. Adds missing days and reports how many differ. `overwrite` replaces them. Wrong units and lone spikes are cleaned first |
+| `BackfillFundPriceHistory`, `FetchFundMissingPrices`, `CommitFundHistoricalData`, `PreviewFundHistoricalData` | Removed | The public pages carry only the latest price |
 | `BackfillFundLogos` | Removed | Logos are approved files in the repository; the fund form sets the path |
 | `GetFundSyncSettings`, `UpdateFundSyncSettings`, `GetFundSyncStatus` | `Jobs/GetJobs`, `Jobs/UpdateJob` | Same jobs page as the market jobs |
 | `GetFundSyncHistory`, `GetFundSyncRunDetails`, `GetLatestFundSyncRun` | `Sync/GetSyncRuns` · `GET sync-runs` | |
 | `ClearFundCache` | `Funds/EvictFundCache` · `DELETE funds/cache` | Only for a change made outside this API |
 | `RebuildFundCache`, `GetFundCacheStatus` | Removed | The cache fills itself on the next read |
 
-Fund jobs are off until turned on, like the others. Funds are matched by code; SNDUK's own number comes with its list.
+Fund jobs are off until turned on, like the others. A fund is found by its page: `DataSources/Catalog/FundPages.json` for the first 172, `source_funds` for those added later.
 
 ## Auth
 

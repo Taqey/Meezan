@@ -120,9 +120,10 @@ Owner decision: the pull is on prices only, with a separate check for funds we d
 | Removed | Now |
 | :-- | :-- |
 | `RefreshFundDetails`, job `fund-details`, `POST /admin/funds/refresh/details` | Nothing refreshes names, fee, size, risk, category, descriptions, analysis or similar funds. The admin form changes what it owns |
-| Job `fund-history` | `POST /admin/funds/refresh/history`, by hand. The price job also asks for the whole history of a fund whose last price is 25 days old or more |
+| `FillFundHistory`, job `fund-history`, `POST /admin/funds/refresh/history` | Nothing. The public pages carry only the latest price |
+| `FundApiClient`, its answer shapes and tests: the source's `/api/*`, which its robots.txt forbids | `FundPageClient` and `FundPageParser` read the public pages |
 | `AddNewFunds`, which added every fund it did not know | `CheckNewFunds` reports, `AddFunds` adds by code |
 | `GetAnalysisAsync`, `GetSimilarAsync`, `SourceFundAnalysis`, `FundScores` and their answer shapes in the client | Nothing. Stored analysis and similar funds stay in `fund_details` |
-| The source's yearly returns written by the price job | Returns come from our own prices. A fund that is being added still gets the source's until ours reach back far enough |
+| The source's yearly returns written by the price job | Returns come from our own prices only |
 
 Stored columns and documents were not touched. An old `JobSettings` row of a removed job is ignored.
