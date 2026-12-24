@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Models;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

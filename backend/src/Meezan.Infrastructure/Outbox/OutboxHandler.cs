@@ -2,8 +2,8 @@ using Meezan.Application.Common.Events;
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Models;
-using Meezan.Infrastructure.NoSqlV1;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Outbox;

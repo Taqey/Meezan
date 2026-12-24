@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Indices.Common.Models;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.Indices.Common.Helpers;
 

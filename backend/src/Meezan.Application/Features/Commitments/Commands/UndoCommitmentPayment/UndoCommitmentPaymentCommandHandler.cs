@@ -5,7 +5,8 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Money;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Commitments.Commands.UndoCommitmentPayment;
 

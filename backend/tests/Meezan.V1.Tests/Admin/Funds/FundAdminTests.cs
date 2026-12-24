@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;

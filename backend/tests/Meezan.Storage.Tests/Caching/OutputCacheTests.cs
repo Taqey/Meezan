@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Infrastructure.CachingV1.OutputCaching;
+using Meezan.Infrastructure.Caching.OutputCaching;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
 using Meezan.Storage.Tests.Support;
 using Microsoft.AspNetCore.Builder;

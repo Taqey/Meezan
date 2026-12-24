@@ -24,7 +24,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Meezan.Domain.App.Alert", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.Alert", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -81,7 +81,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.DeviceToken", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.DeviceToken", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -124,7 +124,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.Favourite", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.Favourite", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -171,7 +171,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.JobSetting", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.System.JobSetting", b =>
                 {
                     b.Property<string>("Name")
                         .HasMaxLength(60)
@@ -205,7 +205,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("JobSettings", "app");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.LegalAcceptance", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.LegalAcceptance", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -234,7 +234,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("LegalAcceptances", "app");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.LegalDocument", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Platform.LegalDocument", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -281,7 +281,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.LessonProgress", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.LessonProgress", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -305,7 +305,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.OutboxMessage", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Platform.OutboxMessage", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -355,7 +355,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.SupportMessage", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Platform.SupportMessage", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -404,7 +404,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.SystemSetting", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.System.SystemSetting", b =>
                 {
                     b.Property<string>("Key")
                         .HasMaxLength(100)
@@ -432,7 +432,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("SystemSettings", "app");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.UserSettings", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.UserSettings", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -473,7 +473,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Assistant.Assessment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Assistant.Assessment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -540,7 +540,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Assistant.Assumption", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Assistant.Assumption", b =>
                 {
                     b.Property<string>("Key")
                         .HasMaxLength(60)
@@ -570,7 +570,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("Assumptions", "assistant");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Assistant.SavedDecision", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Assistant.SavedDecision", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -607,7 +607,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.PersonalDetails", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.PersonalDetails", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -652,7 +652,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.RecoveryCode", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.RecoveryCode", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -685,7 +685,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("RecoveryCodes", "identity");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.RefreshToken", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.RefreshToken", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -730,7 +730,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.AssetManager", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.AssetManager", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -765,7 +765,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("AssetManagers", "market");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Fund", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.Fund", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -868,7 +868,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundCategory", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundCategory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -918,7 +918,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundCategoryAssignment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundCategoryAssignment", b =>
                 {
                     b.Property<int>("FundId")
                         .HasColumnType("int");
@@ -949,7 +949,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundPerformance", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundPerformance", b =>
                 {
                     b.Property<int>("FundId")
                         .HasColumnType("int");
@@ -1021,7 +1021,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.GoldQuote", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Platform.GoldQuote", b =>
                 {
                     b.Property<byte>("Karat")
                         .HasColumnType("tinyint");
@@ -1052,7 +1052,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.IndexConstituent", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Indices.IndexConstituent", b =>
                 {
                     b.Property<int>("IndexId")
                         .HasColumnType("int");
@@ -1074,7 +1074,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.MarketIndex", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Indices.MarketIndex", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1126,7 +1126,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("Indices", "market");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Sector", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.Sector", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1165,7 +1165,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("Sectors", "market");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.ShariahOpinion", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Shariah.ShariahOpinion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1216,7 +1216,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.ShariahVerdict", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Shariah.ShariahVerdict", b =>
                 {
                     b.Property<int>("StockId")
                         .HasColumnType("int");
@@ -1286,7 +1286,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Stock", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.Stock", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1359,7 +1359,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockFundamentals", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockFundamentals", b =>
                 {
                     b.Property<int>("StockId")
                         .HasColumnType("int");
@@ -1422,7 +1422,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockLevels", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockLevels", b =>
                 {
                     b.Property<int>("StockId")
                         .HasColumnType("int");
@@ -1459,7 +1459,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockQuote", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockQuote", b =>
                 {
                     b.Property<int>("StockId")
                         .HasColumnType("int");
@@ -1509,7 +1509,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockValuation", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockValuation", b =>
                 {
                     b.Property<int>("StockId")
                         .HasColumnType("int");
@@ -1550,7 +1550,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Commitment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Commitment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1655,7 +1655,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.CommitmentPayment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.CommitmentPayment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1714,7 +1714,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Expense", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Expense", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1776,7 +1776,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.ExpenseCategory", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.ExpenseCategory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1842,7 +1842,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Holding", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Holding", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1889,7 +1889,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.IncomeSource", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.IncomeSource", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1941,7 +1941,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.MoneySetup", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.MoneySetup", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -1980,7 +1980,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Payment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Payment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -2041,7 +2041,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Period", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Period", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -2109,7 +2109,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.PortfolioPick", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.PortfolioPick", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -2128,7 +2128,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("PortfolioPicks", "money");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.SavingsAccount", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.SavingsAccount", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -2195,7 +2195,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.SavingsMovement", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.SavingsMovement", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -2464,14 +2464,14 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("UserTokens", "identity");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.Alert", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.Alert", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Fund", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.Fund", null)
                         .WithMany()
                         .HasForeignKey("FundId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithMany()
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -2483,7 +2483,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.DeviceToken", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.DeviceToken", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2492,14 +2492,14 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.Favourite", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.Favourite", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Fund", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.Fund", null)
                         .WithMany()
                         .HasForeignKey("FundId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithMany()
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -2511,9 +2511,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.LegalAcceptance", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.LegalAcceptance", b =>
                 {
-                    b.HasOne("Meezan.Domain.App.LegalDocument", null)
+                    b.HasOne("Meezan.Domain.Entities.Platform.LegalDocument", null)
                         .WithMany()
                         .HasForeignKey("LegalDocumentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2526,7 +2526,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.LessonProgress", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.LessonProgress", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2535,7 +2535,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.SupportMessage", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Platform.SupportMessage", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2544,16 +2544,16 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.App.UserSettings", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.UserSettings", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithOne()
-                        .HasForeignKey("Meezan.Domain.App.UserSettings", "UserId")
+                        .HasForeignKey("Meezan.Domain.Entities.Users.UserSettings", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Assistant.Assessment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Assistant.Assessment", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2562,7 +2562,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Assistant.SavedDecision", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Assistant.SavedDecision", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2571,16 +2571,16 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.PersonalDetails", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.PersonalDetails", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithOne()
-                        .HasForeignKey("Meezan.Domain.Identity.PersonalDetails", "UserId")
+                        .HasForeignKey("Meezan.Domain.Entities.Users.PersonalDetails", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.RecoveryCode", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.RecoveryCode", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2589,7 +2589,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Identity.RefreshToken", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Users.RefreshToken", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2598,15 +2598,15 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Fund", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.Fund", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.AssetManager", "AssetManager")
+                    b.HasOne("Meezan.Domain.Entities.Funds.AssetManager", "AssetManager")
                         .WithMany()
                         .HasForeignKey("AssetManagerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Meezan.Domain.Market.MarketIndex", null)
+                    b.HasOne("Meezan.Domain.Entities.Indices.MarketIndex", null)
                         .WithMany()
                         .HasForeignKey("TracksIndexId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2614,74 +2614,74 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Navigation("AssetManager");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundCategory", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundCategory", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.FundCategory", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.FundCategory", null)
                         .WithMany()
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundCategoryAssignment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundCategoryAssignment", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.FundCategory", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.FundCategory", null)
                         .WithMany()
                         .HasForeignKey("FundCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Meezan.Domain.Market.Fund", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.Fund", null)
                         .WithOne("Category")
-                        .HasForeignKey("Meezan.Domain.Market.FundCategoryAssignment", "FundId")
+                        .HasForeignKey("Meezan.Domain.Entities.Funds.FundCategoryAssignment", "FundId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.FundPerformance", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.FundPerformance", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Fund", null)
+                    b.HasOne("Meezan.Domain.Entities.Funds.Fund", null)
                         .WithOne("Performance")
-                        .HasForeignKey("Meezan.Domain.Market.FundPerformance", "FundId")
+                        .HasForeignKey("Meezan.Domain.Entities.Funds.FundPerformance", "FundId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.IndexConstituent", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Indices.IndexConstituent", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.MarketIndex", null)
+                    b.HasOne("Meezan.Domain.Entities.Indices.MarketIndex", null)
                         .WithMany("Constituents")
                         .HasForeignKey("IndexId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithMany()
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.ShariahOpinion", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Shariah.ShariahOpinion", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithMany()
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.ShariahVerdict", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Shariah.ShariahVerdict", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithOne("Shariah")
-                        .HasForeignKey("Meezan.Domain.Market.ShariahVerdict", "StockId")
+                        .HasForeignKey("Meezan.Domain.Entities.Shariah.ShariahVerdict", "StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Stock", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.Stock", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Sector", "Sector")
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Sector", "Sector")
                         .WithMany()
                         .HasForeignKey("SectorId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2689,43 +2689,43 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Navigation("Sector");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockFundamentals", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockFundamentals", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithOne("Fundamentals")
-                        .HasForeignKey("Meezan.Domain.Market.StockFundamentals", "StockId")
+                        .HasForeignKey("Meezan.Domain.Entities.Stocks.StockFundamentals", "StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockLevels", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockLevels", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithOne("Levels")
-                        .HasForeignKey("Meezan.Domain.Market.StockLevels", "StockId")
+                        .HasForeignKey("Meezan.Domain.Entities.Stocks.StockLevels", "StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockQuote", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockQuote", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithOne("Quote")
-                        .HasForeignKey("Meezan.Domain.Market.StockQuote", "StockId")
+                        .HasForeignKey("Meezan.Domain.Entities.Stocks.StockQuote", "StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.StockValuation", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.StockValuation", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithOne("Valuation")
-                        .HasForeignKey("Meezan.Domain.Market.StockValuation", "StockId")
+                        .HasForeignKey("Meezan.Domain.Entities.Stocks.StockValuation", "StockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Commitment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Commitment", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2734,9 +2734,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.CommitmentPayment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.CommitmentPayment", b =>
                 {
-                    b.HasOne("Meezan.Domain.Money.Commitment", "Commitment")
+                    b.HasOne("Meezan.Domain.Entities.Money.Commitment", "Commitment")
                         .WithMany()
                         .HasForeignKey("CommitmentId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -2751,9 +2751,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Navigation("Commitment");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Expense", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Expense", b =>
                 {
-                    b.HasOne("Meezan.Domain.Money.ExpenseCategory", null)
+                    b.HasOne("Meezan.Domain.Entities.Money.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2766,17 +2766,17 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.ExpenseCategory", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.ExpenseCategory", b =>
                 {
-                    b.HasOne("Meezan.Domain.Money.ExpenseCategory", null)
+                    b.HasOne("Meezan.Domain.Entities.Money.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Holding", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Holding", b =>
                 {
-                    b.HasOne("Meezan.Domain.Money.SavingsAccount", "SavingsAccount")
+                    b.HasOne("Meezan.Domain.Entities.Money.SavingsAccount", "SavingsAccount")
                         .WithMany()
                         .HasForeignKey("SavingsAccountId")
                         .OnDelete(DeleteBehavior.NoAction);
@@ -2790,7 +2790,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Navigation("SavingsAccount");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.IncomeSource", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.IncomeSource", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2799,16 +2799,16 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.MoneySetup", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.MoneySetup", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithOne()
-                        .HasForeignKey("Meezan.Domain.Money.MoneySetup", "UserId")
+                        .HasForeignKey("Meezan.Domain.Entities.Money.MoneySetup", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Payment", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Payment", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2817,7 +2817,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.Period", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.Period", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2826,9 +2826,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.PortfolioPick", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.PortfolioPick", b =>
                 {
-                    b.HasOne("Meezan.Domain.Market.Stock", null)
+                    b.HasOne("Meezan.Domain.Entities.Stocks.Stock", null)
                         .WithMany()
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2841,7 +2841,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.SavingsAccount", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.SavingsAccount", b =>
                 {
                     b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
                         .WithMany()
@@ -2850,19 +2850,19 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Money.SavingsMovement", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.SavingsMovement", b =>
                 {
-                    b.HasOne("Meezan.Domain.Money.Commitment", "Commitment")
+                    b.HasOne("Meezan.Domain.Entities.Money.Commitment", "Commitment")
                         .WithMany()
                         .HasForeignKey("CommitmentId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("Meezan.Domain.Money.Payment", "Payment")
+                    b.HasOne("Meezan.Domain.Entities.Money.Payment", "Payment")
                         .WithMany()
                         .HasForeignKey("PaymentId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("Meezan.Domain.Money.SavingsAccount", "SavingsAccount")
+                    b.HasOne("Meezan.Domain.Entities.Money.SavingsAccount", "SavingsAccount")
                         .WithMany()
                         .HasForeignKey("SavingsAccountId")
                         .OnDelete(DeleteBehavior.NoAction);
@@ -2931,19 +2931,19 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Fund", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Funds.Fund", b =>
                 {
                     b.Navigation("Category");
 
                     b.Navigation("Performance");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.MarketIndex", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Indices.MarketIndex", b =>
                 {
                     b.Navigation("Constituents");
                 });
 
-            modelBuilder.Entity("Meezan.Domain.Market.Stock", b =>
+            modelBuilder.Entity("Meezan.Domain.Entities.Stocks.Stock", b =>
                 {
                     b.Navigation("Fundamentals");
 

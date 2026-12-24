@@ -1,4 +1,4 @@
-using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Infrastructure.Persistence.Mongo;
 using MongoDB.Driver;
 
 namespace Meezan.Storage.Tests.Support;

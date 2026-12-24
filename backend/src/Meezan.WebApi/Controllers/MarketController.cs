@@ -1,0 +1,60 @@
+using MediatR;
+using Meezan.Application.Features.Indices.Common.Dtos;
+using Meezan.Application.Features.Indices.Queries.GetIndices;
+using Meezan.Application.Features.Market.Common.Dtos;
+using Meezan.Application.Features.Market.Queries.GetMap;
+using Meezan.Application.Features.Market.Queries.Search;
+using Meezan.Application.Features.Shariah.Queries.CalculatePurification;
+using Meezan.Application.Features.Stocks.Common.Dtos;
+using Meezan.Application.Features.Stocks.Queries.GetSectors;
+using Meezan.Infrastructure.Caching.OutputCaching;
+using Meezan.WebApi.Responses;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
+
+namespace Meezan.WebApi.Controllers;
+
+/// <summary>Indices, sectors, maps, search and purification.</summary>
+[ApiController]
+[Route("api/v1/market")]
+[Produces("application/json")]
+public sealed class MarketController(IMediator mediator, ILogger<MarketController> logger) : ControllerBase
+{
+    /// <summary>Indices with today's change.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Overview)]
+    [HttpGet("indices")]
+    [ProducesResponseType<ApiHttpResponse<IReadOnlyList<IndexRowDto>>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<IndexRowDto>>>> GetIndices(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetIndicesQuery(), cancellationToken), logger);
+
+    /// <summary>Sectors with today's change.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Overview)]
+    [HttpGet("sectors")]
+    [ProducesResponseType<ApiHttpResponse<IReadOnlyList<SectorRowDto>>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<SectorRowDto>>>> GetSectors(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetSectorsQuery(), cancellationToken), logger);
+
+    /// <summary>Tiles sized by market value: indices, sectors, index:{code} or sector:{id}.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Overview)]
+    [HttpGet("map")]
+    [ProducesResponseType<ApiHttpResponse<IReadOnlyList<MapTileDto>>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<MapTileDto>>>> GetMap(string of, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetMapQuery(of), cancellationToken), logger);
+
+    /// <summary>Five stocks and five funds.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Search)]
+    [HttpGet("search")]
+    [ProducesResponseType<ApiHttpResponse<SearchDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ApiHttpResponse<SearchDto>>> Search(string q, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new SearchQuery(q), cancellationToken), logger);
+
+    /// <summary>How much of the income to give away, by the chosen method.</summary>
+    [HttpPost("purification")]
+    [ProducesResponseType<ApiHttpResponse<PurificationDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<PurificationDto>>> CalculatePurification(PurificationBody body, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new CalculatePurificationQuery(body), cancellationToken), logger);
+}

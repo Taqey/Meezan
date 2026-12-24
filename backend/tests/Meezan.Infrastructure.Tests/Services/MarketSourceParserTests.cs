@@ -1,4 +1,5 @@
-using Meezan.Infrastructure.Integrations.Scraping.Clients;
+using Meezan.Infrastructure.DataSources.Stocks.Page;
+using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 
 namespace Meezan.Infrastructure.Tests.Services;
 

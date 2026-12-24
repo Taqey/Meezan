@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Admin;
 using Meezan.Application.Features.Stocks.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.Stocks.Common.Helpers;
 

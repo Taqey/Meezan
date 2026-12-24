@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.NoSqlV1;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Meezan.Migrate.Old;
 using MongoDB.Driver;
 using System.Text.Json;

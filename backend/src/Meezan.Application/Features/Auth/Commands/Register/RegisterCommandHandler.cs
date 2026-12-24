@@ -5,9 +5,10 @@ using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Auth.Common.Models;
-using Meezan.Domain.App;
-using Meezan.Domain.Identity;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Platform;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Auth.Commands.Register;
 

@@ -7,8 +7,8 @@ using Meezan.Application.Common.Money;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Assistant.Common.Helpers;
 using Meezan.Application.Features.Commitments.Common.Helpers;
-using Meezan.Domain.Assistant.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.Assistant;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Assistant.Queries.GetAssistant;
 

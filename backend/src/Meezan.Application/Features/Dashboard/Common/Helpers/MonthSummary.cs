@@ -1,8 +1,9 @@
 using Meezan.Application.Common.Money;
 using Meezan.Application.Features.Dashboard.Common.Dtos;
 using Meezan.Application.Features.Income.Common.Helpers;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Common.Helpers;
 

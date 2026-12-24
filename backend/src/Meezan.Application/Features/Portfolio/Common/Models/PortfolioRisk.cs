@@ -1,4 +1,4 @@
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Services.Stocks;
 
 namespace Meezan.Application.Features.Portfolio.Common.Models;
 

@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Commitments.Common.Helpers;
 

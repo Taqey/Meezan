@@ -1,4 +1,4 @@
-using Meezan.Domain.Assistant;
+using Meezan.Domain.Constants;
 
 namespace Meezan.Seed.Reference;
 

@@ -1,4 +1,5 @@
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Enums.Stocks;
 using System.Globalization;
 
 namespace Meezan.Application.Features.Stocks.Common.Models;

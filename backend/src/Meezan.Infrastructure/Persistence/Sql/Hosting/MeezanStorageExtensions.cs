@@ -1,9 +1,9 @@
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Infrastructure.CachingV1;
-using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Infrastructure.Caching;
 using Meezan.Infrastructure.Outbox;
+using Meezan.Infrastructure.Persistence.Mongo;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

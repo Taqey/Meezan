@@ -7,7 +7,7 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Shariah.Common.Helpers;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Commands.SaveOpinion;
 

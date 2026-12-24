@@ -1,7 +1,8 @@
 using Meezan.Application.Features.Savings.Common.Helpers;
-using Meezan.Domain.App;
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Assistant;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Money;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Meezan.Migrate.Old;

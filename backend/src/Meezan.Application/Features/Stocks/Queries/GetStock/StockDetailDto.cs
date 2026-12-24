@@ -1,5 +1,6 @@
 using Meezan.Application.Features.Market.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Shariah;
 
 namespace Meezan.Application.Features.Stocks.Queries.GetStock;
 

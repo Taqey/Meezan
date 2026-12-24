@@ -1,5 +1,6 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Domain.Enums.Platform;
 using Meezan.Infrastructure.Persistence.Sql;
 
 namespace Meezan.V1.Tests.Support;

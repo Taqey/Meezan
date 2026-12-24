@@ -16,7 +16,7 @@ public sealed partial class SqlGuardTests
     public void Values_go_in_as_parameters_not_into_the_text() =>
         Assert.Empty(ReadServiceFiles().Where(f => BuiltSql().IsMatch(File.ReadAllText(f))).Select(Path.GetFileName));
 
-    private static IEnumerable<string> ReadServiceFiles() => Repository.Sources("backend", "src", "Meezan.Infrastructure", "ReadServicesV1");
+    private static IEnumerable<string> ReadServiceFiles() => Repository.Sources("backend", "src", "Meezan.Infrastructure", "Persistence", "Sql", "ReadServices");
 
     [GeneratedRegex(@"SELECT\s+(TOP\s*\(\w+\)\s+)?(\w+\.)?\*", RegexOptions.IgnoreCase)]
     private static partial Regex SelectAll();

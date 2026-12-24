@@ -1,7 +1,8 @@
 using Meezan.Application.Common.Events;
 using Meezan.Application.Common.Models;
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Services.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Common.Helpers;
 

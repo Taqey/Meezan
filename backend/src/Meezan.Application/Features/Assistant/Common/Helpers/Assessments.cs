@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Assistant.Common.Dtos;
-using Meezan.Domain.Assistant.Rules;
+using Meezan.Domain.Services.Assistant;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 

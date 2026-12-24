@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Funds.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
 
 namespace Meezan.Application.Features.Funds.Common.Helpers;
 

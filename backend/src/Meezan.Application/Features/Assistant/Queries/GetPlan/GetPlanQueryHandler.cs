@@ -6,7 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Assistant.Common.Dtos;
 using Meezan.Application.Features.Assistant.Common.Helpers;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Assistant.Queries.GetPlan;
 

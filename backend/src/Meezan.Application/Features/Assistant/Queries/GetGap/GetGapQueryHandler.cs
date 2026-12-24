@@ -4,7 +4,7 @@ using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Assistant.Queries.GetGap;
 

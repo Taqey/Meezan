@@ -4,7 +4,7 @@ using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Assistant;
+using Meezan.Domain.Entities.Assistant;
 using System.Text.Json;
 
 namespace Meezan.Application.Features.Assistant.Commands.SaveDecision;

@@ -1,4 +1,4 @@
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Support.Commands.RegisterDevice;
 

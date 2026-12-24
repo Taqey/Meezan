@@ -5,7 +5,7 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Portfolio.Common.Dtos;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.Portfolio.Commands.UpdatePicks;
 

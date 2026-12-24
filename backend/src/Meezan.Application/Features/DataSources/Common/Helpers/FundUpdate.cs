@@ -2,7 +2,9 @@ using Meezan.Application.Common.Interfaces.DataSources;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.DataSources.Common.Models;
 using Meezan.Application.Features.Funds.Common.Helpers;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Entities.Indices;
+using Meezan.Domain.Enums.Funds;
 
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 

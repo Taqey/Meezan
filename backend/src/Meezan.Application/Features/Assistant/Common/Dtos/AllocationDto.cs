@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Funds.Common.Dtos;
-using Meezan.Domain.Money;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Assistant.Common.Dtos;
 

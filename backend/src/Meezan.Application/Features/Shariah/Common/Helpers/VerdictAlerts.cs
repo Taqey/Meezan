@@ -1,7 +1,7 @@
 using Meezan.Application.Common.Events;
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Shariah.Common.Helpers;
 

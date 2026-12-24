@@ -3,9 +3,10 @@ using Meezan.Application.Features.Assistant.Common.Dtos;
 using Meezan.Application.Features.Assistant.Common.Models;
 using Meezan.Application.Features.Funds.Common.Helpers;
 using Meezan.Application.Features.Funds.Common.Models;
-using Meezan.Domain.Assistant.Rules;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Enums.Assistant;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.Assistant;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Assistant.Common.Helpers;
 

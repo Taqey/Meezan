@@ -1,3 +1,5 @@
+using Meezan.Infrastructure.OldSchema;
+
 namespace Meezan.Infrastructure.Persistence.Sql.Conventions;
 
 /// <summary>

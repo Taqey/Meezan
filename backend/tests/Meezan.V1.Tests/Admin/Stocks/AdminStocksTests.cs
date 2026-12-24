@@ -1,7 +1,8 @@
 using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Stocks;
 using Meezan.V1.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;

@@ -2,7 +2,7 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Services.Portfolio;
 
 namespace Meezan.Application.Features.Portfolio.Queries.OptimizePortfolio;
 

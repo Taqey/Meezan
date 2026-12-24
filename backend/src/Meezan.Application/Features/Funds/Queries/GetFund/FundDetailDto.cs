@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Market.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Funds;
 
 namespace Meezan.Application.Features.Funds.Queries.GetFund;
 

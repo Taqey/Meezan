@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Events;
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Platform;
 using System.Text.Json;
 
 namespace Meezan.Infrastructure.Outbox;

@@ -11,7 +11,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.DataSources.Common.Dtos;
 using Meezan.Application.Features.DataSources.Common.Helpers;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
 
 namespace Meezan.Application.Features.DataSources.Commands.AddNewFunds;
 

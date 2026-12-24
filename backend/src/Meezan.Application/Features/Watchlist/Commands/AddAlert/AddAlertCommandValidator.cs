@@ -2,7 +2,7 @@ using FluentValidation;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Common.Validation;
 using Meezan.Application.Features.Watchlist.Common.Dtos;
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Watchlist.Commands.AddAlert;
 

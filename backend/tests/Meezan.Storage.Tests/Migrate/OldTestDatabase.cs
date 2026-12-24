@@ -1,6 +1,10 @@
-using Meezan.Domain.Entities;
-using Meezan.Infrastructure.Identity;
-using Meezan.Infrastructure.Persistence;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Infrastructure.OldSchema;
+using Meezan.Infrastructure.OldSchema.Entities.Funds;
+using Meezan.Infrastructure.OldSchema.Entities.Learning;
+using Meezan.Infrastructure.OldSchema.Entities.Stocks;
+using Meezan.Infrastructure.OldSchema.Entities.System;
+using Meezan.Infrastructure.OldSchema.Entities.Users;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

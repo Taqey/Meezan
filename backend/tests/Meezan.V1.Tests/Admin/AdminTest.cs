@@ -1,6 +1,7 @@
 using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Domain.Market;
-using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Infrastructure.Persistence.Mongo;
 using Meezan.V1.Tests.Support;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

@@ -1,8 +1,9 @@
 using MediatR;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.DataSources.Common.Dtos;
-using Meezan.Infrastructure.AdminV1.Jobs;
-using Meezan.Infrastructure.AdminV1.Sources;
+using Meezan.Infrastructure.BackgroundJobs;
+using Meezan.Infrastructure.DataSources.Http;
+using Meezan.Infrastructure.DataSources.Indices.Values;
 using Meezan.V1.Tests.Support;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;

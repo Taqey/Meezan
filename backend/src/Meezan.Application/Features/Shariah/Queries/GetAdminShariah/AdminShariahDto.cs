@@ -1,4 +1,4 @@
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Queries.GetAdminShariah;
 

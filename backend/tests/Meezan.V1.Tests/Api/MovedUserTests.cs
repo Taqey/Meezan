@@ -1,5 +1,7 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Enums.Platform;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using System.Net;

@@ -1,4 +1,4 @@
-using Meezan.Domain.Assistant.Rules;
+using Meezan.Domain.Services.Assistant;
 using System.Text.Json;
 
 namespace Meezan.V1.Tests.Rules;

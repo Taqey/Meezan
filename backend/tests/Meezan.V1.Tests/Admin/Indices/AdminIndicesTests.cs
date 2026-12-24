@@ -1,5 +1,5 @@
 using ClosedXML.Excel;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Indices;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using System.Net;

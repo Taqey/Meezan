@@ -1,4 +1,4 @@
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Platform;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

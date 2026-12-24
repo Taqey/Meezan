@@ -1,6 +1,7 @@
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Assistant;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Stocks;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Repositories;

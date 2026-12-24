@@ -1,6 +1,6 @@
+using Meezan.Domain.Entities.Platform;
 using Meezan.Application.Features.DataSources.Common.Helpers;
-using Meezan.Domain.App;
-using Meezan.Domain.Assistant;
+using Meezan.Domain.Entities.Assistant;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Migrate.Old;
 using Meezan.Seed.Reference;

@@ -1,5 +1,6 @@
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Stocks;
+using Meezan.Domain.Services.Stocks;
 
 namespace Meezan.V1.Tests.Rules;
 

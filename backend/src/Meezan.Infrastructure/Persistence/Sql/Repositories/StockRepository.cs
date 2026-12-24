@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Repositories;

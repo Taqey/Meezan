@@ -1,5 +1,6 @@
 using Meezan.Application.Features.Shariah.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Enums.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Common.Helpers;
 

@@ -1,5 +1,5 @@
+using Meezan.Domain.Entities.Platform;
 using Meezan.Application.Common;
-using Meezan.Domain.App;
 
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 

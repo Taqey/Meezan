@@ -1,5 +1,5 @@
-using Meezan.WebApi.HostingV1;
+using Meezan.WebApi.Startup;
 
-await MeezanApiV1.RunAsync(WebApplication.CreateBuilder(args));
+await MeezanApi.RunAsync(WebApplication.CreateBuilder(args));
 
 public partial class Program { }

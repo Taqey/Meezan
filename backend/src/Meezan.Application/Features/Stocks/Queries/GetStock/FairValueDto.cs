@@ -1,4 +1,4 @@
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Stocks;
 
 namespace Meezan.Application.Features.Stocks.Queries.GetStock;
 

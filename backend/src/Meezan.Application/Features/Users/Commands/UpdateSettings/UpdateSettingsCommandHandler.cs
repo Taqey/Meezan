@@ -5,7 +5,7 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Users.Common.Dtos;
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Features.Users.Commands.UpdateSettings;
 

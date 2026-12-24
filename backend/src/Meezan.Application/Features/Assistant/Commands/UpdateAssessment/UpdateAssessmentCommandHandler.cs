@@ -6,7 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Assistant.Common.Dtos;
 using Meezan.Application.Features.Assistant.Common.Helpers;
-using Meezan.Domain.Assistant;
+using Meezan.Domain.Entities.Assistant;
 
 namespace Meezan.Application.Features.Assistant.Commands.UpdateAssessment;
 

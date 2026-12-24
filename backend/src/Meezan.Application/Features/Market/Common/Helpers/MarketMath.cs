@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Stocks.Common.Models;
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Common;
 
 namespace Meezan.Application.Features.Market.Common.Helpers;
 

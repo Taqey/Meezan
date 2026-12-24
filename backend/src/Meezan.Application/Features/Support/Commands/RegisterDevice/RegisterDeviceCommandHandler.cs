@@ -4,7 +4,7 @@ using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Features.Support.Commands.RegisterDevice;
 

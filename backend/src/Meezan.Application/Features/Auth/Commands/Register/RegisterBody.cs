@@ -1,6 +1,5 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Identity;
-using Meezan.Domain.Money;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Auth.Commands.Register;
 

@@ -1,7 +1,9 @@
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.DataSources.Common.Models;
 using Meezan.Application.Features.Shariah.Common.Helpers;
-using Meezan.Domain.Market;
+using Meezan.Domain.Constants;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 

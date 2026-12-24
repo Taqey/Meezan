@@ -1,5 +1,6 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Identity;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Platform;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

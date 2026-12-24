@@ -1,4 +1,4 @@
-using Meezan.Infrastructure.Funds.Clients;
+using Meezan.Infrastructure.DataSources.Funds;
 using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Text;

@@ -7,8 +7,9 @@ using Meezan.Application.Common.Money;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Commitments.Common.Helpers;
 using Meezan.Application.Features.Dashboard.Common.Helpers;
-using Meezan.Domain.Money.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.Budget;
+using Meezan.Domain.Services.Income;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Queries.GetHome;
 

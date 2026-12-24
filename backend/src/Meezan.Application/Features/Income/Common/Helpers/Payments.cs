@@ -1,8 +1,9 @@
 using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Money;
 using Meezan.Application.Features.Commitments.Common.Helpers;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Income.Common.Helpers;
 

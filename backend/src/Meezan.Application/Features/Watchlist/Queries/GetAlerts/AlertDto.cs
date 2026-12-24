@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Watchlist.Common.Dtos;
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Users;
 
 namespace Meezan.Application.Features.Watchlist.Queries.GetAlerts;
 

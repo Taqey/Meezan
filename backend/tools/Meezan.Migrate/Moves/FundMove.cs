@@ -1,4 +1,5 @@
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Enums.Funds;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Migrate.Old;
 using Meezan.Seed.Reference;

@@ -1,6 +1,7 @@
 using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Features.Commitments.Common.Helpers;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Savings.Common.Helpers;
 

@@ -1,7 +1,7 @@
 using Meezan.Application.Features.Commitments.Common.Helpers;
 using Meezan.Application.Features.Dashboard.Common.Dtos;
 using Meezan.Application.Features.Users.Common.Dtos;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Common.Helpers;
 

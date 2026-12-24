@@ -6,7 +6,7 @@ using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Funds;
 
 namespace Meezan.Application.Features.Funds.Commands.CreateFundCategory;
 

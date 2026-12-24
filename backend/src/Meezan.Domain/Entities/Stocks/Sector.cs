@@ -1,10 +1,13 @@
-namespace Meezan.Domain.Entities;
+namespace Meezan.Domain.Entities.Stocks;
 
-public class Sector
+public sealed class Sector
 {
     public int Id { get; set; }
-    public string NameAr { get; set; } = string.Empty;
-    public string NameEn { get; set; } = string.Empty;
+    public required string Slug { get; set; }
+    public required string NameAr { get; set; }
+    public required string NameEn { get; set; }
+    public required string Icon { get; set; }
 
-    public ICollection<Stock> Stocks { get; set; } = new List<Stock>();
+    /// <summary>Banks and financial services: some ratios do not apply to them.</summary>
+    public bool IsFinancial { get; set; }
 }

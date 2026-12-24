@@ -1,4 +1,4 @@
-using Meezan.Domain.Assistant.Rules;
+using Meezan.Domain.Enums.Assistant;
 
 namespace Meezan.Application.Features.Assistant.Queries.GetHealth;
 

@@ -1,7 +1,7 @@
 using FluentValidation;
 using Meezan.Application.Common;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Money;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Auth.Common.Validation;
 

@@ -1,6 +1,7 @@
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Expenses.Common.Dtos;
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.Budget;
 
 namespace Meezan.Application.Features.Dashboard.Queries.GetHome;
 

@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Models;
-using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Infrastructure.Persistence.Mongo;
 using Meezan.Storage.Tests.Support;
 using MongoDB.Bson;
 using MongoDB.Driver;

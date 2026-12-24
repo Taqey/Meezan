@@ -6,7 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Dashboard.Common.Dtos;
 using Meezan.Application.Features.Dashboard.Common.Helpers;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Queries.GetMonth;
 

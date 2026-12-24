@@ -6,8 +6,9 @@ using Meezan.Application.Features.DataSources.Commands.AddNewFunds;
 using Meezan.Application.Features.DataSources.Commands.FillFundHistory;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundDetails;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
-using Meezan.Domain.Market;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Enums.Funds;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -156,10 +157,21 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         Assert.Equal(("اسمي", "اسم المصدر", true, 1.1m), (saved.DisplayName, saved.OfficialNameAr, saved.IsShariah, saved.ManagementFeePct));
         Assert.Equal((2, "وثيقة واحدة", 3.2m, 5m), ((int)saved.RiskLevel!, saved.MinimumAr, saved.Performance!.Volatility, saved.Performance.MaxDrawdown));
         Assert.Equal("money-market", await CategoryOfAsync(code));
-        await AuditOfAsync("Sync", "fund-details");
-        var details = await Mongo.FundDetails.Find(x => x.Id == code).SingleAsync();
+        var details = await DetailsOfAsync(code);
         Assert.Null((await ReadAsync(code)).Performance!.Score);
         Assert.Equal(("بإيدي", 71d, "F1,F2"), (details.DescriptionAr, details.Analysis!.Total, string.Join(',', details.Similar)));
+    }
+
+    /// <summary>Waits for the outbox to write what the source said. The audit record of the job is shared by every run, so it cannot be waited for.</summary>
+    private async Task<FundDetailsDocument> DetailsOfAsync(string code)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            if (await Mongo.FundDetails.Find(x => x.Id == code && x.Analysis != null).FirstOrDefaultAsync() is { Similar.Count: > 0 } details) return details;
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException($"No details for {code}.");
     }
 
     [Theory]

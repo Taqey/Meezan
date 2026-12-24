@@ -1,4 +1,4 @@
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Income.Common.Dtos;
 

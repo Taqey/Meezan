@@ -1,5 +1,6 @@
 using Meezan.Application.Common.Interfaces.Caching;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Enums.Shariah;
 using Meezan.V1.Tests.Support;
 using MongoDB.Driver;
 using System.Net;

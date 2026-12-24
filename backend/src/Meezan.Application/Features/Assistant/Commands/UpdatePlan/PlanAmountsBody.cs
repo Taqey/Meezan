@@ -1,4 +1,4 @@
-using Meezan.Domain.Assistant;
+using Meezan.Domain.Enums.Assistant;
 
 namespace Meezan.Application.Features.Assistant.Commands.UpdatePlan;
 

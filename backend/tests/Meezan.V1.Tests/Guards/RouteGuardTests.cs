@@ -1,5 +1,5 @@
 using Meezan.V1.Tests.Support;
-using Meezan.WebApi.Contracts.Common;
+using Meezan.WebApi.Responses;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;

@@ -1,5 +1,4 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Platform;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

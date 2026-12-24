@@ -1,5 +1,5 @@
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Money;
+using Meezan.Domain.Enums.Assistant;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Assistant.Common.Models;
 

@@ -1,7 +1,10 @@
-using Meezan.Domain.App;
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Market;
-using Meezan.Domain.Money;
+using Meezan.Domain.Constants;
+using Meezan.Domain.Entities.Assistant;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Platform;
 using Meezan.Infrastructure.Persistence.Sql;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

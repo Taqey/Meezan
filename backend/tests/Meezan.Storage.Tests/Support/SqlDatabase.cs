@@ -1,7 +1,9 @@
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.App;
-using Meezan.Domain.Market;
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Platform;
 using Meezan.Infrastructure.Outbox;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Infrastructure.Persistence.Sql.Hosting;

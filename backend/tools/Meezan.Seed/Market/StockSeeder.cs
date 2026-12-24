@@ -1,7 +1,12 @@
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
-using Meezan.Infrastructure.NoSqlV1;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Domain.Entities.Indices;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Enums.Stocks;
+using Meezan.Domain.Services.Shariah;
+using Meezan.Domain.Services.Stocks;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;

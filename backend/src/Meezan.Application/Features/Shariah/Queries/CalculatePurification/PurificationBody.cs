@@ -1,4 +1,4 @@
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Enums.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Queries.CalculatePurification;
 

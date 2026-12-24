@@ -1,4 +1,4 @@
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 using System.Text.Json;
@@ -13,10 +13,10 @@ namespace Meezan.Infrastructure.Persistence.Sql.Conventions;
 public static class WireEnums
 {
     public const int MaxLength = 24;
-    private static readonly string[] Namespaces = ["Meezan.Domain.Identity", "Meezan.Domain.Market", "Meezan.Domain.Money", "Meezan.Domain.Assistant", "Meezan.Domain.App"];
+    private const string Namespace = "Meezan.Domain.Enums.";
 
     internal static IReadOnlyList<Type> All { get; } =
-        [.. typeof(Expense).Assembly.GetTypes().Where(t => t.IsEnum && Namespaces.Contains(t.Namespace))];
+        [.. typeof(Expense).Assembly.GetTypes().Where(t => t.IsEnum && t.Namespace?.StartsWith(Namespace, StringComparison.Ordinal) == true)];
 
     public static string ToText<TEnum>(TEnum value) where TEnum : struct, Enum => ToText((Enum)value);
 

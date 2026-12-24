@@ -1,5 +1,6 @@
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.Shariah.Common.Helpers;
 

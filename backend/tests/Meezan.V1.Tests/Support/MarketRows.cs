@@ -1,8 +1,14 @@
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
-using Meezan.Infrastructure.NoSqlV1;
-using Meezan.Infrastructure.NoSqlV1.Documents;
+using Meezan.Domain.Constants;
+using Meezan.Domain.Entities.Assistant;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Entities.Indices;
+using Meezan.Domain.Entities.Platform;
+using Meezan.Domain.Entities.Shariah;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Services.Stocks;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
 
 namespace Meezan.V1.Tests.Support;

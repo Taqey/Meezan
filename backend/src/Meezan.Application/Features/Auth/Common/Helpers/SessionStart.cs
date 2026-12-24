@@ -2,7 +2,7 @@ using Meezan.Application.Common.Interfaces.Identity;
 using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Features.Auth.Common.Dtos;
 using Meezan.Application.Features.Auth.Common.Models;
-using Meezan.Domain.Identity;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Features.Auth.Common.Helpers;
 

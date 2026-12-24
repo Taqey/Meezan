@@ -1,4 +1,5 @@
-using Meezan.Domain.Money;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

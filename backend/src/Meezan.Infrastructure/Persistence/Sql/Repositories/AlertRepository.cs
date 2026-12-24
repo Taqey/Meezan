@@ -1,5 +1,6 @@
 using Meezan.Application.Common.Interfaces.Repositories;
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Repositories;

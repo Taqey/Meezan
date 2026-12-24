@@ -3,7 +3,8 @@ using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Watchlist.Common.Dtos;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Enums.Stocks;
+using Meezan.Domain.Services.Stocks;
 
 namespace Meezan.Application.Features.Market.Queries.GetChart;
 

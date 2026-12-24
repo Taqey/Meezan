@@ -1,6 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Models;
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Platform;
 
 namespace Meezan.Application.Features.Support.Queries.GetLegal;
 

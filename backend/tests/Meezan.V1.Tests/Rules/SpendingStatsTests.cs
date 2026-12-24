@@ -1,4 +1,4 @@
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Services.Expenses;
 
 namespace Meezan.V1.Tests.Rules;
 

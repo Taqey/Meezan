@@ -1,5 +1,6 @@
-using Meezan.Domain.Market.Rules;
-using Meezan.Domain.Money.Rules.Tools;
+using Meezan.Domain.Services.DecisionTools;
+using Meezan.Domain.Services.Portfolio;
+using Meezan.Domain.Services.Shariah;
 using System.Text.Json;
 
 namespace Meezan.V1.Tests.Rules;

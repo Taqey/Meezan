@@ -1,7 +1,7 @@
 using Meezan.Application.Common;
 using Meezan.Application.Common.Admin;
 using Meezan.Application.Features.DataSources.Common.Models;
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 

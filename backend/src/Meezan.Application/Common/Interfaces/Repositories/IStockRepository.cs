@@ -1,4 +1,4 @@
-using Meezan.Domain.Market;
+using Meezan.Domain.Entities.Stocks;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

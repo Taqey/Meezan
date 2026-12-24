@@ -1,5 +1,5 @@
 using Meezan.Application.Features.Support.Queries.GetLegal;
-using Meezan.Domain.App;
+using Meezan.Domain.Enums.Platform;
 
 namespace Meezan.Application.Common.Interfaces.ReadServices;
 

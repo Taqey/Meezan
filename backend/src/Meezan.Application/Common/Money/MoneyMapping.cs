@@ -1,7 +1,8 @@
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Income.Common.Dtos;
-using Meezan.Domain.Money.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.Budget;
+using Meezan.Domain.Services.Income;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Common.Money;
 

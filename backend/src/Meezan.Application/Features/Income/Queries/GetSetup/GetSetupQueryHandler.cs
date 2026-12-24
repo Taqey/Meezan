@@ -6,7 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Money;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Income.Common.Dtos;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Income.Queries.GetSetup;
 

@@ -2,7 +2,8 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Services.Shariah;
 
 namespace Meezan.Application.Features.Shariah.Queries.CalculatePurification;
 

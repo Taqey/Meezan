@@ -6,7 +6,7 @@ using Meezan.Application.Features.Expenses.Queries.GetBreakdown;
 using Meezan.Application.Features.Expenses.Queries.GetCategories;
 using Meezan.Application.Features.Expenses.Queries.GetUsualExpenses;
 using Meezan.Application.Features.Savings.Common.Dtos;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Common.Interfaces.ReadServices;
 

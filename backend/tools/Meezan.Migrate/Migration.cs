@@ -1,4 +1,4 @@
-using Meezan.Infrastructure.NoSqlV1;
+using Meezan.Infrastructure.Persistence.Mongo;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Migrate.Moves;
 using Meezan.Migrate.Old;

@@ -1,6 +1,6 @@
 using ClosedXML.Excel;
 using Meezan.Application.Common.Text;
-using Meezan.Infrastructure.Integrations.Excel;
+using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 
 namespace Meezan.Infrastructure.Tests.Features.Stocks;
 

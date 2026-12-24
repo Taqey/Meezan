@@ -1,7 +1,7 @@
 using FluentValidation;
 using Meezan.Application.Common.Admin;
 using Meezan.Application.Common.Admin.Text;
-using Meezan.Domain.Market;
+using Meezan.Domain.Constants;
 
 namespace Meezan.Application.Features.Shariah.Commands.SaveOpinion;
 

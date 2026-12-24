@@ -2,8 +2,9 @@ using FluentValidation;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Common.Validation;
 using Meezan.Application.Features.Commitments.Common.Dtos;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Common;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.Commitments;
 
 namespace Meezan.Application.Features.Commitments.Common.Validation;
 

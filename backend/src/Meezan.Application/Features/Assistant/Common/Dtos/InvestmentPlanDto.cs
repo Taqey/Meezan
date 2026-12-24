@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Models;
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Assistant.Rules;
+using Meezan.Domain.Enums.Assistant;
+using Meezan.Domain.Services.Assistant;
 
 namespace Meezan.Application.Features.Assistant.Common.Dtos;
 

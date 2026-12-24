@@ -1,6 +1,6 @@
 using Meezan.Application.Features.Expenses.Common.Dtos;
 using Meezan.Application.Features.Expenses.Common.Models;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Dashboard.Common.Models;
 

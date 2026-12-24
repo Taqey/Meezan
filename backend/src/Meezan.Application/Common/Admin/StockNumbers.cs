@@ -1,5 +1,6 @@
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Entities.Stocks;
+using Meezan.Domain.Enums.Stocks;
+using Meezan.Domain.Services.Stocks;
 
 namespace Meezan.Application.Common.Admin;
 

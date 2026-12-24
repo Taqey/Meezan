@@ -5,8 +5,8 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Expenses.Common.Helpers;
-using Meezan.Domain.Money.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Services.Expenses;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.Application.Features.Expenses.Queries.GetStats;
 

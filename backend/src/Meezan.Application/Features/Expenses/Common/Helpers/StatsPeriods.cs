@@ -1,5 +1,6 @@
 using Meezan.Application.Features.Expenses.Common.Dtos;
-using Meezan.Domain.Money.Rules;
+using Meezan.Domain.Services.Expenses;
+using Meezan.Domain.Services.Income;
 
 namespace Meezan.Application.Features.Expenses.Common.Helpers;
 

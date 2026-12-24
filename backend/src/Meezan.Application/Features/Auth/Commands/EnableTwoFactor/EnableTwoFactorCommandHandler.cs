@@ -7,7 +7,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Auth.Common.Helpers;
 using Meezan.Application.Features.Auth.Common.Models;
-using Meezan.Domain.Identity;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Features.Auth.Commands.EnableTwoFactor;
 

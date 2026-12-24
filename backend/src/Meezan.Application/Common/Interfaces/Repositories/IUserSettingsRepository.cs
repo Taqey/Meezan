@@ -1,4 +1,4 @@
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Common.Interfaces.Repositories;
 

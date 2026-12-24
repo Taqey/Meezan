@@ -1,5 +1,5 @@
-using Meezan.Domain.Market;
-using Meezan.Domain.Market.Rules;
+using Meezan.Domain.Enums.Shariah;
+using Meezan.Domain.Services.Shariah;
 
 namespace Meezan.V1.Tests.Rules;
 

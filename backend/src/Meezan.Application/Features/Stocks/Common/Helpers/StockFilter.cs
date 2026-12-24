@@ -1,7 +1,7 @@
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Stocks.Common.Dtos;
 using Meezan.Application.Features.Stocks.Common.Models;
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Shariah;
 
 namespace Meezan.Application.Features.Stocks.Common.Helpers;
 

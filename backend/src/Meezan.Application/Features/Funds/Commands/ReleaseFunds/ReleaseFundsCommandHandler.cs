@@ -7,7 +7,7 @@ using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Funds.Common.Dtos;
-using Meezan.Domain.Market;
+using Meezan.Domain.Enums.Funds;
 
 namespace Meezan.Application.Features.Funds.Commands.ReleaseFunds;
 

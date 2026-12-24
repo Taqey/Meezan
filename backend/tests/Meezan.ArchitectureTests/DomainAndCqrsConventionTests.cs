@@ -1,5 +1,5 @@
 using Meezan.Application.Common.Models;
-using Meezan.Domain.Primitives;
+using Meezan.Infrastructure.OldSchema.Primitives;
 using NetArchTest.Rules;
 using System.Reflection;
 

@@ -1,8 +1,9 @@
 using Meezan.Application.Common.Money;
 using Meezan.Application.Features.Commitments.Common.Dtos;
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Common;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.MoneyFacts;
+using Meezan.Domain.ValueObjects;
 
 namespace Meezan.Application.Features.Commitments.Common.Helpers;
 

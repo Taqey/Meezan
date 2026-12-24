@@ -1,6 +1,8 @@
-using Meezan.Domain.Assistant;
-using Meezan.Domain.Market;
-using Meezan.Domain.Money;
+using Meezan.Domain.Constants;
+using Meezan.Domain.Entities.Funds;
+using Meezan.Domain.Enums.Funds;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Enums.Shariah;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Infrastructure.Persistence.Sql.Identity;
 using Meezan.Migrate;

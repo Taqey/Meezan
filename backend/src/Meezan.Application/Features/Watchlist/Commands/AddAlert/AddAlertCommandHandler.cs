@@ -6,7 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Application.Features.Watchlist.Common.Dtos;
 using Meezan.Application.Features.Watchlist.Common.Helpers;
-using Meezan.Domain.App;
+using Meezan.Domain.Entities.Users;
 
 namespace Meezan.Application.Features.Watchlist.Commands.AddAlert;
 

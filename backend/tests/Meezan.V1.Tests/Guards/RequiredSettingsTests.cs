@@ -1,4 +1,4 @@
-using Meezan.WebApi.HostingV1;
+using Meezan.WebApi.Startup;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;

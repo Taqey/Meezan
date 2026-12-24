@@ -1,6 +1,7 @@
-using Meezan.Domain.Money;
-using Meezan.Domain.Money.Rules;
-using Meezan.Domain.Money.Rules.Facts;
+using Meezan.Domain.Entities.Money;
+using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.Budget;
+using Meezan.Domain.Services.MoneyFacts;
 
 namespace Meezan.V1.Tests.Rules;
 

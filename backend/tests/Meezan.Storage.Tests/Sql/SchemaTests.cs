@@ -1,4 +1,4 @@
-using Meezan.Infrastructure.Persistence;
+using Meezan.Infrastructure.OldSchema;
 using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Storage.Tests.Support;
 using Microsoft.EntityFrameworkCore;
@@ -43,8 +43,7 @@ public sealed class SchemaTests
     public void Old_context_does_not_see_the_new_entities()
     {
         using var old = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlServer("Server=localhost;Database=none").Options);
-        string[] ours = ["Meezan.Domain.Identity", "Meezan.Domain.Market", "Meezan.Domain.Money", "Meezan.Domain.Assistant", "Meezan.Domain.App"];
-        Assert.Empty(old.Model.GetEntityTypes().Where(x => ours.Contains(x.ClrType.Namespace)).Select(x => x.Name));
+        Assert.Empty(old.Model.GetEntityTypes().Where(x => x.ClrType.Assembly == typeof(Expense).Assembly).Select(x => x.Name));
     }
 
     [Fact]
