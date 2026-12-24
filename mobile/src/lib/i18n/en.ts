@@ -1,3 +1,5 @@
+import { extraEn } from './extra.en';
+
 export const en: Record<keyof typeof import('./ar').ar, string> = {
   'age.note': "Age affects how you should invest.",
   'age.title': "How old are you?",
@@ -1460,4 +1462,5 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'why.reserved': "Of it, set aside for instalments",
   'why.rule': "Savings at least 20%, extras 30% at most. Essentials take what they need, up to 80%.",
   'why.show': "Show amounts",
+  ...extraEn,
 };

@@ -15,29 +15,20 @@ import { isolate } from '@/lib/i18n/isolate';
 import { useLocale } from '@/providers/useLocale';
 import type { ToolInputs } from './toolInputsStore';
 import type { ToolKey } from './toolList';
+import type { ToolResult } from './toolResult';
+import { useMoreResults } from './useMoreResults';
 import type { MyMoney } from './useMyMoney';
-
-export interface ToolResult {
-  title: string;
-  /** The big number, or an answer in words instead. */
-  value?: number;
-  suffix?: string;
-  answer?: string;
-  unit?: string;
-  note?: string;
-  /** Something that costs the user. */
-  bad?: boolean;
-  facts: [title: string, value: string][];
-}
 
 /** Turns the shared engines' numbers into one sentence, one figure and a few facts. */
 export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) => ToolResult {
   const { t, count } = useLocale();
+  const more = useMoreResults(my);
   const n = (v: number) => isolate(formatNumber(Math.round(v)));
   const p = (v: number) => isolate(formatPercent(v, { digits: 1 }));
   return (tool, i) => {
     const v = (key: string) => i[key] ?? 0;
     switch (tool) {
+      default: return more(tool, i);
       case 'inst': {
         const r = cashOrInstallment({ price: v('p'), down: v('d'), payment: v('m'), months: v('k') });
         const total: [string, string] = [t('tool.inst.total'), n(r.totalPaid)];

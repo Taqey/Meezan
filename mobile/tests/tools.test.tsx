@@ -6,9 +6,9 @@ import { en } from '@/lib/i18n/en';
 describe('decision tools', () => {
   const tools = toolGroups.flatMap((g) => [...g.tools]);
 
-  it('has eleven tools, each once', () => {
-    expect(tools).toHaveLength(11);
-    expect(new Set(tools).size).toBe(11);
+  it('has the first eleven tools and fifteen more, each once', () => {
+    expect(tools).toHaveLength(26);
+    expect(new Set(tools).size).toBe(26);
   });
 
   it('has a name, a question and an explanation for everything it asks', () => {

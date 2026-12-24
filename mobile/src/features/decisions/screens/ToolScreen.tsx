@@ -22,7 +22,7 @@ import { useToolResult } from '../hooks/useToolResult';
 
 const toInputs = (a: Answers): ToolInputs => Object.fromEntries(Object.entries(a).map(([key, value]) => [key, Number(value ?? 0)]));
 
-/** One template for all eleven tools: questions first, then the result with every number a tap away. */
+/** One template for all the tools: questions first, then the result with every number a tap away. */
 export function ToolScreen() {
   const { t } = useLocale();
   const { tool } = useLocalSearchParams<{ tool: ToolKey }>();
@@ -40,7 +40,7 @@ export function ToolScreen() {
       <Title title={title} size={28} />
       <ResultPanel result={result(tool, inputs)} />
       <Heading title={t('decisions.yours')} />
-      <Group>{form.fields.map((f) => <Row key={f.key} testID={`input-${f.key}`} title={form.label(f)} value={form.text(f, inputs)} onPress={() => setEditing(f.key)} />)}</Group>
+      <Group>{form.fields(inputs).map((f) => <Row key={f.key} testID={`input-${f.key}`} title={form.label(f)} value={form.text(f, inputs)} onPress={() => setEditing(f.key)} />)}</Group>
       <Disclosure title={t('common.howComputed')}>{t(`tool.${tool}.how`)}</Disclosure>
       <Hint text={t('decisions.foot')} />
     </Screen>
