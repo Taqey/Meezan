@@ -103,6 +103,14 @@ public sealed class StockStatisticsTests
         Assert.InRange(risks[1].ExpectedReturn, 0.1, 0.25);
     }
 
+    /// <summary>One wrong value of the index would spoil every share, so it is looked for there too.</summary>
+    [Fact]
+    public void A_wrong_value_in_a_series_is_noticed()
+    {
+        Assert.False(StockStatistics.HasBreak(Index));
+        Assert.True(StockStatistics.HasBreak([.. Index, (Index[^1].Day.AddDays(1), Index[^1].Price / 100)]));
+    }
+
     [Fact]
     public void Twenty_percent_a_year_is_a_little_less_in_simple_weeks() => Assert.Equal(0.18264, YearlyRate.ToModel(0.2), 5);
 

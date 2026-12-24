@@ -25,11 +25,14 @@ public static class StockStatistics
         var end = index.Keys.Max();
         if (end.DayNumber - prices[0].Day.DayNumber < DaysOfMinWeeks) return new(null, StockRefusal.ShortHistory);
         if (IsThin(prices, index, end)) return new(null, StockRefusal.ThinTrading);
-        if (prices.Zip(prices.Skip(1)).Any(x => IsBreak(x.First, x.Second))) return new(null, StockRefusal.BrokenHistory);
+        if (HasBreak(prices)) return new(null, StockRefusal.BrokenHistory);
 
         var weeks = WeeklyReturns.Pair(prices, index);
         return weeks.Count < MinWeeks ? new(null, StockRefusal.ThinTrading) : new(Fit(ticker, price, weeks), null);
     }
+
+    /// <summary>A move between two sessions that no trading allows, so one of the prices is wrong or not corrected.</summary>
+    public static bool HasBreak(IReadOnlyList<(DateOnly Day, double Price)> prices) => prices.Zip(prices.Skip(1)).Any(x => IsBreak(x.First, x.Second));
 
     /// <summary>Sample variance, a year of it.</summary>
     public static double YearlyVariance(IReadOnlyCollection<double> weekly)

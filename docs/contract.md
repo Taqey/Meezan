@@ -55,6 +55,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/market/stocks/facets` | same filters → StockFacetsDto |
 | GET `/market/stocks/{ticker}`, `/chart?range`, `/shariah`, `/sector-medians` | StockDetailDto, ChartDto, ShariahReportDto, SectorMediansDto |
 | GET `/market/indices`, `/market/sectors` | IndexRowDto[], SectorRowDto[] |
+| GET `/market/indices/{code}/chart?range` | ChartDto |
 | GET `/market/map?of=indices or sectors or index:{code} or sector:{id}` | MapTileDto[] |
 | GET `/market/funds/categories` | FundCategoryDto[] |
 | GET `/market/funds` | FundQuery → PageDto<FundRowDto> |
@@ -62,6 +63,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/market/search?q` | SearchDto, 5 of each |
 | POST `/market/purification` | PurificationBody → PurificationDto |
 | GET, PUT `/portfolio/picks` | `{ tickers: string[] }` |
+| POST `/portfolio/rank` | RankBody → RankDto, the user's own picks in the order of the calculation |
 | POST `/portfolio/optimize` | OptimizeBody → OptimizeDto |
 | GET, POST `/favourites`; DELETE `/favourites/{kind}/{code}` | FavouriteDto[]; `{ kind, code }` |
 | GET `/favourites/dividends` | FavouriteDividendDto[]: coming dividends of the saved stocks, nearest first. The app decides when to tell; the switch lives on the phone |
@@ -122,7 +124,14 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - With income 0 there are no limits and no limit warnings (`extrasLimit`, `savingsTarget` and `savingsExpected` are 0), and the next step is `recordIncome`, before `coverOverspend`.
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
 - Weekly statistics leave out rent; weeks start on Saturday. 14 days, 8 weeks, 12 months, 5 years.
-- The portfolio split measures beta against the average of the stocks with stored history, until index history exists.
+- **Portfolio models** (shared cases `optimizePortfolio` and `rankStocks`; both sides must give the same split):
+  - Weekly returns over the last three years, share and EGX 30 read on the same days. Daily returns bias the beta of thinly traded shares. Without two years of EGX 30 the answer is 422 `MarketHistoryMissing`; no other index stands in.
+  - Beta, alpha and own variance by regression; figures × 52. The safe rate is `riskFree.net` (an admin value, never asked), turned into a weekly rate × 52: 20% a year is 18.26%.
+  - Expected return = trusted part of alpha + beta × return of EGX 30 + cash dividends of the last year ÷ price (at most 15%). The trusted part is `τ² ÷ (τ² + error²)`, where τ² is the spread of alphas over all measured shares less what chance explains.
+  - Single index: ranked by excess return ÷ beta, cut-off C*, `Z = β ÷ own variance × (value − C*)`. Constant correlation: ranked by excess return ÷ volatility, average correlation of the picks. Elton, Gruber and Padberg, no short sales.
+  - Then the cap (never under an equal split; what is above it goes to the others, then to the next in the order), whole shares, and the rest stays cash.
+  - Refused, with a reason: `noHistory`, `shortHistory` (under two years), `thinTrading` (a new price in fewer than 60% of sessions, or 30 days of silence), `brokenHistory` (down over 25% or up over 40% between two sessions), `foreignCurrency`.
+  - The app says who is higher in the calculation, never which to buy.
 - A fund list may be empty for a Shariah-only user (capital_preservation has none today); the app says so.
 - Google sign-in has no endpoint yet; the button says it is coming.
 - `ruleCode`: shortHorizon, smallAmount, age50, age60, 100MinusAge, vanguard40, fifty, 110MinusAge, vanguard60, 120MinusAge, vanguard80, buffett90.

@@ -7,11 +7,11 @@ internal static class MarketMeasures
 {
     private const string Pound = "EGP";
 
-    /// <summary>Null without two years of the index: nothing else may stand in for the market.</summary>
+    /// <summary>Null without two sound years of the index: nothing else may stand in for the market, and one wrong value of it would spoil every share.</summary>
     public static MarketMeasure? Build(IEnumerable<PricedStockRow> stocks, IReadOnlyDictionary<string, IReadOnlyList<(DateOnly Day, double Price)>> series, IReadOnlyList<(DateOnly Day, double Price)> index, IReadOnlyDictionary<string, decimal> cash)
     {
         var market = WeeklyReturns.Of(index);
-        if (market.Count < StockStatistics.MinWeeks) return null;
+        if (market.Count < StockStatistics.MinWeeks || StockStatistics.HasBreak(index)) return null;
 
         var byDay = index.ToDictionary(x => x.Day, x => x.Price);
         var (fits, refused, yields) = (new List<StockFit>(), new Dictionary<string, StockRefusal>(), new Dictionary<string, double>());
