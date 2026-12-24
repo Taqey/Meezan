@@ -37,6 +37,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
             case FundDetailsFetched details:
                 await WriteDetailsAsync(details, cancellationToken);
                 break;
+            case FundsFound found:
+                await WriteFoundFundsAsync(found, cancellationToken);
+                break;
             case LessonSaved lesson:
                 await WriteLessonAsync(lesson, cancellationToken);
                 break;
@@ -75,17 +78,17 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     private async Task WriteDetailsAsync(FundDetailsFetched details, CancellationToken cancellationToken)
     {
         var (set, fund) = (Builders<FundDetailsDocument>.Update, details.Code);
-        var update = set.Set(x => x.UpdatedAt, details.FetchedAt);
-        if (details.Analysis is { } a) update = update.Set(x => x.Analysis, new FundAnalysis { Performance = a.Performance, Risk = a.Risk, Cost = a.Cost, Stability = a.Stability, Total = a.Total, Cagr = a.Cagr, Sharpe = a.Sharpe });
-        if (details.Similar.Count > 0) update = update.Set(x => x.Similar, [.. details.Similar]);
-        await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
+        await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, set.Set(x => x.UpdatedAt, details.FetchedAt), new UpdateOptions { IsUpsert = true }, cancellationToken);
         if (details.DescriptionAr is not null) await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund && !x.IsWrittenByHand, set.Set(x => x.DescriptionAr, details.DescriptionAr).Set(x => x.DescriptionEn, details.DescriptionEn), cancellationToken: cancellationToken);
-
-        // The rank uses the consistency and volatility that came with these details.
-        await funds.RefreshAsync(fund, cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Fund(fund), cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
     }
+
+    private Task WriteFoundFundsAsync(FundsFound found, CancellationToken cancellationToken) => found.Funds.Count == 0 ? Task.CompletedTask : mongo.SourceFunds.BulkWriteAsync(
+        found.Funds.Select(x => new ReplaceOneModel<SourceFundDocument>(
+            Builders<SourceFundDocument>.Filter.Eq(d => d.Id, x.Key),
+            new SourceFundDocument { Id = x.Key, Code = x.Code, Name = x.Name, State = x.State.ToString(), OurCode = x.OurCode, Page = x.Page, UpdatedAt = found.At }) { IsUpsert = true }),
+        cancellationToken: cancellationToken);
 
     private async Task WriteLessonAsync(LessonSaved lesson, CancellationToken cancellationToken)
     {

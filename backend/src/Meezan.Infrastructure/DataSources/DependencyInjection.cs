@@ -48,7 +48,7 @@ public static class DependencyInjection
         AddClient<MarketScanClient>(services);
         AddClient<StockQuoteTableSource>(services);
         AddClient<StockPageClient>(services);
-        AddClient<FundApiClient>(services);
+        services.AddHttpClient<FundPageClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>(); // A page is 300 KB, so it is not kept.
         AddClient<ShariahApiClient>(services);
         services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
         services.AddTransient<IStockQuoteSource, StockQuoteSource>();
@@ -56,6 +56,7 @@ public static class DependencyInjection
         services.AddTransient<IIndexValueSource, IndexValueSource>();
         services.AddTransient<IFundSource, FundSource>();
         services.AddTransient<IPriceGaps, PriceGaps>();
+        services.AddTransient<IFoundFunds, FoundFunds>();
         services.AddTransient<IShariahSource, ShariahSource>();
     }
 

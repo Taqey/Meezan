@@ -8,7 +8,6 @@ public static class SyncNames
     public const string Indices = "indices";
     public const string Shariah = "shariah";
     public const string FundPrices = "fund-prices";
-    public const string FundDetails = "fund-details";
-    public const string FundHistory = "fund-history";
     public const string NewFunds = "new-funds";
+    public const string AddedFunds = "added-funds";
 }

@@ -458,7 +458,7 @@ tests/           UnitTests  FunctionalTests/Features/<Feature>  IntegrationTests
 
 Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assistant, Stocks, Funds, Indices, Shariah, Market, Portfolio, Watchlist, Lessons, Support, DataSources, Settings, AuditLogs. Admin operations sit in the feature they change; admin reads are called `GetAdmin…`. A feature never uses an operation of another.
 
-**Sources are named after their data** (`StockQuoteSource`, `FundApiClient`), never after a site. Site names and addresses live only in `Infrastructure/DataSources/Catalog`. Support and resistance are worked out from the day's prices, not fetched.
+**Sources are named after their data** (`StockQuoteSource`, `FundPageClient`), never after a site. Site names and addresses live only in `Infrastructure/DataSources/Catalog`. Support and resistance are worked out from the day's prices, not fetched.
 
 1. One type per `.cs` file; the namespace is the folder. `IMediator` only; controllers do nothing else.
 2. Routes live under `/api/v1`, admin under `/api/v1/admin`. Every route and shape is in `docs/contract.md`; `ContractGuardTests` compares the C# DTOs with `packages/core/src/contracts`.
@@ -471,18 +471,21 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 **Data**
 - SQL Server: schemas `identity`, `market`, `money`, `assistant`, `app` (`MeezanDbContext`). `Infrastructure/OldSchema` is the OLD database, kept only for its migrations and the move tool.
-- MongoDB: `price_series`, `fund_details`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
+- MongoDB: `price_series`, `fund_details`, `source_funds`, `shariah_reports`, `lessons`, `sync_runs`, `raw_imports`, `audit_logs`.
 - Cache: FusionCache in memory, plus Redis when configured. Personal data never leaves memory. More than one server needs Redis.
-- Jobs run from one queue, are off by default and are switched on in the admin API.
+- Jobs run from one queue, one at a time, are off by default and are switched on in the admin API. Funds have two jobs, every night, Cairo time (owner, 2026-12-24): prices 01:00, one public page for each fund, which store the price on the day the page gives it and nothing else about a fund, and the check for new funds 01:30, which reports each fund we do not have once (`sync-runs?source=new-funds`), as new or as probably the same as one of ours. An admin adds it by its code (`funds/found/add`) or closes it. Descriptions, fees, categories and analysis are not pulled. A night missed because the server was off is read once when it is back, within 23 hours; other jobs within 6. In `Local` no job runs.
 
 **Security:** access and refresh tokens, one-time email codes, 2FA with recovery codes. Limits: 300 requests a minute per address, 20 on sign-in routes.
 
 ## 8. Known gaps (2026-12-24)
 
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
-- Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
+- 14 funds were added on 24 December 2026 (`backend/data/seed/added-funds.json`): their prices start then, so they have no return, chart or FairScore yet, and are not recommended. THG has no price at the source. IQT is hidden until the owner chooses between active stocks and balanced. 41 of 186 funds have no yearly return.
+- A change from a price more than 10 days older is not shown as a daily change.
+- Volatility, consistency and largest drop of a fund came from the source's analysis, which is no longer pulled: they stay as of the last seed, and a newly added fund has none, so it has no FairScore.
 - Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
-- No job has run against a live source yet, only against recorded answers.
+- No job has run against a live source yet, only against recorded answers. The exception is funds: the public pages of the source were read once into the local databases on 24 December 2026.
+- **The funds source:** its robots.txt allows the public pages and forbids `/api/*`, so only `/eg/funds` pages are read, 5 seconds apart, as `MeezanFunds/1.0`, and a refusal stops the run (owner, 2026-12-24). Its terms page shows headings without their text, so nobody has read the terms. The pages carry the latest price only: the days between our last download and the first run stay empty. The check for new funds reads the sitemap that robots.txt points to: one request, all 186 funds.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.

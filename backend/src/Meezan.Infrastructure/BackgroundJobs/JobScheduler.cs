@@ -35,7 +35,7 @@ internal sealed class JobScheduler(IServiceScopeFactory scopes, IJobRunner runne
         await using var scope = scopes.CreateAsyncScope();
         foreach (var setting in await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().System.GetJobsAsync(cancellationToken))
         {
-            if (JobTiming.IsDue(setting, time.GetUtcNow().UtcDateTime) && JobCatalog.Find(setting.Name) is { } job) runner.TryStart(job);
+            if (JobCatalog.Find(setting.Name) is { } job && JobTiming.IsDue(setting, time.GetUtcNow().UtcDateTime, job.CatchUp)) runner.TryStart(job);
         }
     }
 }

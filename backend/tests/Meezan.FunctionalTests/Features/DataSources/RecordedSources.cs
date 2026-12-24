@@ -12,6 +12,9 @@ public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket
     public List<string> Asked { get; } = [];
     public Dictionary<string, IndexSocketValue> Socket { get; } = [];
 
+    /// <summary>The site says no to everything.</summary>
+    public bool Refuse { get; set; }
+
     public void Answer(string urlPart, string body) => _answers[urlPart] = body;
 
     public Task<IndexSocketValue?> GetAsync(string symbol, CancellationToken cancellationToken) => Task.FromResult(Socket.GetValueOrDefault(symbol));
@@ -20,6 +23,7 @@ public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket
     {
         var url = request.RequestUri!.ToString();
         lock (Asked) Asked.Add(url);
+        if (Refuse) return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden) { RequestMessage = request });
         var body = _answers.FirstOrDefault(x => url.Contains(x.Key)).Value;
         return Task.FromResult(new HttpResponseMessage(body is null ? HttpStatusCode.NotFound : HttpStatusCode.OK) { Content = new StringContent(body ?? "", Encoding.UTF8), RequestMessage = request });
     }

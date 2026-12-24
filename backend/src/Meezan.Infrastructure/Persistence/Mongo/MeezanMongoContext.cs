@@ -17,13 +17,14 @@ public sealed class MeezanMongoContext
     public IMongoDatabase Database { get; }
     public IMongoCollection<PriceSeriesDocument> PriceSeries => Database.GetCollection<PriceSeriesDocument>("price_series");
     public IMongoCollection<FundDetailsDocument> FundDetails => Database.GetCollection<FundDetailsDocument>("fund_details");
+    public IMongoCollection<SourceFundDocument> SourceFunds => Database.GetCollection<SourceFundDocument>("source_funds");
     public IMongoCollection<ShariahReportDocument> ShariahReports => Database.GetCollection<ShariahReportDocument>("shariah_reports");
     public IMongoCollection<LessonDocument> Lessons => Database.GetCollection<LessonDocument>("lessons");
     public IMongoCollection<SyncRunDocument> SyncRuns => Database.GetCollection<SyncRunDocument>("sync_runs");
     public IMongoCollection<RawImportDocument> RawImports => Database.GetCollection<RawImportDocument>("raw_imports");
     public IMongoCollection<AuditLogDocument> AuditLogs => Database.GetCollection<AuditLogDocument>("audit_logs");
 
-    /// <summary>Safe to run on every start. Fund details and lessons are found by _id, which is always unique.</summary>
+    /// <summary>Safe to run on every start. Fund details, funds of the source and lessons are found by _id, which is always unique.</summary>
     public async Task EnsureIndexesAsync(CancellationToken cancellationToken = default)
     {
         await PriceSeries.Indexes.CreateOneAsync(new CreateIndexModel<PriceSeriesDocument>(

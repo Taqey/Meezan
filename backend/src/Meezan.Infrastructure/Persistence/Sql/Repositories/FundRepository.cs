@@ -29,6 +29,8 @@ internal sealed class FundRepository(MeezanDbContext context) : IFundRepository
 
     public Task<List<string>> GetAllCodesAsync(CancellationToken cancellationToken = default) => context.Funds.Select(x => x.Code).ToListAsync(cancellationToken);
 
+    public Task<List<Fund>> GetAllWithManagersAsync(CancellationToken cancellationToken = default) => context.Funds.Include(x => x.AssetManager).Include(x => x.Category).ToListAsync(cancellationToken);
+
     public Task<List<FundCategory>> GetCategoriesAsync(CancellationToken cancellationToken = default) => context.FundCategories.ToListAsync(cancellationToken);
 
     public Task<List<AssetManager>> GetManagersAsync(CancellationToken cancellationToken = default) => context.AssetManagers.ToListAsync(cancellationToken);

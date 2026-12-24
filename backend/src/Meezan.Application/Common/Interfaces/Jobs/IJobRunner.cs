@@ -9,6 +9,6 @@ public interface IJobRunner
 
     bool IsRunning(string name);
 
-    /// <summary>Starts it in the background. False when it is already running.</summary>
+    /// <summary>Starts it in the background, after the jobs before it. False when it is already running or waiting.</summary>
     bool TryStart(JobDefinition job);
 }

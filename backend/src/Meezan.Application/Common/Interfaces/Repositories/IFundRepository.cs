@@ -18,6 +18,9 @@ public interface IFundRepository
     /// <summary>With prices, returns and category. Null means every fund.</summary>
     Task<List<Fund>> GetManyWithNumbersAsync(IReadOnlyCollection<string>? codes, CancellationToken cancellationToken = default);
     Task<List<string>> GetAllCodesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Every fund with its company and category, to tell whether another one is new.</summary>
+    Task<List<Fund>> GetAllWithManagersAsync(CancellationToken cancellationToken = default);
     Task<List<FundCategory>> GetCategoriesAsync(CancellationToken cancellationToken = default);
     Task<List<AssetManager>> GetManagersAsync(CancellationToken cancellationToken = default);
     Task<FundCategory?> GetCategoryAsync(string slug, CancellationToken cancellationToken = default);

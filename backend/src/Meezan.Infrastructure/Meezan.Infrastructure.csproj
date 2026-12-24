@@ -47,4 +47,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="DataSources\Catalog\FundPages.json" LogicalName="FundPages.json" />
+  </ItemGroup>
+
 </Project>

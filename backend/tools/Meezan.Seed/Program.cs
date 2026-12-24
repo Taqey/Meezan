@@ -4,7 +4,7 @@ using System.Text;
 Console.OutputEncoding = Encoding.UTF8;
 if (args.Contains("--help"))
 {
-    Console.WriteLine("dotnet run --project backend/tools/Meezan.Seed -- [--reset] [--data <folder with the downloaded market JSON>]");
+    Console.WriteLine("dotnet run --project backend/tools/Meezan.Seed -- [--reset | --added-funds] [--data <folder with the downloaded market JSON>]");
     return 0;
 }
 
