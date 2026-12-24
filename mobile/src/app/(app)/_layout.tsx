@@ -6,6 +6,7 @@ import { CompleteDetailsScreen } from '@/features/profile/screens/CompleteDetail
 import { useOutboxSync } from '@/lib/offline/useOutboxSync';
 import { useReturnPath } from '@/lib/session/returnPathStore';
 import { useSession } from '@/lib/session/sessionStore';
+import { HoldTheme } from '@/providers/HoldTheme';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 
@@ -21,9 +22,8 @@ export default function SignedInLayout() {
   useOutboxSync();
   if (status === 'loading') return null;
   if (status === 'out') return <ToLogin />;
-  // A covered page stands still: it takes new colours and numbers when it is seen again, not while it is hidden.
   const stack = (
-    <Stack screenOptions={{ headerShown: false, freezeOnBlur: true, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
+    <Stack screenLayout={({ children }) => <HoldTheme>{children}</HoldTheme>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="expense/index" options={{ animation: 'slide_from_bottom' }} />
     </Stack>
