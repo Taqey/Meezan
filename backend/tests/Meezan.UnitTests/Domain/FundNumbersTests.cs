@@ -64,6 +64,46 @@ public sealed class FundNumbersTests
         Assert.Equal((decimal.Round((values[^1] / values[0] - 1) * 100, 1, MidpointRounding.AwayFromZero), null, null, null), (fund.ReturnYtd, fund.Return3M, fund.Return6M, fund.Score));
     }
 
+    [Theory]
+    [InlineData(1, 0.98)]
+    [InlineData(10, 0.98)]
+    [InlineData(11, null)]
+    [InlineData(50, null)]
+    public void A_step_over_ten_days_is_not_a_daily_change(int days, double? change)
+    {
+        var fund = new FundPerformance { ChangePct = 5 };
+
+        FundNumbers.Refresh(fund, [Last.AddDays(-days), Last], [102, 103], Now);
+
+        Assert.Equal((decimal?)change, fund.ChangePct);
+    }
+
+    [Theory]
+    [InlineData("2013-03-14", null)]
+    [InlineData("2025-12-20", null)]
+    [InlineData("2026-02-01", 1.0)]
+    [InlineData("2026-10-28", 1.0)]
+    [InlineData(null, 1.0)]
+    public void An_old_fund_has_no_return_of_this_year_from_its_first_few_prices(string? startedOn, double? expected)
+    {
+        var fund = new FundPerformance();
+
+        FundNumbers.Refresh(fund, [Last.AddDays(-1), Last], [102, 103], Now, startedOn is null ? null : DateOnly.Parse(startedOn));
+
+        Assert.Equal((decimal?)expected, fund.ReturnYtd);
+    }
+
+    [Fact]
+    public void One_price_gives_a_price_and_nothing_else()
+    {
+        var fund = new FundPerformance();
+
+        FundNumbers.Refresh(fund, [Last], [102], Now);
+
+        Assert.Equal((102, Last, null, null, null, null, null), (fund.Price, fund.PriceOn, fund.ChangePct, fund.ReturnYtd, fund.Return3M, fund.Return1Y, fund.Score));
+        Assert.Empty(PriceChart.Offered(Last, Last));
+    }
+
     [Fact]
     public void The_rank_uses_the_same_three_years_as_the_page()
     {

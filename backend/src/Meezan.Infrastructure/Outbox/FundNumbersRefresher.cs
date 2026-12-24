@@ -18,7 +18,7 @@ internal sealed class FundNumbersRefresher(IServiceScopeFactory scopes, IPriceSe
 
         var points = await prices.ReadAsync(PriceSeriesKind.Fund, code, DateOnly.MinValue, DateOnly.MaxValue, cancellationToken);
         if (points.Count == 0) return;
-        FundNumbers.Refresh(fund.Performance ??= new(), [.. points.Select(x => x.Day)], [.. points.Select(x => x.Price)], time.GetUtcNow().UtcDateTime);
+        FundNumbers.Refresh(fund.Performance ??= new(), [.. points.Select(x => x.Day)], [.. points.Select(x => x.Price)], time.GetUtcNow().UtcDateTime, fund.InceptionOn);
         await context.SaveChangesAsync(cancellationToken);
     }
 }
