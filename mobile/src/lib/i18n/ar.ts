@@ -408,7 +408,6 @@ export const ar = {
   'expenses.pick': "اختار الفترة",
   'expenses.rest': "الباقي",
   'expenses.sameDays': "نفس الأيام في {month}",
-  'expenses.spentIn': "صرفت في {month}",
   'expenses.thisWeek': "الأسبوع ده",
   'expenses.today': "النهارده",
   'expenses.unit': "الفترة",

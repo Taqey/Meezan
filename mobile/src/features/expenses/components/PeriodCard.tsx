@@ -38,9 +38,9 @@ export function PeriodCard({ stats, reserve, selected, onSelect }: { stats: Stat
       ) : (
         <View>
           <LineChart points={periods} average={stats.average} selected={selected} onSelect={onSelect} label={t('expenses.pick')} />
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 6, marginBottom: 4 }}>
+          {stats.average > 0 ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 6, marginBottom: 4 }}>
             <Svg width={24} height={4}><Path d="M0 2H24" stroke={c.text} strokeWidth={2} strokeDasharray="6 4" /></Svg><Txt size={14.5} color="muted">{t('expenses.average', { amount: money(stats.average) })}</Txt>
-          </View>
+          </View> : null}
         </View>
       )}
     </Card>

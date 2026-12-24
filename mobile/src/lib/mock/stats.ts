@@ -47,7 +47,7 @@ export function statsOf(s: MockState, unit: StatsUnit): StatsDto {
   const previous = list[list.length - 2];
   const day = dayParts(today).day;
   const sameDays = previous && unit === 'month' ? s.expenses.filter((x) => startOf('month', x.on) === previous.start && dayParts(x.on).day <= day).reduce((t, x) => t + x.amount, 0) : undefined;
-  return { unit, average: statsAverage(list.map((x, i) => ({ total: x.total, isComplete: i < list.length - 1 }))) || (list[list.length - 1]?.total ?? 0), periods: list, compareWith: sameDays };
+  return { unit, average: statsAverage(list.map((x, i) => ({ total: x.total, isComplete: i < list.length - 1 }))), periods: list, compareWith: sameDays };
 }
 
 export function breakdownOf(s: MockState, unit: StatsUnit, key: string, parentId?: number): BreakdownSliceDto[] {

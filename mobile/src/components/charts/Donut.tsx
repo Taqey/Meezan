@@ -56,7 +56,7 @@ export function Donut({ slices, path = HOME, children, size = 228, back = 'surfa
   return (
     <View style={{ width: size, height: size, alignSelf: 'center', marginVertical: 6 }}>
       <GestureDetector gesture={tap}><View collapsable={false}><Svg width={size} height={size} viewBox="0 0 228 228">
-        {arcs.map((x, i) => <Path key={`${x.key}${i}`} d={arcPath(x.a, x.b)} fill={x.color} opacity={x.fade} stroke={c[back]} strokeWidth={2} strokeLinejoin="round" />)}
+        {arcs.map((x, i) => <Path key={`${x.key}${i}`} d={arcPath(x.a, x.b)} fill={x.color} opacity={x.fade} stroke={c[back]} strokeWidth={arcs.length > 1 ? 2 : 0} strokeLinejoin="round" />)}
       </Svg></View></GestureDetector>
       <View pointerEvents="box-none" style={{ position: 'absolute', top: 50, bottom: 50, start: 50, end: 50, alignItems: 'center', justifyContent: 'center' }}>{children}</View>
     </View>

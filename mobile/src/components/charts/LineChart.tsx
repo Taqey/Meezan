@@ -40,6 +40,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
     Gesture.Pan().runOnJS(true).activeOffsetX([-6, 6]).failOffsetY([-12, 12]).onUpdate((e) => at(e.x)),
     Gesture.Tap().runOnJS(true).onEnd((e) => at(e.x)),
   );
+  const colorOf = (v: number) => (average > 0 && v > average ? c.red : c.green);
   const g = scale(values, width || 1, HEIGHT, PAD);
   // As many names as fit beside each other.
   const wide = Math.max(...points.map((p) => p.label.length)) * 6.5 + 6;
@@ -60,11 +61,11 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
             <>
               <Svg width={width} height={HEIGHT}>
                 {g.ticks.map((v) => <Path key={v} d={`M${PAD.left} ${g.y(v)}H${width}`} stroke={c.separator} />)}
-                <Path d={`M${PAD.left} ${g.y(average)}H${width}`} stroke={c.text} strokeWidth={1.5} strokeDasharray="6 5" />
+                {average > 0 ? <Path d={`M${PAD.left} ${g.y(average)}H${width}`} stroke={c.text} strokeWidth={1.5} strokeDasharray="6 5" /> : null}
                 <Path d={`M${x} 30V${HEIGHT - PAD.bottom}`} stroke={c.text} strokeOpacity={0.25} strokeWidth={1.5} />
                 <TwoTone scale={g} values={values} average={average} width={width} wash stroke={3.5} reveal={reveal} />
-                {values.map((v, i) => <Circle key={i} cx={g.x(i)} cy={g.y(v)} r={4.5} fill={v > average ? c.red : c.green} stroke={c.surface} strokeWidth={2} opacity={reveal * values.length > i ? 1 : 0} />)}
-                <Circle cx={x} cy={g.y(value)} r={8} fill={value > average ? c.red : c.green} stroke={c.surface} strokeWidth={3} />
+                {values.map((v, i) => <Circle key={i} cx={g.x(i)} cy={g.y(v)} r={4.5} fill={colorOf(v)} stroke={c.surface} strokeWidth={2} opacity={reveal * values.length > i ? 1 : 0} />)}
+                <Circle cx={x} cy={g.y(value)} r={8} fill={colorOf(value)} stroke={c.surface} strokeWidth={3} />
               </Svg>
               {g.ticks.map((v) => <Txt key={v} size={13} color="placeholder" align="end" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', start: 0, width: PAD.left - 7, top: g.y(v) - 10 }}>{thousands(v)}</Txt>)}
               {points.map((p, i) => ((last - i) % every === 0 || i === selected) && (i === selected || Math.abs(i - selected) >= every) ? (

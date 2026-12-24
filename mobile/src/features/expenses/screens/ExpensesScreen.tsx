@@ -7,14 +7,10 @@ import { Heading } from '@/components/ui/Heading';
 import { HiddenBanner } from '@/components/ui/HiddenBanner';
 import { LinkBtn } from '@/components/ui/LinkBtn';
 import { ListBones } from '@/components/ui/ListBones';
-import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Row } from '@/components/ui/Row';
 import { TabScreen } from '@/components/ui/TabScreen';
 import { Trouble } from '@/components/ui/Trouble';
 import { Txt } from '@/components/ui/Txt';
-import { cairoToday } from '@/lib/dates/cairoToday';
-import { dayParts } from '@/lib/dates/dayParts';
-import { useMonthName } from '@/lib/dates/useMonthName';
 import { setupRoute } from '@/lib/money/setupRoute';
 import { useHome } from '@/lib/queries/useHome';
 import { useStats } from '@/lib/queries/useStats';
@@ -45,18 +41,14 @@ export function ExpensesScreen() {
 
 function Ready() {
   const { t } = useLocale();
-  const month = useMonthName();
   const stats = useStats('month');
   const latest = useLatestExpenses();
   const compares = (stats.data?.periods.filter((p) => p.total > 0).length ?? 0) > 1;
-  const now = stats.data?.periods[stats.data.periods.length - 1]?.total ?? 0;
   return (
     <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} height={44} size={15} paired style={{ width: 132 }} onPress={() => router.push('/expense')} />}>
       <HiddenBanner />
       {compares || !stats.data ? <ExpenseCharts key="year" /> : (
         <View>
-          <Txt>{t('expenses.spentIn', { month: month(dayParts(cairoToday()).month) })}</Txt>
-          <RollingNumber personal value={now} size={84} />
           <ExpenseCharts key="month" first="day" />
           <LinkBtn testID="example" title={t('expenses.example')} style={{ marginTop: 6 }} onPress={() => router.push('/expense/example')} />
         </View>

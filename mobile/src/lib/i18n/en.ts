@@ -408,7 +408,6 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'expenses.pick': "Choose a period",
   'expenses.rest': "Everything else",
   'expenses.sameDays': "the same days in {month}",
-  'expenses.spentIn': "Spent in {month}",
   'expenses.thisWeek': "This week",
   'expenses.today': "Today",
   'expenses.unit': "Period",
