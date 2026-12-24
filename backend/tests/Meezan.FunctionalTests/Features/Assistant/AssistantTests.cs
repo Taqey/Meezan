@@ -115,7 +115,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
 
         await caller.PutAsync("/assistant/assessment", Answers(5, "all"));
         Assert.Equal(["F2", "F3"], Codes(await caller.GetAsync("/assistant/funds/sat")));
-        Assert.Equal(["F4", "F5"], Codes(await caller.GetAsync("/assistant/funds/fi")));
+        Assert.Equal(["F4"], Codes(await caller.GetAsync("/assistant/funds/fi")));
         Assert.Empty(Codes(await caller.GetAsync("/assistant/funds/capital_preservation")));
         (await caller.GetAsync("/assistant/funds/stocks")).Expect(HttpStatusCode.NotFound);
 

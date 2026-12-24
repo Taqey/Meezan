@@ -35,8 +35,8 @@ The settings of the old API (`ConnectionStrings`, `Jwt`, `Admin`, `Redis`, `Fund
 
 ## Order
 
-1. Back up the old database. Nothing here deletes it.
-2. Create the new SQL schema and fill it with `backend/tools/Meezan.Seed`.
+1. Back up the old database. Nothing here deletes it: the new tables have their own schemas and can live in the same database beside the old ones.
+2. Copy `tools/deploy/server.env.example` to a folder outside the repository and fill it in. Then `tools/deploy/deploy.ps1 -Settings <file> -Step check`, `database` (new schema and the market of this machine, no accounts), `package`, `backup` (the files that run now) and `site`. The package carries the settings to the server in its `web.config`.
 3. Move accounts with `backend/tools/Meezan.Migrate`. It only counts unless it is told to write; see `--help`.
 4. Set the required names, then start the API. It also refuses to start when the database misses a migration.
 5. Turn jobs on one at a time in `PUT /api/v1/admin/jobs/{name}`. Every job is off at first.

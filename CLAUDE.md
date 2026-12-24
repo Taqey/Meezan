@@ -49,12 +49,14 @@ packages/core/  shared pure TypeScript: contracts, money rules, assistant engine
 backend/      .NET 10: Meezan.slnx, src/{Domain,Application,Infrastructure,WebApi}, tests/
   tools/Meezan.Seed     builds and fills the local databases
   tools/Meezan.Migrate  moves accounts from the old database (never run on real data yet)
+  tools/Meezan.Publish  creates the schema on a server and copies the market there, never accounts
   tools/smoke           a quick run through the real API
 docs/contract.md   THE API CONTRACT between app and backend. Change it first, then both sides.
 docs/deploy.md     server settings, names only      docs/removed-code.md   what replaced the old backend
 docs/reference/app-prototype/   the approved app prototype
 frontend/     start of the new website (Next.js 16.5), no pages yet.
 web/          OLD website, live in production (Vercel). Works only with the OLD API that is still deployed.
+tools/deploy/  the deployment script and its settings example (docs/deploy.md)
 tools/ scripts/   old index, audit and scraping helpers; some no longer build against the new backend
 graphify-out/     generated code graph
 ```

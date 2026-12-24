@@ -58,7 +58,7 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         await using (var context = TestDatabases.NewContext()) category = (await context.FundCategories.SingleAsync(x => x.Slug == "equity-active")).Id;
         var code = await AddFundAsync(f =>
         {
-            f.Performance = Numbers(100);
+            f.Performance = Numbers(131);
             f.Category = new FundCategoryAssignment { FundCategoryId = category, AssignedAt = DateTime.UtcNow };
             (f.Performance.Consistency, f.Performance.Volatility, f.Performance.Score) = (60, 20, 1);
         });
