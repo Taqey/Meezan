@@ -14,4 +14,13 @@ public sealed class FundPricesTests
 
         Assert.Equal(history, clean);
     }
+
+    [Fact]
+    public void Days_read_after_the_download_stay()
+    {
+        PricePoint[] downloaded = [new(new(2026, 11, 4), 10), new(new(2026, 11, 5), 11)];
+        PricePoint[] stored = [new(new(2026, 11, 4), 9), new(new(2026, 12, 24), 12)];
+
+        Assert.Equal([.. downloaded, stored[1]], FundPrices.WithNewer(downloaded, stored));
+    }
 }

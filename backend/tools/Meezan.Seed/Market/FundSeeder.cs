@@ -1,4 +1,3 @@
-using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.DataSources.Common.Helpers;
 using Meezan.Domain.Entities.Funds;
@@ -14,7 +13,7 @@ using System.Text.Json;
 
 namespace Meezan.Seed.Market;
 
-internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, IPriceSeriesWriter prices, SourceFiles files, SeedLog log, DateTime now)
+internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, PriceSeriesStore prices, SourceFiles files, SeedLog log, DateTime now)
 {
     /// <summary>Files that hold another firm's logo, so the first letter is shown until they are replaced.</summary>
     private static readonly HashSet<string> WrongLogos = ["/logos/managers/hc.png", "/logos/managers/acumen.png", "/logos/managers/bfi.png", "/logos/managers/aem.png", "/logos/banks/nasser.png"];
@@ -65,6 +64,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             FillFund(fund, data, names.GetValueOrDefault(code), logos.Find(data.RequiredText("slug")), leaf, indices);
             FundPlacement.Place(fund, categories[leaf], data.Text("classificationSource") == "Manual", now);
             var history = CleanHistory(fund, data, SteadyCategories.Contains(SlugOf(categories, leaf)));
+            history = FundPrices.WithNewer(history, await prices.ReadAsync(PriceSeriesKind.Fund, code, DateOnly.MinValue, DateOnly.MaxValue, cancellationToken));
             FillPerformance(fund, data, history);
             await mongo.PriceSeries.DeleteManyAsync(x => x.Kind == "fund" && x.Code == code, cancellationToken);
             await prices.UpsertAsync(PriceSeriesKind.Fund, code, history, cancellationToken);
