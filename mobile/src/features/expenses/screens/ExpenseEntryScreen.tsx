@@ -44,9 +44,9 @@ export function ExpenseEntryScreen() {
   const choose = (id: number, own?: string) => {
     setKind(id);
     setNote(own);
-    // The last amount paid follows the item until the user types their own.
-    const last = usual.find((x) => x.categoryId === id)?.lastAmount ?? 0;
-    if (!old) setTyped((now) => (!now.amount || now.suggested ? { amount: last, suggested: last > 0 } : now));
+    // What they usually pay follows the item until they type their own.
+    const usually = usual.find((x) => x.categoryId === id)?.averageAmount ?? 0;
+    if (!old) setTyped((now) => (!now.amount || now.suggested ? { amount: usually, suggested: usually > 0 } : now));
   };
   const name = note || (kind === undefined ? '' : (byId(kind)?.name ?? ''));
   const ready = amount > 0 && kind !== undefined;
@@ -72,9 +72,10 @@ export function ExpenseEntryScreen() {
       }
       footer={
         <View style={{ width: '100%' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: short ? 2 : 8 }}><Txt weight="semibold">{t('entry.what')}</Txt><LinkBtn testID="all-kinds" size={16} title={t('entry.allKinds')} onPress={() => setSheet(true)} /></View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: short ? 2 : 8 }}><Txt weight="semibold">{t('entry.what')}</Txt>{usual.length ? <LinkBtn testID="all-kinds" size={16} title={t('entry.allKinds')} onPress={() => setSheet(true)} /> : null}</View>
+          {usual.length ? null : <Btn small kind="second" testID="all-kinds" title={t('entry.choose')} onPress={() => setSheet(true)} />}
           <View accessibilityRole="radiogroup" accessibilityLabel={t('entry.usual')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, maxHeight: short ? 46 : 100, overflow: 'hidden' }}>
-            {usual.map((x) => <Chip key={x.categoryId} testID={`usual-${byId(x.categoryId)?.slug}`} title={x.name} extra={x.lastAmount ? formatNumber(x.lastAmount) : undefined} on={kind === x.categoryId} fill="accent" onColor="onAccent" onPress={() => choose(x.categoryId)} />)}
+            {usual.map((x) => <Chip key={x.categoryId} testID={`usual-${byId(x.categoryId)?.slug}`} title={x.name} extra={x.averageAmount ? formatNumber(x.averageAmount) : undefined} on={kind === x.categoryId} fill="accent" onColor="onAccent" onPress={() => choose(x.categoryId)} />)}
           </View>
           <DaySwitch value={on} onChange={setOn} />
           <NumberPad extra="00" onKey={(key) => setTyped((now) => ({ amount: typeDigit(now.amount, key, now.suggested), suggested: false }))} />

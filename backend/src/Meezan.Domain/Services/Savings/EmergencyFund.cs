@@ -13,8 +13,9 @@ public static class EmergencyFund
     public static EmergencyFundResult Calculate(EmergencyFundInput input)
     {
         var months = Months(input.IncomeKinds, input.Dependants, input.HasSecondIncome);
-        var need = Rounding.Money(input.Essentials + input.MonthlyReserve);
-        var target = need * months;
+        // Someone who spends little or nothing on essentials still needs a cushion: never less than one month of income.
+        var target = Rounding.Money(Math.Max((input.Essentials + input.MonthlyReserve) * months, input.UsualIncome));
+        var need = Rounding.Money(target / months);
         return new(months, need, target, Math.Min(1, EmergencyRate.Of(input.IncomeKinds, input.Saved, target, need).Percent / FullRate));
     }
 

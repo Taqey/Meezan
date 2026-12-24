@@ -117,9 +117,9 @@ export const moneyRoutes: MockRoutes = {
   'PUT /money/expenses/:id': (r) => write(r.state, () => { const id = Number(r.params[0]); r.state.expenses = r.state.expenses.map((x) => (x.id === id ? { ...x, ...(r.body as ExpenseBody), id } : x)); return id; }),
   'DELETE /money/expenses/:id': (r) => write(r.state, () => { r.state.expenses = r.state.expenses.filter((x) => x.id !== Number(r.params[0])); return undefined; }),
   'GET /money/expenses/usual': (r) => {
-    const seen = new Map<number, { count: number; lastAmount: number }>();
-    [...r.state.expenses].sort((a, b) => a.on.localeCompare(b.on) || a.id - b.id).forEach((x) => seen.set(x.categoryId, { count: (seen.get(x.categoryId)?.count ?? 0) + 1, lastAmount: x.amount }));
-    return [...seen].sort((a, b) => b[1].count - a[1].count).slice(0, 5).map(([categoryId, { lastAmount }]) => ({ categoryId, lastAmount }));
+    const seen = new Map<number, { count: number; total: number }>();
+    [...r.state.expenses].sort((a, b) => a.on.localeCompare(b.on) || a.id - b.id).forEach((x) => seen.set(x.categoryId, { count: (seen.get(x.categoryId)?.count ?? 0) + 1, total: (seen.get(x.categoryId)?.total ?? 0) + x.amount }));
+    return [...seen].sort((a, b) => b[1].count - a[1].count).slice(0, 5).map(([categoryId, { count, total }]) => ({ categoryId, averageAmount: total / count < 100 ? Math.round(total / count) : Math.round(total / count / 5) * 5 }));
   },
   'GET /money/stats': (r) => statsOf(r.state, (r.query.get('unit') ?? 'month') as StatsUnit),
   'GET /money/stats/breakdown': (r) => breakdownOf(r.state, (r.query.get('unit') ?? 'month') as StatsUnit, r.query.get('key') ?? '', r.query.has('parentId') ? Number(r.query.get('parentId')) : undefined),

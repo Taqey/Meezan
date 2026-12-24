@@ -12,6 +12,7 @@ interface PinStepProps {
   title: string;
   note?: string;
   onBack?: () => void;
+  end?: ReactNode;
   /** Null accepts the PIN; a text is shown as the reason it was refused. */
   check(pin: string): Promise<string | null>;
   extraKey?: ReactNode;
@@ -19,10 +20,10 @@ interface PinStepProps {
   top?: ReactNode;
 }
 
-export function PinStep({ title, note, onBack, check, extraKey, footer, top }: PinStepProps) {
+export function PinStep({ title, note, onBack, end, check, extraKey, footer, top }: PinStepProps) {
   const entry = usePinEntry(check);
   return (
-    <Screen header={onBack ? <Header onBack={onBack} /> : null} footer={<><NumberPad onKey={entry.press} extra={extraKey} />{footer}</>}>
+    <Screen header={onBack || end ? <Header onBack={onBack} end={end} /> : null} footer={<><NumberPad onKey={entry.press} extra={extraKey} />{footer}</>}>
       <View>{top}</View>
       <Title title={title} note={note} />
       <PinDots count={entry.count} good={entry.good} shakes={entry.shakes} />

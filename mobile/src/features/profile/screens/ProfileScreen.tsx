@@ -19,6 +19,7 @@ import { usePreferences } from '@/lib/preferences/preferencesStore';
 import { useSettingsSync } from '@/lib/preferences/useSettingsSync';
 import { useAccount } from '@/lib/queries/useAccount';
 import { useSignOut } from '@/lib/session/useSignOut';
+import { useTour } from '@/lib/tour/tourStore';
 import { useLocale } from '@/providers/useLocale';
 import { ProfileTop } from '../components/ProfileTop';
 import { AppearanceRows } from '../components/AppearanceRows';
@@ -63,6 +64,7 @@ export function ProfileScreen() {
         <Group>
           <Row testID="personal" title={t('profile.personal')} onPress={() => router.push('/profile/edit')} />
           <Row testID="download" title={t('profile.download')} onPress={() => router.push('/profile/download')} />
+          <Row testID="tour" title={t('profile.tour')} onPress={() => { router.navigate('/home'); useTour.getState().start(); }} />
           <Row testID="help" title={t('profile.help')} onPress={() => router.push('/profile/help')} />
           <Row title={t('legal.terms')} onPress={() => router.push('/legal/terms')} />
           <Row title={t('legal.privacy')} onPress={() => router.push('/legal/privacy')} />

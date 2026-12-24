@@ -41,7 +41,8 @@ function Tool({ tool }: { tool: ToolKey }) {
   const result = useToolResult(my);
   const { inputs: saved, save } = useToolInputs();
   const [editing, setEditing] = useState<string | null>(null);
-  const inputs = saved[tool];
+  const answers = saved[tool];
+  const inputs = answers && { ...answers, ...form.constants() };
   const title = t(`tool.${tool}`);
   const adviceOf = useBorrowAdvice(my);
   const advice = inputs ? adviceOf(tool, inputs) : null;
@@ -55,6 +56,7 @@ function Tool({ tool }: { tool: ToolKey }) {
       <Heading title={t('decisions.yours')} />
       <Group>{form.fields(inputs).map((f) => <Row key={f.key} testID={`input-${f.key}`} title={form.label(f)} value={form.text(f, inputs)} onPress={() => setEditing(f.key)} />)}</Group>
       <Disclosure title={t('common.howComputed')}>{t(`tool.${tool}.how`)}</Disclosure>
+      {form.standsOn.map((text) => <Hint key={text} text={text} />)}
       <Hint text={t('decisions.foot')} />
     </Screen>
   );

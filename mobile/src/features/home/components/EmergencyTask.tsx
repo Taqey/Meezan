@@ -34,9 +34,13 @@ export function EmergencyTask({ part }: { part: EmergencyPartDto }) {
   const note = taken ? t('division.taken', { amount: money(taken) }) : done ? t('division.moved') : amount <= 0 ? t(has('waitsForMore') ? 'division.waits' : has('spent') ? 'division.spent' : 'division.noRoom')
     : moved > 0 ? t('division.more', { amount: money(moved) }) : has('spent') ? t('division.less') : t('division.percent', { percent });
   const title = t('division.emergency');
+  const takeBack = async (id: number | undefined) => { if (id === undefined) return; try { await undoMovement(id); refresh(); } catch (error) { toast(errorText(error)); } };
   const change = async (next: boolean) => {
     try {
-      if (next) await emergencyFund.transfer(amount); else if (movementId !== undefined) await undoMovement(movementId);
+      if (next) {
+        const { id } = await emergencyFund.transfer(amount);
+        toast(t('division.moved'), { undo: () => void takeBack(id) });
+      } else if (movementId !== undefined) await undoMovement(movementId);
       refresh();
       return true;
     } catch (error) { toast(errorText(error)); return false; }

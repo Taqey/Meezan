@@ -6,7 +6,7 @@ export interface ToolField {
   range?: readonly [min: number, max: number, step: number];
   /** Filled from what the app already knows about the user. */
   mine?: 'savings' | 'spending' | 'income' | 'gold';
-  /** Filled from the server's assumptions. */
+  /** A constant of the app, set by its admin: never asked, only named under the result. */
   from?: 'inflation' | 'referenceRate';
   /** The starting value is only an example, and the question says so. */
   example?: boolean;

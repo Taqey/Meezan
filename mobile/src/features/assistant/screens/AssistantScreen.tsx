@@ -2,6 +2,7 @@ import type { AssistantDto } from '@meezan/core/contracts/assistant/AssistantDto
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { TourSpot } from '@/components/tour/TourSpot';
 import { Bone } from '@/components/ui/Bone';
 import { Group } from '@/components/ui/Group';
 import { Heading } from '@/components/ui/Heading';
@@ -45,7 +46,7 @@ function Content({ data, ready }: { data: AssistantDto; ready: boolean }) {
   return (
     <View>
       <HiddenBanner />
-      {ready ? <Load query={health} bones={<Bone height={HERO} radius={28} style={{ marginTop: 4, marginBottom: 10 }} />}>{(data) => <HealthHero health={data} />}</Load> : null}
+      {ready ? <Load query={health} bones={<Bone height={HERO} radius={28} style={{ marginTop: 4, marginBottom: 10 }} />}>{(data) => <TourSpot name="health"><HealthHero health={data} /></TourSpot>}</Load> : null}
       <NextStepPanel step={data.step} started={!!data.path.find((x) => x.code === 'invest')?.started} pending={pending} />
       <Heading title={t('assistant.path')} />
       <AssistantPath path={data.path} ready={ready} pending={pending} />

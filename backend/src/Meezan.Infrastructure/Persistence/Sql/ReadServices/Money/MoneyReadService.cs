@@ -50,16 +50,11 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
         """;
 
     /// <summary>The items recorded most in the last 90 days with the last amount paid, then the starter items until there are enough.</summary>
+    /// <summary>What this person records most, with the average they pay. Nothing until they have recorded something.</summary>
     private const string UsualSql = """
-        SELECT TOP (@Count) u.CategoryId, u.LastAmount FROM (
-            SELECT e.CategoryId, 1 AS IsOwn, COUNT(*) AS Times, 0 AS UsualRank,
-                   (SELECT TOP (1) l.Amount FROM money.Expenses l WHERE l.UserId = @UserId AND l.CategoryId = e.CategoryId ORDER BY l.SpentOn DESC, l.Id DESC) AS LastAmount
-            FROM money.Expenses e WHERE e.UserId = @UserId AND e.SpentOn >= DATEADD(day, -90, @Today) GROUP BY e.CategoryId
-            UNION ALL
-            SELECT c.Id, 0, 0, c.UsualRank, c.UsualAmount FROM money.ExpenseCategories c
-            WHERE c.UsualRank IS NOT NULL AND c.IsActive = 1
-              AND NOT EXISTS (SELECT 1 FROM money.Expenses e WHERE e.UserId = @UserId AND e.CategoryId = c.Id AND e.SpentOn >= DATEADD(day, -90, @Today))) u
-        ORDER BY u.IsOwn DESC, u.Times DESC, u.UsualRank;
+        SELECT TOP (@Count) e.CategoryId, CASE WHEN AVG(e.Amount) < 100 THEN ROUND(AVG(e.Amount), 0) ELSE ROUND(AVG(e.Amount) / 5, 0) * 5 END AS AverageAmount
+        FROM money.Expenses e WHERE e.UserId = @UserId AND e.SpentOn >= DATEADD(day, -90, @Today)
+        GROUP BY e.CategoryId ORDER BY COUNT(*) DESC, MAX(e.SpentOn) DESC, e.CategoryId;
         """;
 
     private const string SpendingSql = """

@@ -154,11 +154,10 @@ Taps and sliders, no heavy typing.
 
 **Portfolio optimizer:** stocks, budget and after-tax risk-free rate give optimal weights in EGP and %. Models: `SIM` (beta against EGX 30) and `CCM` (constant correlation). Shows expected return, annual σ and Sharpe `(Rp − Rf) ÷ σ`; copy and export.
 
-**Purification, four methods**
+**Purification, three methods** (the owner removed Faisal Bank's, 2026-12-24)
 1. Musaffa: `rate × cash dividends`
 2. S&P / Halal Bursa: `rate × (dividends + realised capital gain)`
 3. AAOIFI: `shares × annual prohibited income per share × (days held ÷ 365)`
-4. Faisal Bank committee: `committee rate × (dividends + capital gain)`
 
 **Shariah standards (maximums)**
 
@@ -315,6 +314,11 @@ Owner feedback 2026-12-23: المنتج في إيدك is the best so far, but it
 31. **One look for every button** (owner, 2026-12-24): green `#10B981` with dark text for the action. Two buttons side by side are never both green: the other one is the navy of the brand (`second`, `panelSecond` on the dark panel). Red only deletes. Pills in two sizes only, large and `small`, one font. Answers that are chosen (chips, days, boxes) fill green; switches of a view (tabs, chart ranges) stay neutral.
 32. **The lean of the logo** (`lib/theme/LEAN.ts`, 12 degrees) marks where you are: the open dock section, step dots, the intro bars, the chosen tab and range, the front of a progress bar, the health scale. Buttons, fields, cards and switches stay upright.
 33. **A page's real action sits in the footer.** No green «تمام» that only closes a page: the back arrow does that. An empty page has a button to what fills it. Side margin is 24 everywhere, except long market lists and the stock and fund pages.
+34. **After signing up** (owner, 2026-12-24): a 4-digit PIN, typed twice, then the fingerprint if the phone has one, then two-step verification. Each can be put off, and each is asked once per person on a phone. The boxes of a PIN or a code lean like the logo; text fields do not. Going back from the first question of a new account asks before signing out.
+35. **A guided tour** (`components/tour`) runs once over the real app, eight steps in five sections, and again from the profile. A place that is not on the page is passed over.
+36. **A thing that is done leaves the month's list:** its navy button turns into a green check, stays a second, then the row slides to the side; the message offers to take it back. This replaces "it stays until the month ends".
+37. **Ready amounts fit the question** (`lib/format/around.ts`): near the person's own numbers, then near an earlier answer, then real prices of that thing in Egypt. Never one list for everything. The usual expenses are only what this person records most, with the average they pay in 90 days; nothing is suggested before that.
+38. **Inflation and safe return are set by the admin and never asked** in the tools; the result says which value it used. Zero is a real answer for the essentials, and the emergency target is never less than one month of income.
 
 **Open question for the owner:** should Arabic charts run right to left like the rest of the app (now left to right, like stock charts)?
 

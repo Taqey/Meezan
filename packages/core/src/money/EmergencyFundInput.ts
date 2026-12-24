@@ -6,5 +6,6 @@ export interface EmergencyFundInput {
   hasSecondIncome?: boolean | null;
   essentials: number;
   monthlyReserve: number;
+  usualIncome: number;
   saved: number;
 }

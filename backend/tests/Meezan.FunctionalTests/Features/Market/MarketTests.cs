@@ -195,7 +195,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
         var done = (await Guest().PostAsync("/market/purification", new { ticker = "AAA0", method = "musaffa", dividends = 1000 })).Ok().Data;
         Assert.Equal((30, 3), (done.Number("amount"), done.Number("rate")));
 
-        var missing = (await Guest().PostAsync("/market/purification", new { ticker = "AAA1", method = "faisal", dividends = 1000 })).Ok().Data;
+        var missing = (await Guest().PostAsync("/market/purification", new { ticker = "AAA1", method = "sp", dividends = 1000 })).Ok().Data;
         Assert.Equal(["rate", "capitalGain"], missing.GetProperty("missing").EnumerateArray().Select(m => m.GetString()!));
         (await Guest().PostAsync("/market/purification", new { ticker = "NOPE", method = "sp" })).Expect(HttpStatusCode.NotFound);
     }

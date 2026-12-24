@@ -6,5 +6,4 @@ internal sealed class RatesRow
     public decimal? MusaffaRatePct { get; init; }
     public decimal? SpRatePct { get; init; }
     public decimal? AaoifiIncomePerShare { get; init; }
-    public decimal? FaisalRatePct { get; init; }
 }

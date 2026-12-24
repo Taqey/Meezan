@@ -8,4 +8,5 @@ public sealed record EmergencyFundInput(
     bool? HasSecondIncome,
     decimal Essentials,
     decimal MonthlyReserve,
+    decimal UsualIncome,
     decimal Saved);

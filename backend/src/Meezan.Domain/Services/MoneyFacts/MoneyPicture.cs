@@ -37,7 +37,7 @@ public sealed class MoneyPicture
 
         SavingsTotal = facts.Savings.Sum(s => s.Amount);
         Emergency = EmergencyFund.Calculate(new(
-            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, facts.EmergencyFund));
+            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, UsualIncome, facts.EmergencyFund));
 
         Pending = UsualIncome > 0 ? [] : [SetupStep.Income];
         TopDebt = Commitments.Where(c => !c.IsFinished && c.YearlyRate > 0).MaxBy(c => c.YearlyRate);

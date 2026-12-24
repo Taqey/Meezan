@@ -31,7 +31,7 @@ import { useMethods, usePurification } from '../hooks/usePurification';
 import type { Method } from '../hooks/usePurification';
 
 const FIELDS: Record<Method, readonly ('dividends' | 'capitalGain' | 'shares' | 'daysHeld')[]> = {
-  musaffa: ['dividends'], sp: ['dividends', 'capitalGain'], faisal: ['dividends', 'capitalGain'], aaoifi: ['shares', 'daysHeld'],
+  musaffa: ['dividends'], sp: ['dividends', 'capitalGain'], aaoifi: ['shares', 'daysHeld'],
 };
 
 /** Choose the stock, then the method, then only the numbers that method needs. The server holds the rates and does the sum. */

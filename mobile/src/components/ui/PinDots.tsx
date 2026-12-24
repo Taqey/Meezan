@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { ease } from '@/lib/motion/easing';
+import { LEAN, UPRIGHT } from '@/lib/theme/LEAN';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Ltr } from './Ltr';
@@ -29,8 +30,8 @@ function Dot({ at, on, good, height }: { at: number; on: boolean; good: boolean;
   const hop = useSharedValue(0);
   useEffect(() => { grow.set(withTiming(on ? 1 : 0, { duration: 240, easing: ease })); }, [grow, on]);
   useEffect(() => { if (good) hop.set(withDelay(at * 60, withSequence(withTiming(-10, { duration: 170 }), withTiming(0, { duration: 170 })))); }, [at, good, hop]);
-  const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }] }));
-  const dot = useAnimatedStyle(() => ({ transform: [{ scale: grow.value }] }));
+  const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }, { skewX: LEAN }] }));
+  const dot = useAnimatedStyle(() => ({ transform: [{ skewX: UPRIGHT }, { scale: grow.value }] }));
   return (
     <Animated.View style={[{ width: 56, height, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: good ? c.accent : c.field }, box]}>
       <Animated.View style={[{ width: 16, height: 16, borderRadius: 16, backgroundColor: good ? c.onAccent : c.text }, dot]} />

@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
+import { TourSpot } from '@/components/tour/TourSpot';
 import { ExpenseFeed } from '@/components/money/ExpenseFeed';
 import { Btn } from '@/components/ui/Btn';
 import { Group } from '@/components/ui/Group';
@@ -47,12 +48,14 @@ function Ready() {
   return (
     <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} small paired style={{ width: 138 }} onPress={() => router.push('/expense')} />}>
       <HiddenBanner />
+      <TourSpot name="spending">
       {compares || !stats.data ? <ExpenseCharts key="year" /> : (
         <View>
           <ExpenseCharts key="month" first="day" />
           <LinkBtn testID="example" title={t('expenses.example')} style={{ marginTop: 6 }} onPress={() => router.push('/expense/example')} />
         </View>
       )}
+      </TourSpot>
       <Group style={{ marginTop: 12 }}><Row testID="notebook" title={t('expenses.notebook')} note={t('expenses.notebookNote')} onPress={() => router.push('/expense/notebook')} /></Group>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
         <Heading size={18} title={t('home.latest')} style={{ marginTop: 6 }} />

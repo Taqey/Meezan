@@ -20,6 +20,8 @@ interface LockState extends Flags {
   locked: boolean;
   triesLeft: number;
   turnOn(pin: string, biometrics: boolean): Promise<void>;
+  /** Opening with the fingerprint, on top of the PIN. */
+  useFinger(on: boolean): void;
   turnOff(): Promise<void>;
   lock(): void;
   /** True when the PIN is right. Wrong ones are counted. */
@@ -47,6 +49,7 @@ export const useLock = create<LockState>((set, get) => {
     locked: flags.enabled,
     triesLeft: LOCK_TRIES,
     turnOn: async (pin, biometrics) => { await secureStorage.set(PIN, pin); keep({ enabled: true, biometrics, owner: userIdOf(useSession.getState().session) ?? undefined }); set({ locked: false, triesLeft: LOCK_TRIES }); },
+    useFinger: (on) => { const { enabled, owner } = get(); if (enabled) keep({ enabled, owner, biometrics: on }); },
     turnOff: async () => { await secureStorage.remove(PIN); keep({ enabled: false, biometrics: false, owner: undefined }); set({ locked: false, triesLeft: LOCK_TRIES }); },
     lock: () => { if (get().enabled) set({ locked: true }); },
     isPin,

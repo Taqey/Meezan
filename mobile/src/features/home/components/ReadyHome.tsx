@@ -2,6 +2,7 @@ import type { HomeDto } from '@meezan/core/contracts/money/HomeDto';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { TourSpot } from '@/components/tour/TourSpot';
 import { ExpenseFeed } from '@/components/money/ExpenseFeed';
 import { useStepText } from '@/components/money/useStepText';
 import { Btn } from '@/components/ui/Btn';
@@ -12,6 +13,7 @@ import { Txt } from '@/components/ui/Txt';
 import { Warn } from '@/components/ui/Warn';
 import { useConnection } from '@/lib/api/connectionStore';
 import { useDividendNews } from '@/lib/dividends/useDividendNews';
+import { useFirstTour } from '@/lib/tour/useFirstTour';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useLocale } from '@/providers/useLocale';
 import { useHomeNumbers } from '../hooks/useHomeNumbers';
@@ -36,6 +38,7 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const { title, next } = useHomeTitles(home.period);
   const [why, setWhy] = useState(false);
   const [covering, setCovering] = useState(false);
+  useFirstTour();
   const over = now.toCover > 0;
   const gap = (home.monthlyShortfall ?? 0) > 0;
   const overExtras = now.extrasSpent - home.limits.extrasLimit;
@@ -51,11 +54,11 @@ export function ReadyHome({ home }: { home: HomeDto }) {
       tab={0}
       top={
         <HomeTop title={title} hasNotices={home.hasNotices || news.length > 0}>
-          <InHand amount={now.inHand} next={next} onWhy={() => setWhy(true)} />
+          <TourSpot name="inHand"><InHand amount={now.inHand} next={next} onWhy={() => setWhy(true)} /></TourSpot>
           {gap ? <Btn title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
-          <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
+          <TourSpot name="record" style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
             {noIncome ? [receive, record] : [record, receive]}
-          </View>
+          </TourSpot>
           {now.division ? <MonthTasks division={now.division} /> : null}
         </HomeTop>
       }

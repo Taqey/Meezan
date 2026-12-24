@@ -5,7 +5,6 @@ import { roundMoney } from '../money/roundMoney';
 const NEEDS = {
   musaffa: ['rate', 'dividends'],
   sp: ['rate', 'dividends', 'capitalGain'],
-  faisal: ['rate', 'dividends', 'capitalGain'],
   aaoifi: ['shares', 'daysHeld', 'prohibitedPerShare'],
 } as const;
 
