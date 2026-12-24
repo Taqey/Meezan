@@ -1,6 +1,6 @@
-using System.Text.Json;
 using Meezan.Application.V1.Contracts.Admin;
 using Meezan.Domain.Market;
+using System.Text.Json;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Admin.Shariah;
 

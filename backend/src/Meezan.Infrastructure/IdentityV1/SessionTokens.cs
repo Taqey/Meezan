@@ -1,11 +1,11 @@
-using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
 using Meezan.Application.V1.Auth.Interfaces;
 using Meezan.Application.V1.Contracts.Account;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Meezan.Infrastructure.IdentityV1;
 

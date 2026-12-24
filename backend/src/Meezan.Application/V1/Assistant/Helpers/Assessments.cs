@@ -1,7 +1,7 @@
-using System.Text.Json.Serialization;
-using System.Text.Json;
 using Meezan.Application.V1.Contracts.Assistant;
 using Meezan.Domain.Assistant.Rules;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Meezan.Application.V1.Assistant.Helpers;
 
@@ -15,7 +15,13 @@ public static class Assessments
         ["g"] = ["amn", "flt", "car", "edu", "grw"],
         ["n"] = ["yes", "may", "no"],
         ["h"] = ["1", "2", "4", "7"],
-        ["s1"] = Points, ["s2"] = Points, ["s3"] = Points, ["s4"] = Points, ["s5"] = Points, ["s6"] = Points, ["s7"] = Points,
+        ["s1"] = Points,
+        ["s2"] = Points,
+        ["s3"] = Points,
+        ["s4"] = Points,
+        ["s5"] = Points,
+        ["s6"] = Points,
+        ["s7"] = Points,
         ["gd"] = ["yes", "no"],
         ["sh"] = ["sh", "all"],
         ["tm"] = ["self", "off"],

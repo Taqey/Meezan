@@ -19,8 +19,17 @@ public static class VerdictMapping
 
     public static object ToAudit(this ShariahVerdict verdict) => new
     {
-        verdict.State, verdict.DecidedBy, verdict.IsManual, verdict.HasBoard, verdict.ActivityOk, verdict.ProhibitedIncomePct, verdict.InterestDebtPct,
-        verdict.MusaffaRatePct, verdict.SpRatePct, verdict.AaoifiIncomePerShare, verdict.FaisalRatePct
+        verdict.State,
+        verdict.DecidedBy,
+        verdict.IsManual,
+        verdict.HasBoard,
+        verdict.ActivityOk,
+        verdict.ProhibitedIncomePct,
+        verdict.InterestDebtPct,
+        verdict.MusaffaRatePct,
+        verdict.SpRatePct,
+        verdict.AaoifiIncomePerShare,
+        verdict.FaisalRatePct
     };
 
     private static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();

@@ -1,9 +1,9 @@
-using System.Net;
-using System.Text.Json;
 using Meezan.Domain.App;
 using Meezan.Domain.Money;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
+using System.Text.Json;
 
 namespace Meezan.V1.Tests.Api;
 
@@ -110,7 +110,15 @@ public sealed class MovedUserTests(ApiHost host) : ApiTest(host)
 
     private static object Details(int? terms, int? privacy) => new
     {
-        firstName = "Mona", lastName = "Ahmed", birthYear = 1995, gender = "female", incomeKinds = new[] { "salary" }, dependants = 0, hasSecondIncome = (bool?)null, acceptedTermsVersion = terms, acceptedPrivacyVersion = privacy,
+        firstName = "Mona",
+        lastName = "Ahmed",
+        birthYear = 1995,
+        gender = "female",
+        incomeKinds = new[] { "salary" },
+        dependants = 0,
+        hasSecondIncome = (bool?)null,
+        acceptedTermsVersion = terms,
+        acceptedPrivacyVersion = privacy,
     };
 
     private static void AssertRefused(ApiReply reply) => Assert.Equal("detailsRequired", reply.Expect(HttpStatusCode.Conflict).Body.GetProperty("code").GetString());

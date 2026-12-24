@@ -1,4 +1,3 @@
-using Dapper;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Funds.ReadServices;
 using Meezan.Application.V1.Contracts.Admin;
@@ -70,8 +69,15 @@ internal sealed class FundAdminReadService(ISqlConnectionFactory connections, Me
         await using var connection = await connections.OpenAsync(cancellationToken);
         var parameters = new
         {
-            Lang = ReadSql.Language, filter.Category, filter.Manager, filter.Shariah, filter.Active, filter.NeedsReview, Like = LikePattern.Contains(filter.Q),
-            Skip = (filter.Page - 1) * filter.PageSize, Take = filter.PageSize,
+            Lang = ReadSql.Language,
+            filter.Category,
+            filter.Manager,
+            filter.Shariah,
+            filter.Active,
+            filter.NeedsReview,
+            Like = LikePattern.Contains(filter.Q),
+            Skip = (filter.Page - 1) * filter.PageSize,
+            Take = filter.PageSize,
         };
         await using var grid = await ReadSql.QueryManyAsync(connection, FundsSql, parameters, null, cancellationToken);
         var rows = (await grid.ReadAsync<AdminFundRow>()).Select(f => f.ToDto()).ToList();

@@ -1,4 +1,3 @@
-using System.Globalization;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.Common.Interfaces.Security;
@@ -9,6 +8,7 @@ using Meezan.Application.V1.Contracts.Account;
 using Meezan.Domain.App;
 using Meezan.Domain.Identity;
 using Meezan.Domain.Money;
+using System.Globalization;
 
 namespace Meezan.Application.V1.Account.Commands.UpdateAccount;
 

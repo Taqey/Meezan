@@ -1,6 +1,6 @@
+using Dapper;
 using System.Data.Common;
 using System.Globalization;
-using Dapper;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Common;
 

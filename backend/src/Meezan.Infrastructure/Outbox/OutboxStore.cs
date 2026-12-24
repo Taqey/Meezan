@@ -1,6 +1,6 @@
-using System.Data;
 using Dapper;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
+using System.Data;
 
 namespace Meezan.Infrastructure.Outbox;
 

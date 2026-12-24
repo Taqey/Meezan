@@ -38,8 +38,21 @@ internal sealed class FundRow
 
     public FundDetailDto ToDetail(IReadOnlyList<ChartRange> ranges) => new(Code, ReadSql.IsEnglish ? NameEn : NameAr, CategoryName ?? "", Manager, Currency, IsShariah, ranges)
     {
-        Logo = Logo, Price = Price, ChangePct = ChangePct, Return1Y = Return1Y, Return3Y = Return3Y, PriceOn = PriceOn, Return1YSource = Source(Return1YSource), Return3YSource = Source(Return3YSource), Risk = RiskLevel, MaxDrawdown = MaxDrawdown,
-        Volatility = Volatility, Size = Size, Fee = Fee, Minimum = Minimum, StartYear = InceptionOn?.Year,
+        Logo = Logo,
+        Price = Price,
+        ChangePct = ChangePct,
+        Return1Y = Return1Y,
+        Return3Y = Return3Y,
+        PriceOn = PriceOn,
+        Return1YSource = Source(Return1YSource),
+        Return3YSource = Source(Return3YSource),
+        Risk = RiskLevel,
+        MaxDrawdown = MaxDrawdown,
+        Volatility = Volatility,
+        Size = Size,
+        Fee = Fee,
+        Minimum = Minimum,
+        StartYear = InceptionOn?.Year,
     };
 
     private static ReturnSource? Source(string? text) => text is null ? null : WireEnums.Parse<ReturnSource>(text);

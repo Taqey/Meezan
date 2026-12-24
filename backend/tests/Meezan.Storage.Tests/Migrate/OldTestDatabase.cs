@@ -50,9 +50,11 @@ internal static class OldTestDatabase
             new IdentityUserToken<string> { UserId = FullUser, LoginProvider = "[AspNetUserStore]", Name = "AuthenticatorKey", Value = "ABCDEF" },
             new UserFinancialProfile
             {
-                UserId = FullUser, UpdatedAtUtc = updated,
+                UserId = FullUser,
+                UpdatedAtUtc = updated,
                 ProfileJson = """{"age":29,"monthlyIncome":25000,"monthlyEssentials":11000,"cashSavings":35000,"horizon":"3_to_5","liquidityRisk":"maybe","goldPreference":"not","halalOnly":true,"experienceMode":"hands_off","behavioralScores":[0,5,10,5,5,7,10]}""",
-                FavoritesJson = """["ABUK","GONE",{"slug":"old-fund"},"ABUK"]""", CompletedLessonsJson = """["inflation"]"""
+                FavoritesJson = """["ABUK","GONE",{"slug":"old-fund"},"ABUK"]""",
+                CompletedLessonsJson = """["inflation"]"""
             },
             new UserFinancialProfile { UserId = BareUser, UpdatedAtUtc = updated, ProfileJson = "not json" },
             new UserPortfolioHolding { UserId = FullUser, Bucket = "gold", AssetName = "a", CurrentValueEgp = 5000, UpdatedAtUtc = updated },
@@ -72,7 +74,15 @@ internal static class OldTestDatabase
         context.LearningLessons.RemoveRange(context.LearningLessons);
         context.Add(new LearningLesson
         {
-            Slug = "inflation", TrackKey = "basics", TrackTitleAr = "أساسيات", TrackOrder = 1, LessonOrder = 2, TitleAr = "التضخم", SummaryAr = "ملخص", ContentMarkdown = "# التضخم", UpdatedAtUtc = updated,
+            Slug = "inflation",
+            TrackKey = "basics",
+            TrackTitleAr = "أساسيات",
+            TrackOrder = 1,
+            LessonOrder = 2,
+            TitleAr = "التضخم",
+            SummaryAr = "ملخص",
+            ContentMarkdown = "# التضخم",
+            UpdatedAtUtc = updated,
             QuizJson = """{"question":"إيه هو؟","options":["غلا","رخص"],"correctIndex":0}"""
         });
         await context.SaveChangesAsync();

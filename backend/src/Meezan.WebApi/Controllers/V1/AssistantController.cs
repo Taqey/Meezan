@@ -20,7 +20,6 @@ using Meezan.WebApi.Contracts.V1;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 
 namespace Meezan.WebApi.Controllers.V1;
 

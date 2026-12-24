@@ -1,9 +1,9 @@
-using System.Data.Common;
 using Dapper;
 using Meezan.Domain.Money;
 using Meezan.Domain.Money.Rules.Facts;
 using Meezan.Infrastructure.ReadServicesV1.Common;
 using Meezan.Infrastructure.ReadServicesV1.Money.Rows;
+using System.Data.Common;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Money;
 

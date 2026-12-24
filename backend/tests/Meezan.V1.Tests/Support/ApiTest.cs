@@ -22,9 +22,18 @@ public abstract class ApiTest
 
     protected static object Registration(string email, params string[] incomeKinds) => new
     {
-        email, password = Password, firstName = "Mona", lastName = "Ahmed", birthYear = 1995, gender = "female",
-        incomeKinds = incomeKinds.Length == 0 ? ["salary"] : incomeKinds, dependants = 0, hasSecondIncome = (bool?)null,
-        lang = "ar", acceptedTermsVersion = 1, acceptedPrivacyVersion = 1,
+        email,
+        password = Password,
+        firstName = "Mona",
+        lastName = "Ahmed",
+        birthYear = 1995,
+        gender = "female",
+        incomeKinds = incomeKinds.Length == 0 ? ["salary"] : incomeKinds,
+        dependants = 0,
+        hasSecondIncome = (bool?)null,
+        lang = "ar",
+        acceptedTermsVersion = 1,
+        acceptedPrivacyVersion = 1,
     };
 
     /// <summary>A confirmed account with an open session.</summary>

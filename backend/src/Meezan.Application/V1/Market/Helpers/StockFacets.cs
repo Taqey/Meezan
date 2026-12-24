@@ -1,7 +1,7 @@
-using System.Text.Json;
 using Meezan.Application.V1.Contracts.Market;
 using Meezan.Application.V1.Market.ReadServices;
 using Meezan.Domain.Market;
+using System.Text.Json;
 
 namespace Meezan.Application.V1.Market.Helpers;
 

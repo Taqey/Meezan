@@ -25,8 +25,13 @@ public sealed class Expense
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         return new Expense
         {
-            UserId = userId, ClientId = clientId, CategoryId = categoryId, Amount = amount,
-            SpentOn = spentOn, Note = Clean(note), CreatedAt = now
+            UserId = userId,
+            ClientId = clientId,
+            CategoryId = categoryId,
+            Amount = amount,
+            SpentOn = spentOn,
+            Note = Clean(note),
+            CreatedAt = now
         };
     }
 

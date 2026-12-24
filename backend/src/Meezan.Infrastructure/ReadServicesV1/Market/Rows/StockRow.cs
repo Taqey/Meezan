@@ -41,9 +41,23 @@ internal sealed class StockRow
         var fair = FairValue.Calculate(input).Select(v => new FairValueDto(v.Method, v.Value, v.GapPct, v.Method == FairMethod.Peg ? EarningsGrowthPct : null)).ToList();
         return new(Ticker, Name, IsFinancial == true, indices, fair, State ?? ShariahState.Unknown, ranges)
         {
-            Logo = Logo, Sector = Sector, SectorId = SectorId, Price = Price, ChangePct = ChangePct, Open = Open, High = High, Low = Low,
-            Pe = hasRatios ? Pe : null, Peg = hasRatios ? Peg : null, Pb = hasRatios ? Pb : null, Eps = Eps, Bvps = Bvps,
-            EarningsGrowth = EarningsGrowthPct, RevenueGrowth = RevenueGrowthPct, MarketCap = MarketCap, GrowthAsOf = GrowthAsOf,
+            Logo = Logo,
+            Sector = Sector,
+            SectorId = SectorId,
+            Price = Price,
+            ChangePct = ChangePct,
+            Open = Open,
+            High = High,
+            Low = Low,
+            Pe = hasRatios ? Pe : null,
+            Peg = hasRatios ? Peg : null,
+            Pb = hasRatios ? Pb : null,
+            Eps = Eps,
+            Bvps = Bvps,
+            EarningsGrowth = EarningsGrowthPct,
+            RevenueGrowth = RevenueGrowthPct,
+            MarketCap = MarketCap,
+            GrowthAsOf = GrowthAsOf,
             Levels = Pivot is null ? null : new(S2!.Value, S1!.Value, Pivot.Value, R1!.Value, R2!.Value),
         };
     }

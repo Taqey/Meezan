@@ -6,14 +6,13 @@ using Meezan.Application.V1.Market.Queries.GetChart;
 using Meezan.Application.V1.Market.Queries.GetSectorMedians;
 using Meezan.Application.V1.Market.Queries.GetStock;
 using Meezan.Application.V1.Market.Queries.GetStockFacets;
-using Meezan.Application.V1.Market.Queries.GetStockShariah;
 using Meezan.Application.V1.Market.Queries.GetStocks;
+using Meezan.Application.V1.Market.Queries.GetStockShariah;
 using Meezan.Infrastructure.CachingV1.OutputCaching;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
-using Microsoft.Extensions.Logging;
 
 namespace Meezan.WebApi.Controllers.V1;
 

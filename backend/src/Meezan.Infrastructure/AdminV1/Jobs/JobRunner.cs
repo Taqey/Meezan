@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Jobs;
@@ -7,6 +6,7 @@ using Meezan.Domain.App;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
 
 namespace Meezan.Infrastructure.AdminV1.Jobs;
 

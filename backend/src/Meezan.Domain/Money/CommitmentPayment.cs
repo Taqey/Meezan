@@ -26,8 +26,15 @@ public sealed class CommitmentPayment
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         return new CommitmentPayment
         {
-            UserId = commitment.UserId, Commitment = commitment, Kind = kind, Amount = amount, PaidOn = paidOn, DueOn = commitment.NextDue,
-            ReservedBefore = commitment.AlreadyReserved, ReservedFromBefore = commitment.ReservedFrom, CreatedAt = now
+            UserId = commitment.UserId,
+            Commitment = commitment,
+            Kind = kind,
+            Amount = amount,
+            PaidOn = paidOn,
+            DueOn = commitment.NextDue,
+            ReservedBefore = commitment.AlreadyReserved,
+            ReservedFromBefore = commitment.ReservedFrom,
+            CreatedAt = now
         };
     }
 }

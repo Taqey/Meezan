@@ -6,7 +6,6 @@ using Meezan.Application.V1.Contracts.Common;
 using Meezan.WebApi.Contracts.Common;
 using Meezan.WebApi.HostingV1;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 
 namespace Meezan.WebApi.Controllers.V1;
 

@@ -38,6 +38,13 @@ public static class ReferenceRows
 
     private static ExpenseCategory Category(string slug, string ar, string en, bool isEssential, short order, int? parent = null, byte? rank = null) => new()
     {
-        Slug = slug, NameAr = ar, NameEn = en, IsEssential = isEssential, SortOrder = order, ParentId = parent, UsualRank = rank, UsualAmount = rank is null ? null : 50,
+        Slug = slug,
+        NameAr = ar,
+        NameEn = en,
+        IsEssential = isEssential,
+        SortOrder = order,
+        ParentId = parent,
+        UsualRank = rank,
+        UsualAmount = rank is null ? null : 50,
     };
 }

@@ -8,7 +8,16 @@ public static class FundEdits
     /// <summary>What the audit keeps.</summary>
     public static object Snapshot(Fund fund) => new
     {
-        fund.DisplayName, fund.DisplayNameEn, fund.IsShariah, fund.IsActive, fund.RiskLevel, fund.ManagementFeePct, fund.MinimumAr, fund.MinimumEn, fund.TracksIndexId, fund.Logo,
+        fund.DisplayName,
+        fund.DisplayNameEn,
+        fund.IsShariah,
+        fund.IsActive,
+        fund.RiskLevel,
+        fund.ManagementFeePct,
+        fund.MinimumAr,
+        fund.MinimumEn,
+        fund.TracksIndexId,
+        fund.Logo,
     };
 
     public static void Apply(Fund fund, SaveFundBody body, int? indexId)

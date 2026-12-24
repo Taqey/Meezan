@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Meezan.Domain.Market;
 using Meezan.Domain.Market.Rules;
 using Meezan.Infrastructure.NoSqlV1;
@@ -7,6 +6,7 @@ using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
+using System.Text.Json;
 
 namespace Meezan.Seed.Market;
 
@@ -179,7 +179,9 @@ internal sealed class StockSeeder(MeezanDbContext sql, MeezanMongoContext mongo,
             {
                 Key = item.RequiredText("id"),
                 Result = item.Flag("hasData") != true ? "noData" : item.Flag("passed") == true ? "pass" : "fail",
-                MaxIncome = Limit("prohibitedRevenue"), MaxDebt = Limit("debt"), Ratios = ratios
+                MaxIncome = Limit("prohibitedRevenue"),
+                MaxDebt = Limit("debt"),
+                Ratios = ratios
             };
 
             // The source writes zero where a standard has no limit.

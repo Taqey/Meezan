@@ -1,7 +1,6 @@
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Domain.Market;
-using Meezan.Infrastructure.NoSqlV1;
 using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,7 +30,10 @@ public sealed class FundPriceTests(ApiHost host) : AdminTest(host), IAsyncLifeti
         {
             context.Add(new Fund
             {
-                Code = code, OfficialNameAr = code, OfficialNameEn = code, AssetManagerId = await context.AssetManagers.Select(x => x.Id).FirstAsync(),
+                Code = code,
+                OfficialNameAr = code,
+                OfficialNameEn = code,
+                AssetManagerId = await context.AssetManagers.Select(x => x.Id).FirstAsync(),
                 Performance = new FundPerformance { Price = 1, Return1Y = 60.1m, Return1YSource = ReturnSource.Provider, Return3Y = 370, Return3YSource = ReturnSource.Provider, Consistency = 60, Volatility = 20, PriceOn = Today, UpdatedAt = DateTime.UtcNow },
                 Category = new FundCategoryAssignment { FundCategoryId = await context.FundCategories.Where(x => x.Slug == "equity-active").Select(x => x.Id).SingleAsync(), AssignedAt = DateTime.UtcNow }
             });

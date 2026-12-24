@@ -1,5 +1,5 @@
-using System.Text.Json;
 using Meezan.Domain.Assistant.Rules;
+using System.Text.Json;
 
 namespace Meezan.V1.Tests.Rules;
 

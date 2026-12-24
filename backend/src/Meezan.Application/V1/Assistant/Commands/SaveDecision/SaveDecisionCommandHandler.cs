@@ -1,4 +1,3 @@
-using System.Text.Json;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.Common.Interfaces.Security;
@@ -7,6 +6,7 @@ using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Application.V1.Contracts.Common;
 using Meezan.Domain.Assistant;
+using System.Text.Json;
 
 namespace Meezan.Application.V1.Assistant.Commands.SaveDecision;
 

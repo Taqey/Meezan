@@ -1,4 +1,3 @@
-using System.Net;
 using Meezan.Application.Common.Interfaces.Integrations;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Commands.RefreshAccounts;
@@ -11,6 +10,7 @@ using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
+using System.Net;
 
 namespace Meezan.V1.Tests.Admin.Sync;
 

@@ -23,7 +23,9 @@ internal sealed class RawImportHandler(MeezanMongoContext mongo, TimeProvider ti
         {
             await mongo.RawImports.InsertOneAsync(new RawImportDocument
             {
-                Id = Guid.NewGuid().ToString("N"), Source = address.Host, FetchedAt = time.GetUtcNow().UtcDateTime,
+                Id = Guid.NewGuid().ToString("N"),
+                Source = address.Host,
+                FetchedAt = time.GetUtcNow().UtcDateTime,
                 Payload = new BsonDocument { { "path", address.AbsolutePath }, { "status", (int)response.StatusCode }, { "body", body[..Math.Min(body.Length, LongestBody)] } }
             }, cancellationToken: cancellationToken);
         }

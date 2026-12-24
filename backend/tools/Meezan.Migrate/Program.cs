@@ -1,5 +1,5 @@
-using System.Text;
 using Meezan.Migrate;
+using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
 if (args.Contains("--help"))

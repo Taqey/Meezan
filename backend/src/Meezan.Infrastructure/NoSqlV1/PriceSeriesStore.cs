@@ -1,8 +1,8 @@
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using System.Text.Json;
 
 namespace Meezan.Infrastructure.NoSqlV1;
 

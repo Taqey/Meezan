@@ -1,5 +1,5 @@
-using System.Text.Json;
 using Meezan.Application.V1.Contracts.Money;
+using System.Text.Json;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Money.Rows;
 

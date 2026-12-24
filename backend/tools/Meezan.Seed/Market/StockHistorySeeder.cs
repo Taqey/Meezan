@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Helpers;
 using Meezan.Infrastructure.NoSqlV1;
@@ -7,6 +5,8 @@ using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
+using System.Globalization;
+using System.Text.Json;
 
 namespace Meezan.Seed.Market;
 
@@ -63,8 +63,12 @@ internal sealed class StockHistorySeeder(MeezanDbContext sql, MeezanMongoContext
         {
             var document = new AuditLogDocument
             {
-                Id = $"split:{ticker}:{adjustment.Day:yyyy-MM-dd}", Entity = "StockPriceHistory", EntityId = ticker, ChangedBy = "Meezan.Seed",
-                After = JsonSerializer.Serialize(adjustment), ChangedAt = now
+                Id = $"split:{ticker}:{adjustment.Day:yyyy-MM-dd}",
+                Entity = "StockPriceHistory",
+                EntityId = ticker,
+                ChangedBy = "Meezan.Seed",
+                After = JsonSerializer.Serialize(adjustment),
+                ChangedAt = now
             };
             await mongo.AuditLogs.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
         }

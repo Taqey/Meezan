@@ -1,10 +1,9 @@
-using System.Text.Json;
-using Meezan.Application.Common.Results;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Application.V1.Contracts.Market;
 using Meezan.Domain.Market;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.ReadServicesV1.Market.Rows;
+using System.Text.Json;
 
 namespace Meezan.Infrastructure.ReadServicesV1.Market;
 

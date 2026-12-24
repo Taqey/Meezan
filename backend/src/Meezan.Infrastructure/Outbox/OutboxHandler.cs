@@ -89,8 +89,21 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     {
         var document = new LessonDocument
         {
-            Id = lesson.Slug, Track = lesson.Track, TrackTitleAr = lesson.TrackTitleAr, TrackOrder = lesson.TrackOrder, SortOrder = lesson.SortOrder, TitleAr = lesson.TitleAr, TitleEn = lesson.TitleEn, SummaryAr = lesson.SummaryAr,
-            BodyAr = lesson.BodyAr, BodyEn = lesson.BodyEn, VisualKey = lesson.VisualKey, ActionRoute = lesson.ActionRoute, ActionLabelAr = lesson.ActionLabelAr, IsPublished = lesson.IsPublished, UpdatedAt = lesson.UpdatedAt,
+            Id = lesson.Slug,
+            Track = lesson.Track,
+            TrackTitleAr = lesson.TrackTitleAr,
+            TrackOrder = lesson.TrackOrder,
+            SortOrder = lesson.SortOrder,
+            TitleAr = lesson.TitleAr,
+            TitleEn = lesson.TitleEn,
+            SummaryAr = lesson.SummaryAr,
+            BodyAr = lesson.BodyAr,
+            BodyEn = lesson.BodyEn,
+            VisualKey = lesson.VisualKey,
+            ActionRoute = lesson.ActionRoute,
+            ActionLabelAr = lesson.ActionLabelAr,
+            IsPublished = lesson.IsPublished,
+            UpdatedAt = lesson.UpdatedAt,
             Quiz = [.. lesson.Quiz.Select(q => new LessonQuestion { TextAr = q.TextAr, TextEn = q.TextEn, OptionsAr = [.. q.OptionsAr], OptionsEn = [.. q.OptionsEn], CorrectOption = q.CorrectOption })]
         };
         await mongo.Lessons.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
@@ -101,8 +114,13 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     {
         var document = new SyncRunDocument
         {
-            Id = $"outbox:{id}", Source = run.Source, StartedAt = run.StartedAt, FinishedAt = run.FinishedAt, Succeeded = run.Succeeded,
-            Counts = new() { [SyncRunDocument.Updated] = run.Updated, [SyncRunDocument.Skipped] = run.Skipped }, Rejected = [.. run.Notes]
+            Id = $"outbox:{id}",
+            Source = run.Source,
+            StartedAt = run.StartedAt,
+            FinishedAt = run.FinishedAt,
+            Succeeded = run.Succeeded,
+            Counts = new() { [SyncRunDocument.Updated] = run.Updated, [SyncRunDocument.Skipped] = run.Skipped },
+            Rejected = [.. run.Notes]
         };
         return mongo.SyncRuns.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
     }
@@ -111,7 +129,9 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
     {
         var document = new ShariahReportDocument
         {
-            Id = $"{report.Ticker}:{report.On:yyyy-MM-dd}", Ticker = report.Ticker, On = report.On.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+            Id = $"{report.Ticker}:{report.On:yyyy-MM-dd}",
+            Ticker = report.Ticker,
+            On = report.On.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
             Standards = [.. report.Standards.Select(ToDocument)]
         };
         return mongo.ShariahReports.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
@@ -119,21 +139,32 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
 
     private static ShariahStandardResult ToDocument(ShariahStandardLine line) => new()
     {
-        Key = line.Key, Result = line.Result, MaxIncome = (double?)line.MaxIncome, MaxDebt = (double?)line.MaxDebt,
+        Key = line.Key,
+        Result = line.Result,
+        MaxIncome = (double?)line.MaxIncome,
+        MaxDebt = (double?)line.MaxDebt,
         Ratios = [Ratio("prohibitedRevenue", line.Income, line.MaxIncome), Ratio("debt", line.Debt, line.MaxDebt)]
     };
 
     private static ShariahRatio Ratio(string key, decimal? value, decimal? max) => new()
     {
-        Key = key, Value = (double?)value, Max = (double?)max, Outcome = value is null || max is null ? "skipped" : value <= max ? "pass" : "fail"
+        Key = key,
+        Value = (double?)value,
+        Max = (double?)max,
+        Outcome = value is null || max is null ? "skipped" : value <= max ? "pass" : "fail"
     };
 
     private Task WriteAuditAsync(long id, AuditRecorded audit, CancellationToken cancellationToken)
     {
         var document = new AuditLogDocument
         {
-            Id = $"outbox:{id}", Entity = audit.Entity, EntityId = audit.EntityId, ChangedBy = audit.ChangedBy,
-            Before = audit.Before, After = audit.After, ChangedAt = audit.ChangedAt
+            Id = $"outbox:{id}",
+            Entity = audit.Entity,
+            EntityId = audit.EntityId,
+            ChangedBy = audit.ChangedBy,
+            Before = audit.Before,
+            After = audit.After,
+            ChangedAt = audit.ChangedAt
         };
         return mongo.AuditLogs.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true }, cancellationToken);
     }

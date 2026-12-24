@@ -1,4 +1,3 @@
-using Dapper;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Stocks.ReadServices;
 using Meezan.Application.V1.Contracts.Admin;
@@ -45,8 +44,13 @@ internal sealed class StockAdminReadService(ISqlConnectionFactory connections) :
         await using var connection = await connections.OpenAsync(cancellationToken);
         var parameters = new
         {
-            Lang = ReadSql.Language, State = filter.State is { } state ? WireText.Of(state) : null, filter.SectorId, Like = LikePattern.Contains(filter.Q),
-            StaleBefore = staleBefore, Skip = (filter.Page - 1) * filter.PageSize, Take = filter.PageSize
+            Lang = ReadSql.Language,
+            State = filter.State is { } state ? WireText.Of(state) : null,
+            filter.SectorId,
+            Like = LikePattern.Contains(filter.Q),
+            StaleBefore = staleBefore,
+            Skip = (filter.Page - 1) * filter.PageSize,
+            Take = filter.PageSize
         };
         await using var grid = await ReadSql.QueryManyAsync(connection, StocksSql, parameters, null, cancellationToken);
         var rows = (await grid.ReadAsync<StockRow>()).Select(x => x.ToDto()).ToList();

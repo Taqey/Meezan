@@ -1,9 +1,9 @@
-using System.Net;
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Domain.Market;
 using Meezan.V1.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
+using System.Net;
 
 namespace Meezan.V1.Tests.Admin.Stocks;
 

@@ -1,8 +1,8 @@
-using System.Text.Json;
 using MediatR;
 using Meezan.Application.Common.Models.Response;
 using Meezan.Application.V1.Common.Behaviors;
 using Meezan.Application.V1.Contracts.Assistant;
+using System.Text.Json;
 
 namespace Meezan.Application.V1.Assistant.Commands.UpdateAssessment;
 

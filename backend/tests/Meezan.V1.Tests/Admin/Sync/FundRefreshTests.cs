@@ -1,5 +1,3 @@
-using System.Net;
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Commands.AddNewFunds;
@@ -12,6 +10,8 @@ using Meezan.V1.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
+using System.Net;
+using System.Text.Json;
 
 namespace Meezan.V1.Tests.Admin.Sync;
 
@@ -217,8 +217,26 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 
     private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true) => new
     {
-        id = 7, code, name = "اسم المصدر", nameEn = "Source name", type = kind, isIslamic = false, isActive, currentPrice = price, dailyChange = "0.4", returns = new Dictionary<string, string> { ["1Y"] = "33" },
-        riskLevel = "medium", managementFee = "2", minimumInvestment = "وثيقة واحدة", currency = "EGP", assetManagerCode = manager, assetManagerName = "شركة", assetManagerNameEn = "Company", description = "من المصدر", updatedAt, totalScore = "71",
+        id = 7,
+        code,
+        name = "اسم المصدر",
+        nameEn = "Source name",
+        type = kind,
+        isIslamic = false,
+        isActive,
+        currentPrice = price,
+        dailyChange = "0.4",
+        returns = new Dictionary<string, string> { ["1Y"] = "33" },
+        riskLevel = "medium",
+        managementFee = "2",
+        minimumInvestment = "وثيقة واحدة",
+        currency = "EGP",
+        assetManagerCode = manager,
+        assetManagerName = "شركة",
+        assetManagerNameEn = "Company",
+        description = "من المصدر",
+        updatedAt,
+        totalScore = "71",
     };
 
     private static async Task<(decimal, DateOnly)> PriceOfAsync(string code) => (await ReadAsync(code)).Performance is { } numbers ? (numbers.Price, numbers.PriceOn) : default;

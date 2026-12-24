@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Meezan.Domain.App;
 using Meezan.Domain.Assistant;
 using Meezan.Domain.Market;
@@ -6,6 +5,7 @@ using Meezan.Domain.Money;
 using Meezan.Infrastructure.Persistence.Sql;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace Meezan.Seed.Reference;
 
@@ -114,8 +114,12 @@ internal sealed class ReferenceSeeder(MeezanDbContext sql, SourceFiles files, Se
             if (await sql.LegalDocuments.AnyAsync(x => x.Kind == kind && x.Version == version, cancellationToken)) continue;
             sql.Add(new LegalDocument
             {
-                Kind = kind, Version = version, IsDraft = true, PublishedAt = now,
-                SectionsAr = JsonSerializer.Serialize(item.GetProperty("ar"), ReadableJson), SectionsEn = JsonSerializer.Serialize(item.GetProperty("en"), ReadableJson)
+                Kind = kind,
+                Version = version,
+                IsDraft = true,
+                PublishedAt = now,
+                SectionsAr = JsonSerializer.Serialize(item.GetProperty("ar"), ReadableJson),
+                SectionsEn = JsonSerializer.Serialize(item.GetProperty("en"), ReadableJson)
             });
         }
 

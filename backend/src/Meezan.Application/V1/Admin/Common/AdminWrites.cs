@@ -1,8 +1,8 @@
+using Meezan.Application.Common.Interfaces.Persistence.V1;
+using Meezan.Application.Common.Interfaces.Security;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Meezan.Application.Common.Interfaces.Persistence.V1;
-using Meezan.Application.Common.Interfaces.Security;
 
 namespace Meezan.Application.V1.Admin.Common;
 

@@ -27,7 +27,10 @@ public sealed record MigrateOptions(string OldSql, StorageOptions New, bool Writ
         if (args.FirstOrDefault(x => x is not (WriteFlag or RemoteFlag)) is { } unknown) throw new ArgumentException($"Unknown option {unknown}. Use --help.");
         return new MigrateOptions(Required("MEEZAN_OLD_SQL"), new StorageOptions
         {
-            Sql = Required("MEEZAN_NEW_SQL"), Mongo = Required("MEEZAN_NEW_MONGO"), MongoDatabase = Required("MEEZAN_NEW_MONGO_DATABASE"), AllowRemoteHosts = args.Contains(RemoteFlag)
+            Sql = Required("MEEZAN_NEW_SQL"),
+            Mongo = Required("MEEZAN_NEW_MONGO"),
+            MongoDatabase = Required("MEEZAN_NEW_MONGO_DATABASE"),
+            AllowRemoteHosts = args.Contains(RemoteFlag)
         }, args.Contains(WriteFlag));
 
         string Required(string name) => environment(name) is { Length: > 0 } value ? value : throw new InvalidOperationException($"{name} is not set. Use --help.");

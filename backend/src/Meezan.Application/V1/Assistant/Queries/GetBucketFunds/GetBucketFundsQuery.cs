@@ -1,7 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Models.Response;
 using Meezan.Application.V1.Contracts.Assistant;
-using Meezan.Domain.Money;
 
 namespace Meezan.Application.V1.Assistant.Queries.GetBucketFunds;
 

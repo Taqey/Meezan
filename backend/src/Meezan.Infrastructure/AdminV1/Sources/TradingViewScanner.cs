@@ -1,6 +1,6 @@
-using System.Net.Http.Json;
 using Meezan.Infrastructure.Integrations.Scraping.Clients;
 using Microsoft.Extensions.Logging;
+using System.Net.Http.Json;
 
 namespace Meezan.Infrastructure.AdminV1.Sources;
 

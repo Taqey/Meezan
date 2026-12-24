@@ -1,5 +1,5 @@
-using System.Data;
 using Dapper;
+using System.Data;
 
 namespace Meezan.Infrastructure.Persistence.Sql;
 

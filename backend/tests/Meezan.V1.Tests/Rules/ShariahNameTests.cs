@@ -1,6 +1,6 @@
-using System.Resources;
-using System.Globalization;
 using Meezan.Application.V1.Common.Text;
+using System.Globalization;
+using System.Resources;
 
 namespace Meezan.V1.Tests.Rules;
 

@@ -1,8 +1,8 @@
-using System.Text.Json;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Migrate.Old;
 using MongoDB.Driver;
+using System.Text.Json;
 
 namespace Meezan.Migrate.Moves;
 
@@ -30,8 +30,20 @@ internal sealed class LessonMove(MeezanMongoContext mongo, MoveReport report)
 
     private LessonDocument ToDocument(OldLesson lesson) => new()
     {
-        Id = lesson.Slug, Track = lesson.TrackKey, TrackTitleAr = lesson.TrackTitleAr, TrackOrder = lesson.TrackOrder, SortOrder = lesson.LessonOrder, TitleAr = lesson.TitleAr, SummaryAr = lesson.SummaryAr,
-        BodyAr = lesson.ContentMarkdown, VisualKey = lesson.VisualKey, ActionRoute = lesson.ActionRoute, ActionLabelAr = lesson.ActionLabelAr, Quiz = ReadQuiz(lesson), IsPublished = lesson.IsPublished, UpdatedAt = lesson.UpdatedAtUtc
+        Id = lesson.Slug,
+        Track = lesson.TrackKey,
+        TrackTitleAr = lesson.TrackTitleAr,
+        TrackOrder = lesson.TrackOrder,
+        SortOrder = lesson.LessonOrder,
+        TitleAr = lesson.TitleAr,
+        SummaryAr = lesson.SummaryAr,
+        BodyAr = lesson.ContentMarkdown,
+        VisualKey = lesson.VisualKey,
+        ActionRoute = lesson.ActionRoute,
+        ActionLabelAr = lesson.ActionLabelAr,
+        Quiz = ReadQuiz(lesson),
+        IsPublished = lesson.IsPublished,
+        UpdatedAt = lesson.UpdatedAtUtc
     };
 
     /// <summary>The old site kept one question, or a list of them.</summary>

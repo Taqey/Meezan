@@ -1,7 +1,6 @@
 using FluentValidation;
 using Meezan.Application.V1.Admin.Common;
 using Meezan.Application.V1.Admin.Funds.Validation;
-using Meezan.Application.V1.Common.Text;
 
 namespace Meezan.Application.V1.Admin.Funds.Commands.CreateFundCategory;
 

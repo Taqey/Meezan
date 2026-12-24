@@ -24,8 +24,14 @@ public sealed class Payment
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         return new Payment
         {
-            UserId = userId, ClientId = clientId, Kind = kind, Amount = amount, ReceivedOn = receivedOn,
-            StartsPeriod = startsPeriod, Destination = destination, CreatedAt = now
+            UserId = userId,
+            ClientId = clientId,
+            Kind = kind,
+            Amount = amount,
+            ReceivedOn = receivedOn,
+            StartsPeriod = startsPeriod,
+            Destination = destination,
+            CreatedAt = now
         };
     }
 }

@@ -1,5 +1,5 @@
-using Meezan.Infrastructure.Persistence.Sql.Identity;
 using Meezan.Infrastructure.Persistence.Sql.Conventions;
+using Meezan.Infrastructure.Persistence.Sql.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

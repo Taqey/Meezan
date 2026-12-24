@@ -1,5 +1,5 @@
-using System.Globalization;
 using Meezan.Domain.Market;
+using System.Globalization;
 
 namespace Meezan.Application.V1.Market.ReadServices;
 

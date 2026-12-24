@@ -13,7 +13,10 @@ public sealed class RedisServer : IDisposable
     {
         _process = Process.Start(new ProcessStartInfo(FindServer(), $"--port {Port} --bind 127.0.0.1 --memory 64m --index 16m")
         {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
         }) ?? throw new InvalidOperationException("Garnet did not start.");
         _process.BeginOutputReadLine();
         _process.BeginErrorReadLine();

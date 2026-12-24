@@ -1,7 +1,7 @@
-using System.Net;
-using System.Net.Mail;
 using Meezan.Application.V1.Auth.Interfaces;
 using Meezan.Application.V1.Common.Text;
+using System.Net;
+using System.Net.Mail;
 
 namespace Meezan.Infrastructure.IdentityV1;
 

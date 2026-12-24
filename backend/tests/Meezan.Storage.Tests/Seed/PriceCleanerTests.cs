@@ -1,6 +1,5 @@
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Helpers;
-using Meezan.Seed.Market;
 
 namespace Meezan.Storage.Tests.Seed;
 

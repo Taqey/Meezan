@@ -1,4 +1,3 @@
-using System.Globalization;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
@@ -8,6 +7,7 @@ using Meezan.Application.V1.Admin.Common;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
 using Meezan.Domain.Market;
+using System.Globalization;
 
 namespace Meezan.Application.V1.Admin.Reference.Commands.UpdateGold;
 

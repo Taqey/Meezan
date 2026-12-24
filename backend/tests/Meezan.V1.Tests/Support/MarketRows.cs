@@ -54,7 +54,12 @@ public static class MarketRows
         var fair = FairValue.Calculate(new(price, pe, peg, growth, eps, 2, false));
         return new Stock
         {
-            Ticker = $"AAA{i}", OfficialNameAr = $"شركة الأغذية رقم {i}", OfficialNameEn = $"Company {i}", DisplayName = i == 0 ? "أبو صفر" : null, SectorId = sector, Logo = i == 0 ? "/logos/stocks/AAA0.svg" : null,
+            Ticker = $"AAA{i}",
+            OfficialNameAr = $"شركة الأغذية رقم {i}",
+            OfficialNameEn = $"Company {i}",
+            DisplayName = i == 0 ? "أبو صفر" : null,
+            SectorId = sector,
+            Logo = i == 0 ? "/logos/stocks/AAA0.svg" : null,
             Quote = i == 3 ? null : new StockQuote { Price = price, ChangePct = i - 5, Open = price, High = price + 1, Low = price - 1, MarketCap = 500_000_000m * (decimal)Math.Pow(3, i % 5), AsOf = Now, Source = "Test" },
             Fundamentals = new StockFundamentals { Eps = eps, Bvps = 2, Pe = pe, Pb = price / 2, Peg = peg, EarningsGrowthPct = growth, AsOf = LastDay, Source = "Test" },
             Valuation = i == 3 || fair.Count == 0 ? null : new StockValuation { Method = fair[0].Method, Value = fair[0].Value, GapPct = fair[0].GapPct, ComputedAt = Now },
@@ -62,7 +67,11 @@ public static class MarketRows
             Shariah = new ShariahVerdict
             {
                 State = i switch { 0 or 1 or 7 => ShariahState.Compliant, 2 => ShariahState.NonCompliant, _ => ShariahState.Unknown },
-                DecidedBy = i is 0 or 1 or 7 ? ["Musaffa", "egx33"] : [], MusaffaRatePct = i == 0 ? 3 : null, ProhibitedIncomePct = i == 0 ? 2.5m : null, HasBoard = i == 0, DecidedAt = Now,
+                DecidedBy = i is 0 or 1 or 7 ? ["Musaffa", "egx33"] : [],
+                MusaffaRatePct = i == 0 ? 3 : null,
+                ProhibitedIncomePct = i == 0 ? 2.5m : null,
+                HasBoard = i == 0,
+                DecidedAt = Now,
             },
         };
     }
@@ -85,8 +94,17 @@ public static class MarketRows
 
         void Add(string code, int category, decimal? year, decimal score, bool isShariah, int? tracks = null) => sql.Add(new Fund
         {
-            Code = code, OfficialNameAr = $"صندوق {code}", OfficialNameEn = $"Fund {code}", AssetManagerId = manager.Id, IsShariah = isShariah, RiskLevel = 2, ManagementFeePct = 1.5m, TracksIndexId = tracks,
-            InceptionOn = new(2015, 1, 1), MinimumAr = "وثيقة", MinimumEn = "One unit",
+            Code = code,
+            OfficialNameAr = $"صندوق {code}",
+            OfficialNameEn = $"Fund {code}",
+            AssetManagerId = manager.Id,
+            IsShariah = isShariah,
+            RiskLevel = 2,
+            ManagementFeePct = 1.5m,
+            TracksIndexId = tracks,
+            InceptionOn = new(2015, 1, 1),
+            MinimumAr = "وثيقة",
+            MinimumEn = "One unit",
             Performance = new FundPerformance { Price = 100, ChangePct = 0.1m, Return1Y = year, MaxDrawdown = 10, Score = score, Size = 1_000_000, PriceOn = LastDay, UpdatedAt = Now },
             Category = new FundCategoryAssignment { FundCategoryId = category, AssignedAt = Now },
         });
@@ -104,13 +122,19 @@ public static class MarketRows
             var series = days.Select(day => (day, price: price = Math.Round(price * (1 + (random.NextDouble() - 0.485) * 0.04), 4))).ToList();
             await mongo.PriceSeries.InsertManyAsync(series.GroupBy(p => p.day.Year).Select(year => new PriceSeriesDocument
             {
-                Id = $"{kind}:{code}:{year.Key}", Kind = kind, Code = code, Year = year.Key, Days = [.. year.Select(p => new PriceDay { D = p.day.DayOfYear, V = p.price })],
+                Id = $"{kind}:{code}:{year.Key}",
+                Kind = kind,
+                Code = code,
+                Year = year.Key,
+                Days = [.. year.Select(p => new PriceDay { D = p.day.DayOfYear, V = p.price })],
             }));
         }
 
         static ShariahReportDocument Report(DateOnly day, string result) => new()
         {
-            Id = $"AAA0:{day:yyyy-MM-dd}", Ticker = "AAA0", On = day.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+            Id = $"AAA0:{day:yyyy-MM-dd}",
+            Ticker = "AAA0",
+            On = day.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
             Standards = [new ShariahStandardResult { Key = "egx33", Result = result, MaxIncome = 10, MaxDebt = 33 }],
         };
     }

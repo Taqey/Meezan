@@ -1,8 +1,8 @@
+using Meezan.Domain.Money;
+using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Meezan.Domain.Money;
-using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.Infrastructure.Persistence.Sql.Conventions;
 

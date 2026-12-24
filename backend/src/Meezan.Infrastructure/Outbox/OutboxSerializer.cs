@@ -1,6 +1,6 @@
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Domain.App;
+using System.Text.Json;
 
 namespace Meezan.Infrastructure.Outbox;
 

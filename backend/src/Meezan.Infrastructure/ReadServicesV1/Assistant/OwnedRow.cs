@@ -1,5 +1,3 @@
-using Meezan.Domain.Money;
-
 namespace Meezan.Infrastructure.ReadServicesV1.Assistant;
 
 internal sealed class OwnedRow

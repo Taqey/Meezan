@@ -43,8 +43,12 @@ public sealed class Seeder(SeedOptions options)
 
         await mongo.SyncRuns.InsertOneAsync(new SyncRunDocument
         {
-            Id = $"seed:{started:yyyyMMddHHmmssfff}", Source = "Meezan.Seed", StartedAt = started, FinishedAt = DateTime.UtcNow,
-            Counts = log.Counts, Rejected = [.. log.Rejected]
+            Id = $"seed:{started:yyyyMMddHHmmssfff}",
+            Source = "Meezan.Seed",
+            StartedAt = started,
+            FinishedAt = DateTime.UtcNow,
+            Counts = log.Counts,
+            Rejected = [.. log.Rejected]
         }, cancellationToken: cancellationToken);
         Report(log, started);
         return log;

@@ -1,4 +1,3 @@
-using Dapper;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Jobs;
 using Meezan.Application.V1.Admin.Jobs.Interfaces;

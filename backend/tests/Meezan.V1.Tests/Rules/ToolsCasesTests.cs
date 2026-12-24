@@ -1,6 +1,6 @@
-using System.Text.Json;
 using Meezan.Domain.Market.Rules;
 using Meezan.Domain.Money.Rules.Tools;
+using System.Text.Json;
 
 namespace Meezan.V1.Tests.Rules;
 

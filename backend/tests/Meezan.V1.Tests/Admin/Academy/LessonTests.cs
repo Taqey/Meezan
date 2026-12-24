@@ -1,5 +1,5 @@
-using System.Net;
 using Meezan.V1.Tests.Support;
+using System.Net;
 
 namespace Meezan.V1.Tests.Admin.Academy;
 
@@ -45,7 +45,14 @@ public sealed class LessonTests(ApiHost host) : AdminTest(host)
 
     private static object Lesson(bool isPublished, int correct = 1, string route = "/plan") => new
     {
-        track = "money_basics", trackOrder = 1, sortOrder = 2, titleAr = "التضخم", titleEn = "Inflation", bodyAr = "# نص", isPublished, actionRoute = route,
+        track = "money_basics",
+        trackOrder = 1,
+        sortOrder = 2,
+        titleAr = "التضخم",
+        titleEn = "Inflation",
+        bodyAr = "# نص",
+        isPublished,
+        actionRoute = route,
         quiz = new[] { new { textAr = "سؤال؟", optionsAr = new[] { "أ", "ب" }, correctOption = correct } },
     };
 

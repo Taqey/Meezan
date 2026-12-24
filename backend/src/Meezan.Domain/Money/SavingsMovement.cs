@@ -57,8 +57,15 @@ public sealed class SavingsMovement
     private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null) =>
         new()
         {
-            UserId = userId, Kind = kind, InHandChange = inHand, SavingsChange = savings, MovedOn = day, CreatedAt = now,
-            SavingsAccount = account, Commitment = debt, Payment = payment
+            UserId = userId,
+            Kind = kind,
+            InHandChange = inHand,
+            SavingsChange = savings,
+            MovedOn = day,
+            CreatedAt = now,
+            SavingsAccount = account,
+            Commitment = debt,
+            Payment = payment
         };
 
     private static decimal Positive(decimal amount)

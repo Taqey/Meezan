@@ -1,4 +1,3 @@
-using System.Globalization;
 using Meezan.Application.V1.Admin.Jobs;
 using Meezan.Application.V1.Admin.Sync;
 using Meezan.Domain.App;
@@ -7,6 +6,7 @@ using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Migrate.Old;
 using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace Meezan.Migrate.Moves;
 
@@ -15,7 +15,9 @@ internal sealed class SettingMove(MeezanDbContext context, MoveReport report, Da
 {
     private static readonly Dictionary<string, string> Jobs = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["LiveDaily"] = SyncNames.Quotes, ["MarketSnapshots"] = SyncNames.Indices, ["SlowQuarterly"] = SyncNames.Accounts
+        ["LiveDaily"] = SyncNames.Quotes,
+        ["MarketSnapshots"] = SyncNames.Indices,
+        ["SlowQuarterly"] = SyncNames.Accounts
     };
 
     public async Task RunAsync(OldDatabase old, CancellationToken cancellationToken)

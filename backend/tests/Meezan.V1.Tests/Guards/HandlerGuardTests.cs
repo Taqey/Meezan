@@ -1,9 +1,9 @@
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using MediatR;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.Common.Interfaces.Security;
 using Meezan.Application.V1.Auth.Interfaces;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace Meezan.V1.Tests.Guards;
 
@@ -23,7 +23,8 @@ public sealed class HandlerGuardTests
 
     [Fact]
     public void Queries_read_through_read_services_only() =>
-        AssertNone(from handler in Queries() from type in Dependencies(handler)
+        AssertNone(from handler in Queries()
+                   from type in Dependencies(handler)
                    where type != typeof(ICurrentUser) && type != typeof(TimeProvider) && !type.Name.EndsWith("ReadService", StringComparison.Ordinal)
                    select $"{handler.Name} takes {type.Name}");
 

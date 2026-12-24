@@ -1,6 +1,6 @@
-using System.Security.Cryptography;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Auth.Interfaces;
+using System.Security.Cryptography;
 
 namespace Meezan.Application.V1.Auth.Helpers;
 

@@ -1,4 +1,3 @@
-using MediatR;
 using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Primitives;
 using NetArchTest.Rules;

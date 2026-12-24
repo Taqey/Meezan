@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Helpers;
 using Meezan.Domain.Market;
@@ -9,6 +8,7 @@ using Meezan.Infrastructure.Persistence.Sql;
 using Meezan.Seed.Reference;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
+using System.Text.Json;
 
 namespace Meezan.Seed.Market;
 
@@ -158,12 +158,20 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             var analysis = data.Find("analysis") is { ValueKind: JsonValueKind.Object } found ? found : (JsonElement?)null;
             var document = new FundDetailsDocument
             {
-                Id = data.RequiredText("code"), DescriptionAr = data.Text("descriptionAr"), DescriptionEn = data.Text("descriptionEn"),
-                Similar = [.. data.Items("similarFunds").Select(x => x.Text("code")).OfType<string>()], UpdatedAt = data.Time("lastSyncedAt") ?? now,
+                Id = data.RequiredText("code"),
+                DescriptionAr = data.Text("descriptionAr"),
+                DescriptionEn = data.Text("descriptionEn"),
+                Similar = [.. data.Items("similarFunds").Select(x => x.Text("code")).OfType<string>()],
+                UpdatedAt = data.Time("lastSyncedAt") ?? now,
                 Analysis = analysis is not { } a ? null : new FundAnalysis
                 {
-                    Performance = a.Double("performanceScore"), Risk = a.Double("riskScore"), Cost = a.Double("costScore"), Stability = a.Double("stabilityScore"),
-                    Total = a.Double("totalScore"), Cagr = a.Double("cagr"), Sharpe = a.Double("sharpeRatio")
+                    Performance = a.Double("performanceScore"),
+                    Risk = a.Double("riskScore"),
+                    Cost = a.Double("costScore"),
+                    Stability = a.Double("stabilityScore"),
+                    Total = a.Double("totalScore"),
+                    Cagr = a.Double("cagr"),
+                    Sharpe = a.Double("sharpeRatio")
                 }
             };
             return new ReplaceOneModel<FundDetailsDocument>(Builders<FundDetailsDocument>.Filter.Eq(x => x.Id, document.Id), document) { IsUpsert = true };
