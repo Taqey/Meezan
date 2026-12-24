@@ -4,7 +4,4 @@ namespace Meezan.Application.V1.Contracts.Money;
 public sealed record MoneySetupBody(
     decimal? UsualIncome = null,
     PaydayDto? Payday = null,
-    bool? SalaryArrived = null,
-    decimal? Essentials = null,
-    bool? NoCommitments = null,
-    bool? SavingsDone = null);
+    bool? SalaryArrived = null);

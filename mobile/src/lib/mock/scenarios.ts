@@ -25,7 +25,7 @@ export function emptyState(): MockState {
     email: 'mona@example.com', password: 'mock-pass-1', verified: true, twoFactor: false,
     details: { firstName: 'منى', lastName: 'أحمد', birthYear: dayParts(cairoToday()).year - 29, gender: 'female', incomeKinds: ['salary'], dependants: 2, hasSecondIncome: true },
     settings: { lang: 'ar', theme: 'system', hideAmounts: false, notifyDueDates: true, notifyOverspend: true, notifyPayday: true },
-    setupDay: cairoToday(), income: [], noCommitments: false, savingsDone: false,
+    setupDay: cairoToday(), income: [],
     payments: [], expenses: [], commitments: [], savings: [], movements: [],
     answers: {}, lumpSum: 0, way: 'funds', purchases: [], decisions: [], favourites: [], alerts: [], picks: [],
   };
@@ -36,14 +36,14 @@ export function scenario(name: ScenarioName): MockState {
   const today = cairoToday();
   if (name === 'moved') return { ...s, needsDetails: true };
   if (name === 'fresh' || name === 'new') return s;
-  const ready = (income: number, essentials: number) => Object.assign(s, { income: [{ kind: 'salary', usualAmount: income, fromDay: 1, toDay: 3 }], essentials, savingsDone: true });
+  const ready = (income: number) => Object.assign(s, { income: [{ kind: 'salary', usualAmount: income, fromDay: 1, toDay: 3 }] });
   const paidOn = (on: Day, amount: number, kind: 'salary' | 'job' = 'salary') => { s.setupDay = monthDay(monthIndex(today) - 11); s.payments.push({ id: 1, clientId: 'seed-pay', kind, amount, on, destination: 'keep', carriedOver: 0 }); };
   const start = monthDay(monthIndex(today));
   const save = (list: SavingsBody[]) => { s.savings = list.map((x, i) => ({ ...x, id: i + 1 })); };
-  ready(40000, 16000);
-  if (name === 'firstDay') { s.noCommitments = true; s.setupDay = today; return s; }
+  ready(40000);
+  if (name === 'firstDay') { s.setupDay = today; return s; }
   if (name === 'gap') {
-    ready(18000, 14000); paidOn(start, 18000); save([]);
+    ready(18000); paidOn(start, 18000); save([]);
     s.commitments = [commitment({ id: 1, type: 'car', amount: 6000, everyMonths: 1, nextDue: monthDay(monthIndex(today) + 1, 28), dueDayKnown: true, paymentsLeft: 18, yearlyRate: 26 })];
     return s;
   }

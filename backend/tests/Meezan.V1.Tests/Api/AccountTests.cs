@@ -37,7 +37,7 @@ public sealed class AccountTests(ApiHost host) : ApiTest(host)
     {
         var email = NewEmail();
         var caller = await SignUpAsync(email);
-        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, essentials = 3000 })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok();
         (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 50))).Ok();
         await using var context = TestDatabases.NewContext();
         var userId = (await context.Users.SingleAsync(u => u.Email == email)).Id;

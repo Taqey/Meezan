@@ -15,6 +15,6 @@ public sealed class GetEmergencyQueryHandler(IMoneyReadService money, ICurrentUs
     {
         var picture = MoneyPicture.From(await money.GetFactsAsync(currentUser.RequiredId(), time.CairoToday(), cancellationToken));
         var fund = picture.Emergency;
-        return ApiResponse<EmergencyDto>.Success(new(picture.SavedForEmergency, fund.Target, fund.Months, fund.MonthlyNeed, fund.SuggestedTransfer, picture.MovedThisPeriod, fund.MonthsToFinish), Messages.Done);
+        return ApiResponse<EmergencyDto>.Success(new(picture.SavedForEmergency, fund.Target, fund.Months, fund.MonthlyNeed, fund.SuggestedTransfer, picture.MovedThisPeriod, fund.MonthsToFinish, picture.Essentials.IsEstimate ? true : null), Messages.Done);
     }
 }

@@ -13,6 +13,7 @@ import { resolvePeriod } from '../src/money/resolvePeriod';
 import { savedForEmergency } from '../src/money/savedForEmergency';
 import { statsAverage } from '../src/money/statsAverage';
 import { threeLimits } from '../src/money/threeLimits';
+import { usualEssentials } from '../src/money/usualEssentials';
 import { usualMonth } from '../src/money/usualMonth';
 import { runCases } from './support/runCases';
 
@@ -32,4 +33,5 @@ runCases(cases, {
   savedForEmergency,
   nextStep,
   statsAverage,
+  usualEssentials,
 });

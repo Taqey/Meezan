@@ -31,7 +31,7 @@ export function GapScreen() {
       <Txt>{t('gap.short')}</Txt>
       {open ? (
         <Group style={{ marginTop: 16 }}>
-          <Row title={t('gap.essentials')} note={t('gap.now', { amount: money(data.essentials) })} onPress={() => router.push('/setup/essentials')} />
+          <Row title={t('gap.essentials')} note={t('gap.now', { amount: money(data.essentials) })} onPress={() => router.navigate('/expenses')} />
           <Row title={t('gap.commitments')} note={t('gap.reserved', { amount: money(data.reserved) })} onPress={() => router.push('/commitments')} />
           <Row title={t('gap.income')} note={t('gap.now', { amount: money(data.usualIncome) })} onPress={() => router.push('/setup/income')} />
         </Group>

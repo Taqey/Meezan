@@ -8,7 +8,6 @@ public sealed class UpdateSetupCommandValidator : AbstractValidator<UpdateSetupC
     public UpdateSetupCommandValidator()
     {
         RuleFor(x => x.Body.UsualIncome!.Value).IsAmount().When(x => x.Body.UsualIncome is not null);
-        RuleFor(x => x.Body.Essentials).IsAmountOrZero();
         When(x => x.Body.Payday is not null, () =>
         {
             RuleFor(x => x.Body.Payday!.FromDay).IsDayOfMonth();

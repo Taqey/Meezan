@@ -21,14 +21,17 @@ public sealed class MoneyPicture
 
         MonthlyReserve = Commitments.Sum(c => c.MonthlyReserve);
         Reserved = Commitments.Where(c => !c.IsPaid).Sum(c => c.MonthlyReserve);
-        LimitsInput = new(Income, facts.PlannedEssentials ?? 0, EssentialsSpent, ExtrasSpent, MonthlyReserve, Period.Share);
+        Essentials = UsualEssentialsOf(facts, UsualIncome);
+        // The estimate follows what really arrived this month, which can be less than usual.
+        var thisMonth = Period.Share > 0 ? UsualEssentialsOf(facts, Income / Period.Share) : Essentials;
+        LimitsInput = new(Income, thisMonth.Amount, EssentialsSpent, ExtrasSpent, MonthlyReserve, Period.Share);
         Limits = ThreeLimits.Calculate(LimitsInput);
-        Usual = UsualMonth.Calculate(new(UsualIncome, facts.PlannedEssentials ?? 0, MonthlyReserve));
+        Usual = UsualMonth.Calculate(new(UsualIncome, Essentials.Amount, MonthlyReserve));
 
         SavingsTotal = facts.Savings.Sum(s => s.Amount);
         SavedForEmergency = facts.Savings.Where(s => s.CountsForEmergency).Sum(s => s.Amount);
         Emergency = EmergencyFund.Calculate(new(
-            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, facts.PlannedEssentials ?? 0, MonthlyReserve, SavedForEmergency, Usual.Surplus));
+            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, SavedForEmergency, Usual.Surplus));
 
         Pending = PendingSteps(facts);
         TopDebt = Commitments.Where(c => !c.IsFinished && c.YearlyRate > 0).MaxBy(c => c.YearlyRate);
@@ -56,6 +59,9 @@ public sealed class MoneyPicture
 
     /// <summary>The part of it that is not paid yet.</summary>
     public decimal Reserved { get; }
+
+    /// <summary>What essentials take in a normal month, worked out and never asked for.</summary>
+    public UsualEssentialsResult Essentials { get; }
 
     public ThreeLimitsInput LimitsInput { get; }
     public ThreeLimitsResult Limits { get; }
@@ -109,10 +115,14 @@ public sealed class MoneyPicture
         var pending = new List<SetupStep>();
         if (facts.Income.Sum(i => i.UsualAmount ?? 0) <= 0) pending.Add(SetupStep.Income);
         if (facts.Income.Any(i => i is { Kind: IncomeKind.Salary, FromDay: null })) pending.Add(SetupStep.Payday);
-        if (facts.PlannedEssentials is null) pending.Add(SetupStep.Essentials);
-        if (!facts.CommitmentsDone) pending.Add(SetupStep.Commitments);
-        if (!facts.SavingsDone) pending.Add(SetupStep.Savings);
         return pending;
+    }
+
+    private UsualEssentialsResult UsualEssentialsOf(MoneyFacts facts, decimal income)
+    {
+        var history = facts.Spending.Where(s => s.On < Period.Start && s.On >= Period.Start.AddDays(-UsualEssentials.HistoryDays)).ToList();
+        var days = history.Count == 0 ? 0 : Period.Start.DayNumber - history.Min(s => s.On).DayNumber;
+        return UsualEssentials.Calculate(new(income, MonthlyReserve, history.Sum(s => s.Essentials), days, history.Select(s => s.On).Distinct().Count(), facts.ToldEssentials));
     }
 
     private bool InPeriod(DateOnly day) => day >= Period.Start;

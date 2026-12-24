@@ -2619,5 +2619,149 @@
    ],
    "expected": 0
   }
+ ],
+ "usualEssentials": [
+  {
+   "name": "nothing recorded: half of the income",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 0,
+    "recordedDays": 0,
+    "daysWithRecords": 0
+   },
+   "expected": {
+    "amount": 4500,
+    "isEstimate": true
+   }
+  },
+  {
+   "name": "instalments are part of that half",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 1500,
+    "recorded": 0,
+    "recordedDays": 0,
+    "daysWithRecords": 0
+   },
+   "expected": {
+    "amount": 3000,
+    "isEstimate": true
+   }
+  },
+  {
+   "name": "instalments above half",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 6000,
+    "recorded": 0,
+    "recordedDays": 0,
+    "daysWithRecords": 0
+   },
+   "expected": {
+    "amount": 0,
+    "isEstimate": true
+   }
+  },
+  {
+   "name": "three months of records",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 10800,
+    "recordedDays": 90,
+    "daysWithRecords": 60
+   },
+   "expected": {
+    "amount": 3600,
+    "isEstimate": false
+   }
+  },
+  {
+   "name": "rounded to 50",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 3333,
+    "recordedDays": 30,
+    "daysWithRecords": 20
+   },
+   "expected": {
+    "amount": 3350,
+    "isEstimate": false
+   }
+  },
+  {
+   "name": "a few days are not enough",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 900,
+    "recordedDays": 27,
+    "daysWithRecords": 20
+   },
+   "expected": {
+    "amount": 4500,
+    "isEstimate": true
+   }
+  },
+  {
+   "name": "one old note is not a month",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 100,
+    "recordedDays": 80,
+    "daysWithRecords": 1
+   },
+   "expected": {
+    "amount": 4500,
+    "isEstimate": true
+   }
+  },
+  {
+   "name": "told on the old site",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 0,
+    "recordedDays": 0,
+    "daysWithRecords": 0,
+    "told": 3200
+   },
+   "expected": {
+    "amount": 3200,
+    "isEstimate": false
+   }
+  },
+  {
+   "name": "records beat what was told",
+   "input": {
+    "usualIncome": 9000,
+    "monthlyReserve": 0,
+    "recorded": 4000,
+    "recordedDays": 30,
+    "daysWithRecords": 15,
+    "told": 3200
+   },
+   "expected": {
+    "amount": 4000,
+    "isEstimate": false
+   }
+  },
+  {
+   "name": "no income yet",
+   "input": {
+    "usualIncome": 0,
+    "monthlyReserve": 0,
+    "recorded": 0,
+    "recordedDays": 0,
+    "daysWithRecords": 0
+   },
+   "expected": {
+    "amount": 0,
+    "isEstimate": true
+   }
+  }
  ]
 }

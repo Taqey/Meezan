@@ -6,4 +6,6 @@ export interface EmergencyDto {
   suggestedTransfer: number;
   monthsToFinish?: number;
   movedThisMonth: boolean;
+  /** The target comes from the income, until there is about a month of records. */
+  isEstimate?: boolean;
 }

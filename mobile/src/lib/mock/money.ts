@@ -14,6 +14,7 @@ import { periodIncome } from '@meezan/core/money/periodIncome';
 import { resolvePeriod } from '@meezan/core/money/resolvePeriod';
 import type { ThreeLimitsInput } from '@meezan/core/money/ThreeLimitsInput';
 import { threeLimits } from '@meezan/core/money/threeLimits';
+import { usualEssentials } from '@meezan/core/money/usualEssentials';
 import { usualMonth } from '@meezan/core/money/usualMonth';
 import { cairoToday } from '@/lib/dates/cairoToday';
 import { isEssential } from './categories';
@@ -33,9 +34,6 @@ export function pendingSteps(s: MockState): SetupStep[] {
   const steps: [SetupStep, boolean][] = [
     ['income', usualIncome(s) > 0],
     ...(salary ? [['payday', s.income.some((x) => x.fromDay !== undefined)] as [SetupStep, boolean]] : []),
-    ['essentials', s.essentials !== undefined],
-    ['commitments', s.noCommitments || s.commitments.length > 0],
-    ['savings', s.savingsDone],
   ];
   return steps.filter(([, done]) => !done).map(([step]) => step);
 }
@@ -61,11 +59,17 @@ export function picture(s: MockState) {
   const moves = inside(s.movements);
   const taken = sum(moves.filter((m) => m.way === 'taken'));
   const moved = sum(moves.filter((m) => m.way === 'moved'));
-  const guard: ThreeLimitsInput = { income, plannedEssentials: s.essentials ?? 0, essentialsSpent, extrasSpent, monthlyReserve, share: period.share };
-  const usual = usualMonth({ usualIncome: usualIncome(s), essentials: s.essentials ?? 0, monthlyReserve });
-  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: s.essentials ?? 0, monthlyReserve, saved: emergencySaved(s), surplus: usual.surplus });
+  const before = s.expenses.filter((x) => x.on < period.start && daysBetween(x.on, period.start) <= 90);
+  const essentialsFor = (of: number) => usualEssentials({
+    usualIncome: of, monthlyReserve, recorded: sum(before.filter((x) => isEssential(x.categoryId))), daysWithRecords: new Set(before.map((x) => x.on)).size,
+    recordedDays: before.reduce((most, x) => Math.max(most, daysBetween(x.on, period.start)), 0),
+  });
+  const essentials = essentialsFor(usualIncome(s));
+  const guard: ThreeLimitsInput = { income, plannedEssentials: essentialsFor(period.share > 0 ? income / period.share : 0).amount, essentialsSpent, extrasSpent, monthlyReserve, share: period.share };
+  const usual = usualMonth({ usualIncome: usualIncome(s), essentials: essentials.amount, monthlyReserve });
+  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: essentials.amount, monthlyReserve, saved: emergencySaved(s), surplus: usual.surplus });
   const inHand = moneyInHand({ income, taken, expenses: essentialsSpent + extrasSpent, commitmentsPaid, movedToSavings: moved });
-  return { today, period, payments, income, monthlyReserve, commitmentsPaid, reserved: Math.max(0, monthlyReserve - commitmentsPaid), essentialsSpent, extrasSpent, taken, moved, guard, limits: threeLimits(guard), usual, emergency, inHand, isPaid, reserveOf };
+  return { today, period, payments, income, monthlyReserve, commitmentsPaid, reserved: Math.max(0, monthlyReserve - commitmentsPaid), essentialsSpent, extrasSpent, taken, moved, essentials, guard, limits: threeLimits(guard), usual, emergency, inHand, isPaid, reserveOf };
 }
 
 export type Picture = ReturnType<typeof picture>;

@@ -1,1 +1,1 @@
-export type SetupStep = 'income' | 'payday' | 'essentials' | 'commitments' | 'savings';
+export type SetupStep = 'income' | 'payday';

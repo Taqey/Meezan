@@ -53,6 +53,7 @@ function Details({ data }: { data: EmergencyDto }) {
         <Fact title={t('answers.income')} value={details?.incomeKinds.map((k) => t(`incomeKind.${k}`)).join('، ') ?? ''} />
         <Fact title={t('answers.dependants')} value={details?.dependants ? String(details.dependants) : t('common.nobody')} />
       </Card>
+      {data.isEstimate ? <Hint text={t('emergency.estimate')} /> : null}
       <Hint text={t('emergency.counted')} />
     </Screen>
   );

@@ -21,8 +21,6 @@ import { useDates } from '@/lib/dates/useDates';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { formatPercent } from '@/lib/format/formatPercent';
 import { isolate } from '@/lib/i18n/isolate';
-import { setupRoute } from '@/lib/money/setupRoute';
-import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useCommitments } from '@/lib/queries/useCommitments';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
@@ -35,19 +33,17 @@ import { PayoutCard } from '../components/PayoutCard';
 
 export function CommitmentsScreen() {
   const { t } = useLocale();
-  const flow = useSetupFlow('commitments');
   const commitments = useCommitments();
-  const next = () => router.push(setupRoute((flow.setup?.pending ?? []).filter((x) => x !== 'commitments')));
   return (
-    <Screen header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : goBack())} middle={flow.middle} end={flow.later} />} footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={next} /> : undefined}>
+    <Screen header={<Header onBack={goBack} />}>
       <HiddenBanner />
       <Title title={t('commitments.monthly')} />
-      <Load query={commitments} bones={<ListBones figure />}>{(data) => <Content data={data} first={flow.firstTime} />}</Load>
+      <Load query={commitments} bones={<ListBones figure />}>{(data) => <Content data={data} />}</Load>
     </Screen>
   );
 }
 
-function Content({ data, first }: { data: CommitmentsDto; first: boolean }) {
+function Content({ data }: { data: CommitmentsDto }) {
   const { t, count } = useLocale();
   const money = useMoney();
   const dates = useDates();
@@ -70,19 +66,19 @@ function Content({ data, first }: { data: CommitmentsDto; first: boolean }) {
     <View>
       <RollingNumber personal value={data.monthlyReserve} size={72} />
       <Txt>{t(items.length ? 'commitments.note' : 'commitments.empty')}</Txt>
-      {!first && data.shortBy ? <Warn title={t('commitments.tooMuch', { amount: money(data.shortBy) })} text={t('commitments.tooMuchNote')} /> : null}
+      {data.shortBy ? <Warn title={t('commitments.tooMuch', { amount: money(data.shortBy) })} text={t('commitments.tooMuchNote')} /> : null}
       {items.filter((x) => x.canReceivePayout).map((x) => <PayoutCard key={x.id} item={x} onReceive={() => receive(x)} />)}
       {items.filter((x) => x.isDueNow).map((x) => <DueCard key={x.id} item={x} onPay={() => pay(x)} />)}
       {items.length ? <Group style={{ marginTop: 14 }}>{items.map((x) => <Row key={x.id} title={name(x)} note={note(x)} value={money(x.monthlyReserve)} testID={`commitment-${x.type}`} onPress={() => router.push(`/commitments/${x.id}`)} />)}</Group> : null}
       <Btn kind="soft" testID="add-commitment" title={t(items.length ? 'commitments.addMore' : 'commitments.addFirst')} style={{ marginTop: 12 }} onPress={() => router.push('/commitments/new')} />
-      {!first && costly.length ? (
+      {costly.length ? (
         <>
           <Heading title={t('commitments.order')} />
           <Steps items={costly.map((x) => <Txt key={x.id}><Txt weight="semibold">{name(x)}</Txt> {x.earlyPaymentSaving ? t('commitments.orderRow', { rate: rate(x), amount: money(x.earlyPaymentSaving) }) : t('commitments.orderRowPlain', { rate: rate(x) })}</Txt>)} />
           <Hint text={t('commitments.orderNote')} />
         </>
       ) : null}
-      {!first && data.reservedNow ? <Hint text={t('commitments.held', { amount: money(data.reservedNow) })} /> : null}
+      {data.reservedNow ? <Hint text={t('commitments.held', { amount: money(data.reservedNow) })} /> : null}
     </View>
   );
 }

@@ -10,7 +10,6 @@ import { TileGrid } from '@/components/ui/TileGrid';
 import { Title } from '@/components/ui/Title';
 import { Wizard } from '@/components/wizard/Wizard';
 import { useErrorText } from '@/lib/errors/useErrorText';
-import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useBusy } from '@/lib/motion/useBusy';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
@@ -27,11 +26,10 @@ import { useCommitmentQuestions } from '../hooks/useCommitmentQuestions';
 /** Type first, then one question per screen, then the review. */
 export function NewCommitmentScreen() {
   const { t } = useLocale();
-  const flow = useSetupFlow('commitments');
   const [type, setType] = useState<CommitmentType | null>(null);
   if (type) return <Steps type={type} onExit={() => setType(null)} />;
   return (
-    <Screen header={<Header onBack={goBack} middle={flow.middle} />}>
+    <Screen header={<Header onBack={goBack} />}>
       <Title title={t('commitments.what')} note={t('commitments.whatNote')} />
       {commitmentGroups.map((g) => (
         <View key={g.key}>

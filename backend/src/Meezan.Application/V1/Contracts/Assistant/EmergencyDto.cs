@@ -1,5 +1,6 @@
 namespace Meezan.Application.V1.Contracts.Assistant;
 
+/// <param name="IsEstimate">The target comes from the income, until there is about a month of records.</param>
 public sealed record EmergencyDto(
     decimal Saved,
     decimal Target,
@@ -7,4 +8,5 @@ public sealed record EmergencyDto(
     decimal MonthlyNeed,
     decimal SuggestedTransfer,
     bool MovedThisMonth,
-    int? MonthsToFinish = null);
+    int? MonthsToFinish = null,
+    bool? IsEstimate = null);

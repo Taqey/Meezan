@@ -20,7 +20,8 @@ public static class MoneyMapping
     {
         var salary = picture.Facts.Income.FirstOrDefault(i => i.FromDay is not null);
         return new(
-            picture.UsualIncome, picture.Facts.PlannedEssentials ?? 0, picture.Usual.ExtrasLimit, picture.Pending,
-            salary is { FromDay: { } from, ToDay: { } to } ? new PaydayDto(from, to) : null);
+            picture.UsualIncome, picture.Essentials.Amount, picture.Usual.ExtrasLimit, picture.Pending,
+            salary is { FromDay: { } from, ToDay: { } to } ? new PaydayDto(from, to) : null,
+            picture.Essentials.IsEstimate ? true : null);
     }
 }

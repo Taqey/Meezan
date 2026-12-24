@@ -50,7 +50,7 @@ public abstract class ApiTest
     protected async Task<ApiCaller> SalariedAsync(decimal salary = 9000)
     {
         var caller = await SignUpAsync();
-        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 }, essentials = 3000, noCommitments = true, savingsDone = true })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 } })).Ok();
         (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "salary", amount = salary, on = "2026-12-01" })).Ok();
         return caller;
     }

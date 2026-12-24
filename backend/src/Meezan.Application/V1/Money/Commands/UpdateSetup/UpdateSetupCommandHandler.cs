@@ -30,9 +30,6 @@ public sealed class UpdateSetupCommandHandler(IUnitOfWork work, ICurrentUser cur
 
         if (body.Payday is { } payday) sources.FirstOrDefault(s => s.Kind == IncomeKind.Salary)?.SetPayday(payday.FromDay, payday.ToDay, now);
         if (body.SalaryArrived is { } arrived) setup.SetSalaryArrived(arrived ? today : null, now);
-        if (body.Essentials is { } essentials) setup.PlanEssentials(essentials, now);
-        if (body.NoCommitments is not null) setup.FinishCommitments(now);
-        if (body.SavingsDone is true) setup.FinishSavings(now);
         await work.SaveChangesAsync(cancellationToken);
 
         return ApiResponse<MoneySetupDto>.Success((await work.Money.GetPictureAsync(userId, today, cancellationToken)).ToSetupDto(), Messages.Saved);

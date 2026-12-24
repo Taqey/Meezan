@@ -9,10 +9,10 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task Setup_keeps_each_answer_and_says_what_is_left()
     {
         var caller = await SignUpAsync();
-        Assert.Equal(["income", "payday", "essentials", "commitments", "savings"], Pending((await caller.GetAsync("/money/setup")).Ok()));
+        Assert.Equal(["income", "payday"], Pending((await caller.GetAsync("/money/setup")).Ok()));
 
-        Assert.Equal(["payday", "essentials", "commitments", "savings"], Pending((await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok()));
-        var last = (await caller.PutAsync("/money/setup", new { payday = new { fromDay = 25, toDay = 30 }, essentials = 3000, noCommitments = true, savingsDone = true })).Ok();
+        Assert.Equal(["payday"], Pending((await caller.PutAsync("/money/setup", new { usualIncome = 9000 })).Ok()));
+        var last = (await caller.PutAsync("/money/setup", new { payday = new { fromDay = 25, toDay = 30 } })).Ok();
 
         Assert.Empty(Pending(last));
         Assert.Equal(2700, last.Data.Number("extrasLimit"));
@@ -36,7 +36,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task The_first_month_counts_its_share_until_the_salary_arrives()
     {
         var caller = await SignUpAsync();
-        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 }, essentials = 3000, noCommitments = true, savingsDone = true })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 9000, payday = new { fromDay = 1, toDay = 5 } })).Ok();
 
         var home = (await caller.GetAsync("/home")).Ok().Data;
 
@@ -252,7 +252,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task Daily_income_adds_up_in_the_calendar_month()
     {
         var caller = await SignUpAsync(null, "daily");
-        (await caller.PutAsync("/money/setup", new { usualIncome = 6000, essentials = 2000, noCommitments = true, savingsDone = true })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 6000 })).Ok();
         await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "daily", amount = 300, on = "2026-12-23" });
 
         Assert.Equal(550, (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "daily", amount = 250, on = "2026-12-24" })).Ok().Data.Number("inHand"));
@@ -279,7 +279,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task Nobody_without_a_salary_sees_money_before_recording_it(string income, string payment)
     {
         var caller = await SignUpAsync(null, income);
-        (await caller.PutAsync("/money/setup", new { usualIncome = 6000, essentials = 2000, noCommitments = true, savingsDone = true })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 6000 })).Ok();
 
         var home = (await caller.GetAsync("/home")).Ok().Data;
         Assert.Equal((0, "recordIncome"), (home.Number("inHand"), home.Text("nextStep.code")));
@@ -296,7 +296,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     public async Task What_a_freelancer_really_has_left_is_still_carried()
     {
         var caller = await SignUpAsync(null, "freelance");
-        (await caller.PutAsync("/money/setup", new { usualIncome = 6000, essentials = 2000, noCommitments = true, savingsDone = true })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 6000 })).Ok();
         await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "job", amount = 1000, on = "2026-12-20" });
 
         Assert.Equal(5000, (await caller.PostAsync("/money/payments", new { clientId = NewId(), kind = "job", amount = 4000, on = "2026-12-24", leftover = "keep" })).Ok().Data.Number("inHand"));

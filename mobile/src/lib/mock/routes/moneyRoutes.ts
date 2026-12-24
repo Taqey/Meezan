@@ -27,7 +27,8 @@ const missing = (r: MockRequest) => new MockError(404, { ar: 'مش موجود.',
 
 const setupOf = (s: MockState): MoneySetupDto => {
   const salary = s.income.find((x) => x.fromDay !== undefined);
-  return { usualIncome: usualIncome(s), payday: salary?.fromDay !== undefined ? { fromDay: salary.fromDay, toDay: salary.toDay ?? salary.fromDay } : undefined, essentials: s.essentials ?? 0, extrasLimit: picture(s).usual.extrasLimit, pending: pendingSteps(s) };
+  const { essentials, usual } = picture(s);
+  return { usualIncome: usualIncome(s), payday: salary?.fromDay !== undefined ? { fromDay: salary.fromDay, toDay: salary.toDay ?? salary.fromDay } : undefined, essentials: essentials.amount, essentialsEstimated: essentials.isEstimate || undefined, extrasLimit: usual.extrasLimit, pending: pendingSteps(s) };
 };
 
 /** Puts money into cash savings and tells how to take it back out. */
@@ -81,9 +82,6 @@ export const moneyRoutes: MockRoutes = {
     if (b.usualIncome !== undefined) { const main = s.income[0]; if (main) main.usualAmount = b.usualIncome; else s.income.push({ kind, usualAmount: b.usualIncome }); }
     if (b.payday) { const main = s.income.find((x) => x.kind === 'salary') ?? s.income[0]; if (main) Object.assign(main, b.payday); else s.income.push({ kind: 'salary', usualAmount: 0, ...b.payday }); }
     if (b.salaryArrived !== undefined) s.salaryArrived = b.salaryArrived;
-    if (b.essentials !== undefined) s.essentials = b.essentials;
-    if (b.noCommitments !== undefined) s.noCommitments = b.noCommitments;
-    if (b.savingsDone !== undefined) s.savingsDone = b.savingsDone;
     return setupOf(s);
   },
   'GET /money/income-sources': (r) => r.state.income,
@@ -124,7 +122,7 @@ export const moneyRoutes: MockRoutes = {
   'GET /money/stats/breakdown': (r) => breakdownOf(r.state, (r.query.get('unit') ?? 'month') as StatsUnit, r.query.get('key') ?? '', r.query.has('parentId') ? Number(r.query.get('parentId')) : undefined),
   'GET /money/month': (r) => monthOf(r.state),
   'POST /money/month/close': (r) => write(r.state, () => { const m = monthOf(r.state); const id = newId(); r.state.movements.push({ id, on: picture(r.state).today, way: 'moved', amount: m.left, savingsId: toCash(r.state, m.left) }); r.state.closedPeriod = m.period.start; return id; }),
-  'GET /money/commitments': (r) => { const p = picture(r.state); const room = usualIncome(r.state) - (r.state.essentials ?? 0) - p.monthlyReserve; return { monthlyReserve: p.monthlyReserve, reservedNow: p.reserved, shortBy: room < 0 && pendingSteps(r.state).length === 0 ? -room : undefined, items: r.state.commitments.map((x) => commitmentDto(r.state, x)).sort((a, b) => a.nextDue.localeCompare(b.nextDue)) }; },
+  'GET /money/commitments': (r) => { const p = picture(r.state); const room = usualIncome(r.state) - p.essentials.amount - p.monthlyReserve; return { monthlyReserve: p.monthlyReserve, reservedNow: p.reserved, shortBy: room < 0 && pendingSteps(r.state).length === 0 ? -room : undefined, items: r.state.commitments.map((x) => commitmentDto(r.state, x)).sort((a, b) => a.nextDue.localeCompare(b.nextDue)) }; },
   'POST /money/commitments': (r) => { const id = newId(); r.state.commitments.push(fromBody(r.body as CommitmentBody, id, picture(r.state).today)); return { id }; },
   'PUT /money/commitments/:id': (r) => { const old = find(r); const next = { ...fromBody(r.body as CommitmentBody, old.id, picture(r.state).today) }; r.state.commitments = r.state.commitments.map((x) => (x.id === old.id ? { ...next, paid: next.paid ?? (x.gameya ? undefined : x.paid) } : x)); return { id: old.id }; },
   'DELETE /money/commitments/:id': (r) => { const old = find(r); r.state.commitments = r.state.commitments.filter((x) => x !== old); },

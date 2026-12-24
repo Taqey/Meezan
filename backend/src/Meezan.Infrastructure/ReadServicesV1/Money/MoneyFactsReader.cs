@@ -12,7 +12,7 @@ internal static class MoneyFactsReader
 {
     /// <summary>
     /// @From is the earliest day the current month can start: the last payment that started one, the first of the month for daily income,
-    /// or a little before setup for a salary that has not arrived yet.
+    /// or a little before setup for a salary that has not arrived yet. Spending goes back 90 days more, to know the usual essentials.
     /// </summary>
     public const string Sql = """
         DECLARE @LastStart date, @LastKind nvarchar(24);
@@ -24,7 +24,7 @@ internal static class MoneyFactsReader
                  THEN DATEADD(day, -62, (SELECT s.SetupOn FROM money.MoneySetups s WHERE s.UserId = @UserId)) END,
             DATEFROMPARTS(YEAR(@Today), MONTH(@Today), 1));
 
-        SELECT s.SetupOn, s.SalaryArrivedOn, s.PlannedEssentials, COALESCE(s.CommitmentsDone, 0) AS CommitmentsDone, COALESCE(s.SavingsDone, 0) AS SavingsDone,
+        SELECT s.SetupOn, s.SalaryArrivedOn, s.PlannedEssentials,
                d.Dependants, d.HasSecondIncome,
                CAST(CASE WHEN EXISTS (SELECT 1 FROM assistant.Assessments a WHERE a.UserId = @UserId AND a.CompletedAt IS NOT NULL) THEN 1 ELSE 0 END AS bit) AS PlanDone,
                @LastKind AS LastStartKind, @LastStart AS LastStartOn,
@@ -38,7 +38,7 @@ internal static class MoneyFactsReader
 
         SELECT e.SpentOn, SUM(CASE WHEN c.IsEssential = 1 THEN e.Amount ELSE 0 END) AS Essentials, SUM(CASE WHEN c.IsEssential = 0 THEN e.Amount ELSE 0 END) AS Extras
         FROM money.Expenses e JOIN money.ExpenseCategories c ON c.Id = e.CategoryId
-        WHERE e.UserId = @UserId AND e.SpentOn >= @From GROUP BY e.SpentOn;
+        WHERE e.UserId = @UserId AND e.SpentOn >= DATEADD(day, -90, @From) GROUP BY e.SpentOn;
 
         SELECT m.MovedOn, m.Kind, m.InHandChange FROM money.SavingsMovements m WHERE m.UserId = @UserId AND m.MovedOn >= @From;
 
@@ -68,7 +68,7 @@ internal static class MoneyFactsReader
         var setup = await grid.ReadFirstOrDefaultAsync<SetupRow>() ?? new SetupRow();
         var income = (await grid.ReadAsync<IncomeRow>()).Select(i => new IncomeFact(i.Kind, i.UsualAmount, i.FromDay, i.ToDay)).ToList();
         return new MoneyFacts(
-            today, setup.SetupOn ?? today, income, setup.SalaryArrivedOn, setup.PlannedEssentials, setup.CommitmentsDone, setup.SavingsDone,
+            today, setup.SetupOn ?? today, income, setup.SalaryArrivedOn, setup.PlannedEssentials,
             setup.Dependants, setup.HasSecondIncome, setup.PlanDone,
             setup.LastStartOn is { } on ? new(setup.LastStartKind ?? PaymentKind.Salary, on) : null,
             setup.CarriedIn)

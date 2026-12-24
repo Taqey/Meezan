@@ -3,13 +3,11 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { TileGrid } from '@/components/ui/TileGrid';
 import { Header } from '@/components/ui/Header';
-import { LinkBtn } from '@/components/ui/LinkBtn';
 import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { Wizard } from '@/components/wizard/Wizard';
 import type { Answers } from '@/components/wizard/Wizard';
 import { useErrorText } from '@/lib/errors/useErrorText';
-import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { useSavings } from '@/lib/queries/useSavings';
 import { toast } from '@/lib/toast/toast';
@@ -22,12 +20,11 @@ import { useSavingsQuestions } from '../hooks/useSavingsQuestions';
 /** Pick a kind, then its amount and where it is. One kind at a time. */
 export function NewSavingsScreen() {
   const { t } = useLocale();
-  const flow = useSetupFlow('savings');
   const some = (useSavings().data?.length ?? 0) > 0;
   const [kind, setKind] = useState<SavingsKind | null>(null);
   if (kind) return <Details kind={kind} onExit={() => setKind(null)} />;
   return (
-    <Screen header={<Header onBack={goBack} middle={flow.middle} end={flow.later} />} footer={flow.firstTime && !some ? <LinkBtn testID="no-savings" title={t('savings.none')} onPress={() => void flow.submit({ savingsDone: true })} /> : undefined}>
+    <Screen header={<Header onBack={goBack} />}>
       <Title title={t(some ? 'savings.moreTitle' : 'savings.newTitle')} note={t(some ? 'savings.moreNote' : 'savings.newNote')} />
       <TileGrid<SavingsKind> items={savingsKinds.map((k) => ({ key: k, title: t(`savings.kind.${k}`), icon: `savings.${k}` as const }))} onPick={setKind} />
     </Screen>

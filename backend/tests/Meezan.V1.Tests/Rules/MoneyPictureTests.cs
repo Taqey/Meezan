@@ -10,7 +10,7 @@ public sealed class MoneyPictureTests
     private static readonly DateOnly PayDay = new(2026, 12, 1);
 
     private static readonly MoneyFacts Salaried = new(
-        Today, new(2026, 10, 1), [new(IncomeKind.Salary, 9000, 1, 5)], PlannedEssentials: 3000, CommitmentsDone: true, SavingsDone: true,
+        Today, new(2026, 10, 1), [new(IncomeKind.Salary, 9000, 1, 5)], ToldEssentials: 3000,
         LastStart: new(PaymentKind.Salary, PayDay))
     {
         Payments = [new(PayDay, PaymentKind.Salary, 9000)],
@@ -81,12 +81,27 @@ public sealed class MoneyPictureTests
     }
 
     [Fact]
-    public void Setup_asks_only_a_salaried_user_for_the_payday()
+    public void Setup_asks_for_the_salary_and_nothing_else()
     {
         Assert.Equal(
-            [SetupStep.Income, SetupStep.Payday, SetupStep.Essentials, SetupStep.Commitments, SetupStep.Savings],
+            [SetupStep.Income, SetupStep.Payday],
             MoneyPicture.From(new(Today, Today, [new(IncomeKind.Salary)])).Pending);
-        Assert.DoesNotContain(SetupStep.Payday, MoneyPicture.From(new(Today, Today, [new(IncomeKind.Daily)])).Pending);
+        Assert.Equal([SetupStep.Income], MoneyPicture.From(new(Today, Today, [new(IncomeKind.Daily)])).Pending);
+    }
+
+    [Fact]
+    public void Usual_essentials_come_from_the_income_and_then_from_the_records()
+    {
+        var facts = Salaried with { ToldEssentials = null };
+        var first = MoneyPicture.From(facts with { Spending = [new(new(2026, 12, 3), 900, 0)] });
+        Assert.Equal(new(4500, IsEstimate: true), first.Essentials);
+        Assert.Equal((2700, 1800), (first.Limits.ExtrasLimit, first.Usual.Surplus));
+
+        // Thirty days before this month, 100 a day. What came earlier than 90 days and this month's own spending stay out.
+        var month = Enumerable.Range(1, 30).Select(i => new SpentDayFact(PayDay.AddDays(-i), 100, 50));
+        var later = MoneyPicture.From(facts with { Spending = [.. month, new(PayDay.AddDays(-91), 9999, 0), new(Today, 700, 0)] });
+        Assert.Equal(new(3000, IsEstimate: false), later.Essentials);
+        Assert.Equal(9000, later.Emergency.Target);
     }
 
     [Fact]

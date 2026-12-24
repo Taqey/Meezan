@@ -30,7 +30,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
 
         var fund = (await caller.GetAsync("/assistant/emergency")).Ok().Data;
 
-        Assert.Equal((1800, 9000, 3), (fund.Number("saved"), fund.Number("target"), fund.Number("months")));
+        Assert.Equal((1800, 13500, 3), (fund.Number("saved"), fund.Number("target"), fund.Number("months")));
         Assert.True(fund.GetProperty("movedThisMonth").GetBoolean());
     }
 
@@ -38,7 +38,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
     public async Task The_gap_and_health_of_a_month_that_does_not_add_up()
     {
         var caller = await SalariedAsync();
-        (await caller.PutAsync("/money/setup", new { essentials = 9500 })).Ok();
+        (await caller.PostAsync("/money/commitments", new { type = "car", amount = 9500, everyMonths = 1, nextDue = "2026-12-28", dueDayKnown = true })).Ok();
 
         Assert.Equal(500, (await caller.GetAsync("/assistant/gap")).Ok().Data.Number("shortfall"));
         Assert.Equal(500, (await caller.GetAsync("/home")).Ok().Data.Number("monthlyShortfall"));

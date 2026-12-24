@@ -23,6 +23,7 @@ public sealed class MoneyCasesTests
         ["emergencyFund"] = i => EmergencyFund.Calculate(SharedCases.Read<EmergencyFundInput>(i)),
         ["savedForEmergency"] = i => EmergencyFund.Saved(SharedCases.Read<List<SavedAmount>>(i)),
         ["nextStep"] = i => NextStep.Choose(SharedCases.Read<NextStepInput>(i)),
+        ["usualEssentials"] = i => UsualEssentials.Calculate(SharedCases.Read<UsualEssentialsInput>(i)),
         ["statsAverage"] = i => StatsAverage.Calculate(SharedCases.Read<List<PeriodTotal>>(i)),
     };
 

@@ -23,7 +23,7 @@ export function useSetupFlow(step: SetupStep) {
   const save = useSaveSetup();
   const [busy, setBusy] = useState(false);
   const kinds = account.data?.details?.incomeKinds ?? ['salary'];
-  const steps: SetupStep[] = kinds.includes('salary') ? ['income', 'payday', 'essentials', 'commitments', 'savings'] : ['income', 'essentials', 'commitments', 'savings'];
+  const steps: SetupStep[] = kinds.includes('salary') ? ['income', 'payday'] : ['income'];
   // Decided once: the last answer must not turn the first run into an edit.
   const [firstRun, setFirstRun] = useState<boolean | null>(null);
   if (firstRun === null && setup.data) setFirstRun(setup.data.pending.length > 0);
@@ -39,7 +39,7 @@ export function useSetupFlow(step: SetupStep) {
     kinds,
     firstTime,
     busy,
-    middle: firstTime ? <Dots at={steps.indexOf(step) + 1} of={steps.length} /> : undefined,
+    middle: firstTime && steps.length > 1 ? <Dots at={steps.indexOf(step) + 1} of={steps.length} /> : undefined,
     later: firstTime ? <LinkBtn testID="later" title={t('common.later')} onPress={home} /> : undefined,
     /** Outside the first run an answer is an edit, so it returns where it came from. */
     submit: async (body: MoneySetupBody) => {

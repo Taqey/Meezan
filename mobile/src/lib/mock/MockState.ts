@@ -44,9 +44,6 @@ export interface MockState {
   setupDay: Day;
   income: IncomeSourceDto[];
   salaryArrived?: boolean;
-  essentials?: number;
-  noCommitments: boolean;
-  savingsDone: boolean;
   payments: (PaymentBody & { id: number; carriedOver?: number; leftoverSavingsId?: number })[];
   expenses: ExpenseDto[];
   commitments: MockCommitment[];

@@ -16,7 +16,6 @@ import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { Txt } from '@/components/ui/Txt';
 import { formatPercent } from '@/lib/format/formatPercent';
-import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useSavings } from '@/lib/queries/useSavings';
 import type { Palette } from '@/lib/theme/palette';
@@ -30,21 +29,20 @@ const COLORS: Record<SavingsKind, keyof Palette> = { cash: 'pie1', certificate: 
 
 export function SavingsScreen() {
   const { t } = useLocale();
-  const flow = useSetupFlow('savings');
   const savings = useSavings();
   return (
     <Screen
-      header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : goBack())} middle={flow.middle} end={flow.later} />}
-      footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={() => void flow.submit({ savingsDone: true })} /> : <Btn testID="done" title={t('common.done')} onPress={goBack} />}
+      header={<Header onBack={goBack} />}
+      footer={<Btn testID="done" title={t('common.done')} onPress={goBack} />}
     >
       <HiddenBanner />
       <Title title={t('savings.title')} />
-      <Load query={savings}>{(list) => <Content list={list} chart={!flow.firstTime} />}</Load>
+      <Load query={savings}>{(list) => <Content list={list} />}</Load>
     </Screen>
   );
 }
 
-function Content({ list, chart }: { list: SavingsDto[]; chart: boolean }) {
+function Content({ list }: { list: SavingsDto[] }) {
   const { c } = useTheme();
   const { t } = useLocale();
   const money = useMoney();
@@ -55,7 +53,7 @@ function Content({ list, chart }: { list: SavingsDto[]; chart: boolean }) {
     <View>
       <RollingNumber personal value={total} size={72} />
       {list.length ? null : <Txt style={{ marginTop: 8 }}>{t('savings.empty')}</Txt>}
-      {chart && shares.length > 1 ? (
+      {shares.length > 1 ? (
         <Card>
           <Donut slices={shares.map((x) => ({ key: x.kind, value: x.value, color: c[COLORS[x.kind]] }))} />
           <Legend items={shares.map((x) => ({ key: x.kind, name: t(`savings.kind.${x.kind}`), color: c[COLORS[x.kind]], percent: formatPercent((x.value / total) * 100, { digits: 0 }) }))} />

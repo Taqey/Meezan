@@ -14,6 +14,6 @@ public sealed class GetGapQueryHandler(IMoneyReadService money, ICurrentUser cur
     public async Task<ApiResponse<GapDto>> Handle(GetGapQuery request, CancellationToken cancellationToken)
     {
         var picture = MoneyPicture.From(await money.GetFactsAsync(currentUser.RequiredId(), time.CairoToday(), cancellationToken));
-        return ApiResponse<GapDto>.Success(new(picture.Usual.Shortfall, picture.Facts.PlannedEssentials ?? 0, picture.MonthlyReserve, picture.UsualIncome), Messages.Done);
+        return ApiResponse<GapDto>.Success(new(picture.Usual.Shortfall, picture.Essentials.Amount, picture.MonthlyReserve, picture.UsualIncome), Messages.Done);
     }
 }
