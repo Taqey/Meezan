@@ -23,10 +23,10 @@ const LEGAL_VERSION = 1;
 const RECOVERY = ['4F7K-92QD', '8MXR-31LP', 'C6TW-75HN', '9ZBA-48VE', '2JGY-60SK', 'X5PD-17MC', 'R3NU-84FQ', '7HLE-29TB'];
 
 const checkCode = (code: string, r: MockRequest) => {
-  if (!/^\d{6}$/.test(code) || code === '000000') throw new MockError(400, { ar: 'الكود ده مش صح. راجعه وجرّب تاني.', en: 'That code isn’t right. Check it and try again.' }, r.lang, 'badCode');
+  if (!/^\d{6}$/.test(code) || code === '000000') throw new MockError(400, { ar: 'الكود ده مش صح. راجعه وجرّب تاني.', en: 'That code isn’t right. Check it and try again.' }, r.lang, 'wrongCode');
 };
 const checkPassword = (password: string, r: MockRequest) => {
-  if (r.state.password !== password && (r.state.password !== 'mock-pass-1' || password === 'wrong')) throw new MockError(400, { ar: 'الباسورد غلط.', en: 'Wrong password.' }, r.lang, 'badPassword');
+  if (r.state.password !== password && (r.state.password !== 'mock-pass-1' || password === 'wrong')) throw new MockError(400, { ar: 'الباسورد غلط.', en: 'Wrong password.' }, r.lang, 'wrongPassword');
 };
 
 export function noticesOf(s: MockState, lang: 'ar' | 'en'): NoticeDto[] {
@@ -66,7 +66,7 @@ export const accountRoutes: MockRoutes = {
   'POST /auth/reset/verify': (r) => { checkCode((r.body as VerifyCodeBody).code, r); return { resetToken: 'mock-reset' }; },
   'POST /auth/reset': (r) => { r.state.password = (r.body as { password: string }).password; return r.state.twoFactor ? undefined : session(r); },
   'POST /auth/password': (r) => { const { current, next } = r.body as { current: string; next: string }; checkPassword(current, r); r.state.password = next; },
-  'POST /auth/2fa/setup': (r) => ({ key: 'JB4X QK2M 7TPL W9RD', uri: `otpauth://totp/Meezan:${encodeURIComponent(r.state.email)}?secret=JB4XQK2M7TPLW9RD&issuer=Meezan` }),
+  'POST /auth/2fa/setup': (r) => ({ key: 'JB4XQK2M7TPLW9RDJB4XQK2M7TPLW9RD', uri: `otpauth://totp/Meezan:${encodeURIComponent(r.state.email)}?secret=JB4XQK2M7TPLW9RD&issuer=Meezan` }),
   'POST /auth/2fa/enable': (r) => { checkCode((r.body as { code: string }).code, r); r.state.twoFactor = true; return { recoveryCodes: RECOVERY }; },
   'POST /auth/2fa/disable': (r) => { const { password, code } = r.body as { password: string; code: string }; checkPassword(password, r); checkCode(code, r); r.state.twoFactor = false; },
   'GET /me': ({ state: s }) => ({ email: s.email, twoFactorEnabled: s.twoFactor, ...(s.needsDetails ? { needsDetails: true } : { details: s.details }) }),

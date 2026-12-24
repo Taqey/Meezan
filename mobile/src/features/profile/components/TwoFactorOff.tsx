@@ -29,7 +29,7 @@ export function TwoFactorOff() {
       try {
         await profileApi.disableTwoFactor({ password, code });
       } catch (cause) {
-        if (cause instanceof ApiError && cause.code === 'badPassword') { setError(errorText(cause)); setStep('password'); }
+        if (cause instanceof ApiError && cause.code === 'wrongPassword') { setError(errorText(cause)); setStep('password'); }
         throw cause;
       }
     };

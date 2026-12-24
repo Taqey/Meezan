@@ -29,7 +29,7 @@ public sealed class LessonTests(ApiHost host) : AdminTest(host)
 
         (await admin.DeleteAsync($"/admin/lessons/{slug}")).Ok();
         await UntilAsync(async () => (await guest.GetAsync($"/academy/lessons/{slug}")).Status == HttpStatusCode.NotFound);
-        Assert.Contains("deleted", await AuditOfAsync("Lesson", slug));
+        Assert.Contains("deleted", await AuditOfAsync("Lesson", slug, "deleted"));
     }
 
     [Theory]

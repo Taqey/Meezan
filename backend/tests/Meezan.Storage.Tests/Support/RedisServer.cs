@@ -47,12 +47,14 @@ public sealed class RedisServer : IDisposable
 
     private static string FindServer()
     {
+        if (Environment.GetEnvironmentVariable("MEEZAN_GARNET") is { Length: > 0 } chosen && File.Exists(chosen)) return chosen;
+
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
         {
             var file = Path.Combine(folder.FullName, "tools", "garnet-server.exe");
             if (File.Exists(file)) return file;
         }
 
-        throw new FileNotFoundException("Install it next to the worktrees: dotnet tool install garnet-server --tool-path <folder>/tools");
+        throw new FileNotFoundException("Install it next to the worktrees: dotnet tool install garnet-server --tool-path <folder>/tools, or set MEEZAN_GARNET to garnet-server.exe");
     }
 }
