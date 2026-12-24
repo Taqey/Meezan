@@ -16,7 +16,7 @@ internal sealed class IndexValueSource(TradingViewScanner scanner, IIndexSocket 
         foreach (var code in codes)
         {
             if (Scanned.TryGetValue(code, out var name) && rows.GetValueOrDefault(name) is { Close: > 0 } row) values.Add(new(code, Rounded(row.Close.Value), Rounded(row.ChangePct), Source));
-            if (Streamed.TryGetValue(code, out var symbol) && await socket.GetAsync(symbol, cancellationToken) is { Value: > 0 } quote) values.Add(new(code, Rounded(quote.Value.Value), Rounded(quote.ChangePct), Source));
+            if (Streamed.TryGetValue(code, out var symbol) && await socket.GetAsync(symbol, cancellationToken) is { Value: > 0 } quote) values.Add(new(code, Rounded(quote.Value.Value), Rounded(quote.ChangePct), Source, quote.TradedAt));
         }
 
         return values;

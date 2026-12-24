@@ -35,7 +35,7 @@ internal static class TradingViewWebSocketIndexClient
             await SendTvFrameAsync(ws, JsonSerializer.Serialize(new
             {
                 m = "quote_set_fields",
-                p = new object[] { sessionId, "lp", "ch", "chp", "prev_close_price" }
+                p = new object[] { sessionId, "lp", "ch", "chp", "prev_close_price", "lp_time" }
             }), token);
             await SendTvFrameAsync(ws, JsonSerializer.Serialize(new
             {
@@ -47,6 +47,7 @@ internal static class TradingViewWebSocketIndexClient
             decimal? ch = null;
             decimal? chp = null;
             decimal? prevClose = null;
+            DateTime? tradedAt = null;
 
             var buffer = new byte[16384];
             while (ws.State == WebSocketState.Open && !token.IsCancellationRequested)
@@ -93,6 +94,7 @@ internal static class TradingViewWebSocketIndexClient
                             if (vEl.TryGetProperty("ch", out var chEl) && chEl.TryGetDecimal(out var chVal)) ch = chVal;
                             if (vEl.TryGetProperty("chp", out var chpEl) && chpEl.TryGetDecimal(out var chpVal)) chp = chpVal;
                             if (vEl.TryGetProperty("prev_close_price", out var pcEl) && pcEl.TryGetDecimal(out var pcVal)) prevClose = pcVal;
+                            if (vEl.TryGetProperty("lp_time", out var timeEl) && timeEl.TryGetInt64(out var seconds)) tradedAt = DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime;
                         }
                     }
 
@@ -105,7 +107,8 @@ internal static class TradingViewWebSocketIndexClient
                             Change: finalCh.HasValue ? Math.Round(finalCh.Value, 2) : null,
                             ChangePct: Math.Round(finalChp, 2),
                             IsUp: finalChp > 0m,
-                            SourceDateText: $"TradingView ({DateTime.UtcNow:yyyy-MM-dd})"
+                            SourceDateText: $"TradingView ({DateTime.UtcNow:yyyy-MM-dd})",
+                            TradedAt: tradedAt
                         );
                     }
 

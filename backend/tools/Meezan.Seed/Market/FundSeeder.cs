@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Domain.Market;
+using Meezan.Domain.Market.Rules;
 using Meezan.Infrastructure.NoSqlV1;
 using Meezan.Infrastructure.NoSqlV1.Documents;
 using Meezan.Infrastructure.Persistence.Sql;
@@ -20,8 +21,6 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
 
     /// <summary>Types whose price never moves more than a little in a day.</summary>
     private static readonly string[] SteadyCategories = ["money-market", "fixed-income-egp", "fixed-income-usd", "fixed-income-eur"];
-
-    private static readonly DateOnly DownloadedOn = new(2026, 12, 23);
 
     public async Task RunAsync(CancellationToken cancellationToken)
     {
@@ -48,7 +47,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             FillFund(fund, data, names.GetValueOrDefault(code), logos.Find(data.RequiredText("slug")), leaf, indices);
             FillCategory(fund, categories[leaf], data.Text("classificationSource") == "Manual");
             var history = CleanHistory(fund, data, SteadyCategories.Contains(SlugOf(categories, leaf)));
-            FillPerformance(fund, data, history[^1].Day);
+            FillPerformance(fund, data, history);
+            await mongo.PriceSeries.DeleteManyAsync(x => x.Kind == "fund" && x.Code == code, cancellationToken);
             await prices.UpsertAsync(PriceSeriesKind.Fund, code, history, cancellationToken);
             points += history.Count;
         }
@@ -59,6 +59,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         log.Count("funds", known.Count);
         log.Count("funds shariah", known.Values.Count(x => x.IsShariah));
         log.Count("fund price days", points);
+        log.Count("fund returns 1Y, ours", known.Values.Count(x => x.Performance?.Return1YSource == ReturnSource.History));
+        log.Count("fund returns 1Y, provider", known.Values.Count(x => x.Performance?.Return1YSource == ReturnSource.Provider));
     }
 
     private readonly Dictionary<int, string> _slugs = [];
@@ -130,29 +132,22 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         fund.Category.Origin = byHand ? AssignmentOrigin.Manual : AssignmentOrigin.Auto;
     }
 
-    private void FillPerformance(Fund fund, JsonElement data, DateOnly pricedOn)
+    private void FillPerformance(Fund fund, JsonElement data, List<PricePoint> history)
     {
         var analysis = data.Find("analysis") ?? default;
-        fund.Performance ??= new FundPerformance();
-        var numbers = fund.Performance;
-        (numbers.Price, numbers.ChangePct, numbers.PriceOn, numbers.UpdatedAt) = (data.Number("currentPrice")!.Value, data.Number("dailyChange"), pricedOn, now);
-        (numbers.Return1M, numbers.Return3M, numbers.Return6M) = (data.Number("return1M"), data.Number("return3M"), data.Number("return6M"));
+        var numbers = fund.Performance ??= new FundPerformance();
         (numbers.Return1Y, numbers.Return3Y, numbers.Size) = (data.Number("return1Y"), data.Number("return3Y"), data.Number("aum") is > 0 and var size ? size : null);
-        (numbers.Volatility, numbers.MaxDrawdown) = (analysis.Number("volatility"), analysis.Number("maxDrawdown"));
-        (numbers.Consistency, numbers.Score) = (analysis.Number("consistency"), analysis.Number("totalScore") ?? data.Number("totalScore"));
+        (numbers.Return1YSource, numbers.Return3YSource) = (Provided(numbers.Return1Y), Provided(numbers.Return3Y));
+        (numbers.Volatility, numbers.MaxDrawdown, numbers.Consistency) = (analysis.Number("volatility"), analysis.Number("maxDrawdown"), analysis.Number("consistency"));
+        FundNumbers.Refresh(numbers, [.. history.Select(x => x.Day)], [.. history.Select(x => x.Price)], now);
+
+        static ReturnSource? Provided(decimal? value) => value is null ? null : ReturnSource.Provider;
     }
 
     private List<PricePoint> CleanHistory(Fund fund, JsonElement data, bool isSteady)
     {
-        var current = data.Number("currentPrice")!.Value;
         var raw = data.Items("priceHistory").Select(x => new PricePoint(x.Day("date")!.Value, x.Number("price")!.Value)).OrderBy(x => x.Day).ToList();
-
-        // The price the API served on the day of the download, when it is newer than the last one in the history.
-        if (raw[^1].Price != current && raw[^1].Day < DownloadedOn) raw.Add(new PricePoint(DownloadedOn, current));
-        if (MixedUnits.Contains(fund.Code)) raw = PriceCleaner.FixUnits(raw, current, reason => log.Reject($"Fund {fund.Code}: {reason}"));
-        var clean = PriceCleaner.DropSpikes(raw, isSteady ? PriceCleaner.SteadyLimit : PriceCleaner.MovingLimit, reason => log.Reject($"Fund {fund.Code}: {reason}"));
-        PriceCleaner.ReportUnexplained(clean, PriceCleaner.MovingLimit, reason => log.Reject($"Fund {fund.Code}: {reason}"));
-        return clean;
+        return FundPrices.Clean(raw, data.Number("currentPrice")!.Value, MixedUnits.Contains(fund.Code), isSteady, reason => log.Reject($"Fund {fund.Code}: {reason}"));
     }
 
     private async Task WriteDetailsAsync(List<JsonElement> sources, CancellationToken cancellationToken)

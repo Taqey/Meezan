@@ -26,7 +26,7 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
                CASE WHEN @Lang = 'en' THEN f.MinimumEn ELSE f.MinimumAr END AS Minimum,
                CASE WHEN @Lang = 'en' THEN c.NameEn ELSE c.NameAr END AS CategoryName,
                CASE WHEN @Lang = 'en' THEN m.NameEn ELSE m.NameAr END AS Manager,
-               p.Price, p.ChangePct, p.Return1Y, p.Return3Y, p.MaxDrawdown, p.Volatility, p.Size
+               p.Price, p.PriceOn, p.ChangePct, p.Return1Y, p.Return1YSource, p.Return3Y, p.Return3YSource, p.MaxDrawdown, p.Volatility, p.Size
         FROM market.Funds f
         JOIN market.AssetManagers m ON m.Id = f.AssetManagerId
         LEFT JOIN market.FundCategoryAssignments a ON a.FundId = f.Id

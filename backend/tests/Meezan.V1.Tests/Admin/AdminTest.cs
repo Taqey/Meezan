@@ -49,11 +49,12 @@ public abstract class AdminTest(ApiHost host) : ApiTest(host)
     }
 
     /// <summary>Waits for the outbox: the audit record is the last thing a write leaves.</summary>
-    protected async Task<string?> AuditOfAsync(string entity, string id)
+    /// <param name="text">Set it when the same thing was changed twice, to wait for the second record.</param>
+    protected async Task<string?> AuditOfAsync(string entity, string id, string text = "")
     {
         for (var i = 0; i < 100; i++)
         {
-            if (await Mongo.AuditLogs.Find(x => x.Entity == entity && x.EntityId == id).SortByDescending(x => x.ChangedAt).FirstOrDefaultAsync() is { } log) return log.After;
+            if (await Mongo.AuditLogs.Find(x => x.Entity == entity && x.EntityId == id).SortByDescending(x => x.ChangedAt).FirstOrDefaultAsync() is { } log && (log.After ?? "").Contains(text)) return log.After;
             await Task.Delay(100);
         }
 

@@ -17,7 +17,7 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -971,25 +971,21 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Property<DateOnly>("PriceOn")
                         .HasColumnType("date");
 
-                    b.Property<decimal?>("Return1M")
-                        .HasPrecision(9, 4)
-                        .HasColumnType("decimal(9,4)");
-
                     b.Property<decimal?>("Return1Y")
                         .HasPrecision(9, 4)
                         .HasColumnType("decimal(9,4)");
 
-                    b.Property<decimal?>("Return3M")
-                        .HasPrecision(9, 4)
-                        .HasColumnType("decimal(9,4)");
+                    b.Property<string>("Return1YSource")
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
 
                     b.Property<decimal?>("Return3Y")
                         .HasPrecision(9, 4)
                         .HasColumnType("decimal(9,4)");
 
-                    b.Property<decimal?>("Return6M")
-                        .HasPrecision(9, 4)
-                        .HasColumnType("decimal(9,4)");
+                    b.Property<string>("Return3YSource")
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
 
                     b.Property<decimal?>("Score")
                         .HasPrecision(9, 4)
@@ -1012,6 +1008,10 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.ToTable("FundPerformance", "market", t =>
                         {
                             t.HasCheckConstraint("CK_FundPerformance_Price", "[Price] > 0");
+
+                            t.HasCheckConstraint("CK_FundPerformance_Return1YSource", "[Return1YSource] IN (N'history', N'provider')");
+
+                            t.HasCheckConstraint("CK_FundPerformance_Return3YSource", "[Return3YSource] IN (N'history', N'provider')");
 
                             t.HasCheckConstraint("CK_FundPerformance_Risk", "[Volatility] >= 0 AND [MaxDrawdown] BETWEEN 0 AND 100");
 
