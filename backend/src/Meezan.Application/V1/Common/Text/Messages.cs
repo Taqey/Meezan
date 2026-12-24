@@ -94,6 +94,15 @@ public static class Messages
     public static string ExportRule => Get(nameof(ExportRule));
     public static string NameTooLong => Get(nameof(NameTooLong));
     public static string PlaceRule => Get(nameof(PlaceRule));
+    public static string CategorySlugRule => Get(nameof(CategorySlugRule));
+    public static string CategorySlugTaken => Get(nameof(CategorySlugTaken));
+    public static string CategoryNamesRule => Get(nameof(CategoryNamesRule));
+    public static string CategoryParentRule => Get(nameof(CategoryParentRule));
+    public static string CategoryNotEmpty => Get(nameof(CategoryNotEmpty));
+    public static string FundCodesRule => Get(nameof(FundCodesRule));
+    public static string FundBodyRule => Get(nameof(FundBodyRule));
+    public static string AuditRule => Get(nameof(AuditRule));
+    public static string FewFundsRule => Get(nameof(FewFundsRule));
 
     public static string Get(string key) => Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 

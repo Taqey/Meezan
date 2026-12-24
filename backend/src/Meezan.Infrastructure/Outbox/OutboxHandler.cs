@@ -23,6 +23,12 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
             case ShariahReportChanged report:
                 await WriteReportAsync(report, cancellationToken);
                 break;
+            case FundDescriptionChanged change:
+                await WriteDescriptionAsync(change, cancellationToken);
+                break;
+            case FundDetailsFetched details:
+                await WriteDetailsAsync(details, cancellationToken);
+                break;
             case SyncRunRecorded run:
                 await WriteRunAsync(row.Id, run, cancellationToken);
                 break;
@@ -39,6 +45,28 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         PriceSeriesKind.Index => CacheTags.Indices,
         _ => CacheTags.Assumptions
     };
+
+    /// <summary>Text that did not change stays the import's; emptied text goes back to it.</summary>
+    private async Task WriteDescriptionAsync(FundDescriptionChanged change, CancellationToken cancellationToken)
+    {
+        var current = await mongo.FundDetails.Find(x => x.Id == change.Code).Project(x => new { x.DescriptionAr, x.DescriptionEn }).FirstOrDefaultAsync(cancellationToken);
+        if (current?.DescriptionAr == change.DescriptionAr && current?.DescriptionEn == change.DescriptionEn) return;
+        var update = Builders<FundDetailsDocument>.Update.Set(x => x.DescriptionAr, change.DescriptionAr).Set(x => x.DescriptionEn, change.DescriptionEn)
+            .Set(x => x.IsWrittenByHand, change.DescriptionAr is not null || change.DescriptionEn is not null);
+        await mongo.FundDetails.UpdateOneAsync(x => x.Id == change.Code, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
+        await cache.RemoveByTagAsync(CacheTags.Fund(change.Code), cancellationToken);
+    }
+
+    private async Task WriteDetailsAsync(FundDetailsFetched details, CancellationToken cancellationToken)
+    {
+        var (set, fund) = (Builders<FundDetailsDocument>.Update, details.Code);
+        var update = set.Set(x => x.UpdatedAt, details.FetchedAt);
+        if (details.Analysis is { } a) update = update.Set(x => x.Analysis, new FundAnalysis { Performance = a.Performance, Risk = a.Risk, Cost = a.Cost, Stability = a.Stability, Total = a.Total, Cagr = a.Cagr, Sharpe = a.Sharpe });
+        if (details.Similar.Count > 0) update = update.Set(x => x.Similar, [.. details.Similar]);
+        await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
+        if (details.DescriptionAr is not null) await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund && !x.IsWrittenByHand, set.Set(x => x.DescriptionAr, details.DescriptionAr).Set(x => x.DescriptionEn, details.DescriptionEn), cancellationToken: cancellationToken);
+        await cache.RemoveByTagAsync(CacheTags.Fund(fund), cancellationToken);
+    }
 
     private Task WriteRunAsync(long id, SyncRunRecorded run, CancellationToken cancellationToken)
     {

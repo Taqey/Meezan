@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Meezan.Seed.Market;
+namespace Meezan.Application.V1.Admin.Sync.Helpers;
 
 /// <summary>The source writes the minimum by hand in several ways ("10,000 ج.م", "5 وثائق"). This makes one form in each language.</summary>
 public static partial class MinimumInvestment

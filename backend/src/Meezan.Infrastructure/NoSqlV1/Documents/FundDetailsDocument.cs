@@ -6,6 +6,9 @@ public sealed class FundDetailsDocument
     public required string Id { get; init; }
     public string? DescriptionAr { get; init; }
     public string? DescriptionEn { get; init; }
+
+    /// <summary>An admin wrote the description, so the import leaves it alone.</summary>
+    public bool IsWrittenByHand { get; init; }
     public FundAnalysis? Analysis { get; init; }
 
     /// <summary>Codes of similar funds, best match first.</summary>
