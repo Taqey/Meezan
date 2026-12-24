@@ -17,7 +17,7 @@ import type { ToolInputs } from './toolInputsStore';
 import type { ToolKey } from './toolList';
 import type { ToolResult } from './toolResult';
 import { useMoreResults } from './useMoreResults';
-import type { MyMoney } from './useMyMoney';
+import type { MyMoney } from '@/lib/queries/useMyMoney';
 
 /** Turns the shared engines' numbers into one sentence, one figure and a few facts. */
 export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) => ToolResult {

@@ -16,7 +16,7 @@ import { ResultPanel } from '../components/ResultPanel';
 import { useToolInputs } from '../hooks/toolInputsStore';
 import type { ToolInputs } from '../hooks/toolInputsStore';
 import type { ToolKey } from '../hooks/toolList';
-import { useMyMoney } from '../hooks/useMyMoney';
+import { useMyMoney } from '@/lib/queries/useMyMoney';
 import { useToolQuestions } from '../hooks/useToolQuestions';
 import { useToolResult } from '../hooks/useToolResult';
 

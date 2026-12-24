@@ -1,3 +1,4 @@
+import type { SavingsKind } from '@meezan/core/contracts/money/SavingsKind';
 import { amountOwed } from '@meezan/core/money/amountOwed';
 import { emergencyFund } from '@meezan/core/money/emergencyFund';
 import { usualMonth } from '@meezan/core/money/usualMonth';
@@ -23,6 +24,7 @@ export function useMyMoney() {
   const monthlyReserve = commitments?.monthlyReserve ?? 0;
   const surplus = usualMonth({ usualIncome: income, essentials, monthlyReserve }).surplus;
   const usable = savings.filter((x) => x.countsForEmergency).reduce((sum, x) => sum + x.amount, 0);
+  const of = (kind: SavingsKind) => savings.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0);
   const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, saved: usable, surplus });
   const owed = (withinMonths?: number) => (commitments?.items ?? []).reduce((sum, x) => sum + amountOwed({ ...x, today, withinMonths, paidReserve: x.isPaidThisMonth ? x.monthlyReserve : undefined }), 0);
   const extrasLeft = home ? Math.max(0, Math.min(home.limits.extrasLimit - home.limits.extrasSpent, home.inHand - home.reserved)) : 0;
@@ -34,6 +36,13 @@ export function useMyMoney() {
     extrasLeft,
     savings: savings.reduce((sum, x) => sum + x.amount, 0),
     freeSavings: Math.max(0, usable - emergency.target),
+    essentials,
+    extras: setup?.extrasLimit ?? 0,
+    reserve: monthlyReserve,
+    usable,
+    safeMonths: emergency.months,
+    pounds: of('cash') + of('certificate'),
+    foreign: of('currency'),
     spending: essentials + (setup?.extrasLimit ?? 0),
     debtYear: owed(12),
     debtAll: owed(),

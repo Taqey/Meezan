@@ -7,6 +7,12 @@ export const toolGroups = [
   { key: 'duty', tools: ['zak'] },
 ] as const;
 
+/** Pages with a layout of their own, listed with the tools. */
+export const toolPages = [
+  { key: 'check', pages: [{ key: 'compare', href: '/compare' }, { key: 'stress', href: '/stress-test' }, { key: 'machine', href: '/time-machine' }] },
+  { key: 'duty', pages: [{ key: 'purify', href: '/purification' }] },
+] as const;
+
 export type ToolKey = (typeof toolGroups)[number]['tools'][number];
 
 /** Everything after the first eleven; their fields and results live in files of their own. */

@@ -22,7 +22,7 @@ import { useLocale } from '@/providers/useLocale';
 import type { ToolInputs } from './toolInputsStore';
 import type { MoreToolKey } from './toolList';
 import type { ToolResult } from './toolResult';
-import type { MyMoney } from './useMyMoney';
+import type { MyMoney } from '@/lib/queries/useMyMoney';
 
 const WEDDING = ['f', 'g', 'h', 'e', 'o'] as const;
 

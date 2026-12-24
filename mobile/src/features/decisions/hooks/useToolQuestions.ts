@@ -10,7 +10,7 @@ import { toolFields } from './toolFields';
 import type { ToolField } from './toolField';
 import type { ToolInputs } from './toolInputsStore';
 import type { ToolKey } from './toolList';
-import type { MyMoney } from './useMyMoney';
+import type { MyMoney } from '@/lib/queries/useMyMoney';
 
 const QUICK = [1000, 3000, 5000, 10000];
 const QUICK_BIG = [5000, 20000, 50000, 100000];
