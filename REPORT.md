@@ -1,107 +1,109 @@
-# تقرير شغل ليلة 24 ديسمبر 2026
+# Build report, 24 December 2026
 
-**الخلاصة:** أبلكيشن ميزان بقى شغال فعلاً (Expo) على باك إند جديد من الصفر، من التسجيل لحد الأسواق والقرارات. كله على جهازك بس، على فرع `feature/mobile-app` في 94 كوميت بأسمائها. **مفيش push ولا deploy، والسيرفر الحقيقي ما اتلمسش.**
+**Summary:** the Meezan app (Expo) now runs on a new backend built from scratch, from sign-up through to markets and decisions. Everything is local, on the `feature/mobile-app` branch, in 97 named commits. **Nothing was pushed or deployed, and the live server was not touched.**
 
-## افتحه إزاي
+## How to open it
 
-**على الكمبيوتر (الـ API والأبلكيشن في المتصفح):**
+**On the computer (API plus the app in a browser):**
 
-1. الـ API:
+1. The API:
    ```powershell
    $env:ASPNETCORE_ENVIRONMENT='Local'; dotnet run --project backend/src/Meezan.WebApi --urls http://localhost:5080
    ```
-2. الأبلكيشن، في نافذة تانية:
+2. The app, in a second window:
    ```powershell
    cd mobile; $env:EXPO_PUBLIC_API_URL='http://localhost:5080'; npx expo start --web
    ```
-3. كود التأكيد مش بيتبعت إيميل، بيتكتب ملف في `backend/.local/mail`.
+3. Confirmation codes are not emailed. They are written as files in `backend/.local/mail`.
 
-**على موبايلك، أسرع طريقة، من غير سيرفر وببيانات تجريبية:** نزّل Expo Go، وخلّي الموبايل على نفس الواي فاي، وامسح الـ QR اللي هيظهر.
+**On your phone, the quickest way, with sample data and no server:** install Expo Go, put the phone on the same Wi-Fi, run this and scan the QR code.
 
 ```powershell
 cd mobile; $env:EXPO_PUBLIC_API='mock'; npx expo start
 ```
 
-## اللي اتعمل
+## What was done
 
-| الجزء | النتيجة |
+| Part | Result |
 | :-- | :-- |
-| قاعدة البيانات | SQL Server و MongoDB من الصفر، وأداة بتبنيهم وتملاهم بأمر واحد: 260 سهم و172 صندوق بالأسماء اللي وافقت عليها |
-| الكاش | ذاكرة + Redis اختياري. بيانات المستخدم مش بتخرج من الذاكرة |
-| الـ handlers | الـ 171 القديمة اتشالت، ومكانها 153 جداد: القراية Dapper والكتابة EF Core عن طريق `IUnitOfWork` |
-| شاشات النموذج | كلها: الدخول، الرئيسية، المصاريف، المساعد والاستثمار، الأسواق، القرارات، البروفايل. عربي وإنجليزي، فاتح وداكن |
-| زيادة من `CLAUDE.md` | المفضلة والتنبيهات، الصحة المالية، تنقية الأرباح، مقارنة اتنين، اختبار الضغط، آلة الزمن، الخطة PDF، و15 أداة قرارات جديدة (بقوا 26) |
-| نقل المستخدمين القدام | أداة جاهزة، متجرّبة على بيانات وهمية بس |
+| Database | New SQL Server and MongoDB schemas, built and filled by one command: 260 stocks and 172 funds with the names you approved |
+| Cache | Memory plus optional Redis. Personal data never leaves memory |
+| Handlers | The 171 old ones are gone, replaced by 153 new ones. Reads use Dapper, writes use EF Core through `IUnitOfWork` |
+| Prototype screens | All built: sign-in, home, expenses, assistant and investing, markets, decisions, profile. Arabic and English, light and dark |
+| Extras from `CLAUDE.md` | Favourites and alerts, financial health, dividend purification, comparison, stress test, time machine, plan as PDF, and 15 more decision tools (26 in total) |
+| Moving old users | The tool is ready, tested on made-up data only |
 
-### حجم الردود
+### Response sizes
 
-| الطلب | القديم | الجديد |
+| Request | Old | New |
 | :-- | --: | --: |
-| صفحة أسهم | 559 KB (صفحة من القايمة) | 6.6 KB لـ 50 سهم |
-| صفحة صناديق | 163 KB (صفحة من القايمة) | 5.1 KB لـ 50 صندوق |
-| تفاصيل صندوق | 102 KB في المتوسط | 0.6 KB، والشارت 5 KB لوحده |
+| A page of stocks | 559 KB | 6.6 KB for 50 stocks |
+| A page of funds | 163 KB | 5.1 KB for 50 funds |
+| Fund details | 102 KB on average | 0.6 KB, plus 5 KB for the chart |
 
-عدد الصفوف في الصفحة مختلف بين القديم والجديد، فالمقارنة تقريبية.
+The old and new pages hold different numbers of rows, so the list comparison is approximate.
 
-## الاختبارات
+## Tests
 
-| المجموعة | ناجح | فاشل |
+| Suite | Passed | Failed |
 | :-- | --: | --: |
 | API | 748 | 0 |
-| التخزين والكاش | 113 | 0 |
-| قواعد المعمارية | 12 | 0 |
-| قراية المصادر | 47 | 0 |
-| القواعد المشتركة (TypeScript) | 306 | 0 |
-| الأبلكيشن | 76 | 0 |
+| Storage and cache | 113 | 0 |
+| Architecture rules | 12 | 0 |
+| Source parsers | 47 | 0 |
+| Shared rules (TypeScript) | 306 | 0 |
+| App | 76 | 0 |
 
-- **بإيدي على الـ API الحقيقي:** التسجيل، 6,000 دخل، 1,900 قهوة، النتيجة 4,100 مع التحذير. وفتحت حوالي 50 صفحة، من غير أخطاء صفحة أو تمرير أفقي.
-- **على Android (محاكي):** نفس المسار، وقايمة الأسهم وصفحة سهم.
-- **راجعت بحسابي:** النسبة الحقيقية للتمويل (25.9% لـ 14% مكتوبة)، الزكاة، وهدف الادخار. كلهم متطابقين.
+- **In a browser against the real local API:** sign-up, 6,000 income, 1,900 on coffee, 4,100 left with the warning. About 50 pages opened with no page errors and no sideways scroll.
+- **On an Android emulator:** the same path, plus the stock list and a stock page.
+- **Checked against my own calculation:** the true loan rate (25.9% for an advertised 14%), zakat and the savings goal. All matched.
 
-## قرارات محتاجاك
+## Decisions needed from you
 
-1. **أسعار الصناديق قديمة.** المصدر نفسه واقف عند آخر أكتوبر وأول نوفمبر، والأبلكيشن بيكتب تاريخ السعر. 30 صندوق مالهمش عائد سنة. محتاجين مصدر أحدث.
-2. **رخصة MediatR.** المكتبة بتطلب رخصة على السيرفر الحقيقي. راجع شروطها، أو أبدّلها.
-3. **الصحة المالية من 100:** طوارئ 30، أقساط 25، فايض 25، التزام 20. موافق على الأوزان؟
-4. **دخول بجوجل:** الزرار مخفي لأن الـ API مفيهوش. محتاج حسابك على Google.
-5. **الشروط والخصوصية** مسودة، ولازم محامي قبل النشر.
-6. **حكم EGX 33:** وجود السهم في المؤشر لوحده ما بقاش يخليه متوافق، حسب قاعدتك (مصدر موثوق أو معيار). موافق؟
-7. **نسبتين تأمينات (1% و1%)** في أداة صافي المرتب من نسخ للقانون مش على موقع حكومي. محتاجين مراجعة.
+1. **Fund prices are old.** The source itself stops between late October and early November, so the app shows the date of each price. 30 funds have no one-year return. A fresher source is needed.
+2. **MediatR licence.** The library asks for a licence in production. Review its terms, or have it replaced.
+3. **Financial health out of 100:** emergency fund 30, instalments 25, monthly surplus 25, keeping to the plan 20. Do you approve these weights?
+4. **Google sign-in** is hidden because the API does not have it. It needs your Google account.
+5. **Terms and privacy** are drafts and need a lawyer before launch.
+6. **EGX 33 membership** alone no longer makes a stock Shariah compliant, following your rule of one trusted source or one standard. Do you agree?
+7. **Two insurance shares (1% and 1%)** in the net salary tool come from copies of the law that are not on a government site. They need checking.
 
-## اللي ما اتعملش أو ما اتأكدش
+## Not done or not verified
 
-- **مش متجرّب على موبايل حقيقي:** البصمة، قارئ الشاشة، مشاركة الـ PDF والـ CSV، والسرعة.
-- **ما اتعملش APK.** الخطوات في `mobile/README.md` بس ما اتجرّبتش. النشر على Google Play محتاج حسابك.
-- **إشعارات الموبايل نفسها** محتاجة حساب Firebase. الإشعارات جوه الأبلكيشن شغالة.
-- **تحديث الأسعار من المصادر** متجرّب على ردود متسجلة، مش على المصادر الحقيقية. كل المهام مقفولة لحد ما تشغّلها.
-- **الموقع الجديد، شاشات الأدمن، وقراية القوائم المالية بالـ AI** ما بدأوش: تصميمهم لسه ما اتوافقش عليه. الـ API بتاع الأدمن جاهز.
-- **أول أدمن** مفيش طريقة لعمله من الـ API. بييجي من نقل البيانات القديمة بس.
-- **الأكاديمية فاضية:** الـ API جاهز ومفيش دروس.
-- **نقص في البيانات:** تاريخ الأسعار لـ 103 سهم من 260 وبيقف 2 ديسمبر، نسبة التطهير بتاعة بنك فيصل مش موجودة، 5 لوجوهات غلط ظاهرة كحروف، و6 أسهم من غير اسم (ACFR, DCCC, EFAC, GEOS, POCO, SIEG).
-- **فروق عن النموذج:** حركة دخول الحروف وانتشار الوضع الداكن من الزرار مش موجودين، ونسخ مفتاح التحقق بيفتح قايمة المشاركة.
+- **Not tried on a real phone:** fingerprint, screen reader, sharing the PDF and CSV, and speed.
+- **No APK was built.** The steps are in `mobile/README.md` but have not been run. Publishing on Google Play needs your account.
+- **Phone push notifications** need a Firebase account. Notices inside the app work.
+- **Updating prices from the sources** was tested on recorded answers, not on the live sources. Every job is off until you turn it on.
+- **The new website, the admin screens and the AI statement reader** were not started, because their designs are not approved. The admin API is ready.
+- **The first admin** cannot be created through the API. Admin roles only come from moving the old data.
+- **The academy is empty:** the API is ready but there are no lessons.
+- **Missing data:** price history covers 103 of 260 stocks and stops on 2 December. Faisal Bank's purification rate is missing. Five wrong logos are shown as letters. Six stocks have no name (ACFR, DCCC, EFAC, GEOS, POCO, SIEG).
+- **Differences from the prototype:** typed letters do not slide in, the dark theme does not spread from its switch, and copying the two-step key opens the share sheet.
 
-### أعطال شفتها وما اتكررتش
+### Failures seen that did not repeat
 
-- Expo Go وقع مرة عند أول تحميل للأبلكيشن على المحاكي (خطأ من مكتبة الحركة). بعدها فتح 5 مرات من الصفر سليم.
-- المتصفح وقع مرتين في التجربة الأخيرة. قست الذاكرة بعدها وكانت ثابتة، والجهاز كان فاضل عليه حوالي 1.3 جيجا رام. ما عرفتش السبب بشكل مؤكد.
+- Expo Go crashed once on the app's first load in the emulator, with an error from the animation library. It then opened cleanly five times in a row.
+- The browser tab crashed twice in the final run. Memory measured afterwards was steady, and the computer had about 1.3 GB of RAM free. The cause is not confirmed.
 
-## قبل ما تنشر الباك إند
+## Before deploying the backend
 
-- **النشر هيوقّف الموقع القديم**، لأنه شغال على الـ API القديم اللي اتشال من الكود. القديم لسه موجود في تاريخ git وعلى السيرفر.
-- خد نسخة احتياطية، وامشي على `docs/deploy.md` بالترتيب. السيرفر بيرفض يشتغل لو إعداد ناقص، وبيقول اسمه.
-- لو أكتر من سيرفر، Redis لازم.
-- أداة النقل بتعدّ بس إلا لو طلبت منها تكتب. الدخل والأقساط مش بيتنقلوا، والمستخدم بيتسأل عنهم تاني.
+- **Deploying it will stop the old website**, which depends on the old API that was removed from the code. The old version is still in git history and on the server.
+- Take a backup, then follow `docs/deploy.md` in order. The server refuses to start if a setting is missing, and names it.
+- Redis is required if there is more than one server.
+- The move tool only counts unless you tell it to write. Income and instalments are not moved, so users are asked for them again.
 
-## حاجات غيّرتها وقررتها
+## Behaviour that changed
 
-- **مفيش فلوس متخيّلة:** اللي مالوش مرتب بيبدأ من 0 لحد ما يسجّل فلوس وصلته.
-- **عائد الصندوق رقم واحد في كل مكان،** محسوب من تاريخ الأسعار عندنا. قبلها القايمة كانت بتقول 60% والشارت 46% لنفس الصندوق.
-- **ترتيب الصناديق المرشحة** اتغيّر، لأنه بقى بمعادلة FairScore اللي في `CLAUDE.md`.
-- **مزامنة نمو الأرباح القديمة اتشالت،** لأنها كانت بتتخفّى من حماية الموقع. البديل ملف بيترفع.
+- **No invented money:** anyone without a salary starts at 0 until they record money they received.
+- **One yearly return for each fund everywhere,** worked out from our own price history. Before, the list said 60% and the chart 46% for the same fund.
+- **The order of recommended funds changed,** because it now follows the FairScore formula in `CLAUDE.md`.
+- **The old earnings growth sync was removed,** because it disguised itself to get past the site's bot protection. An uploaded file replaces it.
 
-## الملفات المهمة
+## Key files
 
-- `mobile/README.md`: تشغيل الأبلكيشن
-- `docs/contract.md`: كل طلبات الـ API وقواعد الفلوس
-- `docs/deploy.md`: النشر · `docs/removed-code.md`: اللي اتشال وبديله · `docs/tools-sources.md`: مصادر الضرايب والتأمينات
-- `CLAUDE.md`: متحدّث بالوضع الجديد
+- `mobile/README.md`: running the app
+- `docs/contract.md`: every API request and the money rules
+- `docs/deploy.md`: deployment
+- `docs/removed-code.md`: what was removed and what replaced it
+- `docs/tools-sources.md`: tax and insurance sources
+- `CLAUDE.md`: updated to the current state
