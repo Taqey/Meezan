@@ -14,7 +14,7 @@ using Meezan.Application.Features.DataSources.Common.Helpers;
 namespace Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
 
 /// <summary>A stock without a price at the source keeps its last one; nothing is ever hidden or deleted here.</summary>
-public sealed class RefreshStockQuotesCommandHandler(IUnitOfWork work, IQuoteSource source, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshStockQuotesCommand, ApiResponse<SyncResultDto>>
+public sealed class RefreshStockQuotesCommandHandler(IUnitOfWork work, IStockQuoteSource source, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshStockQuotesCommand, ApiResponse<SyncResultDto>>
 {
     public async Task<ApiResponse<SyncResultDto>> Handle(RefreshStockQuotesCommand request, CancellationToken cancellationToken)
     {
@@ -32,7 +32,7 @@ public sealed class RefreshStockQuotesCommandHandler(IUnitOfWork work, IQuoteSou
                 continue;
             }
 
-            if (QuoteUpdate.Apply(stock, quote, now) is { } note) tally.Note(note);
+            if (StockQuoteUpdate.Apply(stock, quote, now) is { } note) tally.Note(note);
             work.Enqueue(new PricesRecorded(PriceSeriesKind.Stock, stock.Ticker, [new(today, quote.Price)]));
             tally.Updated.Add(stock.Ticker);
         }

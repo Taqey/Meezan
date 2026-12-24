@@ -49,6 +49,15 @@ public sealed partial class FeatureStructureTests
         Assert.Empty(new[] { typeof(Stock), typeof(ApiResponse), typeof(MeezanDbContext), typeof(StocksController) }
             .SelectMany(t => t.Assembly.GetTypes()).Where(t => Version().IsMatch(t.FullName!)).Select(t => t.FullName));
 
+    [Fact]
+    public void Only_the_catalog_knows_the_sites()
+    {
+        var root = SourceFolder();
+        Assert.Empty(SourceFiles(root)
+            .Where(f => !f.Contains("OldSchema") && !f.EndsWith("DataProviders.cs", StringComparison.Ordinal) && Site().IsMatch(File.ReadAllText(f)))
+            .Select(f => Path.GetRelativePath(root, f)));
+    }
+
     private static bool IsInPlace(Type request)
     {
         var match = Operation().Match(request.FullName!);
@@ -76,6 +85,10 @@ public sealed partial class FeatureStructureTests
 
     [GeneratedRegex(@"^\s*namespace\s+([\w.]+)", RegexOptions.Multiline)]
     private static partial Regex Namespace();
+
+    /// <summary>Thndr and Musaffa are not here: they are Shariah opinions the user reads, not places we take prices from.</summary>
+    [GeneratedRegex(@"snduk|\bstarta|trading.?view|mubasher", RegexOptions.IgnoreCase)]
+    private static partial Regex Site();
 
     [GeneratedRegex(@"V\d+\b")]
     private static partial Regex Version();

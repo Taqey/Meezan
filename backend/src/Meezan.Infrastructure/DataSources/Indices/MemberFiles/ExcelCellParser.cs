@@ -86,7 +86,7 @@ public static class ExcelCellParser
         return null;
     }
 
-    public static void NormalizeConstituentWeights(List<ParsedConstituentDto> constituents)
+    public static void NormalizeConstituentWeights(List<IndexFileMember> constituents)
     {
         if (constituents == null || constituents.Count == 0) return;
 

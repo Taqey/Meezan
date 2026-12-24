@@ -122,7 +122,7 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         }
 
         Sources.Answer(Scanner, Scan(["EGX30", 50806.123m, 0.39m, null, "EGP", null, null, null, null, null]));
-        Sources.Socket["EGX:SHARIAH"] = new MarketSnapshotQuote(6035.18m, 1, 0.12m, true, null);
+        Sources.Socket["EGX:SHARIAH"] = new IndexSocketValue(6035.18m, 1, 0.12m, true, null);
 
         Assert.True((await SendAsync(new RefreshIndicesCommand())).IsSuccess);
 
@@ -133,7 +133,7 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         Assert.Contains(new PricePoint(Today, 6035.18m), await HistoryAsync(PriceSeriesKind.Index, "EGX33"));
 
         // The source stops at an old value: its change is no longer today's.
-        Sources.Socket["EGX:SHARIAH"] = new MarketSnapshotQuote(6035.18m, 0, 0, false, null, new DateTime(2026, 9, 26, 12, 0, 0, DateTimeKind.Utc));
+        Sources.Socket["EGX:SHARIAH"] = new IndexSocketValue(6035.18m, 0, 0, false, null, new DateTime(2026, 9, 26, 12, 0, 0, DateTimeKind.Utc));
         var again = await SendAsync(new RefreshIndicesCommand());
         Assert.Contains(again.Data!.Notes, x => x.Contains("EGX33") && x.Contains("2026-09-26"));
         Assert.Equal(new DateTime(2026, 9, 26, 12, 0, 0), (await after.Indices.AsNoTracking().SingleAsync(x => x.Code == "EGX33")).AsOf);

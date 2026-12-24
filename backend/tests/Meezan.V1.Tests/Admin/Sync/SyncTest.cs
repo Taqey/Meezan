@@ -22,7 +22,7 @@ public abstract class SyncTest : AdminTest, IAsyncLifetime
     {
         services.Replace(ServiceDescriptor.Singleton(new JobOptions(IsOn: true)));
         services.Replace(ServiceDescriptor.Singleton(new SourcePace(TimeSpan.Zero)));
-        services.Replace(ServiceDescriptor.Singleton<IIndexSocket>(Sources));
+        services.Replace(ServiceDescriptor.Singleton<IIndexValueSocket>(Sources));
         services.ConfigureAll<HttpClientFactoryOptions>(options => options.HttpMessageHandlerBuilderActions.Add(handlers => handlers.PrimaryHandler = Sources));
     }));
 
@@ -41,7 +41,7 @@ public abstract class SyncTest : AdminTest, IAsyncLifetime
         return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(command);
     }
 
-    /// <summary>One row of the TradingView scanner: name, close, change, market cap, currency, P/E, P/B, open, high, low.</summary>
+    /// <summary>One row of the market scan: name, close, change, market cap, currency, P/E, P/B, open, high, low.</summary>
     protected static string Scan(params object?[][] rows) =>
         System.Text.Json.JsonSerializer.Serialize(new { totalCount = rows.Length, data = rows.Select(row => new { s = "EGX:" + row[0], d = row }) });
 }

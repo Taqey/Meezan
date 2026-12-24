@@ -14,7 +14,7 @@ using Meezan.Application.Features.DataSources.Common.Helpers;
 namespace Meezan.Application.Features.DataSources.Commands.RefreshStockFundamentals;
 
 /// <summary>Saves every few stocks, so a run that stops keeps what it had.</summary>
-public sealed class RefreshStockFundamentalsCommandHandler(IUnitOfWork work, IAccountsSource source, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshStockFundamentalsCommand, ApiResponse<SyncResultDto>>
+public sealed class RefreshStockFundamentalsCommandHandler(IUnitOfWork work, IStockFundamentalsSource source, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshStockFundamentalsCommand, ApiResponse<SyncResultDto>>
 {
     private const int SaveEvery = 20;
 
@@ -31,7 +31,7 @@ public sealed class RefreshStockFundamentalsCommandHandler(IUnitOfWork work, IAc
                     continue;
                 }
 
-                AccountsUpdate.Apply(stock, accounts, time.CairoToday(), time.UtcNow());
+                StockFundamentalsUpdate.Apply(stock, accounts, time.CairoToday(), time.UtcNow());
                 tally.Updated.Add(stock.Ticker);
             }
 

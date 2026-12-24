@@ -5,9 +5,9 @@ namespace Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 
 internal static class HtmlTableIndexParser
 {
-    public static List<ParsedConstituentDto> Parse(Stream stream)
+    public static List<IndexFileMember> Parse(Stream stream)
     {
-        var results = new List<ParsedConstituentDto>();
+        var results = new List<IndexFileMember>();
         using var reader = new StreamReader(stream, Encoding.UTF8, true, 1024, leaveOpen: true);
         var html = reader.ReadToEnd();
 
@@ -89,7 +89,7 @@ internal static class HtmlTableIndexParser
             decimal? weight = colWeight >= 0 && !string.IsNullOrWhiteSpace(weightStr) ? (ExcelCellParser.ParseTextWeight(weightStr) ?? 0m) : null;
             var ticker = ExcelCellParser.ComputeTicker(reuters, symbolCode);
 
-            results.Add(new ParsedConstituentDto
+            results.Add(new IndexFileMember
             {
                 Ticker = ticker,
                 SymbolCode = symbolCode,

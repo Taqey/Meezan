@@ -5,16 +5,16 @@ using System.Text;
 namespace Meezan.V1.Tests.Admin.Sync;
 
 /// <summary>Stands where the internet would be. It answers with recorded text and 404 for the rest.</summary>
-public sealed class RecordedSources : HttpMessageHandler, IIndexSocket
+public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket
 {
     private readonly Dictionary<string, string> _answers = [];
 
     public List<string> Asked { get; } = [];
-    public Dictionary<string, MarketSnapshotQuote> Socket { get; } = [];
+    public Dictionary<string, IndexSocketValue> Socket { get; } = [];
 
     public void Answer(string urlPart, string body) => _answers[urlPart] = body;
 
-    public Task<MarketSnapshotQuote?> GetAsync(string symbol, CancellationToken cancellationToken) => Task.FromResult(Socket.GetValueOrDefault(symbol));
+    public Task<IndexSocketValue?> GetAsync(string symbol, CancellationToken cancellationToken) => Task.FromResult(Socket.GetValueOrDefault(symbol));
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {

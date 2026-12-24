@@ -13,7 +13,7 @@ using Meezan.Application.Features.Shariah.Common.Helpers;
 
 namespace Meezan.Application.Features.DataSources.Commands.RefreshShariah;
 
-public sealed class RefreshShariahCommandHandler(IUnitOfWork work, IShariahFeed feed, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshShariahCommand, ApiResponse<SyncResultDto>>
+public sealed class RefreshShariahCommandHandler(IUnitOfWork work, IShariahSource feed, ICurrentUser user, TimeProvider time) : IRequestHandler<RefreshShariahCommand, ApiResponse<SyncResultDto>>
 {
     public async Task<ApiResponse<SyncResultDto>> Handle(RefreshShariahCommand request, CancellationToken cancellationToken)
     {

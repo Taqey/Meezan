@@ -5,7 +5,7 @@ using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 namespace Meezan.Infrastructure.Files;
 
 /// <summary>The existing parser of the exchange's files, behind the new interface.</summary>
-internal sealed class IndexFileReader(IExcelParserService parser) : IIndexFileReader
+internal sealed class IndexFileReader(IIndexFileParser parser) : IIndexFileReader
 {
     public async Task<IReadOnlyList<IndexFileRow>?> ReadAsync(Stream file, string fileName, CancellationToken cancellationToken = default)
     {

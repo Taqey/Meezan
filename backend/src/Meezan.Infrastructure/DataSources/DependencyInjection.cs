@@ -27,7 +27,7 @@ public static class DependencyInjection
     /// <param name="jobsOn">False in Local: then nothing starts by itself, and starting a job by hand is refused.</param>
     public static IServiceCollection AddDataSources(this IServiceCollection services, string filesFolder, bool jobsOn)
     {
-        services.AddSingleton<IExcelParserService, ExcelParserService>();
+        services.AddSingleton<IIndexFileParser, IndexFileParser>();
         services.AddSingleton<IIndexFileReader, IndexFileReader>();
         var reports = new ReportFiles(Path.Combine(filesFolder, "shariah"));
         services.AddSingleton<IReportFiles>(reports);
@@ -45,18 +45,18 @@ public static class DependencyInjection
         services.AddSingleton(RobotsPace);
         services.AddTransient<SourceGate>();
         services.AddTransient<RawImportHandler>();
-        AddClient<TradingViewScanner>(services);
-        AddClient<StartaPrices>(services);
-        AddClient<MubasherScraperClient>(services);
-        AddClient<SndukFundClient>(services);
-        services.AddHttpClient<IShariahSourceClient, ShariahSourceClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>().AddHttpMessageHandler<RawImportHandler>();
-        services.AddSingleton<IIndexSocket, TradingViewIndexSocket>();
-        services.AddTransient<IQuoteSource, QuoteSource>();
-        services.AddTransient<IAccountsSource, AccountsSource>();
+        AddClient<MarketScanClient>(services);
+        AddClient<StockQuoteTableSource>(services);
+        AddClient<StockPageClient>(services);
+        AddClient<FundApiClient>(services);
+        AddClient<ShariahApiClient>(services);
+        services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
+        services.AddTransient<IStockQuoteSource, StockQuoteSource>();
+        services.AddTransient<IStockFundamentalsSource, StockFundamentalsSource>();
         services.AddTransient<IIndexValueSource, IndexValueSource>();
-        services.AddTransient<IFundSource, SndukFunds>();
+        services.AddTransient<IFundSource, FundSource>();
         services.AddTransient<IPriceGaps, PriceGaps>();
-        services.AddTransient<IShariahFeed, ShariahFeed>();
+        services.AddTransient<IShariahSource, ShariahSource>();
     }
 
     private static void AddClient<T>(IServiceCollection services) where T : class =>

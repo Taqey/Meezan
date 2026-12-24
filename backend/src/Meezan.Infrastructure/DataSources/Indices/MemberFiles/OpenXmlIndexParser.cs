@@ -4,9 +4,9 @@ namespace Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 
 internal static class OpenXmlIndexParser
 {
-    public static List<ParsedConstituentDto> Parse(Stream stream)
+    public static List<IndexFileMember> Parse(Stream stream)
     {
-        var results = new List<ParsedConstituentDto>();
+        var results = new List<IndexFileMember>();
 
         using var workbook = new XLWorkbook(stream);
         var worksheet = workbook.Worksheets.FirstOrDefault();
@@ -85,7 +85,7 @@ internal static class OpenXmlIndexParser
 
             var ticker = ExcelCellParser.ComputeTicker(reuters, symbolCode);
 
-            results.Add(new ParsedConstituentDto
+            results.Add(new IndexFileMember
             {
                 Ticker = ticker,
                 SymbolCode = symbolCode,
