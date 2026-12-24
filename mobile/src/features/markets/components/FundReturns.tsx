@@ -17,7 +17,7 @@ export function FundReturns({ fund }: { fund: FundDetailDto }) {
         {figures.map(([title, value, size], i) => (
           <View key={title} accessible style={{ flex: i ? 1 : 1.35, minWidth: 0 }}>
             <Txt size={14.5} color="muted" line={1.45}>{title}</Txt>
-            <Change value={value} size={size} />
+            <Change value={value} size={size} align="start" />
           </View>
         ))}
       </View>

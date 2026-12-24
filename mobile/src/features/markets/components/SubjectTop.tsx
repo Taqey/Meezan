@@ -12,7 +12,7 @@ export function SubjectTop({ logo, letter, code, name, by, price, change, priceN
         <Logo path={logo} name={letter} size={56} />
         <View style={{ flex: 1 }}><Txt weight="semibold" color="muted">{code}</Txt><Txt accessibilityRole="header" size={22} weight="display" line={1.35}>{name}</Txt>{by ? <Txt size={15} color="muted" line={1.4}>{by}</Txt> : null}</View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>{price === undefined ? <Txt size={56} weight="display" line={1.2}>—</Txt> : <RollingNumber value={price} size={56} />}{change === undefined ? null : <Change value={change} size={17} />}</View>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>{price === undefined ? <Txt size={56} weight="display" line={1.2}>—</Txt> : <RollingNumber value={price} size={56} price />}{change === undefined ? null : <Change value={change} size={17} />}</View>
       {priceNote ? <Txt size={15.5} color="muted">{priceNote}</Txt> : null}
     </View>
   );

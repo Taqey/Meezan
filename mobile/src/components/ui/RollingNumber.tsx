@@ -18,6 +18,8 @@ interface RollingNumberProps {
   /** Personal amounts turn into dots when the user hides them. */
   personal?: boolean;
   suffix?: string;
+  /** Always two decimals. */
+  price?: boolean;
   align?: 'start' | 'center';
 }
 
@@ -25,10 +27,10 @@ interface RollingNumberProps {
  * Like a price board: digits come down from above when the number rises and up from below when it falls.
  * Only the final number can be read: the moving digits are a drawing.
  */
-export function RollingNumber({ value, size, color = 'text', personal, suffix = '', align = 'start' }: RollingNumberProps) {
+export function RollingNumber({ value, size, color = 'text', personal, suffix = '', price, align = 'start' }: RollingNumberProps) {
   const hidden = usePreferences((s) => s.hideAmounts) && personal;
   const still = useReducedMotion();
-  const text = formatNumber(value) + suffix;
+  const text = formatNumber(value, 2, price) + suffix;
   const [board, setBoard] = useState({ text, value, before: '', up: true, run: 0 });
   if (board.text !== text) setBoard({ text, value, before: board.text, up: value >= board.value, run: board.run + 1 });
   const px = figureSize(text, size);
