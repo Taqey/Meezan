@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Exceptions;
 using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Common.Money;
 using Meezan.Application.Features.Commitments.Common.Helpers;
@@ -31,6 +32,8 @@ public static class Payments
 
         if (await work.Money.GetOpenPeriodAsync(payment.UserId, cancellationToken) is { } open)
         {
+            // Another copy of this request opened its month after the facts were read. A second try sees it.
+            if (open.StartOn >= payment.ReceivedOn) throw new StaleRowException("The month was already started.");
             open.End(payment.ReceivedOn);
             if (left > 0 && leftover is { } destination) open.SettleLeftover(destination, left, payment.CreatedAt);
             await work.SaveChangesAsync(cancellationToken);
