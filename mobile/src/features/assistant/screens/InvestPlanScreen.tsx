@@ -34,6 +34,7 @@ import { PlanDrift } from '../components/PlanDrift';
 import { PlanHow } from '../components/PlanHow';
 import { PlanWarning } from '../components/PlanWarning';
 import { planRows } from '../hooks/planRows';
+import { usePlanPdf } from '../hooks/usePlanPdf';
 import { usePlan } from '../hooks/useAssistantData';
 
 export function InvestPlanScreen() {
@@ -49,6 +50,7 @@ function Plan({ plan }: { plan: InvestmentPlanDto }) {
   const money = useMoney();
   const client = useQueryClient();
   const errorText = useErrorText();
+  const pdf = usePlanPdf();
   const [insisting, setInsisting] = useState(false);
   const canStocks = (plan.canPickStocks || plan.way === 'stocks') && plan.stocksPercent > 0;
   const stocks = canStocks && plan.way === 'stocks';
@@ -81,6 +83,7 @@ function Plan({ plan }: { plan: InvestmentPlanDto }) {
       ) : null}
       <PlanDrift rows={rows} />
       <Btn kind="soft" testID="record-purchase" title={t('plan.record')} style={{ marginTop: 14 }} onPress={() => router.push('/invest/purchase')} />
+      <Btn kind="soft" testID="export-pdf" title={t('pdf.export')} phase={pdf.phase} style={{ marginTop: 10 }} onPress={() => pdf.save(plan, rows)} />
       <PlanHow plan={plan} />
       {!canStocks && plan.stocksPercent > 0 ? <LinkBtn title={t('plan.insist')} style={{ marginTop: 10 }} onPress={() => setInsisting(true)} /> : null}
       <Hint text={t('plan.foot')} />

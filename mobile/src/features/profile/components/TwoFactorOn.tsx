@@ -18,6 +18,7 @@ import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
 import { useLocale } from '@/providers/useLocale';
 import { profileApi } from '../api/profileApi';
+import { SecretKey } from './SecretKey';
 import { RecoveryCodes } from './RecoveryCodes';
 
 /** On one phone there is nothing to scan: the key opens in the authenticator or is copied. */
@@ -48,7 +49,7 @@ export function TwoFactorOn() {
       <Load query={setup}>{(data) => (
         <Card style={{ marginTop: 22, alignItems: 'center' }}>
           <Txt size={15} color="muted" align="center">{t('twofa.key')}</Txt>
-          <Txt testID="key" selectable size={20} weight="display" align="center">{data.key}</Txt>
+          <SecretKey value={data.key} />
           <Txt size={15} color="muted" align="center">{t('twofa.keyHint')}</Txt>
         </Card>
       )}</Load>
