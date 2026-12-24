@@ -1,0 +1,10 @@
+namespace Meezan.Application.V1.Admin.Sync;
+
+/// <summary>Names of the refreshes: the job, its line in the sync log, and its audit record.</summary>
+public static class SyncNames
+{
+    public const string Quotes = "quotes";
+    public const string Accounts = "accounts";
+    public const string Indices = "indices";
+    public const string Shariah = "shariah";
+}

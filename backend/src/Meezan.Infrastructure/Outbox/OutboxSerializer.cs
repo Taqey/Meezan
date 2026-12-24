@@ -12,6 +12,7 @@ internal static class OutboxSerializer
         ["cache.tags-changed"] = typeof(CacheTagsChanged),
         ["prices.recorded"] = typeof(PricesRecorded),
         ["shariah.report-changed"] = typeof(ShariahReportChanged),
+        ["sync.run-recorded"] = typeof(SyncRunRecorded),
         ["audit.recorded"] = typeof(AuditRecorded)
     };
 

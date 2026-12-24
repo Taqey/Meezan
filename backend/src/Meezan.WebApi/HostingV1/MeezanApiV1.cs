@@ -39,11 +39,12 @@ public static class MeezanApiV1
         var (services, configuration) = (builder.Services, builder.Configuration);
         var session = configuration.GetSection(SessionSettings.SectionName).Get<SessionSettings>() ?? new();
         string? mailFolder = null;
+        var filesFolder = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
         if (isLocal)
         {
             if (configuration.GetValue<bool>("MeezanStorage:AllowRemoteHosts")) throw new InvalidOperationException("The Local environment only accepts databases on this machine.");
             var machine = LocalMachine.From(builder);
-            mailFolder = machine.MailFolder;
+            (mailFolder, filesFolder) = (machine.MailFolder, machine.FilesFolder);
             if (string.IsNullOrEmpty(session.SigningKey)) session.SigningKey = machine.SigningKey();
             if (string.IsNullOrEmpty(configuration["urls"])) builder.WebHost.UseUrls(LocalUrl);
             services.AddCors(cors => cors.AddPolicy(LocalOrigins, policy => policy.SetIsOriginAllowed(origin => new Uri(origin).IsLoopback).AllowAnyHeader().AllowAnyMethod()));
@@ -59,7 +60,7 @@ public static class MeezanApiV1
         services.AddMeezanStorage(configuration);
         services.AddMeezanOutputCache();
         services.AddReadServicesV1();
-        services.AddAdminV1();
+        services.AddAdminV1(filesFolder, jobsOn: !isLocal);
         services.AddIdentityV1(configuration, session, mailFolder);
         services.AddApplicationV1();
         services.AddHttpContextAccessor();

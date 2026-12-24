@@ -12,6 +12,10 @@ internal sealed class ShariahRepository(MeezanDbContext context) : IShariahRepos
     public async Task<IReadOnlyList<ShariahOpinion>> GetOpinionsAsync(int stockId, CancellationToken cancellationToken = default) =>
         await context.ShariahOpinions.Where(x => x.StockId == stockId).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<ShariahVerdict>> GetEveryVerdictAsync(CancellationToken cancellationToken = default) => await context.ShariahVerdicts.ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ShariahOpinion>> GetEveryOpinionAsync(CancellationToken cancellationToken = default) => await context.ShariahOpinions.ToListAsync(cancellationToken);
+
     public void Add(ShariahVerdict verdict) => context.Add(verdict);
 
     public void Add(ShariahOpinion opinion) => context.Add(opinion);
