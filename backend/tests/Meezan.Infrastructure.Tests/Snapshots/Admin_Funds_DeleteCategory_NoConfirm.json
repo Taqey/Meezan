@@ -1,8 +1,0 @@
-{
-  "StatusCode": 400,
-  "BodyShape": {
-    "message": "string:Category has 1 funds. Pass confirm=true to delete.",
-    "traceId": "string:trace-id-normalized",
-    "code": null
-  }
-}

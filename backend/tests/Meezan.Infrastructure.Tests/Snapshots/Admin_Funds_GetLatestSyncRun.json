@@ -1,8 +1,0 @@
-{
-  "StatusCode": 404,
-  "BodyShape": {
-    "message": "string:No sync runs found.",
-    "traceId": "string:trace-id-normalized",
-    "code": null
-  }
-}

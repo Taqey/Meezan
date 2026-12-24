@@ -1,8 +1,0 @@
-{
-  "StatusCode": 409,
-  "BodyShape": {
-    "message": "string:A stock with ticker \u0027COMI\u0027 already exists (Id=1).",
-    "traceId": "string:trace-id-normalized",
-    "code": null
-  }
-}

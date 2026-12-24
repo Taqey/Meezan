@@ -1,8 +1,0 @@
-{
-  "StatusCode": 404,
-  "BodyShape": {
-    "message": "string:FundTypeDefinitionNotFound",
-    "traceId": "string:trace-id-normalized",
-    "code": null
-  }
-}

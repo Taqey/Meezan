@@ -2,7 +2,7 @@ using MediatR;
 using Meezan.Application.Common.Models.Response;
 using Meezan.Application.Common.Results;
 using Meezan.Infrastructure.Persistence;
-using Meezan.WebApi.Controllers.Public;
+using Meezan.WebApi.Controllers.V1;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using NetArchTest.Rules;

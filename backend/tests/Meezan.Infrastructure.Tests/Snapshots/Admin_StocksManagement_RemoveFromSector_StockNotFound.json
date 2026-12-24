@@ -1,8 +1,0 @@
-{
-  "StatusCode": 404,
-  "BodyShape": {
-    "message": "string:Stock with Id 99999 not found.",
-    "traceId": "string:trace-id-normalized",
-    "code": null
-  }
-}

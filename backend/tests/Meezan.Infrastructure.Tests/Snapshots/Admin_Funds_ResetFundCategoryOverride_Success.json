@@ -1,7 +1,0 @@
-{
-  "StatusCode": 200,
-  "BodyShape": {
-    "message": "string:Fund category override reset successfully",
-    "traceId": "string:trace-id-normalized"
-  }
-}
