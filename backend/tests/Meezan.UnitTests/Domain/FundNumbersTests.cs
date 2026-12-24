@@ -101,7 +101,7 @@ public sealed class FundNumbersTests
         FundNumbers.Refresh(fund, [Last], [102], Now);
 
         Assert.Equal((102, Last, null, null, null, null, null), (fund.Price, fund.PriceOn, fund.ChangePct, fund.ReturnYtd, fund.Return3M, fund.Return1Y, fund.Score));
-        Assert.Empty(PriceChart.Offered(Last, Last));
+        Assert.Empty(PriceChart.Offered(Last, Last, Last));
     }
 
     [Fact]
