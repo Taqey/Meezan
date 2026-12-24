@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text } from 'react-native';
+import { View } from 'react-native';
 import { Btn } from '@/components/ui/Btn';
 import { Field } from '@/components/ui/Field';
 import { Header } from '@/components/ui/Header';
+import { LinkBtn } from '@/components/ui/LinkBtn';
 import { PasswordRules } from '@/components/ui/PasswordRules';
 import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
@@ -40,14 +41,15 @@ export function RegisterPasswordScreen() {
       (cause) => setError(errorText(cause)),
     );
   };
-  const link = (key: 'terms' | 'privacy') => <Text key={key} accessibilityRole="link" onPress={() => router.push(`/legal/${key}`)} style={{ textDecorationLine: 'underline' }}>{t(`legal.${key}`)}</Text>;
   const parts = t('register.terms', { terms: '\u0001', privacy: '\u0002' }).split(/([\u0001\u0002])/);
   return (
     <Screen
       header={<Header onBack={goBack} />}
       footer={<>
         <Btn testID="next" title={t('register.create')} phase={phase} onPress={send} />
-        <Txt size={14.5} color="muted" align="center">{parts.map((part, i) => (part === '\u0001' ? link('terms') : part === '\u0002' ? link('privacy') : <Text key={i}>{part}</Text>))}</Txt>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
+          {parts.map((part, i) => (part === '\u0001' || part === '\u0002' ? <LinkBtn key={i} size={14.5} title={t(part === '\u0001' ? 'legal.terms' : 'legal.privacy')} onPress={() => router.push(part === '\u0001' ? '/legal/terms' : '/legal/privacy')} /> : <Txt key={i} size={14.5} color="muted">{part.trim()}</Txt>))}
+        </View>
       </>}
     >
       <Title title={t('register.password')} />

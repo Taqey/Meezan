@@ -50,8 +50,7 @@ export function picture(s: MockState) {
   });
   const inside = <T extends { on: string }>(list: readonly T[]) => list.filter((x) => x.on >= period.start && (!period.isFirst || x.on >= s.setupDay || x.on >= period.start));
   const payments = lastStart ? s.payments.slice(s.payments.indexOf(lastStart)) : inside(s.payments);
-  // Only a salary is estimated in the first period; everyone else starts at what they recorded.
-  const income = periodIncome({ isFirst: period.isFirst, share: period.share, usualIncome: s.details.incomeKinds.includes('salary') ? usualIncome(s) : 0, payments, carriedOver: lastStart?.carriedOver });
+  const income = periodIncome({ isFirst: period.isFirst, share: period.share, isSalaried: s.details.incomeKinds.includes('salary'), usualIncome: usualIncome(s), payments, carriedOver: lastStart?.carriedOver });
   const isPaid = (x: MockCommitment) => x.paid !== undefined && x.paid.on >= period.start;
   const reserveOf = (x: MockCommitment) => commitmentReserve({ ...x, today, paidReserve: isPaid(x) ? x.paid?.reserve : undefined });
   const monthlyReserve = s.commitments.reduce((total, x) => total + reserveOf(x), 0);
@@ -80,11 +79,10 @@ export function soonDue(s: MockState, p: Picture, days = 7) {
 }
 
 export function nextStepOf(s: MockState, p: Picture, name: (x: MockCommitment) => string) {
-  if (pendingSteps(s).length === 0 && p.income === 0) return { code: 'recordIncome' as const };
   const due = soonDue(s, p, 2)[0];
   const debt = topDebt(s);
   return nextStep({
-    today: p.today, setupDone: pendingSteps(s).length === 0, usualSurplus: p.usual.surplus, inHand: p.inHand, extrasSpent: p.extrasSpent, extrasLimit: p.limits.extrasLimit,
+    today: p.today, setupDone: pendingSteps(s).length === 0, usualSurplus: p.usual.surplus, income: p.income, inHand: p.inHand, extrasSpent: p.extrasSpent, extrasLimit: p.limits.extrasLimit,
     savingsExpected: p.limits.savingsExpected, savingsTarget: p.limits.savingsTarget, due: due ? { name: name(due), amount: due.amount, on: due.nextDue } : undefined,
     topDebt: debt ? { name: name(debt), rate: rateOf(debt) } : undefined, emergencyTransfer: p.emergency.suggestedTransfer, movedThisPeriod: p.moved > 0, planDone: Object.keys(s.answers).length >= QUESTIONS,
   });
@@ -113,7 +111,7 @@ export function write(s: MockState, work: () => number | undefined): MoneyWriteR
   const before = picture(s).guard;
   const id = work();
   const after = picture(s);
-  return { id, inHand: after.inHand, warning: after.income > 0 ? limitWarning({ before, after: after.guard }) : undefined };
+  return { id, inHand: after.inHand, warning: limitWarning({ before, after: after.guard }) };
 }
 
 export const monthsAway = (from: string, to: string) => monthsBetween(from, to);
