@@ -1,14 +1,14 @@
 import { moreToolFields } from './moreToolFields';
-import { money, months, percent, years } from './toolField';
+import { money, months, percent, purpose, years } from './toolField';
 import type { ToolField } from './toolField';
 import type { ToolKey } from './toolList';
 
 /** What each tool asks, in order. */
 export const toolFields: Record<ToolKey, readonly ToolField[]> = {
   ...moreToolFields,
-  inst: [money('p', 10000), money('d', 0), money('m', 1000), months('k', 12, 84)],
-  loan: [money('a', 100000), percent('r', 14), years('y', 3, 20), percent('e', 2, [0, 15, 0.5])],
-  buy: [money('p', 12000)],
+  inst: [purpose, money('p', 10000), money('d', 0), money('m', 1000), months('k', 12, 84)],
+  loan: [purpose, money('a', 100000), percent('r', 14), years('y', 3, 20), percent('e', 2, [0, 15, 0.5])],
+  buy: [purpose, money('p', 12000)],
   debt: [money('a', 50000), percent('r', 30), money('m', 3000), money('x', 500)],
   cert: [money('a', 100000), percent('r', 18), months('m', 12, 60), percent('p', 4, [0, 20, 0.5]), percent('w', 22)],
   rent: [money('p', 3000000), money('m', 12000), percent('g', 10, [0, 50, 0.5]), percent('r', 18, [0, 60, 0.5], 'referenceRate')],

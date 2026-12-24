@@ -12,7 +12,7 @@ describe('decision tools', () => {
   });
 
   it('has a name, a question and an explanation for everything it asks', () => {
-    const wanted = tools.flatMap((tool) => [`tool.${tool}`, `tool.${tool}.note`, `tool.${tool}.how`, ...toolFields[tool].flatMap((f) => [`tool.${tool}.${f.key}`, `tool.${tool}.${f.key}.q`])]);
+    const wanted = tools.flatMap((tool) => [`tool.${tool}`, `tool.${tool}.note`, `tool.${tool}.how`, ...toolFields[tool].flatMap((f) => f.kind === 'purpose' ? ['purpose', 'purpose.q'] : [`tool.${tool}.${f.key}`, `tool.${tool}.${f.key}.q`])]);
     expect(wanted.filter((key) => !(key in ar))).toEqual([]);
   });
 

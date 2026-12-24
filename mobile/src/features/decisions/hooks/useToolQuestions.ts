@@ -22,7 +22,8 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
   const { t, count } = useLocale();
   const dates = useDates();
   const fields = toolFields[tool];
-  const word = (f: ToolField, part = '') => t(`tool.${tool}.${f.key}${part}` as TextKey);
+  const word = (f: ToolField, part = '') => t((f.kind === 'purpose' ? `purpose${part}` : `tool.${tool}.${f.key}${part}`) as TextKey);
+  const purposes = ([1, 2, 3] as const).map((value) => ({ value, title: t(`purpose.${value}`), note: t(`purpose.${value}.note`) }));
   const start = (f: ToolField): number => {
     if (f.mine === 'savings') return Math.round(my.savings);
     if (f.mine === 'spending') return Math.round(my.spending);
@@ -44,6 +45,7 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
       case 'money': return { ...base, kind: 'amount', zeroOk: f.start === 0, quick: f.mine === 'gold' ? undefined : BIG.includes(f.key) ? QUICK_BIG : QUICK };
       case 'foreign': return { ...base, kind: 'amount', unit: t('decisions.unit.foreign') };
       case 'days': return { ...base, kind: 'choice', options: BILL_DAYS.map((value) => ({ value, title: count('day', value) })) };
+      case 'purpose': return { ...base, kind: 'choice', options: purposes };
       case 'debts': return { ...base, kind: 'choice', note: t('tool.zak.d.note'), options: debts };
       case 'turn': return { ...base, kind: 'slider', min: 1, max: Math.max(2, Number(answers.k ?? 12)), step: 1, unit: t('decisions.unit.turn') };
       default: { const [min, max, step] = f.range ?? [0, 100, 1]; return { ...base, kind: 'slider', min, max, step, unit: f.kind === 'percent' ? '%' : f.kind === 'rate' ? t('common.pounds') : t(f.kind === 'months' ? 'decisions.unit.months' : 'decisions.unit.years') }; }
@@ -54,11 +56,12 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
     fields: asked,
     questions: (answers: Answers): Question[] => asked(answers).map((f) => question(f, answers)),
     /** Sliders start on a sensible value; example amounts start empty. */
-    initial: (): Answers => Object.fromEntries(fields.map((f) => [f.key, (f.kind === 'money' || f.kind === 'foreign') && !f.mine ? 0 : f.kind === 'debts' || f.kind === 'days' ? undefined : start(f)])),
+    initial: (): Answers => Object.fromEntries(fields.map((f) => [f.key, (f.kind === 'money' || f.kind === 'foreign') && !f.mine ? 0 : f.kind === 'debts' || f.kind === 'days' || f.kind === 'purpose' ? undefined : start(f)])),
     label: (f: ToolField) => word(f),
     text: (f: ToolField, inputs: ToolInputs): string => {
       const v = inputs[f.key] ?? 0;
       if (f.kind === 'debts') return debts[v]?.title ?? '';
+      if (f.kind === 'purpose') return purposes[v - 1]?.title ?? t('common.notWritten');
       if (f.kind === 'percent') return isolate(formatPercent(v));
       if (f.kind === 'days') return count('day', v);
       return f.kind === 'months' ? count('month', v) : f.kind === 'years' ? count('year', v) : isolate(formatNumber(v));

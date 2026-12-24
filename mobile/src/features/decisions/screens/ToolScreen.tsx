@@ -12,11 +12,13 @@ import { Wizard } from '@/components/wizard/Wizard';
 import type { Answers } from '@/components/wizard/Wizard';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
+import { AdviceCard } from '../components/AdviceCard';
 import { ResultPanel } from '../components/ResultPanel';
 import { useToolInputs } from '../hooks/toolInputsStore';
 import type { ToolInputs } from '../hooks/toolInputsStore';
 import type { ToolKey } from '../hooks/toolList';
 import { useMyMoney } from '@/lib/queries/useMyMoney';
+import { useBorrowAdvice } from '../hooks/useBorrowAdvice';
 import { useToolQuestions } from '../hooks/useToolQuestions';
 import { useToolResult } from '../hooks/useToolResult';
 
@@ -33,12 +35,15 @@ export function ToolScreen() {
   const [editing, setEditing] = useState<string | null>(null);
   const inputs = saved[tool];
   const title = t(`tool.${tool}`);
+  const adviceOf = useBorrowAdvice(my);
+  const advice = inputs ? adviceOf(tool, inputs) : null;
   if (!inputs) return <Wizard key={my.assumptions ? 'ready' : 'waiting'} context={title} questions={form.questions} initial={form.initial()} onExit={goBack} onDone={(a) => save(tool, toInputs(a))} />;
   if (editing) return <Wizard context={title} questions={form.questions} initial={inputs} only={editing} onExit={() => setEditing(null)} onDone={(a) => { save(tool, toInputs(a)); setEditing(null); }} />;
   return (
     <Screen testID="tool-page" header={<Header onBack={goBack} />}>
       <Title title={title} size={28} />
       <ResultPanel result={result(tool, inputs)} />
+      {advice ? <AdviceCard advice={advice} my={my} /> : null}
       <Heading title={t('decisions.yours')} />
       <Group>{form.fields(inputs).map((f) => <Row key={f.key} testID={`input-${f.key}`} title={form.label(f)} value={form.text(f, inputs)} onPress={() => setEditing(f.key)} />)}</Group>
       <Disclosure title={t('common.howComputed')}>{t(`tool.${tool}.how`)}</Disclosure>

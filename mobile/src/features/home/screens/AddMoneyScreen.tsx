@@ -46,7 +46,7 @@ export function AddMoneyScreen() {
     const { id } = await coverSpending(body);
     refresh();
     router.dismissTo('/home');
-    toast(t(`money.from.done.${from}`), { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) });
+    toast(`${t(`money.from.done.${from}`)}${a.purpose === 1 ? ` ${t('purpose.needDone')}` : ''}`, { undo: id === undefined ? undefined : () => void undoMovement(id).then(refresh) });
   };
   const done = async (a: Answers) => {
     if (busy) return;

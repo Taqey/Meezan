@@ -45,14 +45,15 @@ export function useMoneyInQuestions(left: number, savings: readonly SavingsDto[]
     list.push({ key: 'amount', kind: 'amount', title: t('money.from.amount'), note: most === undefined ? undefined : t('emergency.available', { amount: money(most) }), quick: [1000, 3000, 5000, 10000] });
     if (!from || from === 'emergency' || from === 'savings') return list;
     list.push({ key: 'terms', kind: 'choice', title: t('money.from.terms'), options: [{ value: 'now', title: t('money.from.termsNow') }, { value: 'later', title: t('common.later'), note: t('money.from.termsLater') }] });
-    if (a.terms !== 'now') return list;
+    const purpose: Question = { key: 'purpose', kind: 'choice', title: t('purpose.q'), note: t('purpose.optional'), options: [...([1, 2, 3] as const).map((value) => ({ value, title: t(`purpose.${value}`), note: t(`purpose.${value}.note`) })), { value: 0, title: t('common.skip') }] };
+    if (a.terms !== 'now') return a.terms ? [...list, purpose] : list;
     if (from === 'loan') {
       list.push({ key: 'every', kind: 'choice', title: t('commitments.q.every'), options: ([1, 3, 0] as const).map((value) => ({ value, title: t(`commitments.every.${value}`) })) });
       list.push({ key: 'repay', kind: 'amount', title: t(a.every === 0 ? 'money.from.repayOnce' : 'commitments.q.amount'), note: t('money.from.repayNote'), quick: [500, 1000, 2000, 5000] });
       if (a.every !== 0) list.push({ key: 'left', ...months, title: t('money.from.payments') });
     }
     if (from === 'card') list.push({ key: 'left', ...months, title: t('money.from.cardMonths') }, { key: 'rate', kind: 'slider', min: 0, max: 60, step: 0.5, unit: '%', title: t('commitments.q.rate'), note: t('commitments.q.rateNote') });
-    list.push({ key: 'next', kind: 'month', title: t(from === 'person' ? 'money.from.when' : 'commitments.q.next') }, day);
+    list.push({ key: 'next', kind: 'month', title: t(from === 'person' ? 'money.from.when' : 'commitments.q.next') }, day, purpose);
     return list;
   };
   const where = [
