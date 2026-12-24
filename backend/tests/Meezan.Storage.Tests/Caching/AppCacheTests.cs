@@ -57,6 +57,28 @@ public sealed class AppCacheTests : IDisposable
     public async Task User_data_cannot_be_cached_with_a_shared_policy() =>
         await Assert.ThrowsAsync<ArgumentException>(async () => await Cache.GetOrCreateAsync("x", CachePolicy.Detail, [CacheTags.User("1")], _ => Task.FromResult(1)));
 
+    [Theory]
+    [InlineData(CachePolicy.Detail)]
+    [InlineData(CachePolicy.User)]
+    public async Task An_eviction_that_meets_the_first_read_of_its_tag_is_not_lost(CachePolicy policy)
+    {
+        var lost = 0;
+        for (var i = 0; i < 300; i++)
+        {
+            var (key, tag) = ($"race:{policy}:{i}", policy == CachePolicy.User ? CacheTags.User($"race{i}") : CacheTags.Stock($"RACE{i}"));
+            await Cache.GetOrCreateAsync(key, policy, [tag], _ => Task.FromResult(1));
+
+            await Task.WhenAll(
+                Task.Run(async () => await Cache.RemoveByTagAsync(tag)),
+                Task.Run(async () => await Cache.GetOrCreateAsync(key, policy, [tag], _ => Task.FromResult(2))),
+                Task.Run(async () => await Cache.GetOrCreateAsync(key, policy, [tag], _ => Task.FromResult(2))));
+
+            if (await Cache.GetOrCreateAsync(key, policy, [tag], _ => Task.FromResult(2)) == 1) lost++;
+        }
+
+        Assert.Equal(0, lost);
+    }
+
     public void Dispose() => _host.Dispose();
 
     private async Task LoadAllAsync()
