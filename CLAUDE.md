@@ -337,7 +337,7 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
 
 ### 5.2 The assistant as the core of the app
 
-**Status: the owner said to start on 2026-12-23. The whole mechanism below is in the prototype, with real stocks, funds and prices fetched on 2026-12-23. Not built yet: health score (weights still need approval), stress test, time machine, purification, favourites, comparing two items, PDF.** Owner rule: the whole app is built on the assistant; it asks, and it decides financial health, emergency fund and everything else.
+**Status: the owner said to start on 2026-12-23. The whole mechanism below is in the prototype, with real stocks, funds and prices fetched on 2026-12-23. Not built yet: stress test, time machine, purification, favourites, comparing two items, PDF.** Owner rule: the whole app is built on the assistant; it asks, and it decides financial health, emergency fund and everything else.
 
 - **Guided questions, not a chat box.** One question per screen, answered by tapping. It never asks what it already knows (salary, home and food, installments, recorded expenses).
 - **Basics** (§5.1) give at once: what is left for extras, the emergency fund target, the monthly reserve, debt order, how to split the surplus.
@@ -376,7 +376,7 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
   - Nisab is 85 g of **21-karat** gold (the app used 24 before), one Hijri year, 2.5%.
   - Not settled by any Dar al-Ifta fatwa found: gam'eya, deducting instalments, and mutual funds. Ask them in writing before launch.
 - **Every answer shows its effect** straight away, for example "صندوق الطوارئ بقى 6 شهور بدل 3".
-- **Financial health out of 100** (weights are a proposal to approve): emergency coverage 30, debt burden 25, monthly surplus 25, keeping to the plan 20. Always shows what lowered it and one step that raises it.
+- **Financial health out of 100** (weights approved by the owner, 2026-12-24): emergency coverage 30, debt burden 25, monthly surplus 25, keeping to the plan 20. Always shows what lowered it and one step that raises it.
 - **«المساعد» is one page** (owner, 2026-12-23: the old «خطتي» page was not understandable and the assistant's work was hard to find). On top one sentence and one button: what to do now, in this order: set up the money, close a deficit, cover an overspend, a payment due in two days, a debt above 23%, the emergency fund transfer, investing. Under it the path in four steps with their state: budget, emergency fund, instalments and debts, investing. Then savings and «اسألني قبل ما تقرر». «نقفل الفرق إزاي؟» lists each way to close a monthly deficit and what it closes.
 - **It drives every section:** home shows its single next step; «مصاريفي» compares spending with its budget; «قراراتك» opens with the user's own numbers filled in; «الأسواق» shows the categories the plan needs, never a stock to buy.
 - **It keeps asking, one question at a time, only when something changes:** salary arrived or changed, an unusual expense, month closing, a debt finished, the emergency fund completed.
@@ -477,7 +477,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 
 ## 8. Known gaps (2026-12-24)
 
-- **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`.
+- **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
 - Fund prices at the source are from late October to early November 2026. 30 of 172 funds have no yearly return.
 - Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
 - No job has run against a live source yet, only against recorded answers.
