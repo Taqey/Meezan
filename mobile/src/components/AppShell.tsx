@@ -7,6 +7,7 @@ import { useLock } from '@/lib/lock/lockStore';
 import { useSession } from '@/lib/session/sessionStore';
 import { useTheme } from '@/providers/useTheme';
 import { PortalHost } from './ui/portal/PortalHost';
+import { TourHost } from './tour/TourHost';
 import { ToastHost } from './ui/ToastHost';
 
 const TABS = ['/home', '/assistant', '/expenses', '/decisions', '/markets'];
@@ -33,6 +34,7 @@ export function AppShell({ children, lockScreen }: { children: ReactNode; lockSc
       <StatusBar style={path === '/' ? 'dark' : lightBar ? 'light' : 'dark'} />
       <View style={{ flex: 1 }} aria-hidden={cover} importantForAccessibility={cover ? 'no-hide-descendants' : 'auto'}>{children}</View>
       <PortalHost />
+      {inside && !cover ? <TourHost /> : null}
       {cover ? <View style={StyleSheet.absoluteFill}>{lockScreen}</View> : null}
       <ToastHost overDock={TABS.includes(path)} />
     </View>

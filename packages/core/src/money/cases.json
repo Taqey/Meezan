@@ -1450,7 +1450,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1468,7 +1469,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 4,
@@ -1486,7 +1488,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 9,
@@ -1504,7 +1507,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 9,
@@ -1523,7 +1527,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1542,7 +1547,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 9,
@@ -1561,7 +1567,8 @@
         "essentials": 4000,
         "monthlyReserve": 1000,
         "saved": 0,
-        "hasSecondIncome": true
+        "hasSecondIncome": true,
+        "usualIncome": 0
       },
       "expected": {
         "months": 6,
@@ -1580,7 +1587,8 @@
         "essentials": 4000,
         "monthlyReserve": 1000,
         "saved": 0,
-        "hasSecondIncome": false
+        "hasSecondIncome": false,
+        "usualIncome": 0
       },
       "expected": {
         "months": 9,
@@ -1599,7 +1607,8 @@
         "essentials": 4000,
         "monthlyReserve": 0,
         "saved": 0,
-        "hasSecondIncome": false
+        "hasSecondIncome": false,
+        "usualIncome": 0
       },
       "expected": {
         "months": 12,
@@ -1618,7 +1627,8 @@
         "essentials": 4000,
         "monthlyReserve": 0,
         "saved": 0,
-        "hasSecondIncome": false
+        "hasSecondIncome": false,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1636,7 +1646,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 4000
+        "saved": 4000,
+        "usualIncome": 0
       },
       "expected": {
         "months": 9,
@@ -1654,7 +1665,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 4000
+        "saved": 4000,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1672,7 +1684,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 8000
+        "saved": 8000,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1690,7 +1703,8 @@
         "dependants": 0,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 12000
+        "saved": 12000,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1708,7 +1722,8 @@
         "dependants": 0,
         "essentials": 0,
         "monthlyReserve": 0,
-        "saved": 0
+        "saved": 0,
+        "usualIncome": 0
       },
       "expected": {
         "months": 3,
@@ -1727,13 +1742,52 @@
         "hasSecondIncome": true,
         "essentials": 4000,
         "monthlyReserve": 0,
-        "saved": 4000
+        "saved": 4000,
+        "usualIncome": 0
       },
       "expected": {
         "months": 6,
         "monthlyNeed": 4000,
         "target": 24000,
         "share": 0.75
+      }
+    },
+    {
+      "name": "nothing spent on essentials: one month of income",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "dependants": 0,
+        "essentials": 0,
+        "monthlyReserve": 0,
+        "usualIncome": 8000,
+        "saved": 0
+      },
+      "expected": {
+        "months": 3,
+        "monthlyNeed": 2666.67,
+        "target": 8000,
+        "share": 1
+      }
+    },
+    {
+      "name": "essentials of three months are more than the income: the income changes nothing",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "dependants": 0,
+        "essentials": 4000,
+        "monthlyReserve": 0,
+        "usualIncome": 8000,
+        "saved": 0
+      },
+      "expected": {
+        "months": 3,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "share": 1
       }
     }
   ],

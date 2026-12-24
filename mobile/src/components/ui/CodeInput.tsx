@@ -4,6 +4,7 @@ import type { TextInputInstance } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { buzz } from '@/lib/haptics/buzz';
 import { ease } from '@/lib/motion/easing';
+import { LEAN, UPRIGHT } from '@/lib/theme/LEAN';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Ltr } from './Ltr';
@@ -74,8 +75,8 @@ function Box({ at, digit, good, bad, active }: { at: number; digit: string; good
   const hop = useSharedValue(0);
   useEffect(() => { pop.set(digit ? withTiming(1, { duration: 260, easing: ease }) : 0); }, [digit, pop]);
   useEffect(() => { if (good) hop.set(withDelay(at * 55, withSequence(withTiming(-9, { duration: 150 }), withTiming(0, { duration: 150 })))); }, [at, good, hop]);
-  const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }] }));
-  const text = useAnimatedStyle(() => ({ opacity: pop.value, transform: [{ translateY: 20 * (1 - pop.value) }, { scale: 0.5 + 0.5 * pop.value }] }));
+  const box = useAnimatedStyle(() => ({ transform: [{ translateY: hop.value }, { skewX: LEAN }] }));
+  const text = useAnimatedStyle(() => ({ opacity: pop.value, transform: [{ skewX: UPRIGHT }, { translateY: 20 * (1 - pop.value) }, { scale: 0.5 + 0.5 * pop.value }] }));
   return (
     <Animated.View style={[{ flex: 1, height: 72, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: good ? c.accent : bad ? c.errorField : c.field }, box]}>
       <Animated.View style={text}><Txt size={32} weight="display" align="center" color={good ? 'onAccent' : 'text'} maxFontSizeMultiplier={1}>{digit}</Txt></Animated.View>

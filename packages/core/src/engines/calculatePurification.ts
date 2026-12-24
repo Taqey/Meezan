@@ -1,4 +1,4 @@
-export type PurificationApproach = 'musaffa' | 'sp' | 'aaoifi' | 'faisal';
+export type PurificationApproach = 'musaffa' | 'sp' | 'aaoifi';
 
 export interface PurificationInput {
   approach: PurificationApproach;
@@ -23,7 +23,7 @@ export function calculatePurification(input: PurificationInput): PurificationRes
   let purificationAmountEgp = 0;
   if (input.approach === 'musaffa') {
     purificationAmountEgp = ratio * dividends;
-  } else if (input.approach === 'sp' || input.approach === 'faisal') {
+  } else if (input.approach === 'sp') {
     purificationAmountEgp = ratio * (dividends + capGain);
   } else {
     const shares = Math.max(0, input.sharesCount);

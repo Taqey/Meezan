@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 import { Btn } from '@/components/ui/Btn';
 import { Header } from '@/components/ui/Header';
@@ -6,21 +6,28 @@ import { Icon } from '@/components/ui/icons/Icon';
 import { LinkBtn } from '@/components/ui/LinkBtn';
 import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
-import { hasBiometrics } from '@/lib/lock/hasBiometrics';
+import { useLock } from '@/lib/lock/lockStore';
+import { useBackButton } from '@/lib/motion/useBackButton';
+import { goBack } from '@/lib/nav/goBack';
 import { toast } from '@/lib/toast/toast';
 import { useLocale } from '@/providers/useLocale';
 
+/** Asked once the PIN is set, on a phone that has a fingerprint or a face registered. */
 export function LockOfferScreen() {
   const { t } = useLocale();
-  const fingerprint = async () => {
-    const ready = await hasBiometrics();
-    if (!ready) toast(t('lock.noBiometrics'));
-    router.push({ pathname: '/pin', params: { intent: 'first', biometrics: ready ? '1' : '0' } });
+  const { tryBiometrics, useFinger: setFinger } = useLock();
+  const first = useLocalSearchParams<{ first?: string }>().first === '1';
+  const leave = () => { if (first) { router.replace('/two-factor-offer'); return; } goBack(); toast(t('security.lockOn')); };
+  useBackButton(leave);
+  const turnOn = async () => {
+    if (!(await tryBiometrics(t('lock.prompt'), t('lock.no')))) return;
+    setFinger(true);
+    leave();
   };
   return (
     <Screen
-      stretch header={<Header end={<LinkBtn testID="later" title={t('common.later')} onPress={() => router.replace('/home')} />} />}
-      footer={<><Btn testID="fingerprint" title={t('lock.fingerprint')} onPress={() => void fingerprint()} /><LinkBtn testID="pin-only" title={t('lock.pinOnly')} onPress={() => router.push({ pathname: '/pin', params: { intent: 'first', biometrics: '0' } })} /></>}
+      stretch header={<Header />}
+      footer={<><Btn testID="fingerprint" title={t('lock.fingerprint')} onPress={() => void turnOn()} /><LinkBtn testID="pin-only" title={t('lock.no')} onPress={leave} /></>}
     >
       <Title title={t('lock.title')} note={t('lock.note')} />
       <View style={{ flexGrow: 1, minHeight: 180, alignItems: 'center', justifyContent: 'center' }}><Icon name="fingerprint" size={132} stroke={1.1} color="positive" /></View>

@@ -734,19 +734,6 @@
    }
   },
   {
-   "name": "Faisal committee: its rate on both",
-   "input": {
-    "method": "faisal",
-    "rate": 2.5,
-    "dividends": 1000,
-    "capitalGain": 5000
-   },
-   "expected": {
-    "amount": 150,
-    "missing": []
-   }
-  },
-  {
    "name": "AAOIFI: per share for the days held",
    "input": {
     "method": "aaoifi",

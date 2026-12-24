@@ -32,7 +32,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/money/expenses?from&to&categoryId&page&pageSize` | PageDto<ExpenseDto> |
 | POST `/money/expenses`; PUT, DELETE `/money/expenses/{id}` | ExpenseBody → MoneyWriteResultDto. Same clientId again returns the first result |
 | POST `/money/expenses/bulk` | BulkExpensesBody (at most 200) → MoneyWriteResultDto |
-| GET `/money/expenses/usual` | UsualExpenseDto[] (5) |
+| GET `/money/expenses/usual` | UsualExpenseDto[] (at most 5, the user's own most recorded items with the average paid in 90 days; empty at first) |
 | GET `/money/stats?unit` | StatsDto |
 | GET `/money/stats/breakdown?unit&key&parentId` | BreakdownSliceDto[] |
 | GET `/money/month`; POST `/money/month/close` | MonthSummaryDto; moves what is left to savings → MoneyWriteResultDto |
@@ -91,7 +91,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − extras spent).
 - **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income. The app shows the extras limit only after it is passed. Notices are `dueSoon` and `extrasOverLimit` (`amount` is how much over).
 - **Usual month:** `surplus = usual income − essentials − monthly reserve − usual extras limit`. Negative before extras means a monthly shortfall.
-- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = the emergency fund's own balance, never savings.
+- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months, and never less than one month of the usual income, for someone who spends little or nothing on essentials (0 is a real answer). One month of need = target ÷ months. saved = the emergency fund's own balance, never savings.
 - **Emergency transfer** (`emergencyTransfer`, the only source of the amount on home, in the assistant and on the emergency page) = a percentage of what arrived this month and stayed, without what was carried over, rounded to 50.
   - 20% below one month of need, 15% below a third of the target, 10% below two thirds, then 5%, 0 when full. Without a salary, 5 points more until three months are covered. Coverage is measured as the month began.
   - A monthly reserve above 36% of the income halves it, above 43% quarters it, and above 50% stops it (`overHalfReserve`) (the larger of the usual income and what is there this month).

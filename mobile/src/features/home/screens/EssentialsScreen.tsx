@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { LinkBtn } from '@/components/ui/LinkBtn';
 import { QuestionScreen } from '@/components/wizard/QuestionScreen';
 import { useErrorText } from '@/lib/errors/useErrorText';
+import { around } from '@/lib/format/around';
 import { goBack } from '@/lib/nav/goBack';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useSaveSetup } from '@/lib/queries/useSaveSetup';
@@ -25,7 +26,7 @@ export function EssentialsScreen() {
   };
   return (
     <QuestionScreen
-      key={setup ? 'ready' : 'waiting'} question={{ key: 'essentials', kind: 'amount', title: t('essentials.title'), note: t('essentials.note'), unit: t('common.poundsMonth'), quick: [3000, 5000, 8000, 12000] }}
+      key={setup ? 'ready' : 'waiting'} question={{ key: 'essentials', kind: 'amount', title: t('essentials.title'), note: t('essentials.note'), unit: t('common.poundsMonth'), zeroOk: true, quick: around(setup?.usualIncome ?? 0, [0.2, 0.3, 0.4, 0.5]) ?? [3000, 5000, 8000, 12000] }}
       value={setup?.essentialsTold ? setup.essentials : undefined} submit={first ? undefined : t('common.save')} phase={busy ? 'busy' : 'idle'} onBack={leave} onAnswer={(value) => void answer(Number(value))}
       end={first ? <LinkBtn testID="later" title={t('common.later')} onPress={leave} /> : undefined}
     />

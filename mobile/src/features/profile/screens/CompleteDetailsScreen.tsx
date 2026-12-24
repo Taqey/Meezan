@@ -1,6 +1,9 @@
 import type { PersonalDetailsDto } from '@meezan/core/contracts/account/PersonalDetailsDto';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { BottomSheet } from '@/components/ui/BottomSheet';
+import { Btn } from '@/components/ui/Btn';
+import { Txt } from '@/components/ui/Txt';
 import { AgeQuestion } from '@/components/questions/AgeQuestion';
 import { DependantsCountQuestion } from '@/components/questions/DependantsCountQuestion';
 import { GenderQuestion } from '@/components/questions/GenderQuestion';
@@ -34,9 +37,10 @@ export function CompleteDetailsScreen() {
   const leave = useSignOut();
   const [step, setStep] = useState<Step>(() => (fromDraft() ? 'consent' : 'name'));
   const [d, setDetails] = useState<Partial<PersonalDetailsDto>>(() => fromDraft() ?? {});
+  const [leaving, setLeaving] = useState(false);
   const alone = d.dependants === 0;
   const back = () => {
-    if (step === 'name') leave();
+    if (step === 'name') setLeaving(true);
     else setStep(step === 'consent' && alone ? 'dependants' : (STEPS[STEPS.indexOf(step) - 1] ?? 'name'));
   };
   useBackButton(back);
@@ -52,5 +56,12 @@ export function CompleteDetailsScreen() {
     secondIncome: () => <YesNoQuestion key="secondIncome" {...shared} title={t('secondIncome.title')} note={t('secondIncome.note')} no={t('secondIncome.no')} value={d.hasSecondIncome ?? undefined} onDone={(yes) => go({ hasSecondIncome: yes ?? null }, 'consent')} />,
     consent: () => <ConsentStep {...shared} details={d as PersonalDetailsDto} />,
   };
-  return screens[step]();
+  return (
+    <>
+      {screens[step]()}
+      <BottomSheet open={leaving} onClose={() => setLeaving(false)} title={t('complete.leave')} bare footer={<><Btn testID="stay" title={t('complete.stay')} onPress={() => setLeaving(false)} /><Btn kind="second" testID="leave" title={t('profile.signOut')} onPress={() => { setLeaving(false); leave(); }} /></>}>
+        <Txt>{t('complete.leaveNote')}</Txt>
+      </BottomSheet>
+    </>
+  );
 }

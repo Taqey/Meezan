@@ -6,15 +6,14 @@ import { formatPercent } from '@/lib/format/formatPercent';
 import { isolate } from '@/lib/i18n/isolate';
 import type { TextKey } from '@/lib/i18n/types';
 import { useLocale } from '@/providers/useLocale';
+import { around } from '@/lib/format/around';
+import { toolAmounts } from './toolAmounts';
 import { toolFields } from './toolFields';
 import type { ToolField } from './toolField';
 import type { ToolInputs } from './toolInputsStore';
 import type { ToolKey } from './toolList';
 import type { MyMoney } from '@/lib/queries/useMyMoney';
 
-const QUICK = [1000, 3000, 5000, 10000];
-const QUICK_BIG = [5000, 20000, 50000, 100000];
-const BIG = ['p', 'a', 't'];
 const BILL_DAYS = [91, 182, 273, 364];
 
 /** The questions of a tool, where they start, and how each answer reads in the review. */
@@ -42,8 +41,8 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
   const question = (f: ToolField, answers: Answers): Question => {
     const base = { key: f.key, title: word(f, '.q'), note: note(f) };
     switch (f.kind) {
-      case 'money': return { ...base, kind: 'amount', zeroOk: f.start === 0, quick: f.mine === 'gold' ? undefined : BIG.includes(f.key) ? QUICK_BIG : QUICK };
-      case 'foreign': return { ...base, kind: 'amount', unit: t('decisions.unit.foreign') };
+      case 'money': return { ...base, kind: 'amount', zeroOk: f.start === 0, quick: f.mine === 'gold' ? undefined : toolAmounts(tool, f, answers, f.mine ? start(f) : 0) };
+      case 'foreign': return { ...base, kind: 'amount', quick: around(f.start), unit: t('decisions.unit.foreign') };
       case 'days': return { ...base, kind: 'choice', options: BILL_DAYS.map((value) => ({ value, title: count('day', value) })) };
       case 'purpose': return { ...base, kind: 'choice', options: purposes };
       case 'debts': return { ...base, kind: 'choice', note: t('tool.zak.d.note'), options: debts };
@@ -51,9 +50,14 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
       default: { const [min, max, step] = f.range ?? [0, 100, 1]; return { ...base, kind: 'slider', min, max, step, unit: f.kind === 'percent' ? '%' : f.kind === 'rate' ? t('common.pounds') : t(f.kind === 'months' ? 'decisions.unit.months' : 'decisions.unit.years') }; }
     }
   };
-  const asked = (answers: Answers) => fields.filter((f) => !f.when || Number(answers[f.when] ?? 0) > 0);
+  const asked = (answers: Answers) => fields.filter((f) => !f.from && (!f.when || Number(answers[f.when] ?? 0) > 0));
+  const fixed = fields.filter((f) => f.from);
   return {
     fields: asked,
+    /** The admin's numbers of today, laid over answers that were saved before. */
+    constants: (): ToolInputs => Object.fromEntries(fixed.map((f) => [f.key, start(f)])),
+    /** Which of them the result stands on. */
+    standsOn: fixed.map((f) => t(f.from === 'inflation' ? 'decisions.withInflation' : 'decisions.withReturn', { rate: isolate(formatPercent(start(f))) })),
     questions: (answers: Answers): Question[] => asked(answers).map((f) => question(f, answers)),
     /** Sliders start on a sensible value; example amounts start empty. */
     initial: (): Answers => Object.fromEntries(fields.map((f) => [f.key, (f.kind === 'money' || f.kind === 'foreign') && !f.mine ? 0 : f.kind === 'debts' || f.kind === 'days' || f.kind === 'purpose' ? undefined : start(f)])),

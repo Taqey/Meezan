@@ -25,7 +25,7 @@ export function VerifyEmailScreen() {
   return (
     <Screen header={<Header onBack={goBack} />} footer={<LinkBtn title={t('code.wrongEmail')} onPress={() => router.dismissTo('/register')} />}>
       <Title title={t('code.title')} note={t('code.sentTo', { email: isolate(email) })} />
-      <CodeInput errorText={errorText} onCode={async (code) => { session.current = await authApi.verifyEmail({ email, code }); }} onAccepted={() => { if (session.current) { useDraftProfile.getState().clear(); signIn(session.current, '/lock-offer'); } }} />
+      <CodeInput errorText={errorText} onCode={async (code) => { session.current = await authApi.verifyEmail({ email, code }); }} onAccepted={() => { if (session.current) { useDraftProfile.getState().clear(); signIn(session.current); } }} />
       <ResendCode send={() => authApi.resendCode(email)} />
     </Screen>
   );

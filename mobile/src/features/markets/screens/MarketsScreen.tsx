@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { TourSpot } from '@/components/tour/TourSpot';
 import { Btn } from '@/components/ui/Btn';
 import { Field } from '@/components/ui/Field';
 import { Group } from '@/components/ui/Group';
@@ -31,12 +32,14 @@ export function MarketsScreen() {
     <TabScreen tab={4} title={t('dock.markets')}>
       <View style={{ marginBottom: 12 }}><Field testID="search" label={t('markets.search')} value={text} onChange={setText} returnKeyType="search" /></View>
       {!q ? (
+        <TourSpot name="markets">
         <Group>
           <Row tall testID="open-stocks" icon={<IconTile kind="stocks" />} title={t('markets.stocks')} note={t('markets.stocksNote')} onPress={() => router.push('/markets/stocks')} />
           <Row tall testID="open-funds" icon={<IconTile kind="funds" />} title={t('markets.funds')} note={t('markets.fundsNote')} onPress={() => router.push('/markets/funds')} />
           <Row tall testID="open-indices" icon={<IconTile kind="indices" />} title={t('markets.indices')} note={t('markets.indicesNote')} onPress={() => router.push('/markets/indices')} />
           <Row tall testID="open-favourites" icon={<IconTile kind="favourites" />} title={t('favourites.title')} note={t('favourites.note')} onPress={() => router.push('/markets/favourites')} />
         </Group>
+        </TourSpot>
       ) : !found ? (search.isError ? <Trouble error={search.error} retry={() => void search.refetch()} /> : <ListBones rows={5} rowHeight={72} />) : !found.stocksTotal && !found.fundsTotal ? <NothingFound title={t('markets.noResult')} ways={[{ title: t('markets.clearSearch'), onPress: () => setText('') }]} /> : (
         <View testID="results">
           {found.stocks.length ? <Heading title={t('markets.found', { name: t('markets.stocks'), n: found.stocksTotal })} /> : null}

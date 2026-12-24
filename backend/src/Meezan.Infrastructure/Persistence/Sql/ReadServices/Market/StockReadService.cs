@@ -58,7 +58,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
         """;
 
     private const string RatesSql = """
-        SELECT s.Ticker, h.MusaffaRatePct, h.SpRatePct, h.AaoifiIncomePerShare, h.FaisalRatePct
+        SELECT s.Ticker, h.MusaffaRatePct, h.SpRatePct, h.AaoifiIncomePerShare
         FROM market.Stocks s LEFT JOIN market.ShariahVerdicts h ON h.StockId = s.Id WHERE s.Ticker = @Ticker AND s.IsActive = 1;
         """;
 
@@ -116,7 +116,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         return await ReadSql.FirstAsync<RatesRow>(connection, RatesSql, new { Ticker = ticker }, cancellationToken) is { } rates
-            ? new(rates.MusaffaRatePct, rates.SpRatePct, rates.AaoifiIncomePerShare, rates.FaisalRatePct)
+            ? new(rates.MusaffaRatePct, rates.SpRatePct, rates.AaoifiIncomePerShare)
             : null;
     }
 

@@ -19,7 +19,7 @@ import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { CardAmountSheet } from './CardAmountSheet';
 
-/** One commitment of the month, with the button that records it. It stays in its place when it is done. */
+/** One commitment of the month, with the button that records it. Once done it can be taken back from the message. */
 export function TaskRow({ task: x }: { task: MonthTaskDto }) {
   const { c } = useTheme();
   const { t, rtl } = useLocale();
@@ -41,7 +41,12 @@ export function TaskRow({ task: x }: { task: MonthTaskDto }) {
     try { await work(); refresh(); return true; } catch (error) { toast(errorText(error)); return false; }
   };
   const id = x.commitmentId;
-  const change = (done: boolean) => run(() => (share ? (done ? commitmentPayments.setAside(id) : commitmentPayments.undoSetAside(id)) : done ? commitmentPayments.pay(id) : commitmentPayments.undoPay(id)));
+  const write = (done: boolean) => run(() => (share ? (done ? commitmentPayments.setAside(id) : commitmentPayments.undoSetAside(id)) : done ? commitmentPayments.pay(id) : commitmentPayments.undoPay(id)));
+  const change = async (done: boolean) => {
+    const ok = await write(done);
+    if (ok && done) toast(`${isolateName(x.name)}: ${t(share ? 'task.asideDone' : 'task.paid')}`, { undo: () => void write(false) });
+    return ok;
+  };
   const name = isolateName(x.name);
   const what = `${x.name} ${money(x.amount)}`;
   return (

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ReminderSync } from '@/features/notifications/components/ReminderSync';
 import { CompleteDetailsScreen } from '@/features/profile/screens/CompleteDetailsScreen';
+import { useOfferLock } from '@/lib/lock/useOfferLock';
 import { useOutboxSync } from '@/lib/offline/useOutboxSync';
 import { useReturnPath } from '@/lib/session/returnPathStore';
 import { useSession } from '@/lib/session/sessionStore';
@@ -20,6 +21,7 @@ export default function SignedInLayout() {
   const status = useSession((s) => s.status);
   const needsDetails = useSession((s) => s.session?.needsDetails);
   useOutboxSync();
+  useOfferLock(status === 'in' && !needsDetails);
   if (status === 'loading') return null;
   if (status === 'out') return <ToLogin />;
   const stack = (

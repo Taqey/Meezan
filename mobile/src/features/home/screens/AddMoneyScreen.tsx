@@ -35,7 +35,7 @@ export function AddMoneyScreen() {
   // Money that was never really received cannot be left over.
   const left = month && month.received + month.extraIncome > 0 ? month.left : 0;
   const savings = useSavings().data ?? [];
-  const questions = useMoneyInQuestions(left, savings, useEmergency().data?.saved ?? 0);
+  const questions = useMoneyInQuestions(left, savings, useEmergency().data?.saved ?? 0, useMoneySetup().data?.usualIncome);
   const [known] = useState(() => { const { known: k, open } = useAddMoney.getState(); open({}); return k; });
   const [clientId] = useState(newId);
   const [busy, setBusy] = useState(false);

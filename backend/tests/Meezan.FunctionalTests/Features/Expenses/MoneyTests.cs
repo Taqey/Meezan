@@ -190,16 +190,17 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
-    public async Task Usual_items_start_from_the_defaults_and_follow_the_user()
+    public async Task Usual_items_are_only_what_the_user_records_with_the_average_paid()
     {
         var caller = await SalariedAsync();
-        Assert.Equal(ReferenceRows.Groceries, (await caller.GetAsync("/money/expenses/usual")).Ok().Data[0].Number("categoryId"));
+        Assert.Empty((await caller.GetAsync("/money/expenses/usual")).Ok().Data.EnumerateArray());
 
         await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 85, "2026-12-20"));
-        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 90, "2026-12-21"));
+        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Coffee, 95, "2026-12-21"));
+        await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 700, "2026-12-22"));
 
-        var first = (await caller.GetAsync("/money/expenses/usual")).Ok().Data[0];
-        Assert.Equal((ReferenceRows.Coffee, 90), (first.Number("categoryId"), first.Number("lastAmount")));
+        var usual = (await caller.GetAsync("/money/expenses/usual")).Ok().Data.EnumerateArray().Select(x => (x.Number("categoryId"), x.Number("averageAmount")));
+        Assert.Equal([(ReferenceRows.Coffee, 90), (ReferenceRows.Groceries, 700)], usual);
     }
 
     [Fact]

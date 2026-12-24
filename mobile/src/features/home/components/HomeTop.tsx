@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TourSpot } from '@/components/tour/TourSpot';
 import { Icon } from '@/components/ui/icons/Icon';
 import type { IconName } from '@/components/ui/icons/iconPaths';
 import { Tap } from '@/components/ui/Tap';
@@ -24,7 +25,7 @@ export function HomeTop({ title, hasNotices, children }: { title: string; hasNot
     <View style={{ backgroundColor: c.panel, borderBottomLeftRadius: 36, borderBottomRightRadius: 36, paddingTop: edge.top + 2, paddingHorizontal: 24, paddingBottom: 24, marginBottom: 16 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, marginBottom: 2 }}>
         <Txt accessibilityRole="header" size={22} weight="display" color="onPanel" style={{ flex: 1 }}>{title}</Txt>
-        <View style={{ flexDirection: 'row', gap: 10 }}>{round('bell', t('home.notices'), '/notices', hasNotices)}{round('user', t('home.account'), '/profile')}</View>
+        <TourSpot name="account" style={{ flexDirection: 'row', gap: 10 }}>{round('bell', t('home.notices'), '/notices', hasNotices)}{round('user', t('home.account'), '/profile')}</TourSpot>
       </View>
       {children}
     </View>

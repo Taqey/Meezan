@@ -29,7 +29,7 @@ export function useMyMoney() {
   // Within reach in days, without breaking or selling anything slowly.
   const reachable = savings.filter((x) => x.kind === 'cash' || x.kind === 'currency' || x.place === 'moneyMarket').reduce((sum, x) => sum + x.amount, 0);
   const of = (kind: SavingsKind) => savings.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0);
-  const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, saved: usable });
+  const emergency = emergencyFund({ incomeKinds: details?.incomeKinds ?? ['salary'], dependants: details?.dependants ?? 0, hasSecondIncome: details?.hasSecondIncome, essentials, monthlyReserve, usualIncome: income, saved: usable });
   const owed = (withinMonths?: number) => (commitments?.items ?? []).reduce((sum, x) => sum + amountOwed({ ...x, today, withinMonths, paidReserve: x.isPaidThisMonth ? x.monthlyReserve : undefined }), 0);
   const extrasLeft = home ? Math.max(0, Math.min(home.limits.extrasLimit - home.limits.extrasSpent, home.division?.left ?? home.inHand)) : 0;
   return {

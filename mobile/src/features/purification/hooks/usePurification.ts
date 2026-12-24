@@ -5,7 +5,7 @@ import { api } from '@/lib/apiClient';
 import { keys } from '@/lib/queries/keys';
 
 export type Method = PurificationBody['method'];
-export const methods: readonly Method[] = ['musaffa', 'sp', 'aaoifi', 'faisal'];
+export const methods: readonly Method[] = ['musaffa', 'sp', 'aaoifi'];
 
 const ask = (body: PurificationBody) => ({ queryKey: [...keys.market, 'purification', body], queryFn: () => api.post<PurificationDto>('/market/purification', body) });
 

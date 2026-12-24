@@ -64,7 +64,7 @@ export function picture(s: MockState) {
   });
   const guard: ThreeLimitsInput = { income, essentialsSpent, extrasSpent, monthlyReserve };
   const usual = usualMonth({ usualIncome: usualIncome(s), essentials: essentials.amount, monthlyReserve });
-  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: essentials.amount, monthlyReserve, saved: s.emergency });
+  const emergency = emergencyFund({ incomeKinds: s.details.incomeKinds, dependants: s.details.dependants, hasSecondIncome: s.details.hasSecondIncome, essentials: essentials.amount, monthlyReserve, usualIncome: usualIncome(s), saved: s.emergency });
   const inHand = moneyInHand({ income, taken, expenses: essentialsSpent + extrasSpent, commitmentsPaid, movedToSavings: moved });
   const debt = topDebt(s);
   const reserved = Math.max(0, monthlyReserve - commitmentsPaid);
