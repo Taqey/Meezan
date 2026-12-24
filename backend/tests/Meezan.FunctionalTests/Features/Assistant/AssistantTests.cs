@@ -90,7 +90,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
         Assert.Equal("F3", allocations["sat"].Text("top.code"));
         Assert.Equal(700, allocations["fi"].Number("owned"));
         Assert.False(allocations["core"].Has("owned"));
-        Assert.Contains((await caller.GetAsync("/money/savings")).Ok().Data.EnumerateArray(), a => a.Number("amount") == 700 && a.GetProperty("countsForEmergency").GetBoolean());
+        Assert.Contains((await caller.GetAsync("/money/savings")).Ok().Data.EnumerateArray(), a => a.Number("amount") == 700 && a.Text("place") == "moneyMarket");
     }
 
     [Fact]
