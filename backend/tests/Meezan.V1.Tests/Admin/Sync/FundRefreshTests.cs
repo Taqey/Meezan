@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Meezan.Application.Common.Interfaces.Caching.V1;
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 using Meezan.Application.V1.Admin.Sync.Commands.AddNewFunds;
 using Meezan.Application.V1.Admin.Sync.Commands.FillFundHistory;
@@ -17,25 +18,99 @@ namespace Meezan.V1.Tests.Admin.Sync;
 public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 {
     private const string List = "funds.list";
+    private const string History = "getPerformance";
 
     [Fact]
-    public async Task Prices_and_returns_are_written_with_the_day_of_the_source()
+    public async Task Prices_take_their_day_from_the_history_never_from_today()
     {
         var code = await AddFundAsync(f => f.Performance = Numbers(100));
-        Sources.Answer(List, Funds(Fund(code, "101.5", updatedAt: "2026-12-22T10:00:00Z")));
+        // What the source did in December: the current price has no day and is still the one of October.
+        Sources.Answer(List, Funds(Fund(code, "95", updatedAt: "2026-12-24T08:00:00Z")));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-21", "101"), Day("2026-12-22", "101.5"), Day("2027-01-03", "150") } }));
 
         var result = await SendAsync(new RefreshFundPricesCommand([code]));
 
         Assert.True(result.IsSuccess, result.Message);
-        var saved = (await ReadAsync(code)).Performance!;
-        Assert.Equal((101.5m, new DateOnly(2026, 12, 22), 0.4m, 33m, 90m), (saved.Price, saved.PriceOn, saved.ChangePct, saved.Return1Y, saved.Return3Y));
-        await HistoryUntilAsync(code, points => points.Count == 1 && points[0].Price == 101.5m);
+        await HistoryUntilAsync(code, points => points.SequenceEqual([new(new(2026, 12, 21), 101), new(new(2026, 12, 22), 101.5m)]));
+        var saved = await NumbersUntilAsync(code, n => n.Price == 101.5m);
+        Assert.Equal((new DateOnly(2026, 12, 22), 0.5m), (saved.PriceOn, saved.ChangePct));
+        Assert.Equal((33m, ReturnSource.Provider), (saved.Return1Y, saved.Return1YSource));
+    }
+
+    [Fact]
+    public async Task A_price_without_a_day_anywhere_changes_nothing_and_is_reported()
+    {
+        var code = await AddFundAsync(f => f.Performance = Numbers(100));
+        Sources.Answer(List, Funds(Fund(code, "101", updatedAt: "2026-12-24T08:00:00Z")));
+
+        var result = await SendAsync(new RefreshFundPricesCommand([code]));
+
+        Assert.Equal((0, 1), (result.Data!.Updated, result.Data.Skipped));
+        Assert.Contains(result.Data.Notes, note => note.Contains(code) && note.Contains("REVIEW") && note.Contains("2026-12-20"));
+        Assert.Equal((100m, new DateOnly(2026, 12, 20)), await PriceOfAsync(code));
+    }
+
+    [Fact]
+    public async Task An_older_price_never_replaces_a_newer_one()
+    {
+        var code = await AddFundAsync(f => f.Performance = Numbers(100));
+        Sources.Answer(List, Funds(Fund(code, "95")));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-10-26", "94"), Day("2026-10-27", "95") } }));
+
+        var result = await SendAsync(new RefreshFundPricesCommand([code]));
+
+        Assert.Contains(result.Data!.Notes, note => note.Contains(code) && note.Contains("2026-10-27") && note.Contains("older"));
+        Assert.Equal((100m, new DateOnly(2026, 12, 20)), await PriceOfAsync(code));
+    }
+
+    [Fact]
+    public async Task After_the_job_the_list_the_page_and_the_chart_show_one_yearly_return()
+    {
+        int category;
+        await using (var context = TestDatabases.NewContext()) category = (await context.FundCategories.SingleAsync(x => x.Slug == "equity-active")).Id;
+        var code = await AddFundAsync(f =>
+        {
+            f.Performance = Numbers(100);
+            f.Category = new FundCategoryAssignment { FundCategoryId = category, AssignedAt = DateTime.UtcNow };
+            (f.Performance.Consistency, f.Performance.Volatility, f.Performance.Score) = (60, 20, 1);
+        });
+        var days = Enumerable.Range(0, 430).Select(i => Today.AddDays(i - 430)).Where(d => d.DayOfWeek is not (DayOfWeek.Friday or DayOfWeek.Saturday)).ToList();
+        Sources.Answer(List, Funds(Fund(code, "95")));
+        Sources.Answer(History, Trpc(new { data = days.Select((d, i) => Day($"{d:yyyy-MM-dd}", $"{100 + i * 0.1m}")) }));
+
+        Assert.True((await SendAsync(new FillFundHistoryCommand([code]))).IsSuccess);
+        await NumbersUntilAsync(code, n => n.Return1YSource == ReturnSource.History);
+        Sources.Answer(History, Trpc(new { data = new[] { Day($"{days[^1]:yyyy-MM-dd}", $"{100 + (days.Count - 1) * 0.1m}"), Day($"{Today:yyyy-MM-dd}", "140") } }));
+        Assert.True((await SendAsync(new RefreshFundPricesCommand([code]))).IsSuccess);
+
+        var saved = await NumbersUntilAsync(code, n => n.PriceOn == Today);
+        await using (var context = TestDatabases.NewContext()) await context.Funds.Where(f => f.Code == code).ExecuteUpdateAsync(f => f.SetProperty(x => x.IsActive, true));
+        try
+        {
+            await Services.GetRequiredService<IAppCache>().RemoveByTagAsync(CacheTags.Funds);
+            var caller = Connected(Guest());
+            var page = (await caller.GetAsync($"/market/funds/{code}")).Ok().Data;
+            var chart = (await caller.GetAsync($"/market/funds/{code}/chart?range=year")).Ok().Data;
+            var row = (await caller.GetAsync($"/market/funds?q={code}")).Ok().Data.GetProperty("items")[0];
+
+            var start = days.FindIndex(d => d >= Today.AddDays(-365));
+            var expected = decimal.Round((140 / (100 + start * 0.1m) - 1) * 100, 1, MidpointRounding.AwayFromZero);
+            Assert.Equal([expected, expected, expected, expected], [saved.Return1Y!.Value, page.GetProperty("return1Y").GetDecimal(), chart.GetProperty("changePct").GetDecimal(), row.GetProperty("metric").GetDecimal()]);
+            Assert.True(saved.Score > 40, $"FairScore is {saved.Score}, so the one of the source stayed.");
+        }
+        finally
+        {
+            await using var context = TestDatabases.NewContext();
+            await context.Funds.Where(f => f.Code == code).ExecuteUpdateAsync(f => f.SetProperty(x => x.IsActive, false));
+            await Host.Services.GetRequiredService<IAppCache>().RemoveByTagAsync(CacheTags.Funds);
+        }
     }
 
     [Fact]
     public async Task A_broken_answer_writes_nothing()
     {
         var codes = new[] { await AddFundAsync(f => f.Performance = Numbers(100)), await AddFundAsync(f => f.Performance = Numbers(100)), await AddFundAsync(f => f.Performance = Numbers(100)) };
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-22", "101") } }));
         Sources.Answer(List, Funds(Fund(codes[0], "101")));
         Assert.False((await SendAsync(new RefreshFundPricesCommand(codes))).IsSuccess);
 
@@ -45,17 +120,19 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         Sources.Answer(List, "<html>");
         Assert.False((await SendAsync(new RefreshFundPricesCommand(codes))).IsSuccess);
         Assert.Equal(100, (await ReadAsync(codes[0])).Performance!.Price);
+        Assert.DoesNotContain(Sources.Asked, url => url.Contains(History));
     }
 
     [Fact]
-    public async Task A_price_in_piasters_is_not_believed()
+    public async Task A_price_ten_times_away_is_not_believed()
     {
-        var (code, other) = (await AddFundAsync(f => f.Performance = Numbers(20)), await AddFundAsync(f => f.Performance = Numbers(20)));
-        Sources.Answer(List, Funds(Fund(code, "2000"), Fund(other, "20.1")));
+        var code = await AddFundAsync(f => f.Performance = Numbers(20));
+        Sources.Answer(List, Funds(Fund(code, "20")));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-22", "1.5") } }));
 
-        var result = await SendAsync(new RefreshFundPricesCommand([code, other]));
+        var result = await SendAsync(new RefreshFundPricesCommand([code]));
 
-        Assert.Equal((1, 1), (result.Data!.Updated, result.Data.Skipped));
+        Assert.Equal((0, 1), (result.Data!.Updated, result.Data.Skipped));
         Assert.Contains(result.Data.Notes, note => note.Contains(code) && note.Contains("REVIEW"));
         Assert.Equal(20, (await ReadAsync(code)).Performance!.Price);
     }
@@ -79,6 +156,7 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         Assert.Equal("money-market", await CategoryOfAsync(code));
         await AuditOfAsync("Sync", "fund-details");
         var details = await Mongo.FundDetails.Find(x => x.Id == code).SingleAsync();
+        Assert.Null((await ReadAsync(code)).Performance!.Score);
         Assert.Equal(("بإيدي", 71d, "F1,F2"), (details.DescriptionAr, details.Analysis!.Total, string.Join(',', details.Similar)));
     }
 
@@ -103,13 +181,13 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
     {
         var (code, manager) = (NewTicker(), NewTicker());
         Sources.Answer(List, Funds(Fund(code, "12", manager: manager, isActive: false)));
-        Sources.Answer("getPerformance", Trpc(new { data = new[] { Day("2026-12-20", "11.9"), Day("2026-12-21", "11.95"), Day("2026-12-18", "11.8") } }));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-20", "11.9"), Day("2026-12-21", "11.95"), Day("2026-12-18", "11.8") } }));
 
         var result = await SendAsync(new AddNewFundsCommand());
 
         Assert.Contains(code, (await ReadAsync(code)).Code);
         Assert.True(result.IsSuccess, result.Message);
-        Assert.Equal(12, (await ReadAsync(code)).Performance!.Price);
+        Assert.Equal((11.95m, new DateOnly(2026, 12, 21)), await PriceOfAsync(code));
         await HistoryUntilAsync(code, points => points.Select(p => p.Price).SequenceEqual([11.9m, 11.95m]));
         Assert.True((await SendAsync(new AddNewFundsCommand())).IsSuccess);
         await using var context = TestDatabases.NewContext();
@@ -123,7 +201,7 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         var code = await AddFundAsync(f => f.Performance = Numbers(12));
         await Services.GetRequiredService<IPriceSeriesWriter>().UpsertAsync(PriceSeriesKind.Fund, code, [new(new(2026, 12, 21), 11)]);
         Sources.Answer(List, Funds(Fund(code, "12")));
-        Sources.Answer("getPerformance", Trpc(new { data = new[] { Day("2026-12-20", "11.9"), Day("2026-12-21", "11.95"), Day("2026-12-22", "1200") } }));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-20", "11.9"), Day("2026-12-21", "11.95"), Day("2026-12-22", "1200") } }));
 
         var filled = (await admin.PostAsync("/admin/funds/refresh/history", new { codes = new[] { code } })).Ok().Data;
         Assert.Contains("1 days differ", filled.GetProperty("notes").ToString());
@@ -135,13 +213,26 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         (await admin.PostAsync("/admin/funds/refresh/prices", new { codes = new[] { "NOPE" } })).Expect(HttpStatusCode.NotFound);
     }
 
-    private static FundPerformance Numbers(decimal price) => new() { Price = price, Return3Y = 90, PriceOn = new(2026, 12, 20), UpdatedAt = DateTime.UtcNow };
+    private static FundPerformance Numbers(decimal price) => new() { Price = price, Return3Y = 90, Return3YSource = ReturnSource.Provider, PriceOn = new(2026, 12, 20), UpdatedAt = DateTime.UtcNow };
 
     private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true) => new
     {
         id = 7, code, name = "اسم المصدر", nameEn = "Source name", type = kind, isIslamic = false, isActive, currentPrice = price, dailyChange = "0.4", returns = new Dictionary<string, string> { ["1Y"] = "33" },
-        riskLevel = "medium", managementFee = "2", minimumInvestment = "وثيقة واحدة", currency = "EGP", assetManagerCode = manager, assetManagerName = "شركة", assetManagerNameEn = "Company", description = "من المصدر", updatedAt,
+        riskLevel = "medium", managementFee = "2", minimumInvestment = "وثيقة واحدة", currency = "EGP", assetManagerCode = manager, assetManagerName = "شركة", assetManagerNameEn = "Company", description = "من المصدر", updatedAt, totalScore = "71",
     };
+
+    private static async Task<(decimal, DateOnly)> PriceOfAsync(string code) => (await ReadAsync(code)).Performance is { } numbers ? (numbers.Price, numbers.PriceOn) : default;
+
+    private static async Task<FundPerformance> NumbersUntilAsync(string code, Func<FundPerformance, bool> isReady)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            if ((await ReadAsync(code)).Performance is { } numbers && isReady(numbers)) return numbers;
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException($"The numbers of {code} did not change.");
+    }
 
     private static object Day(string date, string price) => new { date, price };
 

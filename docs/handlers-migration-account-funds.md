@@ -37,7 +37,7 @@ Categories, types and classification nodes said the same thing three times. `mar
 
 | Old handler | Now | Notes |
 | :-- | :-- | :-- |
-| `RunFundPriceSync` | `Sync/RefreshFundPrices`, job `fund-prices` · `POST funds/refresh/prices` | Writes nothing when less than half of our funds arrive, or half have no price. A price 10 times away from the last one is reported, not stored |
+| `RunFundPriceSync` | `Sync/RefreshFundPrices`, job `fund-prices` · `POST funds/refresh/prices` | Stores the days we miss from the source's dated history, never its undated current price; returns and rank follow from the stored prices. Writes nothing when less than half of our funds arrive. A price 10 times away from the last one is reported, not stored |
 | `RunFundSync` | `Sync/RefreshFundDetails`, job `fund-details` · `POST funds/refresh/details` | Up to 3 funds at once by hand |
 | `CheckNewFunds` | `Sync/AddNewFunds`, job `new-funds` | |
 | `BackfillFundPriceHistory`, `FetchFundMissingPrices`, `CommitFundHistoricalData`, `PreviewFundHistoricalData` | `Sync/FillFundHistory`, job `fund-history` · `POST funds/refresh/history` | Adds missing days and reports how many differ. `overwrite` replaces them. Wrong units and lone spikes are cleaned first |

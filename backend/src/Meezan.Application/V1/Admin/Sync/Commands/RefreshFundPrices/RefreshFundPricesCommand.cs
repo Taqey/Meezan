@@ -4,5 +4,5 @@ using Meezan.Application.V1.Contracts.Admin;
 
 namespace Meezan.Application.V1.Admin.Sync.Commands.RefreshFundPrices;
 
-/// <summary>Today's price and returns. Null means every fund.</summary>
+/// <summary>The days we miss out of the last month. Price, change, returns and rank follow from the stored prices. Null means every fund.</summary>
 public sealed record RefreshFundPricesCommand(IReadOnlyList<string>? Codes = null) : IRequest<ApiResponse<SyncResultDto>>;

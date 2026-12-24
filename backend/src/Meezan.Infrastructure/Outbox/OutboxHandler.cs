@@ -78,7 +78,11 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         if (details.Similar.Count > 0) update = update.Set(x => x.Similar, [.. details.Similar]);
         await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund, update, new UpdateOptions { IsUpsert = true }, cancellationToken);
         if (details.DescriptionAr is not null) await mongo.FundDetails.UpdateOneAsync(x => x.Id == fund && !x.IsWrittenByHand, set.Set(x => x.DescriptionAr, details.DescriptionAr).Set(x => x.DescriptionEn, details.DescriptionEn), cancellationToken: cancellationToken);
+
+        // The rank uses the consistency and volatility that came with these details.
+        await funds.RefreshAsync(fund, cancellationToken);
         await cache.RemoveByTagAsync(CacheTags.Fund(fund), cancellationToken);
+        await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
     }
 
     private async Task WriteLessonAsync(LessonSaved lesson, CancellationToken cancellationToken)
