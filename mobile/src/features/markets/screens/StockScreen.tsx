@@ -9,6 +9,7 @@ import { Fact } from '@/components/ui/Fact';
 import { Header } from '@/components/ui/Header';
 import { Heading } from '@/components/ui/Heading';
 import { Hint } from '@/components/ui/Hint';
+import { Later } from '@/components/ui/Later';
 import { LinkBtn } from '@/components/ui/LinkBtn';
 import { Screen } from '@/components/ui/Screen';
 import { Trouble } from '@/components/ui/Trouble';
@@ -52,14 +53,16 @@ function Details({ stock }: { stock: StockDetailDto }) {
       <SubjectTop logo={stock.logo} letter={stock.ticker} code={stock.ticker} name={stock.name} price={stock.price} change={stock.changePct} />
       <ChartCard kind="stocks" code={stock.ticker} ranges={stock.chartRanges} day={<StockDay stock={stock} />} />
       <ShariahBtn state={stock.shariah} text={t(`shariah.${stock.shariah}`)} settled={stock.hasBoard ? t('shariah.board') : undefined} onPress={() => setShariah(true)} />
-      <View><Heading title={t('figures.title')} /><FigureGrid stock={stock} onOpen={setFigure} /></View>
-      <FairValueCard stock={stock} onOpen={setFigure} />
-      {stock.levels ? <LevelsCard levels={stock.levels} /> : null}
-      <Card style={{ paddingVertical: 4 }}>
-        <Fact first title={t('stock.sector')} value={stock.sector ?? t('common.notAvailable')} />
-        {stock.indices.length ? <Fact title={t('stock.indices')} value={stock.indices.slice(0, 3).map((i) => indexName(i, i)).join('، ')} /> : null}
-      </Card>
-      <Hint text={t('markets.studyLong')} />
+      <Later>
+        <View><Heading title={t('figures.title')} /><FigureGrid stock={stock} onOpen={setFigure} /></View>
+        <FairValueCard stock={stock} onOpen={setFigure} />
+        {stock.levels ? <LevelsCard levels={stock.levels} /> : null}
+        <Card style={{ paddingVertical: 4 }}>
+          <Fact first title={t('stock.sector')} value={stock.sector ?? t('common.notAvailable')} />
+          {stock.indices.length ? <Fact title={t('stock.indices')} value={stock.indices.slice(0, 3).map((i) => indexName(i, i)).join('، ')} /> : null}
+        </Card>
+        <Hint text={t('markets.studyLong')} />
+      </Later>
       <FigureSheet stock={stock} figure={figure} onClose={() => setFigure(null)} />
       <ShariahSheet ticker={stock.ticker} open={shariah} onClose={() => setShariah(false)} />
     </Screen>
