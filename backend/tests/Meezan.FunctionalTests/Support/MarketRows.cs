@@ -90,7 +90,10 @@ public static class MarketRows
         sql.AddRange(manager, equity, money);
         sql.SaveChanges();
         var active = new FundCategory { Slug = "equity-active", ParentId = equity.Id, NameAr = "نشطة", NameEn = "Active", NoteAr = "المدير بيختار", SortOrder = 1 };
-        sql.Add(active);
+        var passive = new FundCategory { Slug = "equity-passive", ParentId = equity.Id, NameAr = "سلبية", NameEn = "Passive", SortOrder = 2 };
+        sql.AddRange(active, passive);
+        sql.SaveChanges();
+        sql.Add(new FundCategory { Slug = "equity-passive-egx30", ParentId = passive.Id, NameAr = "EGX 30", NameEn = "EGX 30", SortOrder = 3 });
         sql.SaveChanges();
         Add("F1", active.Id, 50, 40, isShariah: true, tracks: egx33.Id);
         Add("F2", active.Id, 60, 70, isShariah: false);

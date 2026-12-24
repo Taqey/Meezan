@@ -13,10 +13,11 @@ import { Title } from '@/components/ui/Title';
 import { Txt } from '@/components/ui/Txt';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
+import { indexNumber, isPassive } from '../hooks/byIndex';
 import { fundIcon } from '../hooks/fundIcon';
 import { useFundCategories } from '../hooks/useMarket';
 
-/** One level of the fund tree. A type with both kinds asks "Shariah or conventional" last. */
+/** One level of the fund tree. A type with both kinds asks "Shariah or conventional" last, except passive funds, which are divided by index. */
 export function FundTreeScreen() {
   const { t } = useLocale();
   const { category } = useLocalSearchParams<{ category?: string }>();
@@ -35,7 +36,7 @@ function Level({ all, here }: { all: readonly FundCategoryDto[]; here?: FundCate
   const children = all.filter((x) => x.parent === here?.slug);
   const list = (slug: string, shariah?: boolean) => router.push({ pathname: '/markets/funds/list', params: { category: slug, ...(shariah === undefined ? {} : { shariah: shariah ? '1' : '0' }) } });
   const open = (x: FundCategoryDto) => {
-    const mixed = x.shariahCount > 0 && x.shariahCount < x.count;
+    const mixed = x.shariahCount > 0 && x.shariahCount < x.count && !isPassive(all, x.slug);
     if (all.some((y) => y.parent === x.slug) || mixed) router.push({ pathname: '/markets/funds', params: { category: x.slug } });
     else list(x.slug);
   };
@@ -49,5 +50,5 @@ function Level({ all, here }: { all: readonly FundCategoryDto[]; here?: FundCate
     );
   }
   const shown = [...children.filter((x) => x.count > 0), ...(here ? [] : children.filter((x) => !x.count))];
-  return <Group>{shown.map((x) => <Row key={x.slug} tall testID={`category-${x.slug}`} disabled={!x.count} icon={<IconTile kind={fundIcon(x.slug)} />} title={x.name} note={x.count ? x.note : t('fund.none')} value={x.count ? String(x.count) : t('fund.soon')} onPress={() => open(x)} />)}</Group>;
+  return <Group>{shown.map((x) => <Row key={x.slug} tall testID={`category-${x.slug}`} disabled={!x.count} icon={indexNumber(x) ? <IconTile label={indexNumber(x)} /> : <IconTile kind={fundIcon(x.slug)} />} title={x.name} note={x.count ? x.note : t('fund.none')} value={x.count ? String(x.count) : t('fund.soon')} onPress={() => open(x)} />)}</Group>;
 }
