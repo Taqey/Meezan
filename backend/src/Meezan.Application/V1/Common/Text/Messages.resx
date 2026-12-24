@@ -122,7 +122,7 @@
   <data name="Source_HalalInvest" xml:space="preserve"><value>حلال إنفست</value></data>
   <data name="Source_Thndr" xml:space="preserve"><value>ثندر</value></data>
   <data name="Source_Ostoul" xml:space="preserve"><value>أسطول</value></data>
-  <data name="Source_egx33" xml:space="preserve"><value>EGX 33</value></data>
+  <data name="Standard_egx33" xml:space="preserve"><value>EGX 33</value></data>
   <data name="Source_dfm" xml:space="preserve"><value>سوق دبي المالي</value></data>
   <data name="Source_aaoifi" xml:space="preserve"><value>أيوفي (AAOIFI)</value></data>
   <data name="Source_sp" xml:space="preserve"><value>S&amp;P Shariah</value></data>
