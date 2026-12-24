@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
 import { api } from '@/lib/apiClient';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { isolateName } from '@/lib/i18n/isolateName';
@@ -17,23 +18,24 @@ export function usePicks() {
   const errorText = useErrorText();
   const query = useQuery({ queryKey: keys.picks, queryFn: ({ signal }) => api.get<Picks>('/portfolio/picks', { signal }) });
   const tickers = query.data?.tickers ?? [];
-  const save = useMutation({
+  const { mutate } = useMutation({
     scope: { id: 'picks' },
     mutationFn: (next: string[]) => api.put<Picks>('/portfolio/picks', { tickers: next }),
     onError: (error) => { toast(errorText(error)); void client.invalidateQueries({ queryKey: keys.picks }); },
   });
-  const toggle = (ticker: string) => {
-    const now = client.getQueryData<Picks>(keys.picks)?.tickers ?? tickers;
+  // Stays the same function, so a tap redraws one row and not the whole list.
+  const toggle = useCallback((ticker: string) => {
+    const now = client.getQueryData<Picks>(keys.picks)?.tickers ?? [];
     const on = !now.includes(ticker);
     const next = on ? [...now, ticker] : now.filter((x) => x !== ticker);
     client.setQueryData<Picks>(keys.picks, { tickers: next });
-    save.mutate(next);
-    return on;
-  };
+    mutate(next);
+    toast(t(on ? 'stocks.added' : 'stocks.removed'));
+  }, [client, mutate, t]);
   return {
     tickers,
     has: (ticker: string) => tickers.includes(ticker),
-    toggle: (ticker: string) => { const on = toggle(ticker); toast(t(on ? 'stocks.added' : 'stocks.removed')); },
+    toggle,
     label: (ticker: string, name: string) => t(tickers.includes(ticker) ? 'stocks.remove' : 'stocks.add', { name: isolateName(name) }),
   };
 }

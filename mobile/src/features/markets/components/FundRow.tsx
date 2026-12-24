@@ -7,6 +7,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Tap } from '@/components/ui/Tap';
 import { Txt } from '@/components/ui/Txt';
 import type { MetricText } from '../hooks/useMetricText';
+import { sameRow } from '../hooks/sameRow';
 import { ListName } from './ListName';
 
 /** Short name and code. The manager is on the fund page only. */
@@ -21,4 +22,4 @@ export const FundRow = memo(function FundRow({ row, metric, note }: { row: FundR
       </View>
     </Tap>
   );
-});
+}, sameRow);
