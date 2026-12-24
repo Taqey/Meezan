@@ -45,7 +45,7 @@ export function TabScreen({ tab, title, end, top, children }: TabScreenProps) {
         <Animated.View style={[{ flexGrow: 1 }, style]}>
           {top}
           <View style={{ flexGrow: 1, paddingHorizontal: 24 }}>
-            {title ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, marginBottom: 10 }}><Txt accessibilityRole="header" size={26} weight="display">{title}</Txt>{end}</View> : null}
+            {title ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'center', justifyContent: 'space-between', minHeight: 52, marginBottom: 10 }}><Txt accessibilityRole="header" size={26} weight="display" maxFontSizeMultiplier={1.15}>{title}</Txt>{end}</View> : null}
             {Children.toArray(children)}
           </View>
         </Animated.View>
