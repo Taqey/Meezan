@@ -27,6 +27,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Names, company, category and Shariah flag of our funds on 24 December 2026. -->
+    <None Include="Cases\funds.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Meezan.Infrastructure\Meezan.Infrastructure.csproj" />
   </ItemGroup>
 
