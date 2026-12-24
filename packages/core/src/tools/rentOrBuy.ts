@@ -1,14 +1,13 @@
 import type { RentOrBuyInput } from './RentOrBuyInput';
 import { roundMoney } from '../money/roundMoney';
 
-/** One year both ways. A positive difference means renting and investing the price is better. */
-export function rentOrBuy({ price, monthlyRent, growthPercent, returnPercent }: RentOrBuyInput) {
-  const buyGain = monthlyRent * 12 + (price * growthPercent) / 100;
-  const rentGain = (price * returnPercent) / 100;
+/** One year both ways. Nobody knows how much a home will rise, so the answer is the yearly rise that makes both equal: above it buying wins. */
+export function rentOrBuy({ price, monthlyRent, returnPercent }: RentOrBuyInput) {
+  const rentYield = price > 0 ? (monthlyRent * 1200) / price : 0;
   return {
-    buyGain: roundMoney(buyGain),
-    rentGain: roundMoney(rentGain),
-    difference: roundMoney(rentGain - buyGain),
-    rentYield: price > 0 ? roundMoney((monthlyRent * 1200) / price) : 0,
+    rentSaved: roundMoney(monthlyRent * 12),
+    rentGain: roundMoney((price * returnPercent) / 100),
+    rentYield: roundMoney(rentYield),
+    growthNeeded: roundMoney(returnPercent - rentYield),
   };
 }
