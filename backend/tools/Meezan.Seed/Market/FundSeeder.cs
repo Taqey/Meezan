@@ -25,6 +25,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     /// <summary>Types whose price never moves more than a little in a day.</summary>
     private static readonly string[] SteadyCategories = ["money-market", "fixed-income-egp", "fixed-income-usd", "fixed-income-eur"];
 
+    /// <summary>Equity funds without a class wait here for a person.</summary>
+    private const string Unsorted = "equity";
     private const string PassiveGroup = "equity-passive";
 
     /// <summary>The index behind a class of the source. The first five are the leaves of the passive funds; the last is an active fund that tries to beat its index.</summary>
@@ -69,6 +71,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             points += history.Count;
         }
 
+        PlaceChosen(known);
         DividePassive(known.Values, categories, indices);
         await sql.SaveChangesAsync(cancellationToken);
         await WriteDetailsAsync(sources, files.Repository("backend", "data", "seed", "fund-policies.json").Items("funds").ToDictionary(x => x.RequiredText("code")), cancellationToken);
@@ -81,6 +84,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     }
 
     private readonly Dictionary<int, string> _slugs = [];
+
+    private int IdOf(string slug) => _slugs.Single(x => x.Value == slug).Key;
 
     private string SlugOf(IReadOnlyDictionary<string, int> categories, string leaf) => _slugs[categories[leaf]];
 
@@ -134,10 +139,22 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         fund.Logo = path is not null && !WrongLogos.Contains(path) && files.IsPublicFile(path) ? path : null;
     }
 
+    /// <summary>The owner's choices from reference.json. Any other fund without a class is named, never guessed.</summary>
+    private void PlaceChosen(Dictionary<string, Fund> funds)
+    {
+        var unsorted = IdOf(Unsorted);
+        foreach (var (code, categoryId) in FundCategoryMap.OwnerChoices(_slugs.ToDictionary(x => x.Value, x => x.Key)))
+        {
+            if (funds.TryGetValue(code, out var fund)) FundPlacement.Choose(fund, categoryId, unsorted, now);
+        }
+
+        foreach (var fund in funds.Values.Where(x => x.Category?.FundCategoryId == unsorted)) log.Reject($"Fund {fund.Code}: an equity fund without a class, so no list under stocks shows it. Give it a class in admin.");
+    }
+
     /// <summary>Every fund of the database, also the ones that arrived after the files were taken.</summary>
     private void DividePassive(IEnumerable<Fund> funds, IReadOnlyDictionary<string, int> categories, Dictionary<string, int> indices)
     {
-        var group = _slugs.Single(x => x.Value == PassiveGroup).Key;
+        var group = IdOf(PassiveGroup);
         var leaves = IndexOfClass.Where(x => x.Key.StartsWith("index-", StringComparison.Ordinal)).ToDictionary(x => indices[x.Value], x => categories[x.Key]);
         foreach (var fund in funds.Where(x => !FundPlacement.Divide(x, group, leaves))) log.Reject($"Fund {fund.Code}: passive without a known index, so no index list shows it. Give it an index in admin.");
     }

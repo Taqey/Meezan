@@ -1,13 +1,14 @@
 using Meezan.Domain.Entities.Funds;
 using Meezan.Domain.Enums.Funds;
 using Meezan.Seed.Market;
+using Meezan.Seed.Reference;
 
 namespace Meezan.IntegrationTests.Seed;
 
 /// <summary>Running the tool again moves the passive funds of a filled database to the leaf of their index.</summary>
 public sealed class FundPlacementTests
 {
-    private const int Active = 2, Group = 3, Egx30 = 4, Egx33 = 5;
+    private const int Equity = 1, Active = 2, Group = 3, Egx30 = 4, Egx33 = 5;
     private static readonly Dictionary<int, int> Leaves = new() { [30] = Egx30, [33] = Egx33 };
 
     [Fact]
@@ -30,6 +31,29 @@ public sealed class FundPlacementTests
 
         Assert.Equal([Egx30, Active, Group], new[] { byAdmin, elsewhere, unknown }.Select(x => x.Category!.FundCategoryId));
         Assert.Equal((AssignmentOrigin.Manual, "admin"), (byAdmin.Category!.Origin, byAdmin.Category.AssignedBy));
+    }
+
+    [Fact]
+    public void The_owners_choice_counts_as_made_by_hand_and_only_a_real_class_by_an_admin_beats_it()
+    {
+        Fund[] funds = [Sample(null), Sample(Equity), Sample(Equity, AssignmentOrigin.Manual, "admin"), Sample(Egx30, AssignmentOrigin.Manual, "admin")];
+
+        foreach (var fund in funds) FundPlacement.Choose(fund, Active, Equity, DateTime.UnixEpoch);
+
+        Assert.Equal([Active, Active, Active, Egx30], funds.Select(x => x.Category!.FundCategoryId));
+        Assert.All(funds, x => Assert.Equal(AssignmentOrigin.Manual, x.Category!.Origin));
+        Assert.Equal([null, null, null, "admin"], funds.Select(x => x.Category!.AssignedBy));
+    }
+
+    [Fact]
+    public void The_owner_made_seven_funds_active_and_no_others()
+    {
+        var ids = new[] { "equity-active" }.ToDictionary(x => x, _ => Active);
+
+        var choices = FundCategoryMap.OwnerChoices(ids);
+
+        Assert.Equal(["ATE", "AXF", "BEF", "BM4", "EBK", "NHE", "TAM"], choices.Keys.Order());
+        Assert.All(choices.Values, x => Assert.Equal(Active, x));
     }
 
     private static Fund Sample(int? category, AssignmentOrigin origin = AssignmentOrigin.Auto, string? by = null, int? tracks = null) => new()

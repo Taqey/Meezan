@@ -22,6 +22,13 @@ it('holds every passive fund on the leaf of one index', () => {
   expect(fund && fundDetail(fund, 'ar').category).toBe('EGX 33');
 });
 
+it('counts the seven funds the owner made active', () => {
+  const active = fundsIn('eq-active');
+  expect(active).toEqual(expect.arrayContaining(['ATE', 'AXF', 'BEF', 'BM4', 'EBK', 'NHE', 'TAM'].map((code) => expect.objectContaining({ code }))));
+  const equity = mockAll.filter((x) => x.parent === 'equity' && x.slug !== 'eq-all').reduce((sum, x) => sum + x.count, 0);
+  expect(equity).toBe(mockAll.find((x) => x.slug === 'equity')?.count);
+});
+
 it('knows what is passive', () => {
   expect(['equity-passive', 'equity-passive-egx70'].every((slug) => isPassive(mockAll, slug))).toBe(true);
   expect(['equity', 'eq-active', undefined].some((slug) => isPassive(mockAll, slug))).toBe(false);
