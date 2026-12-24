@@ -6,6 +6,7 @@ using Meezan.Application.Common.Results;
 using Meezan.Application.V1.Auth.Interfaces;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
+using Meezan.Application.V1.Contracts.Account;
 
 namespace Meezan.Application.V1.Account.Commands.DeleteAccount;
 
@@ -18,7 +19,7 @@ public sealed class DeleteAccountCommandHandler(IUnitOfWork work, IUserAccounts 
 
         var check = await accounts.CheckPasswordAsync(userId, request.Password);
         if (check == SecretCheck.LockedOut) return ApiResponse.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-        if (check == SecretCheck.Wrong) return ApiResponse.Failure(Messages.PasswordWrong);
+        if (check == SecretCheck.Wrong) return ApiResponse.Refused(Messages.PasswordWrong, AccountCodes.WrongPassword);
 
         await work.Accounts.DeleteUserAsync(userId, cancellationToken);
         return ApiResponse.Success(Messages.AccountDeleted);

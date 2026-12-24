@@ -7,6 +7,7 @@ using Meezan.Application.V1.Auth.Helpers;
 using Meezan.Application.V1.Auth.Interfaces;
 using Meezan.Application.V1.Common;
 using Meezan.Application.V1.Common.Text;
+using Meezan.Application.V1.Contracts.Account;
 
 namespace Meezan.Application.V1.Auth.Commands.DisableTwoFactor;
 
@@ -19,12 +20,12 @@ public sealed class DisableTwoFactorCommandHandler(IUnitOfWork work, IUserAccoun
 
         var password = await accounts.CheckPasswordAsync(userId, request.Password);
         if (password == SecretCheck.LockedOut) return ApiResponse.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-        if (password == SecretCheck.Wrong) return ApiResponse.Failure(Messages.PasswordWrong);
+        if (password == SecretCheck.Wrong) return ApiResponse.Refused(Messages.PasswordWrong, AccountCodes.WrongPassword);
 
         var usedRecoveryCode = await RecoveryCodes.TryUseAsync(work, tokens, userId, request.Code, time.UtcNow(), cancellationToken);
         var code = usedRecoveryCode ? SecretCheck.Valid : await accounts.CheckAuthenticatorCodeAsync(userId, request.Code);
         if (code == SecretCheck.LockedOut) return ApiResponse.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-        if (code == SecretCheck.Wrong) return ApiResponse.Failure(Messages.CodeWrong);
+        if (code == SecretCheck.Wrong) return ApiResponse.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
 
         await accounts.SetTwoFactorAsync(userId, false);
         await work.Accounts.DeleteRecoveryCodesAsync(userId, cancellationToken);

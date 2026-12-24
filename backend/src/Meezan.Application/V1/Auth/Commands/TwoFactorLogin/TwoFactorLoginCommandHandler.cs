@@ -25,7 +25,7 @@ public sealed class TwoFactorLoginCommandHandler(IUnitOfWork work, IUserAccounts
         {
             var check = await accounts.CheckAuthenticatorCodeAsync(userId, request.Body.Code);
             if (check == SecretCheck.LockedOut) return ApiResponse<SessionDto>.Failure(Messages.LockedOut, ErrorType.TooManyRequests);
-            if (check == SecretCheck.Wrong) return ApiResponse<SessionDto>.Failure(Messages.CodeWrong);
+            if (check == SecretCheck.Wrong) return ApiResponse<SessionDto>.Refused(Messages.CodeWrong, AccountCodes.WrongCode);
         }
 
         var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(userId), Guid.CreateVersion7(), now, cancellationToken);
