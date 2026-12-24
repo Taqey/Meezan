@@ -1,4 +1,4 @@
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Primitives;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Controllers.V1;
@@ -10,7 +10,7 @@ namespace Meezan.ArchitectureTests;
 public sealed class LayerDependencyTests
 {
     private static readonly Assembly DomainAssembly = typeof(IDomainEvent).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(Result).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ApplicationDbContext).Assembly;
     private static readonly Assembly WebApiAssembly = typeof(StocksController).Assembly;
 

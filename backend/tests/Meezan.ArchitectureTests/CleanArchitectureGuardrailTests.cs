@@ -1,6 +1,5 @@
 using MediatR;
 using Meezan.Application.Common.Models.Response;
-using Meezan.Application.Common.Results;
 using Meezan.Infrastructure.Persistence;
 using Meezan.WebApi.Controllers.V1;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +13,7 @@ namespace Meezan.ArchitectureTests;
 
 public sealed class CleanArchitectureGuardrailTests
 {
-    private static readonly Assembly ApplicationAssembly = typeof(Result).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ApplicationDbContext).Assembly;
     private static readonly Assembly WebApiAssembly = typeof(StocksController).Assembly;
 
@@ -181,7 +180,7 @@ public sealed class CleanArchitectureGuardrailTests
     }
 
     [Fact]
-    public void All_MediatR_Requests_Should_Not_Return_Legacy_Result()
+    public void All_MediatR_Handlers_Should_Return_An_ApiResponse()
     {
         var handlerTypes = GetMediatRHandlerTypes();
         Assert.NotEmpty(handlerTypes);
@@ -195,16 +194,16 @@ public sealed class CleanArchitectureGuardrailTests
             foreach (var iface in handlerIfaces)
             {
                 var responseType = iface.GetGenericArguments()[1];
-                bool isLegacyResult = responseType == typeof(Result)
-                    || (responseType.IsGenericType && responseType.GetGenericTypeDefinition() == typeof(Result<>));
-                if (isLegacyResult)
+                bool isApiResponse = responseType == typeof(ApiResponse)
+                    || (responseType.IsGenericType && responseType.GetGenericTypeDefinition() == typeof(ApiResponse<>));
+                if (!isApiResponse)
                 {
                     violations.Add($"{handler.Name} -> {responseType.Name}");
                 }
             }
         }
 
-        Assert.True(violations.Count == 0, $"Handlers still returning legacy Result/Result<T>: {string.Join(", ", violations)}");
+        Assert.True(violations.Count == 0, $"Handlers that return something else: {string.Join(", ", violations)}");
     }
 
     private static List<Type> GetMediatRHandlerTypes()
@@ -223,7 +222,7 @@ public sealed class CleanArchitectureGuardrailTests
         if (t.IsGenericType)
         {
             var def = t.GetGenericTypeDefinition();
-            if (def == typeof(Result<>) || def == typeof(ApiResponse<>))
+            if (def == typeof(ApiResponse<>))
             {
                 var inner = t.GetGenericArguments()[0];
                 if (inner == typeof(object) || inner == typeof(IReadOnlyList<object>))
