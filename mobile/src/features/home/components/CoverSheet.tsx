@@ -24,7 +24,7 @@ import { coverSpending } from '../api/coverSpending';
 const ORDER: readonly SavingsKind[] = ['cash', 'currency', 'funds', 'gold', 'certificate'];
 
 /** Covering an overspend is a movement: it is never income and never an expense. */
-export function CoverSheet({ open, onClose, amount }: { open: boolean; onClose(): void; amount: number }) {
+export function CoverSheet({ open, onClose, amount, overspent }: { open: boolean; onClose(): void; amount: number; overspent: number }) {
   const { t } = useLocale();
   const money = useMoney();
   const errorText = useErrorText();
@@ -66,7 +66,8 @@ export function CoverSheet({ open, onClose, amount }: { open: boolean; onClose()
         {[
           ...reserves.map((x) => <Row key={x.id} title={t('cover.reserve', { name: isolateName(x.name || t(`commitment.${x.type}`)) })} note={t('cover.reserveNote')} onPress={() => void cover({ from: 'reserve', sourceId: x.id, amount: Math.min(x.reservedSoFar, amount) })} />),
           <Row key="income" title={t('home.gotMoney')} note={t('cover.income')} onPress={() => { onClose(); router.push('/add-money'); }} />,
-          <Row key="borrow" title={t('cover.borrow')} note={t('cover.borrowNote')} onPress={() => void cover({ from: 'borrow', amount })} />,
+          // A new debt covers what was overspent, never the commitments: it would only add to them.
+          overspent > 0 ? <Row key="borrow" title={t('cover.borrow')} note={t('cover.borrowNote')} onPress={() => void cover({ from: 'borrow', amount: overspent })} /> : null,
         ]}
       </Group>
       <Hint text={t('cover.foot')} />

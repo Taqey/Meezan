@@ -5,12 +5,12 @@ namespace Meezan.UnitTests.Application;
 public sealed class FundClassifierTests
 {
     [Theory]
-    [InlineData("صندوق مؤشر EGX30", "EGX30")]
-    [InlineData("EGX 33 Sharia Fund", "EGX33")]
-    [InlineData("صندوق مؤشر EGX70", "EGX70")]
-    [InlineData("EGX100 Tracker", "EGX100")]
-    [InlineData("صندوق EGX35 للأسهم", "EGX35-LV")]
-    public void An_index_in_the_name_means_a_passive_fund(string name, string index) => Assert.Equal(new FundClass("equity", "equity-passive", index), Of(name));
+    [InlineData("صندوق مؤشر EGX30", "EGX30", "egx30")]
+    [InlineData("EGX 33 Sharia Fund", "EGX33", "egx33")]
+    [InlineData("صندوق مؤشر EGX70", "EGX70", "egx70")]
+    [InlineData("EGX100 Tracker", "EGX100", "egx100")]
+    [InlineData("صندوق EGX35 للأسهم", "EGX35-LV", "egx35")]
+    public void An_index_in_the_name_means_a_passive_fund_of_that_index(string name, string index, string leaf) => Assert.Equal(new FundClass("equity", $"equity-passive-{leaf}", index), Of(name));
 
     [Theory]
     [InlineData("صندوق الاستثمار المالي", "sector-financial")]
@@ -47,7 +47,7 @@ public sealed class FundClassifierTests
     [InlineData("capital_preservation", "EGP", "capital-preservation")]
     [InlineData("index", "EGP", "equity")]
     public void The_kind_decides_the_top_and_only_equity_reads_the_name(string kind, string currency, string category) =>
-        Assert.Equal((category, category == "equity" ? "equity-passive" : category), (FundClassifier.Classify(kind, currency, "صندوق EGX30", null, null)!.Top, FundClassifier.Classify(kind, currency, "صندوق EGX30", null, null)!.Category));
+        Assert.Equal((category, category == "equity" ? "equity-passive-egx30" : category), (FundClassifier.Classify(kind, currency, "صندوق EGX30", null, null)!.Top, FundClassifier.Classify(kind, currency, "صندوق EGX30", null, null)!.Category));
 
     [Theory]
     [InlineData(null)]

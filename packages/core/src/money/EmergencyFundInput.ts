@@ -7,6 +7,4 @@ export interface EmergencyFundInput {
   essentials: number;
   monthlyReserve: number;
   saved: number;
-  /** Surplus of the usual month. */
-  surplus: number;
 }

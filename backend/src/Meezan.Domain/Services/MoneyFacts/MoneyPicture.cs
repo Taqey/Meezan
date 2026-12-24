@@ -36,12 +36,16 @@ public sealed class MoneyPicture
         SavingsTotal = facts.Savings.Sum(s => s.Amount);
         SavedForEmergency = facts.Savings.Where(s => s.CountsForEmergency).Sum(s => s.Amount);
         Emergency = EmergencyFund.Calculate(new(
-            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, SavedForEmergency, Usual.Surplus));
+            [.. facts.Income.Select(i => i.Kind)], facts.Dependants, facts.HasSecondIncome, Essentials.Amount, MonthlyReserve, SavedForEmergency));
 
         Pending = UsualIncome > 0 ? [] : [SetupStep.Income];
         TopDebt = Commitments.Where(c => !c.IsFinished && c.YearlyRate > 0).MaxBy(c => c.YearlyRate);
-        MovedThisPeriod = Movements.Any(m => m.Kind == SavingsMovementKind.Transfer);
+        MovedToSavings = -Movements.Where(m => m.Kind is SavingsMovementKind.Transfer or SavingsMovementKind.Leftover).Sum(m => m.InHandChange);
         IsClosed = Movements.Any(m => m.Kind == SavingsMovementKind.Leftover);
+        Transfer = EmergencyTransfer.Calculate(new(
+            [.. facts.Income.Select(i => i.Kind)], Income - facts.CarriedIn, facts.CarriedIn, UsualIncome, Essentials.Amount, Essentials.IsEstimate, MonthlyReserve,
+            Emergency.MonthlyNeed, Emergency.Target, SavedForEmergency, MovedToSavings, TopDebt?.YearlyRate ?? 0));
+        Division = DivideMoney.Calculate(new(Income, InHand, Reserved, Transfer.Due));
     }
 
     public MoneyFacts Facts { get; }
@@ -74,14 +78,30 @@ public sealed class MoneyPicture
     public decimal SavingsTotal { get; }
     public decimal SavedForEmergency { get; }
     public EmergencyFundResult Emergency { get; }
+
+    /// <summary>This month's part of what arrived for the emergency fund.</summary>
+    public EmergencyTransferResult Transfer { get; }
+
+    /// <summary>How the money in hand is divided. Every screen that names the emergency amount takes it from here.</summary>
+    public DivideMoneyResult Division { get; }
+
     public CommitmentPicture? TopDebt { get; }
-    public bool MovedThisPeriod { get; }
+
+    /// <summary>What the user moved this month themselves.</summary>
+    public decimal MovedToSavings { get; }
+
     public bool IsClosed { get; }
 
     /// <summary>Nothing is left over from a month in which nothing arrived.</summary>
     public bool CanHaveLeftover => Payments.Count > 0;
 
     public bool IsReady => Pending.Count == 0;
+
+    /// <summary>The reasons behind the emergency amount, and that spending took from it when it did.</summary>
+    public IReadOnlyList<EmergencyFact> EmergencyFacts => Division.Emergency < Transfer.Due ? [.. Transfer.Facts, EmergencyFact.Spent] : Transfer.Facts;
+
+    /// <summary>At this month's pace.</summary>
+    public int? MonthsToFinish => Transfer.Planned > 0 && SavedForEmergency < Emergency.Target ? (int)Math.Ceiling((Emergency.Target - SavedForEmergency) / Transfer.Planned) : null;
 
     /// <summary>What can move to savings at the end of the month: money in hand that is not reserved.</summary>
     public decimal Left => Math.Max(0, InHand - Reserved);
@@ -93,8 +113,8 @@ public sealed class MoneyPicture
     {
         var due = Commitments.Where(c => !c.IsPaid && !c.IsFinished && c.Fact.DueDayKnown && c.MonthlyReserve > 0).MinBy(c => c.Fact.NextDue)?.Fact;
         return Budget.NextStep.Choose(new(
-            Facts.Today, IsReady, Income, Usual.Surplus, InHand, ExtrasSpent, Limits.ExtrasLimit, Limits.SavingsExpected, Limits.SavingsTarget,
-            Emergency.SuggestedTransfer, MovedThisPeriod, Facts.PlanDone,
+            Facts.Today, IsReady, Income, Usual.Surplus, Division.ToCover, ExtrasSpent, Limits.ExtrasLimit, Limits.SavingsExpected, Limits.SavingsTarget,
+            Division.Emergency, SavedForEmergency >= Emergency.MonthlyNeed, Math.Min(Transfer.ForDebt, Math.Max(0, Division.Left)), Facts.PlanDone,
             due is null ? null : new(nameOf(due), due.Amount, due.NextDue),
             TopDebt is null ? null : new(nameOf(TopDebt.Fact), Rounding.Money(TopDebt.YearlyRate))));
     }

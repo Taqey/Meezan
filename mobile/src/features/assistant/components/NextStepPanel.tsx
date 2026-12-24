@@ -1,13 +1,13 @@
 import type { NextStepDto } from '@meezan/core/contracts/assistant/NextStepDto';
 import type { SetupStep } from '@meezan/core/contracts/money/SetupStep';
 import { router } from 'expo-router';
+import { useMoveToEmergency } from '@/components/money/useMoveToEmergency';
 import { useStepText } from '@/components/money/useStepText';
 import { Btn } from '@/components/ui/Btn';
 import { Panel } from '@/components/ui/Panel';
 import { Txt } from '@/components/ui/Txt';
 import { setupRoute } from '@/lib/money/setupRoute';
 import { useLocale } from '@/providers/useLocale';
-import { useMoveToEmergency } from '../hooks/useMoveToEmergency';
 
 /** The one thing to do now, and the button that does it. */
 export function NextStepPanel({ step, started, pending }: { step: NextStepDto; started: boolean; pending: readonly SetupStep[] }) {

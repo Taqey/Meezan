@@ -76,15 +76,14 @@ public static class FundUpdate
         (numbers.Volatility, numbers.MaxDrawdown, numbers.Consistency) = (analysis.Volatility ?? numbers.Volatility, analysis.MaxDrawdown ?? numbers.MaxDrawdown, analysis.Consistency ?? numbers.Consistency);
     }
 
-    /// <summary>Leaves a hand-made choice alone, and one that is already more exact than the kind of the source, unless the kind itself changed.</summary>
+    /// <summary>Leaves a hand-made choice alone, and one that is already more exact than what the source tells, unless the kind itself changed.</summary>
     public static void ApplyCategory(Fund fund, SourceFund from, IReadOnlyCollection<FundCategory> all, IReadOnlyCollection<MarketIndex> indices, DateTime now)
     {
         if (fund.Category is { Origin: AssignmentOrigin.Manual }) return;
         if (FundClassifier.Classify(from.Kind, from.Currency, from.NameAr, from.NameEn, from.DescriptionAr) is not { } found) return;
         if (all.FirstOrDefault(c => c.Slug == found.Top) is not { } top) return;
-        if (all.FirstOrDefault(c => c.Id == fund.Category?.FundCategoryId) is { } current && current != top && CategoryTree.IsInside(current, top, all)) return;
-
         var category = all.FirstOrDefault(c => c.Slug == found.Category) ?? top;
+        if (all.FirstOrDefault(c => c.Id == fund.Category?.FundCategoryId) is { } current && current != top && CategoryTree.IsInside(current, top, all) && !CategoryTree.IsInside(category, current, all)) return;
         if (fund.Category?.FundCategoryId == category.Id) return;
         fund.Category ??= new FundCategoryAssignment();
         (fund.Category.FundCategoryId, fund.Category.Origin, fund.Category.AssignedAt) = (category.Id, AssignmentOrigin.Auto, now);

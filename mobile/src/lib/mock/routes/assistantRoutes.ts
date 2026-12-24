@@ -43,7 +43,7 @@ export const assistantRoutes: MockRoutes = {
       path: assistantPath({ setupDone: pendingSteps(s).length === 0, usualSurplus: p.usual.surplus, saved: emergencySaved(s), target: p.emergency.target, commitments: s.commitments.length, monthlyReserve: p.monthlyReserve, topDebtRate: debt ? rateOf(debt) : 0, answered, totalQuestions: QUESTIONS, band: answered >= QUESTIONS ? planOf(r).band : undefined }),
     };
   },
-  'GET /assistant/emergency': (r) => { const p = picture(r.state); const { share: _, ...e } = p.emergency; return { ...e, saved: emergencySaved(r.state), movedThisMonth: p.moved > 0, isEstimate: p.essentials.isEstimate || undefined }; },
+  'GET /assistant/emergency': (r) => { const p = picture(r.state); const { share: _, ...e } = p.emergency; const saved = emergencySaved(r.state); return { ...e, saved, suggestedTransfer: p.division.emergency, percent: p.transfer.percent, facts: p.facts, monthsToFinish: p.transfer.planned > 0 && saved < e.target ? Math.ceil((e.target - saved) / p.transfer.planned) : undefined, movedThisMonth: p.moved > 0, isEstimate: p.essentials.isEstimate || undefined }; },
   'GET /assistant/gap': (r) => { const p = picture(r.state); return { shortfall: p.usual.shortfall, essentials: p.essentials.amount, reserved: p.monthlyReserve, usualIncome: usualIncome(r.state) }; },
   'GET /assistant/health': (r) => { const p = picture(r.state); return healthScore({ saved: emergencySaved(r.state), target: p.emergency.target, debtPayments: p.monthlyReserve, usualIncome: usualIncome(r.state), usualSurplus: p.usual.surplus, extrasSpent: p.extrasSpent, extrasLimit: p.limits.extrasLimit }); },
   'GET /assistant/assessment': (r) => ({ answers: r.state.answers, answered: Object.keys(r.state.answers).length, total: QUESTIONS }),

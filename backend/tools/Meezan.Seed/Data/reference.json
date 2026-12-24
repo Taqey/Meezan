@@ -493,20 +493,64 @@
      "sourceSlugs": [
       "active",
       "tracks-egx33"
+     ],
+     "chosenFunds": [
+      "ATE",
+      "AXF",
+      "BEF",
+      "BM4",
+      "EBK",
+      "NHE",
+      "TAM"
      ]
     },
     {
      "slug": "equity-passive",
      "ar": "سلبية",
      "en": "Passive",
-     "noteAr": "بتمشي ورا مؤشر زي EGX 30",
-     "noteEn": "Follows an index such as EGX 30",
-     "sourceSlugs": [
-      "index-egx30",
-      "index-egx33",
-      "index-egx35",
-      "index-egx70",
-      "index-egx100"
+     "noteAr": "بتشتري نفس أسهم مؤشر معيّن، من غير مدير بيختار",
+     "noteEn": "Buys the same shares as an index, with no manager picking",
+     "children": [
+      {
+       "slug": "equity-passive-egx30",
+       "ar": "EGX 30",
+       "en": "EGX 30",
+       "sourceSlugs": [
+        "index-egx30"
+       ]
+      },
+      {
+       "slug": "equity-passive-egx33",
+       "ar": "EGX 33",
+       "en": "EGX 33",
+       "sourceSlugs": [
+        "index-egx33"
+       ]
+      },
+      {
+       "slug": "equity-passive-egx70",
+       "ar": "EGX 70",
+       "en": "EGX 70",
+       "sourceSlugs": [
+        "index-egx70"
+       ]
+      },
+      {
+       "slug": "equity-passive-egx100",
+       "ar": "EGX 100",
+       "en": "EGX 100",
+       "sourceSlugs": [
+        "index-egx100"
+       ]
+      },
+      {
+       "slug": "equity-passive-egx35",
+       "ar": "EGX 35 LV",
+       "en": "EGX 35 LV",
+       "sourceSlugs": [
+        "index-egx35"
+       ]
+      }
      ]
     },
     {

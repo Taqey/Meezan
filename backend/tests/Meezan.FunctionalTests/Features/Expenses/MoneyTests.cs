@@ -18,6 +18,7 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
         // It feeds the plan. No money is in hand until it is recorded.
         var home = (await caller.GetAsync("/home")).Ok().Data;
         Assert.Equal(("recordIncome", 0), (home.Text("nextStep.code"), home.Number("inHand")));
+        Assert.False(home.Has("division"));
     }
 
     [Fact]
@@ -41,6 +42,8 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
         var home = (await caller.GetAsync("/home")).Ok().Data;
         Assert.True(home.GetProperty("ready").GetBoolean());
         Assert.Equal(8000, home.Number("inHand"));
+        Assert.Equal((0, 1600, 20, 6400), (home.Number("division.reserved"), home.Number("division.emergency.amount"), home.Number("division.emergency.percent"), home.Number("division.left")));
+        Assert.Equal("underMonth", home.GetProperty("division").GetProperty("emergency").GetProperty("facts")[0].GetString());
         Assert.Equal(8000, (await caller.GetAsync("/money/setup")).Ok().Data.Number("usualIncome"));
         Assert.Equal(7700, (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 300))).Ok().Data.Number("inHand"));
     }
