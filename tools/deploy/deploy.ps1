@@ -1,6 +1,6 @@
 ﻿# Puts the API on the server. Values are read from a file outside the repository and are never printed.
 #   -Step check      names what is missing in the file and connects to both databases. Changes nothing.
-#   -Step database   creates the new schema and copies the market. Old tables stay as they are.
+#   -Step database   applies waiting migrations, and copies the market the first time. Old tables stay as they are.
 #   -Step package    builds the files of the site into -Out.
 #   -Step backup     downloads the files that run on the server now, next to the settings file.
 #   -Step site       uploads the package. This replaces the running API.

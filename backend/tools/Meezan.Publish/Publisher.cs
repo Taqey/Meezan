@@ -51,7 +51,9 @@ public sealed class Publisher(PublishOptions options)
         await using var transaction = (SqlTransaction)await to.BeginTransactionAsync(cancellationToken);
         foreach (var table in Tables)
         {
-            if (await CountAsync(to, transaction, table, cancellationToken) > 0) throw new InvalidOperationException($"{table} on the server already has rows.");
+            if (await CountAsync(to, transaction, table, cancellationToken) == 0) continue;
+            output.WriteLine($"{table} already has rows, so only the schema was brought up to date.");
+            return;
         }
 
         foreach (var table in Tables) await CopyAsync(from, to, transaction, table, output, cancellationToken);

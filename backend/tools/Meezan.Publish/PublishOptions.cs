@@ -15,7 +15,7 @@ public sealed record PublishOptions(StorageOptions Target, bool Write)
 
     public const string Help = """
         Creates the new schema on a server and copies the market and the reference rows of this machine into it.
-        Accounts and personal money never leave this machine. Nothing on the server is changed or deleted: it stops when the market there has rows.
+        Accounts and personal money never leave this machine. When the market there already has rows, only waiting migrations are applied.
 
         Without a flag it only connects to both sides and counts.
           --i-understand   write to the server
