@@ -11,18 +11,21 @@ import { Txt } from '@/components/ui/Txt';
 import { useLocale } from '@/providers/useLocale';
 import { useChart } from '../hooks/useMarket';
 
-/** A fund is priced once a day at most, so it has no "day". */
-const RANGES: Record<'stocks' | 'funds', readonly ChartRange[]> = {
+type Kind = 'stocks' | 'funds' | 'indices';
+
+/** Funds and indices have one price a day at most, so they have no "day". */
+const RANGES: Record<Kind, readonly ChartRange[]> = {
   stocks: ['day', 'week', 'month', 'sixMonths', 'thisYear', 'year', 'fiveYears'],
   funds: ['week', 'month', 'sixMonths', 'thisYear', 'year', 'fiveYears'],
+  indices: ['week', 'month', 'sixMonths', 'thisYear', 'year', 'fiveYears'],
 };
 /** Longest useful range first: a year, then whatever the history allows. */
 const FIRST: readonly ChartRange[] = ['year', 'thisYear', 'sixMonths', 'month', 'week', 'day'];
 /** A fund opens on this year, the number of the lists. */
-const remembered: Record<'stocks' | 'funds', ChartRange> = { stocks: 'year', funds: 'thisYear' };
+const remembered: Record<Kind, ChartRange> = { stocks: 'year', funds: 'thisYear', indices: 'year' };
 
 /** The price over a range. "Day" of a stock is drawn by the page because there is no intraday data. */
-export function ChartCard({ kind, code, ranges, day }: { kind: 'stocks' | 'funds'; code: string; ranges: readonly ChartRange[]; day?: ReactNode }) {
+export function ChartCard({ kind, code, ranges, day }: { kind: Kind; code: string; ranges: readonly ChartRange[]; day?: ReactNode }) {
   const { t } = useLocale();
   const offered = RANGES[kind].filter((r) => ranges.includes(r));
   const [range, setRange] = useState<ChartRange | undefined>(() => (offered.includes(remembered[kind]) ? remembered[kind] : FIRST.find((r) => offered.includes(r))));
