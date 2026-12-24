@@ -239,8 +239,10 @@ export const fundRow = (f: Fund, lang: Lang, sort: FundSort = 'name'): FundRowDt
 export const fundMatches = (f: Fund, q: string) => { const t = plain(q); return !t || [f.code, f.name.ar, f.name.en].some((x) => plain(x).includes(t)); };
 export const fundPick = (f: Fund, lang: Lang): FundPickDto => ({ code: f.code, name: f.name[lang], logo: f.logo, return1Y: f.y1 });
 
+const source = (f: Fund, range: ChartRange, value?: number) => (value === undefined ? undefined : chartOf(`f:${f.code}`, range) ? 'history' : 'provider');
+
 export function fundDetail(f: Fund, lang: Lang): FundDetailDto {
-  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, changePct: f.change, return1Y: f.y1, return3Y: f.y3, risk: f.risk, maxDrawdown: f.drawdown, volatility: f.volatility, size: f.size, fee: f.fee, minimum: f.minimum, startYear: f.start, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
+  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, priceOn: historyOf(`f:${f.code}`).at(-1)?.day, changePct: f.change, return1Y: f.y1, return1YSource: source(f, 'year', f.y1), return3Y: f.y3, return3YSource: source(f, 'threeYears', f.y3), risk: f.risk, maxDrawdown: f.drawdown, volatility: f.volatility, size: f.size, fee: f.fee, minimum: f.minimum, startYear: f.start, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
 }
 
 export const picksFor = (bucket: Bucket, shariahOnly: boolean, lang: Lang): FundPickDto[] => (data.rec[shariahOnly ? 1 : 0]?.[bucket] ?? []).map(fundOf).filter((f): f is Fund => f !== undefined).slice(0, 6).map((f) => fundPick(f, lang));

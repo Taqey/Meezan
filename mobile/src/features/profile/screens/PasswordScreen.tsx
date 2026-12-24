@@ -41,8 +41,7 @@ export function PasswordScreen() {
     if (!isPassword(next)) { setError(t('password.missing')); return; }
     void run(() => profileApi.changePassword({ current, next }), () => { goBack(); toast(t('password.changed')); }, (cause) => {
       setError(errorText(cause));
-      // The new one already passed the same rules here, so a refusal is about the current one.
-      if (cause instanceof ApiError && cause.status === 400) setStep('now');
+      if (cause instanceof ApiError && cause.code === 'wrongPassword') setStep('now');
     });
   };
   return (

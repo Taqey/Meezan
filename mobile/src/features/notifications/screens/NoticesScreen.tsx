@@ -14,13 +14,13 @@ import { useNoticeText } from '../hooks/useNoticeText';
 import { useNotices } from '../hooks/useNotices';
 import { goBack } from '@/lib/nav/goBack';
 
-const LINKS: Record<NoticeDto['link'], '/commitments' | '/home' | '/month' | '/markets'> = { commitments: '/commitments', home: '/home', month: '/month', market: '/markets' };
+const LINKS: Record<NoticeDto['link'], '/commitments' | '/home' | '/month' | '/markets/favourites'> = { commitments: '/commitments', home: '/home', month: '/month', market: '/markets/favourites' };
 
 export function NoticesScreen() {
   const { t } = useLocale();
   const query = useNotices();
   const words = useNoticeText();
-  const open = (n: NoticeDto) => { const to = LINKS[n.link] ?? '/home'; if (to === '/home' || to === '/markets') router.dismissTo(to); else router.push(to); };
+  const open = (n: NoticeDto) => { const to = LINKS[n.link] ?? '/home'; if (to === '/home') router.dismissTo(to); else router.push(to); };
   return (
     <Screen header={<Header onBack={goBack} end={<LinkBtn title={t('notices.settings')} onPress={() => router.push('/notices/settings')} />} />}>
       <HiddenBanner />

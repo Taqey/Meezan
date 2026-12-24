@@ -14,9 +14,12 @@ import { Logo } from '@/components/ui/Logo';
 import { Row } from '@/components/ui/Row';
 import { Screen } from '@/components/ui/Screen';
 import { Trouble } from '@/components/ui/Trouble';
+import { cairoToday } from '@/lib/dates/cairoToday';
+import { useDates } from '@/lib/dates/useDates';
 import { formatPercent } from '@/lib/format/formatPercent';
 import { useBigMoney } from '@/lib/format/useBigMoney';
 import { isolate } from '@/lib/i18n/isolate';
+import { WatchActions } from '@/components/watch/WatchActions';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { ChartCard } from '../components/ChartCard';
@@ -24,6 +27,7 @@ import { FundDay } from '../components/FundDay';
 import { FundShariahSheet } from '../components/FundShariahSheet';
 import { ShariahBtn } from '../components/ShariahBtn';
 import { SubjectTop } from '../components/SubjectTop';
+import { isOldPrice } from '../hooks/isOldPrice';
 import { useFund, useFundAbout } from '../hooks/useMarket';
 
 const GUTTER = 16;
@@ -37,9 +41,12 @@ export function FundScreen() {
 
 function Details({ fund }: { fund: FundDetailDto }) {
   const { t } = useLocale();
+  const dates = useDates();
   const big = useBigMoney();
   const about = useFundAbout(fund.code).data;
   const [shariah, setShariah] = useState(false);
+  const old = isOldPrice(fund.priceOn, cairoToday());
+  const provider = (source: FundDetailDto['return1YSource']) => (source === 'provider' ? t('fund.fromProvider') : undefined);
   const percent = (v: number) => isolate(formatPercent(v));
   const facts: (readonly [string, string] | null)[] = [
     fund.risk ? [t('fund.risk'), t(`fund.risk.${fund.risk}`)] : null,
@@ -52,15 +59,15 @@ function Details({ fund }: { fund: FundDetailDto }) {
     fund.manager ? [t('fund.manager'), fund.manager] : null,
   ];
   return (
-    <Screen gutter={GUTTER} testID="fund-page" header={<Header onBack={goBack} />}>
-      <SubjectTop logo={fund.logo} letter={fund.name} code={`${fund.code} · ${fund.category}`} name={fund.name} price={fund.price} change={fund.changePct} />
+    <Screen gutter={GUTTER} testID="fund-page" header={<Header onBack={goBack} end={<WatchActions item={{ kind: 'fund', code: fund.code, name: fund.name, logo: fund.logo, price: fund.price, changePct: fund.changePct }} />} />}>
+      <SubjectTop logo={fund.logo} letter={fund.name} code={`${fund.code} · ${fund.category}`} name={fund.name} price={fund.price} change={old ? undefined : fund.changePct} priceNote={fund.priceOn ? t('fund.priceOn', { date: dates.full(fund.priceOn) }) : undefined} />
       <ChartCard kind="funds" code={fund.code} ranges={fund.chartRanges} day={<FundDay code={fund.code} change={fund.changePct} />} />
       <ShariahBtn state={fund.isShariah ? 'compliant' : 'unknown'} text={t(fund.isShariah ? 'shariah.compliant' : 'shariah.fund.no')} onPress={() => setShariah(true)} />
       <View>
         <Heading title={t('fund.data')} />
         <Card style={{ marginTop: 0, paddingVertical: 4 }}>
-          <Fact first title={t('fund.return1Y')} value={<Change value={fund.return1Y} size={17} />} />
-          <Fact title={t('fund.return3Y')} value={<Change value={fund.return3Y} size={17} />} />
+          <Fact first title={t('fund.return1Y')} note={provider(fund.return1YSource)} value={<Change value={fund.return1Y} size={17} />} />
+          <Fact title={t('fund.return3Y')} note={provider(fund.return3YSource)} value={<Change value={fund.return3Y} size={17} />} />
           {facts.filter((x) => x !== null).map(([title, value]) => <Fact key={title} title={title} value={value} />)}
         </Card>
       </View>

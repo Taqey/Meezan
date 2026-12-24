@@ -17,6 +17,8 @@ export const keys = {
   plan: ['me', 'plan'],
   notices: ['me', 'notices'],
   picks: ['me', 'picks'],
+  favourites: ['me', 'favourites'],
+  alerts: ['me', 'alerts'],
   settings: ['me', 'settings'],
   categories: ['reference', 'categories'],
   assumptions: ['reference', 'assumptions'],
