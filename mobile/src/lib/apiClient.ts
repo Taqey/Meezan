@@ -20,5 +20,6 @@ export const api = createApi({
   lang: () => usePreferences.getState().lang,
   session: () => useSession.getState().session,
   onSession: (session) => useSession.getState().save(session),
+  onNeedsDetails: () => useSession.getState().setNeedsDetails(true),
   onReach: (reached) => useConnection.getState().set(reached),
 });

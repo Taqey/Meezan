@@ -38,6 +38,8 @@ export interface MockState {
   verified: boolean;
   twoFactor: boolean;
   details: PersonalDetailsDto;
+  /** Moved from the old site and not completed yet. */
+  needsDetails?: true;
   settings: UserSettingsDto;
   setupDay: Day;
   income: IncomeSourceDto[];

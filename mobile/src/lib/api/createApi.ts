@@ -11,6 +11,8 @@ export interface ApiDeps {
   session(): SessionDto | null;
   /** Called with the new session after a refresh, or null when it ended. */
   onSession(session: SessionDto | null): void;
+  /** The account has to be completed first. The session is still good. */
+  onNeedsDetails(): void;
   /** Tells whether the server answers, for the offline states. */
   onReach(reached: boolean): void;
 }
@@ -50,7 +52,12 @@ export function createApi(deps: ApiDeps): Api {
       const current = deps.session();
       if (!current) return null;
       const response = await reach({ method: 'POST', path: '/auth/refresh', headers: { 'Accept-Language': deps.lang() }, body: { refreshToken: current.refreshToken } });
-      const next = response.status === 200 ? unwrap<SessionDto>(response.body) : null;
+      const refused = response.status === 400 || response.status === 401 || response.status === 403;
+      // A busy or broken server does not sign anyone out; only a refused token does.
+      if (response.status !== 200 && !refused) throw failure(response);
+      const next = refused ? null : unwrap<SessionDto>(response.body);
+      // The person may have left, or someone else signed in, while this was on its way.
+      if (deps.session()?.refreshToken !== current.refreshToken) return deps.session();
       deps.onSession(next);
       return next;
     })().finally(() => { refreshing = null; });
@@ -73,7 +80,11 @@ export function createApi(deps: ApiDeps): Api {
       if (next) response = await attempt(next.accessToken);
     }
     if (response.status === 304 && known) return { status: 200, body: { data: known.data } };
-    if (response.status >= 400) throw failure(response);
+    if (response.status >= 400) {
+      const error = failure(response);
+      if (error.code === 'detailsRequired') deps.onNeedsDetails();
+      throw error;
+    }
     if (method === 'GET' && response.etag) seen.set(key, { etag: response.etag, data: unwrap(response.body) });
     return response;
   };

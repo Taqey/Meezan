@@ -8,7 +8,7 @@ import { monthIndex } from '@/lib/dates/monthIndex';
 import { categoryId } from './categories';
 import type { MockCommitment, MockState } from './MockState';
 
-export type ScenarioName = 'fresh' | 'new' | 'firstDay' | 'year' | 'over' | 'gap' | 'payday' | 'freelance' | 'investor' | 'beginner';
+export type ScenarioName = 'fresh' | 'new' | 'firstDay' | 'year' | 'over' | 'gap' | 'payday' | 'freelance' | 'investor' | 'beginner' | 'moved';
 
 /** A normal month by item, and how the months of the year differ. Numbers from the approved prototype. */
 const MONTH: Record<string, number> = { rent: 7000, cleaning: 350, supermarket: 2600, produce: 950, meat: 1300, bread: 220, coffee: 700, 'eating-out': 1100, delivery: 950, fuel: 1500, taxi: 420, public: 120, cafe: 650, cinema: 250, club: 400, electricity: 450, water: 90, gas: 110, internet: 400, phone: 300, medicine: 250 };
@@ -34,6 +34,7 @@ export function emptyState(): MockState {
 export function scenario(name: ScenarioName): MockState {
   const s = emptyState();
   const today = cairoToday();
+  if (name === 'moved') return { ...s, needsDetails: true };
   if (name === 'fresh' || name === 'new') return s;
   const ready = (income: number, essentials: number) => Object.assign(s, { income: [{ kind: 'salary', usualAmount: income, fromDay: 1, toDay: 3 }], essentials, savingsDone: true });
   const paidOn = (on: Day, amount: number, kind: 'salary' | 'job' = 'salary') => { s.setupDay = monthDay(monthIndex(today) - 11); s.payments.push({ id: 1, clientId: 'seed-pay', kind, amount, on, destination: 'keep', carriedOver: 0 }); };

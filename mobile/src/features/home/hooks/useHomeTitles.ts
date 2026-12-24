@@ -9,7 +9,7 @@ import { useLocale } from '@/providers/useLocale';
 export function useHomeTitles(period: PeriodDto) {
   const { t, count } = useLocale();
   const dates = useDates();
-  const kinds = useAccount().data?.details.incomeKinds ?? ['salary'];
+  const kinds = useAccount().data?.details?.incomeKinds ?? ['salary'];
   const { month, day } = dayParts(period.start);
   const name = dates.month(month);
   const salary = kinds.includes('salary');

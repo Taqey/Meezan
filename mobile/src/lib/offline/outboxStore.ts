@@ -48,6 +48,8 @@ export const useOutbox = create<OutboxState>((set, get) => {
       return { saved: true, result };
     } catch (error) {
       const status = error instanceof ApiError ? error.status : 0;
+      // Another conflict: the account is not complete yet, so the expense keeps waiting.
+      if (error instanceof ApiError && error.code === 'detailsRequired') return { saved: false };
       // The id is ours, so a conflict means an earlier try already arrived.
       if (status === 409) { drop(expense.clientId); return { saved: true }; }
       if (status >= 400 && status < 500 && !RETRY.includes(status)) { drop(expense.clientId); throw error; }

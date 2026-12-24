@@ -23,13 +23,13 @@ export function HomeSetup({ pending }: { pending: readonly SetupStep[] }) {
   const account = useAccount();
   const later = useAskedLater();
   const [locked, setLocked] = useState(false);
-  const total = account.data?.details.incomeKinds.includes('salary') === false ? 4 : 5;
+  const total = account.data?.details?.incomeKinds.includes('salary') === false ? 4 : 5;
   const started = pending.length < total;
   return (
     <TabScreen
       tab={0}
       top={
-        <HomeTop title={t('home.hello', { name: isolateName(account.data?.details.firstName ?? '') })} hasNotices={false}>
+        <HomeTop title={t('home.hello', { name: isolateName(account.data?.details?.firstName ?? '') })} hasNotices={false}>
           <Txt size={32} weight="display" color="onPanel" style={{ marginTop: 14 }}>{t(started ? 'home.setup.resume' : 'home.setup.start')}</Txt>
           <Txt color="panelMuted" style={{ marginTop: 6 }}>{started ? t('home.setup.left', { questions: count('question', pending.length) }) : t('home.setup.note', { n: total })}</Txt>
           <Btn testID="setup-go" kind="green" height={58} title={t('home.setup.go')} style={{ marginTop: 14 }} onPress={() => router.push(setupRoute(pending))} />
