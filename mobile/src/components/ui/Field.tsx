@@ -52,7 +52,7 @@ export function Field({ label, value, onChange, error, good, latin, secret, surf
   return (
     <View style={{ marginTop: 12 }}>
       <Animated.View style={[{ height, borderRadius: 20, backgroundColor: back }, box]}>
-        <Animated.Text numberOfLines={1} pointerEvents="none" style={[{ position: 'absolute', start: 18, end: secret ? 92 : 50, top: short ? 17 : 21, fontFamily: fonts.medium, fontSize: 18, lineHeight: 28, textAlign: 'start' as 'left', transformOrigin: rtl ? 'right' : 'left' }, labelStyle]}>{label}</Animated.Text>
+        <Animated.Text numberOfLines={1} pointerEvents="none" style={[{ position: 'absolute', start: 18, end: secret ? 92 : good === undefined ? 18 : 50, top: short ? 17 : 21, fontFamily: fonts.medium, fontSize: 18, lineHeight: 28, textAlign: 'start' as 'left', transformOrigin: rtl ? 'right' : 'left' }, labelStyle]}>{label}</Animated.Text>
         <TextInput
           {...input} ref={ref} testID={testID} value={value} onChangeText={onChange} accessibilityLabel={label} accessibilityHint={error} secureTextEntry={secret && !shown} autoCapitalize="none" autoCorrect={false} spellCheck={false}
           onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }} selectionColor={c.accent} cursorColor={c.positive} maxFontSizeMultiplier={1.2}

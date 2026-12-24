@@ -37,8 +37,7 @@ interface QuestionScreenProps {
 /** One question, one screen. The kind of answer decides the input: pad, slider, month, day, choices or text. */
 export function QuestionScreen({ question: q, value, onAnswer, onBack, context, middle, end, submit, phase, way }: QuestionScreenProps) {
   const { t } = useLocale();
-  const [amount, setAmount] = useState(typeof value === 'number' ? value : 0);
-  const [fresh, setFresh] = useState(true);
+  const [{ amount }, setTyped] = useState({ amount: typeof value === 'number' ? value : 0, fresh: true });
   const [picked, setPicked] = useState<Answer | undefined>(value);
   const [text, setText] = useState(typeof value === 'string' ? value : '');
   const next = submit ?? t('common.continue');
@@ -52,8 +51,8 @@ export function QuestionScreen({ question: q, value, onAnswer, onBack, context, 
       <Screen
         way={way} header={head} stretch
         footer={<>
-          {q.quick ? <QuickAmounts amounts={q.quick} onPick={(v) => { setAmount(v); setFresh(true); }} /> : null}
-          <NumberPad extra={q.extra ?? '000'} onKey={(key) => { setAmount(typeDigit(amount, key, fresh)); setFresh(false); }} />
+          {q.quick ? <QuickAmounts amounts={q.quick} onPick={(v) => setTyped({ amount: v, fresh: true })} /> : null}
+          <NumberPad extra={q.extra ?? '000'} onKey={(key) => setTyped((now) => ({ amount: typeDigit(now.amount, key, now.fresh), fresh: false }))} />
           <Btn testID="next" title={empty ? t('amount.type') : amount ? next : t('amount.zero')} disabled={empty} phase={phase} onPress={() => onAnswer(amount)} />
         </>}
       >

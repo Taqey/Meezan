@@ -1,11 +1,30 @@
 import type { ShariahState } from '@meezan/core/contracts/market/ShariahState';
+import { View } from 'react-native';
 import { Group } from '@/components/ui/Group';
+import { Icon } from '@/components/ui/icons/Icon';
 import { IconTile } from '@/components/ui/icons/IconTile';
-import { Row } from '@/components/ui/Row';
+import { Tap } from '@/components/ui/Tap';
+import { Txt } from '@/components/ui/Txt';
 import { useLocale } from '@/providers/useLocale';
 
-/** The verdict in one line; its reasons open in a sheet. */
+const COLOR = { compliant: 'positive', nonCompliant: 'negative', unknown: 'muted' } as const;
+
+/** The verdict beside the title, or under it when there is no room. Its reasons open in a sheet. */
 export function ShariahBtn({ state, text, onPress }: { state: ShariahState; text: string; onPress(): void }) {
   const { t } = useLocale();
-  return <Group style={{ marginTop: 12 }}><Row tall testID="shariah" icon={<IconTile kind="shariah" />} title={t('stock.shariah')} note={t('stock.shariahNote')} value={text} valueWeight="semibold" valueColor={state === 'compliant' ? 'positive' : state === 'nonCompliant' ? 'negative' : 'muted'} onPress={onPress} /></Group>;
+  return (
+    <Group style={{ marginTop: 12 }}>
+      <Tap testID="shariah" onPress={onPress} scale={0.99} label={`${t('stock.shariah')}: ${text}. ${t('stock.shariahNote')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 70, paddingVertical: 10, paddingHorizontal: 14 }}>
+        <IconTile kind="shariah" />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', columnGap: 12 }}>
+            <Txt size={18} weight="semibold" line={1.4}>{t('stock.shariah')}</Txt>
+            <Txt size={16} weight="semibold" color={COLOR[state as keyof typeof COLOR] ?? 'muted'}>{text}</Txt>
+          </View>
+          <Txt size={15} color="muted" line={1.4}>{t('stock.shariahNote')}</Txt>
+        </View>
+        <Icon name="chevron" size={18} color="muted" flip />
+      </Tap>
+    </Group>
+  );
 }

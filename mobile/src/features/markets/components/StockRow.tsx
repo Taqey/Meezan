@@ -12,6 +12,7 @@ import { formatNumber } from '@/lib/format/formatNumber';
 import { formatPercent } from '@/lib/format/formatPercent';
 import { useTheme } from '@/providers/useTheme';
 import type { MetricText } from '../hooks/useMetricText';
+import { sameRow } from '../hooks/sameRow';
 import { ListName } from './ListName';
 
 interface StockRowProps {
@@ -45,4 +46,4 @@ export const StockRow = memo(function StockRow({ row, metric, picked, pickLabel,
       </Tap>
     </View>
   );
-});
+}, sameRow);

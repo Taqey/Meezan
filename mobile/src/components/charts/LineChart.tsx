@@ -41,7 +41,9 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
     Gesture.Tap().runOnJS(true).onEnd((e) => at(e.x)),
   );
   const g = scale(values, width || 1, HEIGHT, PAD);
-  const every = values.length > 6 ? 2 : 1;
+  // As many names as fit beside each other.
+  const wide = Math.max(...points.map((p) => p.label.length)) * 6.5 + 6;
+  const every = Math.max(1, Math.ceil((wide * last) / (width - PAD.left - PAD.right || 1)));
   const value = values[selected] ?? 0;
   const x = g.x(selected);
   const bubble = Math.max(64, formatNumber(value).length * 9 + 24);

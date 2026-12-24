@@ -32,8 +32,8 @@ export function ExpenseEntryScreen() {
   const { add, change, remove } = useSaveExpense();
   const { phase, run } = useBusy();
   const [old] = useState(() => useEditedExpense.getState().expense);
-  const [amount, setAmount] = useState(old?.amount ?? 0);
-  const [suggested, setSuggested] = useState(old !== null);
+  // Together, so that the keys and the items never depend on the amount and are not redrawn while typing.
+  const [{ amount }, setTyped] = useState({ amount: old?.amount ?? 0, suggested: old !== null });
   const [kind, setKind] = useState(old?.categoryId);
   const [note, setNote] = useState(old?.note);
   const [on, setOn] = useState(old?.on ?? cairoToday());
@@ -45,7 +45,8 @@ export function ExpenseEntryScreen() {
     setKind(id);
     setNote(own);
     // The last amount paid follows the item until the user types their own.
-    if (!old && (!amount || suggested)) { const last = usual.find((x) => x.categoryId === id)?.lastAmount ?? 0; setAmount(last); setSuggested(last > 0); }
+    const last = usual.find((x) => x.categoryId === id)?.lastAmount ?? 0;
+    if (!old) setTyped((now) => (!now.amount || now.suggested ? { amount: last, suggested: last > 0 } : now));
   };
   const name = note || (kind === undefined ? '' : (byId(kind)?.name ?? ''));
   const ready = amount > 0 && kind !== undefined;
@@ -76,7 +77,7 @@ export function ExpenseEntryScreen() {
             {usual.map((x) => <Chip key={x.categoryId} testID={`usual-${byId(x.categoryId)?.slug}`} title={x.name} extra={x.lastAmount ? formatNumber(x.lastAmount) : undefined} on={kind === x.categoryId} fill="accent" onColor="onAccent" onPress={() => choose(x.categoryId)} />)}
           </View>
           <DaySwitch value={on} onChange={setOn} />
-          <NumberPad extra="00" onKey={(key) => { setAmount(typeDigit(amount, key, suggested)); setSuggested(false); }} />
+          <NumberPad extra="00" onKey={(key) => setTyped((now) => ({ amount: typeDigit(now.amount, key, now.suggested), suggested: false }))} />
           <Btn testID="save" kind="green" title={title} disabled={!ready} phase={phase} onPress={save} />
         </View>
       }

@@ -1272,7 +1272,7 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'stocks.picked': "You picked {stocks}",
   'stocks.remove': "Remove {name} from my portfolio",
   'stocks.removed': "Removed from your portfolio.",
-  'stocks.search': "Search by stock name or code",
+  'stocks.search': "Stock name or code",
   'stocks.searchAll': "Search all stocks",
   'stocks.sectors': "Sectors",
   'stocks.shariah': "Shariah-compliant",
