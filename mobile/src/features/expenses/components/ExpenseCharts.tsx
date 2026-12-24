@@ -11,10 +11,10 @@ import { useLocale } from '@/providers/useLocale';
 import { PeriodCard } from './PeriodCard';
 import { SpendingCard } from './SpendingCard';
 
-/** Week, month or year scopes both cards; the donut follows the period picked on the line. */
-export function ExpenseCharts() {
+/** Day, week, month or year scopes both cards; the donut follows the period picked on the line. */
+export function ExpenseCharts({ first = 'month' }: { first?: StatsUnit }) {
   const { t } = useLocale();
-  const [unit, setUnit] = useState<StatsUnit>('month');
+  const [unit, setUnit] = useState<StatsUnit>(first);
   const [picked, setPicked] = useState<number | null>(null);
   const stats = useStats(unit);
   const setup = useMoneySetup();
@@ -23,7 +23,7 @@ export function ExpenseCharts() {
   const period = stats.data?.periods[at];
   return (
     <View>
-      <Segmented label={t('expenses.unit')} value={unit} onChange={(u) => { setUnit(u); setPicked(null); }} options={[{ key: 'week', title: t('expenses.unit.week') }, { key: 'month', title: t('expenses.unit.month') }, { key: 'year', title: t('expenses.unit.year') }]} />
+      <Segmented label={t('expenses.unit')} value={unit} onChange={(u) => { setUnit(u); setPicked(null); }} options={[{ key: 'day', title: t('expenses.unit.day') }, { key: 'week', title: t('expenses.unit.week') }, { key: 'month', title: t('expenses.unit.month') }, { key: 'year', title: t('expenses.unit.year') }]} />
       {stats.data && period ? (
         <>
           <PeriodCard stats={stats.data} reserve={setup.data ? reserve : 0} selected={at} onSelect={setPicked} />

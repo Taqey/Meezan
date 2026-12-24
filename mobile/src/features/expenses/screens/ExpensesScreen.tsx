@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { ExpenseFeed } from '@/components/money/ExpenseFeed';
 import { Btn } from '@/components/ui/Btn';
-import { Card } from '@/components/ui/Card';
 import { Group } from '@/components/ui/Group';
 import { Heading } from '@/components/ui/Heading';
 import { HiddenBanner } from '@/components/ui/HiddenBanner';
@@ -54,14 +53,12 @@ function Ready() {
   return (
     <TabScreen tab={TAB} title={t('dock.expenses')} end={<Btn testID="add-expense" title={t('home.addExpense')} height={44} size={15} paired style={{ width: 132 }} onPress={() => router.push('/expense')} />}>
       <HiddenBanner />
-      {compares || !stats.data ? <ExpenseCharts /> : (
+      {compares || !stats.data ? <ExpenseCharts key="year" /> : (
         <View>
           <Txt>{t('expenses.spentIn', { month: month(dayParts(cairoToday()).month) })}</Txt>
           <RollingNumber personal value={now} size={84} />
-          <Card style={{ paddingVertical: 24, paddingHorizontal: 20 }}>
-            <Txt align="center">{t('expenses.firstMonth')}</Txt>
-            <LinkBtn testID="example" title={t('expenses.example')} style={{ marginTop: 6 }} onPress={() => router.push('/expense/example')} />
-          </Card>
+          <ExpenseCharts key="month" first="day" />
+          <LinkBtn testID="example" title={t('expenses.example')} style={{ marginTop: 6 }} onPress={() => router.push('/expense/example')} />
         </View>
       )}
       <Group style={{ marginTop: 12 }}><Row testID="notebook" title={t('expenses.notebook')} note={t('expenses.notebookNote')} onPress={() => router.push('/expense/notebook')} /></Group>

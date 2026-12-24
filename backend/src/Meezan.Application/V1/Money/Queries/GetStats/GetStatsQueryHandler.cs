@@ -19,7 +19,7 @@ public sealed class GetStatsQueryHandler(IMoneyReadService money, ICurrentUser c
         var month = MoneyPicture.From(await money.GetFactsAsync(userId, today, cancellationToken)).Period.Start;
         var history = await money.GetSpendingAsync(userId, StatsPeriods.From(request.Unit, today, month), StatsPeriods.LeavesOutRent(request.Unit), cancellationToken);
         var starts = StatsPeriods.Starts(request.Unit, today, month, history.MonthStarts);
-        var stats = SpendingStats.Build(starts, [.. history.Days.Select(d => (d.On, d.Total))], today);
+        var stats = SpendingStats.Build(starts, [.. history.Days.Select(d => (d.On, d.Total))], today, StatsPeriods.AtLeast(request.Unit));
         return ApiResponse<StatsDto>.Success(new(request.Unit, stats.Average, [.. stats.Periods.Select(p => new StatsPeriodDto(StatsPeriods.Key(p.Start), p.Start, p.Total))], stats.CompareWith), Messages.Done);
     }
 }

@@ -1,3 +1,3 @@
 namespace Meezan.Application.V1.Contracts.Money;
 
-public enum StatsUnit { Week, Month, Year }
+public enum StatsUnit { Day, Week, Month, Year }

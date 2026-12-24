@@ -16,7 +16,7 @@ namespace Meezan.WebApi.Controllers.V1;
 [Authorize]
 public sealed class StatsController(IMediator mediator, ILogger<StatsController> logger) : ControllerBase
 {
-    /// <summary>Totals by week, month or year, with the average.</summary>
+    /// <summary>Totals by day, week, month or year, with the average.</summary>
     [HttpGet]
     [ProducesResponseType<ApiHttpResponse<StatsDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]

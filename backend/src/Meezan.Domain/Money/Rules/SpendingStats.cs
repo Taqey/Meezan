@@ -3,13 +3,16 @@ namespace Meezan.Domain.Money.Rules;
 /// <summary>Spending by period, oldest first. The last period is still running.</summary>
 public static class SpendingStats
 {
-    public static SpendingStatsResult Build(IReadOnlyList<DateOnly> starts, IReadOnlyCollection<(DateOnly Day, decimal Amount)> spending, DateOnly today)
+    public static SpendingStatsResult Build(IReadOnlyList<DateOnly> starts, IReadOnlyCollection<(DateOnly Day, decimal Amount)> spending, DateOnly today, int atLeast = 1)
     {
         var totals = MonthBounds.Totals(starts, spending);
+        if (totals.Count < atLeast) totals = [.. Enumerable.Repeat(0m, Math.Min(atLeast, starts.Count) - totals.Count), .. totals];
         var shown = starts.TakeLast(totals.Count).ToList();
         var average = StatsAverage.Calculate(totals.Select((total, i) => new PeriodTotal(total, IsComplete: i < totals.Count - 1)));
         return new([.. shown.Zip(totals)], average, SameDaysBefore(starts, spending, today));
     }
+
+    public static IReadOnlyList<DateOnly> DayStarts(DateOnly today, int count) => [.. Enumerable.Range(1, count).Select(i => today.AddDays(i - count))];
 
     /// <summary>The Egyptian week: Saturday to Friday.</summary>
     public static IReadOnlyList<DateOnly> WeekStarts(DateOnly today, int count)

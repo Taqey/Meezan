@@ -1,1 +1,1 @@
-export type StatsUnit = 'week' | 'month' | 'year';
+export type StatsUnit = 'day' | 'week' | 'month' | 'year';

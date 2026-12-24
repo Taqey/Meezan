@@ -24,7 +24,7 @@ export function PeriodCard({ stats, reserve, selected, onSelect }: { stats: Stat
   const [table, setTable] = useState(false);
   const { periods, now, compare } = useStatsView(stats, selected);
   if (!now) return null;
-  const note = stats.unit === 'week' ? t('expenses.noRent') : stats.unit === 'month' && reserve ? t('expenses.noCommitments', { amount: money(reserve) }) : '';
+  const note = stats.unit === 'week' || stats.unit === 'day' ? t('expenses.noRent') : stats.unit === 'month' && reserve ? t('expenses.noCommitments', { amount: money(reserve) }) : '';
   return (
     <Card style={{ paddingTop: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -33,7 +33,7 @@ export function PeriodCard({ stats, reserve, selected, onSelect }: { stats: Stat
       <RollingNumber personal value={now.value} size={64} />
       <View style={{ minHeight: 28 }}>{compare ? <Compare now={now.value} before={compare.before} name={compare.name} /> : null}</View>
       {note ? <Hint text={note} style={{ marginTop: 2 }} /> : null}
-      {periods.length < 2 ? <Txt style={{ paddingVertical: 14 }}>{t('expenses.needYear')}</Txt> : table ? (
+      {periods.length < 2 ? <Txt style={{ paddingVertical: 14 }}>{t(stats.unit === 'year' ? 'expenses.needYear' : 'expenses.needMore')}</Txt> : table ? (
         <Enter key="table" from="below" distance={14}><PeriodTable periods={periods} average={stats.average} selected={selected} onSelect={onSelect} /></Enter>
       ) : (
         <View>

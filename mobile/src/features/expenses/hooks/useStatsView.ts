@@ -24,6 +24,7 @@ export function useStatsView(stats: StatsDto, selected: number) {
     if (stats.unit === 'year') return { key: p.key, label: p.key, name: p.key, value: p.total };
     if (stats.unit === 'month') return { key: p.key, label: dates.month(month), name: dates.month(month), value: p.total };
     const date = dates.plain(p.start);
+    if (stats.unit === 'day') return { key: p.key, label: String(day), name: i === last ? t('expenses.today') : date, value: p.total };
     return { key: p.key, label: `${day} ${dates.month(month)}`, name: i === last ? t('expenses.thisWeek') : t('expenses.weekOf', { date }), value: p.total };
   };
   const periods = stats.periods.map(view);

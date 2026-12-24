@@ -28,6 +28,18 @@ public sealed class StatsTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
+    public async Task Days_have_a_shape_from_the_first_expense()
+    {
+        var caller = await SalariedAsync();
+        (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 200))).Ok();
+
+        var days = (await caller.GetAsync("/money/stats?unit=day")).Ok().Data.GetProperty("periods").EnumerateArray().ToList();
+        Assert.Equal([0, 0, 0, 0, 0, 0, 200], days.Select(p => p.Number("total")));
+        Assert.Equal("2026-12-24", days[^1].Text("key"));
+        Assert.Equal(200, (await caller.GetAsync("/money/stats/breakdown?unit=day&key=2026-12-24")).Ok().Data[0].Number("total"));
+    }
+
+    [Fact]
     public async Task A_month_is_split_by_group_then_by_item()
     {
         var caller = await SpenderAsync();
