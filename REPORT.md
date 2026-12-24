@@ -71,7 +71,7 @@ The old and new pages hold different numbers of rows, so the list comparison is 
 ## Not done or not verified
 
 - **Not tried on a real phone:** fingerprint, screen reader, sharing the PDF and CSV, and speed.
-- **No APK was built.** The steps are in `mobile/README.md` but have not been run. Publishing on Google Play needs your account.
+- **Test APKs were built** after this report was first written: the full path was run in a release build on an emulator. Publishing on Google Play still needs your account and signing key.
 - **Phone push notifications** need a Firebase account. Notices inside the app work.
 - **Updating prices from the sources** was tested on recorded answers, not on the live sources. Every job is off until you turn it on.
 - **The new website, the admin screens and the AI statement reader** were not started, because their designs are not approved. The admin API is ready.
