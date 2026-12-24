@@ -1,6 +1,6 @@
 using Meezan.Application.Common.Interfaces.Persistence.V1;
 
-namespace Meezan.Seed.Market;
+namespace Meezan.Application.V1.Admin.Sync.Helpers;
 
 /// <summary>Removes what cannot be a real price, and nothing else: a level that stays is a split or a payout, not a mistake.</summary>
 public static class PriceCleaner

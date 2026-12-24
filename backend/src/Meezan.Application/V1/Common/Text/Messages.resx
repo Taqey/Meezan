@@ -169,4 +169,14 @@
   <data name="Place_moneyMarket" xml:space="preserve"><value>صندوق نقدي</value></data>
   <data name="Place_equityFund" xml:space="preserve"><value>صندوق أسهم</value></data>
   <data name="Place_stocks" xml:space="preserve"><value>أسهم</value></data>
+  <data name="CategorySlugRule" xml:space="preserve"><value>المعرّف حروف إنجليزي صغيرة وأرقام وشرطة، لحد 60.</value></data>
+  <data name="CategorySlugTaken" xml:space="preserve"><value>المعرّف ده مستخدم قبل كده.</value></data>
+  <data name="CategoryNamesRule" xml:space="preserve"><value>اكتب الاسم بالعربي والإنجليزي، لحد 100 حرف.</value></data>
+  <data name="CategoryParentRule" xml:space="preserve"><value>النوع ده ماينفعش يبقى تحت نفسه أو تحت حاجة جواه.</value></data>
+  <data name="CategoryNotEmpty" xml:space="preserve"><value>النوع ده فيه صناديق أو أنواع تانية. اختار تتنقل لفين.</value></data>
+  <data name="FundCodesRule" xml:space="preserve"><value>ابعت من كود صندوق واحد لـ 200.</value></data>
+  <data name="FundBodyRule" xml:space="preserve"><value>راجع بيانات الصندوق.</value></data>
+  <data name="AuditRule" xml:space="preserve"><value>اختار نوع السجل.</value></data>
+  <data name="FewFundsRule" xml:space="preserve"><value>ابعت من صندوق واحد لـ 3 صناديق في المرة.</value></data>
+  <data name="DetailsRequired" xml:space="preserve"><value>كمّل بياناتك ووافق على الشروط الأول.</value></data>
 </root>

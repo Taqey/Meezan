@@ -6,7 +6,8 @@ internal sealed class AccountRow
 {
     public string Email { get; init; } = string.Empty;
     public bool TwoFactorEnabled { get; init; }
-    public string FirstName { get; init; } = string.Empty;
+    /// <summary>Null when the details are not complete yet.</summary>
+    public string? FirstName { get; init; }
     public string LastName { get; init; } = string.Empty;
     public int BirthYear { get; init; }
     public Gender Gender { get; init; }

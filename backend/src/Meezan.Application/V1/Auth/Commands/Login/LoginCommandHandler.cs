@@ -28,7 +28,7 @@ public sealed class LoginCommandHandler(IUnitOfWork work, IUserAccounts accounts
 
         if (user.TwoFactorEnabled) return ApiResponse<LoginResultDto>.Success(new(ChallengeToken: tokens.CreateChallenge(user.Id)), Messages.Done);
 
-        var session = SessionStart.Queue(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), time.UtcNow());
+        var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), time.UtcNow(), cancellationToken);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<LoginResultDto>.Success(new(session), Messages.Done);
     }

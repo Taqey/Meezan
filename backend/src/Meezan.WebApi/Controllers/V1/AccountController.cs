@@ -22,22 +22,25 @@ namespace Meezan.WebApi.Controllers.V1;
 public sealed class AccountController(IMediator mediator, ILogger<AccountController> logger) : ControllerBase
 {
     /// <summary>The account and personal details.</summary>
+    [OpenWithoutDetails]
     [HttpGet("me")]
     [ProducesResponseType<ApiHttpResponse<AccountDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ApiHttpResponse<AccountDto>>> GetAccount(CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new GetAccountQuery(), cancellationToken), logger);
 
-    /// <summary>Changes the personal details.</summary>
+    /// <summary>Changes the personal details, or completes them for an account moved from the old site.</summary>
+    [OpenWithoutDetails]
     [HttpPut("me")]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
-    public async Task<ActionResult<ApiHttpMessageResponse>> UpdateAccount(PersonalDetailsDto body, CancellationToken cancellationToken) =>
+    public async Task<ActionResult<ApiHttpMessageResponse>> UpdateAccount(UpdateAccountBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new UpdateAccountCommand(body), cancellationToken), logger);
 
     /// <summary>Deletes the account and everything in it, for good.</summary>
     [EnableRateLimiting(RateLimits.Auth)]
+    [OpenWithoutDetails]
     [HttpDelete("me")]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]

@@ -20,8 +20,7 @@ public static class ExportBlocks
 
     public static void Profile(CsvFile file, AccountDto account, MoneyFacts facts)
     {
-        var details = account.Details;
-        file.Block(Title("Profile"), Titles("Name", "Email", "BirthYear", "Dependants"), [[$"{details.FirstName} {details.LastName}", account.Email, details.BirthYear, details.Dependants]]);
+        if (account.Details is { } details) file.Block(Title("Profile"), Titles("Name", "Email", "BirthYear", "Dependants"), [[$"{details.FirstName} {details.LastName}", account.Email, details.BirthYear, details.Dependants]]);
         file.Block(Title("Income"), Titles("Category", "Amount"), facts.Income.Select(i => new object?[] { Messages.Get($"Income_{i.Kind}"), i.UsualAmount }));
     }
 

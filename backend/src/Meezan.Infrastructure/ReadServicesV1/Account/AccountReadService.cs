@@ -11,7 +11,7 @@ internal sealed class AccountReadService(ISqlConnectionFactory connections, IApp
 {
     private const string AccountSql = """
         SELECT u.Email, u.TwoFactorEnabled, d.FirstName, d.LastName, d.BirthYear, d.Gender, d.Dependants, d.HasSecondIncome
-        FROM [identity].Users u JOIN [identity].PersonalDetails d ON d.UserId = u.Id WHERE u.Id = @UserId;
+        FROM [identity].Users u LEFT JOIN [identity].PersonalDetails d ON d.UserId = u.Id WHERE u.Id = @UserId;
 
         SELECT i.Kind FROM money.IncomeSources i WHERE i.UserId = @UserId ORDER BY i.Id;
         """;
@@ -26,11 +26,20 @@ internal sealed class AccountReadService(ISqlConnectionFactory connections, IApp
         FROM app.UserSettings s WHERE s.UserId = @UserId;
         """;
 
+    private const string NeedsDetailsSql = """
+        SELECT u.Id FROM [identity].Users u WHERE u.Id = @UserId AND NOT EXISTS (SELECT 1 FROM [identity].PersonalDetails d WHERE d.UserId = u.Id);
+        """;
+
+    public async Task<bool> NeedsDetailsAsync(string userId, CancellationToken cancellationToken = default) =>
+        await cache.ReadAsync(connections, $"account:needs-details:{CacheTags.User(userId)}", CachePolicy.User, [CacheTags.User(userId)], async (connection, token) =>
+            await ReadSql.FirstAsync<string>(connection, NeedsDetailsSql, new { UserId = userId }, token) is not null, cancellationToken);
+
     public async Task<AccountDto?> GetAccountAsync(string userId, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         await using var grid = await ReadSql.QueryManyAsync(connection, AccountSql, new { UserId = userId }, null, cancellationToken);
         if (await grid.ReadFirstOrDefaultAsync<AccountRow>() is not { } row) return null;
+        if (row.FirstName is null) return new(row.Email, row.TwoFactorEnabled, NeedsDetails: true);
 
         var kinds = (await grid.ReadAsync<string>()).Select(kind => Enum.Parse<IncomeKind>(kind, ignoreCase: true)).ToList();
         return new(row.Email, row.TwoFactorEnabled, new(row.FirstName, row.LastName, row.BirthYear, row.Gender, kinds, row.Dependants, row.HasSecondIncome));

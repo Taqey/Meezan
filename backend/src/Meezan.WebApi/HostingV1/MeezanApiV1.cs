@@ -92,7 +92,7 @@ public static class MeezanApiV1
     private static void AddControllers(IServiceCollection services)
     {
         services.ConfigureHttpJsonOptions(options => UseContractJson(options.SerializerOptions));
-        services.AddControllers()
+        services.AddControllers(options => options.Filters.Add<DetailsFilter>())
             .ConfigureApplicationPartManager(parts =>
             {
                 foreach (var provider in parts.FeatureProviders.OfType<ControllerFeatureProvider>().ToList()) parts.FeatureProviders.Remove(provider);
