@@ -22,7 +22,7 @@ public sealed class VerifyEmailCommandHandler(IUnitOfWork work, IUserAccounts ac
         if (check == SecretCheck.Wrong) return ApiResponse<SessionDto>.Failure(Messages.CodeWrong);
 
         await accounts.ConfirmEmailAsync(user.Id);
-        var session = SessionStart.Queue(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), time.UtcNow());
+        var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(user.Id), Guid.CreateVersion7(), time.UtcNow(), cancellationToken);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<SessionDto>.Success(session, Messages.Done);
     }

@@ -3,5 +3,7 @@ import type { PersonalDetailsDto } from './PersonalDetailsDto';
 export interface AccountDto {
   email: string;
   twoFactorEnabled: boolean;
-  details: PersonalDetailsDto;
+  /** Missing exactly when `needsDetails` is true. */
+  details?: PersonalDetailsDto;
+  needsDetails?: true;
 }

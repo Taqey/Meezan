@@ -7,6 +7,7 @@ using Meezan.Application.V1.Admin.Sync.Interfaces;
 using Meezan.Infrastructure.AdminV1.Files;
 using Meezan.Infrastructure.AdminV1.Jobs;
 using Meezan.Infrastructure.AdminV1.Sources;
+using Meezan.Infrastructure.Funds.Clients;
 using Meezan.Infrastructure.Integrations.Excel;
 using Meezan.Infrastructure.Integrations.Scraping.Clients;
 using Meezan.Infrastructure.Integrations.Shariah.Clients;
@@ -44,11 +45,14 @@ public static class DependencyInjection
         AddClient<TradingViewScanner>(services);
         AddClient<StartaPrices>(services);
         AddClient<MubasherScraperClient>(services);
+        AddClient<SndukFundClient>(services);
         services.AddHttpClient<IShariahSourceClient, ShariahSourceClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>().AddHttpMessageHandler<RawImportHandler>();
         services.AddSingleton<IIndexSocket, TradingViewIndexSocket>();
         services.AddTransient<IQuoteSource, QuoteSource>();
         services.AddTransient<IAccountsSource, AccountsSource>();
         services.AddTransient<IIndexValueSource, IndexValueSource>();
+        services.AddTransient<IFundSource, SndukFunds>();
+        services.AddTransient<IPriceGaps, PriceGaps>();
         services.AddTransient<IShariahFeed, ShariahFeed>();
     }
 

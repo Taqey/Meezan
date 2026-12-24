@@ -28,7 +28,7 @@ public sealed class TwoFactorLoginCommandHandler(IUnitOfWork work, IUserAccounts
             if (check == SecretCheck.Wrong) return ApiResponse<SessionDto>.Failure(Messages.CodeWrong);
         }
 
-        var session = SessionStart.Queue(work, tokens, user, await accounts.GetRolesAsync(userId), Guid.CreateVersion7(), now);
+        var session = await SessionStart.QueueAsync(work, tokens, user, await accounts.GetRolesAsync(userId), Guid.CreateVersion7(), now, cancellationToken);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<SessionDto>.Success(session, Messages.Done);
     }

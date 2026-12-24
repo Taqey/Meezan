@@ -14,27 +14,9 @@ internal sealed class ReferenceSeeder(MeezanDbContext sql, SourceFiles files, Se
 {
     private const string AdminRole = "Admin";
 
-    /// <summary>Settings of the live site, and the assumption each one feeds.</summary>
-    private static readonly (string Setting, string Key)[] FromSettings =
-    [
-        ("ASSISTANT_INFLATION_RATE", AssumptionKeys.Inflation),
-        ("ASSISTANT_DEBT_REF_RATE", AssumptionKeys.ReferenceRate),
-        ("ASSISTANT_DEBT_MARGIN", AssumptionKeys.DebtMargin),
-        ("ASSISTANT_DTI_GREEN", AssumptionKeys.DtiSafe),
-        ("ASSISTANT_DTI_YELLOW", AssumptionKeys.DtiCaution),
-        ("ASSISTANT_DTI_ORANGE", AssumptionKeys.DtiHigh),
-        ("PUBLIC_RISK_FREE_RATE_NET", AssumptionKeys.RiskFreeNet),
-        ("PUBLIC_RISK_FREE_RATE_GROSS", AssumptionKeys.RiskFreeGross),
-        ("ASSISTANT_RET_INDEX", AssumptionKeys.ReturnPrefix + "core"),
-        ("ASSISTANT_RET_INDEX", AssumptionKeys.ReturnPrefix + "sat"),
-        ("ASSISTANT_RET_FI", AssumptionKeys.ReturnPrefix + "fi"),
-        ("ASSISTANT_RET_FI", AssumptionKeys.ReturnPrefix + "capital_preservation"),
-        ("ASSISTANT_RET_GOLD", AssumptionKeys.ReturnPrefix + "gold")
-    ];
-
     public async Task RunAsync(CancellationToken cancellationToken)
     {
-        var reference = files.Repository("backend", "tools", "Meezan.Seed", "Data", "reference.json");
+        var reference = ReferenceFile.Read();
         await SeedExpenseCategoriesAsync(reference, cancellationToken);
         await SeedFundCategoriesAsync(reference, cancellationToken);
         await SeedSectorsAsync(reference, cancellationToken);
@@ -146,7 +128,7 @@ internal sealed class ReferenceSeeder(MeezanDbContext sql, SourceFiles files, Se
     private async Task SeedAssumptionsAsync(CancellationToken cancellationToken)
     {
         var settings = files.Market("set.json");
-        foreach (var (setting, key) in FromSettings)
+        foreach (var (setting, key) in AssumptionSettings.All)
         {
             await SetAsync(key, decimal.Parse(settings.RequiredText(setting), System.Globalization.CultureInfo.InvariantCulture), $"meezaan.runasp.net settings, {setting}");
         }

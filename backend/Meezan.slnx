@@ -6,6 +6,7 @@
     <Project Path="src/Meezan.WebApi/Meezan.WebApi.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/Meezan.Migrate/Meezan.Migrate.csproj" />
     <Project Path="tools/Meezan.Seed/Meezan.Seed.csproj" />
   </Folder>
   <Folder Name="/tests/">

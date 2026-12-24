@@ -11,6 +11,9 @@ internal static class CachePolicies
     private static readonly FusionCacheEntryOptions Reference = Shared(TimeSpan.FromHours(1), TimeSpan.FromDays(7));
     private static readonly FusionCacheEntryOptions User = new(TimeSpan.FromMinutes(1));
 
+    /// <summary>Only in this process: every server looks up its own markers.</summary>
+    public static readonly FusionCacheEntryOptions Marker = new FusionCacheEntryOptions(TimeSpan.FromHours(1)).SetSkipDistributedCache(true, true);
+
     public static FusionCacheEntryOptions For(CachePolicy policy) => policy switch
     {
         CachePolicy.Market or CachePolicy.Detail => Market,

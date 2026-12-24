@@ -169,4 +169,14 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Place_moneyMarket" xml:space="preserve"><value>Money market fund</value></data>
   <data name="Place_equityFund" xml:space="preserve"><value>Stock fund</value></data>
   <data name="Place_stocks" xml:space="preserve"><value>Stocks</value></data>
+  <data name="CategorySlugRule" xml:space="preserve"><value>The slug takes lowercase letters, digits and dashes, up to 60.</value></data>
+  <data name="CategorySlugTaken" xml:space="preserve"><value>This slug is already used.</value></data>
+  <data name="CategoryNamesRule" xml:space="preserve"><value>Write the name in Arabic and English, up to 100 letters.</value></data>
+  <data name="CategoryParentRule" xml:space="preserve"><value>A category cannot sit under itself or under something inside it.</value></data>
+  <data name="CategoryNotEmpty" xml:space="preserve"><value>This category holds funds or other categories. Choose where they go.</value></data>
+  <data name="FundCodesRule" xml:space="preserve"><value>Send from 1 to 200 fund codes.</value></data>
+  <data name="FundBodyRule" xml:space="preserve"><value>Check the details of the fund.</value></data>
+  <data name="AuditRule" xml:space="preserve"><value>Choose which log to read.</value></data>
+  <data name="FewFundsRule" xml:space="preserve"><value>Send from 1 to 3 funds at a time.</value></data>
+  <data name="DetailsRequired" xml:space="preserve"><value>Complete your details and accept the terms first.</value></data>
 </root>
