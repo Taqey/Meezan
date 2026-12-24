@@ -1,4 +1,6 @@
 import type { HomeDto } from '@meezan/core/contracts/money/HomeDto';
+import type { MoneyDivisionDto } from '@meezan/core/contracts/money/MoneyDivisionDto';
+import { divideMoney } from '@meezan/core/money/divideMoney';
 import type { FeedItem } from '@/components/money/ExpenseFeed';
 import { useCategories } from '@/lib/expenses/useCategories';
 import { useOutbox } from '@/lib/offline/outboxStore';
@@ -13,8 +15,15 @@ export function useHomeNumbers(home: HomeDto) {
   const essentials = now.filter((x) => byId(x.categoryId)?.isEssential).reduce((sum, x) => sum + x.amount, 0);
   const extras = now.reduce((sum, x) => sum + x.amount, 0) - essentials;
   const recent: FeedItem[] = [...waiting, ...home.recentExpenses.filter((x) => !waiting.some((w) => w.clientId === x.clientId))].sort((a, b) => b.on.localeCompare(a.on));
+  const inHand = home.inHand - essentials - extras;
+  const due = home.division?.emergency?.amount ?? 0;
+  const { emergency, left, toCover } = divideMoney({ income: home.limits.income, inHand, reserved: home.division?.reserved ?? 0, emergencyDue: due });
+  const part = home.division?.emergency;
+  const division: MoneyDivisionDto | undefined = home.division && { reserved: home.division.reserved, left, emergency: part && { ...part, amount: emergency, facts: emergency < due && !part.facts.includes('spent') ? [...part.facts, 'spent'] : part.facts } };
   return {
-    inHand: home.inHand - essentials - extras,
+    inHand,
+    division,
+    toCover,
     essentialsSpent: home.limits.essentialsSpent + essentials,
     extrasSpent: home.limits.extrasSpent + extras,
     recent: recent.slice(0, SHOWN),

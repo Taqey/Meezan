@@ -29,7 +29,7 @@ export function useStepText(): (step: NextStepDto, options?: { started?: boolean
       case 'coverOverspend': return text(t('step.cover.title', { amount }), t('step.cover.note'), t('home.cover'));
       case 'slowExtras': return text(t('home.overExtras', { amount }), `${(step.savingsExpected ?? 0) < (step.savingsTarget ?? 0) ? `${t('home.savingsWillBe', { expected: money(step.savingsExpected ?? 0), target: money(step.savingsTarget ?? 0) })} ` : ''}${t('step.slow.note')}`, t('step.slow.action'));
       case 'dueSoon': return text(t('step.due.title', { name, amount }), t('step.due.note', { when: step.on ? due(step.on) : '' }), t('step.seeCommitments'));
-      case 'payHighDebt': return text(t('step.debt.title', { name }), t('step.debt.note', { rate: isolate(formatPercent(step.rate ?? 0, { digits: 1 })) }), t('step.seeCommitments'));
+      case 'payHighDebt': return text(step.amount ? t('step.debt.extra', { amount, name }) : t('step.debt.title', { name }), t('step.debt.note', { rate: isolate(formatPercent(step.rate ?? 0, { digits: 1 })) }), t('step.seeCommitments'));
       case 'fillEmergency': return text(t('step.emergency.title', { amount }), t('step.emergency.note'), t('step.emergency.action'));
       case 'saveAnything': return text(t('step.save.title'), t('step.save.note'), t('step.save.action'));
       case 'startInvesting': return text(t('step.invest.title'), t(options?.started ? 'step.invest.resume' : 'step.invest.note'), t(options?.started ? 'common.continue' : 'step.start'));
