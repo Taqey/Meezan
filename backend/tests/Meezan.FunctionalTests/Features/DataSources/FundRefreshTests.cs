@@ -2,9 +2,9 @@ using Meezan.Application.Common.Interfaces.Caching;
 using Meezan.Application.Common.Interfaces.Persistence;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
-using Meezan.Application.Features.DataSources.Commands.AddNewFunds;
+using Meezan.Application.Features.DataSources.Commands.AddFunds;
+using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
 using Meezan.Application.Features.DataSources.Commands.FillFundHistory;
-using Meezan.Application.Features.DataSources.Commands.RefreshFundDetails;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Domain.Entities.Funds;
 using Meezan.Domain.Enums.Funds;
@@ -37,7 +37,7 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         await HistoryUntilAsync(code, points => points.SequenceEqual([new(new(2026, 12, 21), 101), new(new(2026, 12, 22), 101.5m)]));
         var saved = await NumbersUntilAsync(code, n => n.Price == 101.5m);
         Assert.Equal((new DateOnly(2026, 12, 22), 0.5m), (saved.PriceOn, saved.ChangePct));
-        Assert.Equal((33m, ReturnSource.Provider), (saved.Return1Y, saved.Return1YSource));
+        Assert.Null(saved.Return1Y);
     }
 
     [Fact]
@@ -141,74 +141,76 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
     }
 
     [Fact]
-    public async Task Details_keep_what_the_admin_decided()
+    public async Task Prices_change_nothing_else_about_a_fund()
     {
-        var code = await AddFundAsync(f => (f.DisplayName, f.IsShariah, f.ManagementFeePct, f.Performance) = ("اسمي", true, 1.1m, Numbers(100)));
-        await Mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = code, DescriptionAr = "بإيدي", IsWrittenByHand = true });
-        Sources.Answer(List, Funds(Fund(code, "100")));
-        Sources.Answer("getAnalysis", Trpc(new { scores = new { performance = 80, total = 71 }, rawMetrics = new { volatility = 3.2, maxDrawdown = 5, consistency = 60, sharpeRatio = 1.4 } }));
-        Sources.Answer("getCompeting", Trpc(new[] { Fund("F1", "1"), Fund("F2", "1") }));
+        var code = await AddFundAsync(f => (f.OfficialNameAr, f.IsShariah, f.ManagementFeePct, f.RiskLevel, f.Performance) = ("اسمنا", true, null, null, Numbers(100)));
+        await Mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = code, DescriptionAr = "وصفنا" });
+        Sources.Answer(List, Funds(Fund(code, "101")));
+        Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-22", "101") } }));
 
-        var result = await SendAsync(new RefreshFundDetailsCommand([code]));
+        Assert.True((await SendAsync(new RefreshFundPricesCommand([code]))).IsSuccess);
+        await NumbersUntilAsync(code, n => n.Price == 101);
 
-        Assert.True(result.IsSuccess, result.Message);
-        Assert.Contains(result.Data!.Notes, note => note.Contains("not Shariah"));
         var saved = await ReadAsync(code);
-        Assert.Equal(("اسمي", "اسم المصدر", true, 1.1m), (saved.DisplayName, saved.OfficialNameAr, saved.IsShariah, saved.ManagementFeePct));
-        Assert.Equal((2, "وثيقة واحدة", 3.2m, 5m), ((int)saved.RiskLevel!, saved.MinimumAr, saved.Performance!.Volatility, saved.Performance.MaxDrawdown));
-        Assert.Equal("money-market", await CategoryOfAsync(code));
-        var details = await DetailsOfAsync(code);
-        Assert.Null((await ReadAsync(code)).Performance!.Score);
-        Assert.Equal(("بإيدي", 71d, "F1,F2"), (details.DescriptionAr, details.Analysis!.Total, string.Join(',', details.Similar)));
-    }
-
-    /// <summary>Waits for the outbox to write what the source said. The audit record of the job is shared by every run, so it cannot be waited for.</summary>
-    private async Task<FundDetailsDocument> DetailsOfAsync(string code)
-    {
-        for (var i = 0; i < 100; i++)
-        {
-            if (await Mongo.FundDetails.Find(x => x.Id == code && x.Analysis != null).FirstOrDefaultAsync() is { Similar.Count: > 0 } details) return details;
-            await Task.Delay(100);
-        }
-
-        throw new TimeoutException($"No details for {code}.");
-    }
-
-    [Theory]
-    [InlineData("equity-active", AssignmentOrigin.Auto, "equity", "equity-active")]
-    [InlineData("equity-passive-egx30", AssignmentOrigin.Auto, "equity", "equity-passive-egx30")]
-    [InlineData("equity-passive", AssignmentOrigin.Manual, "equity", "equity-passive", "EGX30 Fund")]
-    [InlineData("equity-passive", AssignmentOrigin.Auto, "equity", "equity-passive-egx30", "EGX30 Fund")]
-    [InlineData("money-market", AssignmentOrigin.Manual, "equity", "money-market")]
-    [InlineData("money-market", AssignmentOrigin.Auto, "equity", "equity")]
-    [InlineData("money-market", AssignmentOrigin.Auto, "something new", "money-market")]
-    public async Task The_automatic_category_respects_people_and_exact_choices(string before, AssignmentOrigin origin, string kind, string after, string nameEn = "Source name")
-    {
-        int category;
-        await using (var context = TestDatabases.NewContext()) category = (await context.FundCategories.SingleAsync(x => x.Slug == before)).Id;
-        var code = await AddFundAsync(f => f.Category = new FundCategoryAssignment { FundCategoryId = category, Origin = origin, AssignedBy = origin == AssignmentOrigin.Manual ? "test" : null, AssignedAt = DateTime.UtcNow });
-        Sources.Answer(List, Funds(Fund(code, "100", kind, nameEn: nameEn)));
-
-        Assert.True((await SendAsync(new RefreshFundDetailsCommand([code]))).IsSuccess);
-        Assert.Equal(after, await CategoryOfAsync(code));
+        Assert.Equal(("اسمنا", true, null, null, null), (saved.OfficialNameAr, saved.IsShariah, saved.ManagementFeePct, saved.RiskLevel, saved.MinimumAr));
+        Assert.Null(saved.Category);
+        Assert.Equal("وصفنا", (await Mongo.FundDetails.Find(x => x.Id == code).SingleAsync()).DescriptionAr);
+        Assert.All(Sources.Asked, url => Assert.True(url.Contains(List) || url.Contains(History), url));
     }
 
     [Fact]
-    public async Task A_new_fund_arrives_with_its_company_and_prices()
+    public async Task A_new_fund_is_reported_once_and_added_only_by_an_admin()
     {
-        var (code, manager) = (NewTicker(), NewTicker());
-        Sources.Answer(List, Funds(Fund(code, "12", manager: manager, isActive: false)));
+        var (code, manager, word, admin) = (NewTicker(), NewTicker(), NewWord(), Connected(await AdminAsync()));
+        Sources.Answer(List, Funds(Fund(code, "12", manager: manager, isActive: false, nameEn: $"{word} Fund", nameAr: $"صندوق {word}", id: Random.Shared.Next(1_000_000, int.MaxValue))));
         Sources.Answer(History, Trpc(new { data = new[] { Day("2026-12-20", "11.9"), Day("2026-12-21", "11.95"), Day("2026-12-18", "11.8") } }));
 
-        var result = await SendAsync(new AddNewFundsCommand());
+        var first = await SendAsync(new CheckNewFundsCommand());
+        Assert.True(first.IsSuccess, first.Message);
+        Assert.StartsWith($"{code}: new.", Assert.Single(first.Data!.Notes, note => note.StartsWith(code, StringComparison.Ordinal)));
+        await FoundUntilAsync(code, x => x.State == nameof(FoundFundState.Reported));
+        Assert.DoesNotContain((await SendAsync(new CheckNewFundsCommand())).Data!.Notes, note => note.Contains(code));
+        Assert.DoesNotContain(Sources.Asked, url => url.Contains(History));
+        await using (var context = TestDatabases.NewContext()) Assert.False(await context.Funds.AnyAsync(x => x.Code == code));
 
-        Assert.Contains(code, (await ReadAsync(code)).Code);
-        Assert.True(result.IsSuccess, result.Message);
+        (await admin.PutAsync($"/admin/funds/found/{code}", new { })).Ok();
+        await FoundUntilAsync(code, x => x.State == nameof(FoundFundState.Ignored));
+        (await admin.PutAsync("/admin/funds/found/NOPE", new { })).Expect(HttpStatusCode.NotFound);
+
+        (await admin.PostAsync("/admin/funds/found/add", new { codes = Array.Empty<string>() })).Expect(HttpStatusCode.BadRequest);
+        Assert.Equal(1, (await admin.PostAsync("/admin/funds/found/add", new { codes = new[] { code } })).Ok().Data.GetProperty("updated").GetInt32());
         Assert.Equal((11.95m, new DateOnly(2026, 12, 21)), await PriceOfAsync(code));
         await HistoryUntilAsync(code, points => points.Select(p => p.Price).SequenceEqual([11.9m, 11.95m]));
-        Assert.True((await SendAsync(new AddNewFundsCommand())).IsSuccess);
-        await using var context = TestDatabases.NewContext();
-        Assert.Equal(1, await context.AssetManagers.CountAsync(x => x.Code == manager));
+        await using var after = TestDatabases.NewContext();
+        Assert.Equal(1, await after.AssetManagers.CountAsync(x => x.Code == manager));
+    }
+
+    [Fact]
+    public async Task A_fund_that_is_probably_ours_needs_a_flag_to_be_added()
+    {
+        var (ours, code, name) = (NewTicker(), NewTicker(), NewWord());
+        await AddFundAsync(f => (f.Code, f.OfficialNameAr, f.OfficialNameEn) = (ours, $"صندوق {name}", $"{name} Fund"));
+        Sources.Answer(List, Funds(Fund(code, "12", isActive: false, nameEn: $"{name} Mutual Fund", nameAr: $"صندوق استثمار {name}", id: Random.Shared.Next(1_000_000, int.MaxValue))));
+
+        var refused = await SendAsync(new AddFundsCommand([code]));
+        Assert.Equal((0, 1), (refused.Data!.Updated, refused.Data.Skipped));
+        Assert.Contains(refused.Data.Notes, note => note.StartsWith($"{code}: probably the same as {ours}", StringComparison.Ordinal));
+
+        Assert.Equal(1, (await SendAsync(new AddFundsCommand([code], EvenIfSame: true))).Data!.Updated);
+    }
+
+    /// <summary>Letters only: a number in a name is an issue of a fund.</summary>
+    private static string NewWord() => string.Concat(Guid.NewGuid().ToString("N").Select(c => char.IsAsciiDigit(c) ? (char)('g' + c - '0') : c));
+
+    private async Task FoundUntilAsync(string code, Func<SourceFundDocument, bool> isReady)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            if (await Mongo.SourceFunds.Find(x => x.Code == code).FirstOrDefaultAsync() is { } found && isReady(found)) return;
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException($"{code} was not remembered.");
     }
 
     [Fact]
@@ -232,11 +234,11 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 
     private static FundPerformance Numbers(decimal price) => new() { Price = price, Return3Y = 90, Return3YSource = ReturnSource.Provider, PriceOn = new(2026, 12, 20), UpdatedAt = DateTime.UtcNow };
 
-    private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true, string nameEn = "Source name") => new
+    private static object Fund(string code, string? price, string kind = "money_market", string? updatedAt = null, string manager = "M", bool isActive = true, string nameEn = "Source name", string nameAr = "اسم المصدر", int id = 7) => new
     {
-        id = 7,
+        id,
         code,
-        name = "اسم المصدر",
+        name = nameAr,
         nameEn,
         type = kind,
         isIslamic = false,
@@ -279,13 +281,6 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
     {
         await using var context = TestDatabases.NewContext();
         return await context.Funds.Include(x => x.Performance).Include(x => x.Category).SingleAsync(x => x.Code == code);
-    }
-
-    private static async Task<string> CategoryOfAsync(string code)
-    {
-        var id = (await ReadAsync(code)).Category!.FundCategoryId;
-        await using var context = TestDatabases.NewContext();
-        return (await context.FundCategories.SingleAsync(x => x.Id == id)).Slug;
     }
 
     private async Task HistoryUntilAsync(string code, Func<IReadOnlyList<PricePoint>, bool> isReady)

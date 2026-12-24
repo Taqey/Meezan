@@ -112,60 +112,6 @@ public sealed class FundApiClient
         }
     }
 
-    public async Task<FundAnalysisResponse?> GetFundAnalysisAsync(long fundId, CancellationToken cancellationToken = default)
-    {
-        var input = new { json = new { fundId } };
-        var batchInput = new Dictionary<string, object> { ["0"] = input };
-        var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
-        var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{FundsProvider.Url}funds.getAnalysis?batch=1&input={encodedInput}";
-
-        try
-        {
-            var response = await _http.GetAsync(url, cancellationToken);
-            var json = await response.Content.ReadAsStringAsync(cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
-                _logger.LogWarning("Failed to fetch analysis for fund {FundId}: {StatusCode}. Body: {Body}",
-                    fundId, (int)response.StatusCode, TruncateForLog(json));
-                return null;
-            }
-            return DeserializeTResponse<FundAnalysisResponse>(json, "funds.getAnalysis");
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Failed to fetch analysis for fund {FundId}", fundId);
-            return null;
-        }
-    }
-
-    public async Task<SimilarFundsResponse?> GetFundCompetingAsync(long fundId, CancellationToken cancellationToken = default)
-    {
-        var input = new { json = new { fundId } };
-        var batchInput = new Dictionary<string, object> { ["0"] = input };
-        var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
-        var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{FundsProvider.Url}funds.getCompeting?batch=1&input={encodedInput}";
-
-        try
-        {
-            var response = await _http.GetAsync(url, cancellationToken);
-            var json = await response.Content.ReadAsStringAsync(cancellationToken);
-            if (!response.IsSuccessStatusCode)
-            {
-                _logger.LogWarning("Failed to fetch competing funds for fund {FundId}: {StatusCode}. Body: {Body}",
-                    fundId, (int)response.StatusCode, TruncateForLog(json));
-                return null;
-            }
-            return DeserializeTResponse<SimilarFundsResponse>(json, "funds.getCompeting");
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Failed to fetch competing funds for fund {FundId}", fundId);
-            return null;
-        }
-    }
-
     private T? DeserializeTResponse<T>(string json, string endpointName) where T : class
     {
         if (string.IsNullOrWhiteSpace(json))
@@ -227,9 +173,7 @@ public sealed class FundApiClient
                 throw new JsonException($"Missing 'result.data.json' in response from {endpointName}. Body preview: {preview}");
             }
 
-            var payloadJson = jsonElement.ValueKind == JsonValueKind.Array && typeof(T) == typeof(SimilarFundsResponse)
-                ? "{\"funds\":" + jsonElement.GetRawText() + "}"
-                : jsonElement.GetRawText();
+            var payloadJson = jsonElement.GetRawText();
             try
             {
                 return JsonSerializer.Deserialize<T>(payloadJson, JsonOptions);

@@ -7,12 +7,9 @@ namespace Meezan.UnitTests.Application;
 /// <summary>The funds are read at 1:00 at night in Cairo, which is 23:00 UTC in winter and 22:00 UTC in summer.</summary>
 public sealed class JobCatalogTests
 {
-    [Theory]
-    [InlineData(SyncNames.FundPrices, "0 1 * * *")]
-    [InlineData(SyncNames.NewFunds, "30 1 * * *")]
-    [InlineData(SyncNames.FundDetails, "45 1 * * 5")]
-    [InlineData(SyncNames.FundHistory, "45 1 * * 6")]
-    public void Fund_jobs_run_at_night(string name, string schedule) => Assert.Equal(schedule, JobCatalog.Find(name)!.DefaultSchedule);
+    [Fact]
+    public void Funds_have_two_jobs_every_night() =>
+        Assert.Equal([("fund-prices", "0 1 * * *"), ("new-funds", "30 1 * * *")], JobCatalog.All.Where(x => x.Name.Contains("fund")).Select(x => (x.Name, x.DefaultSchedule)));
 
     [Fact]
     public void Every_schedule_can_be_read() => Assert.All(JobCatalog.All, job => Assert.NotNull(CronSchedule.TryParse(job.DefaultSchedule)));

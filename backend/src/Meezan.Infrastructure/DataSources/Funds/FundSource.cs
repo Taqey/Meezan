@@ -34,25 +34,15 @@ internal sealed class FundSource(FundApiClient client, SourcePace pace, ILogger<
     {
         await Task.Delay(pace.BetweenPages, cancellationToken);
         var answer = await client.GetFundPerformanceAsync(id, onlyRecent ? LastMonth : Everything, cancellationToken);
-        if (!onlyRecent && answer?.Data is not { Length: > 0 }) answer = await client.GetFundPerformanceAsync(id, ThreeYears, cancellationToken);
+        if (!onlyRecent && answer?.Data is not { Length: > 0 })
+        {
+            await Task.Delay(pace.BetweenPages, cancellationToken);
+            answer = await client.GetFundPerformanceAsync(id, ThreeYears, cancellationToken);
+        }
+
         return [.. (answer?.Data ?? []).Select(p => (Day: Day(p.Date), Price: Number(p.Price)))
             .Where(p => p is { Day: { DayOfWeek: not (DayOfWeek.Friday or DayOfWeek.Saturday) }, Price: > 0 })
             .DistinctBy(p => p.Day).OrderBy(p => p.Day).Select(p => new PricePoint(p.Day!.Value, p.Price!.Value))];
-    }
-
-    public async Task<SourceFundAnalysis?> GetAnalysisAsync(long id, CancellationToken cancellationToken = default)
-    {
-        await Task.Delay(pace.BetweenPages, cancellationToken);
-        if (await client.GetFundAnalysisAsync(id, cancellationToken) is not { Scores: { } scores } answer) return null;
-        var numbers = answer.RawMetrics;
-        return new(new(Score(scores.Performance), Score(scores.Risk), Score(scores.Cost), Score(scores.Stability), Score(scores.Total), (double?)numbers?.Cagr, (double?)numbers?.SharpeRatio),
-            Percent(numbers?.Volatility) is >= 0 and var volatility ? volatility : null, Percent(numbers?.MaxDrawdown) is >= 0 and <= 100 and var drop ? drop : null, Percent(numbers?.Consistency));
-    }
-
-    public async Task<IReadOnlyList<string>> GetSimilarAsync(long id, CancellationToken cancellationToken = default)
-    {
-        await Task.Delay(pace.BetweenPages, cancellationToken);
-        return [.. ((await client.GetFundCompetingAsync(id, cancellationToken))?.Funds ?? []).Where(f => !string.IsNullOrWhiteSpace(f.Code)).Select(CodeOf).Distinct()];
     }
 
     private static SourceFund ToSource(FundResponse f) => new(
@@ -68,8 +58,6 @@ internal sealed class FundSource(FundApiClient client, SourcePace pace, ILogger<
     private static decimal? Number(string? text) => decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : null;
 
     private static decimal? Percent(decimal? value) => value is > -100_000 and < 100_000 ? decimal.Round(value.Value, 4) : null;
-
-    private static double? Score(decimal? value) => value is >= 0 ? (double)value : null;
 
     /// <summary>The source sends either a day or a moment in UTC.</summary>
     private static DateOnly? Day(string? text) =>

@@ -32,10 +32,9 @@ public sealed class RefreshFundPricesCommandHandler(IUnitOfWork work, IFundSourc
                 continue;
             }
 
-            var points = FundHistory.Clean(await source.GetHistoryAsync(from.Id, onlyRecent: true, cancellationToken), time.CairoToday(), fund.Performance?.Price ?? from.Price, from.Kind, note => tally.Note($"{fund.Code}: {note}"));
+            var points = FundHistory.Clean(await source.GetHistoryAsync(from.Id, FundUpdate.NeedsOnlyLastMonth(fund, time.CairoToday()), cancellationToken), time.CairoToday(), fund.Performance?.Price ?? from.Price, from.Kind, note => tally.Note($"{fund.Code}: {note}"));
             var days = await FundUpdate.NewDaysAsync(fund, points, gaps, tally.Skip, cancellationToken);
             if (days.Count == 0) continue;
-            if (fund.Performance is not null) FundUpdate.ApplyProviderReturns(fund.Performance, from);
             work.Enqueue(new PricesRecorded(PriceSeriesKind.Fund, fund.Code, days));
             tally.Updated.Add(fund.Code);
             await work.SaveChangesAsync(cancellationToken);

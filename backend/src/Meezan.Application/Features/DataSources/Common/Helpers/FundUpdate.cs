@@ -8,7 +8,7 @@ using Meezan.Domain.Enums.Funds;
 
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 
-/// <summary>Copies what the source knows onto a fund, without touching what the admin owns.</summary>
+/// <summary>The prices to store for a fund, and what a fund starts with when an admin adds it. Nothing but prices is refreshed later.</summary>
 public static class FundUpdate
 {
     /// <summary>Past this many times the last price it is a mix-up of pounds and piasters, not a move.</summary>
@@ -20,6 +20,9 @@ public static class FundUpdate
         var known = funds.Where(f => source.ContainsKey(f.Code)).ToList();
         return known.Count > 0 && known.Count * 2 >= funds.Count && known.Count(f => source[f.Code].Price is null) * 2 <= known.Count;
     }
+
+    /// <summary>The source is asked for one month, or for everything when our last price is close to a month old, so no hole is left.</summary>
+    public static bool NeedsOnlyLastMonth(Fund fund, DateOnly today) => fund.Performance is { } ours && ours.PriceOn > today.AddDays(-25);
 
     /// <summary>
     /// The days to store out of the source's recent history. Its undated current price is never used: in December it was still the one of October.
@@ -53,13 +56,13 @@ public static class FundUpdate
     }
 
     /// <summary>The source's own returns, only until our prices reach back far enough. The stored prices replace them by the rule of the chart.</summary>
-    public static void ApplyProviderReturns(FundPerformance numbers, SourceFund from)
+    private static void ApplyProviderReturns(FundPerformance numbers, SourceFund from)
     {
         if (numbers.Return1YSource != ReturnSource.History && from.Return1Y is { } year) (numbers.Return1Y, numbers.Return1YSource) = (year, ReturnSource.Provider);
         if (numbers.Return3YSource != ReturnSource.History && from.Return3Y is { } three) (numbers.Return3Y, numbers.Return3YSource) = (three, ReturnSource.Provider);
     }
 
-    /// <summary>Official names always; risk, fee and minimum only where we have none.</summary>
+    /// <summary>For a fund that is being added: official names, and risk, fee and minimum where it has none.</summary>
     public static void ApplyDetails(Fund fund, SourceFund from)
     {
         (fund.OfficialNameAr, fund.OfficialNameEn, fund.Currency) = (from.NameAr, from.NameEn ?? fund.OfficialNameEn, from.Currency);
@@ -68,12 +71,6 @@ public static class FundUpdate
         if (fund.Performance is not { } numbers) return;
         numbers.Size = from.Size ?? numbers.Size;
         ApplyProviderReturns(numbers, from);
-    }
-
-    public static void ApplyAnalysis(Fund fund, SourceFundAnalysis analysis)
-    {
-        if (fund.Performance is not { } numbers) return;
-        (numbers.Volatility, numbers.MaxDrawdown, numbers.Consistency) = (analysis.Volatility ?? numbers.Volatility, analysis.MaxDrawdown ?? numbers.MaxDrawdown, analysis.Consistency ?? numbers.Consistency);
     }
 
     /// <summary>Leaves a hand-made choice alone, and one that is already more exact than what the source tells, unless the kind itself changed.</summary>
@@ -88,12 +85,5 @@ public static class FundUpdate
         fund.Category ??= new FundCategoryAssignment();
         (fund.Category.FundCategoryId, fund.Category.Origin, fund.Category.AssignedAt) = (category.Id, AssignmentOrigin.Auto, now);
         fund.TracksIndexId ??= indices.FirstOrDefault(x => x.Code == found.IndexCode)?.Id;
-    }
-
-    /// <summary>What the source says differently about things only the admin decides.</summary>
-    public static IEnumerable<string> Differences(Fund fund, SourceFund from)
-    {
-        if (from.IsShariah is { } isShariah && isShariah != fund.IsShariah) yield return $"{fund.Code}: the source says it is {(isShariah ? "" : "not ")}Shariah.";
-        if (from.IsActive != fund.IsActive) yield return $"{fund.Code}: the source says it is {(from.IsActive ? "open" : "closed")}.";
     }
 }

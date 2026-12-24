@@ -92,42 +92,6 @@ public class FundApiClientTests
     }
 
     [Fact]
-    public async Task Analysis_ParsesScores_IncludingMinusOne_FromBatchArray()
-    {
-        var body = """
-            [{"result":{"data":{"json":{"scores":{"performance":80.5,"risk":-1,"cost":70.0,"stability":null,"diversification":60.0,"total":75.0},"rawMetrics":{"cagr":8.5,"alpha":1.2,"volatility":5.0,"consistency":90.0,"maxDrawdown":-3.0,"sharpeRatio":1.1},"weights":{"performance":0.35,"risk":0.25,"cost":0.15,"stability":0.15,"diversification":0.1},"explanations":{"performance":{"ar":["أداء قوي"],"en":["Strong"]},"risk":{"ar":[],"en":[]},"cost":{"ar":["تكلفة منخفضة"],"en":[]},"stability":{"ar":[],"en":[]},"diversification":{"ar":[],"en":[]}},"calculatedAt":"2024-06-01"}}}}] 
-            """;
-
-        var client = CreateClient(body);
-        var result = await client.GetFundAnalysisAsync(101);
-
-        Assert.NotNull(result);
-        Assert.Equal(80.5m, result!.Scores!.Performance);
-        Assert.Equal(-1m, result.Scores!.Risk);
-        Assert.Null(result.Scores!.Stability);
-        Assert.Equal(8.5m, result.RawMetrics!.Cagr);
-    }
-
-    [Fact]
-    public async Task Competing_ParsesFundList_FromBatchArray()
-    {
-        var body = """
-            [{"result":{"data":{"json":{"funds":[
-              {"id":201,"publicId":"P201","slug":"fund-c","name":"صندوق ج","nameEn":"Fund C","code":"FC","type":"equity","typeNameAr":"أسهم","typeNameEn":"Equity","riskLevel":"high","isIslamic":true,"isFeatured":false,"isActive":true,"currentPrice":"20.0","dailyChange":"-0.5","returns":null,"totalScore":null,"aum":"500000","managementFee":"2.0","minimumInvestment":null,"currency":"EGP","assetManagerId":null,"assetManagerName":null,"assetManagerNameEn":null,"assetManagerCode":null,"logoUrl":null,"description":null,"descriptionEn":null,"investmentStrategy":null,"inceptionDate":null,"prospectusUrl":null,"createdAt":null,"updatedAt":null},
-              {"id":202,"publicId":"P202","slug":"fund-d","name":"صندوق د","nameEn":"Fund D","code":"FD","type":"index","typeNameAr":"مؤشر","typeNameEn":"Index","riskLevel":"low","isIslamic":false,"isFeatured":true,"isActive":true,"currentPrice":"30.0","dailyChange":"0.1","returns":null,"totalScore":null,"aum":null,"managementFee":null,"minimumInvestment":null,"currency":"EGP","assetManagerId":null,"assetManagerName":null,"assetManagerNameEn":null,"assetManagerCode":null,"logoUrl":null,"description":null,"descriptionEn":null,"investmentStrategy":null,"inceptionDate":null,"prospectusUrl":null,"createdAt":null,"updatedAt":null}
-            ]}}}}]
-            """;
-
-        var client = CreateClient(body);
-        var result = await client.GetFundCompetingAsync(101);
-
-        Assert.NotNull(result);
-        Assert.Equal(2, result!.Funds.Length);
-        Assert.Equal("FC", result.Funds[0].Code);
-        Assert.Equal("FD", result.Funds[1].Code);
-    }
-
-    [Fact]
     public async Task FundsList_AcceptsNumericAndStringScalars()
     {
         // Regression test for the live failure:

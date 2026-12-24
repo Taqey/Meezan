@@ -1,6 +1,4 @@
-using Meezan.Application.Features.DataSources.Commands.AddNewFunds;
-using Meezan.Application.Features.DataSources.Commands.FillFundHistory;
-using Meezan.Application.Features.DataSources.Commands.RefreshFundDetails;
+using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Application.Features.DataSources.Commands.RefreshIndices;
 using Meezan.Application.Features.DataSources.Commands.RefreshShariah;
@@ -11,7 +9,7 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 
 /// <summary>
 /// Every job there is. A job without a row in JobSettings is off. Times are Cairo time.
-/// Funds are read at night: prices and new funds every night, and the two that ask about every fund at length once a week, to go easy on the source.
+/// Funds have two jobs, both at night: their prices, and a look for funds that are not ours, which only reports.
 /// </summary>
 public static class JobCatalog
 {
@@ -27,9 +25,7 @@ public static class JobCatalog
         new(SyncNames.Accounts, "0 9 1 1,4,7,10 *", () => new RefreshStockFundamentalsCommand(), SixHours),
         new(SyncNames.Shariah, "0 6 1 1,4,7,10 *", () => new RefreshShariahCommand(), SixHours),
         new(SyncNames.FundPrices, "0 1 * * *", () => new RefreshFundPricesCommand(), RestOfTheDay),
-        new(SyncNames.NewFunds, "30 1 * * *", () => new AddNewFundsCommand(), RestOfTheDay),
-        new(SyncNames.FundDetails, "45 1 * * 5", () => new RefreshFundDetailsCommand(), RestOfTheDay),
-        new(SyncNames.FundHistory, "45 1 * * 6", () => new FillFundHistoryCommand(), RestOfTheDay)
+        new(SyncNames.NewFunds, "30 1 * * *", () => new CheckNewFundsCommand(), RestOfTheDay)
     ];
 
     public static JobDefinition? Find(string name) => All.FirstOrDefault(x => x.Name == name);

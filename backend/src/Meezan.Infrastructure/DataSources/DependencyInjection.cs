@@ -56,6 +56,7 @@ public static class DependencyInjection
         services.AddTransient<IIndexValueSource, IndexValueSource>();
         services.AddTransient<IFundSource, FundSource>();
         services.AddTransient<IPriceGaps, PriceGaps>();
+        services.AddTransient<IFoundFunds, FoundFunds>();
         services.AddTransient<IShariahSource, ShariahSource>();
     }
 
