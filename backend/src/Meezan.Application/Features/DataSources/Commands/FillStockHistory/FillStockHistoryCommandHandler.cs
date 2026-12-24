@@ -40,7 +40,7 @@ public sealed class FillStockHistoryCommandHandler(IUnitOfWork work, IStockHisto
             }
 
             if (answer.Outcome != StockHistoryOutcome.Found) continue;
-            var points = StockHistory.Clean(answer.Points, time.CairoToday(), text => tally.Note($"{stock.Ticker}: {text}"));
+            var points = StockHistory.Clean(answer.Points, time.CairoToday().AddYears(-Years), time.CairoToday(), text => tally.Note($"{stock.Ticker}: {text}"));
             if (StockHistory.Doubt(points, stock.Quote?.Price, stock.Quote is { } quote ? CairoTime.DayOf(quote.AsOf) : null) is { } doubt)
             {
                 tally.Skip($"{stock.Ticker}: left out, {doubt}.");

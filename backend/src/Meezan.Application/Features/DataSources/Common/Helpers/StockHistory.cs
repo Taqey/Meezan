@@ -9,18 +9,45 @@ public static class StockHistory
     /// <summary>Two prices this close are the same level.</summary>
     private const decimal SameLevel = 0.01m;
 
-    /// <summary>The closes of finished days without lone spikes.</summary>
-    public static IReadOnlyList<PricePoint> Clean(IReadOnlyList<PricePoint> all, DateOnly today, Action<string> note) =>
-        PriceCleaner.DropSpikes([.. all.Where(x => x.Day < today).OrderBy(x => x.Day)], PriceCleaner.MovingLimit, note);
+    /// <summary>The exchange stops a share at 20% a day.</summary>
+    private const decimal DailyLimit = 0.20m;
 
-    /// <summary>Why this cannot be the history of a share at <paramref name="price"/>, or null. A share that did not trade keeps its last close.</summary>
+    /// <summary>Doubled or halved in one step: the days before it are in another unit or miss a corporate action.</summary>
+    private const decimal LevelBreak = 2;
+
+    private const int LongestGapInDays = 7;
+    private const int MostImpossibleSteps = 3;
+    private const int LongestSilenceInDays = 365;
+
+    /// <summary>The closes of finished days from <paramref name="from"/> on, without lone spikes and without what lies before the last break in level.</summary>
+    public static IReadOnlyList<PricePoint> Clean(IReadOnlyList<PricePoint> all, DateOnly from, DateOnly today, Action<string> note)
+    {
+        var points = PriceCleaner.DropSpikes([.. all.Where(x => x.Day >= from && x.Day < today).OrderBy(x => x.Day)], PriceCleaner.MovingLimit, note);
+        for (var i = points.Count - 1; i > 0; i--)
+        {
+            var step = points[i].Price / points[i - 1].Price;
+            if (step is <= LevelBreak and >= 1 / LevelBreak) continue;
+            note($"{i} days before {points[i].Day:yyyy-MM-dd} left out, the price went from {points[i - 1].Price:0.####} to {points[i].Price:0.####} there.");
+            return points[i..];
+        }
+
+        return points;
+    }
+
+    /// <summary>Why this cannot be the history of a share at <paramref name="price"/>, or null.</summary>
     public static string? Doubt(IReadOnlyList<PricePoint> points, decimal? price, DateOnly? on)
     {
         if (points.Count == 0) return "no finished days at the source";
         if (price is null || on is null) return "no price of ours to check it with";
         var last = points.LastOrDefault(x => x.Day <= on);
         if (last == default) return $"the source starts on {points[0].Day:yyyy-MM-dd}, after our price";
-        return IsNear(last.Price, price.Value) ? null : $"it was {last.Price:0.####} on {last.Day:yyyy-MM-dd} and our price is {price:0.####}";
+        if (on.Value.DayNumber - last.Day.DayNumber > LongestSilenceInDays) return $"no trade since {last.Day:yyyy-MM-dd}";
+        var steps = points.Zip(points.Skip(1)).Count(x => x.Second.Day.DayNumber - x.First.Day.DayNumber <= LongestGapInDays && Math.Abs(x.Second.Price / x.First.Price - 1) > PriceCleaner.MovingLimit);
+        if (steps > MostImpossibleSteps) return $"{steps} steps of more than 30% in a day";
+
+        // Without a bar for the day of our price, that price may be one day's move away from the last close.
+        var allowed = last.Day == on ? SameLevel : DailyLimit;
+        return Math.Abs(price.Value / last.Price - 1) <= allowed ? null : $"it was {last.Price:0.####} on {last.Day:yyyy-MM-dd} and our price is {price:0.####}";
     }
 
     public static StockGapsResult Compare(IReadOnlyList<PricePoint> ours, IReadOnlyList<PricePoint> theirs)
