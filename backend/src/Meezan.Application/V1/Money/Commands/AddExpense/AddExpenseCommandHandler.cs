@@ -24,7 +24,9 @@ public sealed class AddExpenseCommandHandler(IUnitOfWork work, ICurrentUser curr
             var before = await work.Money.GetPictureAsync(userId, today, token);
             if (await work.Money.GetExpensesByClientIdsAsync(userId, [body.ClientId], token) is [var saved])
             {
-                result = MoneyWrites.Result(before, before, saved.Id);
+                // Read again: the first copy may have saved it after the picture above was taken.
+                var now = await work.Money.GetPictureAsync(userId, today, token);
+                result = MoneyWrites.Result(now, now, saved.Id);
                 return;
             }
 
