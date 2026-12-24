@@ -24,6 +24,7 @@ export function useStepText(): (step: NextStepDto, options?: { started?: boolean
     const text = (title: string, note: string, action: string): StepText => ({ title, note, action });
     switch (step.code) {
       case 'setup': return text(t('step.setup.title'), t('step.setup.note'), t('step.start'));
+      case 'recordIncome': return text(t('step.income.title'), t('step.income.note'), t('step.income.action'));
       case 'closeGap': return text(t('step.closeGap.title', { amount }), t('step.closeGap.note'), t('step.closeGap.action'));
       case 'coverOverspend': return text(t('step.cover.title', { amount }), t('step.cover.note'), t('home.cover'));
       case 'slowExtras': return text(t('home.overExtras', { amount }), t('step.slow.note', { expected: money(step.savingsExpected ?? 0), target: money(step.savingsTarget ?? 0) }), t('step.slow.action'));

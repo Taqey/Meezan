@@ -10,6 +10,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { Txt } from '@/components/ui/Txt';
 import { useDraftProfile } from '@/lib/profile/draftProfileStore';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 
 /** The first useful number comes before any account. */
@@ -19,7 +20,7 @@ export function FirstResultScreen() {
   const months = emergencyMonths(incomeKinds, dependants, hasSecondIncome);
   return (
     <Screen
-      header={<Header onBack={() => router.back()} />}
+      header={<Header onBack={goBack} />}
       footer={<><Btn testID="create" title={t('first.create')} onPress={() => router.push('/register')} /><LinkBtn title={t('intro.haveAccount')} onPress={() => router.push('/login')} /></>}
     >
       <Title title={t('first.title')} />

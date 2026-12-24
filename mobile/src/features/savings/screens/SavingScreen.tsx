@@ -1,6 +1,6 @@
 import type { SavingsBody } from '@meezan/core/contracts/money/SavingsBody';
 import type { SavingsDto } from '@meezan/core/contracts/money/SavingsDto';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Btn } from '@/components/ui/Btn';
 import { Group } from '@/components/ui/Group';
@@ -15,6 +15,7 @@ import { useMoney } from '@/lib/preferences/useMoney';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { useSavings } from '@/lib/queries/useSavings';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { savingsApi } from '../api/savingsApi';
 import { usePlaceName } from '../hooks/usePlaceName';
@@ -23,7 +24,7 @@ import { useSavingsQuestions } from '../hooks/useSavingsQuestions';
 export function SavingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const saving = useSavings().data?.find((x) => x.id === Number(id));
-  return saving ? <Details saving={saving} /> : <Screen header={<Header onBack={() => router.back()} />} />;
+  return saving ? <Details saving={saving} /> : <Screen header={<Header onBack={goBack} />} />;
 }
 
 function Details({ saving }: { saving: SavingsDto }) {
@@ -41,9 +42,9 @@ function Details({ saving }: { saving: SavingsDto }) {
   if (editing) {
     return <Wizard questions={questions} only={editing} initial={{ amount: saving.amount, place: saving.place }} onExit={() => setEditing(null)} onDone={(a) => void attempt(() => savingsApi.update(saving.id, { ...body, amount: Number(a.amount), place: String(a.place) }), () => setEditing(null))} />;
   }
-  const remove = () => void attempt(() => savingsApi.remove(saving.id), () => { router.back(); toast(t('common.deleted'), { undo: () => void savingsApi.add(body).then(refresh) }); });
+  const remove = () => void attempt(() => savingsApi.remove(saving.id), () => { goBack(); toast(t('common.deleted'), { undo: () => void savingsApi.add(body).then(refresh) }); });
   return (
-    <Screen header={<Header onBack={() => router.back()} end={<LinkBtn testID="delete" color="negative" title={t('common.delete')} onPress={remove} />} />} footer={<Btn title={t('common.done')} onPress={() => router.back()} />}>
+    <Screen header={<Header onBack={goBack} end={<LinkBtn testID="delete" color="negative" title={t('common.delete')} onPress={remove} />} />} footer={<Btn title={t('common.done')} onPress={goBack} />}>
       <Title title={t(`savings.kind.${saving.kind}`)} note={t('savings.tapToEdit')} />
       <Group style={{ marginTop: 18 }}>
         <Row title={t('savings.amount')} value={money(saving.amount)} testID="edit-amount" onPress={() => setEditing('amount')} />

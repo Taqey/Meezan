@@ -38,7 +38,10 @@ export function ReadyHome({ home }: { home: HomeDto }) {
   const over = now.inHand < 0;
   const gap = (home.monthlyShortfall ?? 0) > 0;
   const overExtras = now.extrasSpent - home.limits.extrasLimit;
+  const noIncome = home.nextStep.code === 'recordIncome';
   const urgent = gap || over;
+  const record = <Btn key="expense" testID="add-expense" kind={urgent || noIncome ? 'outline' : 'green'} height={58} title={t('home.addExpense')} paired style={{ flex: noIncome ? 2 : 3 }} onPress={() => router.push('/expense')} />;
+  const receive = <Btn key="money" testID="add-money" kind={noIncome ? 'green' : 'outline'} height={58} title={t('home.gotMoney')} paired style={{ flex: noIncome ? 3 : 2 }} onPress={() => router.push('/add-money')} />;
   const askPayday = salary && home.period.paydayWindow && payday !== home.period.start;
   return (
     <TabScreen
@@ -46,18 +49,17 @@ export function ReadyHome({ home }: { home: HomeDto }) {
       top={
         <HomeTop title={title} hasNotices={home.hasNotices}>
           <InHand amount={now.inHand} reserved={home.reserved} next={next} onWhy={() => setWhy(true)} />
-          {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
+          {gap ? <Btn kind="green" title={t('home.closeGap')} style={{ marginTop: 14 }} onPress={() => router.push('/gap')} /> : over && !noIncome ? <Btn testID="cover" kind="green" title={t('home.cover')} style={{ marginTop: 14 }} onPress={() => setCovering(true)} /> : null}
           <View style={{ flexDirection: 'row', gap: 10, marginTop: urgent ? 10 : 14 }}>
-            <Btn testID="add-expense" kind={urgent ? 'outline' : 'green'} height={58} title={t('home.addExpense')} style={{ flex: 3, width: 'auto' }} onPress={() => router.push('/expense')} />
-            <Btn testID="add-money" kind="outline" height={58} title={t('home.gotMoney')} style={{ flex: 2, width: 'auto' }} onPress={() => router.push('/add-money')} />
+            {noIncome ? [receive, record] : [record, receive]}
           </View>
         </HomeTop>
       }
     >
       {online ? null : <Txt testID="offline" accessibilityLiveRegion="polite" size={15} weight="semibold" color="muted" style={{ marginBottom: 10 }}>{t('home.offline')}</Txt>}
       {askPayday ? <PaydayCard onNotYet={() => putOff({ payday: home.period.start })} /> : null}
-      <AssistantCard text={over ? t('step.cover.title', { amount: money(-now.inHand) }) : stepText(home.nextStep).title} />
-      {!over && overExtras > 0 ? <View style={{ marginTop: -14, marginBottom: 12 }}><Warn title={t('home.overExtras', { amount: money(overExtras) })} text={t('home.savingsWillBe', { expected: money(home.limits.savingsExpected), target: money(home.limits.savingsTarget) })} /></View> : null}
+      <AssistantCard text={over && !noIncome ? t('step.cover.title', { amount: money(-now.inHand) }) : stepText(home.nextStep).title} />
+      {!over && !noIncome && overExtras > 0 ? <View style={{ marginTop: -14, marginBottom: 12 }}><Warn title={t('home.overExtras', { amount: money(overExtras) })} text={t('home.savingsWillBe', { expected: money(home.limits.savingsExpected), target: money(home.limits.savingsTarget) })} /></View> : null}
       <MonthCard home={home} essentialsSpent={now.essentialsSpent} extrasSpent={now.extrasSpent} onWhy={() => setWhy(true)} />
       {home.monthTrend.length > 1 ? <TrendCard months={home.monthTrend} /> : null}
       {now.recent.length ? (

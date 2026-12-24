@@ -25,6 +25,8 @@ export const mockServer = {
   delay: 260,
   offline: false,
   failNext: 0,
+  /** A status to refuse the next request with. */
+  refuseNext: 0,
   calls: [] as { method: string; path: string }[],
   use: (name: ScenarioName) => { state = scenario(name); },
   read: () => state,
@@ -44,6 +46,7 @@ function answer({ method, path, headers, body }: TransportRequest): TransportRes
   const [route = '', search = ''] = path.split('?');
   const signedIn = headers.Authorization !== undefined;
   if (mockServer.failNext > 0) { mockServer.failNext--; return { status: 500, body: { message: lang === 'ar' ? 'حصلت مشكلة عندنا. جرّب تاني.' : 'Something went wrong on our side. Try again.', traceId } }; }
+  if (mockServer.refuseNext) { const status = mockServer.refuseNext; mockServer.refuseNext = 0; return { status, body: { message: String(status), traceId } }; }
   const found = table.find((x) => x.method === method && x.pattern.test(route));
   if (!found) return { status: 404, body: { message: `${method} ${route}`, traceId } };
   if (!found.open && !signedIn) return { status: 401, body: { message: '', traceId } };

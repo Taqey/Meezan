@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { AmountDisplay } from '@/components/ui/AmountDisplay';
@@ -17,6 +16,7 @@ import { useCategories } from '@/lib/expenses/useCategories';
 import { formatNumber } from '@/lib/format/formatNumber';
 import { useBusy } from '@/lib/motion/useBusy';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { DaySwitch } from '../components/DaySwitch';
 import { KindSheet } from '../components/KindSheet';
@@ -50,7 +50,7 @@ export function ExpenseEntryScreen() {
   const name = note || (kind === undefined ? '' : (byId(kind)?.name ?? ''));
   const ready = amount > 0 && kind !== undefined;
   const title = !ready ? t(kind !== undefined ? 'entry.typeAmount' : amount ? 'entry.pickKind' : 'entry.save') : old ? t('entry.saveEdit') : t('entry.saveNamed', { amount: formatNumber(amount), name });
-  const close = (say: () => void) => { router.back(); say(); };
+  const close = (say: () => void) => { goBack(); say(); };
   const failed = (error: unknown) => toast(errorText(error));
   const save = () => {
     if (kind === undefined) return;
@@ -65,7 +65,7 @@ export function ExpenseEntryScreen() {
           <Txt accessibilityRole="header" size={20} weight="display">{t(old ? 'entry.editTitle' : 'entry.title')}</Txt>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {old ? <LinkBtn testID="delete" color="negative" title={t('common.delete')} onPress={() => void remove(old).then(close, failed)} /> : null}
-            <LinkBtn testID="cancel" title={t('entry.cancel')} onPress={() => router.back()} />
+            <LinkBtn testID="cancel" title={t('entry.cancel')} onPress={goBack} />
           </View>
         </View>
       }

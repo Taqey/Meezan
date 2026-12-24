@@ -11,6 +11,7 @@ import { Title } from '@/components/ui/Title';
 import { cairoToday } from '@/lib/dates/cairoToday';
 import { dayParts } from '@/lib/dates/dayParts';
 import { useSetupFlow } from '@/lib/money/useSetupFlow';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 
 interface Range { fromDay: number; toDay: number }
@@ -41,7 +42,7 @@ export function SetupPaydayScreen() {
     choose({ fromDay: first, toDay: day });
   };
   return (
-    <Screen header={<Header onBack={() => router.back()} middle={flow.middle} end={flow.later} />}>
+    <Screen header={<Header onBack={goBack} middle={flow.middle} end={flow.later} />}>
       <Title title={t('setup.payday.title')} note={t('setup.payday.note')} />
       <View style={{ gap: 12, marginTop: 22 }}>
         {READY.map((r) => <Choice key={r.key} on={!own && ready?.key === r.key} title={t(`setup.payday.${r.key}`)} note={t('setup.payday.range', { from: r.fromDay, to: r.toDay })} onPress={() => { setOwn(false); setFirst(null); choose({ fromDay: r.fromDay, toDay: r.toDay }); }} />)}

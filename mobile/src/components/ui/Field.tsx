@@ -56,7 +56,7 @@ export function Field({ label, value, onChange, error, good, latin, secret, surf
         <TextInput
           {...input} ref={ref} testID={testID} value={value} onChangeText={onChange} accessibilityLabel={label} accessibilityHint={error} secureTextEntry={secret && !shown} autoCapitalize="none" autoCorrect={false} spellCheck={false}
           onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }} selectionColor={c.accent} cursorColor={c.positive} maxFontSizeMultiplier={1.2}
-          style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, paddingTop: short ? 24 : 28, paddingBottom: 4, paddingStart: 18, paddingEnd: secret ? 92 : 50, fontFamily: fonts.semibold, fontSize: 21, color: c.text, textAlign: (ends ? 'end' : 'start') as 'left', writingDirection: latin ? 'ltr' : 'auto', outlineWidth: 0 }}
+          style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, paddingTop: short ? 24 : 28, paddingBottom: 4, paddingStart: 18, paddingEnd: secret ? 92 : 50, fontFamily: fonts.semibold, fontSize: 21, color: c.text, textAlign: (ends ? 'end' : 'start') as 'left', writingDirection: latin ? 'ltr' : 'auto', outlineStyle: 'none' as 'solid' }}
         />
         {secret ? (
           <Tap onPress={() => setShown(!shown)} ripple={false} label={t(shown ? 'field.hide' : 'field.showOf', { name: label })} state={{ selected: shown }} style={{ position: 'absolute', end: 6, top: (height - 46) / 2, height: 46, paddingHorizontal: 12, justifyContent: 'center' }}>

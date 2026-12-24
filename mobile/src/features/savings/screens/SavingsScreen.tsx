@@ -20,6 +20,7 @@ import { useSetupFlow } from '@/lib/money/useSetupFlow';
 import { useMoney } from '@/lib/preferences/useMoney';
 import { useSavings } from '@/lib/queries/useSavings';
 import type { Palette } from '@/lib/theme/palette';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { savingsKinds } from '../hooks/savingsPlaces';
@@ -33,8 +34,8 @@ export function SavingsScreen() {
   const savings = useSavings();
   return (
     <Screen
-      header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : router.back())} middle={flow.middle} end={flow.later} />}
-      footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={() => void flow.submit({ savingsDone: true })} /> : <Btn testID="done" title={t('common.done')} onPress={() => router.back()} />}
+      header={<Header onBack={() => (flow.firstTime ? router.dismissTo('/setup/commitments') : goBack())} middle={flow.middle} end={flow.later} />}
+      footer={flow.firstTime ? <Btn testID="next" title={t('savings.finish')} onPress={() => void flow.submit({ savingsDone: true })} /> : <Btn testID="done" title={t('common.done')} onPress={goBack} />}
     >
       <HiddenBanner />
       <Title title={t('savings.title')} />

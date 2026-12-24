@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Svg, { Path } from 'react-native-svg';
 import { useTween } from '@/lib/motion/useTween';
 import type { Palette } from '@/lib/theme/palette';
@@ -46,11 +47,17 @@ export function Donut({ slices, path = HOME, children, size = 228, back = 'surfa
   if (scene.key !== key) setScene({ key, arcs: next, path, before: scene.arcs, from: scene.path });
   const e = useTween(key, scene.before ? 460 : 800);
   const arcs = frame(scene, e, next);
+  const tap = Gesture.Tap().runOnJS(true).onEnd(({ x, y }) => {
+    const [dx, dy] = [(x / size) * 228 - 114, (y / size) * 228 - 114];
+    if (Math.hypot(dx, dy) < 50 || Math.hypot(dx, dy) > 114) return;
+    const share = (Math.atan2(dy, dx) / (Math.PI * 2) + 1.25) % 1;
+    next.find((s) => share >= s.a && share < s.b)?.onPress?.();
+  });
   return (
     <View style={{ width: size, height: size, alignSelf: 'center', marginVertical: 6 }}>
-      <Svg width={size} height={size} viewBox="0 0 228 228">
-        {arcs.map((x, i) => <Path key={`${x.key}${i}`} d={arcPath(x.a, x.b)} fill={x.color} opacity={x.fade} stroke={c[back]} strokeWidth={2} strokeLinejoin="round" onPress={x.onPress} />)}
-      </Svg>
+      <GestureDetector gesture={tap}><View collapsable={false}><Svg width={size} height={size} viewBox="0 0 228 228">
+        {arcs.map((x, i) => <Path key={`${x.key}${i}`} d={arcPath(x.a, x.b)} fill={x.color} opacity={x.fade} stroke={c[back]} strokeWidth={2} strokeLinejoin="round" />)}
+      </Svg></View></GestureDetector>
       <View pointerEvents="box-none" style={{ position: 'absolute', top: 50, bottom: 50, start: 50, end: 50, alignItems: 'center', justifyContent: 'center' }}>{children}</View>
     </View>
   );
