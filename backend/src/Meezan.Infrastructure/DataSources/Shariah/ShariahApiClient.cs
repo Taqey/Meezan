@@ -18,8 +18,8 @@ public sealed class ShariahApiClient
 
     public async Task<List<ShariahStockResponse>> FetchMergedStocksAsync(CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Fetching shariah merged stocks from {Url}", DataProviders.Shariah.Url);
-        var response = await _httpClient.GetAsync(DataProviders.Shariah.Url, cancellationToken);
+        _logger.LogInformation("Fetching shariah merged stocks from {Url}", ShariahProvider.Url);
+        var response = await _httpClient.GetAsync(ShariahProvider.Url, cancellationToken);
         response.EnsureSuccessStatusCode();
 
         using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);

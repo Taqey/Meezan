@@ -11,8 +11,8 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Meezan.ArchitectureTests/Meezan.ArchitectureTests.csproj" />
-    <Project Path="tests/Meezan.Infrastructure.Tests/Meezan.Infrastructure.Tests.csproj" />
-    <Project Path="tests/Meezan.V1.Tests/Meezan.V1.Tests.csproj" />
-    <Project Path="tests/Meezan.Storage.Tests/Meezan.Storage.Tests.csproj" />
+    <Project Path="tests/Meezan.UnitTests/Meezan.UnitTests.csproj" />
+    <Project Path="tests/Meezan.FunctionalTests/Meezan.FunctionalTests.csproj" />
+    <Project Path="tests/Meezan.IntegrationTests/Meezan.IntegrationTests.csproj" />
   </Folder>
 </Solution>

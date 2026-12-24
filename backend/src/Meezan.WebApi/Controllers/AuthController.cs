@@ -1,4 +1,3 @@
-using Meezan.WebApi.Filters;
 using MediatR;
 using Meezan.Application.Features.Auth.Commands.ChangePassword;
 using Meezan.Application.Features.Auth.Commands.DisableTwoFactor;
@@ -15,6 +14,7 @@ using Meezan.Application.Features.Auth.Commands.TwoFactorLogin;
 using Meezan.Application.Features.Auth.Commands.VerifyEmail;
 using Meezan.Application.Features.Auth.Commands.VerifyResetCode;
 using Meezan.Application.Features.Auth.Common.Dtos;
+using Meezan.WebApi.Filters;
 using Meezan.WebApi.Requests;
 using Meezan.WebApi.Responses;
 using Meezan.WebApi.Startup;

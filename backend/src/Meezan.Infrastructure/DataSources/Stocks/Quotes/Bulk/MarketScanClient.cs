@@ -20,7 +20,7 @@ internal sealed class MarketScanClient(HttpClient http, ILogger<MarketScanClient
     {
         try
         {
-            using var response = await http.PostAsJsonAsync(DataProviders.MarketScan.Url, query, cancellationToken);
+            using var response = await http.PostAsJsonAsync(MarketScanProvider.Url, query, cancellationToken);
             response.EnsureSuccessStatusCode();
             return MarketScanParser.ParseScannerResponse(await response.Content.ReadAsStringAsync(cancellationToken));
         }

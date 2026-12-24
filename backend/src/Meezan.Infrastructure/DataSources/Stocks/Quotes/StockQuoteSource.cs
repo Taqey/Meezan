@@ -1,6 +1,6 @@
-using Meezan.Infrastructure.DataSources.Catalog;
 using Meezan.Application.Common.Interfaces.DataSources;
 using Meezan.Application.Features.DataSources.Common.Models;
+using Meezan.Infrastructure.DataSources.Catalog;
 using Meezan.Infrastructure.DataSources.Http;
 using Meezan.Infrastructure.DataSources.Stocks.Page;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
@@ -31,12 +31,12 @@ internal sealed class StockQuoteSource(MarketScanClient scanner, StockQuoteTable
     private static SourceStockQuote? FromScanner(string ticker, Dictionary<string, MarketScanRow> rows)
     {
         var row = rows.GetValueOrDefault(ticker) ?? rows.GetValueOrDefault(TickerAliases.MarketScan.GetValueOrDefault(ticker, ticker));
-        return row?.Close is > 0 and var price ? new(ticker, price, row.ChangePct, row.Open, row.High, row.Low, row.MarketCap, row.PeRatio, row.PbRatio, DataProviders.MarketScan.Name) : null;
+        return row?.Close is > 0 and var price ? new(ticker, price, row.ChangePct, row.Open, row.High, row.Low, row.MarketCap, row.PeRatio, row.PbRatio, MarketScanProvider.Name) : null;
     }
 
     private async Task<SourceStockQuote?> FromPageAsync(string ticker, CancellationToken cancellationToken)
     {
         var page = await pages.GetAsync(ticker, cancellationToken);
-        return page?.ClosingPrice is > 0 and var price ? new(ticker, price, null, page.Open, page.High, page.Low, page.MarketValue, null, null, DataProviders.StockPages.Name) : null;
+        return page?.ClosingPrice is > 0 and var price ? new(ticker, price, null, page.Open, page.High, page.Low, page.MarketValue, null, null, StockPagesProvider.Name) : null;
     }
 }

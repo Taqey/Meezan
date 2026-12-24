@@ -1,4 +1,3 @@
-using Meezan.WebApi.Filters;
 using MediatR;
 using Meezan.Application.Features.Users.Commands.DeleteAccount;
 using Meezan.Application.Features.Users.Commands.UpdateAccount;
@@ -6,6 +5,7 @@ using Meezan.Application.Features.Users.Commands.UpdateSettings;
 using Meezan.Application.Features.Users.Common.Dtos;
 using Meezan.Application.Features.Users.Queries.GetAccount;
 using Meezan.Application.Features.Users.Queries.GetSettings;
+using Meezan.WebApi.Filters;
 using Meezan.WebApi.Requests;
 using Meezan.WebApi.Responses;
 using Meezan.WebApi.Startup;

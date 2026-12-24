@@ -23,10 +23,10 @@ internal static class IndexSocketClient
         try
         {
             using var ws = new ClientWebSocket();
-            ws.Options.SetRequestHeader("Origin", DataProviders.MarketScan.Origin);
+            ws.Options.SetRequestHeader("Origin", MarketScanProvider.Origin);
             ws.Options.SetRequestHeader("User-Agent", UserAgent);
 
-            await ws.ConnectAsync(new Uri(DataProviders.MarketScan.SocketUrl), token);
+            await ws.ConnectAsync(new Uri(MarketScanProvider.SocketUrl), token);
 
             var sessionId = $"qs_{Guid.NewGuid():N}"[..16];
             await SendTvFrameAsync(ws, "{\"m\":\"set_auth_token\",\"p\":[\"unauthorized_user_token\"]}", token);
@@ -106,7 +106,7 @@ internal static class IndexSocketClient
                             Change: finalCh.HasValue ? Math.Round(finalCh.Value, 2) : null,
                             ChangePct: Math.Round(finalChp, 2),
                             IsUp: finalChp > 0m,
-                            SourceDateText: $"{DataProviders.MarketScan.Name} ({DateTime.UtcNow:yyyy-MM-dd})",
+                            SourceDateText: $"{MarketScanProvider.Name} ({DateTime.UtcNow:yyyy-MM-dd})",
                             TradedAt: tradedAt
                         );
                     }

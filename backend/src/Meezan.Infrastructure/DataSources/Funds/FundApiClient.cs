@@ -23,7 +23,7 @@ public sealed class FundApiClient
         _logger = logger;
 
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
-        _http.DefaultRequestHeaders.Referrer = new Uri(DataProviders.Funds.Referrer);
+        _http.DefaultRequestHeaders.Referrer = new Uri(FundsProvider.Referrer);
     }
 
     public async Task<FundListResponse?> GetFundListAsync(CancellationToken cancellationToken = default)
@@ -64,7 +64,7 @@ public sealed class FundApiClient
         var batchInput = new Dictionary<string, object> { ["0"] = input };
         var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
         var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{DataProviders.Funds.Url}funds.list?batch=1&input={encodedInput}";
+        var url = $"{FundsProvider.Url}funds.list?batch=1&input={encodedInput}";
 
         try
         {
@@ -91,7 +91,7 @@ public sealed class FundApiClient
         var batchInput = new Dictionary<string, object> { ["0"] = input };
         var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
         var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{DataProviders.Funds.Url}funds.getPerformance?batch=1&input={encodedInput}";
+        var url = $"{FundsProvider.Url}funds.getPerformance?batch=1&input={encodedInput}";
 
         try
         {
@@ -118,7 +118,7 @@ public sealed class FundApiClient
         var batchInput = new Dictionary<string, object> { ["0"] = input };
         var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
         var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{DataProviders.Funds.Url}funds.getAnalysis?batch=1&input={encodedInput}";
+        var url = $"{FundsProvider.Url}funds.getAnalysis?batch=1&input={encodedInput}";
 
         try
         {
@@ -145,7 +145,7 @@ public sealed class FundApiClient
         var batchInput = new Dictionary<string, object> { ["0"] = input };
         var inputJson = JsonSerializer.Serialize(batchInput, JsonOptions);
         var encodedInput = Uri.EscapeDataString(inputJson);
-        var url = $"{DataProviders.Funds.Url}funds.getCompeting?batch=1&input={encodedInput}";
+        var url = $"{FundsProvider.Url}funds.getCompeting?batch=1&input={encodedInput}";
 
         try
         {

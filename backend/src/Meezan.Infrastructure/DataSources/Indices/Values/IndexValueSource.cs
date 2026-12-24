@@ -1,6 +1,6 @@
-using Meezan.Infrastructure.DataSources.Catalog;
 using Meezan.Application.Common.Interfaces.DataSources;
 using Meezan.Application.Features.DataSources.Common.Models;
+using Meezan.Infrastructure.DataSources.Catalog;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 
 namespace Meezan.Infrastructure.DataSources.Indices.Values;
@@ -8,7 +8,7 @@ namespace Meezan.Infrastructure.DataSources.Indices.Values;
 /// <summary>Index values: four in one scan, two over the socket.</summary>
 internal sealed class IndexValueSource(MarketScanClient scanner, IIndexValueSocket socket) : IIndexValueSource
 {
-    private const string Source = DataProviders.MarketScan.Name;
+    private const string Source = MarketScanProvider.Name;
     private static readonly Dictionary<string, string> Scanned = new() { ["EGX30"] = "EGX30", ["EGX70"] = "EGX70EWI", ["EGX100"] = "EGX100EWI", ["TAMAYUZ"] = "TAMAYUZ" };
     private static readonly Dictionary<string, string> Streamed = new() { ["EGX33"] = "EGX:SHARIAH", ["EGX35-LV"] = "EGX:EGX35-LV" };
 

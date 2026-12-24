@@ -11,7 +11,7 @@ public sealed class StockPageClient(HttpClient http, ILogger<StockPageClient> lo
 
     public async Task<StockPageData?> GetAsync(string ticker, CancellationToken ct = default)
     {
-        var url = DataProviders.StockPages.Url + ticker.ToUpperInvariant();
+        var url = StockPagesProvider.Url + ticker.ToUpperInvariant();
 
         const int retries = 2;
 

@@ -54,7 +54,7 @@ public sealed partial class FeatureStructureTests
     {
         var root = SourceFolder();
         Assert.Empty(SourceFiles(root)
-            .Where(f => !f.Contains("OldSchema") && !f.EndsWith("DataProviders.cs", StringComparison.Ordinal) && Site().IsMatch(File.ReadAllText(f)))
+            .Where(f => !f.Contains("OldSchema") && !f.Contains("Catalog") && Site().IsMatch(File.ReadAllText(f)))
             .Select(f => Path.GetRelativePath(root, f)));
     }
 
