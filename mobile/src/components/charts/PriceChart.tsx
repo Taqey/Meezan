@@ -3,10 +3,10 @@ import { daysBetween } from '@meezan/core/money/dates/daysBetween';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useDates } from '@/lib/dates/useDates';
 import { formatNumber } from '@/lib/format/formatNumber';
-import { useTween } from '@/lib/motion/useTween';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Change } from '../ui/Change';
@@ -23,7 +23,7 @@ export function PriceChart({ chart }: { chart: ChartDto }) {
   const dates = useDates();
   const [width, setWidth] = useState(0);
   const [touched, setTouched] = useState<number | null>(null);
-  const reveal = useTween(`${chart.range}${chart.t[0]}`, 520);
+  const still = useReducedMotion();
   const { t: days, v: values } = chart;
   const first = days[0];
   const last = days[days.length - 1];
@@ -54,12 +54,12 @@ export function PriceChart({ chart }: { chart: ChartDto }) {
         <View accessible accessibilityRole="image" accessibilityLabel={t('chart.price')} testID="price-chart" onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ marginTop: 8 }}>
           <Ltr style={{ height: HEIGHT }}>
             {width > 0 ? (
-              <Svg width={width} height={HEIGHT} opacity={0.2 + 0.8 * reveal}>
+              <Animated.View key={chart.range} entering={still ? undefined : FadeIn.duration(260)}><Svg width={width} height={HEIGHT}>
                 <Path d={`M${line}L${x(last)} ${HEIGHT}L${x(first)} ${HEIGHT}Z`} fill={color} opacity={0.12} />
                 <Path d={`M${line}`} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
                 {values.length < 9 ? days.map((d, i) => <Circle key={d} cx={x(d)} cy={y(values[i] ?? 0)} r={4} fill={color} />) : <Circle cx={x(last)} cy={y(values[values.length - 1] ?? 0)} r={4.5} fill={color} />}
                 {on ? <><Path d={`M${x(on.day)} 0V${HEIGHT}`} stroke={c.text} strokeOpacity={0.35} /><Circle cx={x(on.day)} cy={y(on.value)} r={6} fill={color} stroke={c.surface} strokeWidth={2.5} /></> : null}
-              </Svg>
+              </Svg></Animated.View>
             ) : null}
           </Ltr>
         </View>

@@ -32,11 +32,11 @@ export function TabScreen({ tab, title, end, top, children }: TabScreenProps) {
   const from = useSharedValue(0);
   useEffect(() => {
     if (!focused || lastTab === tab) return;
-    from.set(46 * (tab > lastTab ? 1 : -1) * (rtl ? -1 : 1));
+    from.set(28 * (tab > lastTab ? 1 : -1) * (rtl ? -1 : 1));
     lastTab = tab;
     if (still) return;
     move.set(0);
-    move.set(withTiming(1, { duration: 360, easing: ease }));
+    move.set(withTiming(1, { duration: 200, easing: ease }));
   }, [focused, from, move, rtl, still, tab]);
   const style = useAnimatedStyle(() => ({ opacity: move.value, transform: [{ translateX: from.value * (1 - move.value) }] }));
   return (

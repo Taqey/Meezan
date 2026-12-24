@@ -47,7 +47,7 @@ export function RollingNumber({ value, size, color = 'text', personal, suffix = 
 function Cell({ char, old, up, at, size, color }: { char: string; old: string; up: boolean; at: number; size: number; color: keyof Palette }) {
   const moves = /\d/.test(char) && char !== old;
   const roll = useSharedValue(moves ? 0 : 1);
-  useEffect(() => { roll.set(withDelay(Math.min(at * 35, 170), withTiming(1, { duration: 420, easing: ease }))); }, [at, roll]);
+  useEffect(() => { roll.set(withDelay(Math.min(at * 20, 90), withTiming(1, { duration: 320, easing: ease }))); }, [at, roll]);
   const height = Math.round(size * 1.2);
   const way = up ? -1 : 1;
   const come = useAnimatedStyle(() => ({ transform: [{ translateY: way * height * (1 - roll.value) }] }));

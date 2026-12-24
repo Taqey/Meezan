@@ -10,6 +10,7 @@ import { useTheme } from '@/providers/useTheme';
 import { Ltr } from '../ui/Ltr';
 import { Txt } from '../ui/Txt';
 import { scale } from './scale';
+import type { Scale } from './scale';
 import { TwoTone } from './TwoTone';
 
 interface LineChartProps {
@@ -29,7 +30,6 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
   const { t } = useLocale();
   const [width, setWidth] = useState(0);
   const values = points.map((p) => p.value);
-  const reveal = useTween(points.map((p) => p.key).join(), 850);
   const last = points.length - 1;
   const pick = (index: number) => {
     const next = Math.max(0, Math.min(last, index));
@@ -63,8 +63,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
                 {g.ticks.map((v) => <Path key={v} d={`M${PAD.left} ${g.y(v)}H${width}`} stroke={c.separator} />)}
                 {average > 0 ? <Path d={`M${PAD.left} ${g.y(average)}H${width}`} stroke={c.text} strokeWidth={1.5} strokeDasharray="6 5" /> : null}
                 <Path d={`M${x} 30V${HEIGHT - PAD.bottom}`} stroke={c.text} strokeOpacity={0.25} strokeWidth={1.5} />
-                <TwoTone scale={g} values={values} average={average} width={width} wash stroke={3.5} reveal={reveal} />
-                {values.map((v, i) => <Circle key={i} cx={g.x(i)} cy={g.y(v)} r={4.5} fill={colorOf(v)} stroke={c.surface} strokeWidth={2} opacity={reveal * values.length > i ? 1 : 0} />)}
+                <Marks key={points.map((p) => p.key).join()} scale={g} values={values} average={average} width={width} colorOf={colorOf} />
                 <Circle cx={x} cy={g.y(value)} r={8} fill={colorOf(value)} stroke={c.surface} strokeWidth={3} />
               </Svg>
               {g.ticks.map((v) => <Txt key={v} size={13} color="placeholder" align="end" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', start: 0, width: PAD.left - 7, top: g.y(v) - 10 }}>{thousands(v)}</Txt>)}
@@ -79,5 +78,17 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
         </Ltr>
       </View>
     </GestureDetector>
+  );
+}
+
+/** Only the line draws itself in, so only the line is drawn again while it does. */
+function Marks({ scale: g, values, average, width, colorOf }: { scale: Scale; values: readonly number[]; average: number; width: number; colorOf(value: number): string }) {
+  const { c } = useTheme();
+  const reveal = useTween('in', 420);
+  return (
+    <>
+      <TwoTone scale={g} values={values} average={average} width={width} wash stroke={3.5} reveal={reveal} />
+      {values.map((v, i) => <Circle key={i} cx={g.x(i)} cy={g.y(v)} r={4.5} fill={colorOf(v)} stroke={c.surface} strokeWidth={2} opacity={reveal * values.length > i ? 1 : 0} />)}
+    </>
   );
 }

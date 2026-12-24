@@ -1,7 +1,9 @@
 import { Redirect, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { ReminderSync } from '@/features/notifications/components/ReminderSync';
 import { CompleteDetailsScreen } from '@/features/profile/screens/CompleteDetailsScreen';
+import { useOutboxSync } from '@/lib/offline/useOutboxSync';
 import { useReturnPath } from '@/lib/session/returnPathStore';
 import { useSession } from '@/lib/session/sessionStore';
 import { useLocale } from '@/providers/useLocale';
@@ -16,10 +18,12 @@ export default function SignedInLayout() {
   const { rtl } = useLocale();
   const status = useSession((s) => s.status);
   const needsDetails = useSession((s) => s.session?.needsDetails);
+  useOutboxSync();
   if (status === 'loading') return null;
   if (status === 'out') return <ToLogin />;
+  // A covered page stands still: it takes new colours and numbers when it is seen again, not while it is hidden.
   const stack = (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
+    <Stack screenOptions={{ headerShown: false, freezeOnBlur: true, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="expense/index" options={{ animation: 'slide_from_bottom' }} />
     </Stack>
@@ -27,6 +31,7 @@ export default function SignedInLayout() {
   // The questions lie over the page that was asked for, so it is still there afterwards.
   return (
     <View style={{ flex: 1 }}>
+      {needsDetails ? null : <ReminderSync />}
       <View style={{ flex: 1 }} aria-hidden={needsDetails} importantForAccessibility={needsDetails ? 'no-hide-descendants' : 'auto'}>{stack}</View>
       {needsDetails ? <View style={StyleSheet.absoluteFill}><CompleteDetailsScreen /></View> : null}
     </View>

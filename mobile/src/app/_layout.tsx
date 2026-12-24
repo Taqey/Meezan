@@ -37,7 +37,7 @@ function Pages() {
   const { rtl } = useLocale();
   const side = rtl ? 'slide_from_left' : 'slide_from_right';
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: side }}>
+    <Stack screenOptions={{ headerShown: false, freezeOnBlur: true, contentStyle: { backgroundColor: c.bg }, animation: side }}>
       <Stack.Screen name="index" options={{ animation: 'none' }} />
       <Stack.Screen name="(app)" options={{ animation: 'fade' }} />
     </Stack>

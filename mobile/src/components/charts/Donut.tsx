@@ -45,7 +45,7 @@ export function Donut({ slices, path = HOME, children, size = 228, back = 'surfa
   const key = `${path.join('/')}|${next.map((x) => `${x.key}:${x.b.toFixed(4)}`).join(',')}`;
   const [scene, setScene] = useState<{ key: string; arcs: Arc[]; path: readonly string[]; before: Arc[] | null; from: readonly string[] }>({ key, arcs: next, path, before: null, from: path });
   if (scene.key !== key) setScene({ key, arcs: next, path, before: scene.arcs, from: scene.path });
-  const e = useTween(key, scene.before ? 460 : 800);
+  const e = useTween(key, scene.before ? 340 : 420);
   const arcs = frame(scene, e, next);
   const tap = Gesture.Tap().runOnJS(true).onEnd(({ x, y }) => {
     const [dx, dy] = [(x / size) * 228 - 114, (y / size) * 228 - 114];
