@@ -8,5 +8,9 @@ export interface EmergencyPartDto {
   moved: number;
   /** Of the income of this month. */
   percent: number;
+  /** This month's latest transfer, to take it back. */
+  movementId?: number;
+  /** Used this month, so nothing is asked back before the next one. */
+  taken?: number;
   facts: EmergencyFact[];
 }

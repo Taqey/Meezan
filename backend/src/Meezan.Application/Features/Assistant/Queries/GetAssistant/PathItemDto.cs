@@ -9,4 +9,5 @@ public sealed record PathItemDto(
     decimal? Target = null,
     bool? HasHighDebt = null,
     RiskBand? Band = null,
-    bool? Started = null);
+    bool? Started = null,
+    bool? IsMonthDone = null);

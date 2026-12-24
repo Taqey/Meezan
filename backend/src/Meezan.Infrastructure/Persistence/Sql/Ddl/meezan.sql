@@ -1744,3 +1744,247 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224131111_FundReturnsFromPrices'
+)
+BEGIN
+    ALTER TABLE [market].[FundPerformance] ADD [Return3M] decimal(9,4) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224131111_FundReturnsFromPrices'
+)
+BEGIN
+    ALTER TABLE [market].[FundPerformance] ADD [Return6M] decimal(9,4) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224131111_FundReturnsFromPrices'
+)
+BEGIN
+    ALTER TABLE [market].[FundPerformance] ADD [ReturnYtd] decimal(9,4) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224131111_FundReturnsFromPrices'
+)
+BEGIN
+    INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
+    VALUES (N'20261224131111_FundReturnsFromPrices', N'10.0.16');
+END;
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    ALTER TABLE [money].[IncomeSources] DROP CONSTRAINT [CK_IncomeSources_Payday];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var3 nvarchar(max);
+    SELECT @var3 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[app].[UserSettings]') AND [c].[name] = N'NotifyPayday');
+    IF @var3 IS NOT NULL EXEC(N'ALTER TABLE [app].[UserSettings] DROP CONSTRAINT ' + @var3 + ';');
+    ALTER TABLE [app].[UserSettings] DROP COLUMN [NotifyPayday];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var4 nvarchar(max);
+    SELECT @var4 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[money].[MoneySetups]') AND [c].[name] = N'CommitmentsDone');
+    IF @var4 IS NOT NULL EXEC(N'ALTER TABLE [money].[MoneySetups] DROP CONSTRAINT ' + @var4 + ';');
+    ALTER TABLE [money].[MoneySetups] DROP COLUMN [CommitmentsDone];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var5 nvarchar(max);
+    SELECT @var5 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[money].[MoneySetups]') AND [c].[name] = N'SalaryArrivedOn');
+    IF @var5 IS NOT NULL EXEC(N'ALTER TABLE [money].[MoneySetups] DROP CONSTRAINT ' + @var5 + ';');
+    ALTER TABLE [money].[MoneySetups] DROP COLUMN [SalaryArrivedOn];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var6 nvarchar(max);
+    SELECT @var6 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[money].[MoneySetups]') AND [c].[name] = N'SavingsDone');
+    IF @var6 IS NOT NULL EXEC(N'ALTER TABLE [money].[MoneySetups] DROP CONSTRAINT ' + @var6 + ';');
+    ALTER TABLE [money].[MoneySetups] DROP COLUMN [SavingsDone];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var7 nvarchar(max);
+    SELECT @var7 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[money].[IncomeSources]') AND [c].[name] = N'FromDay');
+    IF @var7 IS NOT NULL EXEC(N'ALTER TABLE [money].[IncomeSources] DROP CONSTRAINT ' + @var7 + ';');
+    ALTER TABLE [money].[IncomeSources] DROP COLUMN [FromDay];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    DECLARE @var8 nvarchar(max);
+    SELECT @var8 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[money].[IncomeSources]') AND [c].[name] = N'ToDay');
+    IF @var8 IS NOT NULL EXEC(N'ALTER TABLE [money].[IncomeSources] DROP CONSTRAINT ' + @var8 + ';');
+    ALTER TABLE [money].[IncomeSources] DROP COLUMN [ToDay];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224141704_NoPayday'
+)
+BEGIN
+    INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
+    VALUES (N'20261224141704_NoPayday', N'10.0.16');
+END;
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsMovements] DROP CONSTRAINT [CK_SavingsMovements_Changes];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsMovements] DROP CONSTRAINT [CK_SavingsMovements_Kind];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsMovements] ADD [EmergencyChange] decimal(18,2) NOT NULL DEFAULT 0.0;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    ALTER TABLE [money].[MoneySetups] ADD [EssentialsKept] bit NOT NULL DEFAULT CAST(0 AS bit);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    CREATE TABLE [money].[EmergencyAccounts] (
+        [UserId] nvarchar(450) NOT NULL,
+        [Amount] decimal(18,2) NOT NULL,
+        [UpdatedAt] datetime2(3) NOT NULL,
+        [RowVersion] rowversion NOT NULL,
+        CONSTRAINT [PK_EmergencyAccounts] PRIMARY KEY ([UserId]),
+        CONSTRAINT [CK_EmergencyAccounts_Amount] CHECK ([Amount] >= 0),
+        CONSTRAINT [FK_EmergencyAccounts_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [identity].[Users] ([Id]) ON DELETE CASCADE
+    );
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [money].[SavingsMovements] ADD CONSTRAINT [CK_SavingsMovements_Changes] CHECK ([InHandChange] <> 0 OR [SavingsChange] <> 0 OR [EmergencyChange] <> 0)');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [money].[SavingsMovements] ADD CONSTRAINT [CK_SavingsMovements_Kind] CHECK ([Kind] IN (N''transfer'', N''paymentShare'', N''leftover'', N''payout'', N''cover'', N''borrow'', N''shift''))');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    EXEC(N'SELECT a.Id, a.UserId, CASE WHEN SUM(m.SavingsChange) < a.Amount THEN SUM(m.SavingsChange) ELSE a.Amount END AS Moved
+    INTO #Moved
+    FROM money.SavingsMovements m JOIN money.SavingsAccounts a ON a.Id = m.SavingsAccountId
+    WHERE m.Kind = N''transfer'' AND a.RemovedAt IS NULL AND a.Amount > 0
+    GROUP BY a.Id, a.UserId, a.Amount;
+
+    INSERT money.EmergencyAccounts (UserId, Amount, UpdatedAt)
+    SELECT UserId, SUM(Moved), SYSUTCDATETIME() FROM #Moved GROUP BY UserId;
+
+    UPDATE money.SavingsMovements SET EmergencyChange = SavingsChange, SavingsChange = 0, SavingsAccountId = NULL WHERE Kind = N''transfer'';
+
+    UPDATE a SET Amount = a.Amount - t.Moved, UpdatedAt = SYSUTCDATETIME(),
+        RemovedAt = CASE WHEN a.Amount = t.Moved
+            AND NOT EXISTS (SELECT 1 FROM money.SavingsMovements m WHERE m.SavingsAccountId = a.Id)
+            AND NOT EXISTS (SELECT 1 FROM money.Holdings h WHERE h.SavingsAccountId = a.Id) THEN SYSUTCDATETIME() END
+    FROM money.SavingsAccounts a JOIN #Moved t ON t.Id = a.Id;
+
+    DROP TABLE #Moved;');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261224185531_EmergencyFund'
+)
+BEGIN
+    INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
+    VALUES (N'20261224185531_EmergencyFund', N'10.0.16');
+END;
+
+COMMIT;
+GO
+

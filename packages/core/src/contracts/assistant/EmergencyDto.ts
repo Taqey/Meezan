@@ -12,6 +12,10 @@ export interface EmergencyDto {
   facts: EmergencyFact[];
   monthsToFinish?: number;
   movedThisMonth: boolean;
-  /** The target comes from the income, until there is about a month of records. */
+  /** Used this month. */
+  taken?: number;
+  /** Months to put it back at this month's pace. */
+  refillMonths?: number;
+  /** The target stands on a guess of the essentials. */
   isEstimate?: boolean;
 }

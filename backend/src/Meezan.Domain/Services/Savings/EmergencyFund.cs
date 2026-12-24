@@ -18,10 +18,6 @@ public static class EmergencyFund
         return new(months, need, target, Math.Min(1, EmergencyRate.Of(input.IncomeKinds, input.Saved, target, need).Percent / FullRate));
     }
 
-    /// <summary>Only what can be used within days: cash, currency and money market funds.</summary>
-    public static decimal Saved(IEnumerable<SavedAmount> savings) =>
-        savings.Where(s => s.Kind is SavingsKind.Cash or SavingsKind.Currency || (s.Kind == SavingsKind.Funds && s.IsMoneyMarket)).Sum(s => s.Amount);
-
     /// <summary>Salary beside other income counts as salary; otherwise the least stable kind decides.</summary>
     private static int Months(IReadOnlyCollection<IncomeKind> kinds, int dependants, bool? hasSecondIncome)
     {

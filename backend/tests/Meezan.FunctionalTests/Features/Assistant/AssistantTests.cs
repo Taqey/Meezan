@@ -26,7 +26,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
     public async Task The_emergency_fund_follows_savings_and_transfers()
     {
         var caller = await SalariedAsync();
-        await caller.PostAsync("/money/savings/transfer", new { amount = 1800 });
+        await caller.PostAsync("/money/emergency/transfer", new { amount = 1800 });
 
         var fund = (await caller.GetAsync("/assistant/emergency")).Ok().Data;
 
@@ -75,7 +75,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
     public async Task The_plan_names_funds_and_keeps_the_chosen_amounts()
     {
         var caller = await SalariedAsync();
-        await caller.PostAsync("/money/savings", new { kind = "cash", amount = 9000 });
+        await caller.PutAsync("/money/emergency", new { amount = 9000 });
         (await caller.PutAsync("/assistant/assessment", Answers(10))).Ok();
 
         (await caller.PutAsync("/assistant/plan", new { monthly = 5000, lumpSum = 1000, way = "stocks" })).Ok();

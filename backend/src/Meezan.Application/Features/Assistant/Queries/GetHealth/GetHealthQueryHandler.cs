@@ -16,7 +16,7 @@ public sealed class GetHealthQueryHandler(IMoneyReadService money, ICurrentUser 
     {
         var picture = MoneyPicture.From(await money.GetFactsAsync(currentUser.RequiredId(), time.CairoToday(), cancellationToken));
         var debts = picture.Commitments.Where(c => AmountOwed.Calculate(CommitmentPictures.State(c.Fact), picture.Facts.Today) > 0).Sum(c => c.MonthlyReserve);
-        var health = HealthScore.Calculate(new(picture.SavedForEmergency, picture.Emergency.Target, debts, picture.UsualIncome, picture.Usual.Surplus, picture.ExtrasSpent, picture.Limits.ExtrasLimit));
+        var health = HealthScore.Calculate(new(picture.Facts.EmergencyFund, picture.Emergency.Target, debts, picture.UsualIncome, picture.Usual.Surplus, picture.ExtrasSpent, picture.Limits.ExtrasLimit));
         return ApiResponse<HealthDto>.Success(new(health.Score, [.. health.Parts.Select(p => new HealthPartDto(p.Code, p.Score, p.OutOf))], health.Lowest), Messages.Done);
     }
 }

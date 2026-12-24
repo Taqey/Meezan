@@ -21,6 +21,9 @@ internal sealed class CommitmentRepository(MeezanDbContext context) : ICommitmen
     public async Task<IReadOnlyList<CommitmentPayment>> GetPaymentsAsync(string userId, DateOnly from, DateOnly until, CancellationToken cancellationToken = default) =>
         await context.CommitmentPayments.Where(x => x.UserId == userId && x.PaidOn >= from && x.PaidOn < until).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<CommitmentPayment>> GetSharesAsync(string userId, long commitmentId, CancellationToken cancellationToken = default) =>
+        await context.CommitmentPayments.Where(x => x.UserId == userId && x.CommitmentId == commitmentId && x.Kind == CommitmentPaymentKind.Reserved).ToListAsync(cancellationToken);
+
     public void Add(Commitment commitment) => context.Add(commitment);
 
     public void Delete(Commitment commitment) => context.Remove(commitment);

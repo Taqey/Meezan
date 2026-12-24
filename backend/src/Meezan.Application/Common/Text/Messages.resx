@@ -89,6 +89,10 @@
   <data name="CommitmentFinished" xml:space="preserve"><value>مفيش أقساط فاضلة.</value></data>
   <data name="CommitmentNotPaid" xml:space="preserve"><value>القسط ده مش مدفوع الشهر ده.</value></data>
   <data name="PayoutNotYet" xml:space="preserve"><value>لسه ميعاد القبض ماجاش، أو قبضتها قبل كده.</value></data>
+  <data name="MovedToEmergency" xml:space="preserve"><value>زاد صندوق الطوارئ.</value></data>
+  <data name="SetAside" xml:space="preserve"><value>اتشالت على جنب.</value></data>
+  <data name="NothingToSetAside" xml:space="preserve"><value>مفيش نصيب يتشال الشهر ده.</value></data>
+  <data name="Csv_Emergency" xml:space="preserve"><value>صندوق الطوارئ</value></data>
   <data name="MovedToSavings" xml:space="preserve"><value>زادت مدخراتك.</value></data>
   <data name="NothingLeft" xml:space="preserve"><value>مفيش فلوس باقية تتحوّل.</value></data>
   <data name="NotEnoughSaved" xml:space="preserve"><value>المبلغ أكبر من اللي متاح هناك.</value></data>

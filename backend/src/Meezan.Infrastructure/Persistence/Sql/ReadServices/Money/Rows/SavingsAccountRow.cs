@@ -10,7 +10,6 @@ internal sealed class SavingsAccountRow
     public decimal Amount { get; init; }
     public string? Place { get; init; }
     public DateOnly? MaturesOn { get; init; }
-    public bool CountsForEmergency { get; init; }
 
-    public SavingsDto ToDto() => new(Kind, Amount, Id, CountsForEmergency, Place, MaturesOn);
+    public SavingsDto ToDto() => new(Kind, Amount, Id, Place, MaturesOn);
 }

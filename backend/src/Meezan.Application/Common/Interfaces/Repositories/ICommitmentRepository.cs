@@ -10,6 +10,9 @@ public interface ICommitmentRepository
     Task<Commitment?> GetAsync(string userId, long id, CancellationToken cancellationToken = default);
     Task<CommitmentPayment?> GetLatestPaymentAsync(string userId, long commitmentId, CommitmentPaymentKind kind, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<CommitmentPayment>> GetPaymentsAsync(string userId, DateOnly from, DateOnly until, CancellationToken cancellationToken = default);
+
+    /// <summary>The monthly shares set aside for one commitment.</summary>
+    Task<IReadOnlyList<CommitmentPayment>> GetSharesAsync(string userId, long commitmentId, CancellationToken cancellationToken = default);
     void Add(Commitment commitment);
 
     /// <summary>For good. Only for one without payments or movements, otherwise use <see cref="Commitment.Remove"/>.</summary>

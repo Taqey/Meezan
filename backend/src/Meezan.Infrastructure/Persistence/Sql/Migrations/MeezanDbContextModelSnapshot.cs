@@ -697,6 +697,33 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.EmergencyAccount", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("EmergencyAccounts", "money", t =>
+                        {
+                            t.HasCheckConstraint("CK_EmergencyAccounts_Amount", "[Amount] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Meezan.Domain.Entities.Money.Expense", b =>
                 {
                     b.Property<long>("Id")
@@ -920,6 +947,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("EssentialsKept")
+                        .HasColumnType("bit");
 
                     b.Property<decimal?>("PlannedEssentials")
                         .HasPrecision(18, 2)
@@ -1157,6 +1187,10 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .HasPrecision(3)
                         .HasColumnType("datetime2(3)");
 
+                    b.Property<decimal>("EmergencyChange")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<decimal>("InHandChange")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -1200,9 +1234,9 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         {
                             t.HasCheckConstraint("CK_SavingsMovements_Account", "[SavingsChange] = 0 OR [SavingsAccountId] IS NOT NULL");
 
-                            t.HasCheckConstraint("CK_SavingsMovements_Changes", "[InHandChange] <> 0 OR [SavingsChange] <> 0");
+                            t.HasCheckConstraint("CK_SavingsMovements_Changes", "[InHandChange] <> 0 OR [SavingsChange] <> 0 OR [EmergencyChange] <> 0");
 
-                            t.HasCheckConstraint("CK_SavingsMovements_Kind", "[Kind] IN (N'transfer', N'paymentShare', N'leftover', N'payout', N'cover', N'borrow')");
+                            t.HasCheckConstraint("CK_SavingsMovements_Kind", "[Kind] IN (N'transfer', N'paymentShare', N'leftover', N'payout', N'cover', N'borrow', N'shift')");
                         });
                 });
 
@@ -2559,6 +2593,15 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .IsRequired();
 
                     b.Navigation("Commitment");
+                });
+
+            modelBuilder.Entity("Meezan.Domain.Entities.Money.EmergencyAccount", b =>
+                {
+                    b.HasOne("Meezan.Infrastructure.Persistence.Sql.Identity.MeezanUser", null)
+                        .WithOne()
+                        .HasForeignKey("Meezan.Domain.Entities.Money.EmergencyAccount", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Meezan.Domain.Entities.Money.Expense", b =>

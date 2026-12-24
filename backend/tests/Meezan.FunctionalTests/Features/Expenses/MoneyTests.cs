@@ -22,6 +22,26 @@ public sealed class MoneyTests(ApiHost host) : ApiTest(host)
     }
 
     [Fact]
+    public async Task What_the_user_says_about_essentials_changes_only_when_they_say_so()
+    {
+        var caller = await SalariedAsync();
+        Assert.True((await caller.GetAsync("/money/setup")).Ok().Data.GetProperty("essentialsEstimated").GetBoolean());
+
+        var told = (await caller.PutAsync("/money/setup", new { essentials = 4000 })).Ok().Data;
+        Assert.Equal((4000, 9000), (told.Number("essentials"), told.Number("usualIncome")));
+        Assert.Equal((12000, 9000), ((await caller.GetAsync("/assistant/emergency")).Ok().Data.Number("target"), (await caller.GetAsync("/home")).Ok().Data.Number("inHand")));
+
+        // Thirty days before this month, 200 a day: 6,000 a month.
+        for (var day = 1; day <= 30; day++) (await caller.PostAsync("/money/expenses", Expense(ReferenceRows.Groceries, 200, $"2026-11-{day:00}"))).Ok();
+        var asked = (await caller.GetAsync("/money/setup")).Ok().Data;
+        Assert.Equal((4000, 6000), (asked.Number("essentials"), asked.Number("essentialsSpent")));
+
+        var kept = (await caller.PutAsync("/money/setup", new { keepEssentials = true })).Ok().Data;
+        Assert.Equal(4000, kept.Number("essentials"));
+        Assert.False(kept.Has("essentialsSpent"));
+    }
+
+    [Fact]
     public async Task Home_before_any_answer_asks_for_setup()
     {
         var home = (await (await SignUpAsync()).GetAsync("/home")).Ok().Data;

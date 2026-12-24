@@ -6,6 +6,5 @@ public sealed record SavingsDto(
     SavingsKind Kind,
     decimal Amount,
     long Id,
-    bool CountsForEmergency,
     string? Place = null,
     DateOnly? MaturesOn = null);

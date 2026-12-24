@@ -21,6 +21,15 @@ public static class MoneyWrites
         return new(after.InHand, id, warning is null ? null : new(warning.Code, warning.Over, warning.SavingsExpected, warning.SavingsTarget));
     }
 
+    /// <summary>The emergency fund's own balance, made on the first use.</summary>
+    public static async Task<EmergencyAccount> GetEmergencyAccountAsync(this ISavingsRepository savings, string userId, DateTime now, CancellationToken cancellationToken)
+    {
+        if (await savings.GetEmergencyAsync(userId, cancellationToken) is { } existing) return existing;
+        var fund = EmergencyAccount.Create(userId, now);
+        savings.Add(fund);
+        return fund;
+    }
+
     /// <summary>Money moved to savings goes to the first cash account, made on the first use.</summary>
     public static async Task<SavingsAccount> GetCashAccountAsync(this ISavingsRepository savings, string userId, DateTime now, CancellationToken cancellationToken)
     {

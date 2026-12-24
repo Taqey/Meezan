@@ -8,5 +8,6 @@ public sealed class UpdateSetupCommandValidator : AbstractValidator<UpdateSetupC
     public UpdateSetupCommandValidator()
     {
         RuleFor(x => x.Body.UsualIncome!.Value).IsAmount().When(x => x.Body.UsualIncome is not null);
+        RuleFor(x => x.Body.Essentials!.Value).IsAmount().When(x => x.Body.Essentials is not null);
     }
 }

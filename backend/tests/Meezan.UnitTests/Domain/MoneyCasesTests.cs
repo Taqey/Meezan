@@ -27,7 +27,7 @@ public sealed class MoneyCasesTests
         ["emergencyFund"] = i => EmergencyFund.Calculate(SharedCases.Read<EmergencyFundInput>(i)),
         ["emergencyTransfer"] = i => EmergencyTransfer.Calculate(SharedCases.Read<EmergencyTransferInput>(i)),
         ["divideMoney"] = i => DivideMoney.Calculate(SharedCases.Read<DivideMoneyInput>(i)),
-        ["savedForEmergency"] = i => EmergencyFund.Saved(SharedCases.Read<List<SavedAmount>>(i)),
+        ["monthTasks"] = i => MonthTasks.Of(SharedCases.Read<MonthTasksInput>(i)),
         ["nextStep"] = i => NextStep.Choose(SharedCases.Read<NextStepInput>(i)),
         ["usualEssentials"] = i => UsualEssentials.Calculate(SharedCases.Read<UsualEssentialsInput>(i)),
         ["statsAverage"] = i => StatsAverage.Calculate(SharedCases.Read<List<PeriodTotal>>(i)),

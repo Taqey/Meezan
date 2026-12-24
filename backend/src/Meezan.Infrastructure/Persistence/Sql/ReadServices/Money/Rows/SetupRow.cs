@@ -4,6 +4,8 @@ internal sealed class SetupRow
 {
     public DateOnly? SetupOn { get; init; }
     public decimal? PlannedEssentials { get; init; }
+    public bool? EssentialsKept { get; init; }
+    public decimal EmergencyFund { get; init; }
     public int Dependants { get; init; }
     public bool? HasSecondIncome { get; init; }
     public bool PlanDone { get; init; }

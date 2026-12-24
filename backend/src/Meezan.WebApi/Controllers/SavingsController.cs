@@ -3,7 +3,9 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Savings.Commands.AddSavings;
 using Meezan.Application.Features.Savings.Commands.Cover;
 using Meezan.Application.Features.Savings.Commands.DeleteSavings;
-using Meezan.Application.Features.Savings.Commands.TransferToSavings;
+using Meezan.Application.Features.Savings.Commands.MoveEmergency;
+using Meezan.Application.Features.Savings.Commands.SetEmergency;
+using Meezan.Application.Features.Savings.Commands.TransferToEmergency;
 using Meezan.Application.Features.Savings.Commands.UndoMovement;
 using Meezan.Application.Features.Savings.Commands.UpdateSavings;
 using Meezan.Application.Features.Savings.Common.Dtos;
@@ -53,15 +55,33 @@ public sealed class SavingsController(IMediator mediator, ILogger<SavingsControl
     public async Task<ActionResult<ApiHttpMessageResponse>> Delete(long id, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new DeleteSavingsCommand(id), cancellationToken), logger);
 
-    /// <summary>Moves money in hand to savings.</summary>
-    [HttpPost("savings/transfer")]
+    /// <summary>What is already in the emergency fund.</summary>
+    [HttpPut("emergency")]
+    [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ApiHttpMessageResponse>> SetEmergency(TransferBody body, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new SetEmergencyCommand(body.Amount), cancellationToken), logger);
+
+    /// <summary>Moves money between savings and the emergency fund.</summary>
+    [HttpPost("emergency/move")]
+    [ProducesResponseType<ApiHttpResponse<MoneyWriteResultDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<ApiHttpResponse<MoneyWriteResultDto>>> MoveEmergency(EmergencyMoveBody body, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new MoveEmergencyCommand(body), cancellationToken), logger);
+
+    /// <summary>Moves money in hand to the emergency fund.</summary>
+    [HttpPost("emergency/transfer")]
     [ProducesResponseType<ApiHttpResponse<MoneyWriteResultDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ApiHttpResponse<MoneyWriteResultDto>>> Transfer(TransferBody body, CancellationToken cancellationToken) =>
-        this.Reply(await mediator.Send(new TransferToSavingsCommand(body), cancellationToken), logger);
+        this.Reply(await mediator.Send(new TransferToEmergencyCommand(body), cancellationToken), logger);
 
-    /// <summary>Covers an overspend.</summary>
+    /// <summary>Money that is not income: from the emergency fund, savings or borrowed.</summary>
     [HttpPost("cover")]
     [ProducesResponseType<ApiHttpResponse<MoneyWriteResultDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]

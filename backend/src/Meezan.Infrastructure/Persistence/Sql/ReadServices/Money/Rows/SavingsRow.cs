@@ -6,5 +6,4 @@ internal sealed class SavingsRow
 {
     public SavingsKind Kind { get; init; }
     public decimal Amount { get; init; }
-    public bool CountsForEmergency { get; init; }
 }

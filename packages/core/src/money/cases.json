@@ -1737,44 +1737,6 @@
       }
     }
   ],
-  "savedForEmergency": [
-    {
-      "name": "cash, currency and money market funds only",
-      "input": [
-        {
-          "kind": "cash",
-          "amount": 1000
-        },
-        {
-          "kind": "currency",
-          "amount": 500
-        },
-        {
-          "kind": "funds",
-          "amount": 700,
-          "isMoneyMarket": true
-        },
-        {
-          "kind": "funds",
-          "amount": 900
-        },
-        {
-          "kind": "gold",
-          "amount": 5000
-        },
-        {
-          "kind": "certificate",
-          "amount": 9000
-        }
-      ],
-      "expected": 2200
-    },
-    {
-      "name": "nothing",
-      "input": [],
-      "expected": 0
-    }
-  ],
   "nextStep": [
     {
       "name": "setup first",
@@ -2313,7 +2275,7 @@
       }
     },
     {
-      "name": "told on the old site",
+      "name": "told by the user",
       "input": {
         "usualIncome": 9000,
         "monthlyReserve": 0,
@@ -2328,7 +2290,7 @@
       }
     },
     {
-      "name": "records beat what was told",
+      "name": "records far from what was told are offered, never applied",
       "input": {
         "usualIncome": 9000,
         "monthlyReserve": 0,
@@ -2338,8 +2300,9 @@
         "told": 3200
       },
       "expected": {
-        "amount": 4000,
-        "isEstimate": false
+        "amount": 3200,
+        "isEstimate": false,
+        "spent": 4000
       }
     },
     {
@@ -2354,6 +2317,21 @@
       "expected": {
         "amount": 0,
         "isEstimate": true
+      }
+    },
+    {
+      "name": "records within 15% change nothing",
+      "input": {
+        "usualIncome": 9000,
+        "monthlyReserve": 0,
+        "recorded": 3650,
+        "recordedDays": 30,
+        "daysWithRecords": 15,
+        "told": 3200
+      },
+      "expected": {
+        "amount": 3200,
+        "isEstimate": false
       }
     }
   ],
@@ -2374,7 +2352,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2402,7 +2381,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2430,7 +2410,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2459,7 +2440,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 5,
@@ -2488,7 +2470,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2516,7 +2499,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2545,7 +2529,8 @@
         "target": 37500,
         "saved": 15000,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2573,7 +2558,8 @@
         "target": 24000,
         "saved": 4000,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 15,
@@ -2601,7 +2587,8 @@
         "target": 24000,
         "saved": 8000,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2629,7 +2616,8 @@
         "target": 12000,
         "saved": 8000,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 5,
@@ -2657,7 +2645,8 @@
         "target": 67500,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 25,
@@ -2686,7 +2675,8 @@
         "target": 67500,
         "saved": 22500,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2715,7 +2705,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2743,7 +2734,8 @@
         "target": 12000,
         "saved": 12000,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 0,
@@ -2769,7 +2761,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 0,
@@ -2795,7 +2788,8 @@
         "target": 12000,
         "saved": 11900,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 1,
@@ -2823,7 +2817,8 @@
         "target": 30000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 8,
@@ -2852,7 +2847,8 @@
         "target": 36600,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 0,
@@ -2881,7 +2877,8 @@
         "target": 30000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2909,7 +2906,8 @@
         "target": 12000,
         "saved": 4000,
         "moved": 0,
-        "topDebtRate": 30
+        "topDebtRate": 30,
+        "taken": 0
       },
       "expected": {
         "percent": 5,
@@ -2938,7 +2936,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 30
+        "topDebtRate": 30,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -2966,7 +2965,8 @@
         "target": 12000,
         "saved": 4000,
         "moved": 0,
-        "topDebtRate": 23
+        "topDebtRate": 23,
+        "taken": 0
       },
       "expected": {
         "percent": 10,
@@ -2994,7 +2994,8 @@
         "target": 12000,
         "saved": 1600,
         "moved": 1600,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -3022,7 +3023,8 @@
         "target": 12000,
         "saved": 1600,
         "moved": 1600,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -3050,7 +3052,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 0,
@@ -3079,7 +3082,8 @@
         "target": 12000,
         "saved": 0,
         "moved": 0,
-        "topDebtRate": 0
+        "topDebtRate": 0,
+        "taken": 0
       },
       "expected": {
         "percent": 20,
@@ -3088,6 +3092,158 @@
         "forDebt": 0,
         "facts": [
           "underMonth"
+        ]
+      }
+    },
+    {
+      "name": "above half of the income it stops",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 0,
+        "isEstimate": true,
+        "monthlyReserve": 4500,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0,
+        "taken": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "overHalfReserve"
+        ]
+      }
+    },
+    {
+      "name": "irregular income in part: the instalment first",
+      "input": {
+        "incomeKinds": [
+          "freelance"
+        ],
+        "income": 3000,
+        "carriedOver": 0,
+        "usualIncome": 9000,
+        "essentials": 4000,
+        "isEstimate": false,
+        "monthlyReserve": 1500,
+        "monthlyNeed": 5500,
+        "target": 49500,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0,
+        "taken": 0
+      },
+      "expected": {
+        "percent": 0,
+        "planned": 0,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "irregular",
+          "waitsForMore"
+        ]
+      }
+    },
+    {
+      "name": "the rest of the income arrives",
+      "input": {
+        "incomeKinds": [
+          "freelance"
+        ],
+        "income": 9000,
+        "carriedOver": 0,
+        "usualIncome": 9000,
+        "essentials": 4000,
+        "isEstimate": false,
+        "monthlyReserve": 1500,
+        "monthlyNeed": 5500,
+        "target": 49500,
+        "saved": 0,
+        "moved": 0,
+        "topDebtRate": 0,
+        "taken": 0
+      },
+      "expected": {
+        "percent": 19,
+        "planned": 1750,
+        "due": 1750,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "irregular",
+          "tight"
+        ]
+      }
+    },
+    {
+      "name": "used this month: nothing is asked back",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 1000,
+        "moved": 0,
+        "topDebtRate": 0,
+        "taken": 500
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "taken"
+        ]
+      }
+    },
+    {
+      "name": "moved then partly used",
+      "input": {
+        "incomeKinds": [
+          "salary"
+        ],
+        "income": 8000,
+        "carriedOver": 0,
+        "usualIncome": 8000,
+        "essentials": 4000,
+        "isEstimate": true,
+        "monthlyReserve": 0,
+        "monthlyNeed": 4000,
+        "target": 12000,
+        "saved": 1100,
+        "moved": 1600,
+        "topDebtRate": 0,
+        "taken": 500
+      },
+      "expected": {
+        "percent": 20,
+        "planned": 1600,
+        "due": 0,
+        "forDebt": 0,
+        "facts": [
+          "underMonth",
+          "taken"
         ]
       }
     }
@@ -3099,7 +3255,8 @@
         "income": 8000,
         "inHand": 8000,
         "reserved": 0,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 0,
@@ -3114,7 +3271,8 @@
         "income": 8000,
         "inHand": 8000,
         "reserved": 1500,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3129,7 +3287,8 @@
         "income": 8000,
         "inHand": 5000,
         "reserved": 1500,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3144,7 +3303,8 @@
         "income": 8000,
         "inHand": 2620,
         "reserved": 1500,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3159,7 +3319,8 @@
         "income": 8000,
         "inHand": 1200,
         "reserved": 1500,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3174,7 +3335,8 @@
         "income": 8000,
         "inHand": -200,
         "reserved": 1500,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3189,7 +3351,8 @@
         "income": 300,
         "inHand": 300,
         "reserved": 1500,
-        "emergencyDue": 50
+        "emergencyDue": 50,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3204,7 +3367,8 @@
         "income": 300,
         "inHand": -100,
         "reserved": 1500,
-        "emergencyDue": 0
+        "emergencyDue": 0,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500,
@@ -3219,7 +3383,8 @@
         "income": 8000,
         "inHand": 4900,
         "reserved": 0,
-        "emergencyDue": 0
+        "emergencyDue": 0,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 0,
@@ -3234,7 +3399,8 @@
         "income": 8000.5,
         "inHand": 6100.35,
         "reserved": 1500.1,
-        "emergencyDue": 1600
+        "emergencyDue": 1600,
+        "notIncome": 0
       },
       "expected": {
         "reserved": 1500.1,
@@ -3242,6 +3408,576 @@
         "left": 3000.25,
         "toCover": 0
       }
+    },
+    {
+      "name": "borrowed money is not asked for the emergency fund",
+      "input": {
+        "income": 8000,
+        "inHand": 7000,
+        "reserved": 1500,
+        "emergencyDue": 1600,
+        "notIncome": 6000
+      },
+      "expected": {
+        "reserved": 1500,
+        "emergency": 0,
+        "left": 5500,
+        "toCover": 0
+      }
+    }
+  ],
+  "monthTasks": [
+    {
+      "name": "nothing due",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": []
+      },
+      "expected": []
+    },
+    {
+      "name": "one instalment",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-05",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-05",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "name": "overdue, then the card, then by date",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-02",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          },
+          {
+            "id": 2,
+            "type": "creditCard",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-15",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 30,
+            "isSetAside": false
+          },
+          {
+            "id": 3,
+            "type": "loan",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2026-12-20",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 3,
+          "kind": "pay",
+          "type": "loan",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2026-12-20",
+          "dueDayKnown": true,
+          "isOverdue": true,
+          "isDone": false
+        },
+        {
+          "commitmentId": 2,
+          "kind": "pay",
+          "type": "creditCard",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-15",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false,
+          "rate": 30
+        },
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-02",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "name": "paid keeps its place",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-10",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          },
+          {
+            "id": 2,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-02-02",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false,
+            "paid": {
+              "on": "2026-12-24",
+              "dueOn": "2027-01-02",
+              "amount": 1500
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 2,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-02",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": true
+        },
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-10",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "name": "paid late keeps its place too",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-02",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          },
+          {
+            "id": 2,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-20",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false,
+            "paid": {
+              "on": "2026-12-24",
+              "dueOn": "2026-12-20",
+              "amount": 1500
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 2,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2026-12-20",
+          "dueDayKnown": true,
+          "isOverdue": true,
+          "isDone": true
+        },
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2027-01-02",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "name": "a share of something far",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "school",
+            "name": "x",
+            "amount": 15000,
+            "everyMonths": 12,
+            "nextDue": "2027-06-15",
+            "dueDayKnown": true,
+            "monthlyReserve": 2500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "setAside",
+          "type": "school",
+          "name": "x",
+          "amount": 2500,
+          "dueOn": "2027-06-15",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false,
+          "total": 15000
+        }
+      ]
+    },
+    {
+      "name": "a share set aside stays",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "school",
+            "name": "x",
+            "amount": 15000,
+            "everyMonths": 12,
+            "nextDue": "2027-06-15",
+            "dueDayKnown": true,
+            "monthlyReserve": 2500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": true
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "setAside",
+          "type": "school",
+          "name": "x",
+          "amount": 2500,
+          "dueOn": "2027-06-15",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": true,
+          "total": 15000
+        }
+      ]
+    },
+    {
+      "name": "the month it is due it is paid, whatever was set aside",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "school",
+            "name": "x",
+            "amount": 15000,
+            "everyMonths": 12,
+            "nextDue": "2027-01-15",
+            "dueDayKnown": true,
+            "monthlyReserve": 2500,
+            "reservedSoFar": 12500,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": true
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "school",
+          "name": "x",
+          "amount": 2500,
+          "dueOn": "2027-01-15",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false,
+          "total": 15000
+        }
+      ]
+    },
+    {
+      "name": "all of it was set aside before",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "eid",
+            "name": "x",
+            "amount": 3000,
+            "everyMonths": 0,
+            "nextDue": "2027-01-15",
+            "dueDayKnown": true,
+            "monthlyReserve": 0,
+            "reservedSoFar": 3000,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "eid",
+          "name": "x",
+          "amount": 0,
+          "dueOn": "2027-01-15",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": false,
+          "total": 3000
+        }
+      ]
+    },
+    {
+      "name": "without a day it is late only when the month is over",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2026-12-01",
+            "dueDayKnown": false,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          },
+          {
+            "id": 2,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2026-11-01",
+            "dueDayKnown": false,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 2,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2026-11-01",
+          "dueDayKnown": false,
+          "isOverdue": true,
+          "isDone": false
+        },
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2026-12-01",
+          "dueDayKnown": false,
+          "isOverdue": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "name": "finished and far ones are not here",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-05",
+            "dueDayKnown": true,
+            "monthlyReserve": 0,
+            "reservedSoFar": 0,
+            "isFinished": true,
+            "yearlyRate": 0,
+            "isSetAside": false
+          },
+          {
+            "id": 2,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-04-01",
+            "dueDayKnown": true,
+            "monthlyReserve": 0,
+            "reservedSoFar": 0,
+            "isFinished": false,
+            "yearlyRate": 0,
+            "isSetAside": false
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "the last payment stays as done",
+      "input": {
+        "today": "2026-12-24",
+        "monthEnd": "2027-01-24",
+        "items": [
+          {
+            "id": 1,
+            "type": "mobile",
+            "name": "x",
+            "amount": 1500,
+            "everyMonths": 1,
+            "nextDue": "2027-01-05",
+            "dueDayKnown": true,
+            "monthlyReserve": 1500,
+            "reservedSoFar": 0,
+            "isFinished": true,
+            "yearlyRate": 0,
+            "isSetAside": false,
+            "paid": {
+              "on": "2026-12-24",
+              "dueOn": "2026-12-28",
+              "amount": 1500
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "commitmentId": 1,
+          "kind": "pay",
+          "type": "mobile",
+          "name": "x",
+          "amount": 1500,
+          "dueOn": "2026-12-28",
+          "dueDayKnown": true,
+          "isOverdue": false,
+          "isDone": true
+        }
+      ]
     }
   ]
 }

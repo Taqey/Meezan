@@ -87,12 +87,48 @@ public sealed class CommitmentTests(ApiHost host) : ApiTest(host)
     {
         var caller = await SalariedAsync();
         await AddAsync(caller, new { type = "car", amount = 1500, everyMonths = 1, nextDue = "2027-01-20", dueDayKnown = true, paymentsLeft = 10, paymentsTotal = 12, cashPrice = 15000, alreadyReserved = 0 });
-        await caller.PostAsync("/money/savings", new { kind = "cash", amount = 20000 });
+        await caller.PutAsync("/money/emergency", new { amount = 20000 });
 
         Assert.InRange((await ItemAsync(caller)).Number("effectiveRate"), 35, 36);
         var step = (await caller.GetAsync("/home")).Ok().Data.GetProperty("nextStep");
         Assert.Equal(("payHighDebt", "عربية"), (step.Text("code"), step.Text("name")));
         Assert.False(step.Has("amount"));
+    }
+
+    [Fact]
+    public async Task The_month_is_a_list_that_keeps_what_is_done()
+    {
+        var caller = await SalariedAsync();
+        var phone = await AddAsync(caller, Phone());
+        var school = await AddAsync(caller, new { type = "school", amount = 15000, everyMonths = 12, nextDue = "2027-06-15", dueDayKnown = true, alreadyReserved = 0 });
+        Assert.Equal(["pay False", "setAside False"], await TasksAsync());
+
+        Assert.Equal(7500, (await caller.PostAsync($"/money/commitments/{phone}/payment")).Ok().Data.Number("inHand"));
+        Assert.Equal(7500, (await caller.PostAsync($"/money/commitments/{school}/set-aside")).Ok().Data.Number("inHand"));
+        (await caller.PostAsync($"/money/commitments/{school}/set-aside")).Ok();
+        (await caller.PostAsync($"/money/commitments/{phone}/set-aside")).Expect(HttpStatusCode.Conflict);
+        Assert.Equal(["pay True", "setAside True"], await TasksAsync());
+        Assert.Equal(2500, (await caller.GetAsync("/home")).Ok().Data.Number("division.reserved"));
+        Assert.True((await caller.GetAsync("/assistant")).Ok().Data.GetProperty("path")[2].GetProperty("isMonthDone").GetBoolean());
+
+        (await caller.DeleteAsync($"/money/commitments/{school}/set-aside")).Ok();
+        (await caller.DeleteAsync($"/money/commitments/{school}/set-aside")).Expect(HttpStatusCode.Conflict);
+        (await caller.DeleteAsync($"/money/commitments/{phone}/payment")).Ok();
+        Assert.Equal(["pay False", "setAside False"], await TasksAsync());
+
+        async Task<IEnumerable<string>> TasksAsync() => (await caller.GetAsync("/home")).Ok().Data.GetProperty("division").GetProperty("tasks").EnumerateArray().Select(t => $"{t.Text("kind")} {t.GetProperty("isDone").GetBoolean()}");
+    }
+
+    [Fact]
+    public async Task Only_a_card_can_be_paid_with_another_amount()
+    {
+        var caller = await SalariedAsync();
+        var card = await AddAsync(caller, new { type = "creditCard", amount = 1000, everyMonths = 1, nextDue = "2026-12-28", dueDayKnown = true, yearlyRate = 30, alreadyReserved = 0 });
+        var phone = await AddAsync(caller, Phone());
+
+        (await caller.PostAsync($"/money/commitments/{phone}/payment", new { amount = 100 })).Expect(HttpStatusCode.BadRequest);
+        Assert.Equal(7700, (await caller.PostAsync($"/money/commitments/{card}/payment", new { amount = 1300 })).Ok().Data.Number("inHand"));
+        Assert.Equal(9000, (await caller.DeleteAsync($"/money/commitments/{card}/payment")).Ok().Data.Number("inHand"));
     }
 
     [Fact]

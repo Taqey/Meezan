@@ -37,11 +37,13 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/money/stats/breakdown?unit&key&parentId` | BreakdownSliceDto[] |
 | GET `/money/month`; POST `/money/month/close` | MonthSummaryDto; moves what is left to savings → MoneyWriteResultDto |
 | GET, POST `/money/commitments`; PUT, DELETE `/money/commitments/{id}` | CommitmentsDto; CommitmentBody → `{ id }` |
-| POST, DELETE `/money/commitments/{id}/payment` | mark this month paid, undo → MoneyWriteResultDto |
+| POST, DELETE `/money/commitments/{id}/payment` | mark this month paid (PayCommitmentBody, optional: `amount` for a credit card only), undo → MoneyWriteResultDto |
+| POST, DELETE `/money/commitments/{id}/set-aside` | mark this month's share as set aside, undo → MoneyWriteResultDto; 409 when there is no share |
 | POST `/money/commitments/{id}/payout` | gam'eya payout goes to savings → MoneyWriteResultDto |
 | GET, POST `/money/savings`; PUT, DELETE `/money/savings/{id}` | SavingsDto[]; SavingsBody → `{ id }` |
-| POST `/money/savings/transfer`; DELETE `/money/movements/{id}` | TransferBody → MoneyWriteResultDto (id = movement); undo |
-| POST `/money/cover` | CoverBody → MoneyWriteResultDto (id = movement) |
+| POST `/money/emergency/transfer`; DELETE `/money/movements/{id}` | TransferBody: hand to fund → MoneyWriteResultDto (id = movement); undo of any movement |
+| PUT `/money/emergency`; POST `/money/emergency/move` | TransferBody: what is already in the fund → message; EmergencyMoveBody: between savings and the fund → MoneyWriteResultDto (id = movement) |
+| POST `/money/cover` | CoverBody: money that is not income, from the emergency fund, savings, an earlier reserve or borrowed → MoneyWriteResultDto (id = movement). 422 when the source holds less |
 | GET `/assistant`, `/assistant/emergency`, `/assistant/gap`, `/assistant/health` | AssistantDto, EmergencyDto, GapDto, HealthDto |
 | GET, PUT `/assistant/assessment` | AssessmentDto; `{ answers }` partial |
 | GET, PUT `/assistant/plan` | InvestmentPlanDto (404 until answered); PlanAmountsBody |
@@ -78,20 +80,26 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **reserve of a commitment per month** = `ceil((amount − reservedSoFar) ÷ months until due)`, at least 1 month; monthly ones reserve the amount when due next month or sooner; gam'eya its instalment while running. A paid commitment keeps its reserve for the month and no more.
 - **inHand** = income + taken from savings or borrowed − all expenses − commitments paid this period − moved to savings. It may be negative.
 - **reserved** = this month's reserves not yet paid. Shown under inHand, never subtracted from it.
-- **Division of the money in hand** (owner, 2026-12-24; HomeDto `division`, omitted before any income is recorded): `reserved` + `emergency.amount` + `left` = inHand, always. It is a division, not a deduction. `emergency` is omitted when the fund is full and nothing moved this month. Spending takes from `left`, then from the emergency part (fact `spent`), then `left` turns negative. `toCover` is what spending took from the commitments or beyond the money in hand; money for commitments that has not arrived yet is not an overspend. Rule: `divideMoney`.
+- **Division of the money in hand** (owner, 2026-12-24; HomeDto `division`, omitted before there is any money): `reserved` + `emergency.amount` + `left` = inHand, always. It is a division, not a deduction. Spending takes from `left`, then from the emergency part (fact `spent`), and money that is not income is never asked for the fund, then `left` turns negative. `toCover` is what spending took from the commitments or beyond the money in hand; money for commitments that has not arrived yet is not an overspend. Rule: `divideMoney`. `isFundFull`: the target is reached. `isOverHalf`: the reserve is above half of the income.
+- **Tasks of the month** (`division.tasks`, rule `monthTasks`): one per commitment due this month, in the order to do them: overdue, then credit cards and debts above 23%, then by due date. Done ones stay until the next month starts and keep their place.
+  - `pay`: due before the month ends, or monthly. POST and DELETE `/payment`. `amount` is what leaves the hand; `total` is the whole payment when earlier months already hold a part.
+  - `setAside`: this month's share of something due later. POST and DELETE `/set-aside`. **The money stays in hand and in `reserved`**: the mark only says that the person put it apart, so nothing else changes. Shares count from month to month even without the mark, as before.
+  - Overdue: the due day passed, or, when the day is not known, its month.
 - **essentials need** = essentials spent + monthly reserve. Estimates never enter this month's numbers.
 - **extrasLimit** = max(0, min(30% × income, 80% × income − essentials need)).
 - **savingsTarget** = 20% × income. **savingsExpected** = max(0, income − essentials need − extras spent).
 - **Warnings** are returned by the write that crosses the line, never block it: `extrasOverLimit` when extras spent passes the limit or passes it further; `essentialsOver80` when essentials need passes 80% of income. The app shows the extras limit only after it is passed. Notices are `dueSoon` and `extrasOverLimit` (`amount` is how much over).
 - **Usual month:** `surplus = usual income − essentials − monthly reserve − usual extras limit`. Negative before extras means a monthly shortfall.
-- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = cash + currency + money market funds.
+- **Emergency:** months = salary 3, daily 4, freelance or business 9 (salary beside others counts as salary); with dependants at least 6; plus 3 if no second income; at most 12. target = (essentials + monthly reserve) × months. saved = the emergency fund's own balance, never savings.
 - **Emergency transfer** (`emergencyTransfer`, the only source of the amount on home, in the assistant and on the emergency page) = a percentage of what arrived this month and stayed, without what was carried over, rounded to 50.
-  - 20% below one month of need, 15% below a third of the target, 10% below two thirds, then 5%, 0 when full. Without a salary, 5 points more until three months are covered. Coverage is measured before this month's transfer.
-  - A monthly reserve above 36% of the income halves it, above 43% quarters it (the larger of the usual income and what is there this month).
-  - Never more than half of what is left after the reserve and the usual essentials. While essentials are an estimate, half of what arrived stands in for them. The estimate is used only here.
+  - 20% below one month of need, 15% below a third of the target, 10% below two thirds, then 5%, 0 when full. Without a salary, 5 points more until three months are covered. Coverage is measured as the month began.
+  - A monthly reserve above 36% of the income halves it, above 43% quarters it, and above 50% stops it (`overHalfReserve`) (the larger of the usual income and what is there this month).
+  - Never more than half of what is left after the reserve and the usual essentials. While essentials are a guess, half of what arrived stands in for them. Irregular income that arrived in part and leaves nothing gives `waitsForMore`.
   - A debt above 23%, once a month is covered, takes half: `payHighDebt` carries that half in `amount`.
-  - Due = planned − already moved this month, so later income adds only its own part. `facts` say why.
+  - Due = planned − already moved this month, so later income adds only its own part. After money was taken from the fund (`taken`), nothing is due in the same month. `facts` say why.
   - The investing plan keeps the share `min(1, percentage ÷ 20)` of the usual surplus for the fund.
+- **Emergency fund** (owner, 2026-12-24): its own balance (`money.EmergencyAccounts`), outside savings, their total and the investing plan. Health, stress test, next step and the plan's coverage read it.
+- **Money that is not income** (`/money/cover`): raises inHand only. Income, limits, the emergency percentage and statistics stay, and no month starts. `borrow` creates the commitment in `debt` (default: once, next month); it asks for nothing in the month it was borrowed unless it is due before that month ends.
 - **Next step,** first that applies: setup, closeGap (usual shortfall), coverOverspend (`toCover` above 0), slowExtras (over the limit), dueSoon (within 2 days), payHighDebt (rate > 23%, a surplus, and either a month is covered or nothing is due to the fund), fillEmergency (the amount in `division.emergency`), saveAnything (surplus 0), startInvesting, onTrack.
 - **Editing old data:** an expense dated in an earlier period changes that period only.
 - **Investment plan:** `CLAUDE.md` §4.1 to §4.3; reference implementation is `alloc()` in the prototype.
@@ -108,7 +116,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - A payment that starts a period without `leftover` carries nothing over, so the app always asks and sends it.
 - `monthTrend`: spending totals of up to 6 periods, oldest first, the running one last.
 - `noCommitments` with either value closes the commitments question in setup.
-- `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. Only `moneyMarket` funds count for the emergency fund.
+- `SavingsBody.place` codes: bank, home, wallet, withinYear, later, unknown, bars, jewellery, goldFund, moneyMarket, equityFund, stocks. 
 - **No invented money.** Everybody starts at 0 until they record a payment. A month in which nothing arrived has no leftover question.
 - With income 0 there are no limits and no limit warnings (`extrasLimit`, `savingsTarget` and `savingsExpected` are 0), and the next step is `recordIncome`, before `coverOverspend`.
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
@@ -129,7 +137,7 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
 - **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.
 
-- **Setup asks for the income only** (owner, 2026-12-24): `pending` is `income` or empty. A salaried user's first `salary` payment answers it: every salary that starts a month becomes the usual income, which feeds the plan only. Essentials are never asked for: `essentials` is the average of what was recorded in the 90 days before the running month, once there are 28 days and 8 days with records. Until then it is half of the income, instalments included, and `essentialsEstimated` / EmergencyDto `isEstimate` say so. Accounts moved from the old site start from the number they gave there.
+- **Setup asks for the income only** (owner, 2026-12-24): `pending` is `income` or empty. A salaried user's first `salary` payment answers it: every salary that starts a month becomes the usual income, which feeds the plan only. Essentials are asked right after it (owner, 2026-12-24, the reverse of the morning's rule), can be put off and are therefore not in `pending`. `essentials` is what the user said (`essentialsTold`), without instalments; otherwise the average of what was recorded in the 90 days before the running month, once there are 28 days and essentials on 8 of them; otherwise a guess, half of the income with instalments included (`essentialsEstimated`, EmergencyDto `isEstimate`). When the records are more than 15% away from what was said, `essentialsSpent` carries the recorded average once: the person sends `essentials` or `keepEssentials`. Nothing changes by itself. Accounts moved from the old site start from the number they gave there. Essentials serve the plan, the emergency target and the ceiling of the emergency part; they never lower the money in hand.
 - **Daily statistics:** `unit=day` is the last 14 days without rent, and at least 7 days from the first expense on.
 - **A company with its own Shariah board** (ADIB, SAUD, FAIT, FAITA, ATLC, AMIA, or a board note at the source) is compliant. Its report has `hasBoard: true` and no standards, sources or ratios, and StockDetailDto has `hasBoard: true`.
 - **Google:** the app sends the id token; the server checks it with Google's keys. A new account comes back with `needsDetails`. A Gmail or Workspace address joins the account made with the same email; any other address is asked for its password. An account made this way has no password until `/auth/forgot` sets one.

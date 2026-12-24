@@ -9,8 +9,12 @@ public sealed class MoneySetup
 
     /// <summary>The month starts here until money is recorded.</summary>
     public DateOnly SetupOn { get; private set; }
-    /// <summary>Only accounts moved from the old site have it. The app no longer asks.</summary>
+    /// <summary>What the user said they spend on essentials, without instalments. Null until they answer.</summary>
     public decimal? PlannedEssentials { get; private set; }
+
+    /// <summary>They saw what is really spent and kept their number, so they are not asked again until they change it.</summary>
+    public bool EssentialsKept { get; private set; }
+
 
     public DateTime UpdatedAt { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
@@ -24,6 +28,8 @@ public sealed class MoneySetup
     public void PlanEssentials(decimal amount, DateTime now)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
-        (PlannedEssentials, UpdatedAt) = (amount, now);
+        (PlannedEssentials, EssentialsKept, UpdatedAt) = (amount, false, now);
     }
+
+    public void KeepEssentials(DateTime now) => (EssentialsKept, UpdatedAt) = (true, now);
 }

@@ -18,9 +18,10 @@ public sealed class CoverCommandHandler(IUnitOfWork work, ICurrentUser currentUs
         var before = await work.Money.GetPictureAsync(userId, today, cancellationToken);
         var movement = body.From switch
         {
+            CoverSource.Emergency => await CoverMovements.FromEmergencyAsync(work, userId, body, today, now, cancellationToken),
             CoverSource.Savings => await CoverMovements.FromSavingsAsync(work, userId, body, today, now, cancellationToken),
             CoverSource.Reserve => await CoverMovements.FromReserveAsync(work, before, userId, body, now, cancellationToken),
-            _ => CoverMovements.Borrow(work, userId, body.Amount, before.Period.Start, today, now),
+            _ => CoverMovements.Borrow(work, userId, body, before.Period.Start, today, now),
         };
         if (movement is null) return ApiResponse<MoneyWriteResultDto>.Failure(Messages.NotEnoughSaved, ErrorType.Unprocessable);
 

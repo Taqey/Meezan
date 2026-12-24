@@ -84,7 +84,7 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
         """;
 
     private const string SavingsSql = """
-        SELECT a.Id, a.Kind, a.Amount, a.Place, a.MaturesOn, a.CountsForEmergency
+        SELECT a.Id, a.Kind, a.Amount, a.Place, a.MaturesOn
         FROM money.SavingsAccounts a WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
         """;
 

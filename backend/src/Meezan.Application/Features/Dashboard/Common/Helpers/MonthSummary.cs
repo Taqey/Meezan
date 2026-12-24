@@ -22,7 +22,8 @@ public static class MonthSummary
             picture.EssentialsSpent,
             picture.ExtrasSpent,
             picture.CommitmentsPaid,
-            -own.Where(m => m.InHandChange < 0).Sum(m => m.InHandChange),
+            -own.Where(m => m.InHandChange < 0 && m.Kind != SavingsMovementKind.Transfer).Sum(m => m.InHandChange),
+            picture.MovedToEmergency,
             picture.Left,
             picture.IsClosed);
     }

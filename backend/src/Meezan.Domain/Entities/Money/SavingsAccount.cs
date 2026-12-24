@@ -14,7 +14,7 @@ public sealed class SavingsAccount
     public string? Place { get; private set; }
     public DateOnly? MaturesOn { get; private set; }
 
-    /// <summary>Cash, currency and money market funds only.</summary>
+    /// <summary>Cash, currency and money market funds: within reach in days. The emergency fund has its own balance since 2026-12-24 and nothing reads this.</summary>
     public bool CountsForEmergency { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime UpdatedAt { get; private set; }

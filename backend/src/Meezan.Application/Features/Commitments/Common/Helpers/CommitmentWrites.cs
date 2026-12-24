@@ -8,10 +8,11 @@ namespace Meezan.Application.Features.Commitments.Common.Helpers;
 public static class CommitmentWrites
 {
     /// <param name="reservedSoFar">Set aside in earlier months; the rest comes from the money in hand.</param>
-    public static CommitmentPayment Pay(Commitment commitment, decimal reservedSoFar, DateOnly monthStart, DateOnly today, DateTime now)
+    /// <param name="amount">What was really paid, when it is not the usual amount.</param>
+    public static CommitmentPayment Pay(Commitment commitment, decimal reservedSoFar, DateOnly monthStart, DateOnly today, DateTime now, decimal? amount = null)
     {
         commitment.Edit(commitment.ToTerms() with { AlreadyReserved = reservedSoFar }, monthStart);
-        var payment = CommitmentPayment.Create(commitment, CommitmentPaymentKind.Paid, commitment.Amount, today, now);
+        var payment = CommitmentPayment.Create(commitment, CommitmentPaymentKind.Paid, amount ?? commitment.Amount, today, now);
         commitment.MarkPaid(commitment.NextDue.AddMonths(commitment.EveryMonths), monthStart);
         return payment;
     }

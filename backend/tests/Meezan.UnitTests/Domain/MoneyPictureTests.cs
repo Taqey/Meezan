@@ -71,10 +71,55 @@ public sealed class MoneyPictureTests
         Assert.Equal((StepCode.FillEmergency, 1800), (Step(picture).Code, Step(picture).Amount));
 
         // Moved: done for this month. A later bonus adds only its own part.
-        var moved = facts with { Movements = [new(Today, SavingsMovementKind.Transfer, -1800)], Savings = [new(SavingsKind.Cash, 1800, true)] };
+        var moved = facts with { Movements = [new(Today, SavingsMovementKind.Transfer, -1800, 1800)], EmergencyFund = 1800 };
         Assert.Equal(new(1500, 0, 5700, 0), MoneyPicture.From(moved).Division);
         Assert.NotEqual(StepCode.FillEmergency, Step(MoneyPicture.From(moved)).Code);
         Assert.Equal(200, MoneyPicture.From(moved with { Payments = [.. facts.Payments, new(Today, PaymentKind.Bonus, 1000)] }).Division.Emergency);
+    }
+
+    [Fact]
+    public void The_emergency_fund_is_not_savings()
+    {
+        var picture = MoneyPicture.From(Salaried with { EmergencyFund = 2000, Savings = [new(SavingsKind.Cash, 50000)] });
+
+        Assert.Equal(50000, picture.SavingsTotal);
+        Assert.False(picture.IsFundFull);
+        Assert.Equal(EmergencyFact.UnderMonth, picture.EmergencyFacts[0]);
+    }
+
+    [Fact]
+    public void Using_the_fund_is_not_income_and_nothing_is_asked_back_this_month()
+    {
+        var facts = Salaried with { EmergencyFund = 1000, Movements = [new(Today, SavingsMovementKind.Cover, 500, -500)] };
+
+        var picture = MoneyPicture.From(facts);
+
+        Assert.Equal((9500, 9000), (picture.InHand, picture.Income));
+        Assert.Equal(MoneyPicture.From(Salaried).Limits, picture.Limits);
+        Assert.Equal(0, picture.Division.Emergency);
+        Assert.Contains(EmergencyFact.Taken, picture.EmergencyFacts);
+    }
+
+    [Fact]
+    public void Money_borrowed_this_month_asks_for_nothing_before_its_own_month()
+    {
+        var loan = Instalment(500) with { Type = CommitmentType.Loan, NextDue = new(2027, 1, 20), ReservedFrom = new(2027, 1, 1) };
+
+        Assert.Empty(MoneyPicture.From(Salaried with { Commitments = [loan] }).Tasks(c => ""));
+        Assert.Single(MoneyPicture.From(Salaried with { Commitments = [loan with { NextDue = new(2026, 12, 28) }] }).Tasks(c => ""));
+    }
+
+    [Fact]
+    public void A_share_set_aside_is_done_and_still_in_hand()
+    {
+        var school = new CommitmentFact(1, CommitmentType.School, null, 15000, 12, new(2027, 6, 15), true, 0, new(2026, 12, 1), 3);
+        var before = MoneyPicture.From(Salaried with { Commitments = [school] });
+        var after = MoneyPicture.From(Salaried with { Commitments = [school], SetAside = [new(1, Today)] });
+
+        Assert.Equal((MonthTaskKind.SetAside, false), (before.Tasks(c => "")[0].Kind, before.Tasks(c => "")[0].IsDone));
+        Assert.True(after.Tasks(c => "")[0].IsDone);
+        Assert.Equal(before.Division, after.Division);
+        Assert.Equal(before.InHand, after.InHand);
     }
 
     [Fact]

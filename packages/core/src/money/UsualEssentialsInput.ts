@@ -6,8 +6,8 @@ export interface UsualEssentialsInput {
   recorded: number;
   /** Days from the first of those records to the start of the running month. */
   recordedDays: number;
-  /** On how many different days something was recorded. */
+  /** On how many different days essentials were recorded. */
   daysWithRecords: number;
-  /** Only accounts moved from the old site told us this. */
+  /** What the user answered, without instalments. */
   told?: number;
 }

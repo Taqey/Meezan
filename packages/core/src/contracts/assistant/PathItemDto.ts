@@ -7,6 +7,8 @@ export interface PathItemDto {
   amount?: number;
   target?: number;
   hasHighDebt?: boolean;
+  /** This month's part is done. */
+  isMonthDone?: boolean;
   band?: RiskBand;
   started?: boolean;
 }

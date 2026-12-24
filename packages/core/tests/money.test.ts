@@ -9,10 +9,10 @@ import { emergencyFund } from '../src/money/emergencyFund';
 import { gameyaStatus } from '../src/money/gameyaStatus';
 import { limitWarning } from '../src/money/limitWarning';
 import { moneyInHand } from '../src/money/moneyInHand';
+import { monthTasks } from '../src/money/monthTasks';
 import { nextStep } from '../src/money/nextStep';
 import { periodIncome } from '../src/money/periodIncome';
 import { resolvePeriod } from '../src/money/resolvePeriod';
-import { savedForEmergency } from '../src/money/savedForEmergency';
 import { statsAverage } from '../src/money/statsAverage';
 import { threeLimits } from '../src/money/threeLimits';
 import { usualEssentials } from '../src/money/usualEssentials';
@@ -34,7 +34,7 @@ runCases(cases, {
   emergencyFund,
   emergencyTransfer,
   divideMoney,
-  savedForEmergency,
+  monthTasks,
   nextStep,
   statsAverage,
   usualEssentials,

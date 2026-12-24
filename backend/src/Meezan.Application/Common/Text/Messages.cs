@@ -69,6 +69,9 @@ public static class Messages
     public static string CommitmentFinished => Get(nameof(CommitmentFinished));
     public static string CommitmentNotPaid => Get(nameof(CommitmentNotPaid));
     public static string PayoutNotYet => Get(nameof(PayoutNotYet));
+    public static string MovedToEmergency => Get(nameof(MovedToEmergency));
+    public static string SetAside => Get(nameof(SetAside));
+    public static string NothingToSetAside => Get(nameof(NothingToSetAside));
     public static string MovedToSavings => Get(nameof(MovedToSavings));
     public static string NothingLeft => Get(nameof(NothingLeft));
     public static string NotEnoughSaved => Get(nameof(NotEnoughSaved));

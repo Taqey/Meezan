@@ -7,7 +7,7 @@ namespace Meezan.Domain.Services.MoneyFacts;
 /// <summary>Months of reserve are counted from the start of the user's own month, because that is when the money to set aside arrives.</summary>
 public static class CommitmentPictures
 {
-    public static CommitmentPicture Build(CommitmentFact fact, InstalmentFact? paid, DateOnly periodStart, DateOnly today)
+    public static CommitmentPicture Build(CommitmentFact fact, InstalmentFact? paid, bool isSetAside, DateOnly periodStart, DateOnly periodEnd, DateOnly today)
     {
         var reservedSoFar = ReservedSoFar(fact, periodStart);
         var state = State(fact) with { ReservedSoFar = reservedSoFar, PaidReserve = paid?.FromHand };
@@ -15,11 +15,15 @@ public static class CommitmentPictures
         var gameya = fact.Gameya is { } terms ? GameyaStatus.Calculate(new(today, fact.Amount, paid is not null, terms)) : null;
         var isPaid = paid is not null;
 
+        // Borrowed this month: nothing is asked for it before its own month.
+        var startsLater = !isPaid && fact.NextDue >= periodEnd && Calendar.MonthsBetween(periodStart, fact.ReservedFrom) > 0;
+
         return new(
             fact,
             reservedSoFar,
-            CommitmentReserve.Calculate(state, periodStart),
-            isPaid,
+            startsLater ? 0 : CommitmentReserve.Calculate(state, periodStart),
+            paid,
+            isSetAside,
             IsDueNow: !isPaid && fact.PaymentsLeft != 0 && gameya is not { Left: 0 } && Calendar.MonthsBetween(today, fact.NextDue) <= 0,
             rate,
             fact.PaymentsLeft is { } left ? EarlyPayment.Saving(new(fact.Amount, fact.EveryMonths, left, rate)) : 0,

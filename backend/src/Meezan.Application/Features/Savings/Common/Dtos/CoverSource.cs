@@ -1,3 +1,3 @@
 namespace Meezan.Application.Features.Savings.Common.Dtos;
 
-public enum CoverSource { Savings, Reserve, Borrow }
+public enum CoverSource { Emergency, Savings, Reserve, Borrow }

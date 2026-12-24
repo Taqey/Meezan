@@ -105,6 +105,7 @@ public sealed class UnitOfWorkTests(SqlDatabase database)
         var user = await SqlDatabase.AddUserAsync(context);
         var work = SqlDatabase.NewUnitOfWork(context);
         var savings = SavingsAccount.Create(user, SavingsKind.Cash, 5000, null, null, false, now);
+        var fund = EmergencyAccount.Create(user, now);
         var car = Commitment.Create(user, new CommitmentTerms(CommitmentType.Car, null, 2000, 1, start, true, 5, 12, null, null, 0, null), start, now);
         work.Money.Add(Payment.Create(user, "p", PaymentKind.Salary, 20000, start, true, PaymentDestination.Keep, now));
         work.Money.Add(Expense.Create(user, "a", database.EssentialCategoryId, 300, start, null, now));
@@ -114,7 +115,8 @@ public sealed class UnitOfWorkTests(SqlDatabase database)
         work.Commitments.Add(car);
         work.Commitments.Add(CommitmentPayment.Create(car, CommitmentPaymentKind.Paid, 2000, start, now));
         work.Commitments.Add(CommitmentPayment.Create(car, CommitmentPaymentKind.Taken, 700, start, now));
-        work.Savings.Add(SavingsMovement.Transfer(savings, 1500, start, now));
+        work.Savings.Add(fund);
+        work.Savings.Add(SavingsMovement.Transfer(fund, 1500, start, now));
         work.Savings.Add(SavingsMovement.Cover(savings, 400, start, now));
         await work.SaveChangesAsync();
 

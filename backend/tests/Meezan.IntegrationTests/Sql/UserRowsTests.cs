@@ -61,7 +61,7 @@ public sealed class UserRowsTests(SqlDatabase database)
         context.AddRange(
             MoneySetup.Create(user, today, now), income, Period.Start(user, today, PeriodStart.Payment), salary,
             Expense.Create(user, "e1", database.EssentialCategoryId, 85.5m, today, "عيش 85.5", now),
-            gameya, debt, savings,
+            gameya, debt, savings, EmergencyAccount.Create(user, now),
             CommitmentPayment.Create(gameya, CommitmentPaymentKind.Paid, 1000, today, now),
             SavingsMovement.FromPayment(savings, salary, 3000, now),
             SavingsMovement.FromPayout(savings, gameya, 10000, today, now),

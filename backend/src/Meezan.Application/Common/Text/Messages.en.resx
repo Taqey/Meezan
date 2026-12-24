@@ -89,6 +89,10 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="CommitmentFinished" xml:space="preserve"><value>No payments are left.</value></data>
   <data name="CommitmentNotPaid" xml:space="preserve"><value>This is not paid this month.</value></data>
   <data name="PayoutNotYet" xml:space="preserve"><value>The payout is not due yet, or was already received.</value></data>
+  <data name="MovedToEmergency" xml:space="preserve"><value>Your emergency fund grew.</value></data>
+  <data name="SetAside" xml:space="preserve"><value>Set aside.</value></data>
+  <data name="NothingToSetAside" xml:space="preserve"><value>There is no share to set aside this month.</value></data>
+  <data name="Csv_Emergency" xml:space="preserve"><value>Emergency fund</value></data>
   <data name="MovedToSavings" xml:space="preserve"><value>Moved to your savings.</value></data>
   <data name="NothingLeft" xml:space="preserve"><value>There is nothing left to move.</value></data>
   <data name="NotEnoughSaved" xml:space="preserve"><value>The amount is larger than what is there.</value></data>

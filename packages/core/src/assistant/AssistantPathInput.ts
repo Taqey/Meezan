@@ -7,6 +7,10 @@ export interface AssistantPathInput {
   target: number;
   commitments: number;
   monthlyReserve: number;
+  /** Everything of this month is paid or set aside. */
+  commitmentsDone: boolean;
+  /** This month's emergency part moved. */
+  emergencyDone: boolean;
   topDebtRate: number;
   answered: number;
   totalQuestions: number;

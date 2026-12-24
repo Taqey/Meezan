@@ -13,6 +13,9 @@ internal sealed class SavingsRepository(MeezanDbContext context) : ISavingsRepos
     public Task<SavingsAccount?> GetAsync(string userId, long id, CancellationToken cancellationToken = default) =>
         context.SavingsAccounts.SingleOrDefaultAsync(x => x.UserId == userId && x.Id == id && x.RemovedAt == null, cancellationToken);
 
+    public Task<EmergencyAccount?> GetEmergencyAsync(string userId, CancellationToken cancellationToken = default) =>
+        context.EmergencyAccounts.SingleOrDefaultAsync(x => x.UserId == userId, cancellationToken);
+
     public Task<SavingsMovement?> GetMovementAsync(string userId, long id, CancellationToken cancellationToken = default) =>
         Movements(userId).SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
 
@@ -24,6 +27,7 @@ internal sealed class SavingsRepository(MeezanDbContext context) : ISavingsRepos
 
     public void Add(SavingsAccount account) => context.Add(account);
 
+    public void Add(EmergencyAccount fund) => context.Add(fund);
     public void Add(SavingsMovement movement) => context.Add(movement);
 
     public void Remove(SavingsMovement movement) => context.Remove(movement);

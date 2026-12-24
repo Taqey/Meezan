@@ -17,7 +17,7 @@ public sealed class UpdateSetupCommandHandler(IUnitOfWork work, ICurrentUser cur
     public async Task<ApiResponse<MoneySetupDto>> Handle(UpdateSetupCommand request, CancellationToken cancellationToken)
     {
         var (body, userId, today, now) = (request.Body, currentUser.RequiredId(), time.CairoToday(), time.UtcNow());
-        if (await work.Money.GetSetupAsync(userId, cancellationToken) is null) work.Money.Add(MoneySetup.Create(userId, today, now));
+        if (await work.Money.GetSetupAsync(userId, cancellationToken) is not { } setup) work.Money.Add(setup = MoneySetup.Create(userId, today, now));
 
         var sources = await work.Money.GetIncomeSourcesAsync(userId, cancellationToken);
         if (sources.Count == 0) return ApiResponse<MoneySetupDto>.Failure(Messages.IncomeKindsRule);
@@ -28,6 +28,8 @@ public sealed class UpdateSetupCommandHandler(IUnitOfWork work, ICurrentUser cur
             foreach (var source in sources) source.SetUsualAmount(source == main ? income : 0, now);
         }
 
+        if (body.Essentials is { } essentials) setup.PlanEssentials(essentials, now);
+        else if (body.KeepEssentials is true) setup.KeepEssentials(now);
         await work.SaveChangesAsync(cancellationToken);
 
         return ApiResponse<MoneySetupDto>.Success((await work.Money.GetPictureAsync(userId, today, cancellationToken)).ToSetupDto(), Messages.Saved);

@@ -21,7 +21,7 @@ public static class PlanBuilder
             money.Today.Year - facts.BirthYear,
             StableIncome: money.Income.Any(i => i.Kind == IncomeKind.Salary),
             SoleBreadwinner: money is { Dependants: > 0, HasSecondIncome: false },
-            picture.Emergency.Target > 0 ? picture.SavedForEmergency / picture.Emergency.Target : 1,
+            picture.Emergency.Target > 0 ? money.EmergencyFund / picture.Emergency.Target : 1,
             picture.Emergency.Share,
             picture.Usual.Surplus,
             picture.TopDebt?.YearlyRate ?? 0,

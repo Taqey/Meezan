@@ -17,8 +17,6 @@ public sealed class SavingsTests(ApiHost host) : ApiTest(host)
         var list = (await caller.GetAsync("/money/savings")).Ok().Data;
         Assert.Equal(60000, list[0].Number("amount"));
         Assert.False(list[0].Has("place"));
-        Assert.False(list[0].GetProperty("countsForEmergency").GetBoolean());
-        Assert.True(list[1].GetProperty("countsForEmergency").GetBoolean());
 
         (await (await SalariedAsync()).DeleteAsync($"/money/savings/{id}")).Expect(HttpStatusCode.NotFound);
         (await caller.DeleteAsync($"/money/savings/{id}")).Ok();
@@ -33,15 +31,16 @@ public sealed class SavingsTests(ApiHost host) : ApiTest(host)
         var caller = await SalariedAsync();
         Assert.Equal("fillEmergency", (await caller.GetAsync("/home")).Ok().Data.Text("nextStep.code"));
 
-        var write = (await caller.PostAsync("/money/savings/transfer", new { amount = 1800 })).Ok().Data;
+        var write = (await caller.PostAsync("/money/emergency/transfer", new { amount = 1800 })).Ok().Data;
 
         Assert.Equal(7200, write.Number("inHand"));
-        Assert.Equal(1800, (await caller.GetAsync("/money/savings")).Ok().Data[0].Number("amount"));
+        Assert.Equal(1800, (await caller.GetAsync("/assistant/emergency")).Ok().Data.Number("saved"));
+        Assert.Equal(0, (await caller.GetAsync("/money/savings")).Ok().Data.GetArrayLength());
         Assert.NotEqual("fillEmergency", (await caller.GetAsync("/home")).Ok().Data.Text("nextStep.code"));
 
         (await (await SalariedAsync()).DeleteAsync($"/money/movements/{write.Number("id")}")).Expect(HttpStatusCode.NotFound);
         Assert.Equal(9000, (await caller.DeleteAsync($"/money/movements/{write.Number("id")}")).Ok().Data.Number("inHand"));
-        (await caller.PostAsync("/money/savings/transfer", new { amount = 0 })).Expect(HttpStatusCode.BadRequest);
+        (await caller.PostAsync("/money/emergency/transfer", new { amount = 0 })).Expect(HttpStatusCode.BadRequest);
     }
 
     [Fact]
@@ -58,6 +57,49 @@ public sealed class SavingsTests(ApiHost host) : ApiTest(host)
         Assert.Equal(0, write.Number("inHand"));
         Assert.Equal(500, (await caller.GetAsync("/money/savings")).Ok().Data[0].Number("amount"));
         Assert.Equal(-500, (await caller.DeleteAsync($"/money/movements/{write.Number("id")}")).Ok().Data.Number("inHand"));
+    }
+
+    [Fact]
+    public async Task The_emergency_fund_has_its_own_balance()
+    {
+        var caller = await SalariedAsync();
+        var cash = (await caller.PostAsync("/money/savings", new { kind = "cash", amount = 5000 })).Ok().Data.Number("id");
+        Assert.Equal(0, await FundAsync());
+
+        (await caller.PutAsync("/money/emergency", new { amount = 1000 })).Ok();
+        var move = (await caller.PostAsync("/money/emergency/move", new { way = "in", savingsId = cash, amount = 2000 })).Ok().Data;
+        Assert.Equal((9000, 3000, 3000), (move.Number("inHand"), await FundAsync(), await CashAsync()));
+        (await caller.PostAsync("/money/emergency/move", new { way = "in", savingsId = cash, amount = 3001 })).Expect(HttpStatusCode.UnprocessableEntity);
+        (await caller.PostAsync("/money/emergency/move", new { way = "out", amount = 500 })).Ok();
+        Assert.Equal((2500, 3500), (await FundAsync(), await CashAsync()));
+
+        var used = (await caller.PostAsync("/money/cover", new { from = "emergency", amount = 700 })).Ok().Data;
+        (await caller.PostAsync("/money/cover", new { from = "emergency", amount = 1801 })).Expect(HttpStatusCode.UnprocessableEntity);
+        var home = (await caller.GetAsync("/home")).Ok().Data;
+        Assert.Equal((9700, 9000, 0, 700), (home.Number("inHand"), home.Number("limits.income"), home.Number("division.emergency.amount"), home.Number("division.emergency.taken")));
+        Assert.Equal(1, (await caller.GetAsync("/assistant/emergency")).Ok().Data.Number("refillMonths"));
+
+        (await caller.DeleteAsync($"/money/movements/{used.Number("id")}")).Ok();
+        (await caller.DeleteAsync($"/money/movements/{move.Number("id")}")).Ok();
+        Assert.Equal((500, 5500), (await FundAsync(), await CashAsync()));
+
+        async Task<decimal> FundAsync() => (await caller.GetAsync("/assistant/emergency")).Ok().Data.Number("saved");
+        async Task<decimal> CashAsync() => (await caller.GetAsync("/money/savings")).Ok().Data[0].Number("amount");
+    }
+
+    [Fact]
+    public async Task A_loan_is_not_income_and_waits_for_its_own_month()
+    {
+        var caller = await SalariedAsync();
+
+        var write = (await caller.PostAsync("/money/cover", new { from = "borrow", amount = 6000, debt = new { type = "loan", amount = 1100, everyMonths = 1, nextDue = "2027-01-20", dueDayKnown = true, paymentsLeft = 6, paymentsTotal = 6, cashPrice = 6000, alreadyReserved = 0 } })).Ok().Data;
+
+        var home = (await caller.GetAsync("/home")).Ok().Data;
+        Assert.Equal((15000, 9000, "2026-12-01"), (home.Number("inHand"), home.Number("limits.income"), home.Text("period.start")));
+        Assert.Equal(0, home.GetProperty("division").GetProperty("tasks").GetArrayLength());
+        Assert.True((await caller.GetAsync("/money/commitments")).Ok().Data.GetProperty("items")[0].Number("effectiveRate") > 30);
+        Assert.Equal(9000, (await caller.DeleteAsync($"/money/movements/{write.Number("id")}")).Ok().Data.Number("inHand"));
+        Assert.Equal(0, (await caller.GetAsync("/money/commitments")).Ok().Data.GetProperty("items").GetArrayLength());
     }
 
     [Fact]

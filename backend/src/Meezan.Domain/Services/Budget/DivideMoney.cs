@@ -7,7 +7,7 @@ public static class DivideMoney
 {
     public static DivideMoneyResult Calculate(DivideMoneyInput input)
     {
-        var free = Math.Max(0, input.InHand - input.Reserved);
+        var free = Math.Max(0, input.InHand - input.Reserved - input.NotIncome);
         var emergency = input.EmergencyDue <= free ? input.EmergencyDue : Rounding.DownTo50(free);
         var left = Rounding.Money(input.InHand - input.Reserved - emergency);
 

@@ -12,16 +12,17 @@ function budget({ setupDone, usualSurplus }: AssistantPathInput): PathItemDto {
   return { code: 'budget', state: usualSurplus < 0 ? 'problem' : 'done', amount: Math.abs(usualSurplus) };
 }
 
-function emergency({ setupDone, usualSurplus, saved, target }: AssistantPathInput): PathItemDto {
+function emergency({ setupDone, usualSurplus, saved, target, emergencyDone }: AssistantPathInput): PathItemDto {
   if (!setupDone) return { code: 'emergency', state: 'waiting' };
-  const state = saved >= target ? 'done' : usualSurplus < 0 ? 'waiting' : 'current';
-  return { code: 'emergency', state, amount: Math.min(saved, target), target };
+  const isMonthDone = saved < target && emergencyDone;
+  const state = saved >= target || isMonthDone ? 'done' : usualSurplus < 0 ? 'waiting' : 'current';
+  return { code: 'emergency', state, amount: Math.min(saved, target), target, isMonthDone: isMonthDone || undefined };
 }
 
-function debts({ setupDone, commitments, monthlyReserve, topDebtRate }: AssistantPathInput): PathItemDto {
+function debts({ setupDone, commitments, monthlyReserve, topDebtRate, commitmentsDone }: AssistantPathInput): PathItemDto {
   if (!setupDone) return { code: 'debts', state: 'waiting' };
   if (commitments === 0) return { code: 'debts', state: 'done' };
-  return { code: 'debts', state: 'waiting', amount: monthlyReserve, hasHighDebt: topDebtRate > DEBT_RATES.high };
+  return { code: 'debts', state: commitmentsDone ? 'done' : 'waiting', amount: monthlyReserve, hasHighDebt: topDebtRate > DEBT_RATES.high, isMonthDone: commitmentsDone || undefined };
 }
 
 function invest({ answered, totalQuestions, band }: AssistantPathInput): PathItemDto {

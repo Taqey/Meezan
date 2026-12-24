@@ -3,8 +3,8 @@ using Meezan.Domain.Enums.Money;
 namespace Meezan.Domain.Entities.Money;
 
 /// <summary>
-/// A move between the money in hand and savings, or money borrowed to cover an overspend. Never income, never an expense.
-/// Both effects are signed, so money in hand is a plain sum and undo is the opposite of <see cref="SavingsChange"/>.
+/// A move between the money in hand, savings and the emergency fund, or money borrowed. Never income, never an expense.
+/// Every effect is signed, so money in hand is a plain sum and undo is the opposite of the changes.
 /// </summary>
 public sealed class SavingsMovement
 {
@@ -15,6 +15,7 @@ public sealed class SavingsMovement
     public SavingsMovementKind Kind { get; private set; }
     public decimal InHandChange { get; private set; }
     public decimal SavingsChange { get; private set; }
+    public decimal EmergencyChange { get; private set; }
     public long? SavingsAccountId { get; private set; }
     public SavingsAccount? SavingsAccount { get; private set; }
 
@@ -28,9 +29,20 @@ public sealed class SavingsMovement
     public DateOnly MovedOn { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
-    /// <summary>In hand to savings.</summary>
-    public static SavingsMovement Transfer(SavingsAccount account, decimal amount, DateOnly day, DateTime now) =>
-        New(account.UserId, SavingsMovementKind.Transfer, -Positive(amount), amount, day, now, account);
+    /// <summary>In hand to the emergency fund.</summary>
+    public static SavingsMovement Transfer(EmergencyAccount fund, decimal amount, DateOnly day, DateTime now) =>
+        New(fund.UserId, SavingsMovementKind.Transfer, -Positive(amount), 0, day, now, emergency: amount);
+
+    /// <summary>The emergency fund back to the money in hand.</summary>
+    public static SavingsMovement Cover(EmergencyAccount fund, decimal amount, DateOnly day, DateTime now) =>
+        New(fund.UserId, SavingsMovementKind.Cover, Positive(amount), 0, day, now, emergency: -amount);
+
+    /// <summary>Between savings and the emergency fund: into the fund when positive. The money in hand does not change.</summary>
+    public static SavingsMovement Shift(SavingsAccount account, decimal intoFund, DateOnly day, DateTime now)
+    {
+        ArgumentOutOfRangeException.ThrowIfZero(intoFund);
+        return New(account.UserId, SavingsMovementKind.Shift, 0, -intoFund, day, now, account, emergency: intoFund);
+    }
 
     /// <summary>The part of a payment that was sent to savings on arrival.</summary>
     public static SavingsMovement FromPayment(SavingsAccount account, Payment payment, decimal amount, DateTime now) =>
@@ -48,7 +60,7 @@ public sealed class SavingsMovement
     public static SavingsMovement Cover(SavingsAccount account, decimal amount, DateOnly day, DateTime now) =>
         New(account.UserId, SavingsMovementKind.Cover, Positive(amount), -amount, day, now, account);
 
-    /// <summary>Borrowed from someone; the debt is its own commitment.</summary>
+    /// <summary>Borrowed from a bank, a card or someone; the debt is its own commitment.</summary>
     public static SavingsMovement Borrow(Commitment debt, decimal amount, DateOnly day, DateTime now) =>
         New(debt.UserId, SavingsMovementKind.Borrow, Positive(amount), 0, day, now, debt: debt);
 
@@ -56,13 +68,14 @@ public sealed class SavingsMovement
     public static SavingsMovement TakeReserve(Commitment commitment, decimal amount, DateOnly day, DateTime now) =>
         New(commitment.UserId, SavingsMovementKind.Cover, Positive(amount), 0, day, now, debt: commitment);
 
-    private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null) =>
+    private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null, decimal emergency = 0) =>
         new()
         {
             UserId = userId,
             Kind = kind,
             InHandChange = inHand,
             SavingsChange = savings,
+            EmergencyChange = emergency,
             MovedOn = day,
             CreatedAt = now,
             SavingsAccount = account,

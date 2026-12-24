@@ -3269,7 +3269,9 @@
     "monthlyReserve": 0,
     "topDebtRate": 0,
     "answered": 0,
-    "totalQuestions": 13
+    "totalQuestions": 13,
+    "commitmentsDone": false,
+    "emergencyDone": false
    },
    "expected": [
     {
@@ -3302,7 +3304,9 @@
     "monthlyReserve": 1500,
     "topDebtRate": 0,
     "answered": 0,
-    "totalQuestions": 13
+    "totalQuestions": 13,
+    "commitmentsDone": false,
+    "emergencyDone": false
    },
    "expected": [
     {
@@ -3340,7 +3344,9 @@
     "monthlyReserve": 1500,
     "topDebtRate": 0,
     "answered": 0,
-    "totalQuestions": 13
+    "totalQuestions": 13,
+    "commitmentsDone": false,
+    "emergencyDone": false
    },
    "expected": [
     {
@@ -3379,7 +3385,9 @@
     "topDebtRate": 0,
     "answered": 13,
     "totalQuestions": 13,
-    "band": "balanced"
+    "band": "balanced",
+    "commitmentsDone": false,
+    "emergencyDone": false
    },
    "expected": [
     {
@@ -3416,7 +3424,9 @@
     "monthlyReserve": 1500,
     "topDebtRate": 26,
     "answered": 4,
-    "totalQuestions": 13
+    "totalQuestions": 13,
+    "commitmentsDone": false,
+    "emergencyDone": false
    },
    "expected": [
     {
@@ -3440,6 +3450,48 @@
      "code": "invest",
      "state": "waiting",
      "started": true
+    }
+   ]
+  },
+  {
+   "name": "this month's part is done",
+   "input": {
+    "setupDone": true,
+    "usualSurplus": 1800,
+    "saved": 3000,
+    "target": 12000,
+    "commitments": 1,
+    "monthlyReserve": 1500,
+    "topDebtRate": 0,
+    "answered": 0,
+    "totalQuestions": 13,
+    "commitmentsDone": true,
+    "emergencyDone": true
+   },
+   "expected": [
+    {
+     "code": "budget",
+     "state": "done",
+     "amount": 1800
+    },
+    {
+     "code": "emergency",
+     "state": "done",
+     "amount": 3000,
+     "target": 12000,
+     "isMonthDone": true
+    },
+    {
+     "code": "debts",
+     "state": "done",
+     "amount": 1500,
+     "hasHighDebt": false,
+     "isMonthDone": true
+    },
+    {
+     "code": "invest",
+     "state": "waiting",
+     "started": false
     }
    ]
   }

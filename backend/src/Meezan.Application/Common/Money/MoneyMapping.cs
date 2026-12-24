@@ -18,5 +18,6 @@ public static class MoneyMapping
         new(step.Code, step.Amount, step.Name, (decimal?)step.Rate, step.On, step.SavingsExpected, step.SavingsTarget);
 
     public static MoneySetupDto ToSetupDto(this MoneyPicture picture) =>
-        new(picture.UsualIncome, picture.Essentials.Amount, picture.Usual.ExtrasLimit, picture.Pending, picture.Essentials.IsEstimate ? true : null);
+        new(picture.UsualIncome, picture.Essentials.Amount, picture.Usual.ExtrasLimit, picture.Pending,
+            picture.Essentials.IsEstimate ? true : null, picture.Facts.ToldEssentials is null ? null : true, picture.Facts.EssentialsKept ? null : picture.Essentials.Spent);
 }

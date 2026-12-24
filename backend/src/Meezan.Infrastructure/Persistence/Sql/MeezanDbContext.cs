@@ -50,6 +50,7 @@ public sealed class MeezanDbContext(DbContextOptions<MeezanDbContext> options) :
     public DbSet<Commitment> Commitments => Set<Commitment>();
     public DbSet<CommitmentPayment> CommitmentPayments => Set<CommitmentPayment>();
     public DbSet<SavingsAccount> SavingsAccounts => Set<SavingsAccount>();
+    public DbSet<EmergencyAccount> EmergencyAccounts => Set<EmergencyAccount>();
     public DbSet<SavingsMovement> SavingsMovements => Set<SavingsMovement>();
     public DbSet<Holding> Holdings => Set<Holding>();
     public DbSet<PortfolioPick> PortfolioPicks => Set<PortfolioPick>();

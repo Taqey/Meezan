@@ -21,11 +21,11 @@ public sealed class GetAssistantQueryHandler(IMoneyReadService money, IAssistant
         var facts = await assistant.GetPlanFactsAsync(userId, cancellationToken);
         var plan = PlanBuilder.Build(picture, facts, await assumptions.GetAsync(cancellationToken));
         var path = AssistantPath.Build(new(
-            picture.IsReady, picture.Usual.Surplus, picture.SavedForEmergency, picture.Emergency.Target, picture.Commitments.Count(c => !c.IsFinished), picture.MonthlyReserve,
-            picture.TopDebt?.YearlyRate ?? 0, Assessments.Read(facts.Answers).Count, Assessments.Total, plan?.Band));
+            picture.IsReady, picture.Usual.Surplus, picture.Facts.EmergencyFund, picture.Emergency.Target, picture.Commitments.Count(c => !c.IsFinished), picture.MonthlyReserve,
+            picture.TopDebt?.YearlyRate ?? 0, picture.Tasks(CommitmentNames.Of).All(t => t.IsDone), picture.IsEmergencyDone, Assessments.Read(facts.Answers).Count, Assessments.Total, plan?.Band));
         return ApiResponse<AssistantDto>.Success(new(
             picture.NextStep(CommitmentNames.Of).ToDto(),
-            [.. path.Select(p => new PathItemDto(p.Code, p.State, p.Amount, p.Target, p.HasHighDebt, p.Band, p.Started))],
+            [.. path.Select(p => new PathItemDto(p.Code, p.State, p.Amount, p.Target, p.HasHighDebt, p.Band, p.Started, p.IsMonthDone))],
             picture.SavingsTotal), Messages.Done);
     }
 }

@@ -8,13 +8,14 @@ export interface EmergencyTransferInput {
   usualIncome: number;
   /** Of the usual month. */
   essentials: number;
-  /** Not recorded yet: half of what arrived stands in for the essentials. */
+  /** Neither told nor recorded: half of what arrived stands in for the essentials. */
   isEstimate: boolean;
   monthlyReserve: number;
   monthlyNeed: number;
   target: number;
-  /** Now, with what moved this month in it. */
+  /** The fund now, after what moved to it and what was taken from it this month. */
   saved: number;
   moved: number;
+  taken: number;
   topDebtRate: number;
 }

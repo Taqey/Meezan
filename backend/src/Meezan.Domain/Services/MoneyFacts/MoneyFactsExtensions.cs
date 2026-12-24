@@ -10,5 +10,6 @@ public static class MoneyFactsExtensions
         Spending = [.. facts.Spending.Where(s => s.On < day)],
         Movements = [.. facts.Movements.Where(m => m.On < day)],
         Instalments = [.. facts.Instalments.Where(i => i.On < day)],
+        SetAside = [.. facts.SetAside.Where(s => s.On < day)],
     };
 }

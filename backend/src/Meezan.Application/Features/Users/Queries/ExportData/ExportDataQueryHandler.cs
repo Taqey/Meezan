@@ -21,7 +21,7 @@ public sealed class ExportDataQueryHandler(IAccountReadService accounts, IMoneyR
         {
             if (part == ExportPart.Expenses) ExportBlocks.Expenses(file, await accounts.GetAllExpensesAsync(userId, cancellationToken));
             if (part == ExportPart.Commitments) ExportBlocks.Commitments(file, facts);
-            if (part == ExportPart.Savings) ExportBlocks.Savings(file, await money.GetSavingsAsync(userId, cancellationToken));
+            if (part == ExportPart.Savings) ExportBlocks.Savings(file, await money.GetSavingsAsync(userId, cancellationToken), facts.EmergencyFund);
             if (part == ExportPart.Profile) ExportBlocks.Profile(file, account, facts);
         }
 

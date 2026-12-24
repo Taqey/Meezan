@@ -5,4 +5,6 @@ export interface DivideMoneyInput {
   reserved: number;
   /** Still to move to the emergency fund. */
   emergencyDue: number;
+  /** In hand from the fund, savings or borrowing. It is never asked for the emergency fund. */
+  notIncome: number;
 }
