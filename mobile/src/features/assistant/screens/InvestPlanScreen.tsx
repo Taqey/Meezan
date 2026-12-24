@@ -77,7 +77,7 @@ function Plan({ plan }: { plan: InvestmentPlanDto }) {
       {funds.length ? (
         <View>
           <Heading title={t(stocks ? 'plan.restFunds' : 'plan.firstOfEach')} />
-          <Group>{funds.map((a) => <Row key={a.bucket} testID={`bucket-${a.bucket}`} title={a.top?.name ?? ''} note={t(`bucket.${a.bucket}`)} end={<Change value={a.top?.return1Y} />} onPress={() => router.push(`/invest/funds/${a.bucket}`)} />)}</Group>
+          <Group>{funds.map((a) => <Row key={a.bucket} testID={`bucket-${a.bucket}`} title={a.top?.name ?? ''} note={t(`bucket.${a.bucket}`)} end={<Change value={a.top?.returnYtd} />} onPress={() => router.push(`/invest/funds/${a.bucket}`)} />)}</Group>
           <Hint text={t('plan.returnNote')} style={{ marginTop: 8 }} />
         </View>
       ) : null}

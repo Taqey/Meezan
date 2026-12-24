@@ -43,7 +43,7 @@ export function MarketsScreen() {
           {found.stocks.length ? <Group style={group}>{found.stocks.map((x) => <StockRow key={x.ticker} row={x} sort="name" metric={null} picked={picks.has(x.ticker)} pickLabel={picks.label(x.ticker, x.name)} onPick={picks.toggle} />)}</Group> : null}
           {found.stocksTotal > found.stocks.length ? <Btn kind="soft" height={52} title={t('markets.allStocksFound')} style={{ marginTop: 10 }} onPress={() => router.push({ pathname: '/markets/stocks/list', params: { q } })} /> : null}
           {found.funds.length ? <Heading title={t('markets.found', { name: t('markets.funds'), n: found.fundsTotal })} /> : null}
-          {found.funds.length ? <Group style={group}>{found.funds.map((x) => <FundRow key={x.code} row={x} metric={null} note={t('metric.return1Y')} />)}</Group> : null}
+          {found.funds.length ? <Group style={group}>{found.funds.map((x) => <FundRow key={x.code} row={x} metric={null} note={t('metric.returnYtd')} />)}</Group> : null}
           {found.fundsTotal > found.funds.length ? <Btn kind="soft" height={52} title={t('markets.allFundsFound')} style={{ marginTop: 10 }} onPress={() => router.push({ pathname: '/markets/funds/list', params: { q } })} /> : null}
         </View>
       )}

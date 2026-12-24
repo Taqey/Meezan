@@ -25,7 +25,7 @@ export function BucketFundsScreen() {
   return (
     <Screen header={<Header onBack={goBack} />}>
       <Title title={t(`bucket.${bucket}`)} note={t(`bucket.${bucket}.note`)} />
-      <View style={{ marginTop: 16 }}><Load query={query}>{(list) => (!list.length ? <Txt>{t('funds.none')}</Txt> : <Group>{list.map((f, i) => <Row key={f.code} testID={`fund-${f.code}`} icon={<Logo path={f.logo} name={f.name} />} title={f.name} note={i ? f.code : `${t('funds.first')} · ${f.code}`} end={<Change value={f.return1Y} />} onPress={() => router.push(`/markets/funds/${f.code}`)} />)}</Group>)}</Load></View>
+      <View style={{ marginTop: 16 }}><Load query={query}>{(list) => (!list.length ? <Txt>{t('funds.none')}</Txt> : <Group>{list.map((f, i) => <Row key={f.code} testID={`fund-${f.code}`} icon={<Logo path={f.logo} name={f.name} />} title={f.name} note={i ? f.code : `${t('funds.first')} · ${f.code}`} end={<Change value={f.returnYtd} />} onPress={() => router.push(`/markets/funds/${f.code}`)} />)}</Group>)}</Load></View>
       <Hint text={t('funds.order')} />
     </Screen>
   );

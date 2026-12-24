@@ -24,11 +24,6 @@ export function useMetricText() {
       if (sort === 'fairValue') return { value: m === undefined ? '—' : isolate(formatPercent(m, { sign: true })), note: t(m === undefined ? 'metric.fair' : row.fairMethod === 'peg' ? 'metric.fairPeg' : 'metric.fairGraham') };
       return null;
     },
-    fund: (metric: number | undefined, sort: FundSort): MetricText | null => {
-      const value = metric === undefined ? '—' : sort === 'size' ? big(metric) : formatPercent(metric);
-      if (sort === 'drawdown') return { value, note: t('metric.drawdown') };
-      if (sort === 'fee') return { value, note: t('metric.fee') };
-      return sort === 'size' ? { value, note: t('metric.fundSize') } : null;
-    },
+    fund: (metric: number | undefined, sort: FundSort): MetricText | null => (sort === 'fee' ? { value: metric === undefined ? '—' : formatPercent(metric), note: t('metric.fee') } : null),
   };
 }

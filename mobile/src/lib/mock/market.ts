@@ -58,12 +58,11 @@ export const stocks: Stock[] = data.stocks.map((r) => {
 });
 
 export interface Fund {
-  code: string; name: Record<Lang, string>; category: string; shariah: boolean; price?: number; change?: number; y1?: number; y3?: number; risk?: 1 | 2 | 3; drawdown?: number; volatility?: number; size?: number; fee?: number; minimum?: string; start?: number; manager: Record<Lang, string>; logo?: string;
+  code: string; name: Record<Lang, string>; category: string; shariah: boolean; price?: number; change?: number; fee?: number; manager: Record<Lang, string>; logo?: string;
 }
 
 export const funds: Fund[] = data.funds.map((r) => ({
-  code: String(r[0]), name: { ar: String(r[1]), en: String(r[2]) }, category: String(r[3]), shariah: r[4] === 1, price: real(r[5]) || undefined, change: real(r[6]), y1: real(r[7]), y3: real(r[8]), risk: real(r[9]) ? (Math.min(3, real(r[9]) ?? 1) as 1 | 2 | 3) : undefined,
-  drawdown: real(r[10]), volatility: real(r[11]), size: real(r[12]), fee: real(r[13]), minimum: r[14] ? String(r[14]) : undefined, start: real(r[15]), manager: { ar: String(r[16] ?? ''), en: String(r[17] ?? '') }, logo: r[18] ? `/logos/${String(r[18])}.webp` : undefined,
+  code: String(r[0]), name: { ar: String(r[1]), en: String(r[2]) }, category: String(r[3]), shariah: r[4] === 1, price: real(r[5]) || undefined, change: real(r[6]), fee: real(r[13]), manager: { ar: String(r[16] ?? ''), en: String(r[17] ?? '') }, logo: r[18] ? `/logos/${String(r[18])}.webp` : undefined,
 }));
 
 export const stockOf = (ticker: string) => stocks.find((s) => s.ticker === ticker);
@@ -233,20 +232,20 @@ export function fundCategories(lang: Lang): FundCategoryDto[] {
   return fundTree.map((n) => { const list = fundsIn(n.slug === 'equity' ? 'eq-all' : n.slug); return { slug: n.slug, parent: n.parent, name: n.name[lang], note: n.note?.[lang], count: list.length, shariahCount: list.filter((f) => f.shariah).length }; });
 }
 
-const fundMetric = (f: Fund, sort: FundSort) => (sort === 'return3Y' ? f.y3 : sort === 'drawdown' ? (f.drawdown === undefined ? undefined : Math.abs(f.drawdown)) : sort === 'fee' ? f.fee : sort === 'size' ? f.size : f.y1);
+/** This year by the rule of the server: from its first price of the year, or from the first one we have. */
+const ytdOf = (f: Fund) => { const all = historyOf(`f:${f.code}`); const last = all.at(-1); const first = last && all.find((p) => p.day >= `${last.day.slice(0, 4)}-01-01`); return first && last && first !== last ? Math.round((last.value / first.value - 1) * 1000) / 10 : undefined; };
+const fundMetric = (f: Fund, sort: FundSort) => (sort === 'fee' ? f.fee : ytdOf(f));
 export function sortFunds(list: Fund[], sort: FundSort, lang: Lang): Fund[] {
   const byName = new Intl.Collator(lang);
-  const down = sort === 'drawdown' || sort === 'fee' ? 1 : -1;
+  const down = sort === 'fee' ? 1 : -1;
   return [...list].sort((a, b) => { const [x, y] = [fundMetric(a, sort), fundMetric(b, sort)]; if (sort !== 'name' && x !== y) { if (x === undefined) return 1; if (y === undefined) return -1; return (x - y) * down; } return byName.compare(a.name[lang], b.name[lang]); });
 }
 export const fundRow = (f: Fund, lang: Lang, sort: FundSort = 'name'): FundRowDto => ({ code: f.code, name: f.name[lang], logo: f.logo, metric: fundMetric(f, sort) });
 export const fundMatches = (f: Fund, q: string) => { const t = plain(q); return !t || [f.code, f.name.ar, f.name.en].some((x) => plain(x).includes(t)); };
-export const fundPick = (f: Fund, lang: Lang): FundPickDto => ({ code: f.code, name: f.name[lang], logo: f.logo, return1Y: f.y1 });
-
-const source = (f: Fund, range: ChartRange, value?: number) => (value === undefined ? undefined : chartOf(`f:${f.code}`, range) ? 'history' : 'provider');
+export const fundPick = (f: Fund, lang: Lang): FundPickDto => ({ code: f.code, name: f.name[lang], logo: f.logo, returnYtd: ytdOf(f) });
 
 export function fundDetail(f: Fund, lang: Lang): FundDetailDto {
-  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, priceOn: historyOf(`f:${f.code}`).at(-1)?.day, changePct: f.change, return1Y: f.y1, return1YSource: source(f, 'year', f.y1), return3Y: f.y3, return3YSource: source(f, 'threeYears', f.y3), risk: f.risk, maxDrawdown: f.drawdown, volatility: f.volatility, size: f.size, fee: f.fee, minimum: f.minimum, startYear: f.start, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
+  return { code: f.code, name: f.name[lang], logo: f.logo, category: fundTree.find((n) => n.slug === f.category)?.name[lang] ?? (lang === 'ar' ? 'أسهم' : 'Stocks'), price: f.price, priceOn: historyOf(`f:${f.code}`).at(-1)?.day, changePct: f.change, returnYtd: ytdOf(f), return6M: chartOf(`f:${f.code}`, 'sixMonths')?.changePct, fee: f.fee, manager: f.manager[lang], currency: f.category === 'fi-usd' ? 'USD' : f.category === 'fi-eur' ? 'EUR' : 'EGP', isShariah: f.shariah, chartRanges: rangesOf(`f:${f.code}`, ['day']) };
 }
 
 export const picksFor = (bucket: Bucket, shariahOnly: boolean, lang: Lang): FundPickDto[] => (data.rec[shariahOnly ? 1 : 0]?.[bucket] ?? []).map(fundOf).filter((f): f is Fund => f !== undefined).slice(0, 6).map((f) => fundPick(f, lang));

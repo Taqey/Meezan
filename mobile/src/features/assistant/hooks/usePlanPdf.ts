@@ -33,7 +33,7 @@ export function usePlanPdf() {
       heads: [t('pdf.kind'), t('pdf.percent'), t('pdf.amount'), t('pdf.fund'), t('pdf.return')],
       rows: rows.map((r) => {
         const fund = r.bucket === 'stocks' ? undefined : top.get(r.bucket);
-        return { color: palette.light[bucketColor[r.bucket]], percent: r.percent, cells: [t(`bucket.${r.bucket}`), formatPercent(r.percent), money((amount * r.percent) / 100), fund?.name ?? '—', fund?.return1Y === undefined ? '—' : formatPercent(fund.return1Y, { sign: true })] };
+        return { color: palette.light[bucketColor[r.bucket]], percent: r.percent, cells: [t(`bucket.${r.bucket}`), formatPercent(r.percent), money((amount * r.percent) / 100), fund?.name ?? '—', fund?.returnYtd === undefined ? '—' : formatPercent(fund.returnYtd, { sign: true })] };
       }),
       sections: [
         ...(emergency ? [{ title: t('pdf.emergency'), lines: [t('pdf.emergencyText', { saved: money(emergency.saved), target: money(emergency.target), months: count('month', emergency.months) })] }] : []),

@@ -8,7 +8,7 @@ const mockStocks: Record<string, StockDetailDto> = {
   A: stock('A', { price: 10, pe: 8, fair: [{ method: 'graham', value: 8, gapPct: 25 }] }),
   B: stock('B', { price: 20, fair: [{ method: 'peg', value: 25, gapPct: -20 }] }),
 };
-const mockFund: FundDetailDto = { code: 'F', name: 'F', category: 'x', manager: 'm', currency: 'EGP', isShariah: false, chartRanges: [], return1Y: 12.5 };
+const mockFund: FundDetailDto = { code: 'F', name: 'F', category: 'x', manager: 'm', currency: 'EGP', isShariah: false, chartRanges: [], returnYtd: 12.5 };
 const mockAnswer = (data: unknown) => ({ data, isError: false, refetch: jest.fn() });
 
 jest.mock('@/lib/market/useSubjects', () => ({

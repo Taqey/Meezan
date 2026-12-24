@@ -33,9 +33,8 @@ export function useCompared(kind: SubjectKind, [a, b]: readonly [string | undefi
     [t('figures.earnings'), (s) => percent(s.earningsGrowth, true)], [t('figures.revenue'), (s) => percent(s.revenueGrowth, true)], [t('figures.cap'), (s) => (s.marketCap === undefined ? undefined : big(s.marketCap))], [t('fair.title'), gap],
   ];
   const fundFigures: [string, (f: FundDetailDto) => string | undefined][] = [
-    [t('compare.kind'), (f) => f.category], [t('fund.return1Y'), (f) => percent(f.return1Y, true)], [t('fund.return3Y'), (f) => percent(f.return3Y, true)], [t('fund.risk'), (f) => (f.risk ? t(`fund.risk.${f.risk}`) : undefined)],
-    [t('fund.drawdown'), (f) => percent(f.maxDrawdown)], [t('fund.volatility'), (f) => percent(f.volatility)], [t('fund.fee'), (f) => (f.fee ? percent(f.fee) : undefined)], [t('fund.minimum'), (f) => f.minimum],
-    [t('fund.size'), (f) => (f.size ? big(f.size) : undefined)], [t('compare.currency'), (f) => f.currency], [t('fund.shariah'), (f) => t(f.isShariah ? 'shariah.compliant' : 'shariah.fund.no')], [t('fund.since'), (f) => (f.startYear ? String(f.startYear) : undefined)],
+    [t('compare.kind'), (f) => f.category], [t('fund.ytd'), (f) => percent(f.returnYtd, true)], [t('fund.return6M'), (f) => percent(f.return6M, true)], [t('fund.return3M'), (f) => percent(f.return3M, true)],
+    [t('fund.fee'), (f) => (f.fee ? percent(f.fee) : undefined)], [t('compare.currency'), (f) => f.currency], [t('fund.shariah'), (f) => t(f.isShariah ? 'shariah.compliant' : 'shariah.fund.no')],
   ];
   const queries = kind === 'stock' ? stocks : funds;
   const subject = (i: 0 | 1): Subject | undefined => { const s = stocks[i].data; const f = funds[i].data; return s ? { kind: 'stock', code: s.ticker, name: s.name, logo: s.logo } : f ? { kind: 'fund', code: f.code, name: f.name, logo: f.logo } : undefined; };

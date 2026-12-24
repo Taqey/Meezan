@@ -8,6 +8,7 @@ import type { StockSort } from '@meezan/core/contracts/market/StockSort';
 import type { StockRisk } from '@meezan/core/tools/StockRisk';
 import { optimizePortfolio } from '@meezan/core/tools/optimizePortfolio';
 import { purification } from '@meezan/core/tools/purification';
+import { aboutFund } from '../data/fundAbout';
 import { chartOf, facetsOf, fundCategories, fundDetail, fundMatches, fundOf, fundPick, fundRow, fundsIn, indices, listStocks, mapOf, marketVariance, mediansOf, riskOf, sectorRows, shariahOf, sortFunds, stockDetail, stockOf, stockRow } from '../market';
 import type { StockFilter } from '../market';
 import type { MockRequest, MockRoutes } from '../MockContext';
@@ -33,10 +34,10 @@ export const marketRoutes: MockRoutes = {
   'GET /market/sectors': (r) => sectorRows(r.lang),
   'GET /market/map': (r) => mapOf(r.query.get('of') ?? 'indices', r.lang),
   'GET /market/funds/categories': (r) => fundCategories(r.lang),
-  'GET /market/funds': (r) => { const sort = (r.query.get('sort') ?? 'return1Y') as FundSort; const sh = r.query.get('shariah'); const list = fundsIn(r.query.get('category') ?? undefined).filter((f) => (sh === null || f.shariah === (sh === 'true')) && fundMatches(f, r.query.get('q') ?? '')); return page(r, sortFunds(list, sort, r.lang), (f) => fundRow(f, r.lang, sort)); },
+  'GET /market/funds': (r) => { const sort = (r.query.get('sort') ?? 'returnYtd') as FundSort; const sh = r.query.get('shariah'); const list = fundsIn(r.query.get('category') ?? undefined).filter((f) => (sh === null || f.shariah === (sh === 'true')) && fundMatches(f, r.query.get('q') ?? '')); return page(r, sortFunds(list, sort, r.lang), (f) => fundRow(f, r.lang, sort)); },
   'GET /market/funds/:code': (r) => { const f = fund(r); return { ...fundDetail(f, r.lang), ...(r.signedIn ? { isFavourite: r.state.favourites.some((x) => x.kind === 'fund' && x.code === f.code) } : {}) }; },
   'GET /market/funds/:code/chart': (r) => chart(r, `f:${fund(r).code}`),
-  'GET /market/funds/:code/about': (r) => { const f = fund(r); return { similar: sortFunds(fundsIn(f.category).filter((x) => x !== f && x.shariah === f.shariah), 'return1Y', r.lang).slice(0, 5).map((x) => fundPick(x, r.lang)) }; },
+  'GET /market/funds/:code/about': (r) => { const f = fund(r); return { ...aboutFund(f.code, r.lang), similar: sortFunds(fundsIn(f.category).filter((x) => x !== f && x.shariah === f.shariah), 'returnYtd', r.lang).slice(0, 5).map((x) => fundPick(x, r.lang)) }; },
   'GET /market/search': (r) => {
     const q = r.query.get('q') ?? '';
     const lead = <T>(list: T[], code: (x: T) => string) => { const rank = (x: T) => { const c = code(x).toLowerCase(); return c === q.toLowerCase() ? 0 : c.startsWith(q.toLowerCase()) ? 1 : 2; }; return [...list].sort((a, b) => rank(a) - rank(b)); };
