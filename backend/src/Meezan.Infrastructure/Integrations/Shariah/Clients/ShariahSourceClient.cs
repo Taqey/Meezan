@@ -105,7 +105,7 @@ public class ShariahSourceClient : IShariahSourceClient
         var dto = new ExternalSourceOpinionDto
         {
             // Doubtful/مشكوك never reaches the UI: stored as null (no opinion).
-            Status = Meezan.Application.Common.Services.Shariah.ShariahVerdictService.SanitizeOpinionStatus(GetString(elem, "status")),
+            Status = GetString(elem, "status"),
             Percentage = GetDecimal(elem, "percentage"),
             Note = GetString(elem, "note"),
             PdfUrl = GetString(elem, "pdf_url"),

@@ -1,5 +1,8 @@
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using Meezan.V1.Tests.Support;
+using Microsoft.EntityFrameworkCore;
 
 namespace Meezan.V1.Tests.Api;
 
@@ -260,6 +263,21 @@ public sealed class AuthTests(ApiHost host) : ApiTest(host)
             var reply = (await Guest().PostAsync("/auth/login", new { email = who, password })).Expect(HttpStatusCode.BadRequest);
             Assert.False(reply.Body.TryGetProperty("code", out _));
         }
+    }
+
+    [Fact]
+    public async Task Tokens_carry_no_email_and_the_database_keeps_only_a_hash()
+    {
+        var email = NewEmail();
+        var caller = await SignUpAsync(email);
+
+        var claims = Encoding.UTF8.GetString(Microsoft.IdentityModel.Tokens.Base64UrlEncoder.DecodeBytes(caller.AccessToken!.Split('.')[1]));
+        Assert.DoesNotContain(email, claims);
+        await using var context = TestDatabases.NewContext();
+        var user = await context.Users.SingleAsync(x => x.Email == email);
+        var stored = await context.RefreshTokens.Where(x => x.UserId == user.Id).Select(x => x.TokenHash).ToListAsync();
+        Assert.DoesNotContain(caller.RefreshToken, stored);
+        Assert.Contains(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(caller.RefreshToken!))), stored);
     }
 
     private static string Wrong(string code) => code == "000000" ? "000001" : "000000";

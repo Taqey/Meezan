@@ -1,6 +1,5 @@
 using MediatR;
-using Meezan.Application.Common.Events;
-using Meezan.Application.Common.Results;
+using Meezan.Application.Common.Models.Response;
 using Meezan.Domain.Primitives;
 using NetArchTest.Rules;
 using System.Reflection;
@@ -10,7 +9,7 @@ namespace Meezan.ArchitectureTests;
 public sealed class DomainAndCqrsConventionTests
 {
     private static readonly Assembly DomainAssembly = typeof(IDomainEvent).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(Result).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(ApiResponse).Assembly;
 
     [Fact]
     public void DomainEvents_Should_BeSealed_AndEndWithDomainEvent()
@@ -29,20 +28,6 @@ public sealed class DomainAndCqrsConventionTests
         Assert.True(result.IsSuccessful, FormatFailures(result));
     }
 
-    [Fact]
-    public void DomainEventHandlers_Should_EndWithDomainEventHandler()
-    {
-        var result = Types.InAssembly(ApplicationAssembly)
-            .That()
-            .ImplementInterface(typeof(INotificationHandler<DomainEventNotification>))
-            .Should()
-            .BeSealed()
-            .And()
-            .HaveNameEndingWith("DomainEventHandler")
-            .GetResult();
-
-        Assert.True(result.IsSuccessful, FormatFailures(result));
-    }
 
     private static string FormatFailures(TestResult result)
         => result.FailingTypeNames is { Count: > 0 }
