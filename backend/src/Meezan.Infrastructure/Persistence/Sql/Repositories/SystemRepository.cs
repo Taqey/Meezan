@@ -13,6 +13,8 @@ internal sealed class SystemRepository(MeezanDbContext context) : ISystemReposit
     public Task<JobSetting?> GetJobAsync(string name, CancellationToken cancellationToken = default) =>
         context.JobSettings.SingleOrDefaultAsync(x => x.Name == name, cancellationToken);
 
+    public async Task<IReadOnlyList<JobSetting>> GetJobsAsync(CancellationToken cancellationToken = default) => await context.JobSettings.ToListAsync(cancellationToken);
+
     public Task<GoldQuote?> GetGoldAsync(byte karat, CancellationToken cancellationToken = default) =>
         context.GoldQuotes.SingleOrDefaultAsync(x => x.Karat == karat, cancellationToken);
 

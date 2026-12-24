@@ -12,5 +12,7 @@ internal sealed class IndexRepository(MeezanDbContext context) : IIndexRepositor
     public Task<MarketIndex?> GetWithConstituentsAsync(string code, CancellationToken cancellationToken = default) =>
         context.Indices.Include(x => x.Constituents).SingleOrDefaultAsync(x => x.Code == code, cancellationToken);
 
+    public async Task<IReadOnlyList<MarketIndex>> GetAllAsync(CancellationToken cancellationToken = default) => await context.Indices.OrderBy(x => x.Id).ToListAsync(cancellationToken);
+
     public void Add(MarketIndex index) => context.Add(index);
 }
