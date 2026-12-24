@@ -33,7 +33,8 @@ export function useStepText(): (step: NextStepDto, options?: { started?: boolean
       case 'fillEmergency': return text(t('step.emergency.title', { amount }), t('step.emergency.note'), t('step.emergency.action'));
       case 'saveAnything': return text(t('step.save.title'), t('step.save.note'), t('step.save.action'));
       case 'startInvesting': return text(t('step.invest.title'), t(options?.started ? 'step.invest.resume' : 'step.invest.note'), t(options?.started ? 'common.continue' : 'step.start'));
-      case 'onTrack': return text(t('step.onTrack.title'), t('step.onTrack.note'), t('step.onTrack.action'));
+      // A code from a newer server must never blank the screen.
+      default: return text(t('step.onTrack.title'), t('step.onTrack.note'), t('step.onTrack.action'));
     }
   }, [due, money, t]);
 }

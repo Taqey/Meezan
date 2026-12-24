@@ -7,14 +7,17 @@ const KEY = 'meezan.session';
 interface SessionState {
   status: 'loading' | 'out' | 'in';
   session: SessionDto | null;
+  /** Why there is no session: the user left, or the server ended it. */
+  ended: 'left' | 'expired' | null;
   load(): Promise<void>;
-  save(session: SessionDto | null): void;
+  save(session: SessionDto | null, ended?: 'left' | 'expired'): void;
 }
 
 /** Tokens live in the phone's encrypted storage; memory holds a copy for requests. */
 export const useSession = create<SessionState>((set) => ({
   status: 'loading',
   session: null,
+  ended: null,
   load: async () => {
     let session: SessionDto | null = null;
     try {
@@ -24,8 +27,8 @@ export const useSession = create<SessionState>((set) => ({
     }
     set({ session, status: session ? 'in' : 'out' });
   },
-  save: (session) => {
-    set({ session, status: session ? 'in' : 'out' });
+  save: (session, ended = 'expired') => {
+    set({ session, status: session ? 'in' : 'out', ended: session ? null : ended });
     void (session ? secureStorage.set(KEY, JSON.stringify(session)) : secureStorage.remove(KEY));
   },
 }));

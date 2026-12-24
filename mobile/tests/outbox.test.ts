@@ -14,8 +14,8 @@ beforeEach(() => {
   mockServer.failNext = 0;
   mockServer.refuseNext = 0;
   mockServer.use('over');
+  useSession.getState().save({ accessToken: `h.${btoa('{"sub":"mona"}')}.s`, refreshToken: 'r', expiresAt: '2099-01-01T00:00:00Z' });
   useOutbox.getState().clear();
-  useSession.getState().save({ accessToken: 'a', refreshToken: 'r', expiresAt: '2099-01-01T00:00:00Z' });
 });
 
 describe('expense outbox', () => {
@@ -29,10 +29,10 @@ describe('expense outbox', () => {
   it('keeps the expense on the phone without a network and sends it later', async () => {
     mockServer.offline = true;
     await expect(useOutbox.getState().add(expense('two'))).resolves.toEqual({ saved: false });
-    expect(outboxStorage.list()).toHaveLength(1);
+    expect(outboxStorage.list('mona')).toHaveLength(1);
     mockServer.offline = false;
     await expect(useOutbox.getState().flush()).resolves.toBe(1);
-    expect(outboxStorage.list()).toHaveLength(0);
+    expect(outboxStorage.list('mona')).toHaveLength(0);
     expect(mockServer.read().expenses.filter((x) => x.clientId === 'two')).toHaveLength(1);
   });
 
@@ -61,13 +61,13 @@ describe('expense outbox', () => {
   it('takes a 409 for its own id as already saved', async () => {
     mockServer.refuseNext = 409;
     await expect(useOutbox.getState().add(expense('mine'))).resolves.toEqual({ saved: true });
-    expect(outboxStorage.list()).toHaveLength(0);
+    expect(outboxStorage.list('mona')).toHaveLength(0);
   });
 
   it('gives up on an expense the server refuses, and says so', async () => {
     mockServer.refuseNext = 422;
     await expect(useOutbox.getState().add(expense('bad'))).rejects.toMatchObject({ status: 422 });
-    expect(outboxStorage.list()).toHaveLength(0);
+    expect(outboxStorage.list('mona')).toHaveLength(0);
   });
 
   it('shares one round between callers', async () => {

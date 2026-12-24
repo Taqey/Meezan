@@ -6,5 +6,5 @@ import { useLocale } from '@/providers/useLocale';
 export function useWarningText(): (warning: LimitWarningDto) => string {
   const { t } = useLocale();
   const money = useMoney();
-  return useCallback((w) => t(w.code === 'extrasOverLimit' ? 'warning.extras' : 'warning.essentials', { over: money(w.over), expected: money(w.savingsExpected), target: money(w.savingsTarget) }), [money, t]);
+  return useCallback((w) => t(w.code === 'extrasOverLimit' ? 'warning.extras' : w.code === 'essentialsOver80' ? 'warning.essentials' : 'warning.other', { over: money(w.over), expected: money(w.savingsExpected), target: money(w.savingsTarget) }), [money, t]);
 }

@@ -24,6 +24,8 @@ let state: MockState = scenario(asked ?? 'year');
 export const mockServer = {
   delay: 260,
   offline: false,
+  /** Refuses every token, refresh included. */
+  endSession: false,
   failNext: 0,
   /** A status to refuse the next request with. */
   refuseNext: 0,
@@ -49,6 +51,7 @@ function answer({ method, path, headers, body }: TransportRequest): TransportRes
   if (mockServer.refuseNext) { const status = mockServer.refuseNext; mockServer.refuseNext = 0; return { status, body: { message: String(status), traceId } }; }
   const found = table.find((x) => x.method === method && x.pattern.test(route));
   if (!found) return { status: 404, body: { message: `${method} ${route}`, traceId } };
+  if (mockServer.endSession && (!found.open || route === '/auth/refresh')) return { status: 401, body: { message: '', traceId } };
   if (!found.open && !signedIn) return { status: 401, body: { message: '', traceId } };
   try {
     const params = (found.pattern.exec(route) ?? []).slice(1).map(decodeURIComponent);

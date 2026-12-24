@@ -1,0 +1,33 @@
+import { Redirect, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
+import { useEffect } from 'react';
+import { useReturnPath } from '@/lib/session/returnPathStore';
+import { useSession } from '@/lib/session/sessionStore';
+import { useLocale } from '@/providers/useLocale';
+import { useTheme } from '@/providers/useTheme';
+
+/** Home lies under a page that was opened from a link, so back always leads somewhere. */
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
+/** Everything here needs a session. Without one the user signs in and comes back to the page they asked for. */
+export default function SignedInLayout() {
+  const { c } = useTheme();
+  const { rtl } = useLocale();
+  const status = useSession((s) => s.status);
+  if (status === 'loading') return null;
+  if (status === 'out') return <ToLogin />;
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: rtl ? 'slide_from_left' : 'slide_from_right' }}>
+      <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+      <Stack.Screen name="expense/index" options={{ animation: 'slide_from_bottom' }} />
+    </Stack>
+  );
+}
+
+function ToLogin() {
+  const path = usePathname();
+  const params = useGlobalSearchParams<Record<string, string>>();
+  const left = useSession((s) => s.ended === 'left');
+  const query = Object.entries(params).filter(([key, value]) => typeof value === 'string' && !path.includes(encodeURIComponent(value)) && !key.startsWith('#')).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
+  useEffect(() => { if (!left) useReturnPath.getState().remember(query ? `${path}?${query}` : path); }, [left, path, query]);
+  return <Redirect href="/login" />;
+}
