@@ -29,33 +29,15 @@ public sealed class StockHistoryTests
         Assert.Contains("no trade since", StockHistory.Doubt(Days(10, 11), 11, Start.AddYears(2)));
 
     [Fact]
-    public void A_share_we_have_nothing_of_takes_every_day()
-    {
-        var result = StockHistory.Compare([], Days(10, 11));
-
-        Assert.Equal(Days(10, 11), result.Missing);
-        Assert.Empty(result.Different);
-    }
+    public void A_share_we_have_nothing_of_takes_every_day() => Assert.Equal(Days(10, 11), HistoryComparer.Compare([], Days(10, 11)).Missing);
 
     [Fact]
     public void Only_the_missing_days_are_added()
     {
-        var result = StockHistory.Compare([Day(0, 10), Day(3, 12)], Days(10, 11, 11.5m, 12.01m, 13));
+        var result = HistoryComparer.Compare([Day(0, 10), Day(3, 12)], Days(10, 11, 11.5m, 12.01m, 13));
 
         Assert.Equal([Day(1, 11), Day(2, 11.5m), Day(4, 13)], result.Missing);
-        Assert.Empty(result.Different);
         Assert.Empty(result.OtherLevel);
-    }
-
-    /// <summary>A bonus issue ours does not know: before it the source is 9% lower, and a day from there would look like a fall.</summary>
-    [Fact]
-    public void A_missing_day_at_another_level_is_left_out()
-    {
-        var result = StockHistory.Compare([Day(0, 110), Day(2, 110), Day(4, 100)], Days(100, 100, 100, 100, 100, 101));
-
-        Assert.Equal([Day(5, 101)], result.Missing);
-        Assert.Equal([Day(0, 100), Day(2, 100)], result.Different);
-        Assert.Equal([Day(1, 100), Day(3, 100)], result.OtherLevel);
     }
 
     [Fact]

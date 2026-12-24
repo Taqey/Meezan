@@ -5,6 +5,6 @@ namespace Meezan.Application.Common.Interfaces.DataSources;
 
 public interface IStockPriceGaps
 {
-    /// <summary>Which of these closes we do not have, and which differ from ours.</summary>
-    Task<StockGapsResult> CompareAsync(string ticker, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default);
+    /// <summary>How our closes from that day on stand beside these: what is missing, what differs, and whether a correction explains it.</summary>
+    Task<StockGapsResult> CompareAsync(string ticker, DateOnly from, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default);
 }

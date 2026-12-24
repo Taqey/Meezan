@@ -9,7 +9,7 @@ using MongoDB.Driver;
 namespace Meezan.Infrastructure.Outbox;
 
 /// <summary>Does what a message says. Running the same message twice leaves the same result.</summary>
-internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, FundNumbersRefresher funds, MeezanMongoContext mongo)
+internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, IStockEventWriter events, FundNumbersRefresher funds, MeezanMongoContext mongo)
 {
     public async Task HandleAsync(OutboxRow row, CancellationToken cancellationToken)
     {
@@ -26,7 +26,15 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
                     await cache.RemoveByTagAsync(CacheTags.Funds, cancellationToken);
                 }
 
-                await cache.RemoveByTagAsync(HistoryTag(recorded), cancellationToken);
+                await cache.RemoveByTagAsync(HistoryTag(recorded.Kind, recorded.Code), cancellationToken);
+                break;
+            case PricesReplaced replaced:
+                await prices.ReplaceAsync(replaced.Kind, replaced.Code, replaced.Points, cancellationToken);
+                await cache.RemoveByTagAsync(HistoryTag(replaced.Kind, replaced.Code), cancellationToken);
+                break;
+            case StockEventsRecorded recorded:
+                await events.RecordAsync(recorded.Events, recorded.Checked, recorded.SeenAt, cancellationToken);
+                foreach (var ticker in recorded.Events.Select(x => x.Ticker).Concat(recorded.Checked).Distinct()) await cache.RemoveByTagAsync(CacheTags.Stock(ticker), cancellationToken);
                 break;
             case ShariahReportChanged report:
                 await WriteReportAsync(report, cancellationToken);
@@ -53,10 +61,10 @@ internal sealed class OutboxHandler(IAppCache cache, IPriceSeriesWriter prices, 
         }
     }
 
-    private static string HistoryTag(PricesRecorded recorded) => recorded.Kind switch
+    private static string HistoryTag(PriceSeriesKind kind, string code) => kind switch
     {
-        PriceSeriesKind.Stock => CacheTags.Stock(recorded.Code),
-        PriceSeriesKind.Fund => CacheTags.Fund(recorded.Code),
+        PriceSeriesKind.Stock => CacheTags.Stock(code),
+        PriceSeriesKind.Fund => CacheTags.Fund(code),
         PriceSeriesKind.Index => CacheTags.Indices,
         _ => CacheTags.Assumptions
     };

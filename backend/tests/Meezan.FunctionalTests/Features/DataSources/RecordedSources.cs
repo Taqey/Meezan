@@ -1,3 +1,5 @@
+using Meezan.Application.Common.Interfaces.DataSources;
+using Meezan.Application.Features.DataSources.Common.Models;
 using Meezan.Infrastructure.DataSources.Indices.Values;
 using System.Net;
 using System.Text;
@@ -5,16 +7,20 @@ using System.Text;
 namespace Meezan.FunctionalTests.Features.DataSources;
 
 /// <summary>Stands where the internet would be. It answers with recorded text and 404 for the rest.</summary>
-public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket
+public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket, IStockHistorySource
 {
     private readonly Dictionary<string, string> _answers = [];
 
     public List<string> Asked { get; } = [];
     public Dictionary<string, IndexSocketValue> Socket { get; } = [];
 
+    public Dictionary<string, SourceStockHistory> Histories { get; } = [];
+
     public void Answer(string urlPart, string body) => _answers[urlPart] = body;
 
     public Task<IndexSocketValue?> GetAsync(string symbol, CancellationToken cancellationToken) => Task.FromResult(Socket.GetValueOrDefault(symbol));
+
+    public Task<SourceStockHistory> GetAsync(string ticker, int years, CancellationToken cancellationToken = default) => Task.FromResult(Histories.GetValueOrDefault(ticker) ?? new(StockHistoryOutcome.Unknown, [], "not recorded"));
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {

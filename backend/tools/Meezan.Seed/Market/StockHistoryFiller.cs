@@ -50,7 +50,8 @@ public sealed class StockHistoryFiller(SeedOptions options, Action<IServiceColle
     private async Task SaveAsync(MeezanMongoContext mongo, CancellationToken cancellationToken)
     {
         var (stocks, days) = await SavedStockHistory.WriteAsync(mongo, options.Repository, cancellationToken);
-        Console.WriteLine($"Saved {days} closes of {stocks} shares for the next seed.");
+        var events = await SavedStockEvents.WriteAsync(mongo, options.Repository, cancellationToken);
+        Console.WriteLine($"Saved {days} closes of {stocks} shares and {events} dividends and splits for the next seed.");
     }
 
     private static async Task<bool> IsStoredAsync(MeezanDbContext sql, DateTime started, CancellationToken cancellationToken)

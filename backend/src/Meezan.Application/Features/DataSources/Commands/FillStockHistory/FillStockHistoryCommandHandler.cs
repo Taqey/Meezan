@@ -16,8 +16,8 @@ namespace Meezan.Application.Features.DataSources.Commands.FillStockHistory;
 
 public sealed class FillStockHistoryCommandHandler(IUnitOfWork work, IStockHistorySource source, IStockPriceGaps gaps, ICurrentUser user, TimeProvider time) : IRequestHandler<FillStockHistoryCommand, ApiResponse<SyncResultDto>>
 {
-    /// <summary>Five for the longest range, and one so that it starts in time.</summary>
-    private const int Years = 6;
+    /// <summary>Five for the longest range, and enough before it that a replaced history does not lose the days we hold.</summary>
+    private const int Years = 7;
     private const int MostSilent = 3;
 
     public async Task<ApiResponse<SyncResultDto>> Handle(FillStockHistoryCommand request, CancellationToken cancellationToken)
@@ -26,6 +26,7 @@ public sealed class FillStockHistoryCommandHandler(IUnitOfWork work, IStockHisto
         var stocks = await work.Stocks.GetManyWithNumbersAsync(request.Tickers, cancellationToken);
         if (stocks.Count == 0) return ApiResponse<SyncResultDto>.NotFound(AdminMessages.StocksUnknown);
 
+        var from = time.CairoToday().AddYears(-Years);
         var (silent, stopped) = (0, false);
         foreach (var stock in stocks)
         {
@@ -40,19 +41,17 @@ public sealed class FillStockHistoryCommandHandler(IUnitOfWork work, IStockHisto
             }
 
             if (answer.Outcome != StockHistoryOutcome.Found) continue;
-            var points = StockHistory.Clean(answer.Points, time.CairoToday().AddYears(-Years), time.CairoToday(), text => tally.Note($"{stock.Ticker}: {text}"));
+            var points = StockHistory.Clean(answer.Points, from, time.CairoToday(), text => tally.Note($"{stock.Ticker}: {text}"));
             if (StockHistory.Doubt(points, stock.Quote?.Price, stock.Quote is { } quote ? CairoTime.DayOf(quote.AsOf) : null) is { } doubt)
             {
                 tally.Skip($"{stock.Ticker}: left out, {doubt}.");
                 continue;
             }
 
-            var result = await gaps.CompareAsync(stock.Ticker, points, cancellationToken);
-            if (result.Different.Count > 0) tally.Note($"{stock.Ticker}: {result.Different.Count} days differ from the source{(request.Overwrite ? " and were replaced" : "")}.");
-            if (result.OtherLevel.Count > 0 && !request.Overwrite) tally.Note($"{stock.Ticker}: {result.OtherLevel.Count} missing days left out, the source is at another level there.");
-            List<PricePoint> days = [.. result.Missing, .. request.Overwrite ? result.Different.Concat(result.OtherLevel) : []];
-            if (days.Count == 0) continue;
-            work.Enqueue(new PricesRecorded(PriceSeriesKind.Stock, stock.Ticker, days));
+            var result = await gaps.CompareAsync(stock.Ticker, from, points, cancellationToken);
+            var changes = StockHistoryChange.For(stock.Ticker, points, result, request.Overwrite, time.UtcNow(), tally.Note);
+            if (changes.Count == 0) continue;
+            foreach (var change in changes) work.Enqueue(change);
             tally.Updated.Add(stock.Ticker);
             await work.SaveChangesAsync(cancellationToken);
         }

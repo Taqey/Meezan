@@ -19,6 +19,10 @@ public static class StockHistory
     private const int MostImpossibleSteps = 3;
     private const int LongestSilenceInDays = 365;
 
+    /// <summary>A smaller correction cannot be told from an ordinary day.</summary>
+    private const decimal SmallestDoubled = 0.92m;
+    private const decimal Close = 0.03m;
+
     /// <summary>The closes of finished days from <paramref name="from"/> on, without lone spikes and without what lies before the last break in level.</summary>
     public static IReadOnlyList<PricePoint> Clean(IReadOnlyList<PricePoint> all, DateOnly from, DateOnly today, Action<string> note)
     {
@@ -50,31 +54,28 @@ public static class StockHistory
         return Math.Abs(price.Value / last.Price - 1) <= allowed ? null : $"it was {last.Price:0.####} on {last.Day:yyyy-MM-dd} and our price is {price:0.####}";
     }
 
-    public static StockGapsResult Compare(IReadOnlyList<PricePoint> ours, IReadOnlyList<PricePoint> theirs)
+    /// <summary>
+    /// The source sometimes lowers one day twice around a bonus issue. Such a day fits its neighbours only when the ratio is taken out again;
+    /// it is left out, not repaired.
+    /// </summary>
+    public static IReadOnlyList<PricePoint> DropLoweredTwice(IReadOnlyList<PricePoint> points, IReadOnlyList<PriceStep> steps, Action<string> note)
     {
-        var held = ours.ToDictionary(x => x.Day, x => x.Price);
-        if (held.Count == 0) return new(theirs, [], []);
-        var (missing, different, other) = (new List<PricePoint>(), new List<PricePoint>(), new List<PricePoint>());
-        var agrees = theirs.Select(x => held.TryGetValue(x.Day, out var price) ? IsNear(x.Price, price) : (bool?)null).ToList();
-        var before = Neighbours(agrees);
-        var after = Enumerable.Reverse(Neighbours([.. Enumerable.Reverse(agrees)])).ToList();
-        for (var i = 0; i < theirs.Count; i++)
+        List<PricePoint> kept = [.. points];
+        foreach (var step in steps.Where(x => x.Ratio < SmallestDoubled))
         {
-            if (agrees[i] == false) different.Add(theirs[i]);
-            else if (agrees[i] is null) (IsSameLevel(before[i], after[i]) ? missing : other).Add(theirs[i]);
+            var doubled = kept.Where((x, at) => Math.Abs(x.Day.DayNumber - step.Day.DayNumber) <= LongestGapInDays && IsLoweredTwice(kept, at, step.Ratio)).ToList();
+            kept = [.. kept.Except(doubled)];
         }
 
-        return new(missing, different, other);
+        foreach (var day in points.Except(kept)) note($"price {day.Price:0.####} on {day.Day:yyyy-MM-dd} left out, the source lowered it twice.");
+        return kept;
     }
 
-    /// <summary>For each day, whether the nearest shared day so far agrees. Null when there is none yet.</summary>
-    private static List<bool?> Neighbours(IReadOnlyList<bool?> agrees)
+    private static bool IsLoweredTwice(List<PricePoint> points, int at, decimal ratio)
     {
-        bool? last = null;
-        return [.. agrees.Select(x => last = x ?? last)];
+        if (at < 1 || at >= points.Count - 1) return false;
+        var (before, now, after) = (points[at - 1].Price, points[at].Price, points[at + 1].Price);
+        var middle = (before + after) / 2;
+        return Math.Abs(before / after - 1) <= Close && Math.Abs(now / ratio / middle - 1) <= Close && Math.Abs(now / middle - 1) > (1 - ratio) / 2;
     }
-
-    private static bool IsSameLevel(bool? before, bool? after) => (before ?? after) == true && (after ?? before) == true;
-
-    private static bool IsNear(decimal price, decimal other) => Math.Abs(price / other - 1) <= SameLevel;
 }

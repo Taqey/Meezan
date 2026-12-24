@@ -8,6 +8,6 @@ namespace Meezan.Infrastructure.DataSources.Stocks.History;
 
 internal sealed class StockPriceGaps(IPriceSeriesReadService prices) : IStockPriceGaps
 {
-    public async Task<StockGapsResult> CompareAsync(string ticker, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default) =>
-        points.Count == 0 ? new([], [], []) : StockHistory.Compare(await prices.ReadAsync(PriceSeriesKind.Stock, ticker, points[0].Day, points[^1].Day, cancellationToken), points);
+    public async Task<StockGapsResult> CompareAsync(string ticker, DateOnly from, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default) =>
+        HistoryComparer.Compare(await prices.ReadAsync(PriceSeriesKind.Stock, ticker, from, DateOnly.MaxValue, cancellationToken), points);
 }

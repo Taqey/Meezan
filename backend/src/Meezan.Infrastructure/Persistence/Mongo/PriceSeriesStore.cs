@@ -51,6 +51,27 @@ public sealed class PriceSeriesStore(MeezanMongoContext mongo) : IPriceSeriesRea
         }
     }
 
+    public async Task ReplaceAsync(PriceSeriesKind kind, string code, IReadOnlyCollection<PricePoint> points, CancellationToken cancellationToken = default)
+    {
+        if (points.Count == 0 || points.Any(x => x.Price <= 0)) throw new ArgumentException("A history needs days, and prices above zero.", nameof(points));
+        var (kindName, codeName) = (Name(kind), code.ToUpperInvariant());
+        var years = points.GroupBy(x => x.Day.Year).Select(year => new PriceSeriesDocument
+        {
+            Id = $"{kindName}:{codeName}:{year.Key}",
+            Kind = kindName,
+            Code = codeName,
+            Year = year.Key,
+            Days = [.. year.GroupBy(x => x.Day.DayOfYear).OrderBy(x => x.Key).Select(x => new PriceDay { D = x.Key, V = (double)x.Last().Price })]
+        }).ToList();
+        var kept = years.ConvertAll(x => x.Id);
+        List<WriteModel<PriceSeriesDocument>> writes =
+        [
+            .. years.Select(x => new ReplaceOneModel<PriceSeriesDocument>(Builders<PriceSeriesDocument>.Filter.Eq(y => y.Id, x.Id), x) { IsUpsert = true }),
+            new DeleteManyModel<PriceSeriesDocument>(Builders<PriceSeriesDocument>.Filter.Where(x => x.Kind == kindName && x.Code == codeName && !kept.Contains(x.Id)))
+        ];
+        await mongo.PriceSeries.BulkWriteAsync(writes, cancellationToken: cancellationToken);
+    }
+
     /// <summary>One atomic update: drop the days being replaced, add the new ones, keep the list in order.</summary>
     private static UpdateOneModel<PriceSeriesDocument> MergeYear(string kind, string code, int year, IEnumerable<PricePoint> points)
     {

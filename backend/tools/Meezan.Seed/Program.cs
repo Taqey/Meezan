@@ -6,8 +6,8 @@ Console.OutputEncoding = Encoding.UTF8;
 if (args.Contains("--help"))
 {
     Console.WriteLine("dotnet run --project backend/tools/Meezan.Seed -- [--reset] [--data <folder with the downloaded market JSON>]");
-    Console.WriteLine("  --fill-stock-history   fetch the missing daily closes of shares (about half an hour, needs the local API running) and save them");
-    Console.WriteLine("  --save-stock-history   write the stored closes of shares to Data/stock-history.json");
+    Console.WriteLine("  --fill-stock-history   fetch the missing daily closes of shares and replace corrected histories (about 45 minutes, needs the local API running) and save them");
+    Console.WriteLine("  --save-stock-history   write the stored closes, dividends and splits of shares to Data/");
     return 0;
 }
 

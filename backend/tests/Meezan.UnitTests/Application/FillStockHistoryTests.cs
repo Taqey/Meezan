@@ -82,7 +82,7 @@ public sealed class FillStockHistoryTests
 
     private sealed class Nothing : IStockPriceGaps
     {
-        public Task<StockGapsResult> CompareAsync(string ticker, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default) => Task.FromResult(StockHistory.Compare([], points));
+        public Task<StockGapsResult> CompareAsync(string ticker, DateOnly from, IReadOnlyList<PricePoint> points, CancellationToken cancellationToken = default) => Task.FromResult(HistoryComparer.Compare([], points));
     }
 
     private sealed class Clock : TimeProvider
