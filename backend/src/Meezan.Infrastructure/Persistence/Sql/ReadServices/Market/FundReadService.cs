@@ -4,6 +4,7 @@ using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Funds.Common.Models;
 using Meezan.Application.Features.Funds.Queries.GetFund;
+using Meezan.Application.Features.Funds.Queries.GetFundAbout;
 using Meezan.Infrastructure.Persistence.Mongo;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Common;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Market.Rows;
@@ -15,7 +16,7 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
 {
     private const string AllSql = """
         SELECT f.Code, f.NameAr, f.NameEn, f.Logo, c.Slug AS Category, f.IsShariah, CAST(CASE WHEN f.TracksIndexId IS NULL THEN 0 ELSE 1 END AS bit) AS TracksIndex,
-               p.Return1Y, p.Return3Y, p.MaxDrawdown, f.ManagementFeePct AS Fee, p.Size, p.Score
+               p.ReturnYtd, f.ManagementFeePct AS Fee, p.Score
         FROM market.Funds f
         JOIN market.FundCategoryAssignments a ON a.FundId = f.Id
         JOIN market.FundCategories c ON c.Id = a.FundCategoryId
@@ -24,11 +25,10 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
         """;
 
     private const string OneSql = """
-        SELECT f.Code, f.NameAr, f.NameEn, f.Logo, f.IsShariah, f.Currency, f.RiskLevel, f.ManagementFeePct AS Fee, f.InceptionOn,
-               CASE WHEN @Lang = 'en' THEN f.MinimumEn ELSE f.MinimumAr END AS Minimum,
+        SELECT f.Code, f.NameAr, f.NameEn, f.Logo, f.IsShariah, f.Currency, f.ManagementFeePct AS Fee,
                CASE WHEN @Lang = 'en' THEN c.NameEn ELSE c.NameAr END AS CategoryName,
                CASE WHEN @Lang = 'en' THEN m.NameEn ELSE m.NameAr END AS Manager,
-               p.Price, p.PriceOn, p.ChangePct, p.Return1Y, p.Return1YSource, p.Return3Y, p.Return3YSource, p.MaxDrawdown, p.Volatility, p.Size
+               p.Price, p.PriceOn, p.ChangePct, p.ReturnYtd, p.Return3M, p.Return6M
         FROM market.Funds f
         JOIN market.AssetManagers m ON m.Id = f.AssetManagerId
         LEFT JOIN market.FundCategoryAssignments a ON a.FundId = f.Id
@@ -64,10 +64,17 @@ internal sealed class FundReadService(ISqlConnectionFactory connections, MeezanM
                 : null, cancellationToken);
     }
 
-    public async Task<(string? Description, IReadOnlyList<string> Similar)> GetAboutAsync(string code, CancellationToken cancellationToken = default)
+    public async Task<FundText> GetAboutAsync(string code, CancellationToken cancellationToken = default)
     {
-        var found = await mongo.FundDetails.Find(f => f.Id == code).Project(f => new { f.DescriptionAr, f.DescriptionEn, f.Similar }).FirstOrDefaultAsync(cancellationToken);
-        return found is null ? (null, []) : (ReadSql.IsEnglish ? found.DescriptionEn ?? found.DescriptionAr : found.DescriptionAr, found.Similar);
+        var found = await mongo.FundDetails.Find(f => f.Id == code).Project(f => new { f.DescriptionAr, f.DescriptionEn, f.Limits, f.Rules, f.Papers, f.Similar }).FirstOrDefaultAsync(cancellationToken);
+        if (found is null) return FundText.None;
+        var english = ReadSql.IsEnglish;
+        return new(
+            english ? found.DescriptionEn ?? found.DescriptionAr : found.DescriptionAr,
+            [.. (found.Limits ?? []).Select(x => new FundLimitDto(english ? x.NameEn : x.NameAr, (decimal)x.Min, (decimal)x.Max, x.IsDefensive, english ? x.NoteEn : x.NoteAr))],
+            [.. (found.Rules ?? []).Select(x => english ? x.En : x.Ar)],
+            [.. (found.Papers ?? []).Select(x => new FundDocumentDto(x.Url, english ? x.NameEn : x.NameAr))],
+            found.Similar ?? []);
     }
 
     public async Task<bool> IsFavouriteAsync(string userId, string code, CancellationToken cancellationToken = default)

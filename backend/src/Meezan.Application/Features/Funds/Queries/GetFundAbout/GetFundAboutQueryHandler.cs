@@ -13,7 +13,7 @@ public sealed class GetFundAboutQueryHandler(IFundReadService funds) : IRequestH
         var all = (await funds.GetAllAsync(cancellationToken)).ToDictionary(f => f.Code, StringComparer.OrdinalIgnoreCase);
         if (!all.TryGetValue(request.Code, out var fund)) return ApiResponse<FundAboutDto>.NotFound(Messages.FundUnknown);
 
-        var (description, similar) = await funds.GetAboutAsync(fund.Code, cancellationToken);
-        return ApiResponse<FundAboutDto>.Success(new([.. similar.Where(all.ContainsKey).Take(5).Select(code => all[code].ToPick())], description), Messages.Done);
+        var text = await funds.GetAboutAsync(fund.Code, cancellationToken);
+        return ApiResponse<FundAboutDto>.Success(new(text.Limits, text.Rules, text.Documents, [.. text.Similar.Where(all.ContainsKey).Take(5).Select(code => all[code].ToPick())], text.Description), Messages.Done);
     }
 }

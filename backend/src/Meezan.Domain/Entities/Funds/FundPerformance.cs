@@ -7,6 +7,10 @@ public sealed class FundPerformance
     public int FundId { get; set; }
     public decimal Price { get; set; }
     public decimal? ChangePct { get; set; }
+    /// <summary>This year so far, or from the first price when that is later. This and the two below come from our own prices only.</summary>
+    public decimal? ReturnYtd { get; set; }
+    public decimal? Return3M { get; set; }
+    public decimal? Return6M { get; set; }
     public decimal? Return1Y { get; set; }
     public ReturnSource? Return1YSource { get; set; }
 

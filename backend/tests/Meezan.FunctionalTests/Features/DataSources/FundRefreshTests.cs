@@ -93,12 +93,12 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
             await Services.GetRequiredService<IAppCache>().RemoveByTagAsync(CacheTags.Funds);
             var caller = Connected(Guest());
             var page = (await caller.GetAsync($"/market/funds/{code}")).Ok().Data;
-            var chart = (await caller.GetAsync($"/market/funds/{code}/chart?range=year")).Ok().Data;
+            var chart = (await caller.GetAsync($"/market/funds/{code}/chart?range=thisYear")).Ok().Data;
             var row = (await caller.GetAsync($"/market/funds?q={code}")).Ok().Data.GetProperty("items")[0];
 
-            var start = days.FindIndex(d => d >= Today.AddDays(-365));
+            var start = days.FindIndex(d => d >= new DateOnly(Today.Year, 1, 1));
             var expected = decimal.Round((140 / (100 + start * 0.1m) - 1) * 100, 1, MidpointRounding.AwayFromZero);
-            Assert.Equal([expected, expected, expected, expected], [saved.Return1Y!.Value, page.GetProperty("return1Y").GetDecimal(), chart.GetProperty("changePct").GetDecimal(), row.GetProperty("metric").GetDecimal()]);
+            Assert.Equal([expected, expected, expected, expected], [saved.ReturnYtd!.Value, page.GetProperty("returnYtd").GetDecimal(), chart.GetProperty("changePct").GetDecimal(), row.GetProperty("metric").GetDecimal()]);
             Assert.True(saved.Score > 40, $"FairScore is {saved.Score}, so the one of the source stayed.");
         }
         finally

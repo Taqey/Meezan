@@ -22,9 +22,9 @@ public static class FundPicks
 
     public static IEnumerable<FundCard> For(AssetClass bucket, bool shariahOnly, IEnumerable<FundCard> funds) => funds
         .Where(f => Belongs(bucket, f) && (!shariahOnly || f.IsShariah))
-        .OrderBy(f => f.Return1Y is null)
+        .OrderBy(f => f.ReturnYtd is null)
         .ThenByDescending(f => f.Score ?? decimal.MinValue)
-        .ThenByDescending(f => f.Return1Y ?? decimal.MinValue)
+        .ThenByDescending(f => f.ReturnYtd ?? decimal.MinValue)
         .ThenBy(f => f.Code)
         .Take(Count);
 

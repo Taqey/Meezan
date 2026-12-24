@@ -9,6 +9,10 @@ public sealed class FundDetailsDocument
 
     /// <summary>An admin wrote the description, so the import leaves it alone.</summary>
     public bool IsWrittenByHand { get; init; }
+    /// <summary>What the prospectus allows, read by hand: the import never touches these three.</summary>
+    public List<FundLimit> Limits { get; init; } = [];
+    public List<FundRule> Rules { get; init; } = [];
+    public List<FundPaper> Papers { get; init; } = [];
     public FundAnalysis? Analysis { get; init; }
 
     /// <summary>Codes of similar funds, best match first.</summary>

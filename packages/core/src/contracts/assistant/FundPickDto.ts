@@ -2,5 +2,6 @@ export interface FundPickDto {
   code: string;
   name: string;
   logo?: string;
-  return1Y?: number;
+  /** This year so far. */
+  returnYtd?: number;
 }

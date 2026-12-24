@@ -57,7 +57,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         }
 
         await sql.SaveChangesAsync(cancellationToken);
-        await WriteDetailsAsync(sources, cancellationToken);
+        await WriteDetailsAsync(sources, files.Repository("backend", "data", "seed", "fund-policies.json").Items("funds").ToDictionary(x => x.RequiredText("code")), cancellationToken);
         log.Count("asset managers", managers.Count);
         log.Count("funds", known.Count);
         log.Count("funds shariah", known.Values.Count(x => x.IsShariah));
@@ -153,16 +153,22 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         return FundPrices.Clean(raw, data.Number("currentPrice")!.Value, MixedUnits.Contains(fund.Code), isSteady, reason => log.Reject($"Fund {fund.Code}: {reason}"));
     }
 
-    private async Task WriteDetailsAsync(List<JsonElement> sources, CancellationToken cancellationToken)
+    private async Task WriteDetailsAsync(List<JsonElement> sources, Dictionary<string, JsonElement> policies, CancellationToken cancellationToken)
     {
         var writes = sources.Select(data =>
         {
             var analysis = data.Find("analysis") is { ValueKind: JsonValueKind.Object } found ? found : (JsonElement?)null;
+            var policy = policies.GetValueOrDefault(data.RequiredText("code"));
+            var (aboutAr, aboutEn) = (Paragraphs(policy, "aboutAr"), Paragraphs(policy, "aboutEn"));
             var document = new FundDetailsDocument
             {
                 Id = data.RequiredText("code"),
-                DescriptionAr = data.Text("descriptionAr"),
-                DescriptionEn = data.Text("descriptionEn"),
+                DescriptionAr = aboutAr ?? data.Text("descriptionAr"),
+                DescriptionEn = aboutEn ?? data.Text("descriptionEn"),
+                IsWrittenByHand = aboutAr is not null,
+                Limits = [.. policy.Items("limits").Select(x => new FundLimit { NameAr = x.RequiredText("nameAr"), NameEn = x.RequiredText("nameEn"), Min = x.Double("min") ?? 0, Max = x.Double("max") ?? 100, IsDefensive = x.Flag("isDefensive") == true, NoteAr = x.Text("noteAr"), NoteEn = x.Text("noteEn") })],
+                Rules = [.. policy.Items("rulesAr").Zip(policy.Items("rulesEn"), (ar, en) => new FundRule { Ar = ar.GetString()!, En = en.GetString()! })],
+                Papers = [.. policy.Items("documents").Select(x => new FundPaper { Url = x.RequiredText("url"), NameAr = x.Text("nameAr"), NameEn = x.Text("nameEn") })],
                 Similar = [.. data.Items("similarFunds").Select(x => x.Text("code")).OfType<string>()],
                 UpdatedAt = data.Time("lastSyncedAt") ?? now,
                 Analysis = analysis is not { } a ? null : new FundAnalysis
@@ -180,5 +186,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         }).ToList();
         await mongo.FundDetails.BulkWriteAsync(writes, cancellationToken: cancellationToken);
         log.Count("fund details", writes.Count);
+        log.Count("funds with limits", policies.Values.Count(x => x.Items("limits").Any()));
+
+        static string? Paragraphs(JsonElement policy, string name) => policy.Items(name).Any() ? string.Join("\n\n", policy.Items(name).Select(x => x.GetString())) : null;
     }
 }

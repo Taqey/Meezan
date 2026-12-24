@@ -12,11 +12,8 @@ public sealed record FundCard(
     string Category,
     bool IsShariah,
     bool TracksIndex,
-    decimal? Return1Y,
-    decimal? Return3Y,
-    decimal? MaxDrawdown,
+    decimal? ReturnYtd,
     decimal? Fee,
-    decimal? Size,
     decimal? Score)
 {
     public string Name => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? NameEn : NameAr;

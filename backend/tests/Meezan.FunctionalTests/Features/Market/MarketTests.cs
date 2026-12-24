@@ -164,11 +164,19 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
         var english = Guest();
         english.Language = "en";
         var fund = (await english.GetAsync("/market/funds/F1")).Ok().Data;
-        Assert.Equal(("Fund F1", "Active", "One unit", 2015), (fund.Text("name"), fund.Text("category"), fund.Text("minimum"), fund.Number("startYear")));
+        Assert.Equal(("Fund F1", "Active", 50, 7, 12), (fund.Text("name"), fund.Text("category"), fund.Number("returnYtd"), fund.Number("return3M"), fund.Number("return6M")));
+        foreach (var gone in new[] { "return1Y", "return3Y", "risk", "maxDrawdown", "volatility", "size", "minimum", "startYear" }) Assert.False(fund.TryGetProperty(gone, out _), gone);
 
         var about = (await Guest().GetAsync("/market/funds/F1/about")).Ok().Data;
         Assert.Equal("شرح", about.Text("description"));
         Assert.Equal(["F2", "F3"], about.GetProperty("similar").EnumerateArray().Select(s => s.Text("code")));
+        var limits = about.GetProperty("limits").EnumerateArray().Select(x => (x.Text("name"), x.Number("min"), x.Number("max"), x.GetProperty("isDefensive").GetBoolean()));
+        Assert.Equal([("أسهم", 90, 100, false), ("سيولة", 0, 10, true)], limits);
+        Assert.Equal("At most 15% in one company", (await english.GetAsync("/market/funds/F1/about")).Ok().Data.GetProperty("rules")[0].GetString());
+        Assert.Equal("https://example.com/f1.pdf", about.GetProperty("documents")[0].Text("url"));
+
+        var bare = (await Guest().GetAsync("/market/funds/F2/about")).Ok().Data;
+        Assert.Equal([0, 0, 0], new[] { "limits", "rules", "documents" }.Select(x => bare.GetProperty(x).GetArrayLength()));
         (await Guest().GetAsync("/market/funds/NOPE/about")).Expect(HttpStatusCode.NotFound);
     }
 

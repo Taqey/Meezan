@@ -1,0 +1,3240 @@
+{
+ "funds": [
+  {
+   "code": "PHF",
+   "limits": [
+    {
+     "nameAr": "الأسهم",
+     "nameEn": "Stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات أسواق النقد والدخل الثابت",
+     "nameEn": "Money market and fixed income",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true,
+     "noteAr": "ودائع مصرفية، أذون خزانة، سندات بتصنيف ائتماني لا يقل عن (-BBB)، ووثائق صناديق نقد",
+     "noteEn": "Bank deposits, treasury bills, bonds rated BBB- or higher, and money market fund units"
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق أسهم مباشر للاستثمار في الأسهم المصرية هو صندوق استثمار مفتوح يهدف إلى تحقيق نمو رأسمالي على المدى المتوسط والطويل من خلال إدارة احترافية تعتمد على التحليل المالي والاقتصادي لاختيار الفرص الاستثمارية.",
+    "يستثمر الصندوق بصورة رئيسية في الأسهم المصرية وشهادات الإيداع الدولية للشركات المصرية المقيدة في البورصات الأجنبية، إلى جانب الودائع وأدوات الدخل الثابت وأدوات السوق النقدي. كما يتيح لمدير الاستثمار التنقل بين الأسهم وأدوات الدين وفقًا لظروف السوق والسياسة الاستثمارية المعتمدة."
+   ],
+   "aboutEn": [
+    "Pharos Fund 1 is an open-ended equity fund with a cumulative return structure, designed to achieve long-term capital growth through active management that focuses on carefully selecting investment opportunities, while expanding beyond the Egyptian market to include MENA region equities and related instruments.",
+    "The fund is not limited to local equities; instead, it follows a more open and diversified approach that combines Egyptian stocks, global depositary receipts, and regional markets, within a framework that balances return maximization and risk management, with the flexibility to allocate a portion of assets to short-term money market instruments to support liquidity and stability.",
+    "The majority of the fund’s assets are allocated to equities, with the ability to expand regionally based on available opportunities, without being constrained by tracking a specific benchmark. According to the prospectus, equity exposure can reach up to approximately 95% of net assets, reflecting the fund’s aggressive nature and its primary focus on capital growth."
+   ],
+   "rulesAr": [
+    "شهادات الإيداع الدولية لشركات مصرية مقيدة بالبورصات العالمية: بحد أقصى 25% من أموال الصندوق.",
+    "الأسهم المدرجة بأسواق الشرق الأوسط وشمال أفريقيا: بحد أقصى 20% من أموال الصندوق.",
+    "الحد الأقصى للاستثمار في القطاع الواحد: 30% من أموال الصندوق."
+   ],
+   "rulesEn": [
+    "At most 25% in global depositary receipts of Egyptian companies listed abroad.",
+    "At most 20% in stocks listed in the Middle East and North Africa.",
+    "At most 30% in one sector."
+   ]
+  },
+  {
+   "code": "NHF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782048410244-8qy9h0ofu3x.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AKO",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 98,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783001819521-mpwqhwxkf3a.PDF"
+    }
+   ]
+  },
+  {
+   "code": "SRF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "CEX",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "QTF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 60,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "AIM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782998851851-gz6usdid4os.PDF"
+    }
+   ]
+  },
+  {
+   "code": "TCF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784992347704-vnk3awnzjw9.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BFI",
+   "limits": [
+    {
+     "nameAr": "أذون الخزانة",
+     "nameEn": "Treasury bills",
+     "min": 0,
+     "max": 90,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة",
+     "nameEn": "Treasury bonds",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات المضمونة بأصول",
+     "nameEn": "Asset-backed corporate bonds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true,
+     "noteAr": "تصنيف لا يقل عن (-BBB)",
+     "noteEn": "Rated BBB- or higher"
+    },
+    {
+     "nameAr": "الصكوك",
+     "nameEn": "Sukuk",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "حسابات جارية",
+     "nameEn": "Current accounts",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "ودائع بنكية",
+     "nameEn": "Bank deposits",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الدخل الثابت وأدوات الدين والنقدية",
+     "nameEn": "Units of fixed income, debt and money market funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات دخل ثابت مستحدثة موافق عليها من الهيئة",
+     "nameEn": "New fixed income instruments approved by the Authority",
+     "min": 0,
+     "max": 15,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "يهدف إلى تعظيم العائد مع خفض المخاطر عبر الاستثمار في الأوراق المالية ذات العائد الثابت – ما عدا الأسهم.",
+    "تقتصر استثماراته على الأدوات المصدرة في السوق المحلي وبالجنيه المصري."
+   ],
+   "aboutEn": [
+    "Bareeq Fixed Income Fund is an open-ended investment fund that specializes in investing in fixed-income securities denominated in Egyptian pounds. The fund is regulated by the Financial Regulatory Authority (FRA) and aims to generate stable periodic returns for investors while preserving capital, through allocating its assets to government debt instruments, corporate debt securities, and short-term money market instruments, within an investment framework based on diversification, risk management, and liquidity management.",
+    "The fund represents a suitable investment option for investors seeking regular income and relative stability in performance, with a lower risk profile compared to equity funds. It provides exposure to debt and liquidity instruments within the Egyptian market, along with flexibility in entry and exit in accordance with the fund’s subscription and redemption terms.",
+    "The fund’s investment policy reflects a relatively conservative approach, where the majority of assets are allocated to Egyptian Treasury bills and government bonds, as they are considered among the lowest-risk instruments in the local market."
+   ],
+   "rulesAr": [
+    "عدم الاستثمار في الأسهم، والتصرف في الأسهم الناتجة عن التحول خلال 6 أشهر.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "No stocks; any that come from a conversion are sold within 6 months.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783081601820-u9sjowy8dzg.pdf"
+    }
+   ]
+  },
+  {
+   "code": "RUB",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783421087938-rpyi9rkq1vo.pdf"
+    }
+   ]
+  },
+  {
+   "code": "SCM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784039318027-cyg1golmuj.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BMM",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX100",
+     "nameEn": "EGX 100 stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدوات السوق النقدي",
+     "nameEn": "Cash and money market instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1_krSUBzt_6viYsqdTQ6_oOf0ghKDtOuJ/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "YAB",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1-IiXgc-zrq1WGoVL72WJPkpGSnx6ZeYI/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "CYO",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1joKYDIMr2vvfwBv5oiQxKK2X34EsVtjV/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "RAF",
+   "limits": [
+    {
+     "nameAr": "الأسهم والأدوات المالية",
+     "nameEn": "Stocks and financial instruments",
+     "min": 0,
+     "max": 90,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السندات والصكوك",
+     "nameEn": "Bonds and sukuk",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة والاحتياطي",
+     "nameEn": "Cash and reserve",
+     "min": 10,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "يعتمد صندوق الرائد على نهج استثماري مرن يتيح لمدير الاستثمار توزيع الأصول بين الأسهم والسندات والصكوك وأدوات الدخل الثابت والسيولة النقدية وفقاً للفرص المتاحة وظروف السوق .. بما يهدف إلى تحقيق نمو متوازن لرأس المال مع الحد من مخاطر التركز وتعزيز التنويع.",
+    "كما يلتزم صندوق الرائد بالاحتفاظ بنسبة لا تقل عن 10% من أمواله في صورة سيولة نقدية أو أدوات مالية قصيرة الأجل قابلة للتحويل إلى نقدية، مثل الودائع البنكية وشهادات الادخار وأذون وسندات الخزانة، بما يضمن تلبية طلبات الاسترداد والحفاظ على مرونة السيولة. كذلك لا يجوز للصندوق الاستثمار في صناديق استثمار مؤسسة خارج جمهورية مصر العربية أو في صناديق استثمار مغلقة مقيدة بالبورصة."
+   ],
+   "aboutEn": [
+    "Al Raeed Fund follows a flexible investment approach that allows the investment manager to allocate assets among equities, bonds, sukuk, fixed-income instruments, and cash based on market conditions and available opportunities, with the objective of achieving balanced capital growth while reducing concentration risk and enhancing diversification.",
+    "According to the fund’s investment policy, up to 90% of the fund’s total assets may be invested in equities, bonds, sukuk, and investment fund units. Investments in bonds and sukuk may not exceed 30% of the fund’s assets, while investments in other investment funds are capped at 20% of total invested assets and may not exceed 5% of the net asset value of any single underlying fund.",
+    "Al Raeed Fund is also required to maintain at least 10% of its assets in cash or short-term liquid instruments that can be readily converted into cash, including bank deposits, savings certificates, treasury bills, and treasury bonds. This helps ensure sufficient liquidity to meet redemption requests and maintain operational flexibility. In addition, the fund is not permitted to invest in investment funds established outside the Arab Republic of Egypt or in closed-end investment funds listed on the stock exchange."
+   ],
+   "rulesAr": [
+    "وثائق صناديق الاستثمار الأخرى: بحد أقصى 20% من أموال الصندوق."
+   ],
+   "rulesEn": [
+    "At most 20% in units of other funds."
+   ]
+  },
+  {
+   "code": "DMF",
+   "limits": [
+    {
+     "nameAr": "أذون الخزانة المصرية",
+     "nameEn": "Egyptian treasury bills",
+     "min": 0,
+     "max": 95,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "نقدية في حسابات جارية وودائع لدى البنوك",
+     "nameEn": "Cash in current accounts and bank deposits",
+     "min": 0,
+     "max": 95,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية",
+     "nameEn": "Egyptian treasury bonds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات أو صكوك التمويل",
+     "nameEn": "Corporate bonds or financing sukuk",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات الدين قصيرة الأجل المصدرة من الشركات",
+     "nameEn": "Short-term corporate debt",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة والشركات متوسطة الأجل مجتمعين",
+     "nameEn": "Medium-term treasury and corporate bonds together",
+     "min": 0,
+     "max": 49,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "اتفاقات إعادة الشراء",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "شهادات الادخار البنكية",
+     "nameEn": "Bank savings certificates",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "صناديق الاستثمار المثيلة",
+     "nameEn": "Similar funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "يستثمر جميع أمواله في استثمارات سائلة قصيرة الأجل ويمنح عائداً يومياً تراكمياً مع شراء واسترداد يومي، ولا يستثمر في الأسهم."
+   ],
+   "aboutEn": [
+    "Diamond Money Market Fund, offered by the Arab African International Bank, aims to provide a low-risk investment solution focused on capital preservation and generating a stable, daily accumulated return. It achieves this by investing in short-term debt instruments and highly liquid cash assets. The fund serves as an ideal alternative for investors seeking a more efficient option than traditional bank accounts and certificates, while maintaining high flexibility in subscriptions and redemptions.",
+    "The fund follows a conservative investment strategy centered on treasury bills, bank deposits, and short-term money market instruments, with a strong emphasis on credit quality and high liquidity. This approach ensures the fund’s ability to meet daily redemption requests without compromising stability.",
+    "The fund is characterized by a very low-cost structure, with an annual management fee of only 0.25% of net assets, in addition to a 0.40% administrative fee, and no subscription or redemption fees."
+   ],
+   "rulesAr": [
+    "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
+    "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
+    "ألا تزيد الاستثمارات في أي إصدار واحد على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية.",
+    "ألا يقل التصنيف الائتماني لأدوات الدين عند الشراء عن (-BBB)، وعدم القيام بأي عمليات إقراض أو تمويل نقدي."
+   ],
+   "rulesEn": [
+    "Invests in the local market in Egyptian pounds only, never in stocks.",
+    "No investment is longer than 396 days, and the weighted average maturity is at most 150 days.",
+    "At most 10% of net assets in one issue, except government securities.",
+    "Debt is rated BBB- or higher when bought, and the fund lends no money."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785324375266-eujppztyqb.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NBM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784030534175-2tybr0usd81.pdf"
+    }
+   ]
+  },
+  {
+   "code": "FWY",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784380933982-pao0pbpp6sa.pdf"
+    }
+   ]
+  },
+  {
+   "code": "COF",
+   "limits": [
+    {
+     "nameAr": "النقدية السائلة والحسابات الجارية والودائع وشهادات الإيداع المصرفية",
+     "nameEn": "Cash, current accounts, deposits and certificates of deposit",
+     "min": 0,
+     "max": 75,
+     "isDefensive": true,
+     "noteAr": "لدى البنوك الخاضعة لرقابة البنك المركزي المصري",
+     "noteEn": "In banks supervised by the Central Bank of Egypt"
+    },
+    {
+     "nameAr": "أذون الخزانة المصرية",
+     "nameEn": "Egyptian treasury bills",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية وسندات الشركات وصكوك التمويل",
+     "nameEn": "Treasury bonds, corporate bonds and financing sukuk",
+     "min": 0,
+     "max": 49,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "اتفاقيات إعادة الشراء",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات وصكوك التمويل المصدرة عن الشركات",
+     "nameEn": "Corporate bonds and financing sukuk",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true,
+     "noteAr": "بجدارة ائتمانية لا تقل عن (-BBB)",
+     "noteEn": "Rated BBB- or higher"
+    },
+    {
+     "nameAr": "شهادات الادخار البنكية",
+     "nameEn": "Bank savings certificates",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار المثيلة",
+     "nameEn": "Units of similar funds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true,
+     "noteAr": "بحد أقصى 20% في الصندوق الواحد",
+     "noteEn": "At most 20% in one fund"
+    }
+   ],
+   "aboutAr": [
+    "يهدف الصندوق إلى توفير السيولة النقدية اليومية عبر عائد يومي تراكمي مع الاكتتاب والاسترداد اليومي في أدوات مالية سائلة قصيرة ومتوسطة الأجل.",
+    "تستهدف السياسة تعظيم العائد مع الحفاظ على السيولة وتخفيض المخاطر عبر التنويع في الأدوات النقدية وأدوات الدين عالية الجدارة الائتمانية."
+   ],
+   "aboutEn": [
+    "Osoul Money Market Fund with cumulative return, offered by the Commercial International Bank (CIB), is one of the most prominent money market funds in Egypt, combining capital preservation and daily liquidity with a competitive return. Since its launch in April 2005, the fund has firmly established itself as a primary choice for investors seeking a more advanced alternative to traditional bank deposits and certificates, driven by its ability to achieve a well-balanced combination of capital protection and steady, gradual growth in investment value.",
+    "The Osoul Fund adopts a conservative investment strategy based on allocating assets to high-quality, short-term debt instruments, such as treasury bills, government bonds, bank deposits, and repurchase agreements. This approach helps minimize risk to the lowest possible level. The fund is managed by CI Asset Management under professional standards that ensure proper diversification and limit concentration risk, with assets allocated in a carefully structured manner that reduces exposure to market fluctuations while maintaining return stability.",
+    "Investors can subscribe to or redeem from the fund on a daily basis during official business days, with same-day execution for requests submitted before 12:00 PM. This flexibility makes the fund an ideal solution for liquidity management for both individuals and corporations, particularly for those who require quick access to their funds without negatively impacting the achieved returns"
+   ],
+   "rulesAr": [
+    "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
+    "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
+    "ألا تزيد الاستثمارات في أي إصدار واحد على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية.",
+    "ألا يقل التصنيف الائتماني لأدوات الدين عند الشراء عن (-BBB)، وعدم القيام بأي عمليات إقراض أو تمويل نقدي.",
+    "ألا تزيد نسبة ما يستثمر في أي قطاع من أدوات الدين غير الحكومية على 20% من إجمالي أصول الصندوق.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "Invests in the local market in Egyptian pounds only, never in stocks.",
+    "No investment is longer than 396 days, and the weighted average maturity is at most 150 days.",
+    "At most 10% of net assets in one issue, except government securities.",
+    "Debt is rated BBB- or higher when bought, and the fund lends no money.",
+    "At most 20% of total assets in one sector of non-government debt.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785323220645-6kj5ckmkbm2.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MTF",
+   "limits": [
+    {
+     "nameAr": "أذون الخزانة المصرية",
+     "nameEn": "Egyptian treasury bills",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية والصكوك",
+     "nameEn": "Egyptian treasury bonds and sukuk",
+     "min": 0,
+     "max": 49,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "النقدية السائلة والحسابات الجارية والودائع لدى البنوك الإسلامية",
+     "nameEn": "Cash, current accounts and deposits in Islamic banks",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true,
+     "noteAr": "لدى البنوك الخاضعة لرقابة البنك المركزي المصري",
+     "noteEn": "In banks supervised by the Central Bank of Egypt"
+    },
+    {
+     "nameAr": "صناديق الاستثمار المثيلة المتفقة مع الشريعة الإسلامية",
+     "nameEn": "Similar Shariah-compliant funds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات مالية مستحدثة معتمدة ومتوافقة مع الشريعة",
+     "nameEn": "New approved Shariah-compliant instruments",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true,
+     "noteAr": "بعد موافقة لجنة الرقابة الشرعية",
+     "noteEn": "After approval by the Shariah board"
+    }
+   ],
+   "aboutAr": [
+    "يهدف الصندوق إلى تقديم وعاء ادخاري واستثماري متوافق مع مبادئ الشريعة الإسلامية يمنح عائداً يومياً تراكمياً مع إتاحة الشراء والاسترداد اليومي دون الاستثمار مطلقاً في الأسهم.",
+    "يوجه أمواله نحو أدوات نقدية متوافقة مع الضوابط الشرعية يمكن تسييلها بسهولة."
+   ],
+   "aboutEn": [
+    "Misr Takaful Money Market Fund (MTF) is one of the Islamic money market funds in Egypt, designed to generate a daily cumulative return while maintaining a low level of risk. The fund achieves this by investing in short-term debt instruments and money market instruments denominated in Egyptian pounds, within an investment framework that complies with Sharia principles and operates under the supervision of an independent Sharia supervisory board.",
+    "The fund is particularly suited for investors seeking a flexible alternative to traditional bank certificates of deposit, as it offers high liquidity and easy entry and exit, while providing a daily accumulating return without the need to lock funds for long periods.",
+    "The fund’s strategy focuses on allocating the majority of its assets to low-risk financial instruments such as short-term Treasury bills, bank deposits, and repurchase agreements (Repo), in addition to other Sharia-compliant money market instruments. This is supported by active liquidity management to meet daily redemption requests and maintain return stability.",
+    "Misr Takaful Fund represents an effective liquidity management tool with low risk, a direct alternative to short-term savings certificates, and a strong option for managing cash within an investment portfolio."
+   ],
+   "rulesAr": [
+    "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
+    "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
+    "ألا تزيد الاستثمارات في أي إصدار واحد على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية.",
+    "ألا يقل التصنيف الائتماني لأدوات الدين عند الشراء عن (-BBB)، وعدم القيام بأي عمليات إقراض أو تمويل نقدي.",
+    "الالتزام بضوابط لجنة الرقابة الشرعية.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "Invests in the local market in Egyptian pounds only, never in stocks.",
+    "No investment is longer than 396 days, and the weighted average maturity is at most 150 days.",
+    "At most 10% of net assets in one issue, except government securities.",
+    "Debt is rated BBB- or higher when bought, and the fund lends no money.",
+    "Follows the rules of its Shariah board.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782127923826-8b6l6j0ilpe.PDF"
+    }
+   ]
+  },
+  {
+   "code": "KAE",
+   "limits": [
+    {
+     "nameAr": "الأسهم المتوافقة مع الشريعة",
+     "nameEn": "Shariah-compliant stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "الصكوك (حكومية وشركات)",
+     "nameEn": "Sukuk (government and corporate)",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true,
+     "noteAr": "مع تقييد صكوك الشركات بحد أقصى 10% وتصنيف ائتماني لا يقل عن (-BBB)",
+     "noteEn": "Corporate sukuk at most 10%, rated BBB- or higher"
+    },
+    {
+     "nameAr": "أدوات السيولة قصيرة الأجل",
+     "nameEn": "Short-term cash instruments",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    }
+   ],
+   "rulesAr": [
+    "صناديق استثمار إسلامية أخرى: بحد أقصى 20% (مع حظر الاستثمار في صناديق الملكية الخاصة أو الاستثمار المباشر)."
+   ],
+   "rulesEn": [
+    "At most 20% in other Islamic funds (no private equity funds and no direct investment)."
+   ]
+  },
+  {
+   "code": "EMM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784463396740-2bwdujyy15p.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AFQ",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785328613354-v2qwk3t898a.pdf"
+    }
+   ]
+  },
+  {
+   "code": "SMF",
+   "limits": [
+    {
+     "nameAr": "أذون الخزانة وصكوك البنك المركزي",
+     "nameEn": "Treasury bills and Central Bank sukuk",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 95,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "اتفاقيات إعادة الشراء",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة",
+     "nameEn": "Treasury bonds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "شهادات الادخار البنكية",
+     "nameEn": "Bank savings certificates",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "MFA",
+   "limits": [
+    {
+     "nameAr": "النقدية السائلة والحسابات الجارية والودائع لدى البنوك",
+     "nameEn": "Cash, current accounts and bank deposits",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true,
+     "noteAr": "لدى البنوك الخاضعة لرقابة البنك المركزي المصري",
+     "noteEn": "In banks supervised by the Central Bank of Egypt"
+    },
+    {
+     "nameAr": "أذون الخزانة المصرية",
+     "nameEn": "Egyptian treasury bills",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الصكوك والشهادات التي يصدرها البنك المركزي المصري",
+     "nameEn": "Sukuk and certificates of the Central Bank of Egypt",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية وسندات الشركات وصكوك التمويل مجتمعين",
+     "nameEn": "Treasury bonds, corporate bonds and financing sukuk together",
+     "min": 0,
+     "max": 49,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات وصكوك التمويل المصدرة عن الشركات",
+     "nameEn": "Corporate bonds and financing sukuk",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true,
+     "noteAr": "بجدارة ائتمانية لا تقل عن (-BBB)",
+     "noteEn": "Rated BBB- or higher"
+    },
+    {
+     "nameAr": "اتفاقيات إعادة الشراء",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "صناديق الاستثمار المثيلة",
+     "nameEn": "Similar funds",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "يهدف الصندوق إلى توفير السيولة النقدية اليومية عبر عائد يومي تراكمي منخفض المخاطر مع الاكتتاب والاسترداد اليومي.",
+    "يوجه أمواله إلى أدوات نقدية عالية السيولة مع تنويع الاستثمارات على القطاعات والأدوات المختلفة."
+   ],
+   "aboutEn": [
+    "FABMISR Money Market Fund (Modakharaty) is an open-ended Egyptian pound money market fund designed for investors seeking to preserve liquidity while earning a competitive return through investments in low-risk, short-term fixed-income instruments.",
+    "The Modakharaty Fund follows a conservative investment strategy focused on capital preservation while maintaining a high level of liquidity. The fund primarily invests in Treasury Bills, Treasury Bonds, corporate bonds, securitized bonds, and bank deposits. In line with its investment policy, the maturity of any individual investment does not exceed 13 months, while the portfolio's weighted average maturity is capped at 150 days. This approach helps reduce interest rate risk while maintaining strong liquidity and operational flexibility.",
+    "The Modakharaty Money Market Fund offers daily subscriptions and redemptions based on the fund's daily calculated and published Net Asset Value (NAV). This provides investors with convenient access to their capital without the long waiting periods typically associated with some other investment products. Subscription and redemption transactions are available through First Abu Dhabi Bank Egypt (FABMISR) branches."
+   ],
+   "rulesAr": [
+    "تقتصر استثمارات الصندوق على السوق المحلي فقط وبالجنيه المصري ولا يستثمر في الأسهم.",
+    "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، وألا يتجاوز المتوسط المرجح لمدة استحقاق المحفظة 150 يوماً.",
+    "ألا تزيد الاستثمارات في أي إصدار واحد على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية.",
+    "ألا يقل التصنيف الائتماني لأدوات الدين عند الشراء عن (-BBB)، وعدم القيام بأي عمليات إقراض أو تمويل نقدي.",
+    "ألا يزيد إجمالي المستثمر طرف أي جهة واحدة بخلاف الجهات الحكومية والبنك المركزي على 15%.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "Invests in the local market in Egyptian pounds only, never in stocks.",
+    "No investment is longer than 396 days, and the weighted average maturity is at most 150 days.",
+    "At most 10% of net assets in one issue, except government securities.",
+    "Debt is rated BBB- or higher when bought, and the fund lends no money.",
+    "At most 15% with one body, except government bodies and the Central Bank.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783009585623-r7ay3ja1imh.pdf"
+    }
+   ]
+  },
+  {
+   "code": "CMF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783762540900-6so298z5evl.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BSC",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1KVKLhlRckjv1I6OpgFuCXqwjYPTcOIcD/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "ANF",
+   "limits": [
+    {
+     "nameAr": "أذون الخزانة الحكومية",
+     "nameEn": "Government treasury bills",
+     "min": 0,
+     "max": 92,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "ودائع مصرفية وحسابات جارية وتوفير وشهادات ادخار واستثمار",
+     "nameEn": "Bank deposits, current and savings accounts, savings and investment certificates",
+     "min": 0,
+     "max": 75,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية والصكوك السيادية مجتمعين",
+     "nameEn": "Egyptian treasury bonds and sovereign sukuk together",
+     "min": 0,
+     "max": 49,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار المتوافقة مع الشريعة",
+     "nameEn": "Units of Shariah-compliant funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الصكوك المصدرة عن شركات",
+     "nameEn": "Corporate sukuk",
+     "min": 0,
+     "max": 5,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة وبعد موافقة لجنة الرقابة الشرعية",
+     "nameEn": "Other instruments approved by the Authority and the Shariah board",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق نقدي ذو عائد يومي تراكمي متوافق مع مبادئ الشريعة الإسلامية تخضع استثماراته لإشراف لجنة الرقابة الشرعية.",
+    "يوزع استثماراته على أدوات السيولة والدخل الثابت المتوافقة شرعاً (الإصدار الأول)."
+   ],
+   "aboutEn": [
+    "Azimut Nasr Fund’s strategy is built around liquidity management rather than risk maximization. Its assets are allocated to short- and medium-term financial instruments with high credit quality, while maintaining a low average maturity to ensure quick convertibility into cash.",
+    "The fund operates within a fully Sharia-compliant framework and is overseen by a Sharia supervisory board that ensures all investments adhere to Islamic principles, excluding any conventional interest-based instruments.",
+    "Nasr Money Market Fund does not aim to outperform the market or deliver sharp performance spikes. Instead, it focuses on providing a stable return that exceeds the average yields of current accounts and short-term deposits, while offering daily subscription and redemption with no restrictions—making it a liquidity management tool rather than a long-term investment vehicle."
+   ],
+   "rulesAr": [
+    "ألا يزيد الحد الأقصى لمدة استثمارات الصندوق على 396 يوماً، والمتوسط المرجح لمدة الاستحقاق على 150 يوماً.",
+    "ألا تزيد الاستثمارات في أي إصدار على 10% من صافي أصول الصندوق باستثناء الأوراق المالية الحكومية."
+   ],
+   "rulesEn": [
+    "No investment is longer than 396 days, and the weighted average maturity is at most 150 days.",
+    "At most 10% of net assets in one issue, except government securities."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/February2023/BB7WGZDWmVI40T0v1Nuk.pdf"
+    },
+    {
+     "nameAr": "نشرة الإصدار النقدي (ناصر AZ)",
+     "nameEn": "Money issue prospectus (Nasser AZ)",
+     "url": "https://api.azimut.eg/storage/funds/March2023/esK9Qdv0Ew5cTK8jTv0m.pdf"
+    }
+   ]
+  },
+  {
+   "code": "THC",
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/September2025/cbMyGsYFOWrmVSs2XsJs.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ATH",
+   "limits": [
+    {
+     "nameAr": "سندات الخزانة",
+     "nameEn": "Treasury bonds",
+     "min": 0,
+     "max": 95,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات وصكوك الشركات",
+     "nameEn": "Corporate bonds and sukuk",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "شهادات الادخار البنكية",
+     "nameEn": "Bank savings certificates",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات مضمونة برهن عقاري",
+     "nameEn": "Mortgage-backed bonds",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785415773699-79t2f2e8lq4.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MCF",
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/May2022/IhdEkf6lH8C0UY5V1h4U.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AEF",
+   "limits": [
+    {
+     "nameAr": "أذون وسندات الخزانة الحكومية وأي أوراق حكومية مضمونة",
+     "nameEn": "Treasury bills and bonds and any government-guaranteed paper",
+     "min": 0,
+     "max": 95,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات وسندات التوريق",
+     "nameEn": "Corporate and securitisation bonds",
+     "min": 0,
+     "max": 65,
+     "isDefensive": true,
+     "noteAr": "ألا يتجاوز المستثمر في كل إصدار 15% من قيمته",
+     "noteEn": "At most 15% of the value of each issue"
+    },
+    {
+     "nameAr": "ودائع مصرفية وحسابات جارية وشهادات ادخار واستثمار",
+     "nameEn": "Bank deposits, current accounts, savings and investment certificates",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "صكوك قابلة للتداول",
+     "nameEn": "Tradable sukuk",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أسواق النقد وأدوات الدين",
+     "nameEn": "Units of money market and debt funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "شراء محافظ الحقوق المالية الآجلة (تمويل متناهي الصغر والاستهلاكي)",
+     "nameEn": "Receivables portfolios (microfinance and consumer finance)",
+     "min": 0,
+     "max": 15,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة العامة للرقابة المالية",
+     "nameEn": "Other instruments approved by the Financial Regulatory Authority",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق ذو عائد يومي تراكمي منخفض المخاطر يستثمر في أدوات الدخل الثابت مع إمكانية توزيع أرباح ربع سنوي.",
+    "النسب التالية من مذكرة الإصدار الأول (طرح خاص)، وتتحدد نسب كل إصدار على حدة."
+   ],
+   "aboutEn": [
+    "AZ Edkhar Fixed Income Fund is the first issuance under the AZIMUT Multi-Issuance Fixed Income Fund. It is an open-ended investment fund denominated in Egyptian Pounds that aims to grow investors' capital by investing in a diversified portfolio of fixed income instruments and money market instruments, while seeking to achieve a cumulative return commensurate with its risk level and maintaining an appropriate level of liquidity.",
+    "The fund's investment policy is based on diversifying investments across several asset classes within specified investment limits. It may invest up to 95% of its net assets in Treasury Bills, Treasury Bonds, and government-guaranteed securities, and up to 65% in corporate bonds and securitized bonds, provided that investments in any single issuance do not exceed 15% of its value. The fund may also invest up to 50% of its assets in bank deposits, interest-bearing accounts, savings accounts, and certificates of deposit and investment denominated in both local and foreign currencies with banks supervised by the Central Bank of Egypt, and up to 20% in money market funds and fixed income funds, provided that such investments do not exceed 5% of the total units of any underlying fund.",
+    "The investment policy also permits investments in tradable Sukuk of up to 5% of the fund's net assets, and in purchased future receivables portfolios from licensed microfinance and consumer finance companies of up to 15% of the fund's net assets, provided that such investments do not exceed 30% of the financing portfolio of any single entity. In addition, the fund may invest up to 25% of its net assets in other investment instruments approved by the Financial Regulatory Authority (FRA). The Information Memorandum also requires that the weighted average maturity of the fund's portfolio does not exceed three years, helping to reduce the portfolio's sensitivity to interest rate fluctuations.",
+    "The AZ Edkhar Fixed Income Fund offers daily subscriptions and redemptions, and the fund does not charge any redemption fees or commissions."
+   ],
+   "rulesAr": [
+    "ألا يزيد المتوسط المرجح لمدة استحقاق المحفظة عن ثلاث سنوات.",
+    "ألا يتجاوز الاستثمار في محافظ الحقوق المالية الآجلة 30% من محفظة التمويل لكل شركة أو جمعية مرخص لها."
+   ],
+   "rulesEn": [
+    "The weighted average maturity is at most three years.",
+    "Receivables portfolios are at most 30% of the financing portfolio of each licensed company or association."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/December2024/VwkeM2vz8rqxSycC4diz.pdf"
+    },
+    {
+     "nameAr": "مذكرة الإصدار الأول (ادخار AZ)",
+     "nameEn": "First issue memorandum (Edikhar AZ)",
+     "url": "https://api.azimut.eg/storage/funds/December2024/UphitNc7UqdRtKB8J5au.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ADF",
+   "limits": [
+    {
+     "nameAr": "الذهب",
+     "nameEn": "Gold",
+     "min": 80,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 20,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "ZST",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783178429863-xa71vh7z9d.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BSB",
+   "limits": [
+    {
+     "nameAr": "الاستثمار المباشر في الذهب (نقاء 999.9 فأكثر)",
+     "nameEn": "Direct investment in gold (999.9 purity or higher)",
+     "min": 80,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات السيولة (ودائع وأذون خزانة وصناديق نقدية وصناديق معادن نفيسة)",
+     "nameEn": "Cash instruments (deposits, treasury bills, money market and precious metal funds)",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق استثمار في المعادن النفيسة يستثمر مباشرة في سبائك الذهب بحد نقاء أدنى 999.9 وتحفظ لدى مقدم خدمة حفظ معادن معتمد.",
+    "يحتفظ بجزء من أصوله في أدوات السيولة أو صناديق المعادن النفيسة لمواجهة الاسترداد، ولا يوزع أرباحاً."
+   ],
+   "aboutEn": [
+    "Beltone Sabayek Fund is built on the physical ownership of gold rather than financial derivatives or futures contracts. At least 80% of the fund’s net assets are allocated to the purchase of physical gold bars with a purity of 999.9, certified according to international standards. In contrast, no more than 20% of the fund’s assets are held in cash instruments and bank deposits to efficiently manage liquidity and meet daily redemption requests.",
+    "Beltone Sabayek treats gold as an investment asset within a diversified financial portfolio rather than merely a traditional savings or store-of-value instrument. Gold bars are purchased through authorized and specialized gold trading entities and are held by an independent custodian with full insurance coverage of up to 100% of their market value, allowing investors to benefit from gold ownership without the burdens of storage, insurance, or verification of purity and quality.",
+    "The valuation of Beltone Sabayek Fund’s assets is based on gold prices published daily in the Egyptian market and linked to global gold prices. As a result, the fund’s unit price reflects movements in gold prices directly while reducing the impact of manufacturing premiums and the wide bid-ask spreads typically associated with purchasing gold bars individually.",
+    "Beltone Sabayek Fund also offers a high degree of liquidity compared to holding physical gold, as investors can subscribe to or redeem fund units during official business days in accordance with the terms and conditions set out in the prospectus."
+   ],
+   "rulesAr": [
+    "يشترط أن يكون الذهب مدموغاً وثابت الملكية وبدرجة نقاء لا تقل عن 999.9.",
+    "عدم جواز الإقراض أو التمويل النقدي أو الشراء بالهامش.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه."
+   ],
+   "rulesEn": [
+    "The gold must be stamped, with proven ownership and a purity of 999.9 or higher.",
+    "No lending, no money financing and no buying on margin.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units."
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/13gpJonKdL3HNoo8vDa-5FiXvXsCBvjAr/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "AZG",
+   "limits": [
+    {
+     "nameAr": "سبائك الذهب المادية (نقاء 999.9 فأكثر)",
+     "nameEn": "Physical gold bars (999.9 purity or higher)",
+     "min": 95,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار في الذهب",
+     "nameEn": "Units of gold funds",
+     "min": 0,
+     "max": 15,
+     "isDefensive": false,
+     "noteAr": "تندرج ضمن نسبة الـ95%",
+     "noteEn": "Counted inside the 95%"
+    },
+    {
+     "nameAr": "سيولة نقدية وودائع إسلامية وصناديق أسواق نقد متوافقة مع الشريعة",
+     "nameEn": "Cash, Islamic deposits and Shariah-compliant money market funds",
+     "min": 0,
+     "max": 5,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى متوافقة مع الشريعة بموافقة الهيئة واللجنة الشرعية",
+     "nameEn": "Other Shariah-compliant instruments approved by the Authority and the Shariah board",
+     "min": 0,
+     "max": 25,
+     "isDefensive": false
+    }
+   ],
+   "aboutAr": [
+    "استثمار مباشر ومادي في سبائك الذهب بإدارة غير نشطة تتبع سعر الذهب المعلن من البورصة المصرية، متوافق مع الشريعة.",
+    "سبائك بنقاء 999.9 فأكثر تخزن لدى مقدم خدمة حفظ المعادن مع احتفاظ بنسبة محدودة من السيولة."
+   ],
+   "aboutEn": [
+    "Azimut Gold Fund (AZ-Gold) is one of the leading gold investment funds in the Egyptian market. It is the first issuance of the Azimut Precious Metals Fund, launched through a partnership between Azimut Egypt and Evolve Investment to provide investors with access to physical gold through a regulated investment structure that complies with Islamic Sharia principles.",
+    "The fund invests directly in physical gold bullion certified in accordance with international RJC standards, with specialized institutions responsible for the custody and insurance of the gold. This enables investors to gain direct exposure to gold price movements without the need to purchase, store, or safeguard the metal themselves, while avoiding the costs and operational challenges associated with physical ownership.",
+    "The fund follows a highly focused investment strategy, allocating the majority of its assets to physical gold. Gold holdings may account for up to 95% of total assets, while a limited portion is maintained in liquid instruments to facilitate day-to-day operations and meet redemption requests.",
+    "A distinctive feature of Azimut Gold Fund is its in-kind redemption option, which allows investors to convert part of their investment into physical gold bullion, subject to the applicable terms and conditions. This provides investors with the benefits of financial exposure to gold while retaining the flexibility to take ownership of the underlying physical asset when desired."
+   ],
+   "rulesAr": [
+    "الحفاظ على معامل ارتباط بالمؤشرات المتبعة لا يقل عن 95%.",
+    "ألا تتجاوز القيمة المستثمرة في صندوق واحد 5% من عدد وثائقه."
+   ],
+   "rulesEn": [
+    "Its correlation with the followed index stays at 95% or higher.",
+    "At most 5% of the units of any one fund."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/September2026/GxHpzkOH33qK7tF9007Q.pdf"
+    },
+    {
+     "nameAr": "نشرة إضافية",
+     "nameEn": "Additional prospectus",
+     "url": "https://api.azimut.eg/storage/funds/May2023/88VFpyWdlAoKDz27PtQI.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AF9",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784036735037-wh3wtq9u1u.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BUS",
+   "limits": [
+    {
+     "nameAr": "الودائع وحسابات الادخار والأدوات المصرفية الدولارية",
+     "nameEn": "Dollar deposits, savings accounts and bank instruments",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أذون الخزانة والسندات السيادية الدولارية",
+     "nameEn": "Dollar treasury bills and sovereign bonds",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات الدولارية",
+     "nameEn": "Dollar corporate bonds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true,
+     "noteAr": "جدارة ائتمانية لا تقل عن (BBB-)",
+     "noteEn": "Rated BBB- or higher"
+    },
+    {
+     "nameAr": "صناديق الاستثمار الأخرى",
+     "nameEn": "Other funds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الصكوك الدولارية",
+     "nameEn": "Dollar sukuk",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "الإصدار الأول لصندوق بلتون متعدد الإصدارات للاستثمار في أدوات الدخل الثابت بالدولار الأمريكي، منخفض المخاطر.",
+    "يسمح بالشراء اليومي والاسترداد كل أسبوعين."
+   ],
+   "aboutEn": [
+    "Beltone USD Accumulative & Periodic Distribution Fund is one of the investment funds specialized in USD fixed income instruments .. and it aims to achieve a stable return while preserving capital through professional management based on diversifying investments across low to medium risk financial instruments.",
+    "What is the fund’s investment strategy?",
+    "The fund aims to provide a USD denominated savings and investment vehicle that generates periodic and cumulative returns through investing in debt instruments of various maturities .. while maintaining a relatively low level of risk.",
+    "Its strategy relies on flexible allocation within fixed-income instruments, where the fund can allocate all assets to bank deposits and money market instruments or to US dollar treasury bills and bonds .. with the ability to allocate up to 50% to corporate bonds with good credit ratings, and up to 40% in other investment funds.",
+    "The fund also adheres to strict risk management limits, including not exceeding 15% of assets in a single security, or 20% of a single company’s securities .. as well as a maximum of 20% investment in one fund, ensuring a balance between return and stability while providing regular liquidity to investors through periodic redemption mechanisms."
+   ],
+   "rulesAr": [
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/16UPnjuMej4E2DT5kr_z6K1nJLLdaw6Ah/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "ATF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782130910371-k2na0u7oan.PDF"
+    }
+   ]
+  },
+  {
+   "code": "AFF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783178147483-qm5ork7no7l.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MEM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782993257075-18l4forkw2c.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AZ30",
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/September2025/TFxEW4n5N7E4gW22GhXe.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ALV",
+   "limits": [
+    {
+     "nameAr": "الأسهم المدرجة في مؤشر EGX35-LV بأوزانها النسبية",
+     "nameEn": "EGX35-LV stocks at their index weights",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false,
+     "noteAr": "لا يتجاوز وزن أي سهم 5%",
+     "noteEn": "No stock above 5%"
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة الحكومية",
+     "nameEn": "Government treasury bills and bonds",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "نقدية وودائع وشهادات ادخار",
+     "nameEn": "Cash, deposits and savings certificates",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السندات والصكوك المصدرة عن الشركات",
+     "nameEn": "Corporate bonds and sukuk",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار",
+     "nameEn": "Fund units",
+     "min": 0,
+     "max": 10,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة",
+     "nameEn": "Other instruments approved by the Authority",
+     "min": 0,
+     "max": 10,
+     "isDefensive": false
+    }
+   ],
+   "aboutAr": [
+    "يهدف إلى تحقيق عائد يوازي مؤشر EGX35-LV للأسهم منخفضة التقلبات عبر الاستثمار في أسهمه بأوزانها النسبية.",
+    "يستثمر الفائض في أدوات الدخل الثابت والسيولة بحد أقصى 10%."
+   ],
+   "aboutEn": [
+    "Azimut az-LV Low Volatility Equity Opportunities Fund is not a traditional equity fund, but rather an attempt to redefine equity investing in the Egyptian market by providing exposure to stocks with a systematically lower level of volatility. The core idea of the fund is to address a classic investor dilemma: how to benefit from equity growth without being exposed to sharp market fluctuations.",
+    "The fund aims to deliver performance closely aligned with the EGX35-LV Index by investing in its constituents while maintaining their respective weights, thereby accurately reflecting the index’s movement. This index is built on selecting highly liquid stocks with relatively low price volatility, creating an investment model that balances equity exposure with reduced market fluctuations, ultimately targeting more stable returns compared to traditional indices.",
+    "In practice, the fund does not seek sharp performance spikes, but rather focuses on improving the consistency of returns over time. Instead of experiencing extreme cycles of gains and losses, it aims for gradual growth with noticeably lower drawdowns. The result is a smoother performance curve, reduced downside risk during market declines, and a more stable psychological investment experience."
+   ],
+   "rulesAr": [
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/November2025/wEaDvUYZGsJsXgHObFoY.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BAL",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1z3HhSgm99KGByyLybe1Sk-oOJxLf6RpU/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "code": "AGF",
+   "limits": [
+    {
+     "nameAr": "الأسهم",
+     "nameEn": "Stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "كافة الأدوات الاستثمارية المتاحة الأخرى (بخلاف الأسهم) مجتمعين",
+     "nameEn": "All other available instruments (except stocks) together",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة وأذون الخزانة",
+     "nameEn": "Treasury bonds and bills",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع البنكية",
+     "nameEn": "Bank deposits",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "شهادات الادخار البنكية",
+     "nameEn": "Bank savings certificates",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار الأخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true,
+     "noteAr": "بحد أقصى 5% من أموال كل صندوق مستثمر فيه",
+     "noteEn": "At most 5% of the money of each fund"
+    }
+   ],
+   "aboutAr": [
+    "يهدف الصندوق إلى توجيه أمواله في أدوات مالية متوسطة وطويلة الأجل لتحقيق أكبر عائد استثماري ممكن عبر تنويع المحفظة في الأسهم والسندات ووثائق صناديق الاستثمار.",
+    "يركز النسبة الأساسية من استثماراته في الأسهم مع إتاحة أدوات الدخل الثابت والسيولة النقدية لمواجهة طلبات الاسترداد."
+   ],
+   "aboutEn": [
+    "osour Fund is an open-ended equity fund with a cumulative return structure, aiming to achieve long-term capital growth through active investment in equities listed on the Egyptian Exchange, with a focus on building a diversified portfolio that combines leading companies with high-growth opportunities.",
+    "The fund follows an investment philosophy that combines capital appreciation with the reinvestment of returns rather than distributing them, allowing investors to benefit from the compounding effect over time, with performance reflected in the continuous increase in the unit price.",
+    "The fund’s role goes beyond simply investing in the market; it seeks to select companies capable of generating real value, supported by strong operational and financial growth drivers, while maintaining active portfolio management that adapts to changing market conditions and emerging opportunities.",
+    "Management fees for the Gosour Fund are calculated periodically as part of the fund’s expenses and are automatically deducted from the Net Asset Value (NAV), without any need for investor action. This means that investors do not pay these fees directly upon subscription or during the investment period, as they are already embedded within the unit price. Accordingly, the returns observed by investors reflect net performance after all costs, with no separate or unexpected deductions impacting their investment value."
+   ],
+   "rulesAr": [
+    "الالتزام بالحد الأدنى للتصنيف الائتماني لأدوات الدين (-BBB).",
+    "عدم جواز التعامل بنظام التداول في ذات الجلسة بما يزيد على 15% من حجم التعامل اليومي.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "Debt is rated BBB- or higher.",
+    "Same-day trading is at most 15% of the daily volume.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://gosourfund.com/docs/InfoNote.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BSL",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1IRyTe3B1WweyEcmbPEfcNP6HGOafC0yQ/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "CIP",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 60,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "T70",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX70",
+     "nameEn": "EGX 70 stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782839275814-az87u0n2dga.PDF"
+    }
+   ]
+  },
+  {
+   "code": "HEF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 70,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "HGF",
+   "limits": [
+    {
+     "nameAr": "الذهب",
+     "nameEn": "Gold",
+     "min": 80,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "B35",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX35-LV",
+     "nameEn": "EGX35-LV stocks",
+     "min": 70,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1y_Vf6pSTwIRgFv77Vs0m8w_e9RVY7ert/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "ZEM",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 5,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات وصكوك الشركات",
+     "nameEn": "Corporate bonds and sukuk",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "AWP",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 35,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والودائع والصناديق النقدية",
+     "nameEn": "Treasury bills and bonds, deposits and money market funds",
+     "min": 0,
+     "max": 65,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "CTQ",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 60,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "صناديق النقد",
+     "nameEn": "Money market funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة",
+     "nameEn": "Other instruments approved by the Authority",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "C20",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 60,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "صناديق النقد",
+     "nameEn": "Money market funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "B70",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX70",
+     "nameEn": "EGX 70 stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1yE0Ay58fbNYe5E9j9eoXzdW6B5DxCwGw/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "code": "HSE",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX33",
+     "nameEn": "EGX 33 stocks",
+     "min": 70,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق متوافقة مع الشريعة",
+     "nameEn": "Units of Shariah-compliant funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى متوافقة مع الشريعة توافق عليها الهيئة",
+     "nameEn": "Other Shariah-compliant instruments approved by the Authority",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "PNF",
+   "limits": [
+    {
+     "nameAr": "أسهم مصرية وخارجية",
+     "nameEn": "Egyptian and foreign stocks",
+     "min": 20,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والأوراق الحكومية",
+     "nameEn": "Treasury bills, bonds and government paper",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع وصناديق النقد",
+     "nameEn": "Deposits and money market funds",
+     "min": 0,
+     "max": 80,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات وصكوك الشركات",
+     "nameEn": "Corporate bonds and sukuk",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "MEF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المصرية وشهادات الإيداع الدولية",
+     "nameEn": "Egyptian stocks and global depositary receipts",
+     "min": 50,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "الودائع وأدوات الدخل الثابت والحكومية",
+     "nameEn": "Deposits, fixed income and government instruments",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق أسهم مباشر للاستثمار في الأسهم المصرية هو صندوق استثمار مفتوح يهدف إلى تحقيق نمو رأسمالي على المدى المتوسط والطويل من خلال إدارة احترافية تعتمد على التحليل المالي والاقتصادي لاختيار أفضل الفرص الاستثمارية.",
+    "يستثمر الصندوق بصفة رئيسية في الأسهم المقيدة بالبورصة المصرية وشهادات الإيداع الدولية للشركات المصرية المقيدة في البورصات الأجنبية، إلى جانب سندات الشركات وأدوات الدخل الثابت والودائع البنكية وأدوات السوق النقدي وفقاً للسياسة الاستثمارية المعتمدة، مع حرية مدير الاستثمار في التنقل بين الأسهم وأدوات الدين تبعاً لظروف السوق.",
+    "لا تزيد نسبة ما يستثمر الصندوق في الأسهم المصرية وشهادات الإيداع الدولية عن 95% من صافي أصوله، مع حد أدنى يصل إلى 50% وفقاً لرؤية مدير الاستثمار وظروف السوق، ويمكن استثمار ما يصل إلى 100% من أصول الصندوق في الودائع وأدوات الدخل الثابت والحكومية لمواجهة مخاطر السوق، ولا تقل السيولة عن 5% من صافي أصول الصندوق في جميع الأوقات."
+   ],
+   "aboutEn": [
+    "Mubasher Equity Fund is an open-ended investment fund that aims to achieve capital growth over the medium and long term through professional management relying on financial and economic analysis to identify the best investment opportunities.",
+    "The fund invests primarily in shares listed on the Egyptian Exchange and global depositary receipts of Egyptian companies listed on foreign exchanges, alongside corporate bonds, fixed income instruments, bank deposits, and money market tools in accordance with the approved investment policy. The fund is anchored on diversification, while giving the investment manager the flexibility to rotate between equities and debt instruments based on market conditions.",
+    "The fund's allocation to Egyptian equities and global depositary receipts shall not exceed 95% of its net assets, with a minimum of 50% subject to the investment manager's outlook and prevailing market conditions.",
+    "Up to 100% of the fund's assets may be invested in deposits, fixed income, and government instruments to manage market risks. Liquidity shall not fall below 5% of the fund's net assets at any time."
+   ]
+  },
+  {
+   "code": "MFD",
+   "limits": [
+    {
+     "nameAr": "سبائك الفضة",
+     "nameEn": "Silver bars",
+     "min": 50,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783778802235-16v1rn9ixkj.PDF"
+    }
+   ]
+  },
+  {
+   "code": "K70",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX70",
+     "nameEn": "EGX 70 stocks",
+     "min": 80,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة والودائع ووثائق الصناديق الأخرى",
+     "nameEn": "Cash, deposits and units of other funds",
+     "min": 2,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784990151225-736j3xr63d.pdf"
+    }
+   ]
+  },
+  {
+   "code": "HMM",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1785408715797-tqalq6iq70n.pdf"
+    }
+   ]
+  },
+  {
+   "code": "K35",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX35-LV",
+     "nameEn": "EGX35-LV stocks",
+     "min": 80,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة والودائع ووثائق الصناديق الأخرى",
+     "nameEn": "Cash, deposits and units of other funds",
+     "min": 2,
+     "max": 20,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "MIF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1786377571855-m8auu6abdht.pdf"
+    }
+   ]
+  },
+  {
+   "code": "COB",
+   "limits": [
+    {
+     "nameAr": "أذون وسندات الخزانة والصكوك الحكومية وأي أوراق حكومية مضمونة",
+     "nameEn": "Treasury bills and bonds, government sukuk and guaranteed paper",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات وسندات التوريق والصكوك",
+     "nameEn": "Corporate and securitisation bonds and sukuk",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أسواق النقد وأدوات الدين",
+     "nameEn": "Units of money market and debt funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "ودائع وحسابات وشهادات بنكية",
+     "nameEn": "Bank deposits, accounts and certificates",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "اتفاقيات إعادة الشراء (الريبو)",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة",
+     "nameEn": "Other instruments approved by the Authority",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق بلتون بي كوبونات هو صندوق استثماري مفتوح ذو عائد دوري، ويعد «كوبونات B» الإصدار الثاني من صندوق بلتون متعدد الإصدارات للاستثمار في أدوات الدخل الثابت. ويتيح الصندوق للمستثمر إمكانية الشراء اليومي والاسترداد الأسبوعي، وفقا للشروط والمواعيد المحددة في مذكرة معلومات الإصدار.",
+    "يستهدف صندوق بلتون بي كوبونات الاستثمار في أدوات الدخل الثابت مع تنويع الأصول للحد من المخاطر، ويلتزم بحد أدنى للتصنيف الائتماني لأدوات الدين المستثمر فيها لا يقل عن (-BBB) أو ما يعادله.",
+    "ويتميز الإصدار بعائد دوري تراكمي، إذ يعاد استثمار الأرباح المرحّلة الناتجة عن استثمارات الإصدار، إن وُجدت، بما ينعكس على قيمة الوثيقة. ويجوز للصندوق توزيع أرباح نقدية بصفة دورية شهرية من الأرباح المحققة، ويفوض مدير الاستثمار في تحديد حجم التوزيعات بما لا يزيد على 90% من الأرباح المحققة التي تزيد على القيمة الاسمية للوثيقة."
+   ],
+   "aboutEn": [
+    "Beltone B-Cobonat Fund is an open-ended investment fund with periodic returns, and “B-Coupons” is the second issuance of Beltone’s multi-issuance fund for investment in fixed-income instruments. The fund allows investors to make daily purchases and weekly redemptions, in accordance with the terms and schedules specified in the issuance information memorandum.",
+    "Beltone B-Cobonat Fund aims to invest in fixed-income instruments while diversifying assets to reduce risks. It adheres to a minimum credit rating for the debt instruments in which it invests of no less than (-BBB) or its equivalent.",
+    "The issuance features cumulative periodic returns, whereby retained profits generated from the issuance’s investments, if any, are reinvested, thereby reflecting on the value of the unit. The fund may distribute cash dividends on a monthly periodic basis from realized profits, and the investment manager is authorized to determine the amount of distributions, provided that they do not exceed 90% of the realized profits exceeding the nominal value of the unit."
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1Zuxtlab30hO9GM1o-YWvZvWmCwFdvLVA/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "code": "BBY",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1wyfVgCk2UyVifkb9i2m0YXzcRfv27z7K/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "code": "AZW",
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/October2026/mOgOTW44rJjhaVz3BRPX.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BPM",
+   "limits": [
+    {
+     "nameAr": "الذهب",
+     "nameEn": "Gold",
+     "min": 0,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "الفضة",
+     "nameEn": "Silver",
+     "min": 0,
+     "max": 40,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات وصناديق سوق النقد",
+     "nameEn": "Money market instruments and funds",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1792251886979-crocz2xltk8.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NSF",
+   "limits": [
+    {
+     "nameAr": "أسهم المؤشر",
+     "nameEn": "Stocks of the index",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782004383812-tl7bfw50ryo.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BWA",
+   "limits": [
+    {
+     "nameAr": "أسهم مؤشر EGX33",
+     "nameEn": "EGX 33 stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق بلتون ذو العائد التراكمي للاستثمار في أسهم مؤشر الشريعة EGX33 –  و المعروف اختصاراً باسم بلتون وفرة هو صندوق أسهم مفتوح متوافق مع الشريعة الإسلامية، يندرج تحت صندوق بلتون متعدد الإصدارات “ثروات”، ويهدف إلى محاكاة أداء مؤشر  EGX33 Shariah Index في البورصة المصرية.",
+    "يقدم الصندوق للمستثمر تعرضاً مباشراً لأكبر 33 شركة متوافقة مع الشريعة في السوق المصري والتي تمثل نحو 16  قطاعاً مختلفاً، ما يوفر تنويعاً قطاعياً واسعاً داخل محفظة واحدة.",
+    "يعتمد صندوق وفرة على نموذج استثماري شبه سلبي (Index Tracking)، حيث يتم توجيه ما لا يقل عن 90% من صافي الأصول إلى الأسهم المكونة للمؤشر، مما يجعل أداء الصندوق مرتبطاً بشكل مباشر بحركة السوق المصري للأسهم الإسلامية.",
+    "تشمل الاستثمارات المكملة : الحسابات الجارية والودائع البنكية - الصكوك",
+    "هل الاستثمار في صندوق بلتون وفرة أفضل من شراء الأسهم مباشرة؟",
+    "يوفر الصندوق ميزة التنويع التلقائي عبر الاستثمار في 33 شركة مختلفة من خلال منتج واحد، وهو ما يقلل من مخاطر اختيار الأسهم الفردية.",
+    "ومع ذلك، قد لا يحقق دائماً نفس العائد الذي يمكن أن يحققه المستثمر في حال اختيار أسهم بعينها بشكل ناجح."
+   ],
+   "aboutEn": [
+    "Beltone Shariah EGX33 Index Equity Fund – “Wafra” is an open-ended Shariah-compliant equity fund, operating under the Beltone multi-issuance fund “Tharawat”. The fund aims to replicate the performance of the EGX33 Shariah Index on the Egyptian Exchange.",
+    "The fund provides investors with direct exposure to the largest 33 Shariah-compliant companies in the Egyptian market, covering approximately 16 different sectors, offering broad sector diversification within a single investment vehicle.",
+    "Wafra follows a semi-passive investment approach (Index Tracking), whereby at least 90% of the fund’s net assets are allocated to the constituent stocks of the EGX33 Shariah Index, making its performance closely tied to the movement of the Islamic equity market in Egypt.",
+    "Is investing in Beltone Wafra better than buying stocks directly?",
+    "The fund offers automatic diversification by providing exposure to 33 different companies through a single investment, which reduces the risks associated with selecting individual stocks.",
+    "However, it may not always achieve the same returns that an investor could generate by successfully selecting specific high-performing stocks."
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1t-ViecloUUj6Uc-yCpRzotP8ORQcYP7i/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "CRE",
+   "limits": [
+    {
+     "nameAr": "أسهم قطاع العقارات والبناء",
+     "nameEn": "Real estate and construction stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدين الحكومية",
+     "nameEn": "Government debt",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية والودائع",
+     "nameEn": "Cash and deposits",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "rulesAr": [
+    "الحد الأقصى للشركة الواحدة: 15% من صافي أصول الصندوق.",
+    "الحد الأقصى للمجموعة المرتبطة: 20% من صافي أصول الصندوق.",
+    "صناديق الاستثمار الأخرى: بحد أقصى 20% في صندوق واحد (وبما لا يتجاوز 5% من وثائق الصندوق المستثمر فيه).",
+    "أدوات استثمارية أخرى توافق عليها الهيئة العامة للرقابة المالية: بحد أقصى 10%."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in one company.",
+    "At most 20% of net assets in one related group.",
+    "At most 20% in one other fund (and at most 5% of its units).",
+    "At most 10% in other instruments approved by the Financial Regulatory Authority."
+   ]
+  },
+  {
+   "code": "SSF",
+   "limits": [
+    {
+     "nameAr": "الأسهم وحقوق الاكتتاب المتوافقة شرعاً",
+     "nameEn": "Shariah-compliant stocks and subscription rights",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "الأوعية الادخارية والصكوك الإسلامية",
+     "nameEn": "Savings accounts and Islamic sukuk",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "أدوات السيولة قصيرة الأجل",
+     "nameEn": "Short-term cash instruments",
+     "min": 5,
+     "max": 50,
+     "isDefensive": true
+    }
+   ],
+   "rulesAr": [
+    "الحد الأقصى للسهم الواحد: 15% من صافي أصول الصندوق.",
+    "الحد الأقصى للمجموعة المالية الواحدة: 20% من صافي الأصول.",
+    "صناديق استثمار إسلامية أخرى: بحد أقصى 20% (وبما لا يجاوز 5% من وثائق الصندوق المستثمر فيه)."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in one stock.",
+    "At most 20% of net assets in one financial group.",
+    "At most 20% in other Islamic funds (and at most 5% of their units)."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782033845918-crf3g9yjbd7.pdf"
+    }
+   ]
+  },
+  {
+   "code": "CFF",
+   "limits": [
+    {
+     "nameAr": "أسهم القطاع المستهدف",
+     "nameEn": "Stocks of the target sector",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false,
+     "noteAr": "المؤسسات المالية، التمويل غير المصرفي، والمدفوعات الرقمية",
+     "noteEn": "Financial institutions, non-bank finance and digital payments"
+    },
+    {
+     "nameAr": "أدوات الدين الحكومية",
+     "nameEn": "Government debt",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية والودائع",
+     "nameEn": "Cash and deposits",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "BIF",
+   "limits": [
+    {
+     "nameAr": "أسهم الشركات الصناعية",
+     "nameEn": "Industrial stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1WHNgAFerzvWE-vipdvF0hT5Ti_YmwgQS/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "KEB",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 5,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/April2024/pmqwcBlZPwTzjlvDH1i5.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NSE",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة والودائع البنكية",
+     "nameEn": "Treasury bills and bonds and bank deposits",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات وصكوك التوريق",
+     "nameEn": "Corporate bonds and securitisation sukuk",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true,
+     "noteAr": "ألا يتجاوز الاستثمار في أي إصدار واحد 20% من قيمة الإصدار",
+     "noteEn": "At most 20% of the value of one issue"
+    }
+   ],
+   "rulesAr": [
+    "الحد الأقصى للاستثمار في أي إصدار واحد من سندات الشركات وصكوك التوريق: 20% من قيمة الإصدار."
+   ],
+   "rulesEn": [
+    "At most 20% of the value of any one issue of corporate bonds and securitisation sukuk."
+   ]
+  },
+  {
+   "code": "NHE",
+   "limits": [
+    {
+     "nameAr": "أسهم مدرجة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 90,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "سيولة وودائع إسلامية قصيرة الأجل",
+     "nameEn": "Cash and short-term Islamic deposits",
+     "min": 0,
+     "max": 100,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق متوافقة مع الشريعة",
+     "nameEn": "Units of Shariah-compliant funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق استثمار الحياة المتوافق مع الشريعة الإسلامية  من بنك الكويت الوطني - مصر هو صندوق أسهم مفتوح يجمع بين النمو الرأسمالي والتوزيعات الدورية، ويستهدف بناء قيمة استثمارية طويلة الأجل من خلال توجيه الاستثمارات إلى الأسهم المدرجة في البورصة المصرية والأدوات المالية المتوافقة مع أحكام الشريعة الاسلامية.",
+    "يعتمد الصندوق على نموذج استثماري مزدوج يجمع بين تعظيم قيمة الوثيقة عبر العائد التراكمي، وفي نفس الوقت توزيع أرباح دورية سنوية، وهو ما يمنح المستثمر مزيجًا نادرًا بين النمو والدخل داخل إطار متوافق شرعيًا.",
+    "تعتمد استراتيجية صندوق الحياة على مزيج من الاستثمار في الأسهم + إدارة السيولة المتوافقة شرعيًا."
+   ],
+   "aboutEn": [
+    "Al Hayah Sharia-Compliant Investment Fund by the National Bank of Kuwait - Egypt is an open-ended equity fund that combines capital growth with periodic income distribution. It aims to build long-term investment value by allocating its assets to equities listed on the Egyptian Exchange, alongside other financial instruments that comply with Islamic principles.",
+    "The fund follows a dual investment model that balances capital appreciation through cumulative returns while also providing regular annual cash distributions. This offers investors a unique combination of growth and income within a Sharia-compliant framework."
+   ]
+  },
+  {
+   "code": "CSF",
+   "limits": [
+    {
+     "nameAr": "أسهم المؤشر",
+     "nameEn": "Stocks of the index",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "BFF",
+   "limits": [
+    {
+     "nameAr": "أسهم البنوك والخدمات المالية غير المصرفية",
+     "nameEn": "Bank and non-bank financial stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1KM6Hclj_r3keug1TGe7JnnhRn08FIXB9/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "BSF",
+   "limits": [
+    {
+     "nameAr": "أسهم مقيدة بالبورصة المصرية وبورصة النيل متوافقة مع الشريعة",
+     "nameEn": "Shariah-compliant stocks listed on the Egyptian Exchange and Nilex",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أوعية ادخارية إسلامية وأدوات استثمار (أذون وسندات خزانة وصكوك متوافقة)",
+     "nameEn": "Islamic savings accounts and instruments (compliant treasury bills, bonds and sukuk)",
+     "min": 5,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سيولة نقدية أو استثمارات منخفضة المخاطر قابلة للتحويل لنقدية",
+     "nameEn": "Cash or low-risk investments that turn into cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "يهدف إلى وعاء ادخاري واستثماري متوافق مع أحكام الشريعة الإسلامية وتعظيم أرباح حملة الوثائق مع تقليل المخاطر.",
+    "يستثمر في أسهم الشركات المقيدة المتوافقة مع الشريعة والأوعية الادخارية الإسلامية وأذون وسندات الخزانة والصكوك."
+   ],
+   "aboutEn": [
+    "Bashaer Fund is a Sharia-compliant equity fund that primarily invests in equities listed on the Egyptian Exchange, while using Islamic income instruments as a supporting tool for liquidity management rather than as a main source of return.",
+    "The fund’s investment structure is based on allocating the majority of its assets to Sharia-compliant equities with the aim of achieving capital growth over the medium to long term. These investments are selected through active management relying on financial and sector analysis, rather than tracking a specific index.",
+    "The Bashaer Islamic Fund is distinguished by not relying solely on capital appreciation, as it also provides quarterly distributions, where a portion of the realized profits is distributed to investors according to the fund’s distribution policy. This model combines capital growth with cash flow generation, making it suitable for investors seeking periodic income alongside benefiting from equity market performance over the medium to long term."
+   ],
+   "rulesAr": [
+    "تقتصر استثمارات الصندوق على السوق المحلي وبالعملة المحلية.",
+    "حظر الاستثمار في الأنشطة المحرمة شرعاً والالتزام بضوابط لجنة الرقابة الشرعية.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "Invests in the local market in local currency only.",
+    "No activities forbidden by Shariah, and it follows the rules of its Shariah board.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782048542440-0szjy4yyt6y.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AND",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 5,
+     "max": 70,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783170949290-duq3wxriik.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AFE",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782167393972-4pgngptx9m.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NEF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 90,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت وأدوات أخرى",
+     "nameEn": "Fixed income and other instruments",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 10,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "FCA",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782127280196-659gbqzmxlx.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BM4",
+   "limits": [
+    {
+     "nameAr": "الأسهم المتوافقة مع الشريعة",
+     "nameEn": "Shariah-compliant stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت والنقدية المتوافقة مع الشريعة",
+     "nameEn": "Shariah-compliant fixed income and cash",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782007665818-hlfk9pfrcem.pdf"
+    }
+   ]
+  },
+  {
+   "code": "SA2",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السندات والصكوك",
+     "nameEn": "Bonds and sukuk",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 35,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "BRE",
+   "limits": [
+    {
+     "nameAr": "أسهم القطاع العقاري",
+     "nameEn": "Real estate stocks",
+     "min": 80,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدوات الدخل الثابت",
+     "nameEn": "Cash and fixed income",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "rulesAr": [
+    "الحد الأقصى للشركة الواحدة: 15% من صافي أصول الصندوق.",
+    "الحد الأقصى لصندوق آخر أو أطراف مرتبطة: 20% من صافي الأصول."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in one company.",
+    "At most 20% of net assets in one other fund or in related parties."
+   ],
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1EULY1cfYibG7uRcYTGRHBNwZP8kboR04/view?usp=drive_link"
+    }
+   ]
+  },
+  {
+   "code": "CAF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782317758566-yweav7otdgb.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NMF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782167208922-pik3rwo6d6.pdf"
+    }
+   ]
+  },
+  {
+   "code": "EBK",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "AFB",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 70,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت والنقدية",
+     "nameEn": "Fixed income and cash",
+     "min": 30,
+     "max": 70,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "AHB",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 70,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 30,
+     "max": 70,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "MTE",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت والنقدية",
+     "nameEn": "Fixed income and cash",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "CME",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "ABB",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 70,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1784457551159-81hfjn0k7mu.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MGR",
+   "limits": [
+    {
+     "nameAr": "أسهم المؤشر",
+     "nameEn": "Stocks of the index",
+     "min": 90,
+     "max": 100,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 10,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "ASO",
+   "limits": [
+    {
+     "nameAr": "الأسهم المدرجة في مؤشر الشريعة EGX33",
+     "nameEn": "EGX 33 stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة الحكومية",
+     "nameEn": "Government treasury bills and bonds",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "نقدية وودائع وشهادات ادخار لدى البنوك المتوافقة مع الشريعة",
+     "nameEn": "Cash, deposits and savings certificates in Shariah-compliant banks",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الصكوك المصدرة عن الشركات",
+     "nameEn": "Corporate sukuk",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار المتوافقة مع الشريعة",
+     "nameEn": "Units of Shariah-compliant funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات أخرى متوافقة مع الشريعة توافق عليها الهيئة",
+     "nameEn": "Other Shariah-compliant instruments approved by the Authority",
+     "min": 0,
+     "max": 25,
+     "isDefensive": false
+    }
+   ],
+   "aboutAr": [
+    "صندوق نشط متوافق مع الشريعة يتبع منهجية قواعد مؤشر الشريعة EGX33 للاستثمار في الأسهم المقيدة دون الالتزام بالأوزان النسبية للمؤشر.",
+    "يستثمر أيضاً في أدوات الدخل الثابت والسيولة المتوافقة مع الشريعة ووثائق الصناديق الإسلامية."
+   ],
+   "aboutEn": [
+    "AZ Sharia Opportunities Fund is an open-ended equity fund that complies with Islamic Sharia principles. It follows an advanced investment philosophy based on active management rather than passive index tracking. The fund manager does not strictly adhere to the index weightings; instead, the index is used as a reference framework to identify the most attractive investment opportunities in the market, allowing the fund to outperform across different market cycles.",
+    "The fund offers a high degree of flexibility in asset allocation. The investment manager can increase equity exposure to high levels approaching the full portfolio during bullish market conditions, while significantly reducing exposure during downturns, enhancing risk management and adaptability to market volatility.",
+    "AZ Sharia Opportunities Fund is not an index fund; it is an actively managed, high-conviction equity fund operating within a Sharia-compliant framework. It combines flexible asset allocation, selective stock picking, and tactical positioning, making it one of the most powerful Sharia-compliant growth investment vehicles in the Egyptian market."
+   ],
+   "rulesAr": [
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق.",
+    "عدم جواز التداول في ذات الجلسة بما يزيد على 15% من حجم التعامل اليومي."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group.",
+    "Same-day trading is at most 15% of the daily volume."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/July2024/TDIEDpE3pBdechkbsixk.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AZO",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة بالبورصة المصرية وأسهم الشركات المصرية المقيدة خارجياً",
+     "nameEn": "Stocks listed on the Egyptian Exchange and Egyptian stocks listed abroad",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أذون وسندات الخزانة الحكومية",
+     "nameEn": "Government treasury bills and bonds",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "ودائع مصرفية وحسابات جارية وشهادات ادخار واستثمار",
+     "nameEn": "Bank deposits, current accounts, savings and investment certificates",
+     "min": 0,
+     "max": 70,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الشركات وسندات التوريق والصكوك",
+     "nameEn": "Corporate and securitisation bonds and sukuk",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق الاستثمار",
+     "nameEn": "Fund units",
+     "min": 0,
+     "max": 20,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات أخرى توافق عليها الهيئة العامة للرقابة المالية",
+     "nameEn": "Other instruments approved by the Financial Regulatory Authority",
+     "min": 0,
+     "max": 40,
+     "isDefensive": false
+    }
+   ],
+   "aboutAr": [
+    "يستهدف الاستثمار بصورة رئيسية في الأسهم المصرية المقيدة مع مرونة خفض حصة الأسهم حتى 30% والاتجاه لأدوات السيولة والدخل الثابت."
+   ],
+   "aboutEn": [
+    "AZ Opportunity Fund (AZ FRS) is an open-ended equity fund managed by Azimut Egypt Asset Management, aiming to achieve high capital growth through an active investment strategy focused on selecting equities listed on the Egyptian Exchange. The fund targets opportunities arising from pricing inefficiencies, high-growth potential, and special situations such as IPOs, mergers & acquisitions, and corporate restructurings.",
+    "The fund adopts a flexible, high-conviction investment approach primarily focused on domestic equities, with the ability to expand into Egyptian companies listed on international markets. It emphasizes undervalued stocks and companies with strong growth prospects, enhancing its ability to generate superior returns. The portfolio is managed with tactical flexibility, allowing equity exposure to reach up to approximately 90% of net assets, with the ability to reduce it to around 30% during periods of market volatility or downturns, thereby supporting risk management and capital preservation.",
+    "The fund’s primary objective is long-term capital appreciation rather than income distribution, seeking to maximize returns relative to a calculated level of risk, with a consistent aim to outperform the broader market and peer equity funds through active and selective portfolio management.",
+    "The AZ Opportunity Fund follows a differentiated fee structure compared to most funds in Egypt, as it does not charge a traditional fixed annual management fee. Instead, fees are performance-based, aligning the fund manager’s compensation with the actual returns delivered to investors."
+   ],
+   "rulesAr": [
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق.",
+    "عدم جواز التداول في ذات الجلسة بما يزيد على 15% من حجم التعامل اليومي."
+   ],
+   "rulesEn": [
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group.",
+    "Same-day trading is at most 15% of the daily volume."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/December2024/vTm89O7dQVcrbaKTVztJ.pdf"
+    },
+    {
+     "nameAr": "مذكرة الإصدار الأول (فرص AZ)",
+     "nameEn": "First issue memorandum (Foras AZ)",
+     "url": "https://api.azimut.eg/storage/funds/March2025/dxI61d9WEgzdyUlTo3xQ.pdf"
+    }
+   ]
+  },
+  {
+   "code": "MOS",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت والنقدية",
+     "nameEn": "Fixed income and cash",
+     "min": 5,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 20,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783866114872-6dw4spfdr2i.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AXF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 45,
+     "max": 90,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السندات والصكوك",
+     "nameEn": "Bonds and sukuk",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "SNF",
+   "limits": [
+    {
+     "nameAr": "أسهم الشركات المصرية المتداولة",
+     "nameEn": "Traded Egyptian stocks",
+     "min": 35,
+     "max": 65,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت وأدوات الدين (عدا الأسهم)",
+     "nameEn": "Fixed income and debt (no stocks)",
+     "min": 35,
+     "max": 65,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الأدوات المالية قصيرة الأجل",
+     "nameEn": "Short-term instruments",
+     "min": 5,
+     "max": 50,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "سندات الخزانة المصرية والصكوك الحكومية",
+     "nameEn": "Egyptian treasury bonds and government sukuk",
+     "min": 0,
+     "max": 60,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السندات والصكوك غير الحكومية",
+     "nameEn": "Non-government bonds and sukuk",
+     "min": 0,
+     "max": 25,
+     "isDefensive": true,
+     "noteAr": "تصنيف لا يقل عن BBB-",
+     "noteEn": "Rated BBB- or higher"
+    },
+    {
+     "nameAr": "اتفاقيات إعادة الشراء",
+     "nameEn": "Repurchase agreements",
+     "min": 0,
+     "max": 45,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "النقدية والودائع لدى جهة واحدة غير حكومية",
+     "nameEn": "Cash and deposits with one non-government body",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    }
+   ],
+   "aboutAr": [
+    "صندوق متوازن يحقق التوازن بين نمو الاستثمارات وتوزيع المخاطر بالتنويع بين الأسهم وأدوات الدخل الثابت.",
+    "تقتصر استثماراته على السوق المحلي وبالعملة المحلية."
+   ],
+   "aboutEn": [
+    "Sanadi Fund by Bank NXT is an open-ended balanced investment fund that aims to achieve medium- to long-term growth while managing risk through allocating investments between equities and fixed income instruments.",
+    "The fund is built on a structure that combines two main asset classes. On the growth side, a portion of the portfolio is invested in equities listed on the Egyptian Exchange, with diversification across multiple sectors to reduce concentration risk. On the stability side, investments are allocated to lower-risk instruments such as treasury bills, bonds, and money market instruments, aiming to preserve liquidity and reduce volatility.",
+    "The fund’s investment policy does not rely on rigid allocation ratios. Instead, it allows for adjusting the weights between equities and fixed income based on market conditions and the fund manager’s outlook, while maintaining an overall balanced framework that avoids reliance on a single asset class.",
+    "The fund offers daily subscriptions and weekly redemptions, providing a reasonable level of liquidity for investors, with a low minimum subscription starting from a single unit, making it accessible to a wide range of investors."
+   ],
+   "rulesAr": [
+    "ألا تزيد نسبة الاستثمار في القطاع الواحد عن 25% من صافي أصول الصندوق.",
+    "ألا تزيد نسبة ما يستثمر في أوراق مالية لشركة واحدة على 15% من صافي أصول الصندوق وبما لا يجاوز 20% من الأوراق المالية لتلك الشركة.",
+    "ألا تزيد نسبة ما يستثمر في وثائق صندوق آخر على 20% من صافي أصول الصندوق وبما لا يجاوز 5% من عدد وثائق الصندوق المستثمر فيه.",
+    "ألا تزيد نسبة الاستثمار في الأوراق المالية الصادرة عن مجموعة مرتبطة على 20% من صافي أصول الصندوق."
+   ],
+   "rulesEn": [
+    "At most 25% of net assets in one sector.",
+    "At most 15% of net assets in the securities of one company, and at most 20% of that company's securities.",
+    "At most 20% of net assets in the units of another fund, and at most 5% of that fund's units.",
+    "At most 20% of net assets in securities of one related group."
+   ],
+   "documents": [
+    {
+     "url": "https://api.azimut.eg/storage/funds/April2024/PaZThUSV8RZYj2mkA06S.pdf"
+    }
+   ]
+  },
+  {
+   "code": "TAM",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "وثائق صناديق أخرى",
+     "nameEn": "Units of other funds",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 100,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "ABF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 65,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 65,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 0,
+     "max": 50,
+     "isDefensive": true
+    }
+   ]
+  },
+  {
+   "code": "BEF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 0,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السيولة وأدواتها قصيرة الأجل",
+     "nameEn": "Cash and short-term instruments",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782320013776-lxfq1ql80o.pdf"
+    }
+   ]
+  },
+  {
+   "code": "QTE",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 40,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "السندات والصكوك",
+     "nameEn": "Bonds and sukuk",
+     "min": 0,
+     "max": 30,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "الودائع والحسابات البنكية",
+     "nameEn": "Bank deposits and accounts",
+     "min": 5,
+     "max": 50,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782033374357-5sm3d4yr2k8.pdf"
+    }
+   ]
+  },
+  {
+   "code": "CEF",
+   "limits": [
+    {
+     "nameAr": "الأسهم المقيدة",
+     "nameEn": "Listed stocks",
+     "min": 30,
+     "max": 95,
+     "isDefensive": false
+    },
+    {
+     "nameAr": "أدوات الدخل الثابت",
+     "nameEn": "Fixed income",
+     "min": 0,
+     "max": 40,
+     "isDefensive": true
+    },
+    {
+     "nameAr": "السيولة النقدية",
+     "nameEn": "Cash",
+     "min": 5,
+     "max": 30,
+     "isDefensive": true
+    }
+   ],
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1783418538470-2gyrqkzqnzd.pdf"
+    }
+   ]
+  },
+  {
+   "code": "SHF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1782168777121-ypu55l11dfo.PDF"
+    }
+   ]
+  },
+  {
+   "code": "NAF",
+   "documents": [
+    {
+     "url": "https://kshqrzzohabbsjipkunh.supabase.co/storage/v1/object/public/funds/prospectuses/1786016222359-saxcbk27tu.pdf"
+    }
+   ]
+  },
+  {
+   "code": "BCO",
+   "documents": [
+    {
+     "url": "https://drive.google.com/file/d/1Dma9xP5Rsxl5jtrRWn25iR2NNEwupaxj/view?usp=drive_link"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,1 @@
-export type FundSort = 'return1Y' | 'return3Y' | 'drawdown' | 'fee' | 'size' | 'name';
+export type FundSort = 'returnYtd' | 'fee' | 'name';

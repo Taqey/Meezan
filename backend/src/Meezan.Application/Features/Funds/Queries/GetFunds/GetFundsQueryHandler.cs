@@ -14,7 +14,7 @@ public sealed class GetFundsQueryHandler(IFundReadService funds) : IRequestHandl
     public async Task<ApiResponse<PageDto<FundRowDto>>> Handle(GetFundsQuery request, CancellationToken cancellationToken)
     {
         var query = request.Query;
-        var sort = query.Sort ?? FundSort.Return1Y;
+        var sort = query.Sort ?? FundSort.ReturnYtd;
         var (page, size) = (query.Page ?? 1, query.PageSize ?? PageRules.MaxPageSize);
         var text = SearchText.Normalize(query.Q ?? "");
         var slugs = query.Category is null ? null : FundTree.Under(query.Category, await funds.GetCategoriesAsync(cancellationToken));

@@ -15,7 +15,7 @@ public sealed class SearchQueryHandler(IStockReadService stocks, IFundReadServic
         var foundStocks = (await stocks.GetAllAsync(cancellationToken)).Where(s => StockFilter.Matches(s, text))
             .OrderByDescending(s => s.Ticker.StartsWith(text, StringComparison.OrdinalIgnoreCase) || SearchText.Normalize(s.Name).StartsWith(text)).ThenByDescending(s => s.MarketCap ?? 0).ToList();
         var foundFunds = (await funds.GetAllAsync(cancellationToken)).Where(f => FundOrder.Matches(f, text))
-            .OrderByDescending(f => f.Code.StartsWith(text, StringComparison.OrdinalIgnoreCase) || SearchText.Normalize(f.Name).StartsWith(text)).ThenByDescending(f => f.Size ?? 0).ToList();
+            .OrderByDescending(f => f.Code.StartsWith(text, StringComparison.OrdinalIgnoreCase) || SearchText.Normalize(f.Name).StartsWith(text)).ThenBy(f => f.Name, SearchText.NameOrder).ToList();
         return ApiResponse<SearchDto>.Success(new([.. foundStocks.Take(5).Select(s => s.ToRow())], foundStocks.Count, [.. foundFunds.Take(5).Select(f => f.ToRow())], foundFunds.Count), Messages.Done);
     }
 }

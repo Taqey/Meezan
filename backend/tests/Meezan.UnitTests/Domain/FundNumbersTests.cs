@@ -41,6 +41,30 @@ public sealed class FundNumbersTests
     }
 
     [Fact]
+    public void This_year_starts_at_its_first_price_and_the_three_months_at_theirs()
+    {
+        var (days, values) = History(500);
+        var fund = new FundPerformance();
+
+        FundNumbers.Refresh(fund, days, values, Now);
+
+        Assert.Equal((From(new(2026, 1, 1)), From(new(2026, 8, 4)), From(Last.AddDays(-182))), (fund.ReturnYtd, fund.Return3M, fund.Return6M));
+
+        decimal From(DateOnly day) => decimal.Round((values[^1] / values[days.IndexOf(day)] - 1) * 100, 1, MidpointRounding.AwayFromZero);
+    }
+
+    [Fact]
+    public void A_fund_that_began_this_year_counts_from_its_first_price_and_has_no_older_range()
+    {
+        var (days, values) = History(60);
+        var fund = new FundPerformance { Consistency = 60, Volatility = 20 };
+
+        FundNumbers.Refresh(fund, days, values, Now);
+
+        Assert.Equal((decimal.Round((values[^1] / values[0] - 1) * 100, 1, MidpointRounding.AwayFromZero), null, null, null), (fund.ReturnYtd, fund.Return3M, fund.Return6M, fund.Score));
+    }
+
+    [Fact]
     public void The_rank_uses_the_same_three_years_as_the_page()
     {
         var (days, values) = History(1200);

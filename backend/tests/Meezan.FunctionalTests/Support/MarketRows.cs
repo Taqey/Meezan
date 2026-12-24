@@ -111,14 +111,14 @@ public static class MarketRows
             InceptionOn = new(2015, 1, 1),
             MinimumAr = "وثيقة",
             MinimumEn = "One unit",
-            Performance = new FundPerformance { Price = 100, ChangePct = 0.1m, Return1Y = year, MaxDrawdown = 10, Score = score, Size = 1_000_000, PriceOn = LastDay, UpdatedAt = Now },
+            Performance = new FundPerformance { Price = 100, ChangePct = 0.1m, ReturnYtd = year, Return3M = 7, Return6M = 12, Return1Y = year, MaxDrawdown = 10, Score = score, Size = 1_000_000, PriceOn = LastDay, UpdatedAt = Now },
             Category = new FundCategoryAssignment { FundCategoryId = category, AssignedAt = Now },
         });
     }
 
     private static async Task AddDocumentsAsync(MeezanMongoContext mongo)
     {
-        await mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = "F1", DescriptionAr = "شرح", Similar = ["F2", "GONE", "F3"], UpdatedAt = Now });
+        await mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = "F1", DescriptionAr = "شرح", Limits = [new() { NameAr = "أسهم", NameEn = "Stocks", Min = 90, Max = 100 }, new() { NameAr = "سيولة", NameEn = "Cash", Max = 10, IsDefensive = true }], Rules = [new() { Ar = "15% للشركة", En = "At most 15% in one company" }], Papers = [new() { Url = "https://example.com/f1.pdf" }], Similar = ["F2", "GONE", "F3"], UpdatedAt = Now });
         await mongo.ShariahReports.InsertManyAsync([Report(new(2026, 11, 1), "fail"), Report(new(2026, 12, 1), "pass")]);
         foreach (var (kind, code, seed) in new[] { ("stock", "AAA0", 1), ("stock", "AAA1", 2), ("stock", "AAA7", 3), ("fund", "F1", 4) })
         {

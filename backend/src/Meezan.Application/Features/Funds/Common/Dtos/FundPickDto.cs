@@ -4,4 +4,4 @@ public sealed record FundPickDto(
     string Code,
     string Name,
     string? Logo = null,
-    decimal? Return1Y = null);
+    decimal? ReturnYtd = null);

@@ -65,10 +65,9 @@ public sealed class FundPriceTests(ApiHost host) : AdminTest(host), IAsyncLifeti
         var expected = decimal.Round((149.9m / 113.4m - 1) * 100, 1);
         Assert.Equal(expected, numbers.Return1Y);
         Assert.Equal(expected, chart.GetProperty("changePct").GetDecimal());
-        Assert.Equal((expected, "history"), (page.GetProperty("return1Y").GetDecimal(), page.GetProperty("return1YSource").GetString()));
-        Assert.Equal((370m, "provider"), (page.GetProperty("return3Y").GetDecimal(), page.GetProperty("return3YSource").GetString()));
+        Assert.Equal(numbers.ReturnYtd, page.TryGetProperty("returnYtd", out var year) ? year.GetDecimal() : null);
         Assert.Equal(Today.ToString("yyyy-MM-dd"), page.GetProperty("priceOn").GetString());
-        Assert.Equal(expected, list.GetProperty("items")[0].GetProperty("metric").GetDecimal());
+        Assert.Equal(numbers.ReturnYtd, list.GetProperty("items")[0].TryGetProperty("metric", out var metric) ? metric.GetDecimal() : null);
         Assert.NotNull(numbers.Score);
     }
 }

@@ -14,6 +14,7 @@ public static class FundNumbers
         if (days.Count == 0) return;
         (fund.Price, fund.PriceOn, fund.UpdatedAt) = (values[^1], days[^1], now);
         fund.ChangePct = days.Count < 2 ? null : decimal.Round((values[^1] / values[^2] - 1) * 100, 2, MidpointRounding.AwayFromZero);
+        (fund.ReturnYtd, fund.Return3M, fund.Return6M) = (Over(ChartSpan.ThisYear, days, values) ?? SinceFirst(days, values), OverThreeMonths(days, values), Over(ChartSpan.SixMonths, days, values));
         if (Over(ChartSpan.Year, days, values) is { } year) (fund.Return1Y, fund.Return1YSource) = (year, ReturnSource.History);
         if (Over(ChartSpan.ThreeYears, days, values) is { } three) (fund.Return3Y, fund.Return3YSource) = (three, ReturnSource.History);
         fund.Score = FairScore(Over(ChartSpan.ThisYear, days, values), fund.Return3Y, fund.Consistency, fund.Volatility);
@@ -22,6 +23,20 @@ public static class FundNumbers
     /// <summary>What the chart of that range shows, or null when the prices do not reach back far enough.</summary>
     public static decimal? Over(ChartSpan span, IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values) =>
         days.Count > 1 && PriceChart.Offered(days[0], days[^1]).Contains(span) ? PriceChart.Build(span, days, values)?.ChangePct : null;
+
+    /// <summary>For prices that begin inside the year. The rank does not count it, so a good first month never wins.</summary>
+    private static decimal? SinceFirst(IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values) =>
+        days.Count > 1 && days[0].Year == days[^1].Year ? decimal.Round((values[^1] / values[0] - 1) * 100, 1, MidpointRounding.AwayFromZero) : null;
+
+    /// <summary>The chart has no such range, so it is counted here the same way: from the first price inside the three months.</summary>
+    private static decimal? OverThreeMonths(IReadOnlyList<DateOnly> days, IReadOnlyList<decimal> values)
+    {
+        var from = days[^1].AddMonths(-3);
+        if (days[0] > from) return null;
+        var start = 0;
+        while (days[start] < from) start++;
+        return start == days.Count - 1 ? null : decimal.Round((values[^1] / values[start] - 1) * 100, 1, MidpointRounding.AwayFromZero);
+    }
 
     /// <summary>This year + three years ÷ 3 + consistency − volatility. A fund too young for three years earns nothing for them, so one lucky month never wins.</summary>
     public static decimal? FairScore(decimal? thisYear, decimal? threeYears, decimal? consistency, decimal? volatility) =>

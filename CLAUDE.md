@@ -351,7 +351,7 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
   - **Long lists load by the screenful** (owner, 2026-12-23): first what fits the screen, then more while scrolling; coming back from a stock restores the place and the rows. One row above the list holds sort and filter, each in a bottom sheet with a live count. Stocks sort by name (default), rise or fall today, size, fair value gap and P/E; filters are Shariah, size, fair value, profit, index and sector. Funds sort only. A stock without the figure goes last as «—», and the sheet says how many. PEG and growth are not offered: only 39 to 49 of 260 stocks have them. The company name leads, the code sits under it.
   - Sectors, indices, and the stocks inside any of them have two views, **list or map (treemap)**: size by market value (number of stocks for indices), colour by today's change. The chosen view stays while moving around.
   - Rows show the **short name and code, never the manager**. The owner approved short names for 194 stocks and all 172 funds on 2026-12-23 (funds drop «صندوق» and the bank when the fund has its own name). They live only in the prototype for now (`names2.py` output `SNA`, `FNA`); store them in `DisplayName` for both stocks and funds. Search still matches the full official name. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name in the data. English names are cut by rule: text after a dash or in brackets is dropped.
-  - Stock page as on the old site: P/E, PEG, P/B, EPS, BVPS, earnings and revenue growth, market value, Graham fair value, support and resistance. Fund page: size, risk, largest drop, volatility, fees, minimum, start year, manager.
+  - Stock page as on the old site: P/E, PEG, P/B, EPS, BVPS, earnings and revenue growth, market value, Graham fair value, support and resistance. **Fund page = what the old website showed, nothing more** (owner, 2026-12-24): this year, 6 and 3 months, chart, Shariah, management fee, prospectus link, the number line, the curated description, extra rules, similar funds. Lists show this year's performance. The number line, description fixes and links are in `backend/data/seed/fund-policies.json`: 76 of 172 funds have checked limits, 74 a prospectus link. Limits are read by hand; the old site guessed them from the text and got several wrong.
   - **Fair value = price ÷ PEG when PEG exists, otherwise Graham** (owner, 2026-12-23), with a label saying which: 39 stocks by PEG, 154 by Graham, 67 without. The stock page shows both, and PEG shows the growth it assumes. Financial cards show only the name and the number; a tap explains.
   - **EGX 30 TR is removed** from the app (owner).
   - Chart for both, all eight ranges visible in two rows without scrolling: day, week, month, 6 months, this year, 1, 3 and 5 years; drag to read a date. A range without enough data is disabled. «يوم» shows the day's low, open and high, because there is no intraday data.
@@ -484,7 +484,7 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.
-- Google sign-in is built on both sides with the owner's Google project; not tried with a real account yet. Facebook, X, push notifications and the store upload need the owner's accounts.
+- Google sign-in works on both sides with the owner's Google project (tried on the phone, 2026-12-24). Facebook, X, push notifications and the store upload need the owner's accounts.
 
 ## 9. New frontend rules
 
@@ -499,14 +499,14 @@ Feature-based (Bulletproof React):
 
 | Check | Command | Baseline, seen 2026-12-24 |
 | :-- | :-- | :-- |
-| App tests | `cd mobile; npx jest` | 76 passed |
+| App tests | `cd mobile; npx jest` | 84 passed |
 | App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors |
-| Shared rules | `cd packages/core; npx vitest run` | 306 passed |
+| Shared rules | `cd packages/core; npx vitest run` | 322 passed |
 | Backend build | `dotnet build backend/Meezan.slnx` | 0 errors |
-| API | `dotnet test backend/tests/Meezan.FunctionalTests` | 360 passed |
+| API | `dotnet test backend/tests/Meezan.FunctionalTests` | 370 passed |
 | Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.IntegrationTests` | 113 passed |
 | Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 16 passed |
-| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 433 passed |
+| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 447 passed |
 | Old web | `cd web; npx vitest run; npx tsc --noEmit` | 102 passed, 0 errors (2026-12-22) |
 
 The backend suites share local test databases: run functional and integration one after the other.
