@@ -50,5 +50,5 @@ public sealed class ActiveFundTests
         Assert.Equal(["NHF"], funds.LikeThis(funds[0]).Select(x => x.Code));
     }
 
-    private static FundCard Card(string code, string category, bool isShariah, string? index = null) => new(code, code, code, null, category, isShariah, "EGP", index, null, null, null);
+    private static FundCard Card(string code, string category, bool isShariah, string? index = null) => new(code, code, code, null, category, isShariah, "EGP", index, 12, null, null);
 }

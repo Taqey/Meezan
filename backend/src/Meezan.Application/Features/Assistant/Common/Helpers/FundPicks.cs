@@ -3,7 +3,7 @@ using Meezan.Domain.Enums.Money;
 
 namespace Meezan.Application.Features.Assistant.Common.Helpers;
 
-/// <summary>The funds of a bucket, best FairScore first.</summary>
+/// <summary>The funds of a bucket, best FairScore first. One we cannot measure yet, such as a new one with a single price, is not recommended.</summary>
 public static class FundPicks
 {
     public const int Count = 6;
@@ -21,10 +21,9 @@ public static class FundPicks
     };
 
     public static IEnumerable<FundCard> For(AssetClass bucket, bool shariahOnly, IEnumerable<FundCard> funds) => funds
-        .Where(f => Belongs(bucket, f) && (!shariahOnly || f.IsShariah))
-        .OrderBy(f => f.ReturnYtd is null)
-        .ThenByDescending(f => f.Score ?? decimal.MinValue)
-        .ThenByDescending(f => f.ReturnYtd ?? decimal.MinValue)
+        .Where(f => f.ReturnYtd is not null && Belongs(bucket, f) && (!shariahOnly || f.IsShariah))
+        .OrderByDescending(f => f.Score ?? decimal.MinValue)
+        .ThenByDescending(f => f.ReturnYtd)
         .ThenBy(f => f.Code)
         .Take(Count);
 
