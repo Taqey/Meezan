@@ -1,7 +1,11 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "added": "number:int",
-    "failed": []
+    "message": "string:Funds added to type successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "added": "number:int",
+      "failed": []
+    }
   }
 }

@@ -1,9 +1,13 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "moved": "number:int",
-    "reset": "number:int",
-    "failed": "number:int",
-    "errors": []
+    "message": "string:Funds removed from classification node successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "moved": "number:int",
+      "reset": "number:int",
+      "failed": "number:int",
+      "errors": []
+    }
   }
 }

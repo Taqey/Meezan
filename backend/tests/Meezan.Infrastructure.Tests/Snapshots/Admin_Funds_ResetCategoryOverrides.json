@@ -1,7 +1,11 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "message": "string:Category reset to auto",
-    "clearedCount": "number:int"
+    "message": "string:Category overrides reset successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "message": "string:Category reset to auto",
+      "clearedCount": "number:int"
+    }
   }
 }

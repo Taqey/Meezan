@@ -1,4 +1,7 @@
 {
   "StatusCode": 200,
-  "BodyShape": null
+  "BodyShape": {
+    "message": "string:Fund excluded from category successfully",
+    "traceId": "string:trace-id-normalized"
+  }
 }

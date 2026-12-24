@@ -1,6 +1,4 @@
 {
-  "StatusCode": 400,
-  "BodyShape": {
-    "message": "string:No tickers supplied."
-  }
+  "StatusCode": 401,
+  "BodyShape": null
 }

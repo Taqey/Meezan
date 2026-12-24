@@ -1,7 +1,11 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "message": "string:Category deleted",
-    "fundCount": "number:int"
+    "message": "string:Category deletion processed successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "message": "string:Category deleted",
+      "fundCount": "number:int"
+    }
   }
 }

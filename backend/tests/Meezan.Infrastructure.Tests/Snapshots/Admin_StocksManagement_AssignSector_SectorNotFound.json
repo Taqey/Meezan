@@ -1,6 +1,8 @@
 {
   "StatusCode": 400,
   "BodyShape": {
-    "message": "string:Sector with Id 99999 does not exist."
+    "message": "string:Sector with Id 99999 does not exist.",
+    "traceId": "string:trace-id-normalized",
+    "code": null
   }
 }

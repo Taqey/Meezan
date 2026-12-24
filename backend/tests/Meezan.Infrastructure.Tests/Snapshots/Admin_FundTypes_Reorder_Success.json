@@ -1,6 +1,10 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "reordered": "number:int"
+    "message": "string:Fund types reordered successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "reordered": "number:int"
+    }
   }
 }

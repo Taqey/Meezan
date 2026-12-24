@@ -1,11 +1,15 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "processed": "number:int",
-    "moved": "number:int",
-    "remaining": "number:int",
-    "failed": "number:int",
-    "movedCodes": [],
-    "errors": []
+    "message": "string:Reclassification completed successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "processed": "number:int",
+      "moved": "number:int",
+      "remaining": "number:int",
+      "failed": "number:int",
+      "movedCodes": [],
+      "errors": []
+    }
   }
 }

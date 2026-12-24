@@ -169,6 +169,22 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         Assert.Equal(stamped, (await after.Alerts.AsNoTracking().SingleAsync(x => x.StockId == stock.Id)).LastTriggeredAt);
     }
 
+    [Theory]
+    [InlineData("doubtful")]
+    [InlineData("مشكوك فيه")]
+    [InlineData("pending")]
+    public async Task A_doubtful_opinion_votes_for_neither_side(string status)
+    {
+        var stock = await AddStockAsync();
+        Sources.Answer(Feed, $$"""[{"symbol":"{{stock.Ticker}}","core_activity_compliant":true,"thndr":{"status":"{{status}}"} }]""");
+
+        await SendAsync(new RefreshShariahCommand());
+
+        await using var after = TestDatabases.NewContext();
+        Assert.Equal(OpinionState.Unknown, (await after.ShariahOpinions.SingleAsync(x => x.StockId == stock.Id && x.Source == ShariahSources.Thndr)).State);
+        Assert.Equal(ShariahState.Unknown, (await ReadStockAsync(stock.Ticker)).Shariah!.State);
+    }
+
     private static async Task<System.Text.Json.JsonElement> RunWithAsync(ApiCaller admin, string ticker)
     {
         for (var i = 0; i < 100; i++)

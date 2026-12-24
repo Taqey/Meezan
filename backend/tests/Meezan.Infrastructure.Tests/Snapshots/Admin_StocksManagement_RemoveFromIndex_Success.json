@@ -1,4 +1,7 @@
 {
-  "StatusCode": 204,
-  "BodyShape": null
+  "StatusCode": 200,
+  "BodyShape": {
+    "message": "string:Stock removed from index successfully",
+    "traceId": "string:trace-id-normalized"
+  }
 }

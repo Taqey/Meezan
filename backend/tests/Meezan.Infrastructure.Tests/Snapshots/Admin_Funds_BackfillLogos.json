@@ -1,7 +1,11 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "stored": "number:int",
-    "message": "string:Downloaded 0 fund logo(s)."
+    "message": "string:Logo backfill completed successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "stored": "number:int",
+      "message": "string:Downloaded 0 fund logo(s)."
+    }
   }
 }

@@ -1,8 +1,12 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "message": "string:Fund type overridden",
-    "fundId": "number:int",
-    "typeId": "number:int"
+    "message": "string:Fund type assigned successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "message": "string:Fund type overridden",
+      "fundId": "number:int",
+      "typeId": "number:int"
+    }
   }
 }

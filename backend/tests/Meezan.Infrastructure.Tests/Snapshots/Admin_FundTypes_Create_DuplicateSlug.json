@@ -1,6 +1,8 @@
 {
   "StatusCode": 400,
   "BodyShape": {
-    "message": "string:Slug \u0027equity\u0027 already exists."
+    "message": "string:Slug \u0027equity\u0027 already exists.",
+    "traceId": "string:trace-id-normalized",
+    "code": null
   }
 }

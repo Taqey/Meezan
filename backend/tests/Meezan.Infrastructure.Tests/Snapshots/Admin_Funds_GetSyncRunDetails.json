@@ -1,15 +1,12 @@
 {
   "StatusCode": 200,
-  "BodyShape": [
-    {
-      "id": "number:int",
-      "fundSyncLogId": "number:int",
-      "fundId": "number:int",
-      "fundCode": "string:RD001",
-      "status": "number:int",
-      "errorMessage": "string:Successfully synced details",
-      "attemptedAt": "string:date-time-normalized",
-      "fundSyncLog": null
+  "BodyShape": {
+    "message": "string:No sync run details found",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "totalPages": "number:int",
+      "totalItems": "number:int",
+      "items": []
     }
-  ]
+  }
 }

@@ -1,8 +1,12 @@
 {
   "StatusCode": 200,
   "BodyShape": {
-    "message": "string:Node deleted",
-    "movedFunds": "number:int",
-    "movedChildren": "number:int"
+    "message": "string:Classification node deletion processed successfully",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "message": "string:Node deleted",
+      "movedFunds": "number:int",
+      "movedChildren": "number:int"
+    }
   }
 }

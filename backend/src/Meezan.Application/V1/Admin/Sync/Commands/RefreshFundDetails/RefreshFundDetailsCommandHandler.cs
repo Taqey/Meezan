@@ -22,12 +22,13 @@ public sealed class RefreshFundDetailsCommandHandler(IUnitOfWork work, IFundSour
 
         var found = (await source.GetFundsAsync(cancellationToken)).ToDictionary(f => f.Code, StringComparer.OrdinalIgnoreCase);
         var categories = await work.Funds.GetCategoriesAsync(cancellationToken);
+        var indices = await work.Indices.GetAllAsync(cancellationToken);
         foreach (var fund in funds.Where(f => found.ContainsKey(f.Code)))
         {
             var (from, now) = (found[fund.Code], time.UtcNow());
             var (analysis, similar) = (await source.GetAnalysisAsync(from.Id, cancellationToken), await source.GetSimilarAsync(from.Id, cancellationToken));
             FundUpdate.ApplyDetails(fund, from);
-            FundUpdate.ApplyCategory(fund, from.Kind, categories, now);
+            FundUpdate.ApplyCategory(fund, from, categories, indices, now);
             if (analysis is not null) FundUpdate.ApplyAnalysis(fund, analysis);
             foreach (var difference in FundUpdate.Differences(fund, from)) tally.Note(difference);
             work.Enqueue(new FundDetailsFetched(fund.Code, from.DescriptionAr, from.DescriptionEn, analysis?.Scores, similar, now));

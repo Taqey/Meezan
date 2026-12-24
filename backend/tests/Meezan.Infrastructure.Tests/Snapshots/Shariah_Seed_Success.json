@@ -1,8 +1,4 @@
 {
-  "StatusCode": 200,
-  "BodyShape": {
-    "insertedCount": "number:int",
-    "updatedCount": "number:int",
-    "totalProcessed": "number:int"
-  }
+  "StatusCode": 401,
+  "BodyShape": null
 }

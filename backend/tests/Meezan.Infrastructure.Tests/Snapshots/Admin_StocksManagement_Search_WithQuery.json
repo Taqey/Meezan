@@ -1,4 +1,12 @@
 {
   "StatusCode": 200,
-  "BodyShape": []
+  "BodyShape": {
+    "message": "string:No stocks found",
+    "traceId": "string:trace-id-normalized",
+    "data": {
+      "totalPages": "number:int",
+      "totalItems": "number:int",
+      "items": []
+    }
+  }
 }

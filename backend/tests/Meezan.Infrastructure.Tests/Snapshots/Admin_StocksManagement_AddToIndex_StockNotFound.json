@@ -1,8 +1,8 @@
 {
   "StatusCode": 404,
   "BodyShape": {
-    "status": "number:int",
-    "title": "string:Not Found",
-    "message": "string:Stock not found."
+    "message": "string:Stock not found.",
+    "traceId": "string:trace-id-normalized",
+    "code": null
   }
 }
