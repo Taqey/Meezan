@@ -42,6 +42,8 @@ export function DeleteAccountScreen() {
       <View style={{ marginTop: 14, borderRadius: 22, paddingHorizontal: 18, paddingVertical: 14, gap: 6, backgroundColor: c.errorField }}><Txt>{t('delete.1')}</Txt><Txt>{t('delete.2')}</Txt></View>
       <LinkBtn title={t('delete.download')} onPress={() => router.push('/profile/download')} style={{ alignSelf: 'flex-start' }} />
       <Field testID="current" secret latin label={t('password.label')} value={password} onChange={(v) => { setPassword(v); setError(''); }} error={error || undefined} autoComplete="current-password" />
+      {/* An account made with Google has no password until one is set here. */}
+      <LinkBtn title={t('delete.noPassword')} onPress={() => router.push('/forgot')} style={{ alignSelf: 'flex-start' }} />
       <BottomSheet bare open={asking} onClose={() => { if (phase === 'idle') setAsking(false); }} title={t('delete.sure')} footer={<><Btn testID="delete-yes" kind="danger" title={t('delete.go')} phase={phase} onPress={remove} /><LinkBtn title={t('delete.keep')} disabled={phase !== 'idle'} onPress={() => setAsking(false)} /></>}>
         <Txt>{t('delete.note')}</Txt>
       </BottomSheet>

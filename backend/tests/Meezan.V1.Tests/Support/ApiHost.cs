@@ -42,7 +42,8 @@ public sealed class ApiHost : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Local:Folder", _folder);
         builder.UseSetting("RateLimits:PerMinute", "100000");
         builder.UseSetting("RateLimits:AuthPerMinute", "100000");
+        builder.UseSetting("Google:ClientIds:0", GoogleTokens.ClientId);
         builder.ConfigureLogging(logging => logging.AddProvider(Logs));
-        builder.ConfigureTestServices(services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(Time)));
+        builder.ConfigureTestServices(services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(Time)).Replace(ServiceDescriptor.Singleton(GoogleTokens.Keys)));
     }
 }

@@ -40,6 +40,7 @@ They are read when the bundle is built, so restart Expo after changing one (`npx
 | :-- | :-- | :-- |
 | `EXPO_PUBLIC_API` | `mock` answers from inside the app | the real API is used |
 | `EXPO_PUBLIC_API_URL` | Address of the API, without `/api/v1` | `http://localhost:5080` |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Web client id of the Google project. The API needs the same one in `Google__ClientIds__0`, and the project an Android client with `com.meezan.app` and the SHA-1 of the signing key | the Google button is hidden |
 | `EXPO_NO_TELEMETRY` | `1` stops Expo from sending usage data | Expo's default |
 
 ## Mock mode

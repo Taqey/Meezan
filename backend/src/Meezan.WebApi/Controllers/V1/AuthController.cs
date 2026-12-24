@@ -3,6 +3,7 @@ using Meezan.Application.V1.Auth.Commands.ChangePassword;
 using Meezan.Application.V1.Auth.Commands.DisableTwoFactor;
 using Meezan.Application.V1.Auth.Commands.EnableTwoFactor;
 using Meezan.Application.V1.Auth.Commands.ForgotPassword;
+using Meezan.Application.V1.Auth.Commands.GoogleLogin;
 using Meezan.Application.V1.Auth.Commands.Login;
 using Meezan.Application.V1.Auth.Commands.Logout;
 using Meezan.Application.V1.Auth.Commands.Refresh;
@@ -62,6 +63,14 @@ public sealed class AuthController(IMediator mediator, ILogger<AuthController> l
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<ApiHttpResponse<LoginResultDto>>> Login(LoginBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new LoginCommand(body), cancellationToken), logger);
+
+    /// <summary>Signs in or signs up with a Google id token. A new account answers with needsDetails.</summary>
+    [HttpPost("google")]
+    [ProducesResponseType<ApiHttpResponse<LoginResultDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status429TooManyRequests)]
+    public async Task<ActionResult<ApiHttpResponse<LoginResultDto>>> Google(GoogleLoginBody body, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GoogleLoginCommand(body), cancellationToken), logger);
 
     /// <summary>The second step, with an authenticator or a recovery code.</summary>
     [HttpPost("2fa/login")]

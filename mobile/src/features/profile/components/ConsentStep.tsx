@@ -13,6 +13,7 @@ import { Txt } from '@/components/ui/Txt';
 import { ApiError } from '@/lib/api/ApiError';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
+import { useDraftProfile } from '@/lib/profile/draftProfileStore';
 import { keys } from '@/lib/queries/keys';
 import { useSession } from '@/lib/session/sessionStore';
 import { useLocale } from '@/providers/useLocale';
@@ -36,7 +37,7 @@ export function ConsentStep({ details, onBack, middle }: { details: PersonalDeta
     if (!terms.data || !privacy.data) return;
     const versions = { acceptedTermsVersion: terms.data.version, acceptedPrivacyVersion: privacy.data.version };
     setError('');
-    void run(() => profileApi.update({ ...details, ...versions }), () => { void client.invalidateQueries({ queryKey: ['me'] }); useSession.getState().setNeedsDetails(false); }, (cause) => {
+    void run(() => profileApi.update({ ...details, ...versions }), () => { useDraftProfile.getState().clear(); void client.invalidateQueries({ queryKey: ['me'] }); useSession.getState().setNeedsDetails(false); }, (cause) => {
       const changed = cause instanceof ApiError && cause.code === 'termsRequired';
       if (changed) reload();
       setError(changed ? t('complete.changed') : errorText(cause));

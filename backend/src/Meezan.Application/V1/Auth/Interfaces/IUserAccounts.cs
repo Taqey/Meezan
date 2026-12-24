@@ -5,10 +5,15 @@ public interface IUserAccounts
 {
     Task<AccountUser?> FindByEmailAsync(string email);
     Task<AccountUser?> FindByIdAsync(string userId);
+    Task<AccountUser?> FindByGoogleAsync(string subject);
     Task<IReadOnlyList<string>> GetRolesAsync(string userId);
 
     /// <summary>Saves at once, inside the current transaction when there is one.</summary>
     Task<AccountUser> CreateAsync(string email, string password);
+
+    /// <summary>A confirmed account without a password. One can be set later through the forgotten password steps.</summary>
+    Task<AccountUser> CreateWithGoogleAsync(string email, string subject);
+    Task LinkGoogleAsync(string userId, string subject);
 
     Task<SecretCheck> CheckPasswordAsync(string userId, string password);
     Task<bool> ChangePasswordAsync(string userId, string current, string next);

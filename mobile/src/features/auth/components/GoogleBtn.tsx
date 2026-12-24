@@ -1,7 +1,6 @@
 import { Btn } from '@/components/ui/Btn';
 import Svg, { Path } from 'react-native-svg';
-import { toast } from '@/lib/toast/toast';
-import { useLocale } from '@/providers/useLocale';
+import { useGoogleLogin } from '../hooks/useGoogleLogin';
 
 const G = [
   ['#EA4335', 'M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'],
@@ -10,12 +9,11 @@ const G = [
   ['#34A853', 'M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'],
 ] as const;
 
-/** The contract has no Google endpoint yet, so the button says so instead of failing. */
 export function GoogleBtn({ title }: { title: string }) {
-  const { t } = useLocale();
+  const { busy, start } = useGoogleLogin();
   return (
     <Btn
-      kind="soft" title={title} style={{ marginTop: 18 }} onPress={() => toast(t('google.soon'))}
+      testID="google" kind="soft" title={title} phase={busy ? 'busy' : 'idle'} style={{ marginTop: 18 }} onPress={() => void start()}
       icon={<Svg width={22} height={22} viewBox="0 0 48 48">{G.map(([color, d]) => <Path key={color} fill={color} d={d} />)}</Svg>}
     />
   );

@@ -110,6 +110,9 @@
   <data name="AnswerFirst" xml:space="preserve"><value>جاوب على الأسئلة الأول.</value></data>
   <data name="DecisionRule" xml:space="preserve"><value>راجع أرقام القرار.</value></data>
   <data name="MessageRule" xml:space="preserve"><value>اكتب رسالتك في 2000 حرف.</value></data>
+  <data name="GoogleOff" xml:space="preserve"><value>الدخول بجوجل مش متاح دلوقتي.</value></data>
+  <data name="GoogleFailed" xml:space="preserve"><value>جوجل ما أكدش الحساب ده. جرّب تاني.</value></data>
+  <data name="GoogleUsePassword" xml:space="preserve"><value>عندك حساب بالإيميل ده. ادخل بالباسورد.</value></data>
   <data name="MessageSent" xml:space="preserve"><value>وصلتنا رسالتك.</value></data>
   <data name="ExportRule" xml:space="preserve"><value>اختار بيانات تنزّلها.</value></data>
   <data name="Source_HalalBourse" xml:space="preserve"><value>بورصة حلال</value></data>

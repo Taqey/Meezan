@@ -6,9 +6,14 @@ namespace Meezan.Infrastructure.IdentityV1;
 
 internal sealed class UserAccounts(UserManager<MeezanUser> users, TimeProvider time) : IUserAccounts
 {
+    /// <summary>The name the old site stored, so accounts moved from it keep working.</summary>
+    private const string Google = "Google";
+
     public async Task<AccountUser?> FindByEmailAsync(string email) => ToAccount(await users.FindByEmailAsync(email.Trim()));
 
     public async Task<AccountUser?> FindByIdAsync(string userId) => ToAccount(await users.FindByIdAsync(userId));
+
+    public async Task<AccountUser?> FindByGoogleAsync(string subject) => ToAccount(await users.FindByLoginAsync(Google, subject));
 
     public async Task<IReadOnlyList<string>> GetRolesAsync(string userId) => [.. await users.GetRolesAsync(await GetAsync(userId))];
 
@@ -18,6 +23,16 @@ internal sealed class UserAccounts(UserManager<MeezanUser> users, TimeProvider t
         Require(await users.CreateAsync(user, password));
         return ToAccount(user)!;
     }
+
+    public async Task<AccountUser> CreateWithGoogleAsync(string email, string subject)
+    {
+        var user = new MeezanUser { UserName = email.Trim(), Email = email.Trim(), EmailConfirmed = true, CreatedAt = time.GetUtcNow().UtcDateTime };
+        Require(await users.CreateAsync(user));
+        Require(await users.AddLoginAsync(user, Login(subject)));
+        return ToAccount(user)!;
+    }
+
+    public async Task LinkGoogleAsync(string userId, string subject) => Require(await users.AddLoginAsync(await GetAsync(userId), Login(subject)));
 
     public async Task<SecretCheck> CheckPasswordAsync(string userId, string password) =>
         await CheckAsync(userId, user => users.CheckPasswordAsync(user, password));
@@ -81,6 +96,8 @@ internal sealed class UserAccounts(UserManager<MeezanUser> users, TimeProvider t
     }
 
     private async Task<MeezanUser> GetAsync(string userId) => await users.FindByIdAsync(userId) ?? throw new UnauthorizedAccessException("The account no longer exists.");
+
+    private static UserLoginInfo Login(string subject) => new(Google, subject, Google);
 
     private static AccountUser? ToAccount(MeezanUser? user) => user is null ? null : new(user.Id, user.Email!, user.EmailConfirmed, user.TwoFactorEnabled);
 

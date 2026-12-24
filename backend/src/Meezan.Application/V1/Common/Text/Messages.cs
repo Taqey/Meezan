@@ -90,6 +90,9 @@ public static class Messages
     public static string AnswerFirst => Get(nameof(AnswerFirst));
     public static string DecisionRule => Get(nameof(DecisionRule));
     public static string MessageRule => Get(nameof(MessageRule));
+    public static string GoogleOff => Get(nameof(GoogleOff));
+    public static string GoogleFailed => Get(nameof(GoogleFailed));
+    public static string GoogleUsePassword => Get(nameof(GoogleUsePassword));
     public static string MessageSent => Get(nameof(MessageSent));
     public static string ExportRule => Get(nameof(ExportRule));
     public static string NameTooLong => Get(nameof(NameTooLong));

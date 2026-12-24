@@ -4,6 +4,8 @@ using Meezan.Infrastructure.Persistence.Sql.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Protocols;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 
 namespace Meezan.Infrastructure.IdentityV1;
 
@@ -33,6 +35,9 @@ public static class DependencyInjection
         services.AddSingleton(session);
         services.AddSingleton<ISessionTokens, SessionTokens>();
         services.AddScoped<IUserAccounts, UserAccounts>();
+        services.AddSingleton(configuration.GetSection(GoogleOptions.SectionName).Get<GoogleOptions>() ?? new());
+        services.AddSingleton<IConfigurationManager<OpenIdConnectConfiguration>>(_ => new ConfigurationManager<OpenIdConnectConfiguration>(GoogleIdentity.Discovery, new OpenIdConnectConfigurationRetriever()));
+        services.AddSingleton<IGoogleIdentity, GoogleIdentity>();
         if (mailFolder is null) services.AddSingleton<IAccountEmails>(new SmtpAccountEmails(configuration.GetSection(SmtpOptions.SectionName).Get<SmtpOptions>() ?? new()));
         else services.AddSingleton<IAccountEmails>(provider => new LocalAccountEmails(mailFolder, provider.GetRequiredService<TimeProvider>()));
         return services;

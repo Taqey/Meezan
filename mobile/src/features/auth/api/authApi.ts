@@ -1,3 +1,4 @@
+import type { GoogleLoginBody } from '@meezan/core/contracts/account/GoogleLoginBody';
 import type { LegalDocumentDto } from '@meezan/core/contracts/account/LegalDocumentDto';
 import type { LoginBody } from '@meezan/core/contracts/account/LoginBody';
 import type { LoginResultDto } from '@meezan/core/contracts/account/LoginResultDto';
@@ -13,6 +14,7 @@ export const authApi = {
   verifyEmail: (body: VerifyCodeBody) => api.post<SessionDto>('/auth/verify-email', body),
   resendCode: (email: string) => api.post('/auth/resend-code', { email }),
   login: (body: LoginBody) => api.post<LoginResultDto>('/auth/login', body),
+  google: (body: GoogleLoginBody) => api.post<LoginResultDto>('/auth/google', body),
   twoFactor: (body: TwoFactorLoginBody) => api.post<SessionDto>('/auth/2fa/login', body),
   forgot: (email: string) => api.post('/auth/forgot', { email }),
   verifyReset: (body: VerifyCodeBody) => api.post<{ resetToken: string }>('/auth/reset/verify', body),

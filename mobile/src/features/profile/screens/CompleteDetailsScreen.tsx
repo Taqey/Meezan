@@ -9,6 +9,7 @@ import { NameQuestion } from '@/components/questions/NameQuestion';
 import { YesNoQuestion } from '@/components/questions/YesNoQuestion';
 import { Dots } from '@/components/ui/Dots';
 import { useBackButton } from '@/lib/motion/useBackButton';
+import { useDraftProfile } from '@/lib/profile/draftProfileStore';
 import { useSignOut } from '@/lib/session/useSignOut';
 import { useLocale } from '@/providers/useLocale';
 import { ConsentStep } from '../components/ConsentStep';
@@ -17,15 +18,22 @@ import { ageOf, birthYearOf } from '../hooks/ageOf';
 const STEPS = ['name', 'age', 'gender', 'income', 'dependants', 'count', 'secondIncome', 'consent'] as const;
 type Step = (typeof STEPS)[number];
 
+/** The answers given on this phone before the account, when all of them are there. */
+function fromDraft(): PersonalDetailsDto | null {
+  const { firstName, lastName, age, gender, incomeKinds, dependants, hasSecondIncome } = useDraftProfile.getState();
+  if (!firstName || !lastName || age === undefined || !gender || !incomeKinds.length || dependants === undefined) return null;
+  return { firstName, lastName, birthYear: birthYearOf(age), gender, incomeKinds, dependants, hasSecondIncome };
+}
+
 /**
- * An account from the old site has none of the answers given at registration. The same questions are asked once, then the
+ * An account from the old site, or a new one made with Google, has none of the answers given at registration. The same questions are asked once, then the
  * terms. It stands in place of the page that was asked for, which opens by itself afterwards.
  */
 export function CompleteDetailsScreen() {
   const { t } = useLocale();
   const leave = useSignOut();
-  const [step, setStep] = useState<Step>('name');
-  const [d, setDetails] = useState<Partial<PersonalDetailsDto>>({});
+  const [step, setStep] = useState<Step>(() => (fromDraft() ? 'consent' : 'name'));
+  const [d, setDetails] = useState<Partial<PersonalDetailsDto>>(() => fromDraft() ?? {});
   const alone = d.dependants === 0;
   const back = () => {
     if (step === 'name') leave();

@@ -110,6 +110,9 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="AnswerFirst" xml:space="preserve"><value>Answer the questions first.</value></data>
   <data name="DecisionRule" xml:space="preserve"><value>Check the numbers of the decision.</value></data>
   <data name="MessageRule" xml:space="preserve"><value>Write your message in up to 2,000 letters.</value></data>
+  <data name="GoogleOff" xml:space="preserve"><value>Google sign-in is not available right now.</value></data>
+  <data name="GoogleFailed" xml:space="preserve"><value>Google did not confirm this account. Try again.</value></data>
+  <data name="GoogleUsePassword" xml:space="preserve"><value>You already have an account with this email. Sign in with your password.</value></data>
   <data name="MessageSent" xml:space="preserve"><value>We received your message.</value></data>
   <data name="ExportRule" xml:space="preserve"><value>Choose what to download.</value></data>
   <data name="Source_HalalBourse" xml:space="preserve"><value>Halal Bourse</value></data>
