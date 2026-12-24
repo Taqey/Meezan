@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { BottomSheet } from '@/components/ui/BottomSheet';
@@ -6,6 +5,7 @@ import { Btn } from '@/components/ui/Btn';
 import { Txt } from '@/components/ui/Txt';
 import { QuestionScreen } from '@/components/wizard/QuestionScreen';
 import { useSetupFlow } from '@/lib/money/useSetupFlow';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 
 const odd = (amount: number) => amount < 1500 || amount > 1_000_000;
@@ -23,7 +23,7 @@ export function SetupIncomeScreen() {
     <>
       <QuestionScreen
         key={flow.setup ? 'ready' : 'waiting'} question={{ key: 'income', kind: 'amount', title, note, unit: t('common.poundsMonth'), quick: [8000, 15000, 25000, 40000] }} value={flow.setup?.usualIncome} middle={flow.middle} end={flow.later}
-        submit={flow.firstTime ? undefined : t('common.save')} phase={flow.busy ? 'busy' : 'idle'} onBack={() => router.back()} onAnswer={(value) => { const amount = Number(value); if (odd(amount)) setAsked(amount); else save(amount); }}
+        submit={flow.firstTime ? undefined : t('common.save')} phase={flow.busy ? 'busy' : 'idle'} onBack={goBack} onAnswer={(value) => { const amount = Number(value); if (odd(amount)) setAsked(amount); else save(amount); }}
       />
       <BottomSheet open={asked !== null} bare onClose={() => setAsked(null)} title={t('setup.income.odd', { amount: asked ?? 0 })}>
         <Txt style={{ marginBottom: 18 }}>{t('setup.income.oddNote')}</Txt>

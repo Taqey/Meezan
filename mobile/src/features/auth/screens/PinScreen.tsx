@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useLock } from '@/lib/lock/lockStore';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { PinStep } from '../components/PinStep';
 
@@ -21,18 +22,18 @@ export function PinScreen() {
   if (step === 'current') {
     return (
       <PinStep
-        key="current" title={t('pin.current')} note={t('pin.currentNote')} onBack={() => router.back()}
+        key="current" title={t('pin.current')} note={t('pin.currentNote')} onBack={goBack}
         check={async (pin) => {
           if (!(await lock.isPin(pin))) return t('pin.wrong');
           if (intent !== 'off') return soon(() => setStep('choose'));
           await lock.turnOff();
-          return soon(() => { router.back(); toast(t('security.lockOff')); });
+          return soon(() => { goBack(); toast(t('security.lockOff')); });
         }}
       />
     );
   }
   if (step === 'choose') {
-    return <PinStep key="choose" title={t('pin.choose')} note={t(useFinger ? 'pin.chooseBackup' : 'pin.chooseNote')} onBack={() => router.back()} check={async (pin) => { setChosen(pin); return soon(() => setStep('again')); }} />;
+    return <PinStep key="choose" title={t('pin.choose')} note={t(useFinger ? 'pin.chooseBackup' : 'pin.chooseNote')} onBack={goBack} check={async (pin) => { setChosen(pin); return soon(() => setStep('again')); }} />;
   }
   return (
     <PinStep
@@ -42,7 +43,7 @@ export function PinScreen() {
         await lock.turnOn(pin, useFinger);
         return soon(() => {
           if (intent === 'first') { if (router.canDismiss()) router.dismissAll(); router.replace('/home'); return; }
-          router.back();
+          goBack();
           toast(t(intent === 'change' ? 'security.pinChanged' : 'security.lockOn'));
         });
       }}

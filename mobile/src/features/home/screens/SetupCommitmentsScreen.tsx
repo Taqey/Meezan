@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { QuestionScreen } from '@/components/wizard/QuestionScreen';
 import { useSetupFlow } from '@/lib/money/useSetupFlow';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 
 export function SetupCommitmentsScreen() {
@@ -9,7 +10,7 @@ export function SetupCommitmentsScreen() {
   return (
     <QuestionScreen
       question={{ key: 'commitments', kind: 'choice', title: t('setup.commitments.title'), note: t('setup.commitments.note'), options: [{ value: 'yes', title: t('common.yes') }, { value: 'no', title: t('common.no') }] }}
-      middle={flow.middle} end={flow.later} onBack={() => router.back()} onAnswer={(value) => { if (value === 'yes') router.push('/commitments/new'); else void flow.submit({ noCommitments: true }); }}
+      middle={flow.middle} end={flow.later} onBack={goBack} onAnswer={(value) => { if (value === 'yes') router.push('/commitments/new'); else void flow.submit({ noCommitments: true }); }}
     />
   );
 }

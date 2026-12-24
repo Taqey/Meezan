@@ -17,7 +17,7 @@ interface LinkBtnProps {
 export function LinkBtn({ title, onPress, size = 17, color = 'text', style, disabled, testID }: LinkBtnProps) {
   return (
     <Tap onPress={onPress} ripple={false} label={title} disabled={disabled} testID={testID} style={[{ minHeight: 44, minWidth: 44, paddingHorizontal: 6, justifyContent: 'center', opacity: disabled ? 0.45 : 1 }, style]}>
-      <Txt size={size} weight="semibold" color={color} underline align="center">{title}</Txt>
+      <Txt size={size} line={1.35} weight="semibold" color={color} underline align="center">{title}</Txt>
     </Tap>
   );
 }

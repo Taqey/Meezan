@@ -11,6 +11,7 @@ import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
 import { useDraftProfile } from '@/lib/profile/draftProfileStore';
 import { isEmail } from '@/lib/profile/validators';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { GoogleBtn } from '../components/GoogleBtn';
@@ -46,7 +47,7 @@ export function LoginScreen() {
   };
   return (
     <Screen
-      testID="login-screen" header={<Header onBack={() => (router.canGoBack() ? router.back() : router.replace('/intro'))} />}
+      testID="login-screen" header={<Header onBack={() => (router.canGoBack() ? goBack() : router.replace('/intro'))} />}
       footer={<><Btn testID="submit" title={t('login.submit')} phase={phase} onPress={send} /><LinkBtn testID="no-account" title={t('login.noAccount')} onPress={noAccount} /></>}
     >
       <Title title={t('login.title')} />

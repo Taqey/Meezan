@@ -10,6 +10,7 @@ import { useAccount } from '@/lib/queries/useAccount';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useSaveSetup } from '@/lib/queries/useSaveSetup';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { setupRoute } from './setupRoute';
 
@@ -46,7 +47,7 @@ export function useSetupFlow(step: SetupStep) {
       setBusy(true);
       try {
         const now = await save(body);
-        if (firstTime) next(now); else router.back();
+        if (firstTime) next(now); else goBack();
       } catch (error) {
         toast(errorText(error));
       } finally {

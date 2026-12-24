@@ -17,7 +17,7 @@ export type Palette = Record<keyof typeof light, string>;
 
 const dark: Palette = {
   accent: '#10B981', onAccent: '#06150F', text: '#F4F6F8', bg: '#0D1015', surface: '#181C23', primary: '#F4F6F8', onPrimary: '#0D1015',
-  muted: '#AAB2BE', placeholder: '#A2ABB7', line: '#6A7482', separator: '#272D37', segment: '#181C23', cardSegment: '#0D1015', thumb: '#343C49',
+  muted: '#AAB2BE', placeholder: '#A2ABB7', line: '#6A7482', separator: '#272D37', segment: '#181C23', cardSegment: '#2B323D', thumb: '#343C49',
   dock: '#1C2129', dockText: '#AAB2BE', positive: '#3DD598', negative: '#FF8F82', error: '#FF7A69', red: '#FF6B57', green: '#2ECC8F',
   pie1: '#5B93F5', pie2: '#D9842A', pie3: '#A264DD', pie4: '#17A0A8', pie5: '#7C8594', pie6: '#9AA3B1',
   flash: '#1F5B45', panel: '#171C24', onPanel: '#F4F6F8', panelMuted: '#AAB2BE', panelLine: '#FFFFFF2E', panelButton: '#FFFFFF1F', panelOutline: '#FFFFFF8C',

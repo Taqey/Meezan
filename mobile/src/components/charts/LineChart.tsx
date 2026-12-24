@@ -45,7 +45,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
   const value = values[selected] ?? 0;
   const x = g.x(selected);
   const bubble = Math.max(64, formatNumber(value).length * 9 + 24);
-  const place = (center: number, w: number) => Math.max(0, Math.min(width - w, center - w / 2));
+  const place = (center: number, w: number, over = 0) => Math.max(-over, Math.min(width - w + over, center - w / 2));
   const thousands = (v: number) => (v >= 1000 ? t('chart.thousands', { n: formatNumber(v / 1000, 1) }) : formatNumber(v));
   return (
     <GestureDetector gesture={gesture}>
@@ -66,7 +66,7 @@ export function LineChart({ points, average, selected, onSelect, label }: LineCh
               </Svg>
               {g.ticks.map((v) => <Txt key={v} size={13} color="placeholder" align="end" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', start: 0, width: PAD.left - 7, top: g.y(v) - 10 }}>{thousands(v)}</Txt>)}
               {points.map((p, i) => ((last - i) % every === 0 || i === selected) && (i === selected || Math.abs(i - selected) >= every) ? (
-                <Txt key={p.key} size={13} weight={i === selected ? 'semibold' : 'medium'} color={i === selected ? 'text' : 'placeholder'} align="center" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', width: 72, start: place(g.x(i), 72), top: HEIGHT - 24 }}>{p.label}</Txt>
+                <Txt key={p.key} size={13} weight={i === selected ? 'semibold' : 'medium'} color={i === selected ? 'text' : 'placeholder'} align="center" numberOfLines={1} maxFontSizeMultiplier={1} style={{ position: 'absolute', width: 72, start: place(g.x(i), 72, 24), top: HEIGHT - 24 }}>{p.label}</Txt>
               ) : null)}
               <View style={{ position: 'absolute', top: 1, start: place(x, bubble), width: bubble, height: 29, borderRadius: 10, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
                 <Txt size={14.5} weight="semibold" color="onPrimary" align="center" maxFontSizeMultiplier={1}>{formatNumber(value)}</Txt>

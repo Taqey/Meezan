@@ -10,6 +10,7 @@ import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
 import { isPassword } from '@/lib/profile/validators';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { useAuthFlow } from '../hooks/authFlowStore';
@@ -28,7 +29,7 @@ export function NewPasswordScreen() {
     void run(() => authApi.reset({ email, resetToken, password }), (session) => { if (session) { signIn(session); return; } router.dismissTo('/login'); toast(t('password.changed')); }, (cause) => setError(errorText(cause)));
   };
   return (
-    <Screen header={<Header onBack={() => router.back()} />} footer={<Btn testID="next" title={t('newPassword.submit')} phase={phase} onPress={send} />}>
+    <Screen header={<Header onBack={goBack} />} footer={<Btn testID="next" title={t('newPassword.submit')} phase={phase} onPress={send} />}>
       <Title title={t('newPassword.title')} note={t('newPassword.note')} />
       <Field testID="password" secret latin label={t('newPassword.label')} value={password} onChange={(v) => { setPassword(v); setError(''); }} error={error || undefined} autoComplete="new-password" onSubmitEditing={send} />
       <PasswordRules value={password} />

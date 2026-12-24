@@ -9,10 +9,12 @@ import { cairoToday } from '@/lib/dates/cairoToday';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { newId } from '@/lib/ids/newId';
 import { useAddMoney } from '@/lib/money/addMoneyStore';
+import { useAccount } from '@/lib/queries/useAccount';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useMonth } from '@/lib/queries/useMonth';
 import { useRefreshMoney } from '@/lib/queries/useRefreshMoney';
 import { toast } from '@/lib/toast/toast';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { addPayment, undoPayment } from '../api/payments';
 import { startsMonth, useMoneyInQuestions } from '../hooks/useMoneyInQuestions';
@@ -23,7 +25,10 @@ export function AddMoneyScreen() {
   const errorText = useErrorText();
   const refresh = useRefreshMoney();
   const usual = useMoneySetup().data?.usualIncome;
-  const left = useMonth().data?.left ?? 0;
+  const month = useMonth().data;
+  const salary = useAccount().data?.details.incomeKinds.includes('salary') ?? true;
+  // Money that was never really received cannot be left over.
+  const left = month && (salary || month.received + month.extraIncome > 0) ? month.left : 0;
   const questions = useMoneyInQuestions(left);
   const [source] = useState(() => { const s = useAddMoney.getState().source; useAddMoney.getState().from(undefined); return s; });
   const [clientId] = useState(newId);
@@ -48,7 +53,7 @@ export function AddMoneyScreen() {
   return (
     <Wizard
       key={usual === undefined ? 'waiting' : 'ready'} questions={questions} context={t('home.gotMoney')} initial={source ? { source, amount: source === 'salary' ? usual : undefined } : {}} startAt={source ? 1 : 0} phase={busy ? 'busy' : 'idle'}
-      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined } : a)} onDone={(a) => void done(a)} onExit={() => router.back()}
+      settle={(a, key) => (key === 'source' ? { ...a, amount: a.source === 'salary' ? usual : undefined, destination: undefined, leftover: undefined } : a)} onDone={(a) => void done(a)} onExit={goBack}
     />
   );
 }

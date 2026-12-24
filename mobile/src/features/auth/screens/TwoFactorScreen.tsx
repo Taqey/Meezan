@@ -1,5 +1,4 @@
 import type { SessionDto } from '@meezan/core/contracts/account/SessionDto';
-import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Btn } from '@/components/ui/Btn';
 import { CodeInput } from '@/components/ui/CodeInput';
@@ -10,6 +9,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Title } from '@/components/ui/Title';
 import { useErrorText } from '@/lib/errors/useErrorText';
 import { useBusy } from '@/lib/motion/useBusy';
+import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { authApi } from '../api/authApi';
 import { useAuthFlow } from '../hooks/authFlowStore';
@@ -35,7 +35,7 @@ export function TwoFactorScreen() {
     );
   }
   return (
-    <Screen header={<Header onBack={() => router.back()} />} footer={<LinkBtn title={t('two.recovery')} onPress={() => setRecovery(true)} />}>
+    <Screen header={<Header onBack={goBack} />} footer={<LinkBtn title={t('two.recovery')} onPress={() => setRecovery(true)} />}>
       <Title title={t('two.title')} note={t('two.note')} />
       <CodeInput errorText={errorText} onCode={async (value) => { session.current = await authApi.twoFactor({ challengeToken, code: value }); }} onAccepted={() => { if (session.current) signIn(session.current); }} />
     </Screen>
