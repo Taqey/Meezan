@@ -47,7 +47,7 @@ Categories, types and classification nodes said the same thing three times. `mar
 | `ClearFundCache` | `Funds/EvictFundCache` · `DELETE funds/cache` | Only for a change made outside this API |
 | `RebuildFundCache`, `GetFundCacheStatus` | Removed | The cache fills itself on the next read |
 
-Fund jobs are off until turned on, like the others. A fund is found by its page: `DataSources/Catalog/FundPages.json` for the first 172, `source_funds` for those added later.
+Fund jobs are off until turned on, like the others. A fund is found by its page: `DataSources/Catalog/FundPages.json` for those of the seed, `source_funds` for those added later.
 
 ## Auth
 

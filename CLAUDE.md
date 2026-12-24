@@ -480,11 +480,12 @@ Features: Auth, Users, Dashboard, Income, Expenses, Commitments, Savings, Assist
 ## 8. Known gaps (2026-12-24)
 
 - **Nothing is deployed.** Production still runs the old API and the old site. Deploying the new API stops the old `web/`. Owner decision, 2026-12-24: the new databases take the place of the old ones on the same hosting and the old ones may be deleted. Back them up first, and ask the owner once more right before deleting.
-- 30 of 172 funds have no yearly return, because their prices are younger than a year.
+- 14 funds were added on 24 December 2026 (`backend/data/seed/added-funds.json`): their prices start then, so they have no return, chart or FairScore yet, and are not recommended. THG has no price at the source. IQT is hidden until the owner chooses between active stocks and balanced. 41 of 186 funds have no yearly return.
+- A change from a price more than 10 days older is not shown as a daily change.
 - Volatility, consistency and largest drop of a fund came from the source's analysis, which is no longer pulled: they stay as of the last seed, and a newly added fund has none, so it has no FairScore.
 - Stock price history ends on 2 December and covers 103 of 260 stocks; no intraday data.
 - No job has run against a live source yet, only against recorded answers. The exception is funds: the public pages of the source were read once into the local databases on 24 December 2026.
-- **The funds source:** its robots.txt allows the public pages and forbids `/api/*`, so only `/eg/funds` pages are read, 5 seconds apart, as `MeezanFunds/1.0`, and a refusal stops the run (owner, 2026-12-24). Its terms page shows headings without their text, so nobody has read the terms. The pages carry the latest price only: the days between our last download and the first run stay empty. The list page shows 100 of its 186 funds, so the check for new funds sees only those.
+- **The funds source:** its robots.txt allows the public pages and forbids `/api/*`, so only `/eg/funds` pages are read, 5 seconds apart, as `MeezanFunds/1.0`, and a refusal stops the run (owner, 2026-12-24). Its terms page shows headings without their text, so nobody has read the terms. The pages carry the latest price only: the days between our last download and the first run stay empty. The check for new funds reads the sitemap that robots.txt points to: one request, all 186 funds.
 - `Meezan.Migrate` was tested on made-up data only. The live schema may differ from its migrations (`AddStockIsManual` never runs).
 - Wrong company logos (`hc`, `acumen`, `bfi`, `aem`, `nasser`) are shown as letters. ACFR, DCCC, EFAC, GEOS, POCO and SIEG have no name.
 - Terms and privacy are drafts and need a lawyer. MediatR needs a licence check before production.
