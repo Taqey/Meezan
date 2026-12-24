@@ -39,9 +39,11 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         ["tracks-egx33"] = "EGX33",
     };
 
-    public async Task RunAsync(CancellationToken cancellationToken)
+    /// <param name="onlyAdded">Only the funds of added-funds.json, over a database that already has the others.</param>
+    public async Task RunAsync(bool onlyAdded, CancellationToken cancellationToken)
     {
-        var sources = files.Folder("fd").Select(x => x.Data).ToList();
+        var added = files.Repository("backend", "data", "seed", "added-funds.json").Items("funds");
+        var sources = (onlyAdded ? [] : files.Folder("fd").Select(x => x.Data)).Concat(added).DistinctBy(x => x.RequiredText("code")).ToList();
         var names = files.Repository("backend", "data", "seed", "display-names.json").Items("funds").ToDictionary(x => x.RequiredText("code"));
         var logos = files.Repository("web", "src", "data", "fund-display-meta.json").GetProperty("funds");
         var categories = await MapCategoriesAsync(cancellationToken);
@@ -55,24 +57,29 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             var code = data.RequiredText("code");
             if (!known.TryGetValue(code, out var fund))
             {
-                fund = known[code] = new Fund { Code = code, OfficialNameAr = "" };
+                fund = known[code] = new Fund { Code = code, OfficialNameAr = "", IsActive = data.Flag("isListed") != false };
                 sql.Add(fund);
             }
 
-            var leaf = data.Text("classificationSlug") ?? data.RequiredText("typeSlug");
+            var leaf = data.Text("classificationSlug") ?? data.Text("typeSlug");
+            int? category = data.Text("category") is { } own ? IdOf(own) : leaf is null ? null : categories[leaf];
             fund.AssetManagerId = managers[data.RequiredText("assetManagerCode")];
-            FillFund(fund, data, names.GetValueOrDefault(code), logos.Find(data.RequiredText("slug")), leaf, indices);
-            FundPlacement.Place(fund, categories[leaf], data.Text("classificationSource") == "Manual", now);
-            var history = CleanHistory(fund, data, SteadyCategories.Contains(SlugOf(categories, leaf)));
+            FillFund(fund, data, names.GetValueOrDefault(code), data.Text("logo") ?? (data.Text("slug") is { } slug ? logos.Find(slug)?.Text("logoPath") : null), leaf, indices);
+            if (category is { } place) FundPlacement.Place(fund, place, leaf is null || data.Text("classificationSource") == "Manual", now);
+            var history = CleanHistory(fund, data, category is { } kind && SteadyCategories.Contains(_slugs[kind]));
             history = FundPrices.WithNewer(history, await prices.ReadAsync(PriceSeriesKind.Fund, code, DateOnly.MinValue, DateOnly.MaxValue, cancellationToken));
-            FillPerformance(fund, data, history);
+            if (history.Count > 0) FillPerformance(fund, data, history);
             await mongo.PriceSeries.DeleteManyAsync(x => x.Kind == "fund" && x.Code == code, cancellationToken);
             await prices.UpsertAsync(PriceSeriesKind.Fund, code, history, cancellationToken);
             points += history.Count;
         }
 
-        PlaceChosen(known);
-        DividePassive(known.Values, categories, indices);
+        if (!onlyAdded)
+        {
+            PlaceChosen(known);
+            DividePassive(known.Values, categories, indices);
+        }
+
         await sql.SaveChangesAsync(cancellationToken);
         await WriteDetailsAsync(sources, files.Repository("backend", "data", "seed", "fund-policies.json").Items("funds").ToDictionary(x => x.RequiredText("code")), cancellationToken);
         log.Count("asset managers", managers.Count);
@@ -86,8 +93,6 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     private readonly Dictionary<int, string> _slugs = [];
 
     private int IdOf(string slug) => _slugs.Single(x => x.Value == slug).Key;
-
-    private string SlugOf(IReadOnlyDictionary<string, int> categories, string leaf) => _slugs[categories[leaf]];
 
     /// <summary>From the class names of the source to the node of our tree.</summary>
     private async Task<IReadOnlyDictionary<string, int>> MapCategoriesAsync(CancellationToken cancellationToken)
@@ -116,7 +121,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         return known.ToDictionary(x => x.Key, x => x.Value.Id);
     }
 
-    private void FillFund(Fund fund, JsonElement data, JsonElement name, JsonElement? logo, string leaf, Dictionary<string, int> indices)
+    private void FillFund(Fund fund, JsonElement data, JsonElement name, string? logo, string? leaf, Dictionary<string, int> indices)
     {
         (fund.OfficialNameAr, fund.OfficialNameEn) = (data.RequiredText("nameAr"), data.Text("nameEn"));
         (fund.DisplayName, fund.DisplayNameEn) = (name.Text("displayName"), name.Text("displayNameEn"));
@@ -125,7 +130,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         fund.ManagementFeePct = data.Number("managementFee") is > 0 and var fee ? fee : null;
         (fund.MinimumAr, fund.MinimumEn) = MinimumInvestment.Read(data.Text("minimumInvestment"), fund.Currency);
         fund.InceptionOn = data.Day("inceptionDate");
-        fund.TracksIndexId = IndexOfClass.TryGetValue(leaf, out var index) ? indices[index] : null;
+        fund.TracksIndexId = leaf is not null && IndexOfClass.TryGetValue(leaf, out var index) ? indices[index] : null;
 
         var isShariah = data.Flag("isIslamic") == true;
         if (!isShariah && fund.TracksIndexId == indices["EGX33"])
@@ -135,8 +140,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         }
 
         fund.IsShariah = isShariah;
-        var path = logo?.Text("logoPath");
-        fund.Logo = path is not null && !WrongLogos.Contains(path) && files.IsPublicFile(path) ? path : null;
+        fund.Logo = logo is not null && !WrongLogos.Contains(logo) && files.IsPublicFile(logo) ? logo : null;
     }
 
     /// <summary>The owner's choices from reference.json. Any other fund without a class is named, never guessed.</summary>
@@ -166,7 +170,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         (numbers.Return1Y, numbers.Return3Y, numbers.Size) = (data.Number("return1Y"), data.Number("return3Y"), data.Number("aum") is > 0 and var size ? size : null);
         (numbers.Return1YSource, numbers.Return3YSource) = (Provided(numbers.Return1Y), Provided(numbers.Return3Y));
         (numbers.Volatility, numbers.MaxDrawdown, numbers.Consistency) = (analysis.Number("volatility"), analysis.Number("maxDrawdown"), analysis.Number("consistency"));
-        FundNumbers.Refresh(numbers, [.. history.Select(x => x.Day)], [.. history.Select(x => x.Price)], now);
+        FundNumbers.Refresh(numbers, [.. history.Select(x => x.Day)], [.. history.Select(x => x.Price)], now, fund.InceptionOn);
 
         static ReturnSource? Provided(decimal? value) => value is null ? null : ReturnSource.Provider;
     }
@@ -174,7 +178,8 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     private List<PricePoint> CleanHistory(Fund fund, JsonElement data, bool isSteady)
     {
         var raw = data.Items("priceHistory").Select(x => new PricePoint(x.Day("date")!.Value, x.Number("price")!.Value)).OrderBy(x => x.Day).ToList();
-        return FundPrices.Clean(raw, data.Number("currentPrice")!.Value, MixedUnits.Contains(fund.Code), isSteady, reason => log.Reject($"Fund {fund.Code}: {reason}"));
+        if (raw.Count == 0) return raw;
+        return FundPrices.Clean(raw, data.Number("currentPrice") ?? raw[^1].Price, MixedUnits.Contains(fund.Code), isSteady, reason => log.Reject($"Fund {fund.Code}: {reason}"));
     }
 
     private async Task WriteDetailsAsync(List<JsonElement> sources, Dictionary<string, JsonElement> policies, CancellationToken cancellationToken)

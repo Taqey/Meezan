@@ -25,13 +25,13 @@ public sealed class FundPageParserTests
     public void A_page_of_another_shape_gives_nothing(string html) => Assert.Null(FundPageParser.ReadFund(html));
 
     [Fact]
-    public void Reads_each_fund_of_the_list_once_and_no_other_page() =>
-        Assert.Equal(["mubasher-equity-fund", "spwo-etf", "al-masry-fund-egyptian-arab-land-bank", "sp-funds-s&p-500-sharia-industry-exclusions-etf"], FundPageParser.ReadList(Read("fund-list.html")));
+    public void Reads_each_egyptian_fund_of_the_sitemap_once_and_no_other_page() =>
+        Assert.Equal(["mubasher-equity-fund", "gig-insurance -egypt-equity-fund", "thndr-gold"], FundPageParser.ReadList(Read("fund-list.xml")));
 
     [Fact]
     public void The_catalog_knows_a_page_for_each_of_our_funds()
     {
-        Assert.Equal((172, 172, 172), (FundPageCatalog.All.Count, FundPageCatalog.All.Select(x => x.Key).Distinct().Count(), FundPageCatalog.All.Select(x => x.Page).Distinct().Count()));
+        Assert.Equal((186, 186, 186), (FundPageCatalog.All.Count, FundPageCatalog.All.Select(x => x.Key).Distinct().Count(), FundPageCatalog.All.Select(x => x.Page).Distinct().Count()));
         Assert.All(FundPageCatalog.All, x => Assert.StartsWith("https://", FundsProvider.PageUrl(x.Page)));
     }
 

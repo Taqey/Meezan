@@ -19,7 +19,7 @@ namespace Meezan.FunctionalTests.Features.DataSources;
 
 public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
 {
-    private const string List = "/eg/funds?";
+    private const string List = "/sitemap.xml";
 
     [Fact]
     public async Task Prices_are_stored_on_the_day_the_page_says()
@@ -127,7 +127,7 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
     public async Task A_new_fund_is_reported_once_and_added_only_by_an_admin()
     {
         var (code, manager, word, admin) = (NewTicker(), NewTicker(), NewWord(), Connected(await AdminAsync()));
-        Sources.Answer(List, $"<ul><li><a href=\"/eg/funds/{word}?lang=ar\">x</a></li></ul>");
+        Sources.Answer(List, $"<urlset><url><loc>https://x/eg/funds/{word}?lang=ar</loc></url></urlset>");
         Sources.Answer($"/eg/funds/{word}?", Page(code, "12", "2026-12-21", $"صندوق {word}", $"{word} Fund", manager));
 
         var first = await SendAsync(new CheckNewFundsCommand());

@@ -20,6 +20,9 @@ public sealed class FundMatcher
     /// <summary>A name with one of these and the same name without it are two funds, such as سهمي and سهمي 70.</summary>
     private static readonly HashSet<int> IndexNumbers = [30, 33, 35, 70, 100];
 
+    /// <summary>A word that is only nearly the same counts a little less, so the fund with the very word comes first: أمان and جمان are two funds.</summary>
+    private const double NearWord = 0.9;
+
     private readonly List<FundNameWords> _ours;
     private readonly Dictionary<string, int> _uses;
 
@@ -43,7 +46,7 @@ public sealed class FundMatcher
         if (names.Count == 0) return new(code, false, "the names have no word that tells", 0);
 
         var (inside, all, best) = (names.Average(x => x.More), names.Min(x => x.Less), names.Max(x => x.Less));
-        var closeness = Math.Round((inside + all + best) / 3, 4);
+        var closeness = Math.Round((inside + all + best) / 3 - (theirs.SaysShariahItself == ours.SaysShariahItself ? 0 : 0.01), 4);
         if (Difference(theirs, ours) is { } difference) return new(code, false, difference, closeness);
         if (all >= Equal) return new(code, true, "the names are equal", closeness);
         if (theirs.Fund.ManagerCode is { } manager && ours.Fund.ManagerCode is { } other && !manager.Equals(other, StringComparison.OrdinalIgnoreCase)) return new(code, false, "another company and the names are not equal", closeness);
@@ -71,7 +74,7 @@ public sealed class FundMatcher
         return (Math.Max(oneShare, otherShare), Math.Min(oneShare, otherShare), one);
     }
 
-    private double Shared(IReadOnlySet<string> words, IReadOnlySet<string> others) => words.Where(word => others.Any(x => IsLike(word, x))).Sum(Weight);
+    private double Shared(IReadOnlySet<string> words, IReadOnlySet<string> others) => words.Sum(word => others.Contains(word) ? Weight(word) : others.Any(x => IsLike(word, x)) ? Weight(word) * NearWord : 0);
 
     private double Weight(string word) => Math.Log((_ours.Count + 1d) / _uses.GetValueOrDefault(word, 1));
 

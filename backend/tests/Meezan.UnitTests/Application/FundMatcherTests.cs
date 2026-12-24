@@ -12,7 +12,7 @@ public sealed partial class FundMatcherTests
     [Fact]
     public void No_two_of_our_funds_are_the_same()
     {
-        Assert.Equal(172, OurFunds.All.Count);
+        Assert.Equal(186, OurFunds.All.Count);
         Assert.Empty(OurFunds.All.Select(fund => (fund.Code, Match: new FundMatcher(OurFunds.All.Where(x => x != fund)).Closest(fund)!)).Where(x => x.Match.IsSame));
     }
 

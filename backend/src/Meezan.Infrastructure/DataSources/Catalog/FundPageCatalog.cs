@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Meezan.Infrastructure.DataSources.Catalog;
 
-/// <summary>Where the page of each of our first 172 funds is. Funds added later are remembered in the database.</summary>
+/// <summary>Where the page of each fund of the seed is. Funds added later are remembered in the database.</summary>
 public static class FundPageCatalog
 {
     public static IReadOnlyList<FoundFund> All { get; } = Read();

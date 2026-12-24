@@ -7,12 +7,14 @@ using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.DataSources.Funds;
 
-/// <summary>The catalog, and over it what the checks stored.</summary>
+/// <summary>What the checks stored, and the catalog. A fund of the catalog is ours whatever an older check said about it.</summary>
 internal sealed class FoundFunds(MeezanMongoContext mongo) : IFoundFunds
 {
     public async Task<IReadOnlyList<FoundFund>> GetAsync(CancellationToken cancellationToken = default)
     {
         var stored = (await mongo.SourceFunds.Find(FilterDefinition<SourceFundDocument>.Empty).ToListAsync(cancellationToken)).Select(x => new FoundFund(x.Id, x.Code, x.Name, Enum.Parse<FoundFundState>(x.State), x.OurCode, x.Page)).ToList();
-        return [.. stored, .. FundPageCatalog.All.ExceptBy(stored.Select(x => x.Key), x => x.Key)];
+        var ours = stored.Where(x => x.State == FoundFundState.Ours).ToList();
+        var catalog = FundPageCatalog.All.ExceptBy(ours.Select(x => x.Key), x => x.Key).ToList();
+        return [.. ours, .. catalog, .. stored.Except(ours).ExceptBy(catalog.Select(x => x.Key), x => x.Key)];
     }
 }

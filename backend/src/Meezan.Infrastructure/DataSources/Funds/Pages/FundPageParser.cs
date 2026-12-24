@@ -33,9 +33,9 @@ public static partial class FundPageParser
         }
     }
 
-    /// <summary>The last part of the address of every fund on the list page.</summary>
-    public static IReadOnlyList<string> ReadList(string html) =>
-        [.. Link().Matches(html).Select(x => Uri.UnescapeDataString(x.Groups[1].Value)).Where(x => !FundsProvider.OtherPages.Contains(x)).Distinct()];
+    /// <summary>The last part of the address of every Egyptian fund in the sitemap. Each is there twice, once for each language.</summary>
+    public static IReadOnlyList<string> ReadList(string sitemap) =>
+        [.. Link().Matches(sitemap).Select(x => Uri.UnescapeDataString(x.Groups[1].Value)).Where(x => !FundsProvider.OtherPages.Contains(x)).Distinct()];
 
     /// <summary>The page is sent in pieces, each a JSON string.</summary>
     private static string JoinPieces(string html)
@@ -72,6 +72,6 @@ public static partial class FundPageParser
     [GeneratedRegex(@"^\$([0-9a-f]+)$")]
     private static partial Regex Reference();
 
-    [GeneratedRegex(@"<a href=""/eg/funds/([^""?/]+)\?")]
+    [GeneratedRegex(@"/eg/funds/([^""?/<\s]+)")]
     private static partial Regex Link();
 }

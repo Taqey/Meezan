@@ -21,8 +21,8 @@ public sealed partial class FundNameWords
         ["اول", "ثاني", "ثالث", "رابع", "خامس", "سادس", "سابع", "ثامن", "تاسع", "عاشر"], ["اولي", "ثانيه", "ثالثه", "رابعه", "خامسه", "سادسه", "سابعه", "ثامنه", "تاسعه", "عاشره"],
         ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"], ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"], ["", "ii", "iii", "iv"]);
 
-    private FundNameWords(FundIdentity fund, HashSet<string> arabic, HashSet<string> english, HashSet<int> numbers, string currency, bool? isShariah) =>
-        (Fund, Arabic, English, Numbers, Currency, IsShariah) = (fund, arabic, english, numbers, currency, isShariah);
+    private FundNameWords(FundIdentity fund, HashSet<string> arabic, HashSet<string> english, HashSet<int> numbers, string currency, bool? isShariah, bool saysShariah) =>
+        (Fund, Arabic, English, Numbers, Currency, IsShariah, SaysShariahItself) = (fund, arabic, english, numbers, currency, isShariah, saysShariah);
 
     public FundIdentity Fund { get; }
     public IReadOnlySet<string> Arabic { get; }
@@ -35,6 +35,9 @@ public sealed partial class FundNameWords
     /// <summary>The name counts before the flag of the source, which is wrong for some funds. Null when neither says.</summary>
     public bool? IsShariah { get; }
 
+    /// <summary>The word is in the name.</summary>
+    public bool SaysShariahItself { get; }
+
     public static FundNameWords Read(FundIdentity fund)
     {
         var (words, numbers) = (new HashSet<string>(), new HashSet<int>());
@@ -46,10 +49,11 @@ public sealed partial class FundNameWords
             else words.Add(word);
         }
 
-        var isShariah = words.Any(SaysShariah) ? true : fund.IsShariah;
+        var saysShariah = words.Any(SaysShariah);
+        var isShariah = saysShariah ? true : fund.IsShariah;
         var currency = fund.Currency != "EGP" ? fund.Currency : words.Overlaps(["دولار", "usd"]) ? "USD" : words.Overlaps(["يورو", "euro", "eur"]) ? "EUR" : "EGP";
         words.RemoveWhere(word => word.Length < 2 || Common.Contains(word) || SaysShariah(word));
-        return new(fund, [.. words.Where(IsArabic)], [.. words.Where(word => !IsArabic(word))], numbers, currency, isShariah);
+        return new(fund, [.. words.Where(IsArabic)], [.. words.Where(word => !IsArabic(word))], numbers, currency, isShariah, saysShariah);
     }
 
     /// <summary>One spelling for the letters, digits and shapes that people and keyboards mix.</summary>

@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace Meezan.UnitTests.Application;
 
-/// <summary>Our 172 funds as they are stored.</summary>
+/// <summary>Our 186 funds as they are stored.</summary>
 internal static class OurFunds
 {
     public static IReadOnlyList<FundIdentity> All { get; } =
