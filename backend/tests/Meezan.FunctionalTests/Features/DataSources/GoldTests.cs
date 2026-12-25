@@ -1,6 +1,7 @@
 using Meezan.Application.Features.DataSources.Commands.RefreshGold;
 using Meezan.FunctionalTests.Support;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.FunctionalTests.Features.DataSources;
 
@@ -10,7 +11,8 @@ public sealed class GoldTests(ApiHost host) : SyncTest(host)
     [Fact]
     public async Task A_page_becomes_the_price_the_chart_and_the_value_of_gold_by_weight_and_a_bad_one_changes_nothing()
     {
-        var at = DateTimeOffset.UtcNow.AddMinutes(-5);
+        // The clock of these tests stands still, and a price from after it is refused.
+        var at = Services.GetRequiredService<TimeProvider>().GetUtcNow().AddMinutes(-5);
         await using var context = TestDatabases.NewContext();
         var kept = await context.GoldQuotes.AsNoTracking().SingleAsync(x => x.Karat == 21);
         try
