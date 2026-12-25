@@ -59,6 +59,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/market/funds/categories` | FundCategoryDto[] |
 | GET `/market/funds` | FundQuery → PageDto<FundRowDto> |
 | GET `/market/funds/{code}`, `/chart?range`, `/about` | FundDetailDto, ChartDto, FundAboutDto |
+| GET `/market/gold`, `/market/gold/chart?range` | GoldDto (404 until a price is known); ChartDto of the sell price of 21 |
 | GET `/market/search?q` | SearchDto, 5 of each |
 | POST `/market/purification` | PurificationBody → PurificationDto |
 | GET, PUT `/portfolio/picks` | `{ tickers: string[] }` |
@@ -138,6 +139,13 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - **Fund tree:** passive funds are divided by index: `equity-passive` has one child per index (`equity-passive-egx30`, `-egx33`, `-egx70`, `-egx100`, `-egx35`), funds sit on the children, and FundDetailDto `category` is then the index name ("EGX 33"). The app never asks Shariah or conventional under `equity-passive`.
 - **Indices:** `changePct` is omitted when an index falls behind the others or is over 10 days old.
 - **Funds:** `changePct` is omitted when the price before the last one is over 10 days older. A fund that was just added may have no `price`, `priceOn`, `returnYtd` or `chartRanges`; it is last in every sort and is not recommended.
+
+- **Gold** (owner, 2026-12-24): one price is stored, 21 karat, as the shop sells (`gold21`) and as it buys (`goldBuy21`), without workmanship. Every other karat is `price21 × karat ÷ 21`, the gold pound is 8 grams of 21 (`goldPrices` in core, `GoldPrices` in C#).
+  - The job `gold` reads one public page at 10, 13, 16, 19 and 22 Cairo time. It stores the price only when all of these hold: the page has the shape we know and a time; sell is above buy and they are less than 3% apart; the page's own karats and pound agree with 21 within 0.5%; the price is 2% below to 8% above the world price written on the same page; it is not more than 10% away from a price of the last three days. Otherwise nothing changes, the last good price keeps its time, and `sync-runs?source=gold` says why.
+  - The day of a price is the day the source gives, never the day we read it. The last price of a day stays as its close in `price_series` (`gold:21`). The days before our first reading are the published daily prices of another site, taken once; `pastUntil` and `pastSource` say so. Nothing is ever filled from the world price.
+  - `changePct` is against the last price before `on`; `changeFrom` is its day. Omitted when that day is over 10 days older, or is one of the days of the other site: the two are a few pounds apart, which is not a change of the price.
+  - **Savings by weight:** `grams` (up to 3 decimals) with `karat`, only for `kind: gold` and never with `place: goldFund`. `amount` is then `grams × goldBuy21 × karat ÷ 21` at the price of now, in every total. Without a buy price, saving by weight gives 422 and what is already stored keeps its last value. Taking money out takes grams in the same share; undo gives the same grams back. Money cannot be moved **into** gold by weight (422).
+  - `isForWearing` is only for `place: jewellery`. **Zakat** leaves it out, and values gold by weight at the announced price, `gold21`, not at what the shop pays (`zakatableSavings` in core).
 
 - **Error codes (400):** `wrongPassword` on `/auth/password`, `/auth/2fa/disable`, `DELETE /me`; `wrongCode` on `/auth/2fa/enable`, `/auth/2fa/disable`, `/auth/2fa/login`, `/auth/verify-email`, `/auth/reset/verify` and `/auth/reset`. `/auth/2fa/disable` checks the password first. `/auth/login` never says which part was wrong. An unknown email gets `wrongCode`. Too many tries is 429 without a code.
 - **Academy (website only, public):** `GET /academy/lessons` is a page of `{ slug, track, trackOrder, sortOrder, title, trackTitle?, summary? }`; `GET /academy/lessons/{slug}` is `{ slug, track, title, body, quiz: [{ text, options, correctOption }], trackTitle?, summary?, visualKey?, actionRoute?, actionLabel? }`.

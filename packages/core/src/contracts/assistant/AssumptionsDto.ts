@@ -1,5 +1,6 @@
 import type { Bucket } from './Bucket';
 import type { Day } from '../common/Day';
+import type { Instant } from '../common/Instant';
 
 export interface AssumptionsDto {
   inflation: number;
@@ -9,4 +10,7 @@ export interface AssumptionsDto {
   gold24?: number;
   goldOn?: Day;
   goldSource?: string;
+  /** What a shop pays for a gram of 21. */
+  goldBuy21?: number;
+  goldAt?: Instant;
 }
