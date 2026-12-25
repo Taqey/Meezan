@@ -3691,8 +3691,13 @@
   },
   {
    "code": "BCS",
-   "aboutAr": "صندوق دخل ثابت متوافق مع الشريعة من بلتون، يستثمر أساسًا في صكوك الحكومة والشركات، وعائده يومي تراكمي مع توزيع دوري.",
-   "aboutEn": "A Shariah-compliant fixed income fund from Beltone that invests mainly in government and corporate sukuk, with a daily cumulative return and regular payouts."
+   "aboutAr": "صندوق صكوك متوافق مع الشريعة من بلتون، يستثمر أساسًا في صكوك الحكومة والشركات، وعائده يومي تراكمي مع توزيع دوري.",
+   "aboutEn": "A Shariah-compliant sukuk fund from Beltone that invests mainly in government and corporate sukuk, with a daily cumulative return and regular payouts."
+  },
+  {
+   "code": "BYS",
+   "aboutAr": "صندوق صكوك متوافق مع الشريعة من بلتون، الشراء والاسترداد فيه يومي.",
+   "aboutEn": "A Shariah-compliant sukuk fund from Beltone with daily buying and selling."
   }
  ]
 }

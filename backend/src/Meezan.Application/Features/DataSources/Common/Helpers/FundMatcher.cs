@@ -80,7 +80,7 @@ public sealed class FundMatcher
 
     /// <summary>Money market and fixed income are one: the source moves the same fund between the two. Active, passive and sector funds all hold shares.</summary>
     private static string Family(string kind) =>
-        kind is "money-market" or "cash-and-income" || kind.StartsWith("fixed-income", StringComparison.Ordinal) ? "income"
+        kind is "money-market" or "cash-and-income" or "sukuk" || kind.StartsWith("fixed-income", StringComparison.Ordinal) ? "income"
         : kind.StartsWith("equity", StringComparison.Ordinal) || kind.StartsWith("sector-", StringComparison.Ordinal) ? "equity" : kind;
 
     /// <summary>One letter off, or two in a long word: names are typed by hand and written in English in many ways.</summary>

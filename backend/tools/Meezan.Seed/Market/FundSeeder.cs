@@ -22,7 +22,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
     private static readonly HashSet<string> MixedUnits = ["HEF", "HFU", "HGF", "HSE", "HMM", "ZST"];
 
     /// <summary>Types whose price never moves more than a little in a day.</summary>
-    private static readonly string[] SteadyCategories = ["money-market", "fixed-income-egp", "fixed-income-usd", "fixed-income-eur"];
+    private static readonly string[] SteadyCategories = ["money-market", "fixed-income-egp", "fixed-income-usd", "fixed-income-eur", "sukuk"];
 
     /// <summary>Equity funds without a class wait here for a person.</summary>
     private const string Unsorted = "equity";

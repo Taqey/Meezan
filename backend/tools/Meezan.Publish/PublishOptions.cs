@@ -24,7 +24,7 @@ public sealed record PublishOptions(StorageOptions Target, bool Write, string? F
         Without a flag it only connects to both sides and counts.
           --i-understand   write to the server
           --allow-remote   accept databases on other machines
-          --fund=CODE      only one fund: whether it is shown, its category, description, limits and documents. Its prices stay
+          --fund=CODE      only one fund, added when the server does not have it: whether it is shown, its category, description, limits and documents. Its prices stay
           --indices        only the daily closes of the indices the server does not have; what it has stays
 
         Connections come from the environment, so they never appear in a command line:
