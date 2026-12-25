@@ -3,9 +3,12 @@ export const toolGroups = [
   { key: 'buy', tools: ['inst', 'buy', 'rent', 'finish', 'carcost', 'wedding'] },
   { key: 'borrow', tools: ['loan', 'debt', 'card', 'certloan'] },
   { key: 'save', tools: ['goal', 'gam', 'cert', 'goldcert', 'tbill', 'fx', 'edu', 'season', 'inf', 'free'] },
-  { key: 'work', tools: ['salary', 'carwork', 'biz', 'runway', 'abroad'] },
+  { key: 'work', tools: ['salary', 'biz', 'runway', 'abroad'] },
   { key: 'duty', tools: ['zak'] },
 ] as const;
+
+/** Named last in their category, and closed until we have the numbers they need. */
+export const soonTools = [{ key: 'work', tools: ['carwork'] }] as const;
 
 /** Pages with a layout of their own, listed with the tools. */
 export const toolPages = [

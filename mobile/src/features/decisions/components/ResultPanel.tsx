@@ -7,7 +7,7 @@ import type { ToolResult } from '../hooks/toolResult';
 
 /** The answer on top of every tool. */
 export function ResultPanel({ result: r }: { result: ToolResult }) {
-  const color = r.bad ? 'figureDown' : 'figureUp';
+  const color = r.plain ? 'onPanel' : r.bad ? 'figureDown' : 'figureUp';
   return (
     <Panel>
       <View accessibilityLiveRegion="polite" testID="tool-result">

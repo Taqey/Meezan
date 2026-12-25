@@ -6,6 +6,8 @@ export interface ToolResult {
   answer?: string;
   unit?: string;
   note?: string;
+  /** A line to measure against, neither good nor bad news. */
+  plain?: boolean;
   /** Something that costs the user. */
   bad?: boolean;
   facts: [title: string, value: string][];

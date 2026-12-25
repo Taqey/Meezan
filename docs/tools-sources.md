@@ -1,6 +1,6 @@
 # Sources of the legal figures in the decision tools
 
-Opened and read on 24 December 2026. Every other rate in the tools is typed by the user or labelled as an example.
+Opened and read on 24 December 2026. The market constants (certificate, treasury bills, currencies, school fees) carry their source and date in the database: `backend/tools/sql/tool-rates.sql`. Every other rate in the tools is typed by the user or labelled as an example.
 
 | Figure | Value | Used in | Source |
 | :-- | :-- | :-- | :-- |
@@ -10,6 +10,7 @@ Opened and read on 24 December 2026. Every other rate in the tools is typed by t
 | Insured wage, 2026 | 2,700 to 16,700 a month | same | Same body, [30 November 2025](https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx) |
 | Employee's pension share | 9.5% from 1 January 2027 | same | Same notice of 22 December 2026. Before it 9%: Law 148 of 2019, article 19 |
 | Employee's end-of-service and health shares | 1% and 1% | same | Law 148 of 2019, articles 36 and 70. Read in an [English translation](https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-148-of-the-Year-2019-1.pdf) (pages 33 and 46) and an [Arabic copy](https://ar.wikisource.org/wiki/قانون_148_لسنة_2019_قانون_التأمينات_الإجتماعية_والمعاشات); neither is hosted by the state |
+| Martyrs' fund | 0.05% of the monthly wage (5 in 10,000), for everyone under the labour law, not for irregular or daily workers | `packages/core/src/tools/netSalary.ts` | Law 16 of 2018, article 8 item 1, as replaced by Law 4 of 2021, Official Gazette 8 bis (h), 3 March 2021. Read in a [copy of the text](https://qadaya.net/?p=10556), and the same rate in a [tax alert by Andersen](https://eg.andersen.com/martyrs-victims-fund-tax/); neither is hosted by the state. The text says "wage" without naming gross or basic: the tool takes the gross |
 | Tax on treasury bill returns | 20%, nothing deducted, taken at source | `packages/core/src/tools/treasuryBill.ts` | Law 91 of 2005, article 58, second paragraph, as replaced by Law 30 of 2023, Official Gazette 24 (supplement), 15 June 2023, page 15: [law_no.30-2023.pdf](https://www.eta.gov.eg/sites/default/files/2024-03/law_no.30-2023.pdf) |
 
 ## What the salary tool leaves out
