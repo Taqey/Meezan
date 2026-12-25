@@ -142,6 +142,7 @@ internal sealed class ReferenceSeeder(MeezanDbContext sql, SourceFiles files, Se
 
         await SetAsync(AssumptionKeys.ReturnPrefix + "balanced", 25, "App prototype; the live settings have no value for it");
         await sql.SaveChangesAsync(cancellationToken);
+        await sql.Database.ExecuteSqlRawAsync(ReferenceFile.ToolRates(), cancellationToken);
         log.Count("assumptions", await sql.Assumptions.CountAsync(cancellationToken));
 
         async Task SetAsync(string key, decimal value, string source)

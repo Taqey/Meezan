@@ -11,4 +11,11 @@ internal static class ReferenceFile
         using var document = JsonDocument.Parse(stream);
         return document.RootElement.Clone();
     }
+
+    /// <summary>The same file that brings the constants of the tools to a database that is already running.</summary>
+    public static string ToolRates()
+    {
+        using var reader = new StreamReader(typeof(ReferenceFile).Assembly.GetManifestResourceStream("tool-rates.sql")!);
+        return reader.ReadToEnd();
+    }
 }

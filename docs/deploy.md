@@ -41,4 +41,14 @@ The settings of the old API (`ConnectionStrings`, `Jwt`, `Admin`, `Redis`, `Fund
 4. Set the required names, then start the API. It also refuses to start when the database misses a migration.
 5. Turn jobs on one at a time in `PUT /api/v1/admin/jobs/{name}`. Every job is off at first.
 
+## Constants of the tools
+
+`backend/tools/sql/tool-rates.sql` adds the constants the decision tools name (certificate, treasury bills, currencies, school fees) to a database that already runs. It adds only the missing rows and never changes one the admin set, so it can run twice. A new database gets them from `Meezan.Seed`.
+
+```powershell
+sqlcmd -S localhost -E -C -d MeezanDev -b -i backend\tools\sql\tool-rates.sql
+```
+
+On the server use the same file with the server's own login, given by the environment (`SQLCMDSERVER`, `SQLCMDDBNAME`, `SQLCMDUSER`, `SQLCMDPASSWORD`), never on the command line. Then restart the API, or save any rate in `PUT /api/v1/admin/reference/assumptions/{key}`: both empty the cache, which otherwise keeps the old answer for up to an hour. Until the file runs, the tools ask for these numbers instead. They go stale: bills after each auction, currencies every day, certificates after a Central Bank meeting.
+
 An admin is an account with the role `Admin`. `Meezan.Migrate` moves roles from the old database; the API has no way to make the first admin by itself.

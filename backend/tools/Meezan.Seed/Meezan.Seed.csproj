@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Data\reference.json" LogicalName="reference.json" />
+    <EmbeddedResource Include="..\sql\tool-rates.sql" LogicalName="tool-rates.sql" />
   </ItemGroup>
 
   <ItemGroup>
