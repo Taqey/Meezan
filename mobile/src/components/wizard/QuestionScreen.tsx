@@ -20,6 +20,7 @@ import { WheelField } from '../ui/WheelField';
 import { Title } from '../ui/Title';
 import { typeDigit } from '../ui/typeDigit';
 import type { Answer, Question } from './Question';
+import { WeightQuestion } from './WeightQuestion';
 
 interface QuestionScreenProps {
   question: Question;
@@ -61,6 +62,7 @@ export function QuestionScreen({ question: q, value, onAnswer, onBack, context, 
       </Screen>
     );
   }
+  if (q.kind === 'weight') return <WeightQuestion value={typeof value === 'number' ? value : 0} unit={q.unit} quick={q.quick} submit={next} phase={phase} way={way} header={head} title={title} onAnswer={onAnswer} />;
   if (q.kind === 'slider') {
     const v = typeof picked === 'number' ? Math.max(q.min, picked) : q.min;
     return (

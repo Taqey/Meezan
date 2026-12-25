@@ -15,6 +15,6 @@ export const toolFields: Record<ToolKey, readonly ToolField[]> = {
   goal: [money('t', 120000), months('k', 24, 120), money('h', 0), percent('i', 12, [0, 50, 0.5], 'inflation')],
   gam: [money('m', 2000), months('k', 12, 36, 2), { key: 'p', kind: 'turn', start: 3 }, percent('r', 18, [0, 60, 0.5], 'referenceRate')],
   inf: [money('a', 100000), percent('i', 12, [0, 50, 0.5], 'inflation'), years('y', 5, 30)],
-  zak: [money('a', 0, { mine: 'savings' }), money('g', 5600, { mine: 'gold' }), { key: 'd', kind: 'debts', start: 0 }],
+  zak: [money('a', 0, { mine: 'zakatable' }), { key: 'd', kind: 'debts', start: 0 }],
   free: [money('m', 0, { mine: 'spending' }), percent('r', 4, [1, 10, 0.5])],
 };

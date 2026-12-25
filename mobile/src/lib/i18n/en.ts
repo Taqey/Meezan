@@ -1,4 +1,5 @@
 import { extraEn } from './extra.en';
+import { goldEn } from './gold.en';
 
 export const en: Record<keyof typeof import('./ar').ar, string> = {
   'advice.avoid': "This is an extra. Better not to borrow for it",
@@ -1559,13 +1560,10 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'tool.zak.deducted': "Debts taken off",
   'tool.zak.due': "Zakat",
   'tool.zak.dueNote': "If a lunar year has passed",
-  'tool.zak.g': "Price of a gram of 21k gold",
-  'tool.zak.g.note': "Price on {date} from {source}, without workmanship.",
-  'tool.zak.g.q': "What does a gram of 21k gold cost?",
   'tool.zak.how': "The nisab is the price of 85 grams of 21k gold, and zakat is 2.5% after one Hijri year. Debt does not cancel zakat according to Dar al-Ifta al-Misriyyah, fatwas 8906 (2026) and 5025 (2020). Another view takes debts off: the Hanafi and Hanbali schools and older Dar al-Ifta fatwas. Kuwait Zakat House has a view that takes off one year of instalments only. For a special case, call Dar al-Ifta on 107.",
   'tool.zak.nisab': "Nisab",
-  'tool.zak.noGold': "Enter the gold gram price",
-  'tool.zak.noGoldNote': "So we can work out the nisab",
+  'tool.zak.noGold': "No gold price right now",
+  'tool.zak.noGoldNote': "The nisab comes from it. Try again later.",
   'tool.zak.note': "2.5% above the nisab after a year",
   'tool.zak.under': "Below the nisab by",
   'tool.zak.underNote': "No zakat is due on savings now",
@@ -1628,4 +1626,5 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'why.rule': "Savings at least 20%, extras 30% at most. Essentials take what they need, up to 80%.",
   'why.show': "Show amounts",
   ...extraEn,
+  ...goldEn,
 };

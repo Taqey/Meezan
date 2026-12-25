@@ -10,6 +10,7 @@ import { healthScore } from '@meezan/core/assistant/healthScore';
 import { investmentPlan } from '@meezan/core/assistant/investmentPlan';
 import { dayParts } from '@/lib/dates/dayParts';
 import { commitmentName } from '../commitmentName';
+import { GOLD } from '../gold';
 import { picksFor } from '../market';
 import type { MockRequest, MockRoutes } from '../MockContext';
 import { MockError } from '../MockError';
@@ -17,7 +18,7 @@ import type { MockState } from '../MockState';
 import { nextStepOf, pendingSteps, picture, QUESTIONS, rateOf, tasksOf, topDebt, usualIncome } from '../money';
 
 /** Placeholders until the owner sets them in admin. */
-export const assumptions: AssumptionsDto = { inflation: 13.9, referenceRate: 20, returns: { core: 30, sat: 30, balanced: 25, fi: 21, capital_preservation: 21, gold: 15 }, gold21: 5600, gold24: 6400, goldOn: '2026-12-23', goldSource: 'Masrawy' };
+export const assumptions: AssumptionsDto = { inflation: 13.9, referenceRate: 20, returns: { core: 30, sat: 30, balanced: 25, fi: 21, capital_preservation: 21, gold: 15 }, ...GOLD };
 
 const isShariah = (s: MockState) => s.answers.sh === 'sh';
 let last = 50_000;

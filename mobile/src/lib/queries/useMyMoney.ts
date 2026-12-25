@@ -1,4 +1,5 @@
 import type { SavingsKind } from '@meezan/core/contracts/money/SavingsKind';
+import { zakatableSavings } from '@meezan/core/gold/zakatableSavings';
 import { amountOwed } from '@meezan/core/money/amountOwed';
 import { emergencyFund } from '@meezan/core/money/emergencyFund';
 import { usualMonth } from '@meezan/core/money/usualMonth';
@@ -26,6 +27,7 @@ export function useMyMoney() {
   const surplus = usualMonth({ usualIncome: income, essentials, monthlyReserve }).surplus;
   const usable = useEmergency().data?.saved ?? 0;
   const inSavings = savings.reduce((sum, x) => sum + x.amount, 0);
+  const forZakat = zakatableSavings(savings, assumptions?.gold21);
   // Within reach in days, without breaking or selling anything slowly.
   const reachable = savings.filter((x) => x.kind === 'cash' || x.kind === 'currency' || x.place === 'moneyMarket').reduce((sum, x) => sum + x.amount, 0);
   const of = (kind: SavingsKind) => savings.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0);
@@ -40,6 +42,9 @@ export function useMyMoney() {
     extrasLeft,
     /** Everything the person has put away, the emergency fund with it: for zakat and long-term totals. */
     savings: inSavings + usable,
+    /** The same for zakat: without worn jewellery, and with gold by weight at the announced price. */
+    zakatable: forZakat.counted + usable,
+    wornGold: forZakat.worn,
     freeSavings: Math.max(0, reachable - Math.max(0, emergency.target - usable)),
     essentials,
     extras: setup?.extrasLimit ?? 0,

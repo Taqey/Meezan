@@ -83,8 +83,9 @@ export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) 
         return { title: t('tool.free.need'), value: r.target, note: t('tool.free.have', { n: p(r.reachedPercent) }), facts: [[t('tool.free.yearly'), n(r.yearlySpending)], [t('tool.free.savings'), n(my.savings)]] };
       }
       case 'zak': {
-        if (!v('g')) return { title: t('tool.zak.noGold'), value: 0, note: t('tool.zak.noGoldNote'), facts: [] };
-        const r = zakat({ savings: v('a'), gold21Price: v('g'), deduct: v('d') === 1 ? 'year' : v('d') === 2 ? 'all' : 'none', debtThisYear: my.debtYear, debtAll: my.debtAll });
+        const gold21Price = my.assumptions?.gold21 ?? 0;
+        if (!gold21Price) return { title: t('tool.zak.noGold'), value: 0, note: t('tool.zak.noGoldNote'), facts: [] };
+        const r = zakat({ savings: v('a'), gold21Price, deduct: v('d') === 1 ? 'year' : v('d') === 2 ? 'all' : 'none', debtThisYear: my.debtYear, debtAll: my.debtAll });
         const facts: [string, string][] = [[t('tool.zak.nisab'), n(r.nisab)]];
         if (r.deducted) facts.push([t('tool.zak.deducted'), n(r.deducted)]);
         if (r.amountWithoutDeduction !== undefined) facts.push([t('tool.zak.without'), n(r.amountWithoutDeduction)]);

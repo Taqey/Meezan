@@ -10,6 +10,7 @@ import { optimizePortfolio } from '@meezan/core/tools/optimizePortfolio';
 import { purification } from '@meezan/core/tools/purification';
 import { aboutFund } from '../data/fundAbout';
 import { comingOf, eventsOf } from '../data/stockEvents';
+import { goldChart, goldNow } from '../gold';
 import { chartOf, facetsOf, fundCategories, fundDetail, fundMatches, fundOf, fundPick, fundRow, fundsIn, indices, listStocks, mapOf, marketVariance, mediansOf, riskOf, sectorRows, shariahOf, sortFunds, stockDetail, stockOf, stockRow } from '../market';
 import type { StockFilter } from '../market';
 import type { MockRequest, MockRoutes } from '../MockContext';
@@ -34,6 +35,8 @@ export const marketRoutes: MockRoutes = {
   'GET /market/indices': (r) => indices.map((i) => ({ code: i.code, name: i.name[r.lang], value: i.value, changePct: i.change, stocks: i.count })),
   'GET /market/sectors': (r) => sectorRows(r.lang),
   'GET /market/map': (r) => mapOf(r.query.get('of') ?? 'indices', r.lang),
+  'GET /market/gold': () => goldNow(),
+  'GET /market/gold/chart': (r) => { const c = goldChart((r.query.get('range') ?? 'month') as ChartRange); if (!c) throw missing(r); return c; },
   'GET /market/funds/categories': (r) => fundCategories(r.lang),
   'GET /market/funds': (r) => { const sort = (r.query.get('sort') ?? 'returnYtd') as FundSort; const sh = r.query.get('shariah'); const list = fundsIn(r.query.get('category') ?? undefined).filter((f) => (sh === null || f.shariah === (sh === 'true')) && fundMatches(f, r.query.get('q') ?? '')); return page(r, sortFunds(list, sort, r.lang), (f) => fundRow(f, r.lang, sort)); },
   'GET /market/funds/:code': (r) => { const f = fund(r); return { ...fundDetail(f, r.lang), ...(r.signedIn ? { isFavourite: r.state.favourites.some((x) => x.kind === 'fund' && x.code === f.code) } : {}) }; },

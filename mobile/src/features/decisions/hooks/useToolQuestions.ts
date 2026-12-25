@@ -1,6 +1,6 @@
 import type { Question } from '@/components/wizard/Question';
 import type { Answers } from '@/components/wizard/Wizard';
-import { useDates } from '@/lib/dates/useDates';
+import { usePriceTime } from '@/lib/dates/usePriceTime';
 import { formatNumber } from '@/lib/format/formatNumber';
 import { formatPercent } from '@/lib/format/formatPercent';
 import { isolate } from '@/lib/i18n/isolate';
@@ -19,7 +19,8 @@ const BILL_DAYS = [91, 182, 273, 364];
 /** The questions of a tool, where they start, and how each answer reads in the review. */
 export function useToolQuestions(tool: ToolKey, my: MyMoney) {
   const { t, count } = useLocale();
-  const dates = useDates();
+  const when = usePriceTime();
+  const { gold21, goldOn, goldAt, goldSource } = my.assumptions ?? {};
   const fields = toolFields[tool];
   const word = (f: ToolField, part = '') => t((f.kind === 'purpose' ? `purpose${part}` : `tool.${tool}.${f.key}${part}`) as TextKey);
   const purposes = ([1, 2, 3] as const).map((value) => ({ value, title: t(`purpose.${value}`), note: t(`purpose.${value}.note`) }));
@@ -27,11 +28,11 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
     if (f.mine === 'savings') return Math.round(my.savings);
     if (f.mine === 'spending') return Math.round(my.spending);
     if (f.mine === 'income') return Math.round(my.income);
-    if (f.mine === 'gold') return my.assumptions?.gold21 ?? f.start;
+    if (f.mine === 'zakatable') return Math.round(my.zakatable);
     return f.from ? Math.round((my.assumptions?.[f.from] ?? f.start) * 2) / 2 : f.start;
   };
   const note = (f: ToolField): string | undefined => {
-    if (f.mine === 'gold') return my.assumptions?.goldOn ? t('tool.zak.g.note', { date: dates.full(my.assumptions.goldOn), source: my.assumptions.goldSource ?? '' }) : undefined;
+    if (f.mine === 'zakatable') return [word(f, '.note'), my.wornGold > 0 ? t('gold.zakatWorn') : ''].filter(Boolean).join(' ');
     if (f.mine === 'savings' || (tool === 'salary' && f.key === 'b')) return word(f, '.note');
     if (f.example) return t('decisions.exampleRate');
     if (f.kind === 'percent') return t('decisions.leaveIt');
@@ -41,7 +42,7 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
   const question = (f: ToolField, answers: Answers): Question => {
     const base = { key: f.key, title: word(f, '.q'), note: note(f) };
     switch (f.kind) {
-      case 'money': return { ...base, kind: 'amount', zeroOk: f.start === 0, quick: f.mine === 'gold' ? undefined : toolAmounts(tool, f, answers, f.mine ? start(f) : 0) };
+      case 'money': return { ...base, kind: 'amount', zeroOk: f.start === 0, quick: toolAmounts(tool, f, answers, f.mine ? start(f) : 0) };
       case 'foreign': return { ...base, kind: 'amount', quick: around(f.start), unit: t('decisions.unit.foreign') };
       case 'days': return { ...base, kind: 'choice', options: BILL_DAYS.map((value) => ({ value, title: count('day', value) })) };
       case 'purpose': return { ...base, kind: 'choice', options: purposes };
@@ -57,7 +58,10 @@ export function useToolQuestions(tool: ToolKey, my: MyMoney) {
     /** The admin's numbers of today, laid over answers that were saved before. */
     constants: (): ToolInputs => Object.fromEntries(fixed.map((f) => [f.key, start(f)])),
     /** Which of them the result stands on. */
-    standsOn: fixed.map((f) => t(f.from === 'inflation' ? 'decisions.withInflation' : 'decisions.withReturn', { rate: isolate(formatPercent(start(f))) })),
+    standsOn: [
+      ...fixed.map((f) => t(f.from === 'inflation' ? 'decisions.withInflation' : 'decisions.withReturn', { rate: isolate(formatPercent(start(f))) })),
+      ...(tool !== 'zak' ? [] : [...(gold21 && goldOn ? [t('gold.zakatPrice', { n: gold21, time: when(goldOn, goldAt), source: isolate(goldSource ?? '') })] : []), ...(my.wornGold > 0 ? [t('gold.zakatWorn')] : []), t('gold.zakatAsk')]),
+    ],
     questions: (answers: Answers): Question[] => asked(answers).map((f) => question(f, answers)),
     /** Sliders start on a sensible value; example amounts start empty. */
     initial: (): Answers => Object.fromEntries(fields.map((f) => [f.key, (f.kind === 'money' || f.kind === 'foreign') && !f.mine ? 0 : f.kind === 'debts' || f.kind === 'days' || f.kind === 'purpose' ? undefined : start(f)])),

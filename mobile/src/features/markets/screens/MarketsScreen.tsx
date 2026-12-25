@@ -37,6 +37,7 @@ export function MarketsScreen() {
           <Row tall testID="open-stocks" icon={<IconTile kind="stocks" />} title={t('markets.stocks')} note={t('markets.stocksNote')} onPress={() => router.push('/markets/stocks')} />
           <Row tall testID="open-funds" icon={<IconTile kind="funds" />} title={t('markets.funds')} note={t('markets.fundsNote')} onPress={() => router.push('/markets/funds')} />
           <Row tall testID="open-indices" icon={<IconTile kind="indices" />} title={t('markets.indices')} note={t('markets.indicesNote')} onPress={() => router.push('/markets/indices')} />
+          <Row tall testID="open-gold" icon={<IconTile kind="goldPrice" />} title={t('gold.title')} note={t('gold.note')} onPress={() => router.push('/markets/gold')} />
           <Row tall testID="open-favourites" icon={<IconTile kind="favourites" />} title={t('favourites.title')} note={t('favourites.note')} onPress={() => router.push('/markets/favourites')} />
         </Group>
         </TourSpot>

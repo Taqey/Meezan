@@ -14,7 +14,9 @@ import { toast } from '@/lib/toast/toast';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { savingsApi } from '../api/savingsApi';
+import { toGoldBody } from '../hooks/goldAnswers';
 import { savingsKinds } from '../hooks/savingsPlaces';
+import { useGoldQuestions } from '../hooks/useGoldQuestions';
 import { useSavingsQuestions } from '../hooks/useSavingsQuestions';
 
 /** Pick a kind, then its amount and where it is. One kind at a time. */
@@ -34,13 +36,15 @@ export function NewSavingsScreen() {
 function Details({ kind, onExit }: { kind: SavingsKind; onExit(): void }) {
   const refresh = useRefreshMoney();
   const errorText = useErrorText();
-  const questions = useSavingsQuestions(kind);
+  const plain = useSavingsQuestions(kind);
+  const gold = useGoldQuestions();
+  const questions = kind === 'gold' ? gold : plain;
   const [busy, setBusy] = useState(false);
   const save = async (a: Answers) => {
     if (busy) return;
     setBusy(true);
     try {
-      await savingsApi.add({ kind, amount: Number(a.amount), place: String(a.place) });
+      await savingsApi.add(kind === 'gold' ? toGoldBody(a) : { kind, amount: Number(a.amount), place: String(a.place) });
       refresh();
       router.dismissTo('/savings');
     } catch (error) {

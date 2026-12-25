@@ -20,6 +20,7 @@ import { commitmentName } from '../commitmentName';
 import type { MockRequest, MockRoutes } from '../MockContext';
 import { MockError } from '../MockError';
 import type { MockCommitment, MockState } from '../MockState';
+import { changed, priced } from '../gold';
 import { homeOf, monthOf, monthsAway, pendingSteps, picture, rateOf, usualIncome, write } from '../money';
 import { breakdownOf, statsOf } from '../stats';
 import { noticesOf } from './accountRoutes';
@@ -143,8 +144,8 @@ export const moneyRoutes: MockRoutes = {
   'DELETE /money/commitments/:id/set-aside': (r) => { const x = find(r); return write(r.state, () => { x.setAside = undefined; return x.id; }); },
   'POST /money/commitments/:id/payout': (r) => { const x = find(r); return write(r.state, () => { x.payoutReceived = true; if (x.gameya) toCash(r.state, x.gameya.payout); return x.id; }); },
   'GET /money/savings': (r) => r.state.savings,
-  'POST /money/savings': (r) => { const id = newId(); r.state.savings.push({ ...(r.body as SavingsBody), id }); return { id }; },
-  'PUT /money/savings/:id': (r) => { const id = Number(r.params[0]); r.state.savings = r.state.savings.map((x) => (x.id === id ? { ...(r.body as SavingsBody), id } : x)); return { id }; },
+  'POST /money/savings': (r) => { const id = newId(); r.state.savings.push(priced({ ...(r.body as SavingsBody), id })); return { id }; },
+  'PUT /money/savings/:id': (r) => { const id = Number(r.params[0]); r.state.savings = r.state.savings.map((x) => (x.id === id ? priced({ ...(r.body as SavingsBody), id }) : x)); return { id }; },
   'DELETE /money/savings/:id': (r) => { r.state.savings = r.state.savings.filter((x) => x.id !== Number(r.params[0])); },
   'PUT /money/emergency': (r) => { r.state.emergency = (r.body as TransferBody).amount; },
   'POST /money/emergency/transfer': (r) => write(r.state, () => { const { amount } = r.body as TransferBody; const id = newId(); r.state.emergency += amount; r.state.movements.push({ id, on: picture(r.state).today, way: 'moved', amount, emergency: amount }); return id; }),
@@ -154,7 +155,7 @@ export const moneyRoutes: MockRoutes = {
     if (s.emergency + into < 0) throw tooMuch(r);
     s.emergency += into;
     const account = savingsId ?? toCash(s, 0);
-    s.savings = s.savings.map((x) => (x.id === account ? { ...x, amount: x.amount - into } : x));
+    s.savings = s.savings.map((x) => (x.id === account ? changed(x, -into) : x));
     s.movements.push({ id, on: picture(s).today, way: 'shift', amount, emergency: into, savingsId: account });
     return id;
   }),
@@ -163,11 +164,11 @@ export const moneyRoutes: MockRoutes = {
     if (!m) return undefined;
     s.movements = s.movements.filter((x) => x !== m);
     s.emergency -= m.emergency ?? 0;
-    if (m.way === 'shift') { s.savings = s.savings.map((x) => (x.id === m.savingsId ? { ...x, amount: x.amount + (m.emergency ?? 0) } : x)); return undefined; }
+    if (m.way === 'shift') { s.savings = s.savings.map((x) => (x.id === m.savingsId ? changed(x, m.emergency ?? 0) : x)); return undefined; }
     if (m.emergency) return undefined;
     if (m.way === 'moved') { takeBack(s, m.savingsId, m.amount); s.closedPeriod = undefined; }
     else if (m.borrowed) s.commitments = s.commitments.filter((x) => x.id !== m.commitmentId);
-    else if (m.savingsId) s.savings = s.savings.map((x) => (x.id === m.savingsId ? { ...x, amount: x.amount + m.amount } : x));
+    else if (m.savingsId) s.savings = s.savings.map((x) => (x.id === m.savingsId ? changed(x, m.amount) : x));
     else s.commitments = s.commitments.map((x) => (x.id === m.commitmentId ? { ...x, reservedSoFar: x.reservedSoFar + m.amount } : x));
     return undefined;
   }),
@@ -175,7 +176,7 @@ export const moneyRoutes: MockRoutes = {
     const s = r.state; const b = r.body as CoverBody; const today = picture(s).today; const id = newId();
     const base = { id, on: today, way: 'taken' as const, amount: b.amount };
     if (b.from === 'emergency') { if (s.emergency < b.amount) throw tooMuch(r); s.emergency -= b.amount; s.movements.push({ ...base, emergency: -b.amount }); }
-    else if (b.from === 'savings') { s.savings = s.savings.map((x) => (x.id === b.sourceId ? { ...x, amount: x.amount - b.amount } : x)); s.movements.push({ ...base, savingsId: b.sourceId }); }
+    else if (b.from === 'savings') { s.savings = s.savings.map((x) => (x.id === b.sourceId ? changed(x, -b.amount) : x)); s.movements.push({ ...base, savingsId: b.sourceId }); }
     else if (b.from === 'reserve') { s.commitments = s.commitments.map((x) => (x.id === b.sourceId ? { ...x, reservedSoFar: x.reservedSoFar - b.amount } : x)); s.movements.push({ ...base, commitmentId: b.sourceId }); }
     else { const debt = newId(); s.commitments.push({ ...(b.debt ?? { type: 'borrowed', amount: b.amount, everyMonths: 0, nextDue: addMonths(today, 1), dueDayKnown: false, paymentsLeft: 1, alreadyReserved: 0 }), id: debt, reservedSoFar: 0, startsAfter: today }); s.movements.push({ ...base, commitmentId: debt, borrowed: true }); }
     return id;

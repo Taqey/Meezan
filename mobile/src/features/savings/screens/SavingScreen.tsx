@@ -17,13 +17,14 @@ import { toast } from '@/lib/toast/toast';
 import { goBack } from '@/lib/nav/goBack';
 import { useLocale } from '@/providers/useLocale';
 import { savingsApi } from '../api/savingsApi';
+import { GoldDetails } from '../components/GoldDetails';
 import { usePlaceName } from '../hooks/usePlaceName';
 import { useSavingsQuestions } from '../hooks/useSavingsQuestions';
 
 export function SavingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const saving = useSavings().data?.find((x) => x.id === Number(id));
-  return saving ? <Details saving={saving} /> : <Screen header={<Header onBack={goBack} />} />;
+  return saving ? saving.kind === 'gold' ? <GoldDetails saving={saving} /> : <Details saving={saving} /> : <Screen header={<Header onBack={goBack} />} />;
 }
 
 function Details({ saving }: { saving: SavingsDto }) {

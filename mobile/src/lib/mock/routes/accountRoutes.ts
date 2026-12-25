@@ -82,7 +82,7 @@ export const accountRoutes: MockRoutes = {
     if (parts.includes('profile')) rows.push(['email', s.email], ['name', `${s.details.firstName} ${s.details.lastName}`], []);
     if (parts.includes('expenses')) rows.push(['date', 'expense', 'amount'], ...s.expenses.map((x) => [x.on, x.note ?? names.get(x.categoryId) ?? '', x.amount]), []);
     if (parts.includes('commitments')) rows.push(['commitment', 'amount', 'next'], ...s.commitments.map((x) => [commitmentName(x, r.lang), x.amount, x.nextDue]), []);
-    if (parts.includes('savings')) rows.push(['savings', 'amount', 'place'], ...s.savings.map((x) => [x.kind, x.amount, x.place ?? '']));
+    if (parts.includes('savings')) rows.push(['savings', 'amount', 'place', 'grams', 'karat'], ...s.savings.map((x) => [x.kind, x.amount, x.place ?? '', x.grams ?? '', x.karat ?? '']));
     return `\ufeff${rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\r\n')}`;
   },
   'GET /settings': (r) => r.state.settings,

@@ -8,6 +8,7 @@ interface Base {
 
 export type Question = Base & (
   | { kind: 'amount'; unit?: string; quick?: readonly number[]; /** Zero is a real answer. */ zeroOk?: boolean; extra?: string }
+  | { kind: 'weight'; unit: string; quick?: readonly number[] }
   | { kind: 'slider'; min: number; max: number; step: number; unit: string }
   | { kind: 'month' }
   | { kind: 'day' }
