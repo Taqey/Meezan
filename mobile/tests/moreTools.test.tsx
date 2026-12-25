@@ -4,7 +4,7 @@ import type { MoreToolKey } from '@/features/decisions/hooks/toolList';
 import type { MyMoney } from '@/lib/queries/useMyMoney';
 import { useMoreResults } from '@/features/decisions/hooks/useMoreResults';
 
-const my: MyMoney = { ready: true, assumptions: undefined, income: 20000, surplus: 3000, extrasLeft: 0, savings: 50000, zakatable: 50000, wornGold: 0, freeSavings: 0, spending: 15000, essentials: 10000, extras: 5000, reserve: 2000, usable: 40000, safeMonths: 6, pounds: 45000, foreign: 5000, debtYear: 0, debtAll: 0 };
+const my: MyMoney = { ready: true, settled: true, assumptions: undefined, income: 20000, surplus: 3000, extrasLeft: 0, savings: 50000, zakatable: 50000, wornGold: 0, freeSavings: 0, spending: 15000, essentials: 10000, extras: 5000, reserve: 2000, usable: 40000, safeMonths: 6, pounds: 45000, foreign: 5000, debtYear: 0, debtAll: 0 };
 const tools = Object.keys(moreToolFields) as MoreToolKey[];
 const example = (tool: MoreToolKey) => Object.fromEntries(moreToolFields[tool].map((f) => [f.key, f.start || (f.kind === 'money' ? 5000 : f.start)]));
 const nothing = (tool: MoreToolKey) => Object.fromEntries(moreToolFields[tool].map((f) => [f.key, f.range?.[0] ?? (f.kind === 'days' ? 91 : 0)]));

@@ -16,7 +16,8 @@ import { useSavings } from '@/lib/queries/useSavings';
 export function useMyMoney() {
   const setup = useMoneySetup().data;
   const home = useHome().data;
-  const savings = useSavings().data ?? [];
+  const savingsRead = useSavings().data;
+  const savings = savingsRead ?? [];
   const commitments = useCommitments().data;
   const details = useAccount().data?.details;
   const assumptions = useAssumptions().data;
@@ -25,7 +26,8 @@ export function useMyMoney() {
   const essentials = setup?.essentials ?? 0;
   const monthlyReserve = commitments?.monthlyReserve ?? 0;
   const surplus = usualMonth({ usualIncome: income, essentials, monthlyReserve }).surplus;
-  const usable = useEmergency().data?.saved ?? 0;
+  const fund = useEmergency().data;
+  const usable = fund?.saved ?? 0;
   const inSavings = savings.reduce((sum, x) => sum + x.amount, 0);
   const forZakat = zakatableSavings(savings, assumptions?.gold21);
   // Within reach in days, without breaking or selling anything slowly.
@@ -36,6 +38,8 @@ export function useMyMoney() {
   const extrasLeft = home ? Math.max(0, Math.min(home.limits.extrasLimit - home.limits.extrasSpent, home.division?.left ?? home.inHand)) : 0;
   return {
     ready: home?.ready ?? false,
+    /** Everything a question starts from has arrived. */
+    settled: assumptions !== undefined && savingsRead !== undefined && fund !== undefined,
     assumptions,
     income,
     surplus,

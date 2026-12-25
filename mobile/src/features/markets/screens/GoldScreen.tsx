@@ -41,7 +41,7 @@ function Content({ gold }: { gold: GoldDto }) {
   return (
     <View>
       <Txt weight="semibold" color="muted" style={{ marginTop: 10 }}>{t('gold.main')}</Txt>
-      <RollingNumber value={main.sell} size={64} price />
+      <RollingNumber value={main.sell} size={64} />
       <Txt testID="gold-time" size={16}>{t('gold.when', { time: when(gold.on, gold.at) })}</Txt>
       {gold.changePct !== undefined && gold.changeFrom ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 8, marginTop: 4 }}><Change value={gold.changePct} size={17} /><Txt size={15.5} color="muted">{t('gold.since', { day: dates.withWeekday(gold.changeFrom) })}</Txt></View> : null}
       <GoldChart ranges={gold.chartRanges} />

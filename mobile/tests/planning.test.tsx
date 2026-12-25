@@ -3,7 +3,7 @@ import { useStress } from '@/features/planning/hooks/useStress';
 import type { MyMoney } from '@/lib/queries/useMyMoney';
 
 const my: MyMoney = {
-  ready: true, assumptions: undefined, income: 20000, essentials: 10000, extras: 5000, reserve: 2000, surplus: 3000, extrasLeft: 0, savings: 80000, zakatable: 80000, wornGold: 0, usable: 48000, safeMonths: 6, pounds: 60000, foreign: 10000, freeSavings: 0, spending: 15000, debtYear: 0, debtAll: 0,
+  ready: true, settled: true, assumptions: undefined, income: 20000, essentials: 10000, extras: 5000, reserve: 2000, surplus: 3000, extrasLeft: 0, savings: 80000, zakatable: 80000, wornGold: 0, usable: 48000, safeMonths: 6, pounds: 60000, foreign: 10000, freeSavings: 0, spending: 15000, debtYear: 0, debtAll: 0,
 };
 const bare = (text: string) => text.replace(/[\u2066-\u2069\u200E\u200F]/g, '');
 

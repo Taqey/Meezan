@@ -58,7 +58,7 @@ function Content({ list }: { list: SavingsDto[] }) {
   const shares = savingsKinds.map((kind) => ({ kind, value: list.filter((x) => x.kind === kind).reduce((sum, x) => sum + x.amount, 0) })).filter((x) => x.value > 0);
   return (
     <View>
-      <RollingNumber personal value={total} size={72} />
+      <RollingNumber personal value={Math.round(total)} size={72} />
       {list.length ? null : <Txt style={{ marginTop: 8 }}>{t('savings.empty')}</Txt>}
       {shares.length > 1 ? (
         <Card>

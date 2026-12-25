@@ -46,7 +46,7 @@ function Tool({ tool }: { tool: ToolKey }) {
   const title = t(`tool.${tool}`);
   const adviceOf = useBorrowAdvice(my);
   const advice = inputs ? adviceOf(tool, inputs) : null;
-  if (!inputs) return <Wizard key={my.assumptions ? 'ready' : 'waiting'} context={title} questions={form.questions} initial={form.initial()} onExit={goBack} onDone={(a) => save(tool, toInputs(a))} />;
+  if (!inputs) return <Wizard key={my.settled ? 'ready' : 'waiting'} context={title} questions={form.questions} initial={form.initial()} onExit={goBack} onDone={(a) => save(tool, toInputs(a))} />;
   if (editing) return <Wizard context={title} questions={form.questions} initial={inputs} only={editing} onExit={() => setEditing(null)} onDone={(a) => { save(tool, toInputs(a)); setEditing(null); }} />;
   return (
     <Screen testID="tool-page" header={<Header onBack={goBack} />}>
