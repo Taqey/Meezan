@@ -5,7 +5,8 @@ import { Txt } from '@/components/ui/Txt';
 import { formatNumber } from '@/lib/format/formatNumber';
 import { useLocale } from '@/providers/useLocale';
 
-const NUMBER = { width: '29%' } as const;
+/** As wide as the longest price, so the name keeps its line on a small phone. */
+const NUMBER = { width: 66 } as const;
 
 /** What a shop asks and what it pays, for every karat and the gold pound. */
 export function GoldTable({ gold }: { gold: GoldDto }) {
@@ -27,7 +28,7 @@ function Line({ cells: [name, sell, buy], head, label, testID }: { cells: [strin
   const size = head ? 14.5 : 16.5;
   const color = head ? 'muted' : 'text';
   return (
-    <View accessible accessibilityLabel={label} testID={testID} style={{ flexDirection: 'row', alignItems: 'center', minHeight: head ? 46 : 54, paddingHorizontal: 18, gap: 6 }}>
+    <View accessible accessibilityLabel={label} testID={testID} style={{ flexDirection: 'row', alignItems: 'center', minHeight: head ? 46 : 54, paddingHorizontal: 16, gap: 8 }}>
       <Txt size={size} weight="semibold" color={color} style={{ flex: 1 }}>{name}</Txt>
       <Txt size={size} weight={head ? 'medium' : 'semibold'} color={color} align="end" style={NUMBER}>{sell}</Txt>
       <Txt size={size} weight={head ? 'medium' : 'semibold'} color={color} align="end" style={NUMBER}>{buy}</Txt>
