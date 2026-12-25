@@ -9,4 +9,6 @@ public sealed record AssumptionsDto(
     decimal? Gold21 = null,
     decimal? Gold24 = null,
     DateOnly? GoldOn = null,
-    string? GoldSource = null);
+    string? GoldSource = null,
+    decimal? GoldBuy21 = null,
+    DateTime? GoldAt = null);

@@ -9,7 +9,7 @@ internal sealed class ReferenceAdminReadService(ISqlConnectionFactory connection
 {
     private const string Sql = """
         SELECT a.[Key], a.Value, a.AsOf, a.UpdatedAt, a.Source, a.UpdatedBy FROM assistant.Assumptions a ORDER BY a.[Key];
-        SELECT CAST(g.Karat AS int) AS Karat, g.PricePerGram, g.PricedOn, g.Source, g.UpdatedAt FROM market.GoldQuotes g ORDER BY g.Karat;
+        SELECT CAST(g.Karat AS int) AS Karat, g.PricePerGram, g.PricedOn, g.Source, g.UpdatedAt, g.BuyPerGram, g.PricedAt FROM market.GoldQuotes g ORDER BY g.Karat;
         """;
 
     public async Task<AdminReferenceDto> GetAsync(CancellationToken cancellationToken = default)

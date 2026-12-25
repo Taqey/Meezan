@@ -31,7 +31,7 @@ public sealed class AdminReferenceController(IMediator mediator, ILogger<AdminRe
     public async Task<ActionResult<ApiHttpMessageResponse>> UpdateAssumption(string key, SaveAssumptionBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new UpdateAssumptionCommand(key, body), cancellationToken), logger);
 
-    /// <summary>Changes the price of a gram of 21 or 24 karat gold.</summary>
+    /// <summary>Changes the price of a gram of 21 karat gold.</summary>
     [HttpPut("gold/{karat:int}")]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]

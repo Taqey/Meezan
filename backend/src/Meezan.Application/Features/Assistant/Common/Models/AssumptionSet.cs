@@ -11,4 +11,6 @@ public sealed record AssumptionSet(
     decimal? Gold21,
     decimal? Gold24,
     DateOnly? GoldOn,
-    string? GoldSource);
+    string? GoldSource,
+    decimal? GoldBuy21 = null,
+    DateTime? GoldAt = null);

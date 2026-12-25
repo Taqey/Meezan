@@ -2,6 +2,9 @@ using MediatR;
 using Meezan.Application.Features.Indices.Common.Dtos;
 using Meezan.Application.Features.Indices.Queries.GetIndices;
 using Meezan.Application.Features.Market.Common.Dtos;
+using Meezan.Application.Features.Market.Queries.GetChart;
+using Meezan.Application.Features.Market.Queries.GetGold;
+using Meezan.Application.Features.Market.Queries.GetGoldChart;
 using Meezan.Application.Features.Market.Queries.GetMap;
 using Meezan.Application.Features.Market.Queries.Search;
 using Meezan.Application.Features.Shariah.Queries.CalculatePurification;
@@ -14,7 +17,7 @@ using Microsoft.AspNetCore.OutputCaching;
 
 namespace Meezan.WebApi.Controllers;
 
-/// <summary>Indices, sectors, maps, search and purification.</summary>
+/// <summary>Indices, sectors, gold, maps, search and purification.</summary>
 [ApiController]
 [Route("api/v1/market")]
 [Produces("application/json")]
@@ -33,6 +36,22 @@ public sealed class MarketController(IMediator mediator, ILogger<MarketControlle
     [ProducesResponseType<ApiHttpResponse<IReadOnlyList<SectorRowDto>>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<SectorRowDto>>>> GetSectors(CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new GetSectorsQuery(), cancellationToken), logger);
+
+    /// <summary>Gold in Egypt for every karat, without workmanship.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Assumptions)]
+    [HttpGet("gold")]
+    [ProducesResponseType<ApiHttpResponse<GoldDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<GoldDto>>> GetGold(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new GetGoldQuery(), cancellationToken), logger);
+
+    /// <summary>The sell price of 21 karat, one close a day.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Assumptions)]
+    [HttpGet("gold/chart")]
+    [ProducesResponseType<ApiHttpResponse<ChartDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<ChartDto>>> GetGoldChart(ChartRange range = ChartRange.Month, CancellationToken cancellationToken = default) =>
+        this.Reply(await mediator.Send(new GetGoldChartQuery(range), cancellationToken), logger);
 
     /// <summary>Tiles sized by market value: indices, sectors, index:{code} or sector:{id}.</summary>
     [OutputCache(PolicyName = OutputCachePolicies.Overview)]

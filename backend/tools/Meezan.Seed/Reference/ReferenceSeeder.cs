@@ -156,7 +156,7 @@ internal sealed class ReferenceSeeder(MeezanDbContext sql, SourceFiles files, Se
 
     private async Task SeedGoldAsync(CancellationToken cancellationToken)
     {
-        foreach (var (karat, price) in new[] { ((byte)21, 5600m), ((byte)24, 6400m) })
+        foreach (var (karat, price) in new[] { ((byte)21, 5600m) })
         {
             if (await sql.GoldQuotes.AnyAsync(x => x.Karat == karat, cancellationToken)) continue;
             sql.Add(new GoldQuote { Karat = karat, PricePerGram = price, PricedOn = SampleDay, Source = "Masrawy", UpdatedAt = now });

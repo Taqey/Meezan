@@ -10,6 +10,6 @@ public sealed class GetAssumptionsQueryHandler(IAssumptionReadService assumption
     public async Task<ApiResponse<AssumptionsDto>> Handle(GetAssumptionsQuery request, CancellationToken cancellationToken)
     {
         var set = await assumptions.GetAsync(cancellationToken);
-        return ApiResponse<AssumptionsDto>.Success(new(set.Inflation, set.ReferenceRate, set.Returns, set.Gold21, set.Gold24, set.GoldOn, set.GoldSource), Messages.Done);
+        return ApiResponse<AssumptionsDto>.Success(new(set.Inflation, set.ReferenceRate, set.Returns, set.Gold21, set.Gold24, set.GoldOn, set.GoldSource, set.GoldBuy21, set.GoldAt), Messages.Done);
     }
 }

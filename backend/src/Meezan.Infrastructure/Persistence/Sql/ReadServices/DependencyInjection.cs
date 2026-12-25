@@ -21,6 +21,7 @@ public static class DependencyInjection
         .AddScoped<IFundReadService, FundReadService>()
         .AddScoped<IPortfolioReadService, PortfolioReadService>()
         .AddScoped<IAssumptionReadService, AssumptionReadService>()
+        .AddScoped<IGoldReadService, GoldReadService>()
         .AddScoped<IAssistantReadService, AssistantReadService>()
         .AddScoped<IWatchReadService, WatchReadService>()
         .AddScoped<ILegalReadService, LegalReadService>()
