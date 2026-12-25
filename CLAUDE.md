@@ -532,14 +532,14 @@ Feature-based (Bulletproof React):
 
 | Check | Command | Baseline, seen 2026-12-24 |
 | :-- | :-- | :-- |
-| App tests | `cd mobile; npx jest` | 85 passed |
+| App tests | `cd mobile; npx jest` | 125 passed (2026-12-25) |
 | App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors |
-| Shared rules | `cd packages/core; npx vitest run` | 309 passed |
+| Shared rules | `cd packages/core; npx vitest run` | 396 passed (2026-12-25) |
 | Backend build | `dotnet build backend/Meezan.slnx` | 0 errors |
 | API | `dotnet test backend/tests/Meezan.FunctionalTests` | 370 passed |
 | Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.IntegrationTests` | 110 passed |
 | Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 16 passed |
-| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 434 passed |
+| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 674 passed (2026-12-25) |
 | Old web | `cd web; npx vitest run; npx tsc --noEmit` | 102 passed, 0 errors (2026-12-22) |
 
 The backend suites share local test databases: run functional and integration one after the other.
