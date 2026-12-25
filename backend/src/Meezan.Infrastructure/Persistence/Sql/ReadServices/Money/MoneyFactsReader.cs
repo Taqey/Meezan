@@ -14,7 +14,7 @@ internal static class MoneyFactsReader
     /// @From is the earliest day the current month can start: the last payment that started one, the first of the month for daily income,
     /// or the setup day while nothing has arrived yet. Spending goes back 90 days more, to know the usual essentials.
     /// </summary>
-    public const string Sql = """
+    public const string Sql = $"""
         DECLARE @LastStart date, @LastKind nvarchar(24);
         SELECT TOP (1) @LastStart = p.ReceivedOn, @LastKind = p.Kind
         FROM money.Payments p WHERE p.UserId = @UserId AND p.StartsPeriod = 1 ORDER BY p.ReceivedOn DESC, p.Id DESC;
@@ -53,7 +53,7 @@ internal static class MoneyFactsReader
           AND (c.PaymentsLeft IS NULL OR c.PaymentsLeft > 0 OR EXISTS (SELECT 1 FROM money.CommitmentPayments p WHERE p.CommitmentId = c.Id AND p.PaidOn >= @From))
         ORDER BY c.NextDue, c.Id;
 
-        SELECT a.Kind, a.Amount FROM money.SavingsAccounts a WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
+        SELECT a.Kind, {SavingsSql.Amount} FROM {SavingsSql.From} WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
 
         """;
 

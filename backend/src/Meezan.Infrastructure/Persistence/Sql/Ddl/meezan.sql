@@ -1988,3 +1988,80 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsMovements] ADD [GramsChange] decimal(9,3) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsAccounts] ADD [Grams] decimal(9,3) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsAccounts] ADD [IsForWearing] bit NOT NULL DEFAULT CAST(0 AS bit);
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [money].[SavingsAccounts] ADD [Karat] tinyint NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [market].[GoldQuotes] ADD [BuyPerGram] decimal(18,4) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    ALTER TABLE [market].[GoldQuotes] ADD [PricedAt] datetime2(3) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [money].[SavingsAccounts] ADD CONSTRAINT [CK_SavingsAccounts_Gold] CHECK (([Grams] IS NULL AND [Karat] IS NULL) OR ([Grams] >= 0 AND [Grams] IS NOT NULL AND [Karat] IS NOT NULL AND [Karat] IN (24, 22, 21, 18, 14) AND [Kind] = N''gold''))');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    EXEC(N'ALTER TABLE [market].[GoldQuotes] ADD CONSTRAINT [CK_GoldQuotes_Buy] CHECK ([BuyPerGram] IS NULL OR ([BuyPerGram] > 0 AND [BuyPerGram] <= [PricePerGram]))');
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [app].[__MeezanMigrations]
+    WHERE [MigrationId] = N'20261225054255_GoldPricesAndGrams'
+)
+BEGIN
+    INSERT INTO [app].[__MeezanMigrations] ([MigrationId], [ProductVersion])
+    VALUES (N'20261225054255_GoldPricesAndGrams', N'10.0.16');
+END;
+
+COMMIT;
+GO
+

@@ -100,6 +100,9 @@ public static class Messages
     public static string ExportRule => Get(nameof(ExportRule));
     public static string NameTooLong => Get(nameof(NameTooLong));
     public static string PlaceRule => Get(nameof(PlaceRule));
+    public static string GoldWeightRule => Get(nameof(GoldWeightRule));
+    public static string GoldPriceMissing => Get(nameof(GoldPriceMissing));
+    public static string NotIntoGold => Get(nameof(NotIntoGold));
     public static string CategorySlugRule => Get(nameof(CategorySlugRule));
     public static string CategorySlugTaken => Get(nameof(CategorySlugTaken));
     public static string CategoryNamesRule => Get(nameof(CategoryNamesRule));

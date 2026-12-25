@@ -21,7 +21,7 @@ public static class MovementUndo
             await UndoOnAsync(work, commitment, movement, monthStart, cancellationToken);
         }
         fund?.Change(-movement.EmergencyChange, now);
-        movement.SavingsAccount?.Change(-movement.SavingsChange, now);
+        movement.SavingsAccount?.Undo(movement.SavingsChange, movement.GramsChange, now);
 
         work.Savings.Remove(movement);
         return true;

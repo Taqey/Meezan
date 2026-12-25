@@ -9,6 +9,7 @@ internal static class TestDatabases
 
     /// <summary>For the test that starts from an earlier migration.</summary>
     public const string MoveName = "MeezanDevTestMove";
+    public const string GoldName = "MeezanDevTestGold";
     public const string MongoName = "meezan_dev_test";
     public const string Sql = $"Server=localhost;Database={SqlName};Trusted_Connection=True;TrustServerCertificate=True";
     public const string Mongo = "mongodb://localhost:27017/?serverSelectionTimeoutMS=3000";

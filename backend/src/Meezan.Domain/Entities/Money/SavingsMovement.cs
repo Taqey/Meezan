@@ -16,6 +16,9 @@ public sealed class SavingsMovement
     public decimal InHandChange { get; private set; }
     public decimal SavingsChange { get; private set; }
     public decimal EmergencyChange { get; private set; }
+
+    /// <summary>What moved out of gold by weight, so undo gives the same grams back.</summary>
+    public decimal? GramsChange { get; private set; }
     public long? SavingsAccountId { get; private set; }
     public SavingsAccount? SavingsAccount { get; private set; }
 
@@ -38,10 +41,10 @@ public sealed class SavingsMovement
         New(fund.UserId, SavingsMovementKind.Cover, Positive(amount), 0, day, now, emergency: -amount);
 
     /// <summary>Between savings and the emergency fund: into the fund when positive. The money in hand does not change.</summary>
-    public static SavingsMovement Shift(SavingsAccount account, decimal intoFund, DateOnly day, DateTime now)
+    public static SavingsMovement Shift(SavingsAccount account, decimal intoFund, DateOnly day, DateTime now, decimal? grams = null)
     {
         ArgumentOutOfRangeException.ThrowIfZero(intoFund);
-        return New(account.UserId, SavingsMovementKind.Shift, 0, -intoFund, day, now, account, emergency: intoFund);
+        return New(account.UserId, SavingsMovementKind.Shift, 0, -intoFund, day, now, account, emergency: intoFund, grams: grams);
     }
 
     /// <summary>The part of a payment that was sent to savings on arrival.</summary>
@@ -57,8 +60,8 @@ public sealed class SavingsMovement
         New(account.UserId, SavingsMovementKind.Payout, 0, Positive(amount), day, now, account, gameya);
 
     /// <summary>Savings back to the money in hand.</summary>
-    public static SavingsMovement Cover(SavingsAccount account, decimal amount, DateOnly day, DateTime now) =>
-        New(account.UserId, SavingsMovementKind.Cover, Positive(amount), -amount, day, now, account);
+    public static SavingsMovement Cover(SavingsAccount account, decimal amount, DateOnly day, DateTime now, decimal? grams = null) =>
+        New(account.UserId, SavingsMovementKind.Cover, Positive(amount), -amount, day, now, account, grams: grams);
 
     /// <summary>Borrowed from a bank, a card or someone; the debt is its own commitment.</summary>
     public static SavingsMovement Borrow(Commitment debt, decimal amount, DateOnly day, DateTime now) =>
@@ -68,7 +71,7 @@ public sealed class SavingsMovement
     public static SavingsMovement TakeReserve(Commitment commitment, decimal amount, DateOnly day, DateTime now) =>
         New(commitment.UserId, SavingsMovementKind.Cover, Positive(amount), 0, day, now, debt: commitment);
 
-    private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null, decimal emergency = 0) =>
+    private static SavingsMovement New(string userId, SavingsMovementKind kind, decimal inHand, decimal savings, DateOnly day, DateTime now, SavingsAccount? account = null, Commitment? debt = null, Payment? payment = null, decimal emergency = 0, decimal? grams = null) =>
         new()
         {
             UserId = userId,
@@ -76,6 +79,7 @@ public sealed class SavingsMovement
             InHandChange = inHand,
             SavingsChange = savings,
             EmergencyChange = emergency,
+            GramsChange = grams,
             MovedOn = day,
             CreatedAt = now,
             SavingsAccount = account,

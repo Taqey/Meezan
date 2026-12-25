@@ -164,6 +164,11 @@
   <data name="Income_Business" xml:space="preserve"><value>مشروع</value></data>
   <data name="NameTooLong" xml:space="preserve"><value>الاسم لحد 100 حرف.</value></data>
   <data name="PlaceRule" xml:space="preserve"><value>اختار المكان من القايمة.</value></data>
+  <data name="GoldWeightRule" xml:space="preserve"><value>راجع وزن الدهب وعياره.</value></data>
+  <data name="GoldPriceMissing" xml:space="preserve"><value>سعر الدهب مش متاح دلوقتي. اكتب المبلغ.</value></data>
+  <data name="NotIntoGold" xml:space="preserve"><value>مينفعش تحط فلوس على دهب بالجرام. ضيفه كدهب جديد.</value></data>
+  <data name="Csv_Grams" xml:space="preserve"><value>الوزن بالجرام</value></data>
+  <data name="Csv_Karat" xml:space="preserve"><value>العيار</value></data>
   <data name="Place_bank" xml:space="preserve"><value>بنك</value></data>
   <data name="Place_home" xml:space="preserve"><value>البيت</value></data>
   <data name="Place_wallet" xml:space="preserve"><value>محفظة إلكترونية</value></data>

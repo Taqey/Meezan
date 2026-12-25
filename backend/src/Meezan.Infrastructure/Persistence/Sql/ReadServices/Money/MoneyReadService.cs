@@ -78,20 +78,20 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
         GROUP BY e.CategoryId ORDER BY Total DESC;
         """;
 
-    private const string SavingsSql = """
-        SELECT a.Id, a.Kind, a.Amount, a.Place, a.MaturesOn
-        FROM money.SavingsAccounts a WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
+    private const string AccountsSql = $"""
+        SELECT a.Id, a.Kind, {SavingsSql.Amount}, a.Place, a.MaturesOn, a.Grams, a.Karat, a.IsForWearing
+        FROM {SavingsSql.From} WHERE a.UserId = @UserId AND a.RemovedAt IS NULL ORDER BY a.Id;
         """;
 
     public async Task<MoneyFacts> GetFactsAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync($"money:facts:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync($"money:facts:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId), CacheTags.Assumptions], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             return await MoneyFactsReader.ReadAsync(connection, null, userId, today, token);
         }, cancellationToken);
 
     public async Task<HomeFacts> GetHomeAsync(string userId, DateOnly today, CancellationToken cancellationToken = default) =>
-        await cache.GetOrCreateAsync($"money:home:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId)], async token =>
+        await cache.GetOrCreateAsync($"money:home:{CacheTags.User(userId)}:{today:yyyyMMdd}", CachePolicy.User, [CacheTags.User(userId), CacheTags.Assumptions], async token =>
         {
             await using var connection = await connections.OpenAsync(token);
             await using var grid = await ReadSql.QueryManyAsync(connection, HomeSql, new { UserId = userId, Today = today }, null, token);
@@ -146,6 +146,6 @@ internal sealed class MoneyReadService(ISqlConnectionFactory connections, IAppCa
     public async Task<IReadOnlyList<SavingsDto>> GetSavingsAsync(string userId, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
-        return [.. (await ReadSql.ListAsync<SavingsAccountRow>(connection, SavingsSql, new { UserId = userId }, cancellationToken)).Select(a => a.ToDto())];
+        return [.. (await ReadSql.ListAsync<SavingsAccountRow>(connection, AccountsSql, new { UserId = userId }, cancellationToken)).Select(a => a.ToDto())];
     }
 }

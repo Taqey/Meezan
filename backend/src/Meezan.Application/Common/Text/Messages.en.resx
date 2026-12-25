@@ -164,6 +164,11 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="Income_Business" xml:space="preserve"><value>Business</value></data>
   <data name="NameTooLong" xml:space="preserve"><value>The name can be up to 100 letters.</value></data>
   <data name="PlaceRule" xml:space="preserve"><value>Choose the place from the list.</value></data>
+  <data name="GoldWeightRule" xml:space="preserve"><value>Check the weight and the karat of the gold.</value></data>
+  <data name="GoldPriceMissing" xml:space="preserve"><value>There is no gold price right now. Enter the amount.</value></data>
+  <data name="NotIntoGold" xml:space="preserve"><value>Money can’t be added to gold by weight. Add it as new gold.</value></data>
+  <data name="Csv_Grams" xml:space="preserve"><value>Grams</value></data>
+  <data name="Csv_Karat" xml:space="preserve"><value>Karat</value></data>
   <data name="Place_bank" xml:space="preserve"><value>Bank</value></data>
   <data name="Place_home" xml:space="preserve"><value>Home</value></data>
   <data name="Place_wallet" xml:space="preserve"><value>Mobile wallet</value></data>

@@ -7,4 +7,7 @@ public sealed record SavingsDto(
     decimal Amount,
     long Id,
     string? Place = null,
-    DateOnly? MaturesOn = null);
+    DateOnly? MaturesOn = null,
+    decimal? Grams = null,
+    int? Karat = null,
+    bool? IsForWearing = null);

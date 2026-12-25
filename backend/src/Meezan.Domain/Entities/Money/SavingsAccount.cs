@@ -1,4 +1,5 @@
 using Meezan.Domain.Enums.Money;
+using Meezan.Domain.Services.Gold;
 
 namespace Meezan.Domain.Entities.Money;
 
@@ -10,7 +11,16 @@ public sealed class SavingsAccount
     public long Id { get; private set; }
     public string UserId { get; private set; } = string.Empty;
     public SavingsKind Kind { get; private set; }
+
+    /// <summary>For gold by weight this is only its last value: it is worked out again from the price whenever it is read.</summary>
     public decimal Amount { get; private set; }
+
+    /// <summary>Gold by weight, always with its karat.</summary>
+    public decimal? Grams { get; private set; }
+    public byte? Karat { get; private set; }
+
+    /// <summary>Jewellery that is worn, which zakat leaves out.</summary>
+    public bool IsForWearing { get; private set; }
     public string? Place { get; private set; }
     public DateOnly? MaturesOn { get; private set; }
 
@@ -36,11 +46,45 @@ public sealed class SavingsAccount
         CountsForEmergency = kind is SavingsKind.Cash or SavingsKind.Currency || (kind == SavingsKind.Funds && isMoneyMarket);
     }
 
+    /// <summary>Gold by weight when both are given, an amount like any other when neither is.</summary>
+    public void SetGold(decimal? grams, byte? karat, bool isForWearing)
+    {
+        if (grams is null != karat is null || grams <= 0) throw new ArgumentException("Grams and a karat come together.", nameof(grams));
+        (Grams, Karat, IsForWearing) = (grams, karat, isForWearing);
+    }
+
+    /// <summary>Puts today's value on gold by weight. Without a price the last value stays.</summary>
+    public void Reprice(decimal? buy21)
+    {
+        if (Grams is { } grams && Karat is { } karat && buy21 is > 0) Amount = GoldPrices.Value(grams, karat, buy21.Value);
+    }
+
     /// <summary>Adds when positive, takes when negative. It never goes below zero.</summary>
-    public void Change(decimal amount, DateTime now)
+    /// <returns>What changed in the grams of gold by weight: the same share as the money.</returns>
+    public decimal? Change(decimal amount, DateTime now)
     {
         if (Amount + amount < 0) throw new InvalidOperationException("The savings do not cover this amount.");
+        decimal? change = null;
+        if (Grams is { } grams && Amount > 0)
+        {
+            change = Amount + amount == 0 ? -grams : decimal.Round(grams * amount / Amount, 3, MidpointRounding.AwayFromZero);
+            Grams = Math.Max(0, grams + change.Value);
+        }
+
         (Amount, UpdatedAt) = (Amount + amount, now);
+        return change;
+    }
+
+    /// <summary>Takes a change back. The same grams return, whatever the price is now.</summary>
+    public void Undo(decimal amount, decimal? grams, DateTime now)
+    {
+        if (Grams is null || grams is null)
+        {
+            Change(-amount, now);
+            return;
+        }
+
+        (Amount, Grams, UpdatedAt) = (Math.Max(0, Amount - amount), Math.Max(0, Grams.Value - grams.Value), now);
     }
 
     public void Remove(DateTime now) => RemovedAt ??= now;

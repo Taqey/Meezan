@@ -18,7 +18,7 @@ public static class ExportBlocks
     public static void Savings(CsvFile file, IEnumerable<SavingsDto> savings, decimal emergencyFund)
     {
         if (emergencyFund > 0) file.Block(Title("Emergency"), Titles("Amount"), [[emergencyFund]]);
-        file.Block(Title("Savings"), Titles("Category", "Amount", "Place", "Maturity"), savings.Select(s => new object?[] { Messages.Get($"Kind_{s.Kind}"), s.Amount, s.Place is null ? null : Messages.Get($"Place_{s.Place}"), s.MaturesOn }));
+        file.Block(Title("Savings"), Titles("Category", "Amount", "Place", "Maturity", "Grams", "Karat"), savings.Select(s => new object?[] { Messages.Get($"Kind_{s.Kind}"), s.Amount, s.Place is null ? null : Messages.Get($"Place_{s.Place}"), s.MaturesOn, s.Grams, s.Karat }));
     }
 
     public static void Profile(CsvFile file, AccountDto account, MoneyFacts facts)

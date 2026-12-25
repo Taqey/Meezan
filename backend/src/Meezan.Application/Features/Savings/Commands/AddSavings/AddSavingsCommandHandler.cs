@@ -15,6 +15,8 @@ public sealed class AddSavingsCommandHandler(IUnitOfWork work, ICurrentUser curr
     {
         var body = request.Body;
         var account = SavingsAccount.Create(currentUser.RequiredId(), body.Kind, body.Amount, body.Place, body.MaturesOn, body.Place == SavingsPlaces.MoneyMarket, time.UtcNow());
+        if (!await work.TrySetGoldAsync(account, body, cancellationToken)) return ApiResponse<IdDto>.Failure(Messages.GoldPriceMissing, ErrorType.Unprocessable);
+
         work.Savings.Add(account);
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<IdDto>.Success(new(account.Id), Messages.Saved);

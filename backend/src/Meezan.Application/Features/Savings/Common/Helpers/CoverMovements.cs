@@ -20,9 +20,9 @@ public static class CoverMovements
 
     public static async Task<SavingsMovement?> FromSavingsAsync(IUnitOfWork work, string userId, CoverBody body, DateOnly today, DateTime now, CancellationToken cancellationToken)
     {
-        if (await work.Savings.GetAsync(userId, body.SourceId!.Value, cancellationToken) is not { } account || account.Amount < body.Amount) return null;
-        account.Change(-body.Amount, now);
-        return SavingsMovement.Cover(account, body.Amount, today, now);
+        if (await work.GetSavingsAtPriceAsync(userId, body.SourceId!.Value, cancellationToken) is not { } account || account.Amount < body.Amount) return null;
+        var grams = account.Change(-body.Amount, now);
+        return SavingsMovement.Cover(account, body.Amount, today, now, grams);
     }
 
     /// <summary>Only what earlier months set aside: this month's part is still in the money in hand.</summary>

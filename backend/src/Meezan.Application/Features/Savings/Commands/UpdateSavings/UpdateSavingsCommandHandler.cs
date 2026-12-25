@@ -16,6 +16,8 @@ public sealed class UpdateSavingsCommandHandler(IUnitOfWork work, ICurrentUser c
         if (await work.Savings.GetAsync(currentUser.RequiredId(), request.Id, cancellationToken) is not { } account) return ApiResponse<IdDto>.NotFound(Messages.NotFound);
 
         account.Edit(body.Kind, body.Amount, body.Place, body.MaturesOn, body.Place == SavingsPlaces.MoneyMarket, time.UtcNow());
+        if (!await work.TrySetGoldAsync(account, body, cancellationToken)) return ApiResponse<IdDto>.Failure(Messages.GoldPriceMissing, ErrorType.Unprocessable);
+
         await work.SaveChangesAsync(cancellationToken);
         return ApiResponse<IdDto>.Success(new(account.Id), Messages.Saved);
     }

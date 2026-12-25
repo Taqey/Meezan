@@ -1124,6 +1124,16 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         .HasPrecision(3)
                         .HasColumnType("datetime2(3)");
 
+                    b.Property<decimal?>("Grams")
+                        .HasPrecision(9, 3)
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<bool>("IsForWearing")
+                        .HasColumnType("bit");
+
+                    b.Property<byte?>("Karat")
+                        .HasColumnType("tinyint");
+
                     b.Property<string>("Kind")
                         .IsRequired()
                         .HasMaxLength(24)
@@ -1168,6 +1178,8 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                         {
                             t.HasCheckConstraint("CK_SavingsAccounts_Amount", "[Amount] >= 0");
 
+                            t.HasCheckConstraint("CK_SavingsAccounts_Gold", "([Grams] IS NULL AND [Karat] IS NULL) OR ([Grams] >= 0 AND [Grams] IS NOT NULL AND [Karat] IS NOT NULL AND [Karat] IN (24, 22, 21, 18, 14) AND [Kind] = N'gold')");
+
                             t.HasCheckConstraint("CK_SavingsAccounts_Kind", "[Kind] IN (N'cash', N'certificate', N'gold', N'funds', N'currency')");
                         });
                 });
@@ -1190,6 +1202,10 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Property<decimal>("EmergencyChange")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("GramsChange")
+                        .HasPrecision(9, 3)
+                        .HasColumnType("decimal(9,3)");
 
                     b.Property<decimal>("InHandChange")
                         .HasPrecision(18, 2)
@@ -1245,9 +1261,17 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
                     b.Property<byte>("Karat")
                         .HasColumnType("tinyint");
 
+                    b.Property<decimal?>("BuyPerGram")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
                     b.Property<decimal>("PricePerGram")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
+
+                    b.Property<DateTime?>("PricedAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)");
 
                     b.Property<DateOnly>("PricedOn")
                         .HasColumnType("date");
@@ -1265,6 +1289,8 @@ namespace Meezan.Infrastructure.Persistence.Sql.Migrations
 
                     b.ToTable("GoldQuotes", "market", t =>
                         {
+                            t.HasCheckConstraint("CK_GoldQuotes_Buy", "[BuyPerGram] IS NULL OR ([BuyPerGram] > 0 AND [BuyPerGram] <= [PricePerGram])");
+
                             t.HasCheckConstraint("CK_GoldQuotes_Karat", "[Karat] BETWEEN 1 AND 24");
 
                             t.HasCheckConstraint("CK_GoldQuotes_Price", "[PricePerGram] > 0");
