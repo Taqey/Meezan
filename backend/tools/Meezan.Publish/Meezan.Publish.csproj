@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Meezan.Infrastructure\Meezan.Infrastructure.csproj" />
-
+    <Compile Include="..\Meezan.Seed\Market\FundPriceGap.cs" Link="FundPriceGap.cs" />
   </ItemGroup>
 
 </Project>

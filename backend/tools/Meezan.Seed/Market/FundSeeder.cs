@@ -50,6 +50,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
         var indices = await sql.Indices.ToDictionaryAsync(x => x.Code, x => x.Id, cancellationToken);
         var managers = await SeedManagersAsync(sources, cancellationToken);
         var known = await sql.Funds.Include(x => x.Performance).Include(x => x.Category).ToDictionaryAsync(x => x.Code, cancellationToken);
+        var gap = FundPriceGap.Read(files.Root);
         var points = 0;
 
         foreach (var data in sources)
@@ -68,6 +69,7 @@ internal sealed class FundSeeder(MeezanDbContext sql, MeezanMongoContext mongo, 
             if (category is { } place) FundPlacement.Place(fund, place, leaf is null || data.Text("classificationSource") == "Manual", now);
             var history = CleanHistory(fund, data, category is { } kind && SteadyCategories.Contains(_slugs[kind]));
             history = FundPrices.WithNewer(history, await prices.ReadAsync(PriceSeriesKind.Fund, code, DateOnly.MinValue, DateOnly.MaxValue, cancellationToken));
+            history = gap.Fill(code, history);
             if (history.Count > 0) FillPerformance(fund, data, history);
             await mongo.PriceSeries.DeleteManyAsync(x => x.Kind == "fund" && x.Code == code, cancellationToken);
             await prices.UpsertAsync(PriceSeriesKind.Fund, code, history, cancellationToken);

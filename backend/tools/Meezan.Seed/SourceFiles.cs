@@ -18,6 +18,8 @@ public sealed class SourceFiles(SeedOptions options)
 
     public JsonElement Market(string file) => Read(Path.Combine(options.MarketData, file)).GetProperty("data");
 
+    public string Root => options.Repository;
+
     public JsonElement Repository(params string[] path) => Read(Path.Combine([options.Repository, .. path]));
 
     public bool IsPublicFile(string path) => File.Exists(Path.Combine([options.Repository, "web", "public", .. path.Split('/', StringSplitOptions.RemoveEmptyEntries)]));
