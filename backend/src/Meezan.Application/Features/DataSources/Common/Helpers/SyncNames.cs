@@ -4,6 +4,7 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 public static class SyncNames
 {
     public const string Quotes = "quotes";
+    public const string IndexHistory = "index-history";
     public const string StockHistory = "stock-history";
     public const string Accounts = "accounts";
     public const string Indices = "indices";

@@ -6,16 +6,19 @@ import type { OptimizeBody } from '@meezan/core/contracts/market/OptimizeBody';
 import type { PurificationBody } from '@meezan/core/contracts/market/PurificationBody';
 import type { StockSort } from '@meezan/core/contracts/market/StockSort';
 import type { StockRisk } from '@meezan/core/tools/StockRisk';
+import type { RankBody } from '@meezan/core/contracts/market/RankBody';
+import type { RefusedStockDto } from '@meezan/core/contracts/market/RefusedStockDto';
+import { rankStocks } from '@meezan/core/tools/rankStocks';
+import { toModelRate } from '@meezan/core/tools/yearlyRate';
 import { optimizePortfolio } from '@meezan/core/tools/optimizePortfolio';
 import { purification } from '@meezan/core/tools/purification';
 import { aboutFund } from '../data/fundAbout';
 import { comingOf, eventsOf } from '../data/stockEvents';
 import { goldChart, goldNow } from '../gold';
-import { chartOf, facetsOf, fundCategories, fundDetail, fundMatches, fundOf, fundPick, fundRow, fundsIn, indices, listStocks, mapOf, marketVariance, mediansOf, riskOf, sectorRows, shariahOf, sortFunds, stockDetail, stockOf, stockRow } from '../market';
+import { chartOf, facetsOf, fundCategories, fundDetail, fundMatches, fundOf, fundPick, fundRow, fundsIn, indices, listStocks, mapOf, marketCorrelation, marketVariance, rangesOf, mediansOf, refusalOf, riskOf, sectorRows, shariahOf, sortFunds, stockDetail, stockOf, stockRow } from '../market';
 import type { StockFilter } from '../market';
 import type { MockRequest, MockRoutes } from '../MockContext';
 import { MockError } from '../MockError';
-import { assumptions } from './assistantRoutes';
 
 const missing = (r: MockRequest) => new MockError(404, { ar: 'مش موجود.', en: 'Not found.' }, r.lang, 'notFound');
 const stock = (r: MockRequest) => { const s = stockOf(r.params[0] ?? ''); if (!s) throw missing(r); return s; };
@@ -23,6 +26,11 @@ const fund = (r: MockRequest) => { const f = fundOf(r.params[0] ?? ''); if (!f) 
 const filterOf = ({ query: q }: MockRequest): StockFilter => ({ q: q.get('q') ?? undefined, shariah: q.get('shariah') === 'true', sectorId: q.getAll('sectorId').map(Number), index: q.get('index') ?? undefined, size: q.getAll('size'), fair: q.get('fair') ?? undefined, profit: q.get('profit') ?? undefined });
 const page = <T, R>(r: MockRequest, list: T[], row: (x: T) => R) => { const at = Number(r.query.get('page') ?? 1); const pageSize = Math.min(50, Number(r.query.get('pageSize') ?? 30)); return { items: list.slice((at - 1) * pageSize, at * pageSize).map(row), page: at, pageSize, totalItems: list.length }; };
 const chart = (r: MockRequest, key: string) => { const c = chartOf(key, (r.query.get('range') ?? 'year') as ChartRange); if (!c) throw missing(r); return c; };
+/** The server keeps it as riskFree.net; it is not the line for expensive debt. */
+const SAFE_RATE = 20;
+const riskFree = toModelRate(SAFE_RATE / 100);
+const refusedOf = (tickers: string[], r: MockRequest): RefusedStockDto[] => tickers.filter((x) => !riskOf(x)).map((x) => ({ ticker: x, name: stockOf(x)?.name[r.lang] ?? x, reason: refusalOf(x) }));
+const round2 = (v: number) => Math.round(v * 100) / 100;
 let last = 90_000;
 
 export const marketRoutes: MockRoutes = {
@@ -32,7 +40,8 @@ export const marketRoutes: MockRoutes = {
   'GET /market/stocks/:ticker/chart': (r) => { const { ticker } = stock(r); const c = chart(r, `s:${ticker}`); return { ...c, events: eventsOf(ticker, c.t[0] ?? '', c.t[c.t.length - 1] ?? '') }; },
   'GET /market/stocks/:ticker/shariah': (r) => shariahOf(stock(r), r.lang),
   'GET /market/stocks/:ticker/sector-medians': (r) => mediansOf(stock(r), r.lang),
-  'GET /market/indices': (r) => indices.map((i) => ({ code: i.code, name: i.name[r.lang], value: i.value, changePct: i.change, stocks: i.count })),
+  'GET /market/indices': (r) => indices.map((i) => ({ code: i.code, name: i.name[r.lang], value: i.value, changePct: i.change, stocks: i.count, chartRanges: rangesOf(`i:${i.code}`, []) })),
+  'GET /market/indices/:code/chart': (r) => chart(r, `i:${r.params[0] ?? ''}`),
   'GET /market/sectors': (r) => sectorRows(r.lang),
   'GET /market/map': (r) => mapOf(r.query.get('of') ?? 'indices', r.lang),
   'GET /market/gold': () => goldNow(),
@@ -52,13 +61,21 @@ export const marketRoutes: MockRoutes = {
   'POST /market/purification': (r) => { const b = r.body as PurificationBody; const rate = b.method === 'aaoifi' ? undefined : stockOf(b.ticker)?.income; return { ...purification({ ...b, rate }), rate }; },
   'GET /portfolio/picks': (r) => ({ tickers: r.state.picks }),
   'PUT /portfolio/picks': (r) => { r.state.picks = (r.body as { tickers: string[] }).tickers; return { tickers: r.state.picks }; },
+  'POST /portfolio/rank': (r) => {
+    const { tickers } = r.body as RankBody;
+    const known = tickers.map(riskOf).filter((x): x is StockRisk => x !== undefined);
+    const rows = rankStocks({ stocks: known, riskFree }).map(({ ticker, reward, marketPlace }) => { const s = known.find((x) => x.ticker === ticker); const stock = stockOf(ticker); return { ticker, name: stock?.name[r.lang] ?? ticker, logo: stock?.logo, expectedReturn: round2((s?.expectedReturn ?? 0) * 100), volatility: round2((s?.volatility ?? 0) * 100), beta: round2(s?.beta ?? 0), reward: round2(reward), marketPlace }; });
+    return { rows, refused: refusedOf(tickers, r), safeRate: SAFE_RATE };
+  },
   'POST /portfolio/optimize': (r) => {
     const { tickers, amount, capPercent } = r.body as OptimizeBody;
     const known = tickers.map(riskOf).filter((x): x is StockRisk => x !== undefined);
-    const result = optimizePortfolio({ stocks: known, marketVariance, riskFree: assumptions.referenceRate / 100, amount, capPercent });
-    if (!result) throw new MockError(422, { ar: 'اختار سهمين على الأقل ليهم تاريخ أسعار كفاية.', en: 'Pick at least two stocks with enough price history.' }, r.lang, 'needTwo');
-    const { expectedReturn: _, ...dto } = result;
-    return { ...dto, rows: dto.rows.map((x) => ({ ...x, name: stockOf(x.ticker)?.name[r.lang] ?? x.ticker })), skipped: tickers.filter((t) => !known.some((k) => k.ticker === t)) };
+    const input = { stocks: known, marketVariance, riskFree, amount, capPercent, correlation: marketCorrelation };
+    const [single, together] = [optimizePortfolio(input), optimizePortfolio({ ...input, model: 'constantCorrelation' })];
+    if (!single || !together) throw new MockError(422, { ar: 'اختار سهمين على الأقل ليهم تاريخ أسعار كفاية.', en: 'Pick at least two stocks with enough price history.' }, r.lang, 'needTwo');
+    const named = (split: typeof single) => ({ ...split, rows: split.rows.map((x) => ({ ...x, name: stockOf(x.ticker)?.name[r.lang] ?? x.ticker })) });
+    const refused = refusedOf(tickers, r);
+    return { ...named(single), correlated: named(together), refused, skipped: refused.map((x) => x.ticker), safeRate: SAFE_RATE };
   },
   'GET /favourites': (r) => r.state.favourites.map(({ kind, code }) => { const s = kind === 'stock' ? stockOf(code) : undefined; const f = kind === 'fund' ? fundOf(code) : undefined; return { kind, code, name: s?.name[r.lang] ?? f?.name[r.lang] ?? code, logo: s?.logo ?? f?.logo, price: s?.price ?? f?.price, changePct: s?.change ?? f?.change }; }),
   'GET /favourites/dividends': (r) => r.state.favourites.flatMap(({ kind, code }) => { const x = kind === 'stock' ? comingOf(code) : undefined; return x ? [{ code, name: stockOf(code)?.name[r.lang] ?? code, ...x }] : []; }),

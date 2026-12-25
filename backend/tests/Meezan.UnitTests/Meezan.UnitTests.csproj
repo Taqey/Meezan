@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="Domain\weekly-returns.json" Link="Cases\weekly-returns.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- The same files Vitest runs. -->
     <None Include="..\..\..\packages\core\src\money\cases.json" Link="Cases\money.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\packages\core\src\assistant\cases.json" Link="Cases\assistant.json" CopyToOutputDirectory="PreserveNewest" />

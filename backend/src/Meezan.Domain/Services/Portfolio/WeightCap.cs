@@ -1,11 +1,12 @@
 namespace Meezan.Domain.Services.Portfolio;
 
-/// <summary>Moves what is above the cap to the stocks under it, then to the picks that had nothing.</summary>
+/// <summary>Moves what is above the cap to the stocks under it, then to the picks that had nothing, the higher in the calculation first.</summary>
 public static class WeightCap
 {
     private const double Tiny = 1e-9;
 
     /// <summary>The cap is never under an equal split.</summary>
+    /// <param name="tickers">All picks, the higher in the calculation first.</param>
     public static void Apply(Dictionary<string, double> weights, IReadOnlyCollection<string> tickers, double capPercent)
     {
         var cap = Math.Max(capPercent / 100, 1d / tickers.Count);
@@ -28,7 +29,11 @@ public static class WeightCap
             return;
         }
 
-        var unused = tickers.Where(t => !weights.ContainsKey(t)).ToList();
-        foreach (var ticker in unused) weights[ticker] = excess / unused.Count;
+        foreach (var ticker in tickers.Where(t => !weights.ContainsKey(t)).ToList())
+        {
+            if (excess <= Tiny) return;
+            weights[ticker] = Math.Min(cap, excess);
+            excess -= weights[ticker];
+        }
     }
 }

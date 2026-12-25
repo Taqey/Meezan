@@ -24,12 +24,15 @@ import { usePicks } from '@/lib/portfolio/usePicks';
 import { keys } from '@/lib/queries/keys';
 import { useLocale } from '@/providers/useLocale';
 import { portfolioApi } from '../api/portfolioApi';
-import { SplitPanel } from '../components/SplitPanel';
+import { ModelTable } from '../components/ModelTable';
+import { RefusedStocks } from '../components/RefusedStocks';
 import { useSimplifier } from '../hooks/simplifierStore';
+
+const WHOLE = 100;
 
 /** The user picks the stocks; the app only splits the amount. */
 export function SimplifierScreen() {
-  const { t } = useLocale();
+  const { t, count } = useLocale();
   const { amount: given } = useLocalSearchParams<{ amount?: string }>();
   const { tickers, toggle } = usePicks();
   const { amount, cap, set } = useSimplifier();
@@ -50,21 +53,25 @@ export function SimplifierScreen() {
       <Title title={t('simplifier.title')} note={t('simplifier.note')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
         {tickers.map((x) => <Chip key={x} on title={`${x} ×`} label={t('simplifier.removeOne', { name: x })} onPress={() => toggle(x)} />)}
-        {tickers.length ? <Btn small paired title={t('simplifier.add')} testID="add-stock" onPress={() => router.push('/markets/stocks/list')} /> : null}
       </View>
-      {data?.skipped.length ? <Hint text={t('simplifier.skipped', { names: data.skipped.join('، ') })} style={{ marginTop: 8 }} /> : null}
-      {!tickers.length ? <View style={{ gap: 14 }}><Txt color="muted">{t('simplifier.empty')}</Txt><Btn testID="add-stock" title={t('simplifier.add')} onPress={() => router.push('/markets/stocks/list')} /></View> : (
+      {tickers.length ? <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}><Btn small paired kind="second" title={t('simplifier.bySector')} testID="by-sector" style={{ flex: 1 }} onPress={() => router.push('/simplifier/sectors')} /><Btn small paired kind="second" title={t('simplifier.add')} testID="add-stock" style={{ flex: 1 }} onPress={() => router.push('/markets/stocks/list')} /></View> : null}
+      {data ? <RefusedStocks refused={data.refused} /> : null}
+      {!tickers.length ? <View style={{ gap: 14 }}><Txt color="muted">{t('simplifier.empty')}</Txt><Btn testID="by-sector" title={t('simplifier.bySector')} onPress={() => router.push('/simplifier/sectors')} /><Btn kind="second" testID="add-stock" title={t('simplifier.add')} onPress={() => router.push('/markets/stocks/list')} /></View> : (
         <View>
           <Group style={{ marginTop: 14 }}>
             <Row testID="split-amount" title={t('simplifier.amount')} value={amount ? formatNumber(amount) : t('simplifier.typeAmount')} onPress={() => setEditing('amount')} />
             <Row title={t('simplifier.cap')} value={formatPercent(cap)} onPress={() => setEditing('cap')} />
           </Group>
+          {tickers.length > 1 && tickers.length * cap < WHOLE ? <Hint text={t('simplifier.capFloor', { stocks: count('stock', tickers.length), n: isolate(formatPercent(WHOLE / tickers.length, { digits: 0 })) })} /> : null}
           {tickers.length < 2 ? <Panel><Txt weight="semibold" color="onPanel">{t('simplifier.needTwo')}</Txt><Txt color="panelMuted">{t('simplifier.needTwoNote')}</Txt></Panel>
-            : !amount ? null : data ? <SplitPanel split={data} /> : split.isError ? <Trouble error={split.error} retry={() => void split.refetch()} /> : <Bone height={320} radius={28} style={{ marginTop: 14 }} />}
+            : !amount ? null : data ? <ModelTable split={data} /> : split.isError ? <Trouble error={split.error} retry={() => void split.refetch()} /> : <Bone height={320} radius={28} style={{ marginTop: 14 }} />}
           {data && tickers.length > 1 ? (
             <Disclosure title={t('common.howComputed')}>
-              <Txt line={1.6}>{t(data.fallback ? 'simplifier.methodFallback' : 'simplifier.method')} {t('simplifier.model')}</Txt>
-              <Txt line={1.6}>{t('simplifier.risk', { volatility: isolate(formatPercent(data.volatility, { digits: 1 })), sharpe: data.sharpe })}</Txt>
+              {data.fallback || data.correlated.fallback ? <Txt line={1.6}>{t('simplifier.methodFallback')}</Txt> : null}
+              <Txt line={1.6}>{t('simplifier.simHow')}</Txt>
+              <Txt line={1.6}>{t('simplifier.ccmHow')}</Txt>
+              <Txt line={1.6}>{t('simplifier.expected')}</Txt>
+              <Txt line={1.6}>{t('simplifier.safe', { rate: isolate(formatPercent(data.safeRate)) })}</Txt>
             </Disclosure>
           ) : null}
         </View>

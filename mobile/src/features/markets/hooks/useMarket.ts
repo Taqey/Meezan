@@ -16,7 +16,7 @@ export const useFacets = (query: StockQuery, enabled: boolean) => useQuery({ que
 export const useStock = (ticker: string) => useQuery({ queryKey: [...keys.market, 'stock', ticker], queryFn: ({ signal }) => marketApi.stock(ticker, signal) });
 export const useShariah = (ticker: string, enabled: boolean) => useQuery({ queryKey: [...keys.market, 'shariah', ticker], enabled, queryFn: ({ signal }) => marketApi.shariah(ticker, signal) });
 export const useMedians = (ticker: string, enabled: boolean) => useQuery({ queryKey: [...keys.market, 'medians', ticker], enabled, queryFn: ({ signal }) => marketApi.medians(ticker, signal) });
-export const useChart = (kind: 'stocks' | 'funds', code: string, range: ChartRange, enabled: boolean) => useQuery({ queryKey: [...keys.market, 'chart', kind, code, range], enabled, placeholderData: keepPreviousData, queryFn: ({ signal }) => marketApi.chart(kind, code, range, signal) });
+export const useChart = (kind: 'stocks' | 'funds' | 'indices', code: string, range: ChartRange, enabled: boolean) => useQuery({ queryKey: [...keys.market, 'chart', kind, code, range], enabled, placeholderData: keepPreviousData, queryFn: ({ signal }) => marketApi.chart(kind, code, range, signal) });
 export const useIndices = () => useQuery({ queryKey: [...keys.market, 'indices'], queryFn: ({ signal }) => marketApi.indices(signal) });
 export const useSectors = () => useQuery({ queryKey: [...keys.market, 'sectors'], queryFn: ({ signal }) => marketApi.sectors(signal) });
 export const useMap = (of: string, enabled: boolean) => useQuery({ queryKey: [...keys.market, 'map', of], enabled, queryFn: ({ signal }) => marketApi.map(of, signal) });

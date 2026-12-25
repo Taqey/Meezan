@@ -36,7 +36,7 @@ public static class MarketRows
         AddFunds(sql, egx33);
         sql.AddRange(
             Assumption(AssumptionKeys.Inflation, 13.9m), Assumption(AssumptionKeys.ReferenceRate, 20), Assumption(AssumptionKeys.RiskFreeNet, 20),
-            Assumption("return.core", 30), Assumption("return.sat", 30), Assumption("return.balanced", 25), Assumption("return.fi", 21), Assumption("return.capital_preservation", 21), Assumption("return.gold", 15),
+            Assumption("return.core", 30), Assumption("return.sat", 30), Assumption("return.balanced", 25), Assumption("return.fi", 21), Assumption("return.capital_preservation", 21), Assumption("return.gold", 15), Assumption("bill.364", 26.5m), Assumption("fx.usd", 53.85m),
             new GoldQuote { Karat = 21, PricePerGram = 5600, PricedOn = LastDay, Source = "Test", UpdatedAt = Now });
         await sql.SaveChangesAsync();
 
@@ -120,16 +120,20 @@ public static class MarketRows
         });
     }
 
+    private const double IndexValue = 50806.12;
+
     private static async Task AddDocumentsAsync(MeezanMongoContext mongo)
     {
         await mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = "F1", DescriptionAr = "شرح", Limits = [new() { NameAr = "أسهم", NameEn = "Stocks", Min = 90, Max = 100 }, new() { NameAr = "سيولة", NameEn = "Cash", Max = 10, IsDefensive = true }], Rules = [new() { Ar = "15% للشركة", En = "At most 15% in one company" }], Papers = [new() { Url = "https://example.com/f1.pdf" }], UpdatedAt = Now });
         await mongo.ShariahReports.InsertManyAsync([Report(new(2026, 11, 1), "fail"), Report(new(2026, 12, 1), "pass")]);
-        foreach (var (kind, code, seed) in new[] { ("stock", "AAA0", 1), ("stock", "AAA1", 2), ("stock", "AAA7", 3), ("fund", "F1", 4) })
+        foreach (var (kind, code, seed) in new[] { ("stock", "AAA0", 1), ("stock", "AAA1", 2), ("stock", "AAA7", 3), ("fund", "F1", 4), ("index", "EGX30", 5) })
         {
             var days = Enumerable.Range(0, 1200).Select(back => LastDay.AddDays(-back)).Where(d => d.DayOfWeek is not (DayOfWeek.Friday or DayOfWeek.Saturday)).Order().ToList();
             var random = new Random(seed);
             var price = 10d;
             var series = days.Select(day => (day, price: price = Math.Round(price * (1 + (random.NextDouble() - 0.485) * 0.04), 4))).ToList();
+            // Another test records a value of today, which must continue this series.
+            if (kind == "index") series = [.. series.Select(p => (p.day, Math.Round(p.price / price * IndexValue, 2)))];
             await mongo.PriceSeries.InsertManyAsync(series.GroupBy(p => p.day.Year).Select(year => new PriceSeriesDocument
             {
                 Id = $"{kind}:{code}:{year.Key}",

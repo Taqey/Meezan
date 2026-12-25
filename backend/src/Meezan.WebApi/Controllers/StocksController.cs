@@ -52,7 +52,7 @@ public sealed class StocksController(IMediator mediator, ILogger<StocksControlle
     [ProducesResponseType<ApiHttpResponse<ChartDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpResponse<ChartDto>>> GetChart(string ticker, ChartRange range = ChartRange.Year, CancellationToken cancellationToken = default) =>
-        this.Reply(await mediator.Send(new GetChartQuery(FavouriteKind.Stock, ticker, range), cancellationToken), logger);
+        this.Reply(await mediator.Send(new GetChartQuery(PriceSeriesKind.Stock, ticker, range), cancellationToken), logger);
 
     /// <summary>The verdict, who gave it, and the standards.</summary>
     [OutputCache(PolicyName = OutputCachePolicies.StockShariah)]

@@ -50,7 +50,7 @@ public sealed class FundsController(IMediator mediator, ILogger<FundsController>
     [ProducesResponseType<ApiHttpResponse<ChartDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpResponse<ChartDto>>> GetChart(string code, ChartRange range = ChartRange.Year, CancellationToken cancellationToken = default) =>
-        this.Reply(await mediator.Send(new GetChartQuery(FavouriteKind.Fund, code, range), cancellationToken), logger);
+        this.Reply(await mediator.Send(new GetChartQuery(PriceSeriesKind.Fund, code, range), cancellationToken), logger);
 
     /// <summary>The description and similar funds.</summary>
     [OutputCache(PolicyName = OutputCachePolicies.FundHistory)]

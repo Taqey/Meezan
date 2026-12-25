@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { IconKind } from '@/components/ui/icons/iconKinds';
 import { searchWords } from '@/lib/search/searchWords';
 import { useLocale } from '@/providers/useLocale';
-import { toolGroups, toolPages } from './toolList';
+import { soonTools, toolGroups, toolPages } from './toolList';
 
 export interface ToolEntry {
   key: string;
@@ -12,6 +12,8 @@ export interface ToolEntry {
   note: string;
   href: Href;
   testID: string;
+  /** Not open yet. */
+  soon?: boolean;
   /** The name and the short line, ready for searching. */
   words: string;
 }
@@ -38,6 +40,7 @@ export function useToolMenu(): ToolGroup[] {
       tools: [
         ...toolGroups.filter((g) => g.key === key).flatMap((g) => g.tools.map((x) => entry(x, x, t(`tool.${x}`), t(`tool.${x}.note`), `/decide/${x}`, `tool-${x}`))),
         ...toolPages.filter((g) => g.key === key).flatMap((g) => g.pages.map((x) => entry(x.key, x.key, t(`${x.key}.title`), t(`${x.key}.note`), x.href, `open-${x.key}`))),
+        ...soonTools.filter((g) => g.key === key).flatMap((g) => g.tools.map((x) => ({ ...entry(x, x, t(`tool.${x}`), t(`tool.${x}.note`), '/decisions', `tool-${x}`), soon: true }))),
       ],
     }));
   }, [t]);

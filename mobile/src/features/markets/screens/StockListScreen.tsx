@@ -12,6 +12,7 @@ import { useSettled } from '@/lib/motion/useSettled';
 import { usePicks } from '@/lib/portfolio/usePicks';
 import { useLocale } from '@/providers/useLocale';
 import { ActiveFilters } from '../components/ActiveFilters';
+import { ChartCard } from '../components/ChartCard';
 import { BarBtn } from '../components/BarBtn';
 import { FilterSheet } from '../components/FilterSheet';
 import { MarketList } from '../components/MarketList';
@@ -58,6 +59,7 @@ export function StockListScreen() {
   const top = (
     <View>
       <Title title={title} />
+      {index?.chartRanges?.length ? <View style={{ marginBottom: 12 }}><ChartCard kind="indices" code={index.code} ranges={index.chartRanges} /></View> : null}
       {group ? <ViewSwitch /> : null}
       {map ? null : <View style={{ marginTop: group ? -8 : 2, marginBottom: 12 }}><Field testID="search" label={t('stocks.search')} value={search} onChange={setSearch} returnKeyType="search" /></View>}
       <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>

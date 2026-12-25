@@ -6,6 +6,7 @@ using Meezan.Infrastructure.BackgroundJobs;
 using Meezan.Infrastructure.DataSources.Funds;
 using Meezan.Infrastructure.DataSources.Gold;
 using Meezan.Infrastructure.DataSources.Http;
+using Meezan.Infrastructure.DataSources.Indices.History;
 using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using Meezan.Infrastructure.DataSources.Indices.Values;
 using Meezan.Infrastructure.DataSources.Shariah;
@@ -56,6 +57,8 @@ public static class DependencyInjection
         services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
         services.AddTransient<IStockQuoteSource, StockQuoteSource>();
         services.AddTransient<StockHistoryClient>();
+        services.AddTransient<IIndexHistorySource, IndexHistorySource>();
+        services.AddTransient<IIndexPriceGaps, IndexPriceGaps>();
         services.AddTransient<IStockPriceGaps, StockPriceGaps>();
         services.AddTransient<IStockHistorySource, StockHistorySource>();
         services.AddTransient<IStockFundamentalsSource, StockFundamentalsSource>();

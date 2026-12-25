@@ -13,7 +13,7 @@ namespace MeezanDbTool;
 
 public static class ExecuteStartaMigration
 {
-    private const string ConnectionString = "Server=db69223.public.databaseasp.net; Database=db69223; User Id=db69223; Password=Qq4#s8+BY!t6; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;";
+    private static readonly string ConnectionString = (System.Environment.GetEnvironmentVariable("MEEZAN_TOOL_SQL") ?? throw new System.InvalidOperationException("Set MEEZAN_TOOL_SQL."));
 
     private static readonly Dictionary<string, string> SectorMap = new()
     {

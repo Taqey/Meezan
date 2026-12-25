@@ -32,8 +32,16 @@ export function usePicks() {
     mutate(next);
     toast(t(on ? 'stocks.added' : 'stocks.removed'));
   }, [client, mutate, t]);
+  /** Puts one share in the place of another without a message. Either may be missing. */
+  const swap = useCallback((out?: string, into?: string) => {
+    const now = client.getQueryData<Picks>(keys.picks)?.tickers ?? [];
+    const next = [...now.filter((x) => x !== out && x !== into), ...(into ? [into] : [])];
+    client.setQueryData<Picks>(keys.picks, { tickers: next });
+    mutate(next);
+  }, [client, mutate]);
   return {
     tickers,
+    swap,
     has: (ticker: string) => tickers.includes(ticker),
     toggle,
     label: (ticker: string, name: string) => t(tickers.includes(ticker) ? 'stocks.remove' : 'stocks.add', { name: isolateName(name) }),

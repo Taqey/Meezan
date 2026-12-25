@@ -1,4 +1,5 @@
 using MediatR;
+using Meezan.Application.Common.Models;
 using Meezan.Application.Features.Indices.Common.Dtos;
 using Meezan.Application.Features.Indices.Queries.GetIndices;
 using Meezan.Application.Features.Market.Common.Dtos;
@@ -29,6 +30,14 @@ public sealed class MarketController(IMediator mediator, ILogger<MarketControlle
     [ProducesResponseType<ApiHttpResponse<IReadOnlyList<IndexRowDto>>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<ApiHttpResponse<IReadOnlyList<IndexRowDto>>>> GetIndices(CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new GetIndicesQuery(), cancellationToken), logger);
+
+    /// <summary>At most 250 closes of an index.</summary>
+    [OutputCache(PolicyName = OutputCachePolicies.Overview)]
+    [HttpGet("indices/{code}/chart")]
+    [ProducesResponseType<ApiHttpResponse<ChartDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<ChartDto>>> GetIndexChart(string code, ChartRange range = ChartRange.Year, CancellationToken cancellationToken = default) =>
+        this.Reply(await mediator.Send(new GetChartQuery(PriceSeriesKind.Index, code, range), cancellationToken), logger);
 
     /// <summary>Sectors with today's change.</summary>
     [OutputCache(PolicyName = OutputCachePolicies.Overview)]

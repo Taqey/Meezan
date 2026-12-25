@@ -8,6 +8,7 @@ public sealed record AssumptionSet(
     decimal ReferenceRate,
     decimal RiskFreeNet,
     IReadOnlyDictionary<AssetClass, decimal> Returns,
+    IReadOnlyDictionary<string, DatedRate> Dated,
     decimal? Gold21,
     decimal? Gold24,
     DateOnly? GoldOn,

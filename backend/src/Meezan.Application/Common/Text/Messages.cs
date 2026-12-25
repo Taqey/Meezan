@@ -86,6 +86,7 @@ public static class Messages
     public static string PurificationRule => Get(nameof(PurificationRule));
     public static string PicksRule => Get(nameof(PicksRule));
     public static string OptimizeRule => Get(nameof(OptimizeRule));
+    public static string MarketHistoryMissing => Get(nameof(MarketHistoryMissing));
     public static string CapRule => Get(nameof(CapRule));
     public static string AlertRuleMessage => Get(nameof(AlertRuleMessage));
     public static string AlertsRule => Get(nameof(AlertsRule));

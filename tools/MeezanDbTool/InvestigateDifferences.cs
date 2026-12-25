@@ -12,7 +12,7 @@ namespace MeezanDbTool;
 
 public static class InvestigateDifferences
 {
-    private const string ConnStr = "Server=db69223.public.databaseasp.net; Database=db69223; User Id=db69223; Password=Qq4#s8+BY!t6; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;";
+    private static readonly string ConnStr = (System.Environment.GetEnvironmentVariable("MEEZAN_TOOL_SQL") ?? throw new System.InvalidOperationException("Set MEEZAN_TOOL_SQL."));
 
     public static async Task RunAsync()
     {

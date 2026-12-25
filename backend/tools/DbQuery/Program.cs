@@ -23,7 +23,7 @@ class Program {
         Console.WriteLine();
     }
     static void Main() {
-        var connStr = "Server=db69223.public.databaseasp.net; Database=db69223; User Id=db69223; Password=Qq4#s8+BY!t6; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;";
+        var connStr = (System.Environment.GetEnvironmentVariable("MEEZAN_TOOL_SQL") ?? throw new System.InvalidOperationException("Set MEEZAN_TOOL_SQL."));
         using var conn = new SqlConnection(connStr);
         conn.Open();
         Print(conn, "CommoditiesFunds", "SELECT Id, Code, NameAr, NameEn, Type, TypeNameAr, Slug FROM Funds WHERE IsActive=1 AND Type=3 ORDER BY Code");

@@ -127,7 +127,9 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
         {
             var rows = await ReadSql.ListAsync<IndexRow>(connection, IndicesSql, new { Lang = language }, token);
             var newest = rows.Max(r => r.AsOf);
-            return rows.ConvertAll(r => r.ToDto(newest, time.CairoToday()));
+            var list = new List<IndexRowDto>(rows.Count);
+            foreach (var row in rows) list.Add(row.ToDto(newest, time.CairoToday(), await prices.OfferedAsync(PriceSeriesKind.Index, row.Code, token)));
+            return list;
         }, cancellationToken);
     }
 

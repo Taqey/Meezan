@@ -1,44 +1,30 @@
-using Meezan.Domain.Entities.Stocks;
-using Meezan.Domain.Services.Stocks;
-
 namespace Meezan.Domain.Services.Portfolio;
 
-/// <summary>Elton-Gruber cut-off on the single-index model.</summary>
+/// <summary>Elton, Gruber and Padberg on the single index model, without short sales.</summary>
 public static class SingleIndexWeights
 {
     private const double MinBeta = 1e-4;
 
-    /// <returns>Empty when no stock beats the safe rate.</returns>
+    /// <summary>
+    /// Ranked by excess return ÷ beta. A share is in while its rank value passes the cut-off C, and Z = beta ÷ own variance × (rank value − C*).
+    /// A share that does not move with the index has no rank value and stays out.
+    /// </summary>
+    /// <returns>Empty when no share beats the safe rate.</returns>
     public static Dictionary<string, double> Calculate(PortfolioInput input)
     {
-        var ranked = input.Stocks
-            .Where(s => s.Beta > MinBeta && s.ExpectedReturn > input.RiskFree)
-            .Select(s => (Stock: s, Treynor: (s.ExpectedReturn - input.RiskFree) / s.Beta))
-            .OrderByDescending(s => s.Treynor)
-            .ToList();
-        var (cutOff, included) = CutOff(ranked, input);
-
-        var weights = ranked.Take(included)
-            .Select(s => (s.Stock.Ticker, Weight: s.Stock.Beta / s.Stock.ResidualVariance * (s.Treynor - cutOff)))
-            .Where(s => s.Weight > 0)
-            .ToList();
-        var total = weights.Sum(s => s.Weight);
-        return weights.ToDictionary(s => s.Ticker, s => s.Weight / total);
-    }
-
-    private static (double CutOff, int Included) CutOff(List<(StockRisk Stock, double Treynor)> ranked, PortfolioInput input)
-    {
+        var ranked = input.Stocks.Where(s => s.Beta > MinBeta)
+            .Select(s => (Stock: s, Value: (s.ExpectedReturn - input.RiskFree) / s.Beta))
+            .Where(s => s.Value > 0).OrderByDescending(s => s.Value).ToList();
         double excess = 0, spread = 0, cutOff = 0;
-        var included = 0;
-        for (var i = 0; i < ranked.Count; i++)
+        foreach (var (stock, value) in ranked)
         {
-            var (stock, treynor) = ranked[i];
-            excess += (stock.ExpectedReturn - input.RiskFree) * stock.Beta / stock.ResidualVariance;
+            excess += value * stock.Beta * stock.Beta / stock.ResidualVariance;
             spread += stock.Beta * stock.Beta / stock.ResidualVariance;
-            var candidate = input.MarketVariance * excess / (1 + input.MarketVariance * spread);
-            if (treynor > candidate && (included == 0 || candidate > cutOff)) (cutOff, included) = (candidate, i + 1);
+            var next = input.MarketVariance * excess / (1 + input.MarketVariance * spread);
+            if (value <= next) break;
+            cutOff = next;
         }
 
-        return (cutOff, included);
+        return Shares.Of(ranked.Select(s => (s.Stock.Ticker, s.Stock.Beta / s.Stock.ResidualVariance * (s.Value - cutOff))));
     }
 }

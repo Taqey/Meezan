@@ -6,6 +6,7 @@ public sealed record AssumptionsDto(
     decimal Inflation,
     decimal ReferenceRate,
     IReadOnlyDictionary<AssetClass, decimal> Returns,
+    IReadOnlyDictionary<string, RateDto> Rates,
     decimal? Gold21 = null,
     decimal? Gold24 = null,
     DateOnly? GoldOn = null,

@@ -107,6 +107,7 @@
   <data name="PurificationRule" xml:space="preserve"><value>راجع أرقام التطهير.</value></data>
   <data name="PicksRule" xml:space="preserve"><value>اختار لحد 20 سهم.</value></data>
   <data name="OptimizeRule" xml:space="preserve"><value>اختار سهمين على الأقل، ليهم تاريخ أسعار كفاية.</value></data>
+  <data name="MarketHistoryMissing" xml:space="preserve"><value>تاريخ مؤشر EGX 30 مش متاح دلوقتي، ومن غيره مفيش حساب.</value></data>
   <data name="CapRule" xml:space="preserve"><value>أقصى نسبة للسهم من 10% لـ 100%.</value></data>
   <data name="AlertRuleMessage" xml:space="preserve"><value>راجع التنبيه: السعر أو الشرط.</value></data>
   <data name="AlertsRule" xml:space="preserve"><value>تقدر تعمل لحد 50 تنبيه.</value></data>

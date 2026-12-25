@@ -1,10 +1,10 @@
 import { roundMoney } from '../money/roundMoney';
 
-interface Input { salaryAbroad: number; livingAbroad: number; exchangeRate: number; oneTimeCosts: number; months: number; salaryHome: number; livingHome: number }
+interface Input { salaryAbroad: number; livingAbroad: number; exchangeRate: number; homeWhileAway: number; oneTimeCosts: number; months: number; salaryHome: number; livingHome: number }
 
-/** What is left at the end of both ways, in pounds. Abroad is typed in its own currency. */
-export function abroadOrStay({ salaryAbroad, livingAbroad, exchangeRate, oneTimeCosts, months, salaryHome, livingHome }: Input) {
-  const monthlyAbroad = (salaryAbroad - livingAbroad) * exchangeRate;
+/** What is left at the end of both ways, in pounds. Abroad is typed in its own currency. homeWhileAway is what the family here keeps spending. */
+export function abroadOrStay({ salaryAbroad, livingAbroad, exchangeRate, homeWhileAway, oneTimeCosts, months, salaryHome, livingHome }: Input) {
+  const monthlyAbroad = (salaryAbroad - livingAbroad) * exchangeRate - homeWhileAway;
   const monthlyHome = salaryHome - livingHome;
   const more = monthlyAbroad - monthlyHome;
   const abroadEnd = monthlyAbroad * months - oneTimeCosts;

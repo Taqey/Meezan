@@ -2,7 +2,6 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
-using Meezan.Application.Features.Watchlist.Common.Dtos;
 using Meezan.Domain.Enums.Stocks;
 using Meezan.Domain.Services.Stocks;
 
@@ -12,8 +11,7 @@ public sealed class GetChartQueryHandler(IPriceSeriesReadService prices, IStockE
 {
     public async Task<ApiResponse<ChartDto>> Handle(GetChartQuery request, CancellationToken cancellationToken)
     {
-        var kind = request.Kind == FavouriteKind.Stock ? PriceSeriesKind.Stock : PriceSeriesKind.Fund;
-        var code = request.Code.ToUpperInvariant();
+        var (kind, code) = (request.Kind, request.Code.ToUpperInvariant());
         var span = Enum.Parse<ChartSpan>(request.Range.ToString());
         if (await prices.GetSpanAsync(kind, code, cancellationToken) is not { } known || !PriceChart.Offered(known.First, known.Previous, known.Last).Contains(span)) return ApiResponse<ChartDto>.NotFound(Messages.ChartRangeEmpty);
 

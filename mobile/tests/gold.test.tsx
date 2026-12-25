@@ -60,7 +60,7 @@ describe('gold', () => {
   it('never asks for the gold price in zakat, and has no answer without it', async () => {
     expect(toolFields.zak.map((f) => f.key)).toEqual(['a', 'd']);
     const zakat = async (assumptions: object | undefined) => (await renderHook(() => useToolResult({ assumptions, debtYear: 0, debtAll: 0 } as unknown as MyMoney))).result.current('zak', { a: 500000, d: 0, g: 1 });
-    expect((await zakat(GOLD)).value).toBe(12500);
+    expect((await zakat({ ...GOLD, rates: {} })).value).toBe(12500);
     expect((await zakat(undefined)).value).toBe(0);
   });
 });

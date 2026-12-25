@@ -26,6 +26,15 @@ public sealed class ReferenceTests(ApiHost host) : AdminTest(host)
         }
     }
 
+    [Fact]
+    public async Task The_tools_get_each_rate_with_its_date_and_never_a_zero_for_a_missing_one()
+    {
+        var rates = (await Guest().GetAsync("/assumptions")).Ok().Data.GetProperty("rates");
+        Assert.Equal(26.5m, rates.GetProperty("bill364").GetProperty("value").GetDecimal());
+        Assert.Equal(MarketRows.LastDay.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), rates.GetProperty("usd").GetProperty("on").GetString());
+        Assert.False(rates.TryGetProperty("certificate", out _));
+    }
+
     [Theory]
     [InlineData("inflation", -1, "2026-12-10", "x", HttpStatusCode.BadRequest)]
     [InlineData("inflation", 5, "2027-12-10", "x", HttpStatusCode.BadRequest)]
