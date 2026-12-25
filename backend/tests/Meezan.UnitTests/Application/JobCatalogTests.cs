@@ -11,6 +11,14 @@ public sealed class JobCatalogTests
     public void Funds_have_two_jobs_every_night() =>
         Assert.Equal([("fund-prices", "0 1 * * *"), ("new-funds", "30 1 * * *")], JobCatalog.All.Where(x => x.Name.Contains("fund")).Select(x => (x.Name, x.DefaultSchedule)));
 
+    [Theory]
+    [InlineData("2026-12-25T07:59:50", "2026-12-24T20:00:10", false)]
+    [InlineData("2026-12-25T08:00:10", "2026-12-24T20:00:10", true)] // 10:00 in Cairo.
+    [InlineData("2026-12-25T10:50:00", "2026-12-24T20:00:10", true)] // Asleep at 10:00, back at 12:50.
+    [InlineData("2026-12-25T10:50:00", "2026-12-25T08:00:10", false)]
+    [InlineData("2026-12-25T23:30:00", "2026-12-25T17:00:10", false)] // More than three hours after 22:00: morning reads it.
+    public void Gold_is_read_five_times_a_day(string now, string lastRun, bool expected) => Assert.Equal(expected, IsDue(now, Utc(lastRun), SyncNames.Gold));
+
     [Fact]
     public void Every_schedule_can_be_read() => Assert.All(JobCatalog.All, job => Assert.NotNull(CronSchedule.TryParse(job.DefaultSchedule)));
 
@@ -30,9 +38,9 @@ public sealed class JobCatalogTests
     [InlineData("2026-12-25T08:01:00", "2026-12-25T08:00:05", false)]
     public void A_missed_night_is_read_once_when_the_machine_is_back(string now, string lastRun, bool expected) => Assert.Equal(expected, IsDue(now, Utc(lastRun)));
 
-    private static bool IsDue(string now, DateTime lastRun)
+    private static bool IsDue(string now, DateTime lastRun, string name = SyncNames.FundPrices)
     {
-        var job = JobCatalog.Find(SyncNames.FundPrices)!;
+        var job = JobCatalog.Find(name)!;
         return JobTiming.IsDue(new JobSetting { Name = job.Name, Schedule = job.DefaultSchedule, IsEnabled = true, UpdatedAt = Utc("2026-12-01T00:00:00"), LastRunAt = lastRun }, Utc(now), job.CatchUp);
     }
 

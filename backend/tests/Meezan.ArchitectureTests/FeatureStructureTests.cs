@@ -87,7 +87,7 @@ public sealed partial class FeatureStructureTests
     private static partial Regex Namespace();
 
     /// <summary>Thndr and Musaffa are not here: they are Shariah opinions the user reads, not places we take prices from.</summary>
-    [GeneratedRegex(@"snduk|\bstarta|trading.?view|mubasher", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"snduk|isagha\.|gold-price-today|\bstarta|trading.?view|mubasher", RegexOptions.IgnoreCase)]
     private static partial Regex Site();
 
     [GeneratedRegex(@"V\d+\b")]

@@ -32,6 +32,7 @@
     <!-- Real pages of 24 December 2026, cut to what is read. -->
     <None Include="Cases\fund-page.html" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Cases\fund-list.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Cases\gold-page.html" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

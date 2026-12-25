@@ -4,6 +4,7 @@ using Meezan.Application.Common.Interfaces.Jobs;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Infrastructure.BackgroundJobs;
 using Meezan.Infrastructure.DataSources.Funds;
+using Meezan.Infrastructure.DataSources.Gold;
 using Meezan.Infrastructure.DataSources.Http;
 using Meezan.Infrastructure.DataSources.Indices.MemberFiles;
 using Meezan.Infrastructure.DataSources.Indices.Values;
@@ -50,6 +51,7 @@ public static class DependencyInjection
         AddClient<StockQuoteTableSource>(services);
         AddClient<StockPageClient>(services);
         services.AddHttpClient<FundPageClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>(); // A page is 300 KB, so it is not kept.
+        services.AddHttpClient<GoldPageClient>(http => http.Timeout = SourceTimeout).AddHttpMessageHandler<SourceGate>(); // Nor is this one, five times a day.
         AddClient<ShariahApiClient>(services);
         services.AddSingleton<IIndexValueSocket, IndexValueSocket>();
         services.AddTransient<IStockQuoteSource, StockQuoteSource>();
@@ -61,6 +63,8 @@ public static class DependencyInjection
         services.AddTransient<IFundSource, FundSource>();
         services.AddTransient<IPriceGaps, PriceGaps>();
         services.AddTransient<IFoundFunds, FoundFunds>();
+        services.AddTransient<IGoldSource, GoldSource>();
+        services.AddTransient<IGoldHistory, GoldHistory>();
         services.AddTransient<IShariahSource, ShariahSource>();
     }
 

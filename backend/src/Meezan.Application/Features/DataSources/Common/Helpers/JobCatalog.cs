@@ -1,6 +1,7 @@
 using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
 using Meezan.Application.Features.DataSources.Commands.FillStockHistory;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
+using Meezan.Application.Features.DataSources.Commands.RefreshGold;
 using Meezan.Application.Features.DataSources.Commands.RefreshIndices;
 using Meezan.Application.Features.DataSources.Commands.RefreshShariah;
 using Meezan.Application.Features.DataSources.Commands.RefreshStockFundamentals;
@@ -14,6 +15,7 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 /// </summary>
 public static class JobCatalog
 {
+    private static readonly TimeSpan ThreeHours = TimeSpan.FromHours(3);
     private static readonly TimeSpan SixHours = TimeSpan.FromHours(6);
 
     /// <summary>A night missed because the machine was off is read when it comes back, up to an hour before the next one.</summary>
@@ -24,6 +26,7 @@ public static class JobCatalog
         new(SyncNames.Quotes, "0 16 * * 0-4", () => new RefreshStockQuotesCommand(), SixHours),
         new(SyncNames.StockHistory, "0 9 * * 6", () => new FillStockHistoryCommand(), SixHours),
         new(SyncNames.Indices, "10 16 * * 0-4", () => new RefreshIndicesCommand(), SixHours),
+        new(SyncNames.Gold, "0 10,13,16,19,22 * * *", () => new RefreshGoldCommand(), ThreeHours),
         new(SyncNames.Accounts, "0 9 1 1,4,7,10 *", () => new RefreshStockFundamentalsCommand(), SixHours),
         new(SyncNames.Shariah, "0 6 1 1,4,7,10 *", () => new RefreshShariahCommand(), SixHours),
         new(SyncNames.FundPrices, "0 1 * * *", () => new RefreshFundPricesCommand(), RestOfTheDay),
