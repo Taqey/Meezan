@@ -16,8 +16,15 @@ import { MockError } from '../MockError';
 import type { MockState } from '../MockState';
 import { nextStepOf, pendingSteps, picture, QUESTIONS, rateOf, tasksOf, topDebt, usualIncome } from '../money';
 
+const dated = (value: number, on = '2026-12-24') => ({ value, on });
+/** The values of backend/tools/sql/tool-rates.sql. */
+const toolRates: AssumptionsDto['rates'] = {
+  inflation: dated(13.9, '2026-12-23'), safeReturn: dated(20, '2026-12-23'), fixedIncome: dated(21, '2026-12-23'), certificate: dated(18.75), schoolFees: dated(10, '2026-12-20'),
+  bill91: dated(25.161, '2026-12-20'), bill182: dated(25.806), bill273: dated(26.331, '2026-12-20'), bill364: dated(26.517), usd: dated(53.85), eur: dated(57.47), sar: dated(14.35), aed: dated(14.66), kwd: dated(173.71),
+};
+
 /** Placeholders until the owner sets them in admin. */
-export const assumptions: AssumptionsDto = { inflation: 13.9, referenceRate: 20, returns: { core: 30, sat: 30, balanced: 25, fi: 21, capital_preservation: 21, gold: 15 }, gold21: 5600, gold24: 6400, goldOn: '2026-12-23', goldSource: 'Masrawy' };
+export const assumptions: AssumptionsDto = { inflation: 13.9, referenceRate: 20, returns: { core: 30, sat: 30, balanced: 25, fi: 21, capital_preservation: 21, gold: 15 }, rates: toolRates, gold21: 5600, gold24: 6400, goldOn: '2026-12-23', goldSource: 'Masrawy' };
 
 const isShariah = (s: MockState) => s.answers.sh === 'sh';
 let last = 50_000;

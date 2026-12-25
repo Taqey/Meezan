@@ -50,7 +50,7 @@ Public: everything under `/market`, `/legal`, `/assumptions`. Everything else ne
 | GET `/assistant/funds/{bucket}` | FundPickDto[] (6) |
 | POST `/assistant/purchases` | PurchaseBody → `{ id }` |
 | GET, POST `/assistant/decisions`; DELETE `/assistant/decisions/{id}` | SavedDecisionDto[]; SaveDecisionBody |
-| GET `/assumptions` | AssumptionsDto |
+| GET `/assumptions` | AssumptionsDto. `rates` holds the constants the tools name in their result, each with its value and date; one the admin has not set is left out, and the tool then asks for it: `inflation`, `safeReturn` (after tax), `fixedIncome`, `certificate`, `bill91` `bill182` `bill273` `bill364` (before tax), `usd` `eur` `sar` `aed` `kwd` (pounds for one unit, the price banks buy at), `schoolFees` |
 | GET `/market/stocks` | StockQuery → PageDto<StockRowDto> |
 | GET `/market/stocks/facets` | same filters → StockFacetsDto |
 | GET `/market/stocks/{ticker}`, `/chart?range`, `/shariah`, `/sector-medians` | StockDetailDto, ChartDto, ShariahReportDto, SectorMediansDto |

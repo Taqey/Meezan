@@ -30,7 +30,7 @@ cd mobile; $env:EXPO_PUBLIC_API='mock'; npx expo start
 | Cache | Memory plus optional Redis. Personal data never leaves memory |
 | Handlers | The 171 old ones are gone, replaced by 153 new ones. Reads use Dapper, writes use EF Core through `IUnitOfWork` |
 | Prototype screens | All built: sign-in, home, expenses, assistant and investing, markets, decisions, profile. Arabic and English, light and dark |
-| Extras from `CLAUDE.md` | Favourites and alerts, financial health, dividend purification, comparison, stress test, time machine, plan as PDF, and 15 more decision tools (26 in total) |
+| Extras from `CLAUDE.md` | Favourites and alerts, financial health, dividend purification, comparison, stress test, time machine, plan as PDF, and 14 more decision tools (25 open; «أشغّل العربية؟» waits for data) |
 | Moving old users | The tool is ready, tested on made-up data only |
 
 ### Response sizes

@@ -36,7 +36,7 @@ public static class MarketRows
         AddFunds(sql, egx33);
         sql.AddRange(
             Assumption(AssumptionKeys.Inflation, 13.9m), Assumption(AssumptionKeys.ReferenceRate, 20), Assumption(AssumptionKeys.RiskFreeNet, 20),
-            Assumption("return.core", 30), Assumption("return.sat", 30), Assumption("return.balanced", 25), Assumption("return.fi", 21), Assumption("return.capital_preservation", 21), Assumption("return.gold", 15),
+            Assumption("return.core", 30), Assumption("return.sat", 30), Assumption("return.balanced", 25), Assumption("return.fi", 21), Assumption("return.capital_preservation", 21), Assumption("return.gold", 15), Assumption("bill.364", 26.5m), Assumption("fx.usd", 53.85m),
             new GoldQuote { Karat = 21, PricePerGram = 5600, PricedOn = LastDay, Source = "Test", UpdatedAt = Now });
         await sql.SaveChangesAsync();
 

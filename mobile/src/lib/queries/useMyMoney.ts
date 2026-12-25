@@ -46,6 +46,8 @@ export function useMyMoney() {
     reserve: monthlyReserve,
     /** The emergency fund. */
     usable,
+    /** The emergency fund with what can be taken out in days: no certificates, gold or shares. */
+    reachable: reachable + usable,
     safeMonths: emergency.months,
     pounds: of('cash') + of('certificate') + usable,
     foreign: of('currency'),

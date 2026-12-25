@@ -16,13 +16,18 @@ import { useLocale } from '@/providers/useLocale';
 import type { ToolInputs } from './toolInputsStore';
 import type { ToolKey } from './toolList';
 import type { ToolResult } from './toolResult';
+import { useEvenAt } from './useEvenAt';
 import { useMoreResults } from './useMoreResults';
 import type { MyMoney } from '@/lib/queries/useMyMoney';
+
+/** The share of the capital that can be spent every year. A rule from US studies, named in the result. */
+const WITHDRAWAL = 4;
 
 /** Turns the shared engines' numbers into one sentence, one figure and a few facts. */
 export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) => ToolResult {
   const { t, count } = useLocale();
   const more = useMoreResults(my);
+  const evenAt = useEvenAt(my);
   const n = (v: number) => isolate(formatNumber(Math.round(v)));
   const p = (v: number) => isolate(formatPercent(v, { digits: 1 }));
   return (tool, i) => {
@@ -56,12 +61,14 @@ export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) 
         return { title: t('tool.debt.after'), value: r.months ?? 0, unit: t('decisions.unit.months'), note: v('x') ? t('tool.debt.faster', { time: count('month', r.monthsWithExtra ?? 0) }) : undefined, facts: [[t('tool.debt.interest'), n(r.interest ?? 0)], ...(v('x') ? [[t('tool.debt.saved'), n(r.interestSaved ?? 0)] as [string, string]] : [])] };
       }
       case 'cert': {
-        const r = breakCertificate({ amount: v('a'), rate: v('r'), monthsLeft: v('m'), penaltyPercent: v('p'), newRate: v('w') });
-        return { title: t(r.difference > 0 ? 'tool.cert.breakWins' : 'tool.cert.keepWins'), value: Math.abs(r.difference), note: t('tool.cert.until'), facts: [[t('tool.cert.keepGain'), n(r.keepGain)], [t('tool.cert.breakGain'), n(r.breakGain)]] };
+        const r = breakCertificate({ amount: v('a'), rate: v('r'), monthsLeft: v('m'), refund: v('b'), newRate: v('w') });
+        const lost: [string, string][] = r.lost > 0 ? [[t('tool.cert.lost'), n(r.lost)]] : [];
+        return { title: t(r.difference > 0 ? 'tool.cert.breakWins' : 'tool.cert.keepWins'), value: Math.abs(r.difference), note: r.rateNeeded !== undefined && r.rateNeeded > 0 ? t('tool.cert.needed', { n: p(r.rateNeeded) }) : t('tool.cert.until'), facts: [[t('tool.cert.keepGain'), n(r.keepGain)], [t('tool.cert.breakGain'), n(r.breakGain)], ...lost] };
       }
       case 'rent': {
-        const r = rentOrBuy({ price: v('p'), monthlyRent: v('m'), growthPercent: v('g'), returnPercent: v('r') });
-        return { title: t(r.difference > 0 ? 'tool.rent.rentWins' : 'tool.rent.buyWins'), value: Math.abs(r.difference), note: t('tool.rent.yield', { n: p(r.rentYield) }), facts: [[t('tool.rent.buyGain'), n(r.buyGain)], [t('tool.rent.rentGain'), n(r.rentGain)]] };
+        const r = rentOrBuy({ price: v('p'), monthlyRent: v('m'), returnPercent: v('r') });
+        const facts: [string, string][] = [[t('tool.rent.saved'), n(r.rentSaved)], [t('tool.rent.rentGain'), n(r.rentGain)], [t('tool.rent.yield'), p(r.rentYield)]];
+        return { ...evenAt(r.growthNeeded, t('tool.rent.wins'), t('tool.rent.better'), t('tool.rent.anyway')), facts };
       }
       case 'goal': {
         const r = goalSaving({ cost: v('t'), months: v('k'), saved: v('h'), inflation: v('i') });
@@ -79,8 +86,8 @@ export function useToolResult(my: MyMoney): (tool: ToolKey, inputs: ToolInputs) 
         return { title: t('tool.inf.worth'), value: r.worth, bad: true, note: t('tool.inf.today'), facts: [[t('tool.inf.lost'), n(r.lost)], [t('tool.inf.needed'), n(r.needed)]] };
       }
       case 'free': {
-        const r = financialIndependence({ monthlySpending: v('m'), withdrawalRate: v('r'), savings: my.savings });
-        return { title: t('tool.free.need'), value: r.target, note: t('tool.free.have', { n: p(r.reachedPercent) }), facts: [[t('tool.free.yearly'), n(r.yearlySpending)], [t('tool.free.savings'), n(my.savings)]] };
+        const r = financialIndependence({ monthlySpending: v('m'), withdrawalRate: WITHDRAWAL, savings: my.savings });
+        return { title: t('tool.free.need'), value: r.target, note: t('tool.free.have', { n: p(r.reachedPercent) }), facts: [[t('tool.free.yearly'), n(r.yearlySpending)], [t('tool.free.r'), p(WITHDRAWAL)], [t('tool.free.savings'), n(my.savings)]] };
       }
       case 'zak': {
         if (!v('g')) return { title: t('tool.zak.noGold'), value: 0, note: t('tool.zak.noGoldNote'), facts: [] };
