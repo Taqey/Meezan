@@ -88,6 +88,8 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
         Assert.Equal(2, (await Guest().GetAsync("/market/funds/F1/chart?range=day")).Ok().Data.GetProperty("t").GetArrayLength());
         (await Guest().GetAsync("/market/stocks/AAA0/chart?range=fiveYears")).Expect(HttpStatusCode.NotFound);
         (await Guest().GetAsync("/market/stocks/AAA2/chart")).Expect(HttpStatusCode.NotFound);
+        Assert.InRange((await Guest().GetAsync("/market/indices/egx30/chart?range=year")).Ok().Data.GetProperty("t").GetArrayLength(), 200, 250);
+        (await Guest().GetAsync("/market/indices/EGX33/chart")).Expect(HttpStatusCode.NotFound);
     }
 
     [Fact]

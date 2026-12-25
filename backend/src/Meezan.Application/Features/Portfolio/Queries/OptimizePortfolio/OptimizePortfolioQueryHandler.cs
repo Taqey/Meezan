@@ -2,7 +2,9 @@ using MediatR;
 using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
+using Meezan.Application.Features.Portfolio.Common.Helpers;
 using Meezan.Domain.Services.Portfolio;
+using Meezan.Domain.Services.Stocks;
 
 namespace Meezan.Application.Features.Portfolio.Queries.OptimizePortfolio;
 
@@ -11,22 +13,17 @@ public sealed class OptimizePortfolioQueryHandler(IPortfolioReadService portfoli
     public async Task<ApiResponse<OptimizeDto>> Handle(OptimizePortfolioQuery request, CancellationToken cancellationToken)
     {
         var body = request.Body;
-        var tickers = body.Tickers.Select(t => t.ToUpperInvariant()).Distinct().ToList();
-        var risk = await portfolio.GetRiskAsync(tickers, cancellationToken);
+        if (await portfolio.GetRiskAsync([.. body.Tickers.Select(t => t.ToUpperInvariant()).Distinct()], cancellationToken) is not { } risk) return ApiResponse<OptimizeDto>.Failure(Messages.MarketHistoryMissing, ErrorType.Unprocessable);
+
         var safeRate = (await assumptions.GetAsync(cancellationToken)).RiskFreeNet;
-        if (PortfolioOptimizer.Optimize(new(risk.Stocks, risk.MarketVariance, (double)safeRate / 100, body.Amount, (double)body.CapPercent)) is not { } best)
+        var input = new PortfolioInput(risk.Stocks, risk.MarketVariance, YearlyRate.ToModel((double)safeRate / 100), body.Amount, (double)body.CapPercent, risk.Correlation);
+        if (PortfolioOptimizer.Optimize(input) is not { } single || PortfolioOptimizer.Optimize(input with { Model = PortfolioModel.ConstantCorrelation }) is not { } together)
         {
             return ApiResponse<OptimizeDto>.Failure(Messages.OptimizeRule, ErrorType.Unprocessable);
         }
 
         var names = (await stocks.GetAllAsync(cancellationToken)).ToDictionary(s => s.Ticker, s => s.Name);
-        return ApiResponse<OptimizeDto>.Success(new(
-            best.Used,
-            best.Cash,
-            [.. best.Rows.Select(r => new OptimizeRowDto(r.Ticker, names.GetValueOrDefault(r.Ticker, r.Ticker), (decimal)r.Percent, r.Shares, r.Cost))],
-            (decimal)best.Volatility,
-            (decimal)best.Sharpe,
-            best.Fallback,
-            [.. tickers.Except(risk.Stocks.Select(s => s.Ticker))]), Messages.Done);
+        var (first, second) = (OptimizeModels.ToDto(single, names), OptimizeModels.ToDto(together, names));
+        return ApiResponse<OptimizeDto>.Success(new(first.Used, first.Cash, first.Rows, first.ExpectedReturn, first.Volatility, first.Sharpe, first.Fallback, [.. risk.Refused.Keys], second, Refusals.Of(risk, names), safeRate), Messages.Done);
     }
 }

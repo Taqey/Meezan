@@ -42,6 +42,12 @@ public sealed class Publisher(PublishOptions options)
             return;
         }
 
+        if (options.Indices)
+        {
+            await new IndexPublisher(new MeezanMongoContext(new MongoClient(PublishOptions.LocalMongo), PublishOptions.LocalMongoDatabase), mongo).RunAsync(options.Write, output, cancellationToken);
+            return;
+        }
+
         if (!options.Write)
         {
             foreach (var table in Tables) output.WriteLine($"  {table}: {await CountAsync(from, null, table, cancellationToken)}");

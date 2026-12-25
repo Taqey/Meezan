@@ -18,7 +18,7 @@ import type { StockQuery } from '@meezan/core/contracts/market/StockQuery';
 import type { StockRowDto } from '@meezan/core/contracts/market/StockRowDto';
 import { api } from '@/lib/apiClient';
 
-type Kind = 'stocks' | 'funds';
+type Kind = 'stocks' | 'funds' | 'indices';
 
 export const marketApi = {
   search: (q: string, signal?: AbortSignal) => api.get<SearchDto>('/market/search', { query: { q }, signal }),

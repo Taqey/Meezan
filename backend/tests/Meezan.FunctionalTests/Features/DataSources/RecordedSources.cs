@@ -7,7 +7,7 @@ using System.Text;
 namespace Meezan.FunctionalTests.Features.DataSources;
 
 /// <summary>Stands where the internet would be. It answers with recorded text and 404 for the rest.</summary>
-public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket, IStockHistorySource
+public sealed class RecordedSources : HttpMessageHandler, IIndexValueSocket, IStockHistorySource, IIndexHistorySource
 {
     private readonly Dictionary<string, string> _answers = [];
 

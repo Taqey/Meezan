@@ -107,6 +107,7 @@ It works for a few minutes. If you did not ask for it, your password has not cha
   <data name="PurificationRule" xml:space="preserve"><value>Check the purification numbers.</value></data>
   <data name="PicksRule" xml:space="preserve"><value>Choose up to 20 stocks.</value></data>
   <data name="OptimizeRule" xml:space="preserve"><value>Choose at least two stocks with enough price history.</value></data>
+  <data name="MarketHistoryMissing" xml:space="preserve"><value>The history of EGX 30 is not available now, and nothing can be worked out without it.</value></data>
   <data name="CapRule" xml:space="preserve"><value>The cap for one stock is from 10% to 100%.</value></data>
   <data name="AlertRuleMessage" xml:space="preserve"><value>Check the alert: the price or the condition.</value></data>
   <data name="AlertsRule" xml:space="preserve"><value>You can have up to 50 alerts.</value></data>

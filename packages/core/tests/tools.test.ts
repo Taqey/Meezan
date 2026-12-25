@@ -9,6 +9,7 @@ import { goalSaving } from '../src/tools/goalSaving';
 import { inflationErosion } from '../src/tools/inflationErosion';
 import { optimizePortfolio } from '../src/tools/optimizePortfolio';
 import { purification } from '../src/tools/purification';
+import { rankStocks } from '../src/tools/rankStocks';
 import { rentOrBuy } from '../src/tools/rentOrBuy';
 import { trueLoanRate } from '../src/tools/trueLoanRate';
 import { zakat } from '../src/tools/zakat';
@@ -28,4 +29,5 @@ runCases(cases, {
   financialIndependence,
   purification,
   optimizePortfolio,
+  rankStocks,
 });

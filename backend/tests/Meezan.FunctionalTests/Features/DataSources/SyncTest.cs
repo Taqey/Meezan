@@ -25,6 +25,7 @@ public abstract class SyncTest : AdminTest, IAsyncLifetime
         services.Replace(ServiceDescriptor.Singleton(new SourcePace(TimeSpan.Zero)));
         services.Replace(ServiceDescriptor.Singleton<IIndexValueSocket>(Sources));
         services.Replace(ServiceDescriptor.Singleton<IStockHistorySource>(Sources));
+        services.Replace(ServiceDescriptor.Singleton<IIndexHistorySource>(Sources));
         services.ConfigureAll<HttpClientFactoryOptions>(options => options.HttpMessageHandlerBuilderActions.Add(handlers => handlers.PrimaryHandler = Sources));
     }));
 

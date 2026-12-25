@@ -1,4 +1,5 @@
 using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
+using Meezan.Application.Features.DataSources.Commands.FillIndexHistory;
 using Meezan.Application.Features.DataSources.Commands.FillStockHistory;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Application.Features.DataSources.Commands.RefreshIndices;
@@ -22,6 +23,7 @@ public static class JobCatalog
     public static IReadOnlyList<JobDefinition> All { get; } =
     [
         new(SyncNames.Quotes, "0 16 * * 0-4", () => new RefreshStockQuotesCommand(), SixHours),
+        new(SyncNames.IndexHistory, "50 8 * * 6", () => new FillIndexHistoryCommand(), SixHours),
         new(SyncNames.StockHistory, "0 9 * * 6", () => new FillStockHistoryCommand(), SixHours),
         new(SyncNames.Indices, "10 16 * * 0-4", () => new RefreshIndicesCommand(), SixHours),
         new(SyncNames.Accounts, "0 9 1 1,4,7,10 *", () => new RefreshStockFundamentalsCommand(), SixHours),

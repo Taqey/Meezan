@@ -33,6 +33,27 @@ public sealed class PortfolioTests(ApiHost host) : ApiTest(host)
         Assert.All(rows, r => Assert.InRange(r.Number("percent"), 0, 40));
         Assert.Equal(split.Number("used"), rows.Sum(r => r.Number("cost")));
         Assert.InRange(split.Number("volatility"), 1, 100);
+
+        var other = split.GetProperty("correlated");
+        Assert.Equal(3, other.GetProperty("rows").GetArrayLength());
+        Assert.Equal(10000, other.Number("used") + other.Number("cash"));
+        Assert.Equal(("AAA2", "noHistory"), (split.GetProperty("refused")[0].Text("ticker"), split.GetProperty("refused")[0].Text("reason")));
+        Assert.Equal(20, split.Number("safeRate"));
+    }
+
+    [Fact]
+    public async Task The_users_own_picks_are_put_in_the_order_of_the_calculation()
+    {
+        var caller = await SignUpAsync();
+
+        var data = (await caller.PostAsync("/portfolio/rank", new { tickers = new[] { "aaa0", "AAA1", "AAA7", "AAA2" } })).Ok().Data;
+
+        var rows = data.GetProperty("rows").EnumerateArray().ToList();
+        Assert.Equal(["AAA0", "AAA1", "AAA7"], rows.Select(r => r.Text("ticker")).Order());
+        Assert.Equal(rows.Select(r => r.Number("reward")).OrderDescending(), rows.Select(r => r.Number("reward")));
+        Assert.All(rows, r => Assert.InRange(r.Number("volatility"), 1, 100));
+        Assert.Equal("AAA2", Assert.Single(data.GetProperty("refused").EnumerateArray()).Text("ticker"));
+        (await Guest().PostAsync("/portfolio/rank", new { tickers = new[] { "AAA0" } })).Expect(HttpStatusCode.Unauthorized);
     }
 
     [Fact]

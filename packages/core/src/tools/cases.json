@@ -1113,6 +1113,834 @@
     "capPercent": 40
    },
    "expected": null
+  },
+  {
+   "name": "Elton and Gruber, single index, ten shares",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "S1",
+      "price": 10,
+      "expectedReturn": 0.15,
+      "volatility": 0.07746,
+      "beta": 1,
+      "residualVariance": 0.005
+     },
+     {
+      "ticker": "S2",
+      "price": 10,
+      "expectedReturn": 0.17,
+      "volatility": 0.079057,
+      "beta": 1.5,
+      "residualVariance": 0.004
+     },
+     {
+      "ticker": "S3",
+      "price": 10,
+      "expectedReturn": 0.12,
+      "volatility": 0.054772,
+      "beta": 1,
+      "residualVariance": 0.002
+     },
+     {
+      "ticker": "S4",
+      "price": 10,
+      "expectedReturn": 0.17,
+      "volatility": 0.070711,
+      "beta": 2,
+      "residualVariance": 0.001
+     },
+     {
+      "ticker": "S5",
+      "price": 10,
+      "expectedReturn": 0.11,
+      "volatility": 0.070711,
+      "beta": 1,
+      "residualVariance": 0.004
+     },
+     {
+      "ticker": "S6",
+      "price": 10,
+      "expectedReturn": 0.11,
+      "volatility": 0.072457,
+      "beta": 1.5,
+      "residualVariance": 0.003
+     },
+     {
+      "ticker": "S7",
+      "price": 10,
+      "expectedReturn": 0.11,
+      "volatility": 0.089443,
+      "beta": 2,
+      "residualVariance": 0.004
+     },
+     {
+      "ticker": "S8",
+      "price": 10,
+      "expectedReturn": 0.07,
+      "volatility": 0.047329,
+      "beta": 0.8,
+      "residualVariance": 0.0016
+     },
+     {
+      "ticker": "S9",
+      "price": 10,
+      "expectedReturn": 0.07,
+      "volatility": 0.054772,
+      "beta": 1,
+      "residualVariance": 0.002
+     },
+     {
+      "ticker": "S10",
+      "price": 10,
+      "expectedReturn": 0.056,
+      "volatility": 0.030984,
+      "beta": 0.6,
+      "residualVariance": 0.0006
+     }
+    ],
+    "marketVariance": 0.001,
+    "riskFree": 0.05,
+    "amount": 100000,
+    "capPercent": 100
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "S4",
+      "percent": 28.3,
+      "shares": 2833,
+      "cost": 28330.0
+     },
+     {
+      "ticker": "S2",
+      "percent": 24.7,
+      "shares": 2466,
+      "cost": 24660.0
+     },
+     {
+      "ticker": "S1",
+      "percent": 23.5,
+      "shares": 2347,
+      "cost": 23470.0
+     },
+     {
+      "ticker": "S3",
+      "percent": 20.0,
+      "shares": 1998,
+      "cost": 19980.0
+     },
+     {
+      "ticker": "S5",
+      "percent": 3.5,
+      "shares": 354,
+      "cost": 3540.0
+     },
+     {
+      "ticker": "S6",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "S7",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "S8",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "S9",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "S10",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99980.0,
+    "cash": 20.0,
+    "expectedReturn": 15.32,
+    "volatility": 5.16,
+    "sharpe": 2.0,
+    "fallback": false
+   }
+  },
+  {
+   "name": "Elton and Gruber, constant correlation, twelve shares",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "C1",
+      "price": 10,
+      "expectedReturn": 0.29,
+      "volatility": 0.03,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C2",
+      "price": 10,
+      "expectedReturn": 0.19,
+      "volatility": 0.02,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C3",
+      "price": 10,
+      "expectedReturn": 0.29,
+      "volatility": 0.04,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C4",
+      "price": 10,
+      "expectedReturn": 0.35,
+      "volatility": 0.06,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C5",
+      "price": 10,
+      "expectedReturn": 0.14,
+      "volatility": 0.02,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C6",
+      "price": 10,
+      "expectedReturn": 0.21,
+      "volatility": 0.04,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C7",
+      "price": 10,
+      "expectedReturn": 0.26,
+      "volatility": 0.06,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C8",
+      "price": 10,
+      "expectedReturn": 0.14,
+      "volatility": 0.03,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C9",
+      "price": 10,
+      "expectedReturn": 0.15,
+      "volatility": 0.05,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C10",
+      "price": 10,
+      "expectedReturn": 0.09,
+      "volatility": 0.02,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C11",
+      "price": 10,
+      "expectedReturn": 0.11,
+      "volatility": 0.04,
+      "beta": 1,
+      "residualVariance": 0.0004
+     },
+     {
+      "ticker": "C12",
+      "price": 10,
+      "expectedReturn": 0.08,
+      "volatility": 0.03,
+      "beta": 1,
+      "residualVariance": 0.0004
+     }
+    ],
+    "marketVariance": 0.001,
+    "riskFree": 0.05,
+    "amount": 100000,
+    "capPercent": 100,
+    "correlation": 0.5,
+    "model": "constantCorrelation"
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "C1",
+      "percent": 46.3,
+      "shares": 4631,
+      "cost": 46310.0
+     },
+     {
+      "ticker": "C2",
+      "percent": 44.2,
+      "shares": 4421,
+      "cost": 44210.0
+     },
+     {
+      "ticker": "C3",
+      "percent": 9.5,
+      "shares": 947,
+      "cost": 9470.0
+     },
+     {
+      "ticker": "C4",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C5",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C6",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C7",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C8",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C9",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C10",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C11",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "C12",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99990.0,
+    "cash": 10.0,
+    "expectedReturn": 24.58,
+    "volatility": 2.22,
+    "sharpe": 8.8,
+    "fallback": false
+   }
+  },
+  {
+   "name": "five Egyptian shares, December 2026, single index",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "COMI",
+      "price": 129.97,
+      "expectedReturn": 0.294108,
+      "volatility": 0.26466,
+      "beta": 1.058721,
+      "residualVariance": 0.034291
+     },
+     {
+      "ticker": "ABUK",
+      "price": 69.13,
+      "expectedReturn": 0.09839,
+      "volatility": 0.402166,
+      "beta": 0.593413,
+      "residualVariance": 0.151425
+     },
+     {
+      "ticker": "SWDY",
+      "price": 110.62,
+      "expectedReturn": 0.435144,
+      "volatility": 0.449979,
+      "beta": 1.046658,
+      "residualVariance": 0.168419
+     },
+     {
+      "ticker": "EFIH",
+      "price": 24.01,
+      "expectedReturn": 0.349269,
+      "volatility": 0.39257,
+      "beta": 1.163434,
+      "residualVariance": 0.111393
+     },
+     {
+      "ticker": "ORAS",
+      "price": 710.01,
+      "expectedReturn": 0.373471,
+      "volatility": 0.409663,
+      "beta": 0.628369,
+      "residualVariance": 0.156171
+     }
+    ],
+    "marketVariance": 0.032097,
+    "riskFree": 0.182642,
+    "amount": 100000,
+    "capPercent": 40,
+    "correlation": 0.11953,
+    "model": "singleIndex"
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "SWDY",
+      "percent": 32.7,
+      "shares": 295,
+      "cost": 32632.9
+     },
+     {
+      "ticker": "ORAS",
+      "percent": 29.8,
+      "shares": 41,
+      "cost": 29110.41
+     },
+     {
+      "ticker": "EFIH",
+      "percent": 19.7,
+      "shares": 819,
+      "cost": 19664.19
+     },
+     {
+      "ticker": "COMI",
+      "percent": 17.9,
+      "shares": 137,
+      "cost": 17805.89
+     },
+     {
+      "ticker": "ABUK",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99213.39,
+    "cash": 786.61,
+    "expectedReturn": 37.46,
+    "volatility": 25.69,
+    "sharpe": 0.75,
+    "fallback": false
+   }
+  },
+  {
+   "name": "five Egyptian shares, December 2026, constant correlation",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "COMI",
+      "price": 129.97,
+      "expectedReturn": 0.294108,
+      "volatility": 0.26466,
+      "beta": 1.058721,
+      "residualVariance": 0.034291
+     },
+     {
+      "ticker": "ABUK",
+      "price": 69.13,
+      "expectedReturn": 0.09839,
+      "volatility": 0.402166,
+      "beta": 0.593413,
+      "residualVariance": 0.151425
+     },
+     {
+      "ticker": "SWDY",
+      "price": 110.62,
+      "expectedReturn": 0.435144,
+      "volatility": 0.449979,
+      "beta": 1.046658,
+      "residualVariance": 0.168419
+     },
+     {
+      "ticker": "EFIH",
+      "price": 24.01,
+      "expectedReturn": 0.349269,
+      "volatility": 0.39257,
+      "beta": 1.163434,
+      "residualVariance": 0.111393
+     },
+     {
+      "ticker": "ORAS",
+      "price": 710.01,
+      "expectedReturn": 0.373471,
+      "volatility": 0.409663,
+      "beta": 0.628369,
+      "residualVariance": 0.156171
+     }
+    ],
+    "marketVariance": 0.032097,
+    "riskFree": 0.182642,
+    "amount": 100000,
+    "capPercent": 40,
+    "correlation": 0.11953,
+    "model": "constantCorrelation"
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "COMI",
+      "percent": 29.8,
+      "shares": 229,
+      "cost": 29763.13
+     },
+     {
+      "ticker": "SWDY",
+      "percent": 27.1,
+      "shares": 245,
+      "cost": 27101.9
+     },
+     {
+      "ticker": "ORAS",
+      "percent": 22.6,
+      "shares": 31,
+      "cost": 22010.31
+     },
+     {
+      "ticker": "EFIH",
+      "percent": 20.4,
+      "shares": 848,
+      "cost": 20360.48
+     },
+     {
+      "ticker": "ABUK",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99235.82,
+    "cash": 764.18,
+    "expectedReturn": 36.16,
+    "volatility": 22.03,
+    "sharpe": 0.81,
+    "fallback": false
+   }
+  },
+  {
+   "name": "six with a cap that reaches a share the model left out, single index",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "ORWE",
+      "price": 23.28,
+      "expectedReturn": 0.229799,
+      "volatility": 0.360298,
+      "beta": 0.734385,
+      "residualVariance": 0.113244
+     },
+     {
+      "ticker": "SKPC",
+      "price": 14.5,
+      "expectedReturn": 0.050666,
+      "volatility": 0.35909,
+      "beta": 0.822167,
+      "residualVariance": 0.107955
+     },
+     {
+      "ticker": "MFPC",
+      "price": 35.22,
+      "expectedReturn": 0.155459,
+      "volatility": 0.370492,
+      "beta": 0.700874,
+      "residualVariance": 0.121785
+     },
+     {
+      "ticker": "EGAL",
+      "price": 275.09,
+      "expectedReturn": 0.427785,
+      "volatility": 0.478238,
+      "beta": 0.678523,
+      "residualVariance": 0.215342
+     },
+     {
+      "ticker": "AMOC",
+      "price": 11.09,
+      "expectedReturn": 0.14044,
+      "volatility": 0.363214,
+      "beta": 0.564861,
+      "residualVariance": 0.122483
+     },
+     {
+      "ticker": "ARCC",
+      "price": 55.41,
+      "expectedReturn": 0.435298,
+      "volatility": 0.530797,
+      "beta": 0.347588,
+      "residualVariance": 0.279696
+     }
+    ],
+    "marketVariance": 0.032097,
+    "riskFree": 0.182642,
+    "amount": 100000,
+    "capPercent": 40,
+    "correlation": 0.283226,
+    "model": "singleIndex"
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "EGAL",
+      "percent": 40.0,
+      "shares": 145,
+      "cost": 39888.05
+     },
+     {
+      "ticker": "ARCC",
+      "percent": 40.0,
+      "shares": 721,
+      "cost": 39950.61
+     },
+     {
+      "ticker": "ORWE",
+      "percent": 20.0,
+      "shares": 859,
+      "cost": 19997.52
+     },
+     {
+      "ticker": "SKPC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "MFPC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "AMOC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99836.18,
+    "cash": 163.82,
+    "expectedReturn": 39.12,
+    "volatility": 30.61,
+    "sharpe": 0.68,
+    "fallback": false
+   }
+  },
+  {
+   "name": "six with a cap that reaches a share the model left out, constant correlation",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "ORWE",
+      "price": 23.28,
+      "expectedReturn": 0.229799,
+      "volatility": 0.360298,
+      "beta": 0.734385,
+      "residualVariance": 0.113244
+     },
+     {
+      "ticker": "SKPC",
+      "price": 14.5,
+      "expectedReturn": 0.050666,
+      "volatility": 0.35909,
+      "beta": 0.822167,
+      "residualVariance": 0.107955
+     },
+     {
+      "ticker": "MFPC",
+      "price": 35.22,
+      "expectedReturn": 0.155459,
+      "volatility": 0.370492,
+      "beta": 0.700874,
+      "residualVariance": 0.121785
+     },
+     {
+      "ticker": "EGAL",
+      "price": 275.09,
+      "expectedReturn": 0.427785,
+      "volatility": 0.478238,
+      "beta": 0.678523,
+      "residualVariance": 0.215342
+     },
+     {
+      "ticker": "AMOC",
+      "price": 11.09,
+      "expectedReturn": 0.14044,
+      "volatility": 0.363214,
+      "beta": 0.564861,
+      "residualVariance": 0.122483
+     },
+     {
+      "ticker": "ARCC",
+      "price": 55.41,
+      "expectedReturn": 0.435298,
+      "volatility": 0.530797,
+      "beta": 0.347588,
+      "residualVariance": 0.279696
+     }
+    ],
+    "marketVariance": 0.032097,
+    "riskFree": 0.182642,
+    "amount": 100000,
+    "capPercent": 40,
+    "correlation": 0.283226,
+    "model": "constantCorrelation"
+   },
+   "expected": {
+    "rows": [
+     {
+      "ticker": "EGAL",
+      "percent": 40.0,
+      "shares": 145,
+      "cost": 39888.05
+     },
+     {
+      "ticker": "ARCC",
+      "percent": 40.0,
+      "shares": 721,
+      "cost": 39950.61
+     },
+     {
+      "ticker": "ORWE",
+      "percent": 20.0,
+      "shares": 859,
+      "cost": 19997.52
+     },
+     {
+      "ticker": "SKPC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "MFPC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     },
+     {
+      "ticker": "AMOC",
+      "percent": 0.0,
+      "shares": 0,
+      "cost": 0.0
+     }
+    ],
+    "used": 99836.18,
+    "cash": 163.82,
+    "expectedReturn": 39.12,
+    "volatility": 35.55,
+    "sharpe": 0.59,
+    "fallback": false
+   }
+  }
+ ],
+ "rankStocks": [
+  {
+   "name": "four banks and one against the market",
+   "input": {
+    "stocks": [
+     {
+      "ticker": "COMI",
+      "price": 129.97,
+      "expectedReturn": 0.294108,
+      "volatility": 0.26466,
+      "beta": 1.058721,
+      "residualVariance": 0.034291
+     },
+     {
+      "ticker": "CIEB",
+      "price": 22.99,
+      "expectedReturn": 0.270423,
+      "volatility": 0.332665,
+      "beta": 0.922473,
+      "residualVariance": 0.083901
+     },
+     {
+      "ticker": "HDBK",
+      "price": 98.0,
+      "expectedReturn": 0.510817,
+      "volatility": 0.386489,
+      "beta": 0.610382,
+      "residualVariance": 0.13832
+     },
+     {
+      "ticker": "ADIB",
+      "price": 45.7,
+      "expectedReturn": 0.398506,
+      "volatility": 0.372269,
+      "beta": 1.264979,
+      "residualVariance": 0.087797
+     },
+     {
+      "ticker": "ZZZ",
+      "price": 10,
+      "expectedReturn": 0.1,
+      "volatility": 0.3,
+      "beta": -0.2,
+      "residualVariance": 0.08
+     }
+    ],
+    "riskFree": 0.182642
+   },
+   "expected": [
+    {
+     "ticker": "HDBK",
+     "reward": 0.8491186036342561,
+     "marketPlace": 1
+    },
+    {
+     "ticker": "ADIB",
+     "reward": 0.5798602623371809,
+     "marketPlace": 2
+    },
+    {
+     "ticker": "COMI",
+     "reward": 0.42116678001964775,
+     "marketPlace": 3
+    },
+    {
+     "ticker": "CIEB",
+     "reward": 0.2638720634872921,
+     "marketPlace": 4
+    },
+    {
+     "ticker": "ZZZ",
+     "reward": -0.27547333333333335
+    }
+   ]
   }
  ]
 }
