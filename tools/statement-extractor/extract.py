@@ -26,6 +26,13 @@ import requests
 import pymupdf
 
 from metrics import compute_metrics
+from providers import (
+    CustomHttpProvider,
+    ExtractionProvider,
+    ExtractionRequest,
+    GeminiProvider,
+    OpenAICompatibleProvider,
+)
 from schema import ExtractedStatement, build_gemini_response_schema
 from validator import build_correction_prompt, validate_statement
 
@@ -403,8 +410,14 @@ def build_extraction_prompt(
         "   - `operatingCashFlow` = Net cash flows from (used in) operating activities.\n"
         "   - `capex` = Payments for purchase/additions of property, plant, equipment (and projects under construction if main capex line).\n"
         "   - `dividendsPaid` = Dividends paid to shareholders during the period.\n"
-        "8. SHARIAH FIELDS:\n"
-        "   - `interestBearingDebt` = Sum of interest-bearing borrowings on the balance sheet/notes (short-term + long-term loans, credit facilities, bank overdrafts, bonds/sukuk, lease liabilities; for banks, subordinated + other loans, NOT customer deposits). Return 0 if explicitly zero.\n"
+        "8. SHARIAH FIELDS (EXTRACT GRANULAR RAW LINES — DO NOT SKIP):\n"
+        "   - Extract each separate interest-bearing debt line on the Balance Sheet (Current + Non-Current Liabilities):\n"
+        "     * `shortTermLoans`: current portion of long-term loans + short-term loans (الجزء المتداول من القروض / قروض قصيرة الأجل)\n"
+        "     * `longTermLoans`: non-current / long-term loans (قروض طويلة الأجل)\n"
+        "     * `creditFacilities`: bank overdrafts / credit facilities (تسهيلات ائتمانية / سحب على المكشوف)\n"
+        "     * `leaseLiabilities`: current + non-current lease liabilities (التزامات عقود تأجير تمويلي)\n"
+        "     * `bondsAndSukuk`: sukuk / securitization bonds / corporate bonds (صكوك / سندات)\n"
+        "     * `interestBearingDebt`: total of all interest-bearing borrowings above (or leave null if you populated the granular lines above — our code will sum them deterministically!). Return 0 ONLY if the company explicitly has zero borrowings.\n"
         "   - `interestAndNonCompliantIncome` = Interest income / credit interest / finance income from bank deposits & treasury bills (do NOT use net finance cost).\n"
         "9. EVIDENCE: For every non-null extracted field, add an entry to `evidence` with the original PDF `pageNumber`, exact `rawLabel` from the table, and `confidence` (0.0 to 1.0).\n"
     )
@@ -497,18 +510,59 @@ def call_gemini_json(
     raise RuntimeError(f"Gemini call failed across models {candidate_models}: {last_error}")
 
 
+def build_provider(
+    *,
+    provider_name: str,
+    model: str,
+    api_key: str | None = None,
+    base_url: str | None = None,
+) -> ExtractionProvider:
+    """Instantiate any plug-and-play extraction provider."""
+    low = provider_name.lower()
+    if low == "gemini":
+        if not api_key:
+            raise ValueError("Gemini provider requires an API key.")
+        return GeminiProvider(api_key=api_key, model=model)
+    if low == "openai":
+        return OpenAICompatibleProvider(
+            base_url=base_url or "http://localhost:11434/v1",
+            model=model,
+            api_key=api_key,
+        )
+    if low == "http":
+        if not base_url:
+            raise ValueError("--provider http requires --base-url (your custom model endpoint).")
+        return CustomHttpProvider(
+            endpoint_url=base_url,
+            model_label=model,
+            api_key=api_key,
+        )
+    raise ValueError(f"Unknown provider '{provider_name}'. Use gemini, openai, or http.")
+
+
 def extract_statement(
     pdf_path: Path,
     *,
     ticker: str,
-    api_key: str,
+    api_key: str | None = None,
     model: str = DEFAULT_MODEL,
+    provider: ExtractionProvider | None = None,
     prior_statement: ExtractedStatement | None = None,
     pacing_delay_s: float = 4.5,
     max_pages: int = MAX_SELECTED_PAGES,
 ) -> ExtractedStatement:
     """Run Smart Page Router -> Pass 1 -> 5-Layer Validator -> Pass 2 Self-Correction."""
+    active_provider = provider or GeminiProvider(api_key=api_key or "", model=model)
     routed = route_pdf_pages(pdf_path, max_pages=max_pages)
+
+    # Non-Gemini providers (Ollama, vLLM, OpenAI, Custom HTTP) consume JPEG page images
+    media_parts = routed.parts
+    if active_provider.name != "gemini" and routed.mime_type == "application/pdf":
+        doc = pymupdf.open(str(pdf_path))
+        try:
+            media_parts = _render_pages_as_jpegs(doc, routed.selected_pages)
+        finally:
+            doc.close()
 
     hint_type: str | None = None
     low_name = pdf_path.name.lower()
@@ -517,12 +571,17 @@ def extract_statement(
     elif "standalone" in low_name:
         hint_type = "Standalone"
 
+    schema = build_gemini_response_schema()
     prompt1 = build_extraction_prompt(ticker, routed, hint_statement_type=hint_type)
-    payload1, used_model = call_gemini_json(
-        api_key=api_key,
-        model=model,
-        prompt=prompt1,
-        media_parts=routed.parts,
+    payload1, used_model = active_provider.extract(
+        ExtractionRequest(
+            ticker=ticker,
+            prompt=prompt1,
+            json_schema=schema,
+            media_parts=media_parts,
+            selected_pages=routed.selected_pages,
+            total_pages=routed.total_pages,
+        )
     )
     stmt1 = ExtractedStatement.from_raw_llm_payload(
         payload1,
@@ -539,14 +598,16 @@ def extract_statement(
 
     # Pass 2 Self-Correction
     time.sleep(pacing_delay_s)
-    correction_prompt = (
-        f"{prompt1}\n\n{build_correction_prompt(val1, payload1)}"
-    )
-    payload2, used_model2 = call_gemini_json(
-        api_key=api_key,
-        model=used_model,
-        prompt=correction_prompt,
-        media_parts=routed.parts,
+    correction_prompt = f"{prompt1}\n\n{build_correction_prompt(val1, payload1)}"
+    payload2, used_model2 = active_provider.extract(
+        ExtractionRequest(
+            ticker=ticker,
+            prompt=correction_prompt,
+            json_schema=schema,
+            media_parts=media_parts,
+            selected_pages=routed.selected_pages,
+            total_pages=routed.total_pages,
+        )
     )
     stmt2 = ExtractedStatement.from_raw_llm_payload(
         payload2,
@@ -595,6 +656,19 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         default=DEFAULT_API_KEY_PATH,
         help="Path to file containing Gemini API key (read at runtime only).",
     )
+    parser.add_argument(
+        "--provider",
+        type=str,
+        default="gemini",
+        choices=["gemini", "openai", "http"],
+        help="Model provider: gemini (Free Tier), openai (Ollama/vLLM/OpenRouter), or http (custom FastAPI/PyTorch).",
+    )
+    parser.add_argument(
+        "--base-url",
+        type=str,
+        default=None,
+        help="Endpoint URL for --provider openai (e.g. http://localhost:11434/v1) or --provider http.",
+    )
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL)
     parser.add_argument("--delay", type=float, default=4.5, help="Free-tier pacing delay (s).")
     parser.add_argument("--max-pages", type=int, default=MAX_SELECTED_PAGES)
@@ -631,7 +705,15 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    api_key = load_api_key(args.api_key_file)
+    api_key = load_api_key(args.api_key_file) if args.provider == "gemini" else (
+        load_api_key(args.api_key_file) if args.api_key_file.exists() else None
+    )
+    provider = build_provider(
+        provider_name=args.provider,
+        model=args.model,
+        api_key=api_key,
+        base_url=args.base_url,
+    )
 
     if args.batch:
         manifest = json.loads(args.batch.read_text(encoding="utf-8-sig"))
@@ -643,7 +725,7 @@ def main(argv: list[str] | None = None) -> int:
             stmt = extract_statement(
                 pdf_path,
                 ticker=ticker,
-                api_key=api_key,
+                provider=provider,
                 model=args.model,
                 pacing_delay_s=args.delay,
                 max_pages=args.max_pages,
@@ -676,7 +758,7 @@ def main(argv: list[str] | None = None) -> int:
     stmt = extract_statement(
         args.pdf,
         ticker=args.ticker,
-        api_key=api_key,
+        provider=provider,
         model=args.model,
         pacing_delay_s=args.delay,
         max_pages=args.max_pages,

@@ -160,6 +160,18 @@ def validate_statement(
         )
 
     if (
+        not meta.isBankOrFinancialInstitution
+        and bs.totalLiabilities is not None
+        and bs.totalLiabilities > 0
+        and stmt.shariah.interestBearingDebt is None
+    ):
+        errors.append(
+            "Missing shariah.interestBearingDebt: all debt lines (shortTermLoans, longTermLoans, "
+            "creditFacilities, leaseLiabilities, bondsAndSukuk) are null despite positive totalLiabilities. "
+            "Extract each raw debt line from the Balance Sheet / Liabilities section (or return 0 if the company explicitly has zero borrowings)."
+        )
+
+    if (
         stmt.shariah.interestAndNonCompliantIncome is not None
         and stmt.shariah.interestAndNonCompliantIncome < 0
     ):

@@ -71,6 +71,11 @@ class CashFlowStatement:
 @dataclass
 class ShariahFields:
     interestBearingDebt: float | None = None
+    shortTermLoans: float | None = None
+    longTermLoans: float | None = None
+    creditFacilities: float | None = None
+    leaseLiabilities: float | None = None
+    bondsAndSukuk: float | None = None
     interestAndNonCompliantIncome: float | None = None
 
 
@@ -168,18 +173,42 @@ class ExtractedStatement:
                 capex=_to_float(cf_raw.get("capex")),
                 dividendsPaid=_to_float(cf_raw.get("dividendsPaid")),
             ),
-            shariah=ShariahFields(
-                interestBearingDebt=_to_float(sh_raw.get("interestBearingDebt")),
-                interestAndNonCompliantIncome=_to_float(
-                    sh_raw.get("interestAndNonCompliantIncome")
-                ),
-            ),
+            shariah=_build_shariah_fields(sh_raw),
             evidence=evidence,
             model=model,
             selectedPages=list(selected_pages or []),
             isScannedPdf=is_scanned_pdf,
             passUsed=pass_used,
         )
+
+
+def _build_shariah_fields(sh_raw: dict[str, Any]) -> ShariahFields:
+    """Populate raw debt lines and deterministically sum them if total debt is omitted."""
+    st_loans = _to_float(sh_raw.get("shortTermLoans"))
+    lt_loans = _to_float(sh_raw.get("longTermLoans"))
+    facilities = _to_float(sh_raw.get("creditFacilities"))
+    leases = _to_float(sh_raw.get("leaseLiabilities"))
+    bonds = _to_float(sh_raw.get("bondsAndSukuk"))
+    explicit_debt = _to_float(sh_raw.get("interestBearingDebt"))
+
+    parts = [v for v in (st_loans, lt_loans, facilities, leases, bonds) if v is not None]
+    if parts:
+        computed_sum = round(sum(parts), 4)
+        total_debt = computed_sum if (explicit_debt is None or explicit_debt == 0) else max(explicit_debt, computed_sum)
+    else:
+        total_debt = explicit_debt
+
+    return ShariahFields(
+        interestBearingDebt=total_debt,
+        shortTermLoans=st_loans,
+        longTermLoans=lt_loans,
+        creditFacilities=facilities,
+        leaseLiabilities=leases,
+        bondsAndSukuk=bonds,
+        interestAndNonCompliantIncome=_to_float(
+            sh_raw.get("interestAndNonCompliantIncome")
+        ),
+    )
 
 
 def _to_float(value: Any) -> float | None:
@@ -302,6 +331,11 @@ def build_gemini_response_schema() -> dict[str, Any]:
                 "type": "OBJECT",
                 "properties": {
                     "interestBearingDebt": nullable_number,
+                    "shortTermLoans": nullable_number,
+                    "longTermLoans": nullable_number,
+                    "creditFacilities": nullable_number,
+                    "leaseLiabilities": nullable_number,
+                    "bondsAndSukuk": nullable_number,
                     "interestAndNonCompliantIncome": nullable_number,
                 },
             },
