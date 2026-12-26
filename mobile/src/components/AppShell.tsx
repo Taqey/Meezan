@@ -9,6 +9,7 @@ import { useTheme } from '@/providers/useTheme';
 import { PortalHost } from './ui/portal/PortalHost';
 import { TourHost } from './tour/TourHost';
 import { ToastHost } from './ui/ToastHost';
+import { UpdateOverlay } from './UpdateOverlay';
 
 const TABS = ['/home', '/assistant', '/expenses', '/decisions', '/markets'];
 const AWAY = 60_000;
@@ -37,6 +38,7 @@ export function AppShell({ children, lockScreen }: { children: ReactNode; lockSc
       {inside && !cover ? <TourHost /> : null}
       {cover ? <View style={StyleSheet.absoluteFill}>{lockScreen}</View> : null}
       <ToastHost overDock={TABS.includes(path)} />
+      <UpdateOverlay />
     </View>
   );
 }

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Meezan</title>
+  <meta name="description" content="Official Privacy Policy for Meezan explaining data collection, transparency on salary &amp; essential expenses, security, and user rights." />
+  <meta name="theme-color" content="#06281E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-36 -60 247 247'%3E%3Crect x='-36' y='-60' width='247' height='247' rx='54' fill='%2306281E'/%3E%3Cpath fill='%2310B981' d='M55 0H92V44L52 106H0V83ZM123 21H175V44L120 127H83V83Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --deep: #06281E;
+      --ink: #06150F;
+      --muted: #43534B;
+      --accent: #10B981;
+      --accent-dark: #0A6B4C;
+      --canvas: #EFF5F1;
+      --surface: #FFFFFF;
+      --border: #C4D3CB;
+      --ax: 'Alexandria', 'Segoe UI', system-ui, sans-serif;
+      --body: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 15.5px/1.75 var(--body); }
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { background: var(--deep); color: #FFFFFF; border-bottom: 4px solid var(--accent); }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; font: 700 22px var(--ax); }
+    .brand small { display: block; font: 500 12px var(--body); color: #B9D9CD; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; font-size: 14px; font-weight: 500;
+    }
+    .pill:hover { background: rgba(255,255,255,0.1); text-decoration: none; }
+    .pill.accent { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 700; }
+
+    .container { max-width: 960px; margin: 32px auto 56px; padding: 0 20px; }
+    .doc {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 16px 40px -28px rgba(6, 40, 30, 0.25);
+    }
+    .doc-head {
+      padding: 36px 40px 28px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%);
+    }
+    .doc-badge {
+      display: inline-block; padding: 8px 16px; border-radius: 999px;
+      background: var(--canvas); color: var(--accent-dark); font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font: 700 clamp(26px, 4vw, 36px)/1.25 var(--ax); color: var(--deep); }
+    .doc-subtitle { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 68ch; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .meta-item { background: var(--canvas); border-radius: 12px; padding: 12px 16px; }
+    .meta-item span { display: block; font-size: 12px; color: var(--muted); }
+    .meta-item strong { font-size: 14px; color: var(--ink); }
+
+    .doc-body { padding: 32px 40px 44px; }
+    .toc {
+      background: #F8FBF9; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 32px;
+    }
+    .toc h2 { margin: 0 0 12px; font: 700 17px var(--ax); color: var(--deep); }
+    .toc ol {
+      margin: 0; padding: 0 0 0 20px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 24px;
+    }
+    .toc li { font-size: 14.5px; }
+
+    section + section { padding-top: 24px; margin-top: 24px; border-top: 1px solid #E5EFE9; }
+    h2 { margin: 0 0 12px; font: 700 20px/1.35 var(--ax); color: var(--deep); }
+    p { margin: 0 0 12px; color: #1A2B24; }
+    ul { margin: 0 0 14px; padding: 0 0 0 22px; }
+    li { margin-bottom: 6px; color: #1A2B24; }
+
+    .callout {
+      margin: 16px 0; padding: 18px 22px; border-radius: 14px;
+      border: 1px solid #B7D8C9; background: var(--canvas);
+    }
+    .callout strong { display: block; margin-bottom: 6px; color: var(--deep); }
+    .formula {
+      display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 10px;
+      background: #FFFFFF; border: 1px solid var(--border); font-weight: 700; color: var(--deep);
+    }
+
+    .doc-foot {
+      padding: 22px 40px; background: #F8FBF9; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; font-size: 13.5px; color: var(--muted);
+    }
+    @media (max-width: 640px) { .doc-head, .doc-body, .doc-foot { padding-inline: 20px; } }
+    @media print {
+      body { background: #FFFFFF; font-size: 11.5pt; }
+      .topbar { background: #FFFFFF; color: #000000; border-bottom: 2px solid #06281E; }
+      .brand, .brand small { color: #06281E; }
+      .nav-links { display: none; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .doc { border: 0; box-shadow: none; border-radius: 0; }
+      .toc, section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="36" height="26" viewBox="0 0 175 127" fill="none" aria-hidden="true">
+          <path fill="#10B981" d="M55 0H92V44L52 106H0V83Z" />
+          <path fill="#10B981" d="M123 21H175V44L120 127H83V83Z" />
+        </svg>
+        <div>
+          Meezan
+          <small>Official Privacy Policy</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Legal document navigation">
+        <a class="pill" href="terms-en.html">Terms of Use</a>
+        <a class="pill accent" href="privacy-ar.html" lang="ar">النسخة العربية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <div class="doc-head">
+        <span class="doc-badge">Privacy &amp; Data Protection</span>
+        <h1>Meezan Privacy Policy</h1>
+        <p class="doc-subtitle">
+          Meezan is committed to protecting your personal and financial data with full transparency, aligned with the principles of Egypt’s Personal Data Protection Law No. 151 of 2020.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item"><span>Version</span><strong>Version 1.0</strong></div>
+          <div class="meta-item"><span>Effective Date</span><strong>December 2026</strong></div>
+          <div class="meta-item"><span>Framework</span><strong>Egypt Law No. 151/2020</strong></div>
+          <div class="meta-item"><span>Bank Access</span><strong>None — Zero Access</strong></div>
+        </div>
+      </div>
+
+      <div class="doc-body">
+        <nav class="toc" aria-label="Table of Contents">
+          <h2>Table of Contents</h2>
+          <ol>
+            <li><a href="#p1">Data We Collect</a></li>
+            <li><a href="#p2">Why We Ask for Salary &amp; Essential Expenses</a></li>
+            <li><a href="#p3">What We Never Access &amp; On-Device-Only Data</a></li>
+            <li><a href="#p4">Data Security, Encryption &amp; Logging Hygiene</a></li>
+            <li><a href="#p5">Data Retention &amp; Third-Party Sharing</a></li>
+            <li><a href="#p6">Your Rights: CSV Export &amp; Account Deletion</a></li>
+            <li><a href="#p7">Cookies &amp; Local Storage</a></li>
+            <li><a href="#p8">Age Requirement (18+), Updates &amp; Contact</a></li>
+          </ol>
+        </nav>
+
+        <section id="p1">
+          <h2>1. Data We Collect</h2>
+          <p>We collect only the minimum information required to operate your financial plan and keep your account synced across devices:</p>
+          <ul>
+            <li><strong>Account Information:</strong> First and last name, email address, birth year (age), and gender.</li>
+            <li><strong>Voluntary Financial Inputs:</strong> Net monthly income/salary, estimated essential expenses, recorded daily expenses, instalments/commitments and gam’eyas, savings balances, investment assessment answers, and watchlists.</li>
+            <li><strong>App Preferences:</strong> Language (Arabic or English), appearance (Light or Dark), notification preferences, and privacy-mode settings.</li>
+          </ul>
+        </section>
+
+        <section id="p2">
+          <h2>2. Why We Ask for Your Salary &amp; Essential Expenses</h2>
+          <div class="callout">
+            <strong>Explicit Transparency Statement:</strong>
+            Meezan asks for your net monthly income (salary) and estimated monthly essential expenses for one clear, strictly defined purpose — computing your personalized financial plan:
+            <br />
+            <span class="formula">Emergency Fund Target = Monthly Essential Expenses × Required Safety Months</span>
+            <ul>
+              <li>Sizing your <strong>Emergency Fund</strong> according to your income stability and family responsibilities (3 to 12 months).</li>
+              <li>Calculating your safe <strong>monthly emergency &amp; savings percentage</strong> from income, 50/30/20 spending guardrails, and debt-to-income ratio (DTI).</li>
+            </ul>
+            <strong>Meezan never connects to your bank accounts, never reads bank SMS messages, and never moves or touches your money.</strong> Every number is voluntarily entered by you and remains completely under your control.
+          </div>
+        </section>
+
+        <section id="p3">
+          <h2>3. What We Never Access &amp; On-Device-Only Data</h2>
+          <ul>
+            <li><strong>Never Accessed:</strong> Bank accounts, debit/credit card numbers, CVVs, banking passwords, SMS messages, photos, or contacts.</li>
+            <li><strong>Strictly On-Device:</strong> Your app lock PIN and biometric credentials (fingerprint or Face ID) are processed locally by your phone’s operating system and are never transmitted to Meezan’s servers.</li>
+          </ul>
+        </section>
+
+        <section id="p4">
+          <h2>4. Data Security, Encryption &amp; Logging Hygiene</h2>
+          <ul>
+            <li>All communications between your device and our servers are encrypted in transit using HTTPS/TLS.</li>
+            <li>Passwords are stored using strong one-way cryptographic hashing, alongside optional two-factor authentication (2FA) and short-lived session tokens.</li>
+            <li>Our backend enforces strict logging hygiene: user emails, financial amounts, and verification codes are never written to server logs.</li>
+          </ul>
+        </section>
+
+        <section id="p5">
+          <h2>5. Data Retention &amp; Third-Party Sharing</h2>
+          <ul>
+            <li><strong>No Data Selling:</strong> We never sell, rent, or trade your personal or financial data to third parties or advertising networks.</li>
+            <li><strong>Retention:</strong> We retain your data only while your account remains active so you can restore your plan on any device.</li>
+            <li><strong>Essential Infrastructure:</strong> Limited technical providers (cloud hosting and transactional email delivery) process data strictly as needed to operate the service under confidentiality obligations.</li>
+          </ul>
+        </section>
+
+        <section id="p6">
+          <h2>6. Your Rights: CSV Export &amp; Account Deletion</h2>
+          <p>You remain in full control of your data at any time from your in-app Profile page:</p>
+          <ul>
+            <li><strong>Access &amp; Correction:</strong> Review and edit your personal profile and financial entries at any time.</li>
+            <li><strong>Data Portability (CSV Export):</strong> Download a structured copy of your financial data in CSV format whenever you wish.</li>
+            <li><strong>Permanent Account Deletion:</strong> Permanently delete your account and all associated personal financial data directly from your Profile page (with password confirmation) or via support. Once deleted, personal data cannot be recovered.</li>
+          </ul>
+        </section>
+
+        <section id="p7">
+          <h2>7. Cookies &amp; Local Storage</h2>
+          <p>
+            We use essential cookies and local storage strictly to maintain secure authenticated sessions, remember language and theme preferences, and improve performance. We do not use cross-site advertising trackers.
+          </p>
+        </section>
+
+        <section id="p8">
+          <h2>8. Age Requirement (18+), Updates &amp; Contact</h2>
+          <ul>
+            <li><strong>Minimum Age:</strong> Meezan is intended exclusively for users aged <strong>18 and above</strong>; we do not knowingly collect data from minors.</li>
+            <li><strong>Policy Versioning:</strong> This Privacy Policy is versioned, and material updates will be announced clearly inside the app before taking effect.</li>
+            <li><strong>Contact:</strong> For privacy inquiries or data requests, reach us through the in-app Help &amp; Support section or at <a href="mailto:support@meezan.app">support@meezan.app</a>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="doc-foot">
+        <span>&copy; 2026 Meezan — All rights reserved.</span>
+        <span>See also: <a href="terms-en.html">Terms of Use</a> · <a href="privacy-ar.html" lang="ar">النسخة العربية</a></span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

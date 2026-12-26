@@ -10,14 +10,14 @@ using MongoDB.Driver;
 
 namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Portfolio;
 
-internal sealed class PortfolioReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IStockEventReadService events, IAppCache cache, TimeProvider time) : IPortfolioReadService
+internal sealed class PortfolioReadService(ISqlConnectionFactory connections, MeezanMongoContext mongo, IAppCache cache, TimeProvider time) : IPortfolioReadService
 {
-    private const int Years = 3;
+    private const int Years = 5;
     private const string StockKind = "stock";
     private const string IndexKind = "index";
 
     /// <summary>The market every share is measured against.</summary>
-    private const string Market = "EGX30";
+    private const string Market = "EGX100";
 
     private const string PicksSql = """
         SELECT s.Ticker FROM money.PortfolioPicks p JOIN market.Stocks s ON s.Id = p.StockId WHERE p.UserId = @UserId ORDER BY p.AddedAt, s.Ticker;
@@ -35,14 +35,12 @@ internal sealed class PortfolioReadService(ISqlConnectionFactory connections, Me
 
     public async Task<PortfolioRisk?> GetRiskAsync(IReadOnlyCollection<string> tickers, CancellationToken cancellationToken = default)
     {
-        if (await cache.GetOrCreateAsync("portfolio:measure", CachePolicy.History, [CacheTags.Stocks, CacheTags.Indices], MeasureAllAsync, cancellationToken) is not { } market) return null;
+        if (await cache.GetOrCreateAsync("portfolio:history:egx100", CachePolicy.History, [CacheTags.Stocks, CacheTags.Indices], LoadHistoryAsync, cancellationToken) is not { } history) return null;
 
-        List<StockRisk> measured = [.. tickers.Where(market.Stocks.ContainsKey).Select(x => market.Stocks[x])];
-        var refused = tickers.Where(x => !market.Stocks.ContainsKey(x)).ToDictionary(x => x, x => market.Refused.GetValueOrDefault(x, StockRefusal.NoHistory));
-        return new(measured, market.MarketVariance, Correlation.Average([.. measured.Select(x => market.Weeks[x.Ticker])]), refused);
+        return MarketMeasures.BuildForSelection(tickers, history);
     }
 
-    private async Task<MarketMeasure?> MeasureAllAsync(CancellationToken cancellationToken)
+    private async Task<MarketHistory?> LoadHistoryAsync(CancellationToken cancellationToken)
     {
         var today = time.CairoToday();
         var from = today.AddYears(-Years);
@@ -54,8 +52,9 @@ internal sealed class PortfolioReadService(ISqlConnectionFactory connections, Me
                 .SelectMany(d => d.Days.Select(p => (Day: new DateOnly(d.Year, 1, 1).AddDays(p.D - 1), Price: p.V)))
                 .Where(p => p.Day >= from)]);
         await using var connection = await connections.OpenAsync(cancellationToken);
-        var quotes = await ReadSql.ListAsync<PricedStockRow>(connection, PricesSql, new { }, cancellationToken);
-        var shares = series.Where(x => x.Key.Kind == StockKind).ToDictionary(x => x.Key.Code, x => x.Value);
-        return MarketMeasures.Build(quotes, shares, series.GetValueOrDefault((IndexKind, Market), []), await events.GetCashAsync(today.AddYears(-1), today, cancellationToken));
+        var quotes = (await ReadSql.ListAsync<PricedStockRow>(connection, PricesSql, new { }, cancellationToken))
+            .ToDictionary(q => q.Ticker, StringComparer.OrdinalIgnoreCase);
+        var shares = series.Where(x => x.Key.Kind == StockKind).ToDictionary(x => x.Key.Code, x => x.Value, StringComparer.OrdinalIgnoreCase);
+        return new(quotes, shares, series.GetValueOrDefault((IndexKind, Market), []));
     }
 }

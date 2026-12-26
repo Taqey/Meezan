@@ -29,7 +29,7 @@ import { FundStory } from '../components/FundStory';
 import { ShariahBtn } from '../components/ShariahBtn';
 import { SubjectTop } from '../components/SubjectTop';
 import { isOldPrice } from '../hooks/isOldPrice';
-import { useFund, useFundAbout } from '../hooks/useMarket';
+import { useFund, useFundAbout, useFundCategories } from '../hooks/useMarket';
 
 const GUTTER = 16;
 
@@ -44,6 +44,8 @@ function Details({ fund }: { fund: FundDetailDto }) {
   const { t } = useLocale();
   const dates = useDates();
   const about = useFundAbout(fund.code);
+  const categories = useFundCategories().data;
+  const isSector = !!categories?.some((c) => c.slug.startsWith('sector') && c.name === fund.category);
   const [shariah, setShariah] = useState(false);
   const old = isOldPrice(fund.priceOn, cairoToday());
   const text = about.data;
@@ -54,6 +56,7 @@ function Details({ fund }: { fund: FundDetailDto }) {
       {young ? <Txt size={15.5} color="muted">{t('fund.ytdFrom', { n: isolate(formatPercent(fund.returnYtd ?? 0, { sign: true })) })}</Txt> : null}
       <ChartCard kind="funds" code={fund.code} ranges={fund.chartRanges} />
       {fund.isShariah ? <ShariahBtn state="compliant" text={t('shariah.compliant')} onPress={() => setShariah(true)} /> : null}
+      {isSector ? <Hint text={t('sector.shariahDisclaimer')} style={{ marginTop: 8 }} /> : null}
       {text ? <FundPapers fee={fund.fee} papers={text.documents} /> : about.isError ? <Trouble error={about.error} retry={() => void about.refetch()} /> : <Bone height={116} radius={22} style={{ marginTop: 12 }} />}
       {text?.limits.length ? <FundLimits limits={text.limits} /> : null}
       {text?.description ? <FundStory text={text.description} /> : null}

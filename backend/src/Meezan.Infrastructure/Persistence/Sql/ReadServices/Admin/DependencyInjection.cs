@@ -6,7 +6,9 @@ using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Jobs;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Reference;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Shariah;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Stocks;
+using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Support;
 using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Sync;
+using Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin.Users;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.Persistence.Sql.ReadServices.Admin;
@@ -21,5 +23,7 @@ public static class DependencyInjection
         .AddScoped<IAuditReadService, AuditReadService>()
         .AddScoped<IReferenceAdminReadService, ReferenceAdminReadService>()
         .AddScoped<ISystemAdminReadService, SystemAdminReadService>()
-        .AddScoped<ISyncRunReadService, SyncRunReadService>();
+        .AddScoped<ISyncRunReadService, SyncRunReadService>()
+        .AddScoped<IUserAdminReadService, UserAdminReadService>()
+        .AddScoped<ISupportAdminReadService, SupportAdminReadService>();
 }

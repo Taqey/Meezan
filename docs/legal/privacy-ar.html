@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سياسة الخصوصية — ميزان (Meezan)</title>
+  <meta name="description" content="سياسة الخصوصية وحماية البيانات الشخصية لمنصة وتطبيق ميزان." />
+  <meta name="theme-color" content="#06281E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-36 -60 247 247'%3E%3Crect x='-36' y='-60' width='247' height='247' rx='54' fill='%2306281E'/%3E%3Cpath fill='%2310B981' d='M55 0H92V44L52 106H0V83ZM123 21H175V44L120 127H83V83Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --deep: #06281E;
+      --ink: #06150F;
+      --muted: #43534B;
+      --accent: #10B981;
+      --accent-dark: #0A6B4C;
+      --canvas: #EFF5F1;
+      --surface: #FFFFFF;
+      --border: #C4D3CB;
+      --ax: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+      --body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.85 var(--body); }
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { background: var(--deep); color: #FFFFFF; border-bottom: 4px solid var(--accent); }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; font: 700 22px var(--ax); }
+    .brand small { display: block; font: 500 12px var(--body); color: #B9D9CD; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; font-size: 14px; font-weight: 500;
+    }
+    .pill:hover { background: rgba(255,255,255,0.1); text-decoration: none; }
+    .pill.accent { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 700; }
+
+    .container { max-width: 960px; margin: 32px auto 56px; padding: 0 20px; }
+    .doc {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 16px 40px -28px rgba(6, 40, 30, 0.25);
+    }
+    .doc-head {
+      padding: 36px 40px 28px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%);
+    }
+    .doc-badge {
+      display: inline-block; padding: 8px 16px; border-radius: 999px;
+      background: var(--canvas); color: var(--accent-dark); font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font: 700 clamp(26px, 4vw, 36px)/1.3 var(--ax); color: var(--deep); }
+    .doc-subtitle { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 68ch; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .meta-item { background: var(--canvas); border-radius: 12px; padding: 12px 16px; }
+    .meta-item span { display: block; font-size: 12px; color: var(--muted); }
+    .meta-item strong { font-size: 14px; color: var(--ink); }
+
+    .doc-body { padding: 32px 40px 44px; }
+    .toc {
+      background: #F8FBF9; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 32px;
+    }
+    .toc h2 { margin: 0 0 12px; font: 700 17px var(--ax); color: var(--deep); }
+    .toc ol {
+      margin: 0; padding: 0 20px 0 0; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 24px;
+    }
+    .toc li { font-size: 14.5px; }
+
+    section + section { padding-top: 24px; margin-top: 24px; border-top: 1px solid #E5EFE9; }
+    h2 { margin: 0 0 12px; font: 700 21px/1.4 var(--ax); color: var(--deep); }
+    p { margin: 0 0 12px; color: #1A2B24; }
+    ul { margin: 0 0 14px; padding: 0 22px 0 0; }
+    li { margin-bottom: 6px; color: #1A2B24; }
+
+    .callout {
+      margin: 16px 0; padding: 18px 22px; border-radius: 14px;
+      border: 1px solid #B7D8C9; background: var(--canvas);
+    }
+    .callout strong { display: block; margin-bottom: 6px; color: var(--deep); }
+    .formula {
+      display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 10px;
+      background: #FFFFFF; border: 1px solid var(--border); font-weight: 700; color: var(--deep);
+    }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    .doc-foot {
+      padding: 22px 40px; background: #F8FBF9; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; font-size: 13.5px; color: var(--muted);
+    }
+    @media (max-width: 640px) { .doc-head, .doc-body, .doc-foot { padding-inline: 20px; } }
+    @media print {
+      body { background: #FFFFFF; font-size: 12pt; }
+      .topbar { background: #FFFFFF; color: #000000; border-bottom: 2px solid #06281E; }
+      .brand, .brand small { color: #06281E; }
+      .nav-links { display: none; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .doc { border: 0; box-shadow: none; border-radius: 0; }
+      .toc, section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="36" height="26" viewBox="0 0 175 127" fill="none" aria-hidden="true">
+          <path fill="#10B981" d="M55 0H92V44L52 106H0V83Z" />
+          <path fill="#10B981" d="M123 21H175V44L120 127H83V83Z" />
+        </svg>
+        <div>
+          ميزان
+          <small>وثيقة خصوصية رسمية</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="روابط الوثائق القانونية">
+        <a class="pill" href="terms-ar.html">شروط الاستخدام</a>
+        <a class="pill accent" href="privacy-en.html" lang="en">English Version</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <div class="doc-head">
+        <span class="doc-badge">سياسة الخصوصية وحماية البيانات</span>
+        <h1>سياسة الخصوصية لمنصة ميزان</h1>
+        <p class="doc-subtitle">
+          نلتزم في «ميزان» بحماية خصوصية بياناتك الشخصية والمالية بأعلى قدر من الشفافية، وبما يتوافق مع مبادئ قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item"><span>رقم الإصدار</span><strong>الإصدار 1.0</strong></div>
+          <div class="meta-item"><span>تاريخ السريان</span><strong>ديسمبر 2026</strong></div>
+          <div class="meta-item"><span>الإطار المرجعي</span><strong>القانون المصري 151/2020</strong></div>
+          <div class="meta-item"><span>الوصول البنكي</span><strong>لا يوجد إطلاقاً</strong></div>
+        </div>
+      </div>
+
+      <div class="doc-body">
+        <nav class="toc" aria-label="فهرس سياسة الخصوصية">
+          <h2>محتويات الوثيقة</h2>
+          <ol>
+            <li><a href="#p1">البيانات التي نجمعها</a></li>
+            <li><a href="#p2">لماذا نطلب المرتب والمصاريف الأساسية؟</a></li>
+            <li><a href="#p3">ما لا نصل إليه وما يبقى على هاتفك فقط</a></li>
+            <li><a href="#p4">أمن البيانات والتشفير وسجلات النظام</a></li>
+            <li><a href="#p5">الاحتفاظ بالبيانات وعدم بيعها</a></li>
+            <li><a href="#p6">حقوقك: تصدير CSV وحذف الحساب نهائياً</a></li>
+            <li><a href="#p7">ملفات تعريف الارتباط والتخزين المحلي</a></li>
+            <li><a href="#p8">الحد الأدنى للعمر (18+) وتحديثات السياسة والتواصل</a></li>
+          </ol>
+        </nav>
+
+        <section id="p1">
+          <h2>1. البيانات التي نجمعها</h2>
+          <p>نجمع فقط الحد الأدنى من البيانات اللازم لتقديم خدمات التخطيط المالي ومزامنة حسابك عبر أجهزتك:</p>
+          <ul>
+            <li><strong>بيانات الحساب:</strong> الاسم الأول والأخير، البريد الإلكتروني، سنة الميلاد (العمر)، والنوع.</li>
+            <li><strong>البيانات المالية التي تدخلها طوعاً:</strong> صافي الدخل/المرتب الشهري، تقدير المصاريف الأساسية، المصاريف اليومية، الأقساط والالتزامات والجمعيات، المدخرات، إجابات تقييم الاستثمار، وقوائم المفضلة.</li>
+            <li><strong>تفضيلات التطبيق:</strong> اللغة (العربية أو الإنجليزية)، المظهر (فاتح أو داكن)، وإعدادات الإشعارات ووضع إخفاء الأرقام.</li>
+          </ul>
+        </section>
+
+        <section id="p2">
+          <h2>2. لماذا نطلب المرتب والمصاريف الأساسية؟</h2>
+          <div class="callout">
+            <strong>إفصاح صريح وشفاف:</strong>
+            نطلب منك إدخال صافي الدخل الشهري (المرتب) ومتوسط المصاريف الأساسية الشهرية لسبب وحيد ومحدد تماماً، وهو تشغيل المعادلات الرياضية لخطتك المالية:
+            <br />
+            <span class="formula">هدف صندوق الطوارئ = المصاريف الأساسية الشهرية × عدد شهور الأمان المطلوبة</span>
+            <ul>
+              <li>تحديد حجم <strong>صندوق الطوارئ</strong> المناسب لاستقرار دخلك ومسؤولياتك الأسرية (من 3 إلى 12 شهراً).</li>
+              <li>حساب <strong>النسبة الشهرية المخصصة للطوارئ والادخار</strong> من دخلك، وضبط حدود الرفاهية الآمنة (<span class="ltr">50/30/20</span>) ونسبة الأقساط إلى الدخل (<span class="ltr">DTI</span>).</li>
+            </ul>
+            <strong>ميزان لا يتصل أبداً بحسابك البنكي، ولا يقرأ رسائل البنك، ولا يحرّك أو يسحب أي أموال.</strong> كل الأرقام تُدخلها بنفسك وتبقى تحت سيطرتك الكاملة.
+          </div>
+        </section>
+
+        <section id="p3">
+          <h2>3. ما لا نصل إليه وما يبقى على هاتفك فقط</h2>
+          <ul>
+            <li><strong>ما لا نصل إليه أبداً:</strong> حساباتك البنكية، أرقام البطاقات الائتمانية أو بطاقات الخصم، كلمات سر البنوك، رسائلك النصية (<span class="ltr">SMS</span>)، صورك، أو جهات اتصالك.</li>
+            <li><strong>بيانات تبقى محلياً على جهازك فقط:</strong> الرقم السري لقفل التطبيق (<span class="ltr">PIN</span>) وبصمة الإصبع أو الوجه تُعالج محلياً عبر نظام تشغيل هاتفك ولا تُرسل مطلقاً إلى خوادم ميزان.</li>
+          </ul>
+        </section>
+
+        <section id="p4">
+          <h2>4. أمن البيانات والتشفير وسجلات النظام</h2>
+          <ul>
+            <li>تُشفَّر جميع البيانات أثناء انتقالها بين جهازك وخوادمنا باستخدام بروتوكول <span class="ltr">HTTPS/TLS</span>.</li>
+            <li>تُحفظ كلمات السر باستخدام خوارزميات تجزئة آمنة غير قابلة للعكس، مع دعم المصادقة الثنائية (<span class="ltr">2FA</span>) ورموز جلسة قصيرة العمر.</li>
+            <li>تطبّق خوادمنا سياسة صارمة لنظافة السجلات (<span class="ltr">Logging Hygiene</span>) تمنع تسجيل بريدك الإلكتروني أو أرقامك المالية أو أكواد التحقق داخل ملفات السجلات التقنية.</li>
+          </ul>
+        </section>
+
+        <section id="p5">
+          <h2>5. الاحتفاظ بالبيانات ومشاركتها</h2>
+          <ul>
+            <li><strong>لا نبيع بياناتك أبداً:</strong> لا نبيع أو نؤجر أو نتاجر ببياناتك الشخصية أو المالية مع أي طرف ثالث أو شبكات إعلانية.</li>
+            <li><strong>الاحتفاظ بالبيانات:</strong> نحتفظ ببياناتك فقط طوال فترة نشاط حسابك لتتمكن من استرجاع خطتك وسجلاتك على أي جهاز.</li>
+            <li><strong>مزودو البنية التحتية:</strong> نعتمد فقط على مزودين تقنيين أساسيين (مثل الاستضافة السحابية وإرسال رسائل التحقق بالبريد الإلكتروني) بالقدر الضروري لتشغيل الخدمة وبالتزامات سرية صارمة.</li>
+          </ul>
+        </section>
+
+        <section id="p6">
+          <h2>6. حقوقك الكاملة (تصدير CSV وحذف الحساب)</h2>
+          <p>تملك السيطرة الكاملة على بياناتك في أي وقت من صفحة حسابك داخل التطبيق:</p>
+          <ul>
+            <li><strong>الاطلاع والتعديل:</strong> عرض وتحديث جميع بياناتك الشخصية ومعطياتك المالية في أي وقت.</li>
+            <li><strong>تصدير بياناتك (<span class="ltr">CSV Export</span>):</strong> تنزيل نسخة منظّمة من بياناتك المالية بصيغة <span class="ltr">CSV</span> للاحتفاظ بها أو نقلها.</li>
+            <li><strong>الحذف النهائي للحساب:</strong> يمكنك طلب حذف حسابك وجميع بياناتك الشخصية والمالية نهائياً من داخل التطبيق (بعد تأكيد كلمة السر) أو عبر الدعم. بمجرد تنفيذ الحذف، تُزال البيانات نهائياً ولا يمكن استرجاعها.</li>
+          </ul>
+        </section>
+
+        <section id="p7">
+          <h2>7. ملفات تعريف الارتباط والتخزين المحلي</h2>
+          <p>
+            نستخدم ملفات تعريف الارتباط والتخزين المحلي الضروري فقط لإدارة جلسة تسجيل الدخول بأمان، وحفظ تفضيلات اللغة والمظهر، وتحسين سرعة التحميل. لا نستخدم ملفات تتبع إعلانية عبر المواقع.
+          </p>
+        </section>
+
+        <section id="p8">
+          <h2>8. الحد الأدنى للعمر (18+) وتحديثات السياسة والتواصل</h2>
+          <ul>
+            <li><strong>شرط السن:</strong> منصة ميزان موجهة حصراً لمن بلغوا <strong>18 عاماً فأكثر</strong>، ولا نجمع بيانات الأطفال عن قصد.</li>
+            <li><strong>تحديث السياسة:</strong> تخضع سياسة الخصوصية لإصدارات مرقّمة، وسنُخطرك داخل التطبيق قبل سريان أي تحديث جوهري.</li>
+            <li><strong>التواصل:</strong> لأي استفسار أو طلب متعلق بخصوصية بياناتك، تواصل معنا عبر قسم «المساعدة والدعم» في التطبيق أو عبر البريد الإلكتروني: <a class="ltr" href="mailto:support@meezan.app">support@meezan.app</a>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="doc-foot">
+        <span>&copy; 2026 ميزان (Meezan) — جميع الحقوق محفوظة.</span>
+        <span>اقرأ أيضاً: <a href="terms-ar.html">شروط الاستخدام</a> · <a href="privacy-en.html" lang="en">English Privacy Policy</a></span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

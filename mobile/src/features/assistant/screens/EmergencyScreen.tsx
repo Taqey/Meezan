@@ -16,6 +16,8 @@ import { ListBones } from '@/components/ui/ListBones';
 import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Row } from '@/components/ui/Row';
 import { Screen } from '@/components/ui/Screen';
+import { SourceLinks } from '@/components/ui/SourceLinks';
+import type { SourceItem } from '@/components/ui/SourceLinks';
 import { Title } from '@/components/ui/Title';
 import { Trouble } from '@/components/ui/Trouble';
 import { Txt } from '@/components/ui/Txt';
@@ -29,6 +31,12 @@ import { useSavings } from '@/lib/queries/useSavings';
 import { useAskedLater } from '@/lib/money/useAskedLater';
 import { useAccount } from '@/lib/queries/useAccount';
 import { useLocale } from '@/providers/useLocale';
+
+const EMERGENCY_SOURCES: readonly SourceItem[] = [
+  { label: 'sources.cfa', url: 'https://www.cfainstitute.org/' },
+  { label: 'sources.vanguard', url: 'https://investor.vanguard.com/investor-resources-education/emergency-fund' },
+  { label: 'sources.cbe', url: 'https://www.cbe.org.eg/' },
+];
 
 export function EmergencyScreen() {
   const query = useEmergency();
@@ -85,6 +93,7 @@ function Details({ data }: { data: EmergencyDto }) {
       </Card>
       {data.isEstimate ? <Hint text={t('emergency.estimate')} /> : null}
       <Hint text={t('emergency.counted')} />
+      <SourceLinks items={EMERGENCY_SOURCES} />
     </Screen>
   );
 }

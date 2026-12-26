@@ -6,6 +6,7 @@ using Meezan.Application.Common.Models;
 using Meezan.Application.Common.Text;
 using Meezan.Domain.Entities.Money;
 using Meezan.Domain.Entities.Users;
+using Meezan.Domain.Enums.Money;
 using Meezan.Domain.Enums.Platform;
 using Meezan.Domain.Enums.Users;
 using System.Globalization;
@@ -44,8 +45,16 @@ public sealed class UpdateAccountCommandHandler(IUnitOfWork work, ICurrentUser c
             }
 
             var sources = await work.Money.GetIncomeSourcesAsync(userId, token);
+            var previousUsual = sources.Sum(s => s.UsualAmount ?? 0m);
+            var kept = sources.Where(s => body.IncomeKinds.Contains(s.Kind)).ToList();
             foreach (var source in sources.Where(s => !body.IncomeKinds.Contains(s.Kind))) work.Money.Remove(source);
-            foreach (var kind in body.IncomeKinds.Where(k => sources.All(s => s.Kind != k))) work.Money.Add(IncomeSource.Create(userId, kind, now));
+            var added = body.IncomeKinds.Where(k => sources.All(s => s.Kind != k)).Select(k => IncomeSource.Create(userId, k, now)).ToList();
+            if (previousUsual > 0 && kept.All(s => (s.UsualAmount ?? 0m) == 0m) && added.Count > 0)
+            {
+                var main = added.FirstOrDefault(s => s.Kind == IncomeKind.Salary) ?? added[0];
+                main.SetUsualAmount(previousUsual, now);
+            }
+            foreach (var source in added) work.Money.Add(source);
             await work.SaveChangesAsync(token);
         }, cancellationToken);
         return ApiResponse.Success(Messages.Saved);

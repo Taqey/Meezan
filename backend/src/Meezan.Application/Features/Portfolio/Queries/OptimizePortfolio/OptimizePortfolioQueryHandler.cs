@@ -16,7 +16,7 @@ public sealed class OptimizePortfolioQueryHandler(IPortfolioReadService portfoli
         if (await portfolio.GetRiskAsync([.. body.Tickers.Select(t => t.ToUpperInvariant()).Distinct()], cancellationToken) is not { } risk) return ApiResponse<OptimizeDto>.Failure(Messages.MarketHistoryMissing, ErrorType.Unprocessable);
 
         var safeRate = (await assumptions.GetAsync(cancellationToken)).RiskFreeNet;
-        var input = new PortfolioInput(risk.Stocks, risk.MarketVariance, YearlyRate.ToModel((double)safeRate / 100), body.Amount, (double)body.CapPercent, risk.Correlation);
+        var input = new PortfolioInput(risk.Stocks, risk.MarketVariance, (double)safeRate / 100, body.Amount, (double)body.CapPercent, risk.Correlation);
         if (PortfolioOptimizer.Optimize(input) is not { } single || PortfolioOptimizer.Optimize(input with { Model = PortfolioModel.ConstantCorrelation }) is not { } together)
         {
             return ApiResponse<OptimizeDto>.Failure(Messages.OptimizeRule, ErrorType.Unprocessable);

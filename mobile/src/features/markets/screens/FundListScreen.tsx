@@ -32,6 +32,7 @@ export function FundListScreen() {
       <Title title={here?.name ?? t('markets.funds')} />
       <View style={{ marginTop: 14, marginBottom: 10 }}><BarBtn icon="sort" testID="open-sort" title={t(`sort.${sort}.short`)} label={t('sort.label', { name: t(`sort.${sort}`) })} onPress={() => setSheet(true)} /></View>
       {pages.data ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 10, marginBottom: 8, marginHorizontal: 2 }}><Txt size={14.5} color="muted">{kind}{count('fund', pages.data.pages[0]?.totalItems ?? 0)}</Txt><Txt size={14.5} color="muted">{t('fund.past')}</Txt></View> : null}
+      {category?.startsWith('sector') ? <Txt testID="sector-shariah-disclaimer" size={14} color="muted" style={{ marginBottom: 10, marginHorizontal: 2 }}>{t('sector.shariahDisclaimer')}</Txt> : null}
       <SortSheet open={sheet} onClose={() => setSheet(false)} value={sort} onChange={(key: FundSort) => setSort(key)} options={SORTS.map((key) => ({ key, title: t(`sort.${key}`), note: t(`sort.${key}.note`) }))} />
     </View>
   );

@@ -1,3 +1,4 @@
+using Meezan.Application.Common.Admin;
 using Meezan.Application.Common.Interfaces.Identity;
 using Meezan.Application.Features.Auth.Common.Models;
 using Meezan.Infrastructure.Persistence.Sql.Identity;
@@ -5,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Meezan.Infrastructure.Identity;
 
-internal sealed class UserAccounts(UserManager<MeezanUser> users, TimeProvider time) : IUserAccounts
+internal sealed class UserAccounts(UserManager<MeezanUser> users, RoleManager<IdentityRole> roles, TimeProvider time) : IUserAccounts
 {
     /// <summary>The name the old site stored, so accounts moved from it keep working.</summary>
     private const string Google = "Google";
@@ -80,6 +81,45 @@ internal sealed class UserAccounts(UserManager<MeezanUser> users, TimeProvider t
         var user = await GetAsync(userId);
         Require(await users.SetTwoFactorEnabledAsync(user, isOn));
         if (!isOn) Require(await users.ResetAuthenticatorKeyAsync(user));
+    }
+
+    public async Task<bool> SetSuspendedAsync(string userId, bool suspended)
+    {
+        var user = await users.FindByIdAsync(userId);
+        if (user is null) return false;
+        if (suspended)
+        {
+            Require(await users.SetLockoutEnabledAsync(user, true));
+            Require(await users.SetLockoutEndDateAsync(user, DateTimeOffset.MaxValue));
+        }
+        else
+        {
+            Require(await users.SetLockoutEndDateAsync(user, null));
+            Require(await users.ResetAccessFailedCountAsync(user));
+        }
+
+        return true;
+    }
+
+    public async Task<string?> SetRoleAsync(string userId, string role)
+    {
+        var user = await users.FindByIdAsync(userId);
+        if (user is null) return null;
+
+        var currentRoles = await users.GetRolesAsync(user);
+        var previous = AdminPermissions.PrimaryRole([.. currentRoles]);
+        var removable = currentRoles.Where(r => AdminPermissions.AdminRoles.Any(a => a.Equals(r, StringComparison.OrdinalIgnoreCase))).ToList();
+        if (removable.Count > 0) Require(await users.RemoveFromRolesAsync(user, removable));
+
+        var normalized = AdminPermissions.NormalizeAssignableRole(role);
+        if (!normalized.Equals(AdminPermissions.StandardUser, StringComparison.OrdinalIgnoreCase))
+        {
+            if (!await roles.RoleExistsAsync(normalized))
+                Require(await roles.CreateAsync(new IdentityRole(normalized)));
+            Require(await users.AddToRoleAsync(user, normalized));
+        }
+
+        return previous;
     }
 
     private async Task<SecretCheck> CheckAsync(string userId, Func<MeezanUser, Task<bool>> isValid)

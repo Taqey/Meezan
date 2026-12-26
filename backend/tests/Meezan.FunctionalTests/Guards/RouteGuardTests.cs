@@ -28,7 +28,7 @@ public sealed partial class RouteGuardTests(ApiHost host) : ApiTest(host)
 
     [Fact]
     public void Admin_paths_need_the_admin_role() =>
-        Assert.Empty(Actions().Where(a => a.RelativePath!.StartsWith("api/v1/admin", StringComparison.Ordinal) && !a.ActionDescriptor.EndpointMetadata.OfType<AuthorizeAttribute>().Any(x => x.Roles == "Admin")).Select(a => a.RelativePath));
+        Assert.Empty(Actions().Where(a => a.RelativePath!.StartsWith("api/v1/admin", StringComparison.Ordinal) && !a.ActionDescriptor.EndpointMetadata.OfType<AuthorizeAttribute>().Any(x => x.Roles is not null && x.Roles.Split(',', StringSplitOptions.TrimEntries).Contains("Admin"))).Select(a => a.RelativePath));
 
     [Fact]
     public void Every_action_says_what_it_returns() =>

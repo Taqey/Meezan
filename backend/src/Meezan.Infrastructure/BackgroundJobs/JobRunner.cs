@@ -4,9 +4,12 @@ using Meezan.Application.Common.Interfaces.Repositories;
 using Meezan.Application.Features.DataSources.Common.Helpers;
 using Meezan.Domain.Entities.Platform;
 using Meezan.Infrastructure.DataSources;
+using Meezan.Infrastructure.Persistence.Mongo;
+using Meezan.Infrastructure.Persistence.Mongo.Documents;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using MongoDB.Driver;
 using System.Collections.Concurrent;
 
 namespace Meezan.Infrastructure.BackgroundJobs;
@@ -53,6 +56,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobOptions options,
     private async Task RunAsync(JobDefinition job, CancellationToken cancellationToken)
     {
         var (startedAt, succeeded) = (time.GetUtcNow().UtcDateTime, false);
+        Exception? unhandled = null;
         try
         {
             await using var scope = scopes.CreateAsyncScope();
@@ -60,7 +64,20 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobOptions options,
         }
         catch (Exception exception)
         {
+            unhandled = exception;
             logger.LogError(exception, "Job {Job} failed.", job.Name);
+        }
+
+        if (unhandled is not null)
+        {
+            try
+            {
+                await RecordFailureRunAsync(job, startedAt, time.GetUtcNow().UtcDateTime, unhandled);
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(exception, "The failure log of job {Job} was not saved.", job.Name);
+            }
         }
 
         try
@@ -75,6 +92,24 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobOptions options,
         {
             _running.TryRemove(job.Name, out _);
         }
+    }
+
+    private async Task RecordFailureRunAsync(JobDefinition job, DateTime startedAt, DateTime finishedAt, Exception error)
+    {
+        await using var scope = scopes.CreateAsyncScope();
+        var mongo = scope.ServiceProvider.GetService<MeezanMongoContext>();
+        if (mongo is null) return;
+        var document = new SyncRunDocument
+        {
+            Id = $"job-error:{job.Name}:{startedAt:yyyyMMddHHmmssfff}",
+            Source = job.Name,
+            StartedAt = startedAt,
+            FinishedAt = finishedAt,
+            Succeeded = false,
+            Counts = new() { [SyncRunDocument.Updated] = 0, [SyncRunDocument.Skipped] = 0 },
+            Rejected = [$"Unhandled exception ({error.GetType().Name}): {error.Message}"]
+        };
+        await mongo.SyncRuns.ReplaceOneAsync(x => x.Id == document.Id, document, new ReplaceOptions { IsUpsert = true });
     }
 
     private async Task SaveResultAsync(JobDefinition job, DateTime startedAt, bool succeeded)

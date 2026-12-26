@@ -6,21 +6,22 @@ const KEY = 'simplifier';
 interface SimplifierState {
   amount: number;
   cap: number;
-  set(change: Partial<{ amount: number; cap: number }>): void;
+  customAmount: boolean;
+  set(change: Partial<{ amount: number; cap: number; customAmount: boolean }>): void;
 }
 
-const saved = (): { amount: number; cap: number } => {
+const saved = (): { amount: number; cap: number; customAmount: boolean } => {
   try {
-    return { amount: 0, cap: 40, ...(JSON.parse(userKv.get(KEY) ?? '{}') as Partial<{ amount: number; cap: number }>) };
+    return { amount: 0, cap: 100, customAmount: false, ...(JSON.parse(userKv.get(KEY) ?? '{}') as Partial<{ amount: number; cap: number; customAmount: boolean }>) };
   } catch {
-    return { amount: 0, cap: 40 };
+    return { amount: 0, cap: 100, customAmount: false };
   }
 };
 
-/** The amount and the cap stay on the phone between visits. */
+/** The amount and optional cap stay on the phone between visits (default cap is 100%, no forced limit). */
 export const useSimplifier = create<SimplifierState>((set, get) => ({
   ...saved(),
-  set: (change) => { set(change); const { amount, cap } = get(); userKv.set(KEY, JSON.stringify({ amount, cap })); },
+  set: (change) => { set(change); const { amount, cap, customAmount } = get(); userKv.set(KEY, JSON.stringify({ amount, cap, customAmount })); },
 }));
 
 userKv.keep(KEY, () => useSimplifier.setState(saved()));

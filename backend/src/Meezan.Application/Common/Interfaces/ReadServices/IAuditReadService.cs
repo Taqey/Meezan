@@ -5,6 +5,14 @@ namespace Meezan.Application.Common.Interfaces.ReadServices;
 
 public interface IAuditReadService
 {
-    /// <summary>Changes of one kind of row, newest first; of one row when an id is given.</summary>
-    Task<PageDto<AdminAuditDto>> GetAsync(string entity, string? entityId, int page, int pageSize, CancellationToken cancellationToken = default);
+    /// <summary>Changes across all entities or one kind of row, newest first.</summary>
+    Task<PageDto<AdminAuditDto>> GetAsync(
+        string? entity = null,
+        string? entityId = null,
+        string? action = null,
+        DateTime? from = null,
+        DateTime? to = null,
+        int page = 1,
+        int pageSize = 20,
+        CancellationToken cancellationToken = default);
 }

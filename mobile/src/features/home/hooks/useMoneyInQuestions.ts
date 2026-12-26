@@ -18,7 +18,7 @@ const STARTS: readonly PaymentKind[] = ['salary', 'job', 'ownerDraw'];
 export const startsMonth = (kind: PaymentKind | undefined): boolean => kind !== undefined && STARTS.includes(kind);
 
 /** Only the sources that fit how this person earns, then only the questions that still matter. */
-export function useMoneyInQuestions(left: number, savings: readonly SavingsDto[], fund: number, usualIncome = 0): (answers: Answers) => Question[] {
+export function useMoneyInQuestions(left: number, savings: readonly SavingsDto[], fund: number, usualIncome = 0, deficit = 0): (answers: Answers) => Question[] {
   const { t } = useLocale();
   const money = useMoney();
   const kinds = useAccount().data?.details?.incomeKinds ?? ['salary'];
@@ -75,7 +75,15 @@ export function useMoneyInQuestions(left: number, savings: readonly SavingsDto[]
     ];
     if (startsMonth(kind)) {
       if (left > 0) list.push({ key: 'leftover', kind: 'choice', title: t('money.in.leftover', { amount: money(left) }), note: t('money.in.where'), options: [{ value: 'savings', title: t('money.in.toSavings') }, { value: 'keep', title: t('money.in.keep') }] });
-    } else if (kind && kind !== 'daily') list.push({ key: 'destination', kind: 'choice', title: t('money.in.where'), options: where });
+    } else if (kind && kind !== 'daily') {
+      const entered = Number(answers.amount ?? 0);
+      if (deficit > 0 && entered > 0 && entered <= deficit) {
+        // Skip destination: the entire amount goes toward covering the current deficit.
+      } else {
+        const note = deficit > 0 && entered > deficit ? t('money.in.deficitRemainder', { deficit: money(deficit), remainder: money(entered - deficit) }) : undefined;
+        list.push({ key: 'destination', kind: 'choice', title: t('money.in.where'), note, options: where });
+      }
+    }
     return list;
   };
 }

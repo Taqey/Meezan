@@ -12,7 +12,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 [ApiController]
 [Route("api/v1/admin/reference")]
 [Produces("application/json")]
-[Authorize(Roles = AdminRole.Name)]
+[Authorize(Roles = AdminRole.Any)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status403Forbidden)]
 public sealed class AdminReferenceController(IMediator mediator, ILogger<AdminReferenceController> logger) : ControllerBase
@@ -25,6 +25,7 @@ public sealed class AdminReferenceController(IMediator mediator, ILogger<AdminRe
 
     /// <summary>Changes a rate.</summary>
     [HttpPut("assumptions/{key}")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
@@ -33,6 +34,7 @@ public sealed class AdminReferenceController(IMediator mediator, ILogger<AdminRe
 
     /// <summary>Changes the price of a gram of 21 karat gold.</summary>
     [HttpPut("gold/{karat:int}")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<ApiHttpMessageResponse>> UpdateGold(int karat, SaveGoldBody body, CancellationToken cancellationToken) =>

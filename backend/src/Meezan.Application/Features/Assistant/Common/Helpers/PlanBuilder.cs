@@ -45,7 +45,7 @@ public static class PlanBuilder
             [.. plan.Allocations.Select(a => new AllocationDto(
                 a.Bucket,
                 (decimal)a.Percent,
-                FundPicks.For(a.Bucket, shariahOnly, funds).FirstOrDefault()?.ToPick(),
+                FundPicks.For(a.Bucket, shariahOnly, funds, plan.Band).FirstOrDefault()?.ToPick(),
                 facts.Owned.TryGetValue(a.Bucket, out var owned) ? owned : null))],
             plan.SuggestedMonthly,
             plan.Monthly,

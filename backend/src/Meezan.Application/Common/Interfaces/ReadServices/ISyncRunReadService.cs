@@ -7,5 +7,13 @@ namespace Meezan.Application.Common.Interfaces.ReadServices;
 public interface ISyncRunReadService
 {
     /// <summary>Newest first.</summary>
-    Task<PageDto<SyncRunDto>> GetAsync(string? source, int page, int pageSize, CancellationToken cancellationToken = default);
+    Task<PageDto<SyncRunDto>> GetAsync(
+        string? source,
+        string? status = null,
+        DateTime? from = null,
+        DateTime? to = null,
+        string? search = null,
+        int page = 1,
+        int pageSize = 20,
+        CancellationToken cancellationToken = default);
 }

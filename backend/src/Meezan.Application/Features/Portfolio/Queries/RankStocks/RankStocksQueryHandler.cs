@@ -16,7 +16,7 @@ public sealed class RankStocksQueryHandler(IPortfolioReadService portfolio, ISto
 
         var safeRate = (await assumptions.GetAsync(cancellationToken)).RiskFreeNet;
         var cards = (await stocks.GetAllAsync(cancellationToken)).ToDictionary(s => s.Ticker);
-        var rows = RankRows.Of(StockRanking.Rank(risk.Stocks, YearlyRate.ToModel((double)safeRate / 100)), risk.Stocks, cards);
+        var rows = RankRows.Of(StockRanking.Rank(risk.Stocks, (double)safeRate / 100), risk.Stocks, cards);
         return ApiResponse<RankDto>.Success(new(rows, Refusals.Of(risk, cards.ToDictionary(x => x.Key, x => x.Value.Name)), safeRate), Messages.Done);
     }
 }

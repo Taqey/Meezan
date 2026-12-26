@@ -33,4 +33,6 @@ public interface IUserAccounts
     Task<string> CreateAuthenticatorKeyAsync(string userId);
     Task<SecretCheck> CheckAuthenticatorCodeAsync(string userId, string code);
     Task SetTwoFactorAsync(string userId, bool isOn);
+    Task<bool> SetSuspendedAsync(string userId, bool suspended);
+    Task<string?> SetRoleAsync(string userId, string role);
 }

@@ -34,11 +34,11 @@ public sealed class ActiveFundTests
     [Theory]
     [InlineData("equity")]
     [InlineData("equity-active")]
-    public void It_is_a_growth_fund_with_or_without_the_class(string category)
+    public void General_equity_is_not_picked_as_a_sector_fund(string category)
     {
         FundCard[] funds = [Card("A", category, true)];
 
-        Assert.Single(FundPicks.For(AssetClass.Sat, true, funds));
+        Assert.Empty(FundPicks.For(AssetClass.Sat, true, funds));
         Assert.Empty(FundPicks.For(AssetClass.Core, true, funds));
     }
 

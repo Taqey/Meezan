@@ -11,7 +11,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 [ApiController]
 [Route("api/v1/admin/audit")]
 [Produces("application/json")]
-[Authorize(Roles = AdminRole.Name)]
+[Authorize(Roles = AdminRole.Any)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status403Forbidden)]
 public sealed class AdminAuditController(IMediator mediator, ILogger<AdminAuditController> logger) : ControllerBase

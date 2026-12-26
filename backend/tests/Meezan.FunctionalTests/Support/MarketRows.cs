@@ -91,7 +91,9 @@ public static class MarketRows
         sql.SaveChanges();
         var active = new FundCategory { Slug = "equity-active", ParentId = equity.Id, NameAr = "نشطة", NameEn = "Active", NoteAr = "المدير بيختار", SortOrder = 1 };
         var passive = new FundCategory { Slug = "equity-passive", ParentId = equity.Id, NameAr = "سلبية", NameEn = "Passive", SortOrder = 2 };
-        sql.AddRange(active, passive);
+        var sectorCon = new FundCategory { Slug = "sector-consumer", ParentId = equity.Id, NameAr = "استهلاكي", NameEn = "Consumer", SortOrder = 3 };
+        var sectorFin = new FundCategory { Slug = "sector-financial", ParentId = equity.Id, NameAr = "مالي", NameEn = "Financial", SortOrder = 4 };
+        sql.AddRange(active, passive, sectorCon, sectorFin);
         sql.SaveChanges();
         sql.Add(new FundCategory { Slug = "equity-passive-egx30", ParentId = passive.Id, NameAr = "EGX 30", NameEn = "EGX 30", SortOrder = 3 });
         sql.SaveChanges();
@@ -101,6 +103,8 @@ public static class MarketRows
         Add("F4", money.Id, 22, 90, isShariah: true);
         Add("F5", money.Id, null, 95, isShariah: false);
         Add("F6", active.Id, 30, 10, isShariah: true, tracks: egx33.Id);
+        Add("S1", sectorCon.Id, 35, 75, isShariah: false);
+        Add("S2", sectorFin.Id, 45, 85, isShariah: false);
 
         void Add(string code, int category, decimal? year, decimal score, bool isShariah, int? tracks = null) => sql.Add(new Fund
         {
@@ -126,12 +130,22 @@ public static class MarketRows
     {
         await mongo.FundDetails.InsertOneAsync(new FundDetailsDocument { Id = "F1", DescriptionAr = "شرح", Limits = [new() { NameAr = "أسهم", NameEn = "Stocks", Min = 90, Max = 100 }, new() { NameAr = "سيولة", NameEn = "Cash", Max = 10, IsDefensive = true }], Rules = [new() { Ar = "15% للشركة", En = "At most 15% in one company" }], Papers = [new() { Url = "https://example.com/f1.pdf" }], UpdatedAt = Now });
         await mongo.ShariahReports.InsertManyAsync([Report(new(2026, 11, 1), "fail"), Report(new(2026, 12, 1), "pass")]);
-        foreach (var (kind, code, seed) in new[] { ("stock", "AAA0", 1), ("stock", "AAA1", 2), ("stock", "AAA7", 3), ("fund", "F1", 4), ("index", "EGX30", 5) })
+        var days = Enumerable.Range(0, 1200).Select(back => LastDay.AddDays(-back)).Where(d => d.DayOfWeek is not (DayOfWeek.Friday or DayOfWeek.Saturday)).Order().ToList();
+        var marketMoves = new Random(6);
+        var marketReturns = days.Select(_ => (marketMoves.NextDouble() - 0.475) * 0.025).ToArray();
+        foreach (var (kind, code, seed) in new[] { ("stock", "AAA0", 1), ("stock", "AAA1", 2), ("stock", "AAA7", 3), ("fund", "F1", 4), ("index", "EGX30", 5), ("index", "EGX100", 6) })
         {
-            var days = Enumerable.Range(0, 1200).Select(back => LastDay.AddDays(-back)).Where(d => d.DayOfWeek is not (DayOfWeek.Friday or DayOfWeek.Saturday)).Order().ToList();
             var random = new Random(seed);
             var price = 10d;
-            var series = days.Select(day => (day, price: price = Math.Round(price * (1 + (random.NextDouble() - 0.485) * 0.04), 4))).ToList();
+            var series = days.Select((day, idx) =>
+            {
+                var move = kind == "stock"
+                    ? 0.0014 + (0.7 + seed * 0.15) * marketReturns[idx] + (random.NextDouble() - 0.5) * 0.02
+                    : kind == "index" && code == "EGX100"
+                        ? marketReturns[idx]
+                        : (random.NextDouble() - 0.485) * 0.04;
+                return (day, price: price = Math.Round(price * (1 + move), 4));
+            }).ToList();
             // Another test records a value of today, which must continue this series.
             if (kind == "index") series = [.. series.Select(p => (p.day, Math.Round(p.price / price * IndexValue, 2)))];
             await mongo.PriceSeries.InsertManyAsync(series.GroupBy(p => p.day.Year).Select(year => new PriceSeriesDocument

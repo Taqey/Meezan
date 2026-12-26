@@ -26,7 +26,7 @@
       "expo-notifications"
     ],
     "runtimeVersion": { "policy": "appVersion" },
-    "updates": { "enabled": false },
+    "updates": { "enabled": true, "checkAutomatically": "NEVER", "fallbackToCacheTimeout": 0 },
     "experiments": { "typedRoutes": false, "reactCompiler": true }
   }
 }

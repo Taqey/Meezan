@@ -678,62 +678,70 @@
    "version": 1,
    "ar": [
     {
-     "title": "ميزان بيعمل إيه",
-     "body": "بيساعدك تنظّم فلوسك وتفهم خياراتك. بيحسب ويرتّب، ومش بيحرّك فلوس ومش بيشتري أو يبيع بدالك."
+     "title": "1. التعريف بالمنصة ونطاق الخدمة",
+     "body": "ميزان منصة وتطبيق للتخطيط المالي الشخصي وتنظيم المصاريف وتحليل بيانات السوق المصري. يقتصر دور ميزان على الحساب والترتيب والشرح؛ ولا يعمل كشركة سمسرة أو بنك أو مدير أصول أو بوابة دفع، ولا يرتبط بحساباتك البنكية، ولا يحرّك أموالك أو ينفّذ أي أوامر شراء أو بيع نيابةً عنك."
     },
     {
-     "title": "مش نصيحة استثمار",
-     "body": "الخطط والأسعار والقيمة العادلة والحكم الشرعي للتخطيط والدراسة. مش توصية بشرا أو بيع، ومش فتوى."
+     "title": "2. إخلاء مسؤولية هيئة الرقابة المالية (FRA) وعدم تقديم نصيحة استثمارية",
+     "body": "جميع الخطط المالية، ودرجة الصحة المالية، وتقديرات القيمة العادلة والمضاعفات (مثل P/E وP/B وPEG)، وتصنيفات الصناديق (FairScore)، وحاسبات القرارات هي أدوات تحليل وتخطيط وتعليم فقط مبنية على معادلات رياضية ومعطياتك المدخلة. لا تُعدّ أي مخرجات في ميزان استشارة استثمارية مرخصة أو توصية بشراء أو بيع أو الاحتفاظ بأي ورقة مالية بموجب قانون سوق رأس المال المصري رقم 95 لسنة 1992 ولوائح الهيئة العامة للرقابة المالية (FRA)."
     },
     {
-     "title": "الأرقام",
-     "body": "الحسابات مبنية على اللي بتكتبه وعلى بيانات السوق المتاحة. ممكن يبقى فيها تأخير أو غلط، فراجع المصدر قبل أي قرار كبير."
+     "title": "3. إخلاء مسؤولية الفحص الشرعي وصناديق القطاعات",
+     "body": "تُعرض مؤشرات التوافق الشرعي للأسهم مع ذكر مصدرها الاسترشادي (مثل مؤشر EGX 33 أو AAOIFI أو S&P Shariah وغيرها) لأغراض المعلومات فقط ولا تُعدّ فتوى شرعية ملزمة. وتُخلي المنصة مسؤوليتها بشكل خاص عن صناديق القطاعات وبعض صناديق الاستثمار التي لا يتوفر لها حكم شرعي رسمي، ويلتزم المستخدم بالتحقق بنفسه من التوافق الشرعي ونِسب التطهير والزكاة لدى جهة شرعية مختصة (مثل دار الإفتاء المصرية) أو عالم موثوق قبل اتخاذ أي قرار."
     },
     {
-     "title": "المخاطرة",
-     "body": "الاستثمار ممكن يخسر. اللي حصل قبل كده مش ضمان للي جاي."
+     "title": "4. لماذا نطلب المرتب والمصاريف الأساسية؟",
+     "body": "يُطلب إدخال صافي الدخل الشهري (المرتب) ومتوسط المصاريف الأساسية فقط لحساب هدف صندوق الطوارئ (المصاريف الأساسية × عدد شهور الأمان المطلوبة) وتحديد النسبة الشهرية المناسبة للادخار والطوارئ وحدود الإنفاق من دخلك. لا يتصل ميزان بحسابك البنكي ولا يسحب أو يحوّل أي أموال على الإطلاق."
     },
     {
-     "title": "حسابك",
-     "body": "إنت مسؤول عن الباسورد والرقم السري. لو حسيت إن حد دخل، غيّرهم على طول."
+     "title": "5. دقة بيانات السوق ومخاطر الاستثمار",
+     "body": "تعتمد الأسعار والمؤشرات وعوائد الصناديق وأسعار الذهب على بيانات سوقية متاحة من مصادرها، وقد يطرأ عليها تأخير أو فروق أو أخطاء؛ لذا يجب مراجعة المصدر الرسمي أو شركة السمسرة قبل أي قرار مالي كبير. الاستثمار في الأسهم والصناديق والذهب يحمل مخاطر قد تصل لخسارة جزء من رأس المال، والأداء السابق لا يضمن الأداء المستقبلي."
     },
     {
-     "title": "السعر",
-     "body": "ميزان مجاني."
+     "title": "6. الأهلية (18+) وأمان الحساب",
+     "body": "يشترط لاستخدام ميزان ألا يقل عمر المستخدم عن 18 عاماً وأن يتمتع بالأهلية القانونية الكاملة. أنت مسؤول وحدك عن سرية كلمة السر وأكواد التحقق وأكواد استرداد المصادقة الثنائية والرقم السري للجهاز، ويجب تغييرها فوراً وإبلاغ الدعم عند الاشتباه في أي دخول غير مصرح به."
     },
     {
-     "title": "التغييرات",
-     "body": "لو الشروط اتغيرت هنقولك جوه الأبلكيشن قبل ما تبدأ."
+     "title": "7. الاستخدام المقبول والملكية الفكرية",
+     "body": "الخدمة مخصصة للاستخدام الشخصي غير التجاري فقط. يُحظر النسخ أو السحب الآلي للبيانات أو الهندسة العكسية أو إعادة توزيع محتوى أو تصاميم أو قواعد بيانات ميزان دون إذن كتابي مسبق."
+    },
+    {
+     "title": "8. التسعير وتحديث الشروط والقانون الواجب التطبيق",
+     "body": "الخدمات الأساسية في ميزان مجانية حالياً، وأي مزايا مدفوعة مستقبلاً ستُعرض بوضوح قبل الاشتراك. تخضع الشروط لإصدارات مرقّمة ويتم إخطارك داخل التطبيق قبل سريان أي تعديل جوهري. تخضع هذه الشروط لقوانين جمهورية مصر العربية، ويمكنك التواصل مع الدعم عبر التطبيق أو عبر support@meezan.app."
     }
    ],
    "en": [
     {
-     "title": "What Meezan does",
-     "body": "It helps you organise your money and understand your choices. It calculates and sorts. It does not move money, buy or sell for you."
+     "title": "1. About Meezan & Scope of Service",
+     "body": "Meezan is a personal financial planning, expense organization, and Egyptian market analytics platform. Meezan calculates, organizes, and explains your options only; it is not a brokerage firm, bank, asset manager, or payment processor, never connects to your bank accounts, and never moves money or executes buy/sell orders on your behalf."
     },
     {
-     "title": "Not investment advice",
-     "body": "Plans, prices, fair value and Shariah verdicts are for planning and study. They are not advice to buy or sell, and not a fatwa."
+     "title": "2. FRA Disclaimer & No Investment Advice",
+     "body": "All financial plans, health scores, fair value estimates and multiples (P/E, P/B, PEG), fund rankings (FairScore), and decision calculators are purely analytical, educational, and planning tools derived from mathematical rules and your own inputs. Nothing on Meezan constitutes licensed investment advice, portfolio management, or a recommendation to buy, sell, or hold any security under Egyptian Capital Market Law No. 95 of 1992 and Financial Regulatory Authority (FRA) regulations."
     },
     {
-     "title": "The numbers",
-     "body": "Calculations use what you enter and the market data available. It may be late or wrong, so check the source before a big decision."
+     "title": "3. Shariah Screening & Sector Funds Disclaimer",
+     "body": "Shariah compliance indicators for EGX stocks cite their respective screening sources (such as EGX 33 Shariah, AAOIFI, or S&P Shariah) for informational purposes only and do not constitute a binding fatwa. In particular, sector funds and certain mutual funds carry no official Shariah verdict on Meezan; users are solely responsible for independently verifying Shariah compliance, purification ratios, and Zakat calculations with a qualified scholar or recognized authority (such as Dar al-Ifta al-Misriyyah) before investing."
     },
     {
-     "title": "Risk",
-     "body": "Investments can lose money. The past does not guarantee the future."
+     "title": "4. Why We Ask for Salary & Essential Expenses",
+     "body": "Meezan asks for your net monthly income (salary) and estimated monthly essential expenses solely to calculate your Emergency Fund target (Essential Expenses × Required Safety Months) and your personalized monthly emergency/savings percentage and spending guardrails. Meezan never connects to bank accounts and never moves or accesses your money."
     },
     {
-     "title": "Your account",
-     "body": "You are responsible for your password and PIN. If you think someone got in, change them right away."
+     "title": "5. Market Data Accuracy & Investment Risk",
+     "body": "Market prices, indices, fund NAVs, and gold prices rely on third-party market sources and may be delayed or contain inaccuracies; always verify with official sources or your broker before major decisions. Investing involves risk, including possible loss of principal, and past performance does not guarantee future results."
     },
     {
-     "title": "Price",
-     "body": "Meezan is free."
+     "title": "6. Eligibility (18+) & Account Security",
+     "body": "You must be at least 18 years old and legally competent to use Meezan. You are solely responsible for safeguarding your password, verification codes, 2FA recovery codes, and device lock PIN, and must update them immediately if you suspect unauthorized access."
     },
     {
-     "title": "Changes",
-     "body": "If the terms change, we will tell you in the app before they start."
+     "title": "7. Acceptable Use & Intellectual Property",
+     "body": "Meezan is licensed for personal, non-commercial use only. Automated scraping, reverse engineering, or unauthorized redistribution of Meezan’s datasets, software, or branding is strictly prohibited."
+    },
+    {
+     "title": "8. Pricing, Updates & Governing Law",
+     "body": "Core Meezan features are currently free; any future paid features will be clearly disclosed before opt-in. Terms are versioned and material updates are announced in-app before taking effect. These Terms are governed by the laws of the Arab Republic of Egypt. Contact support in-app or at support@meezan.app."
     }
    ]
   },
@@ -742,54 +750,70 @@
    "version": 1,
    "ar": [
     {
-     "title": "بنحفظ إيه",
-     "body": "الاسم والسن والنوع والإيميل. والمرتب والمصاريف والأقساط والمدخرات اللي إنت بتسجّلها. وإجاباتك في أسئلة الاستثمار."
+     "title": "1. البيانات التي نجمعها",
+     "body": "نجمع فقط البيانات اللازمة لتشغيل حسابك وخطتك المالية: بيانات الحساب (الاسم، البريد الإلكتروني، سنة الميلاد/العمر، النوع)، والمعطيات المالية التي تدخلها طوعاً (الدخل/المرتب، تقدير المصاريف الأساسية، المصاريف اليومية، الأقساط والالتزامات، المدخرات، إجابات تقييم الاستثمار، وقوائم المتابعة)، بالإضافة إلى تفضيلات التطبيق (اللغة، المظهر، الإشعارات)."
     },
     {
-     "title": "ليه",
-     "body": "عشان نحسبلك تصرف كام وتحوّش كام، ونرجّعلك حساباتك على أي موبايل."
+     "title": "2. لماذا نطلب المرتب والمصاريف الأساسية؟",
+     "body": "نطلب منك صافي المرتب (الدخل الشهري) ومتوسط المصاريف الأساسية لسبب محدد وواضح تماماً: حساب هدف صندوق الطوارئ الخاص بك بدقة (المصاريف الأساسية × عدد شهور الأمان المناسبة لوضعك)، وحساب النسبة الشهرية المناسبة للادخار والطوارئ وحدود الإنفاق الآمن (50/30/20 ونسبة الأقساط للدخل). لا يرتبط ميزان بأي حساب بنكي، ولا يقرأ رسائل البنك، ولا يحرّك أو يسحب أي أموال."
     },
     {
-     "title": "مش بنوصل لإيه",
-     "body": "حسابك في البنك ورسايلك وصورك وجهات الاتصال. ومش بنطلب رقم كارت أو باسورد بنك."
+     "title": "3. ما لا نصل إليه وما يبقى على جهازك فقط",
+     "body": "لا يصل ميزان أبداً إلى حسابك البنكي، أو بطاقاتك الائتمانية، أو رسائلك النصية، أو صورك، أو جهات اتصالك، ولا نطلب أبداً رقم بطاقة أو كلمة سر بنكية. كما يبقى الرقم السري لقفل التطبيق (PIN) وبصمة الجهاز محلياً على هاتفك فقط ولا يُرسَلان إلى خوادمنا."
     },
     {
-     "title": "بيفضل على موبايلك",
-     "body": "الرقم السري للقفل والبصمة. مش بيوصلولنا."
+     "title": "4. أمن البيانات والتشفير",
+     "body": "تُشفَّر جميع الاتصالات عبر بروتوكول HTTPS/TLS، وتُحفظ كلمات السر بتجزئة آمنة غير قابلة للاسترجاع، مع دعم المصادقة الثنائية (2FA) ورموز جلسة قصيرة العمر. كما تلتزم أنظمتنا بعدم تسجيل بريدك الإلكتروني أو أرقامك المالية أو أكواد التحقق في سجلات النظام (Logs)."
     },
     {
-     "title": "حقوقك",
-     "body": "تقدر تشوف بياناتك وتعدّلها وتحمّلها وتمسحها في أي وقت من صفحة حسابك."
+     "title": "5. الاحتفاظ بالبيانات وعدم بيعها",
+     "body": "لا نبيع أو نؤجر بياناتك الشخصية أو المالية لأي طرف ثالث أو شبكات إعلانية. نحتفظ ببياناتك فقط طوال فترة نشاط حسابك لتقديم الخدمة ومزامنة خطتك عبر أجهزتك، ويقتصر التعامل مع مزودي البنية التحتية (الاستضافة وإرسال رسائل التحقق) على تشغيل الخدمة فقط."
     },
     {
-     "title": "لو مسحت حسابك",
-     "body": "بياناتك بتتمسح، ومش هنقدر نرجّعها."
+     "title": "6. حقوقك: تصدير CSV وحذف الحساب نهائياً",
+     "body": "تملك حق الاطلاع على بياناتك وتعديلها في أي وقت، وحق تنزيل نسخة كاملة من بياناتك بصيغة CSV، وحق حذف حسابك وجميع بياناتك المالية نهائياً من صفحة حسابك داخل التطبيق (أو عبر الدعم). عند حذف الحساب تُزال بياناتك نهائياً ولا يمكن استرجاعها."
+    },
+    {
+     "title": "7. ملفات تعريف الارتباط والتخزين المحلي",
+     "body": "نستخدم التخزين المحلي وملفات تعريف الارتباط الضرورية فقط لإبقاء جلستك آمنة وحفظ تفضيلات اللغة والمظهر وتسريع الأداء، دون أي أدوات تتبع إعلانية عبر المواقع."
+    },
+    {
+     "title": "8. السن القانوني (18+) وتحديث السياسة والتواصل",
+     "body": "الخدمة مخصصة لمن بلغوا 18 عاماً فأكثر، وتُدار البيانات وفق مبادئ قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020. أي تحديث جوهري في السياسة يُعلَن داخل التطبيق برقم إصدار جديد. للتواصل أو استفسارات الخصوصية: قسم المساعدة داخل التطبيق أو support@meezan.app."
     }
    ],
    "en": [
     {
-     "title": "What we keep",
-     "body": "Your name, age, gender and email. The salary, expenses, instalments and savings you enter. Your answers to the investing questions."
+     "title": "1. Data We Collect",
+     "body": "We collect only the information needed to run your account and financial plan: account details (name, email address, birth year/age, gender), financial figures you voluntarily enter (income/salary, estimated essential expenses, daily expenses, commitments/instalments, savings, investment assessment answers, watchlists), and app preferences (language, theme, notification settings)."
     },
     {
-     "title": "Why",
-     "body": "To work out what you can spend and save, and to bring your data back on any phone."
+     "title": "2. Why We Ask for Your Salary & Essential Expenses",
+     "body": "We ask for your net monthly income (salary) and estimated monthly essential expenses for one explicit, transparent purpose: to calculate your personalized Emergency Fund target (Essential Expenses × Required Safety Months) and your safe monthly emergency/savings transfer percentage and spending guardrails (50/30/20 and debt-to-income ratio). Meezan never connects to your bank accounts, never reads bank SMS, and never moves or touches your money."
     },
     {
-     "title": "What we never access",
-     "body": "Your bank account, messages, photos and contacts. We never ask for a card number or bank password."
+     "title": "3. What We Never Access & On-Device-Only Data",
+     "body": "Meezan never accesses your bank account, payment cards, SMS messages, photos, or contacts, and never asks for a card number or banking password. Your app lock PIN and biometric credentials (fingerprint/Face ID) stay strictly on your phone and never reach our servers."
     },
     {
-     "title": "What stays on your phone",
-     "body": "Your lock PIN and fingerprint. They never reach us."
+     "title": "4. Data Security & Encryption",
+     "body": "All traffic is encrypted in transit via HTTPS/TLS, passwords are stored using secure one-way hashing, and accounts support two-factor authentication (2FA) with short-lived session tokens. Our logging controls strictly prevent user emails, financial amounts, or verification codes from being written to server logs."
     },
     {
-     "title": "Your rights",
-     "body": "You can see, change, download and delete your data any time from your account page."
+     "title": "5. Data Retention & No Selling of Data",
+     "body": "We never sell or rent your personal or financial data to third parties or advertisers. We retain your data only while your account remains active so your plan stays synced across devices. Essential infrastructure providers (hosting and transactional email delivery) process data solely to operate the service."
     },
     {
-     "title": "If you delete your account",
-     "body": "Your data is deleted, and we cannot bring it back."
+     "title": "6. Your Rights: CSV Export & Full Account Deletion",
+     "body": "You can view and edit your data at any time, download a full copy of your data in CSV format, and permanently delete your account and all associated financial data directly from your in-app Profile page (or via support). Once deleted, your data is permanently removed and cannot be recovered."
+    },
+    {
+     "title": "7. Cookies & Local Storage",
+     "body": "We use essential cookies and local storage strictly for authenticated sessions, language/theme preferences, and performance caching — never for cross-site advertising tracking."
+    },
+    {
+     "title": "8. Age Requirement (18+), Policy Updates & Contact",
+     "body": "Meezan is intended exclusively for users aged 18 and above, aligned with the principles of Egypt’s Personal Data Protection Law No. 151 of 2020. Material policy updates are versioned and announced in-app. For privacy questions or requests, contact in-app Support or support@meezan.app."
     }
    ]
   },

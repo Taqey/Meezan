@@ -1,9 +1,6 @@
-import type { PaginatedOrList } from '@meezan/core/api/PaginatedOrList';
-import { unwrapPagination } from '@meezan/core/api/unwrapPagination';
-import type { IndexSummaryDto } from '@meezan/core/types/IndexSummaryDto';
+import type { IndexRowDto } from '@meezan/core/contracts/market/IndexRowDto';
 import { apiClient } from '@/lib/apiClient';
 
-export async function getIndices(): Promise<IndexSummaryDto[]> {
-  const payload = await apiClient.request<PaginatedOrList<IndexSummaryDto>>('/api/indices');
-  return unwrapPagination(payload).items;
+export async function getIndices(signal?: AbortSignal): Promise<IndexRowDto[]> {
+  return apiClient.request<IndexRowDto[]>('/api/v1/market/indices', { signal });
 }

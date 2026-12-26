@@ -13,7 +13,9 @@ import { useAddMoney } from '@/lib/money/addMoneyStore';
 import { debtBody } from '@/lib/money/debtBody';
 import type { MoneyFrom } from '@/lib/money/MoneyFrom';
 import { undoMovement } from '@/lib/money/undoMovement';
+import { useMoney } from '@/lib/preferences/useMoney';
 import { useEmergency } from '@/lib/queries/useEmergency';
+import { useHome } from '@/lib/queries/useHome';
 import { useSavings } from '@/lib/queries/useSavings';
 import { useMoneySetup } from '@/lib/queries/useMoneySetup';
 import { useMonth } from '@/lib/queries/useMonth';
@@ -28,14 +30,17 @@ import { startsMonth, useMoneyInQuestions } from '../hooks/useMoneyInQuestions';
 /** "I got money": what it is, how much, and where it goes. A salary, a job or an owner draw starts a new month. */
 export function AddMoneyScreen() {
   const { t } = useLocale();
+  const money = useMoney();
   const errorText = useErrorText();
   const refresh = useRefreshMoney();
   const usual = useMoneySetup().data?.usualIncome;
   const month = useMonth().data;
+  const inHand = useHome().data?.inHand ?? 0;
+  const deficit = Math.max(0, -inHand);
   // Money that was never really received cannot be left over.
   const left = month && month.received + month.extraIncome > 0 ? month.left : 0;
   const savings = useSavings().data ?? [];
-  const questions = useMoneyInQuestions(left, savings, useEmergency().data?.saved ?? 0, useMoneySetup().data?.usualIncome);
+  const questions = useMoneyInQuestions(left, savings, useEmergency().data?.saved ?? 0, useMoneySetup().data?.usualIncome, deficit);
   const [known] = useState(() => { const { known: k, open } = useAddMoney.getState(); open({}); return k; });
   const [clientId] = useState(newId);
   const [busy, setBusy] = useState(false);
@@ -54,13 +59,18 @@ export function AddMoneyScreen() {
     if (a.source === 'notIncome') { try { await takeFrom(a); } catch (error) { toast(errorText(error)); setBusy(false); } return; }
     const kind = a.source as PaymentKind;
     const starts = startsMonth(kind);
-    const destination = (a.destination as PaymentDestination | undefined) ?? 'keep';
-    const body: PaymentBody = { clientId, kind, amount: Number(a.amount), on: cairoToday(), destination, ...(starts && left > 0 ? { leftover: a.leftover === 'savings' ? 'savings' : 'keep' } : {}) };
+    const entered = Number(a.amount);
+    const coversDeficit = !starts && kind !== 'daily' && deficit > 0 && entered <= deficit;
+    const destination: PaymentDestination = coversDeficit ? 'keep' : ((a.destination as PaymentDestination | undefined) ?? 'keep');
+    const body: PaymentBody = { clientId, kind, amount: entered, on: cairoToday(), destination, ...(starts && left > 0 ? { leftover: a.leftover === 'savings' ? 'savings' : 'keep' } : {}) };
     try {
       const { id } = await addPayment(body);
       refresh();
       router.dismissTo('/home');
-      toast(t(starts ? 'money.in.done.newMonth' : kind === 'daily' ? 'money.in.done.daily' : `money.in.done.${destination}`), { undo: id === undefined ? undefined : () => void undoPayment(id).then(refresh) });
+      const doneText = coversDeficit
+        ? t('money.in.done.coverDeficit', { amount: money(entered) })
+        : t(starts ? 'money.in.done.newMonth' : kind === 'daily' ? 'money.in.done.daily' : `money.in.done.${destination}`);
+      toast(doneText, { undo: id === undefined ? undefined : () => void undoPayment(id).then(refresh) });
     } catch (error) {
       toast(errorText(error));
       setBusy(false);

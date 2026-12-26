@@ -152,10 +152,10 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     {
         var categories = (await Guest().GetAsync("/market/funds/categories")).Ok().Data.EnumerateArray().ToDictionary(c => c.Text("slug"));
 
-        Assert.Equal((4, 3), (categories["equity"].Number("count"), categories["equity"].Number("shariahCount")));
+        Assert.Equal((6, 3), (categories["equity"].Number("count"), categories["equity"].Number("shariahCount")));
         Assert.Equal(("equity", 3), (categories["equity-active"].Text("parent"), categories["equity-active"].Number("count")));
         Assert.Equal(("equity-passive", "EGX 30", 0), (categories["equity-passive-egx30"].Text("parent"), categories["equity-passive-egx30"].Text("name"), categories["equity-passive-egx30"].Number("count")));
-        Assert.Equal(["F2", "F1", "F3", "F6"], Codes((await Guest().GetAsync("/market/funds?category=equity")).Ok().Data));
+        Assert.Equal(["F2", "F1", "S2", "F3", "S1", "F6"], Codes((await Guest().GetAsync("/market/funds?category=equity")).Ok().Data));
         Assert.Equal(["F1", "F3", "F6", "F4"], Codes((await Guest().GetAsync("/market/funds?shariah=true")).Ok().Data));
 
         static IEnumerable<string> Codes(JsonElement page) => page.GetProperty("items").EnumerateArray().Select(f => f.Text("code"));
@@ -188,7 +188,7 @@ public sealed class MarketTests(ApiHost host) : ApiTest(host)
     {
         var found = (await Guest().GetAsync("/market/search?q=أغذيه")).Ok().Data;
         Assert.Equal((5, 11, 0), (found.GetProperty("stocks").GetArrayLength(), found.Number("stocksTotal"), found.Number("fundsTotal")));
-        Assert.Equal(6, (await Guest().GetAsync("/market/search?q=صندوق")).Ok().Data.Number("fundsTotal"));
+        Assert.Equal(8, (await Guest().GetAsync("/market/search?q=صندوق")).Ok().Data.Number("fundsTotal"));
     }
 
     [Fact]

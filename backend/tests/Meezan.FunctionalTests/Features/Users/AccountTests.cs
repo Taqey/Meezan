@@ -7,15 +7,19 @@ namespace Meezan.FunctionalTests.Features.Users;
 public sealed class AccountTests(ApiHost host) : ApiTest(host)
 {
     [Fact]
-    public async Task Details_are_changed_and_a_new_income_kind_opens_its_question()
+    public async Task Details_are_changed_and_usual_income_carries_over_to_new_income_kind()
     {
         var caller = await SalariedAsync();
-        (await caller.PutAsync("/me", new { firstName = "Sara", lastName = "Ali", birthYear = 1990, gender = "female", incomeKinds = new[] { "freelance" }, dependants = 2, hasSecondIncome = false })).Ok();
+        (await caller.PutAsync("/money/setup", new { usualIncome = 3000 })).Ok();
+        (await caller.PutAsync("/me", new { firstName = "Sara", lastName = "Ali", birthYear = 1990, gender = "female", incomeKinds = new[] { "daily" }, dependants = 2, hasSecondIncome = false })).Ok();
 
         var details = (await caller.GetAsync("/me")).Ok().Data.GetProperty("details");
         Assert.Equal("Sara", details.Text("firstName"));
         Assert.False(details.GetProperty("hasSecondIncome").GetBoolean());
-        Assert.Equal("income", (await caller.GetAsync("/money/setup")).Ok().Data.GetProperty("pending")[0].GetString());
+        var setup = (await caller.GetAsync("/money/setup")).Ok().Data;
+        Assert.Empty(setup.GetProperty("pending").EnumerateArray());
+        Assert.Equal(3000, setup.Number("usualIncome"));
+        Assert.True((await caller.GetAsync("/home")).Ok().Data.GetProperty("ready").GetBoolean());
     }
 
     [Fact]

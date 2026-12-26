@@ -19,7 +19,8 @@ export function SetupIncomeScreen() {
   const business = flow.kinds.length === 1 && flow.kinds[0] === 'business';
   const first = salary && flow.firstTime;
   const title = t(first ? 'setup.income.gotTitle' : salary ? 'setup.income.title' : business ? 'setup.income.businessTitle' : 'setup.income.lowTitle');
-  const note = t(first ? 'setup.income.gotNote' : salary ? 'setup.income.note' : business ? 'setup.income.businessNote' : 'setup.income.lowNote');
+  const baseNote = t(first ? 'setup.income.gotNote' : salary ? 'setup.income.note' : business ? 'setup.income.businessNote' : 'setup.income.lowNote');
+  const note = flow.firstTime ? baseNote : `${baseNote} ${t('setup.income.editClarify')}`;
   const save = (amount: number) => { setAsked(null); void (first ? flow.receive(amount) : flow.submit({ usualIncome: amount })); };
   return (
     <>

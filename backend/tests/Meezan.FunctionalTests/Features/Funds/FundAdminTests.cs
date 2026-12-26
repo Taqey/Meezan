@@ -96,7 +96,8 @@ public sealed class FundAdminTests(ApiHost host) : AdminTest(host)
         var rows = (await admin.GetAsync($"/admin/audit?entity=Fund&id={code}")).Ok().Data;
         Assert.Equal(1, rows.GetProperty("totalItems").GetInt32());
         Assert.True(JsonDocument.Parse(rows.GetProperty("items")[0].GetProperty("after").GetString()!).RootElement.TryGetProperty("isShariah", out var value) && value.GetBoolean());
-        (await admin.GetAsync("/admin/audit?entity=")).Expect(HttpStatusCode.BadRequest);
+        (await admin.GetAsync("/admin/audit?entity=")).Ok();
+        (await admin.GetAsync("/admin/audit?page=0")).Expect(HttpStatusCode.BadRequest);
         (await admin.DeleteAsync("/admin/funds/cache")).Ok();
     }
 

@@ -13,11 +13,14 @@ export function constantCorrelationWeights({ stocks, riskFree, correlation = 0 }
     .sort((a, b) => b.value - a.value);
   let sum = 0;
   let cutOff = 0;
+  const selected: typeof ranked = [];
   for (const [i, s] of ranked.entries()) {
     sum += s.value;
     const next = (correlation / (1 - correlation + (i + 1) * correlation)) * sum;
     if (s.value <= next) break;
     cutOff = next;
+    selected.push(s);
   }
-  return partsOfOne(ranked.map((s) => [s.ticker, (s.value - cutOff) / ((1 - correlation) * s.volatility)]));
+  if (selected.length === 0) return new Map();
+  return partsOfOne(selected.map((s) => [s.ticker, (s.value - cutOff) / ((1 - correlation) * s.volatility)]));
 }

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Group } from '@/components/ui/Group';
 import { Header } from '@/components/ui/Header';
 import { HiddenBanner } from '@/components/ui/HiddenBanner';
+import { Hint } from '@/components/ui/Hint';
 import { ListBones } from '@/components/ui/ListBones';
 import { Row } from '@/components/ui/Row';
 import { Screen } from '@/components/ui/Screen';
@@ -37,6 +38,7 @@ export function BudgetScreen() {
           </Group>
         ) : setup.isError ? <Trouble error={setup.error} retry={() => void setup.refetch()} /> : <ListBones rows={3} rowHeight={58} />}
       </View>
+      <Hint text={t('budget.incomeClarify')} />
     </Screen>
   );
 }

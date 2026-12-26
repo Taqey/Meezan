@@ -379,7 +379,7 @@ About 75 screens built from roughly 12 templates. Design the templates first; do
 - **Dividends on the stock page** (owner, 2026-12-24): «التوزيعات», the coming one first, then the last ones: amount a share, «للي معاه السهم قبل {اليوم}», the day of payment, share of the current price. The stated ex-date is the first day the share trades without the cash (closes fall by the amount on that very day). Nothing is shown when nothing is known, never "does not pay", and never a reason to buy. Saved stocks get a notice when a dividend appears and two **sessions** before its day, and a phone reminder; the switch lives on the phone only.
 - **Marks on stock charts:** one small neutral circle at the bottom on the day of a dividend, bonus issue or split; touching it says what it was. Bonus issues and splits are worked out from prices and say so.
 - **Portfolio simplifier («مبسّط المحفظة», inside Markets):** two ways in. **Sector by sector** (owner, 2026-12-24): choose a sector, put two or more of its shares side by side, see them in the order of the calculation with why, keep one or skip, then the next sector; what was kept is compared at the end by both models beside each other. Or add any share with + in the list or on the stock page.
-  - Models: single index against EGX 30 and constant correlation (Elton, Gruber and Padberg), weekly returns over 3 years, a cautious expected return, dividends of the last year, the safe rate from `riskFree.net` (never asked). Cap 40% per share (editable), **whole shares**, left-over cash. Rules in `docs/contract.md` §2.
+  - Models (updated 2026-12-26): single index against **EGX 100** and constant correlation (Elton, Gruber and Padberg), aligned common-date window up to 5 years, simple returns (`r = P/P₋₁ − 1`), `VAR.S` / `COV.S`, safe rate from `riskFree.net` (never asked), no forced 40% cap (default 100%, optional cap), no 3-stock equal-weight fallback when no stock beats `C*`, **whole shares**, left-over cash, and auto-filled monthly amount from the user's investment plan (`monthly × stocksPercent / 100`). Rules in `docs/contract.md` §2.
   - It orders only what the user picked: «الأعلى في الحساب», never "buy" or "best for you" (a test checks the texts). A share that cannot be measured is left out with its reason.
 - **Installments and reserve («الأقساط والمحجوز»):** each commitment is separate, with a type (school, gam'eya, phone, appliances, fittings, car, flat, loan, credit card, borrowed from someone) or a dated expense (car licence, insurance, Eid, Ramadan, summer, anything). Amount, every how long, next date with the exact day, payments left; interest is optional, or computed from the cash price and number of payments.
   - **Everything known is set aside first, every month, before any spending:** 15,000 due in 6 months is 2,500 a month. Reserved money is never in «فاضلك للرفاهية الشهر ده», savings or the emergency fund. Taking from it is allowed and shows how much the next months rise.
@@ -528,18 +528,23 @@ Feature-based (Bulletproof React):
 - All requests go through `apiClient` (`frontend/src/lib/apiClient.ts`). In old `web/`, through `apiFetch`.
 - Envelope `{ message, traceId, data }`; lists `{ totalPages, totalItems, items }`; use the `unwrap*` helpers; errors are `ApiError(message, status, traceId)`; admin screens show the TraceId via `formatApiError(err, fallback, true)`.
 
+- **Sector funds (`sat`) & Shariah disclaimer (owner, 2026-12-26):** `sat` recommends dedicated `sector-*` funds only (never general `equity-active`), mapped by MSCI/S&P GICS + Morningstar + EGX fund holdings: Defensive (`conservative`) = `sector-consumer`; Offensive (`growth`) = `sector-financial`, `sector-real-estate`, `sector-industrial`, `sector-technology`, `sector-ipo`; Balanced (`balanced`) = 50/50 interleaved across Defensive and Offensive sector funds. All 11 Egyptian sector funds have no official Shariah verdict, so a prominent Shariah disclaimer is always shown on sector recommendations and sector fund screens.
+- **Proof & authoritative source links (owner, 2026-12-26):** Plan disclosures (`PlanHow`), emergency fund, and portfolio simplifier explain why each result/rule was chosen and provide clickable links to authoritative sources (CFA Institute, Vanguard, Bogleheads, World Gold Council, AAOIFI, Dar al-Ifta, CBE). Assistant texts also clarify that after securing month 1 of emergencies, emergency saving and investing run **in parallel** (only debt > 23% pauses investing; 17–23% splits 50/50).
+- **App UX updates (2026-12-26):** EAS Update enabled (`expo-updates`) with `UpdateOverlay` (brand `Spinner` + progress bar + automatic `reloadAsync`); `ExpenseEntryScreen` includes **«إضافة حاجة كمان»** to add multiple expenses without leaving; `AddMoneyScreen` auto-covers a current deficit (`inHand < 0`) without asking destination; `UpdateAccountCommandHandler` preserves `UsualAmount` when switching income kinds (e.g. `salary` → `daily`); `Spinner` integrated with `ListBones` skeleton loading; `sharePdf` hardened with `Print.printAsync` fallback; `SmtpAccountEmails` sends Multipart HTML+Text matching website brand identity; official AR/EN `Terms of Use` & `Privacy Policy` updated in `reference.json` and exported as standalone HTML in `docs/legal/`.
+- **Fund price gap backfill (2026-12-26):** `backend/data/seed/fund-prices-gap.json` expanded from 69 → **168 funds** (+99 funds, 3,241 daily price points) using verified Mubasher + local Starta NAV history snapshots.
+
 ## 10. Commands
 
-| Check | Command | Baseline, seen 2026-12-24 |
+| Check | Command | Baseline, seen 2026-12-26 |
 | :-- | :-- | :-- |
-| App tests | `cd mobile; npx jest` | 125 passed (2026-12-25) |
-| App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors |
-| Shared rules | `cd packages/core; npx vitest run` | 396 passed (2026-12-25) |
+| App tests | `cd mobile; npx jest` | 132 passed (2026-12-26) |
+| App types and lint | `cd mobile; npx tsc --noEmit; npx eslint src --max-warnings 0` | 0 errors, 0 warnings |
+| Shared rules | `cd packages/core; npx vitest run` | 396 passed (2026-12-26) |
 | Backend build | `dotnet build backend/Meezan.slnx` | 0 errors |
-| API | `dotnet test backend/tests/Meezan.FunctionalTests` | 370 passed |
-| Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.IntegrationTests` | 110 passed |
-| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 16 passed |
-| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 674 passed (2026-12-25) |
+| API | `dotnet test backend/tests/Meezan.FunctionalTests` | 393 passed (2026-12-26) |
+| Storage (set `MEEZAN_GARNET` to `garnet-server.exe`) | `dotnet test backend/tests/Meezan.IntegrationTests` | 110+ passed (FundPriceGapTests 4/4) |
+| Architecture | `dotnet test backend/tests/Meezan.ArchitectureTests` | 16 passed (2026-12-26) |
+| Rules and parsers | `dotnet test backend/tests/Meezan.UnitTests` | 688 passed (2026-12-26) |
 | Old web | `cd web; npx vitest run; npx tsc --noEmit` | 102 passed, 0 errors (2026-12-22) |
 
 The backend suites share local test databases: run functional and integration one after the other.

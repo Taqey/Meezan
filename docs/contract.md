@@ -126,11 +126,10 @@ Shared cases: `packages/core/src/money/cases.json`, run by both Vitest and xUnit
 - Covering from the reserve can use only what earlier months set aside; this month's part is still in hand. More gives 422.
 - Weekly statistics leave out rent; weeks start on Saturday. 14 days, 8 weeks, 12 months, 5 years.
 - **Portfolio models** (shared cases `optimizePortfolio` and `rankStocks`; both sides must give the same split):
-  - Weekly returns over the last three years, share and EGX 30 read on the same days. Daily returns bias the beta of thinly traded shares. Without two years of EGX 30 the answer is 422 `MarketHistoryMissing`; no other index stands in.
-  - Beta, alpha and own variance by regression; figures × 52. The safe rate is `riskFree.net` (an admin value, never asked), turned into a weekly rate × 52: 20% a year is 18.26%.
-  - Expected return = trusted part of alpha + beta × return of EGX 30 + cash dividends of the last year ÷ price (at most 15%). The trusted part is `τ² ÷ (τ² + error²)`, where τ² is the spread of alphas over all measured shares less what chance explains.
-  - Single index: ranked by excess return ÷ beta, cut-off C*, `Z = β ÷ own variance × (value − C*)`. Constant correlation: ranked by excess return ÷ volatility, average correlation of the picks. Elton, Gruber and Padberg, no short sales.
-  - Then the cap (never under an equal split; what is above it goes to the others, then to the next in the order), whole shares, and the rest stays cash.
+  - Unified common-date window up to five years across the selected shares and **EGX 100** (simple returns `P / P_-1 - 1`, sample variance `VAR.S (n-1)`, sample covariance `COV.S`, `mean(r)`). Without enough EGX 100 history the answer is 422 `MarketHistoryMissing`; no other index stands in.
+  - Beta `cov(r_i, r_m) / var(r_m)` and residual variance `var(r_i) - β² · var(r_m)` annualized (`k = 250`). The safe rate is `riskFree.net` (an admin value, never asked).
+  - Single index: ranked by Treynor `(R̄ - Rf) / β`, cut-off C*, `Z = β / σ²_e × (Treynor − C*)`; excludes `β ≤ 0`, `σ²_e ≤ 0`, negative excess, or `Treynor ≤ C_i`. Constant correlation: ranked by `(R̄ - Rf) / σ`, average pairwise correlation `ρ̄` of the picks, cut-off C*. Elton, Gruber and Padberg, no short sales. When no stock beats C*, weights are empty (`fallback: true`, no equal-weight fallback).
+  - Optional cap (default 100%, never under an equal split), whole shares, and the rest stays cash.
   - Refused, with a reason: `noHistory`, `shortHistory` (under two years), `thinTrading` (a new price in fewer than 60% of sessions, or 30 days of silence), `brokenHistory` (down over 25% or up over 40% between two sessions), `foreignCurrency`.
   - The app says who is higher in the calculation, never which to buy.
 - A fund list may be empty for a Shariah-only user (capital_preservation has none today); the app says so.

@@ -87,7 +87,7 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
         var allocations = plan.GetProperty("allocations").EnumerateArray().ToDictionary(a => a.Text("bucket"));
         Assert.Equal(100, allocations.Values.Sum(a => a.Number("percent")));
         Assert.Equal("F1", allocations["core"].Text("top.code"));
-        Assert.Equal("F3", allocations["sat"].Text("top.code"));
+        Assert.Equal("S2", allocations["sat"].Text("top.code"));
         Assert.Equal(700, allocations["fi"].Number("owned"));
         Assert.False(allocations["core"].Has("owned"));
         Assert.Contains((await caller.GetAsync("/money/savings")).Ok().Data.EnumerateArray(), a => a.Number("amount") == 700 && a.Text("place") == "moneyMarket");
@@ -111,10 +111,10 @@ public sealed class AssistantTests(ApiHost host) : ApiTest(host)
     {
         var caller = await SalariedAsync();
         await caller.PutAsync("/assistant/assessment", Answers(5));
-        Assert.Equal(["F3"], Codes(await caller.GetAsync("/assistant/funds/sat")));
+        Assert.Equal(["S1", "S2"], Codes(await caller.GetAsync("/assistant/funds/sat")));
 
         await caller.PutAsync("/assistant/assessment", Answers(5, "all"));
-        Assert.Equal(["F2", "F3"], Codes(await caller.GetAsync("/assistant/funds/sat")));
+        Assert.Equal(["S1", "S2"], Codes(await caller.GetAsync("/assistant/funds/sat")));
         Assert.Equal(["F4"], Codes(await caller.GetAsync("/assistant/funds/fi")));
         Assert.Empty(Codes(await caller.GetAsync("/assistant/funds/capital_preservation")));
         (await caller.GetAsync("/assistant/funds/stocks")).Expect(HttpStatusCode.NotFound);

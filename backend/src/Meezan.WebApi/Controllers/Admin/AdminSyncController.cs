@@ -1,5 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
 using Meezan.Application.Features.DataSources.Commands.RunJob;
 using Meezan.Application.Features.DataSources.Commands.UpdateJob;
@@ -17,7 +18,7 @@ namespace Meezan.WebApi.Controllers.Admin;
 [ApiController]
 [Route("api/v1/admin")]
 [Produces("application/json")]
-[Authorize(Roles = AdminRole.Name)]
+[Authorize(Roles = AdminRole.Any)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status403Forbidden)]
 public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncController> logger) : ControllerBase
@@ -30,6 +31,7 @@ public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncCon
 
     /// <summary>Turns a job on or off, or moves it.</summary>
     [HttpPut("jobs/{name}")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
@@ -38,6 +40,7 @@ public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncCon
 
     /// <summary>Starts a job now, in the background.</summary>
     [HttpPost("jobs/{name}/run")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
     [ProducesResponseType<ApiHttpMessageResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status409Conflict)]
@@ -53,11 +56,21 @@ public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncCon
 
     /// <summary>Fetches the prices of up to 50 stocks now.</summary>
     [HttpPost("stocks/refresh")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
     [ProducesResponseType<ApiHttpResponse<SyncResultDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> RefreshStocks(RefreshStocksBody body, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new RefreshStockQuotesCommand(body.Tickers ?? []), cancellationToken), logger);
+
+    /// <summary>Fetches the latest price of one fund now.</summary>
+    [HttpPost("funds/{code}/refresh")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
+    [ProducesResponseType<ApiHttpResponse<SyncResultDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> RefreshFund(string code, CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new RefreshFundPricesCommand([code.Trim().ToUpperInvariant()]), cancellationToken), logger);
 
     /// <summary>Whether SQL Server, MongoDB and Redis answer.</summary>
     [HttpGet("health")]

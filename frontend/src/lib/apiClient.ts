@@ -38,6 +38,8 @@ const browserTokenStorage: TokenStorage = {
 };
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'https://meezaan.runasp.net';
+  typeof window !== 'undefined'
+    ? ''
+    : (process.env.NEXT_PUBLIC_API_URL || 'https://meezaan.runasp.net');
 
 export const apiClient = createApiClient(API_BASE_URL, browserTokenStorage);
