@@ -10,6 +10,7 @@ import { I18nManager, Platform } from 'react-native';
 import { AppShell } from '@/components/AppShell';
 import { UnlockScreen } from '@/features/auth/screens/UnlockScreen';
 import { useSession } from '@/lib/session/sessionStore';
+import { useUpdatePhase } from '@/lib/updates/updatePhaseStore';
 import { AppProviders } from '@/providers/AppProviders';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
@@ -26,8 +27,9 @@ if (Platform.OS !== 'web') {
 export default function RootLayout() {
   const [ready, failed] = useFonts({ Alexandria_600SemiBold, IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold });
   const load = useSession((s) => s.load);
+  const updatePhase = useUpdatePhase((s) => s.phase);
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => { if (ready || failed) void SplashScreen.hideAsync(); }, [failed, ready]);
+  useEffect(() => { if ((ready || failed) && updatePhase !== 'checking') void SplashScreen.hideAsync(); }, [failed, ready, updatePhase]);
   if (!ready && !failed) return null;
   return <AppProviders><AppShell lockScreen={<UnlockScreen />}><Pages /></AppShell></AppProviders>;
 }

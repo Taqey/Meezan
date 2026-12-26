@@ -1,14 +1,15 @@
 import * as Updates from 'expo-updates';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { userKv } from '@/lib/session/userKv';
+import { useUpdatePhase } from '@/lib/updates/updatePhaseStore';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Spinner } from './ui/Spinner';
 import { Txt } from './ui/Txt';
 
-type Phase = 'idle' | 'downloading' | 'restarting';
+const CHECK_TIMEOUT_MS = 6000;
 
 const currentBuildStamp = (): string => {
   const id = typeof Updates.updateId === 'string' && Updates.updateId ? Updates.updateId : '';
@@ -17,32 +18,57 @@ const currentBuildStamp = (): string => {
   return id || [runtime, created].filter(Boolean).join(':') || 'embedded';
 };
 
-/** Checks for EAS OTA updates in production, clears stale UI caches on version change, shows progress with our spinner, and auto-restarts once ready. */
+const checkWithTimeout = (): Promise<{ isAvailable: boolean }> =>
+  new Promise((resolve) => {
+    const timer = setTimeout(() => resolve({ isAvailable: false }), CHECK_TIMEOUT_MS);
+    Updates.checkForUpdateAsync()
+      .then((res) => { clearTimeout(timer); resolve(res); })
+      .catch(() => { clearTimeout(timer); resolve({ isAvailable: false }); });
+  });
+
+/** Checks for EAS OTA updates before the lock screen opens, clears stale UI caches on version change, shows progress with our spinner, and auto-restarts once ready. */
 export function UpdateOverlay() {
   const { c } = useTheme();
   const { t } = useLocale();
   const still = useReducedMotion();
-  const [phase, setPhase] = useState<Phase>('idle');
+  const phase = useUpdatePhase((s) => s.phase);
+  const setPhase = useUpdatePhase((s) => s.setPhase);
   const progress = useSharedValue(0);
+  const progressRef = useRef(progress);
+  const stillRef = useRef(still);
 
   useEffect(() => {
-    if (__DEV__ || Platform.OS === 'web') return;
+    progressRef.current = progress;
+    stillRef.current = still;
+  }, [progress, still]);
+
+  useEffect(() => {
+    if (__DEV__ || Platform.OS === 'web') {
+      setPhase('idle');
+      return;
+    }
+    setPhase('checking');
     userKv.syncCacheStamp(currentBuildStamp());
     let alive = true;
     const run = async () => {
       try {
-        const check = await Updates.checkForUpdateAsync();
-        if (!alive || !check.isAvailable) return;
+        const check = await checkWithTimeout();
+        if (!alive) return;
+        if (!check.isAvailable) {
+          setPhase('idle');
+          return;
+        }
         setPhase('downloading');
-        progress.set(still ? 0.7 : withTiming(0.75, { duration: 1600 }));
+        progressRef.current.set(stillRef.current ? 0.7 : withTiming(0.75, { duration: 1600 }));
         const fetched = await Updates.fetchUpdateAsync();
-        if (!alive || !fetched.isNew) {
+        if (!alive) return;
+        if (!fetched.isNew) {
           setPhase('idle');
           return;
         }
         userKv.clearCaches();
         setPhase('restarting');
-        progress.set(still ? 1 : withTiming(1, { duration: 350 }));
+        progressRef.current.set(stillRef.current ? 1 : withTiming(1, { duration: 350 }));
         await new Promise((resolve) => setTimeout(resolve, 650));
         if (alive) await Updates.reloadAsync();
       } catch {
@@ -51,11 +77,11 @@ export function UpdateOverlay() {
     };
     void run();
     return () => { alive = false; };
-  }, [progress, still]);
+  }, [setPhase]);
 
   const fill = useAnimatedStyle(() => ({ width: `${Math.round(progress.value * 100)}%` }));
 
-  if (phase === 'idle') return null;
+  if (phase === 'idle' || phase === 'checking') return null;
 
   return (
     <View testID="update-overlay" accessibilityLiveRegion="polite" style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim, alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 999 }]}>
