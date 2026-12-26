@@ -2,6 +2,7 @@ using MediatR;
 using Meezan.Application.Features.Statements.Commands.DeleteFinancialStatement;
 using Meezan.Application.Features.Statements.Commands.UploadFinancialStatement;
 using Meezan.Application.Features.Statements.Common.Dtos;
+using Meezan.Application.Features.Statements.Queries.DownloadFinancialStatement;
 using Meezan.Application.Features.Statements.Queries.GetFinancialStatements;
 using Meezan.WebApi.Responses;
 using Microsoft.AspNetCore.Authorization;
@@ -54,6 +55,19 @@ public sealed class AdminStatementsController(IMediator mediator, ILogger<AdminS
                 new UploadFinancialStatementCommand(ticker, year, quarter, statementType, file.FileName, file.ContentType, file.Length, stream),
                 cancellationToken),
             logger);
+    }
+
+    /// <summary>Downloads a stored financial statement file.</summary>
+    [HttpGet("{id}/download")]
+    [Produces("application/pdf", "application/octet-stream", "application/json")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult> Download(string id, CancellationToken cancellationToken)
+    {
+        var result = await mediator.Send(new DownloadFinancialStatementQuery(id), cancellationToken);
+        return result.IsSuccess
+            ? File(result.Data!.Content, result.Data.ContentType, result.Data.FileName)
+            : this.Refuse(result, logger);
     }
 
     /// <summary>Deletes a registered financial statement and its stored file.</summary>

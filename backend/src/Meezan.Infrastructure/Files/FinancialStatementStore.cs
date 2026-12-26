@@ -104,6 +104,20 @@ internal sealed class FinancialStatementStore(string folder, MeezanMongoContext 
         return true;
     }
 
+    public async Task<FinancialStatementFileDto?> OpenReadAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var doc = await mongo.FinancialStatements
+            .Find(x => x.Id == id)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (doc is null) return null;
+
+        var fullPath = Path.Combine(folder, doc.StoredRelativePath);
+        if (!File.Exists(fullPath)) return null;
+
+        var contentType = string.IsNullOrWhiteSpace(doc.ContentType) ? "application/octet-stream" : doc.ContentType;
+        return new FinancialStatementFileDto(File.OpenRead(fullPath), contentType, doc.FileName);
+    }
+
     private static FinancialStatementDto ToDto(FinancialStatementDocument doc) => new(
         doc.Id,
         doc.Ticker,

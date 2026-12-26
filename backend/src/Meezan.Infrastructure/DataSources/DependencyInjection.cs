@@ -18,6 +18,7 @@ using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Table;
 using Meezan.Infrastructure.Files;
 using Meezan.Infrastructure.Persistence.Mongo;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.DataSources;
@@ -29,14 +30,26 @@ public static class DependencyInjection
 
     /// <summary>Files, sources and jobs behind /api/v1/admin.</summary>
     /// <param name="jobsOn">False in Local: then nothing starts by itself, and starting a job by hand is refused.</param>
-    public static IServiceCollection AddDataSources(this IServiceCollection services, string filesFolder, bool jobsOn)
+    public static IServiceCollection AddDataSources(this IServiceCollection services, string filesFolder, bool jobsOn, IConfiguration? configuration = null)
     {
         services.AddSingleton<IIndexFileParser, IndexFileParser>();
         services.AddSingleton<IIndexFileReader, IndexFileReader>();
         var reports = new ReportFiles(Path.Combine(filesFolder, "shariah"));
         services.AddSingleton<IReportFiles>(reports);
         services.AddSingleton<IReportFileReadService>(reports);
-        services.AddSingleton<IFinancialStatementStore>(sp => new FinancialStatementStore(Path.Combine(filesFolder, "statements"), sp.GetRequiredService<MeezanMongoContext>()));
+
+        var r2 = configuration?.GetSection(R2Options.SectionName).Get<R2Options>() ?? new R2Options();
+        if (r2.IsConfigured)
+        {
+            services.AddSingleton(r2);
+            services.AddHttpClient<R2FinancialStatementStore>(http => http.Timeout = TimeSpan.FromMinutes(2));
+            services.AddTransient<IFinancialStatementStore>(sp => sp.GetRequiredService<R2FinancialStatementStore>());
+        }
+        else
+        {
+            services.AddSingleton<IFinancialStatementStore>(sp => new FinancialStatementStore(Path.Combine(filesFolder, "statements"), sp.GetRequiredService<MeezanMongoContext>()));
+        }
+
         AddSources(services);
 
         services.AddSingleton(new JobOptions(jobsOn));

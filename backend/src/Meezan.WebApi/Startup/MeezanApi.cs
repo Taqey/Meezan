@@ -78,7 +78,7 @@ public static class MeezanApi
         services.AddMeezanStorage(configuration);
         services.AddMeezanOutputCache();
         services.AddReadServices();
-        services.AddDataSources(filesFolder, jobsOn: !isLocal);
+        services.AddDataSources(filesFolder, jobsOn: !isLocal, configuration);
         services.AddAccounts(configuration, session, mailFolder);
         services.AddApplication();
         services.AddHttpContextAccessor();

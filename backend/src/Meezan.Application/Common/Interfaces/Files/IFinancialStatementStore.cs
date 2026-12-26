@@ -25,4 +25,6 @@ public interface IFinancialStatementStore
         CancellationToken cancellationToken = default);
 
     Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default);
+
+    Task<FinancialStatementFileDto?> OpenReadAsync(string id, CancellationToken cancellationToken = default);
 }
