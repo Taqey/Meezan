@@ -33,4 +33,4 @@ export const useSectorFlow = create<SectorFlow>((set, get) => ({
   },
 }));
 
-userKv.keep(KEY, () => useSectorFlow.setState({ sectors: saved() }));
+userKv.keep(KEY, () => useSectorFlow.setState({ sectors: saved() }), { cache: true });

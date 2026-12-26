@@ -24,4 +24,4 @@ export const useToolInputs = create<ToolInputsState>((set, get) => ({
   save: (tool, values) => { const inputs = { ...get().inputs, [tool]: values }; set({ inputs }); userKv.set(KEY, JSON.stringify(inputs)); },
 }));
 
-userKv.keep(KEY, () => useToolInputs.setState({ inputs: saved() }));
+userKv.keep(KEY, () => useToolInputs.setState({ inputs: saved() }), { cache: true });

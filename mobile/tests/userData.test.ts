@@ -24,6 +24,28 @@ describe('what stays on the phone', () => {
     expect(userKv.get('kept')).toBeNull();
   });
 
+  it('clears cache keys on OTA/build stamp change without touching user preferences', () => {
+    signIn('mona');
+    const reloadCache = jest.fn();
+    userKv.keep('prefFlag', () => undefined);
+    userKv.keep('derivedCache', reloadCache, { cache: true });
+    userKv.set('prefFlag', 'keep-me');
+    userKv.set('derivedCache', 'stale-v1');
+
+    expect(userKv.syncCacheStamp('ota-2026-12-26-a')).toBe(true);
+    expect(userKv.get('derivedCache')).toBeNull();
+    expect(userKv.get('prefFlag')).toBe('keep-me');
+    expect(reloadCache).toHaveBeenCalledTimes(1);
+
+    userKv.set('derivedCache', 'fresh-v2');
+    expect(userKv.syncCacheStamp('ota-2026-12-26-a')).toBe(false);
+    expect(userKv.get('derivedCache')).toBe('fresh-v2');
+
+    expect(userKv.syncCacheStamp('ota-2026-12-26-b')).toBe(true);
+    expect(userKv.get('derivedCache')).toBeNull();
+    expect(userKv.get('prefFlag')).toBe('keep-me');
+  });
+
   it('never asks one person for the PIN of another', async () => {
     signIn('mona');
     await useLock.getState().turnOn('123456', false);

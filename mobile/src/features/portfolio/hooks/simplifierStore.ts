@@ -44,4 +44,4 @@ export const useSimplifier = create<SimplifierState>((set, get) => ({
   },
 }));
 
-userKv.keep(KEY, () => useSimplifier.setState(saved()));
+userKv.keep(KEY, () => useSimplifier.setState(saved()), { cache: true });

@@ -2,6 +2,7 @@ import * as Updates from 'expo-updates';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import { userKv } from '@/lib/session/userKv';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 import { Spinner } from './ui/Spinner';
@@ -9,7 +10,14 @@ import { Txt } from './ui/Txt';
 
 type Phase = 'idle' | 'downloading' | 'restarting';
 
-/** Checks for EAS OTA updates in production, shows progress with our spinner, and auto-restarts once ready. */
+const currentBuildStamp = (): string => {
+  const id = typeof Updates.updateId === 'string' && Updates.updateId ? Updates.updateId : '';
+  const created = Updates.createdAt instanceof Date ? Updates.createdAt.toISOString() : '';
+  const runtime = typeof Updates.runtimeVersion === 'string' ? Updates.runtimeVersion : '';
+  return id || [runtime, created].filter(Boolean).join(':') || 'embedded';
+};
+
+/** Checks for EAS OTA updates in production, clears stale UI caches on version change, shows progress with our spinner, and auto-restarts once ready. */
 export function UpdateOverlay() {
   const { c } = useTheme();
   const { t } = useLocale();
@@ -19,6 +27,7 @@ export function UpdateOverlay() {
 
   useEffect(() => {
     if (__DEV__ || Platform.OS === 'web') return;
+    userKv.syncCacheStamp(currentBuildStamp());
     let alive = true;
     const run = async () => {
       try {
@@ -31,6 +40,7 @@ export function UpdateOverlay() {
           setPhase('idle');
           return;
         }
+        userKv.clearCaches();
         setPhase('restarting');
         progress.set(still ? 1 : withTiming(1, { duration: 350 }));
         await new Promise((resolve) => setTimeout(resolve, 650));
