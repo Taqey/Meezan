@@ -46,14 +46,16 @@ export function SimplifierScreen() {
   const { amount, cap, customAmount, set } = useSimplifier();
   const plan = usePlan().data;
   const [editing, setEditing] = useState<'amount' | 'cap' | null>(null);
+  const planBase = plan ? (plan.monthly > 0 ? plan.monthly : plan.suggestedMonthly) : 0;
+  const planSyncedAmount = planBase > 0 ? Math.round((planBase * (plan && plan.stocksPercent > 0 ? plan.stocksPercent : WHOLE)) / WHOLE) : 0;
+  const isPlanSynced = !customAmount && planSyncedAmount > 0 && amount === planSyncedAmount;
   useEffect(() => {
     if (Number(given) > 0) {
       set({ amount: Number(given), customAmount: true });
-    } else if (!customAmount && plan && plan.monthly > 0 && plan.stocksPercent > 0) {
-      const synced = Math.round((plan.monthly * plan.stocksPercent) / 100);
-      if (synced > 0 && synced !== amount) set({ amount: synced });
+    } else if (!customAmount && planSyncedAmount > 0 && planSyncedAmount !== amount) {
+      set({ amount: planSyncedAmount });
     }
-  }, [amount, customAmount, given, plan, set]);
+  }, [amount, customAmount, given, planSyncedAmount, set]);
   const split = useQuery({ queryKey: [...keys.picks, 'split', tickers, amount, cap], enabled: tickers.length > 1 && amount > 0, placeholderData: keepPreviousData, retry: false, queryFn: () => portfolioApi.optimize({ tickers, amount, capPercent: cap }) });
   if (editing) {
     return (
@@ -75,9 +77,14 @@ export function SimplifierScreen() {
       {!tickers.length ? <View style={{ gap: 14 }}><Txt color="muted">{t('simplifier.empty')}</Txt><Btn testID="by-sector" title={t('simplifier.bySector')} onPress={() => router.push('/simplifier/sectors')} /><Btn kind="second" testID="add-stock" title={t('simplifier.add')} onPress={() => router.push('/markets/stocks/list')} /></View> : (
         <View>
           <Group style={{ marginTop: 14 }}>
-            <Row testID="split-amount" title={t('simplifier.amount')} value={amount ? formatNumber(amount) : t('simplifier.typeAmount')} onPress={() => setEditing('amount')} />
-            <Row title={t('simplifier.cap')} value={formatPercent(cap)} onPress={() => setEditing('cap')} />
+            <Row testID="split-amount" title={t('simplifier.amount')} note={isPlanSynced ? t('simplifier.fromPlan') : undefined} value={amount ? formatNumber(amount) : t('simplifier.typeAmount')} onPress={() => setEditing('amount')} />
+            <Row title={t('simplifier.cap')} value={cap >= WHOLE ? t('simplifier.noCap') : formatPercent(cap)} onPress={() => setEditing('cap')} />
           </Group>
+          {customAmount && planSyncedAmount > 0 && planSyncedAmount !== amount ? (
+            <View style={{ alignItems: 'flex-start', marginTop: 8 }}>
+              <Chip title={t('simplifier.resetToPlan', { amount: isolate(formatNumber(planSyncedAmount)) })} onPress={() => set({ amount: planSyncedAmount, customAmount: false })} />
+            </View>
+          ) : null}
           {tickers.length > 1 && tickers.length * cap < WHOLE ? <Hint text={t('simplifier.capFloor', { stocks: count('stock', tickers.length), n: isolate(formatPercent(WHOLE / tickers.length, { digits: 0 })) })} /> : null}
           {tickers.length < 2 ? <Panel><Txt weight="semibold" color="onPanel">{t('simplifier.needTwo')}</Txt><Txt color="panelMuted">{t('simplifier.needTwoNote')}</Txt></Panel>
             : !amount ? null : data ? <ModelTable split={data} /> : split.isError ? <Trouble error={split.error} retry={() => void split.refetch()} /> : <Bone height={320} radius={28} style={{ marginTop: 14 }} />}
