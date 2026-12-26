@@ -2,7 +2,8 @@
   "expo": {
     "name": "ميزان",
     "slug": "meezan",
-    "version": "0.1.0",
+    "owner": "taqeyy",
+    "version": "0.7.0",
     "scheme": "meezan",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -26,7 +27,16 @@
       "expo-notifications"
     ],
     "runtimeVersion": { "policy": "appVersion" },
-    "updates": { "enabled": true, "checkAutomatically": "NEVER", "fallbackToCacheTimeout": 0 },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "NEVER",
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/d66f67ee-8a40-4535-a87a-d387dcddc44a",
+      "requestHeaders": { "expo-channel-name": "testers" }
+    },
+    "extra": {
+      "eas": { "projectId": "d66f67ee-8a40-4535-a87a-d387dcddc44a" }
+    },
     "experiments": { "typedRoutes": false, "reactCompiler": true }
   }
 }
