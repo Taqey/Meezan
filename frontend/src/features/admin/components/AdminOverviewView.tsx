@@ -33,6 +33,19 @@ export interface AdminOverviewViewProps {
   onNavigate: (section: AdminSectionId) => void;
 }
 
+const PERMISSION_LABELS: Record<AdminPermission, string> = {
+  'overview.read': 'عرض النظرة العامة وصحة النظام',
+  'jobs.run': 'تشغيل وإيقاف وظائف السحب',
+  'market.write': 'تحديث الأسواق والذهب والثوابت',
+  'users.read': 'عرض حسابات المستخدمين',
+  'users.manage': 'إيقاف وتفعيل حسابات المستخدمين',
+  'support.read': 'عرض تذاكر الدعم الفني',
+  'support.manage': 'الرد وإغلاق تذاكر الدعم',
+  'content.write': 'إدارة محتوى الأكاديمية',
+  'audit.read': 'عرض سجل التعديلات والسحب',
+  'system.manage': 'إدارة الأدوار وصلاحيات النظام',
+};
+
 export function AdminOverviewView({
   activeRole,
   isDemoPreview,
@@ -159,14 +172,24 @@ export function AdminOverviewView({
             <HealthCard
               title="Redis Cache"
               status={
-                health?.redis === null
-                  ? 'غير مفعّل'
-                  : health?.redis
-                    ? 'متصل'
-                    : 'خطأ'
+                health?.redis === true
+                  ? 'متصل'
+                  : health?.redis === false
+                    ? 'غير متصل'
+                    : 'كاش محلي (بدون Redis)'
               }
-              ok={health?.redis !== false}
-              subtitle="الكاش الموزّع"
+              tone={
+                health?.redis === true
+                  ? 'ok'
+                  : health?.redis === false
+                    ? 'error'
+                    : 'neutral'
+              }
+              subtitle={
+                health?.redis === true
+                  ? 'الكاش الموزّع'
+                  : 'يعمل بكاش الذاكرة المحلي على السيرفر'
+              }
             />
             <HealthCard
               title="Outbox Queue"
@@ -261,10 +284,12 @@ export function AdminOverviewView({
               {ADMIN_ROLE_CATALOG[activeRole].permissions.map((perm) => (
                 <span
                   key={perm}
-                  dir="ltr"
-                  className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-mono text-emerald-800"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-900"
                 >
-                  {perm}
+                  <span>{PERMISSION_LABELS[perm] ?? perm}</span>
+                  <span dir="ltr" className="font-mono text-[10px] text-emerald-700/80">
+                    {perm}
+                  </span>
                 </span>
               ))}
             </div>
@@ -278,28 +303,34 @@ export function AdminOverviewView({
 interface HealthCardProps {
   title: string;
   status: string;
-  ok: boolean;
+  ok?: boolean;
+  tone?: 'ok' | 'neutral' | 'error';
   subtitle: string;
 }
 
-function HealthCard({ title, status, ok, subtitle }: HealthCardProps) {
+function HealthCard({ title, status, ok, tone, subtitle }: HealthCardProps) {
+  const resolvedTone = tone ?? (ok ? 'ok' : 'error');
   return (
     <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-2xs">
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-[#06150F]" dir="ltr">
           {title}
         </span>
-        {ok ? (
+        {resolvedTone === 'ok' ? (
           <CheckCircle2 className="h-5 w-5 text-[#10B981]" />
+        ) : resolvedTone === 'neutral' ? (
+          <Server className="h-5 w-5 text-slate-500" />
         ) : (
           <XCircle className="h-5 w-5 text-[#FF5B47]" />
         )}
       </div>
       <div
         className={`mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-          ok
+          resolvedTone === 'ok'
             ? 'bg-emerald-50 text-emerald-700'
-            : 'bg-[#FF5B47]/15 text-[#B42318]'
+            : resolvedTone === 'neutral'
+              ? 'bg-slate-100 text-slate-700'
+              : 'bg-[#FF5B47]/15 text-[#B42318]'
         }`}
       >
         {status}

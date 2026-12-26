@@ -21,11 +21,16 @@ const ASSUMPTION_LABELS: Record<string, string> = {
   inflation: 'التضخم السنوي (%)',
   'riskFree.net': 'العائد الآمن بعد الضريبة (%)',
   'bill.364': 'أذون الخزانة 364 يوم (%)',
+  'bill.273': 'أذون الخزانة 273 يوم (%)',
   'bill.182': 'أذون الخزانة 182 يوم (%)',
   'bill.91': 'أذون الخزانة 91 يوم (%)',
   'fx.usd': 'سعر صرف الدولار (جنيه)',
   'certificate.1y': 'شهادة بنكية سنوية (%)',
+  'certificate.3y': 'شهادة بنكية 3 سنوات (%)',
   'fixedIncome.net': 'دخل ثابت صافي (%)',
+  debtMargin: 'هامش فايدة الدين المرتفع (%)',
+  highDebtRate: 'حد الدين المرتفع (%)',
+  splitDebtRate: 'حد تقسيم الدين والاستثمار (%)',
 };
 
 interface DraftAssumption {
@@ -376,6 +381,7 @@ export function AdminReferenceView({
                     <div className="lg:col-span-2">
                       <input
                         type="text"
+                        dir="ltr"
                         aria-label={`مصدر ${item.key}`}
                         disabled={!canWrite || isDemoPreview}
                         value={draft.source}
@@ -386,7 +392,7 @@ export function AdminReferenceView({
                           }))
                         }
                         placeholder="المصدر"
-                        className="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 text-xs"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 text-xs text-left font-mono"
                       />
                     </div>
 

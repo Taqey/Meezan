@@ -396,7 +396,7 @@ export function AdminScrapingLogsView({
                 <button
                   type="submit"
                   disabled={manualBusy || !tickerInput.trim() || isDemoPreview}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] disabled:opacity-50 text-[#06150F] text-sm font-bold cursor-pointer"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#06281E] hover:bg-[#0B3D2E] disabled:bg-slate-200 disabled:text-slate-600 text-white text-sm font-bold cursor-pointer disabled:cursor-not-allowed transition-colors"
                 >
                   سحب الأسهم
                 </button>
@@ -426,7 +426,7 @@ export function AdminScrapingLogsView({
                 <button
                   type="submit"
                   disabled={manualBusy || !fundCodeInput.trim() || isDemoPreview}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#06281E] hover:bg-[#0B3D2E] disabled:opacity-50 text-white text-sm font-bold cursor-pointer"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#06281E] hover:bg-[#0B3D2E] disabled:bg-slate-200 disabled:text-slate-600 text-white text-sm font-bold cursor-pointer disabled:cursor-not-allowed transition-colors"
                 >
                   سحب الصندوق
                 </button>

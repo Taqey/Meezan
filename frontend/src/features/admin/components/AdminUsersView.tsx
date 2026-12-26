@@ -13,14 +13,18 @@ export interface AdminUsersViewProps {
   hasPermission: (perm: AdminPermission) => boolean;
 }
 
-const ROLE_OPTIONS = [
-  'User',
-  'SuperAdmin',
-  'MarketOps',
-  'SupportCRM',
-  'ContentEditor',
-  'Analyst',
+const ROLE_OPTIONS: Array<{ value: string; labelAr: string }> = [
+  { value: 'User', labelAr: 'مستخدم عادي (User)' },
+  { value: 'SuperAdmin', labelAr: 'المدير العام (SuperAdmin)' },
+  { value: 'MarketOps', labelAr: 'عمليات السوق (MarketOps)' },
+  { value: 'SupportCRM', labelAr: 'الدعم والـ CRM (SupportCRM)' },
+  { value: 'ContentEditor', labelAr: 'محرر المحتوى (ContentEditor)' },
+  { value: 'Analyst', labelAr: 'محلل بيانات (Analyst)' },
 ];
+
+const ROLE_LABEL_MAP: Record<string, string> = Object.fromEntries(
+  ROLE_OPTIONS.map((r) => [r.value, r.labelAr])
+);
 
 export function AdminUsersView({
   isDemoPreview,
@@ -191,8 +195,8 @@ export function AdminUsersView({
         >
           <option value="">كل الأدوار</option>
           {ROLE_OPTIONS.map((r) => (
-            <option key={r} value={r}>
-              {r}
+            <option key={r.value} value={r.value}>
+              {r.labelAr}
             </option>
           ))}
         </select>
@@ -253,15 +257,15 @@ export function AdminUsersView({
                           className="min-h-[36px] rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-800"
                         >
                           {ROLE_OPTIONS.map((r) => (
-                            <option key={r} value={r}>
-                              {r}
+                            <option key={r.value} value={r.value}>
+                              {r.labelAr}
                             </option>
                           ))}
                         </select>
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                           <Shield className="h-3 w-3 text-[#06281E]" />
-                          {user.role}
+                          {ROLE_LABEL_MAP[user.role] ?? user.role}
                         </span>
                       )}
                     </td>
