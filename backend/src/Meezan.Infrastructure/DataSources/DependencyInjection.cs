@@ -17,6 +17,7 @@ using Meezan.Infrastructure.DataSources.Stocks.Quotes;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Bulk;
 using Meezan.Infrastructure.DataSources.Stocks.Quotes.Table;
 using Meezan.Infrastructure.Files;
+using Meezan.Infrastructure.Persistence.Mongo;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Meezan.Infrastructure.DataSources;
@@ -35,6 +36,7 @@ public static class DependencyInjection
         var reports = new ReportFiles(Path.Combine(filesFolder, "shariah"));
         services.AddSingleton<IReportFiles>(reports);
         services.AddSingleton<IReportFileReadService>(reports);
+        services.AddSingleton<IFinancialStatementStore>(sp => new FinancialStatementStore(Path.Combine(filesFolder, "statements"), sp.GetRequiredService<MeezanMongoContext>()));
         AddSources(services);
 
         services.AddSingleton(new JobOptions(jobsOn));

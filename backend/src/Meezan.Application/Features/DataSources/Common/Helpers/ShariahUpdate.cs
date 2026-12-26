@@ -1,7 +1,5 @@
-using Meezan.Application.Common.Text;
 using Meezan.Application.Features.DataSources.Common.Models;
 using Meezan.Application.Features.Shariah.Common.Helpers;
-using Meezan.Domain.Constants;
 using Meezan.Domain.Entities.Shariah;
 using Meezan.Domain.Entities.Stocks;
 using Meezan.Domain.Services.Shariah;
@@ -10,19 +8,35 @@ namespace Meezan.Application.Features.DataSources.Common.Helpers;
 
 public static class ShariahUpdate
 {
-    /// <summary>Opinions always follow the feed. Ratios do too, unless a person or the company's own board set them.</summary>
+    /// <summary>Returns a skip reason for stocks permanently excluded from Shariah ratio scraping (own Shariah supervisory board or inherently non-compliant core activity).</summary>
+    public static string? ExclusionReason(ShariahBook book, Stock stock)
+    {
+        var existing = book.ExistingVerdict(stock);
+        if (ShariahBoards.Has(stock.Ticker) || existing?.HasBoard == true)
+            return "excluded (has own Shariah supervisory board).";
+        if (existing?.ActivityOk == false)
+            return "excluded (non-compliant core activity).";
+        return null;
+    }
+
+    /// <summary>Updates core activity compliance and pure financial ratios only. Third-party opinions and PDF links are never written from the feed.</summary>
     public static void Apply(ShariahBook book, Stock stock, SourceShariah source, DateTime now)
     {
-        foreach (var said in source.Opinions.Where(x => !ShariahSources.WithReports.Contains(x.Source)))
-        {
-            var opinion = book.Opinion(stock, said.Source);
-            (opinion.State, opinion.Percentage, opinion.Note) = (said.State, said.Percentage, said.Note);
-            (opinion.DocumentUrl, opinion.SourceUpdatedOn, opinion.FetchedAt) = (said.DocumentUrl, said.UpdatedOn, now);
-        }
+        if (ExclusionReason(book, stock) is not null) return;
 
         var verdict = book.Verdict(stock);
-        verdict.HasBoard |= ShariahBoards.Has(stock.Ticker) || source.Opinions.Any(x => ShariahBoardDetector.IsBoardNote(x.Note));
-        if (!verdict.IsManual && !verdict.HasBoard) UseRatios(verdict, source);
+        if (!verdict.IsManual)
+        {
+            if (source.ActivityOk == false)
+            {
+                (verdict.ActivityOk, verdict.ActivityAr, verdict.ActivityEn) = (false, source.ActivityAr, source.ActivityEn);
+            }
+            else
+            {
+                UseRatios(verdict, source);
+            }
+        }
+
         book.Revise(stock);
     }
 

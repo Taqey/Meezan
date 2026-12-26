@@ -1,17 +1,13 @@
 using Meezan.Application.Common.Interfaces.DataSources;
 using Meezan.Application.Features.DataSources.Common.Models;
-using Meezan.Domain.Constants;
-using Meezan.Domain.Enums.Shariah;
 using Meezan.Infrastructure.DataSources.Shariah.Responses;
 using Microsoft.Extensions.Logging;
 
 namespace Meezan.Infrastructure.DataSources.Shariah;
 
-/// <summary>The existing client of the merged Shariah feed, in the new shape.</summary>
+/// <summary>Fetches core activity compliance and pure financial ratios only from the merged Shariah feed (no third-party board opinions or PDF links).</summary>
 internal sealed class ShariahSource(ShariahApiClient client, ILogger<ShariahSource> logger) : IShariahSource
 {
-    private const int LongestNote = 1000;
-
     public async Task<IReadOnlyList<SourceShariah>> GetAsync(CancellationToken cancellationToken = default)
     {
         try
@@ -27,17 +23,15 @@ internal sealed class ShariahSource(ShariahApiClient client, ILogger<ShariahSour
     }
 
     private static SourceShariah ToSource(string ticker, ShariahStockResponse item) => new(
-        ticker, item.CoreActivityCompliant, Clean(item.CategoryAr, 200), Clean(item.Category, 200), Percent(item.SpHaramEarningPercentage), Percent(item.LoansPercentage),
-        Percent(item.HaramEarningsPercentage), item.AaoifiHaramEarningPerShare is >= 0 ? item.AaoifiHaramEarningPerShare : null,
-        [.. new[]
-        {
-            Opinion(ShariahSources.HalalBourse, item.HalalBourse), Opinion(ShariahSources.Musaffa, item.Musaffa), Opinion(ShariahSources.Kashif, item.Kashif),
-            Opinion(ShariahSources.HalalInvest, item.HalalInvest), Opinion(ShariahSources.Thndr, item.Thndr)
-        }.OfType<SourceOpinion>()]);
-
-    private static SourceOpinion? Opinion(string source, ShariahOpinionResponse? said) => said is null ? null : new(
-        source, said.Status switch { "compliant" => OpinionState.Compliant, "non_compliant" => OpinionState.NonCompliant, "mixed" => OpinionState.Mixed, _ => OpinionState.Unknown },
-        Percent(said.Percentage), Clean(said.Note, LongestNote), Clean(said.PdfUrl, 400), said.LastUpdated is { } updated ? DateOnly.FromDateTime(updated) : null);
+        ticker,
+        item.CoreActivityCompliant,
+        Clean(item.CategoryAr, 200),
+        Clean(item.Category, 200),
+        Percent(item.SpHaramEarningPercentage),
+        Percent(item.LoansPercentage),
+        Percent(item.HaramEarningsPercentage),
+        item.AaoifiHaramEarningPerShare is >= 0 ? item.AaoifiHaramEarningPerShare : null,
+        []);
 
     private static decimal? Percent(decimal? value) => value is >= 0 and < 10000 ? value : null;
 

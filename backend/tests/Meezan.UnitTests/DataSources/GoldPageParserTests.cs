@@ -29,11 +29,11 @@ public sealed class GoldPageParserTests
     }
 
     [Fact]
-    public void The_past_is_thirty_days_in_a_row_that_end_before_our_first_reading()
+    public void The_past_is_five_years_of_days_in_a_row_covering_the_long_chart()
     {
         var file = GoldHistoryCatalog.File;
-        Assert.Equal((30, new DateOnly(2026, 11, 24), new DateOnly(2026, 12, 23)), (file.Days.Count, file.Days[0].On, file.Days[^1].On));
-        Assert.Equal(Enumerable.Range(0, 30).Select(i => file.Days[0].On.AddDays(i)), file.Days.Select(x => x.On));
-        Assert.All(file.Days, x => Assert.InRange(x.Sell, 5500, 6000));
+        Assert.Equal((1851, new DateOnly(2021, 12, 1), new DateOnly(2026, 12, 25)), (file.Days.Count, file.Days[0].On, file.Days[^1].On));
+        Assert.Equal(Enumerable.Range(0, file.Days.Count).Select(i => file.Days[0].On.AddDays(i)), file.Days.Select(x => x.On));
+        Assert.All(file.Days, x => Assert.InRange(x.Sell, 700, 8000));
     }
 }

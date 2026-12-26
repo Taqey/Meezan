@@ -78,7 +78,7 @@ export function MarketSearchBar({ search }: MarketSearchBarProps) {
                           >
                             <div className="min-w-0">
                               <p className="truncate font-semibold text-[#06150F]">{stock.name}</p>
-                              <p className="text-[13px] font-medium text-[#06150F]/55">
+                              <p className="text-[13px] font-medium text-[#06150F]/65">
                                 <Num>{stock.ticker}</Num>
                               </p>
                             </div>
@@ -92,8 +92,8 @@ export function MarketSearchBar({ search }: MarketSearchBarProps) {
                                     tone === 'positive'
                                       ? 'text-[#0A6B4C]'
                                       : tone === 'negative'
-                                        ? 'text-[#D93829]'
-                                        : 'text-[#06150F]/60'
+                                        ? 'text-[#B42318]'
+                                        : 'text-[#06150F]/65'
                                   }`}
                                 >
                                   {formatSignedPct(stock.changePct)}
@@ -123,14 +123,14 @@ export function MarketSearchBar({ search }: MarketSearchBarProps) {
                         >
                           <div className="min-w-0">
                             <p className="truncate font-semibold text-[#06150F]">{fund.name}</p>
-                            <p className="text-[13px] font-medium text-[#06150F]/55">
+                            <p className="text-[13px] font-medium text-[#06150F]/65">
                               <Num>{fund.code}</Num>
                             </p>
                           </div>
                           {fund.metric !== undefined && (
                             <Num
                               className={`shrink-0 text-[14px] font-semibold ${
-                                fund.metric >= 0 ? 'text-[#0A6B4C]' : 'text-[#D93829]'
+                                fund.metric >= 0 ? 'text-[#0A6B4C]' : 'text-[#B42318]'
                               }`}
                             >
                               {formatSignedPct(fund.metric)}

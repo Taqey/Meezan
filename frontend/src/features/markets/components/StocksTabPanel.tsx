@@ -149,8 +149,8 @@ export function StocksTabPanel({ state }: StocksTabPanelProps) {
                 tone === 'positive'
                   ? 'text-[#0A6B4C]'
                   : tone === 'negative'
-                    ? 'text-[#D93829]'
-                    : 'text-[#06150F]/55';
+                    ? 'text-[#B42318]'
+                    : 'text-[#06150F]/65';
               return (
                 <li key={stock.ticker}>
                   <Link
@@ -166,7 +166,7 @@ export function StocksTabPanel({ state }: StocksTabPanelProps) {
                         size="md"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="font-heading text-[15px] font-semibold leading-snug text-[#06150F] sm:text-[16px]">
+                        <p className="break-words font-heading text-[15px] font-semibold leading-snug text-[#06150F] sm:text-[16px]">
                           {stock.name}
                         </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[13px] text-[#06150F]/60">

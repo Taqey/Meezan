@@ -42,7 +42,7 @@ export function IndicesTabPanel({ indices, loading, error, retry }: IndicesTabPa
           tone === 'positive'
             ? 'bg-[#E6F7F0] text-[#0A6B4C]'
             : tone === 'negative'
-              ? 'bg-[#FFEBE8] text-[#D93829]'
+              ? 'bg-[#FFEBE8] text-[#B42318]'
               : 'bg-[#EFF5F1] text-[#06150F]/65';
         return (
           <article

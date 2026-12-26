@@ -74,6 +74,23 @@ export interface AdminAuditDto {
   action: string | null;
 }
 
+export type StatementQuarter = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+export type StatementType = 'Consolidated' | 'Standalone';
+
+export interface FinancialStatementDto {
+  id: string;
+  ticker: string;
+  year: number;
+  quarter: StatementQuarter | string;
+  statementType: StatementType | string;
+  fileName: string;
+  contentType: string;
+  fileSizeBytes: number;
+  status: string;
+  uploadedAt: string;
+  uploadedBy: string | null;
+}
+
 export interface AdminUserRowDto {
   id: string;
   email: string;

@@ -17,7 +17,8 @@ internal static class ShariahReports
         [.. opinions.Select(o => new ShariahOpinionDto(Name(o.Source), o.State, o.Note))],
         verdict.ActivityOk,
         verdict.ProhibitedIncomePct,
-        verdict.InterestDebtPct);
+        verdict.InterestDebtPct,
+        verdict.AaoifiIncomePerShare);
 
     /// <summary>The company's own board settles it, so nobody else's opinion or standard is shown.</summary>
     private static ShariahReportDto OfBoard(VerdictRow verdict) => new(verdict.State ?? ShariahState.Compliant, [], true, [], []);

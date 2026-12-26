@@ -83,7 +83,7 @@ export function PriceChartSvg({
               <Num className="font-heading text-[18px] font-semibold">
                 {formatPrice(activePoint.v)} {unitLabel}
               </Num>
-              <span className="text-[#06150F]/55">
+              <span className="text-[#06150F]/65">
                 <Num>{activePoint.t}</Num>
               </span>
             </span>
@@ -93,7 +93,7 @@ export function PriceChartSvg({
                 تغير الفترة:{' '}
                 <Num
                   className={`font-semibold ${
-                    chart.changePct >= 0 ? 'text-[#0A6B4C]' : 'text-[#D93829]'
+                    chart.changePct >= 0 ? 'text-[#0A6B4C]' : 'text-[#B42318]'
                   }`}
                 >
                   {formatSignedPct(chart.changePct)}

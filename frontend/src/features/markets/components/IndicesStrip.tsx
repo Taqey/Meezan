@@ -55,7 +55,7 @@ export function IndicesStrip({
           tone === 'positive'
             ? 'text-[#0A6B4C]'
             : tone === 'negative'
-              ? 'text-[#D93829]'
+              ? 'text-[#B42318]'
               : 'text-[#06150F]/60';
         return (
           <button

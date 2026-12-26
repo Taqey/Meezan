@@ -9,6 +9,7 @@ export interface ShariahReportDto {
   activityOk?: boolean;
   prohibitedIncome?: number;
   interestDebt?: number;
+  purificationPerShare?: number;
   standards: ShariahStandardDto[];
   opinions: ShariahOpinionDto[];
 }

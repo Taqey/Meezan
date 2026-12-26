@@ -86,12 +86,14 @@ p {
   width: 100%;
 }
 
-.meezan-num {
-  direction: ltr;
-  unicode-bidi: isolate;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  display: inline-block;
+@layer components {
+  .meezan-num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    display: inline-block;
+  }
 }
 
 @keyframes meezan-spin {

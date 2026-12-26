@@ -29,6 +29,12 @@ public sealed class RefreshShariahCommandHandler(IUnitOfWork work, IShariahSourc
                 continue;
             }
 
+            if (ShariahUpdate.ExclusionReason(book, stock) is { } reason)
+            {
+                tally.Skip($"{stock.Ticker}: {reason}");
+                continue;
+            }
+
             ShariahUpdate.Apply(book, stock, item, now);
             work.Enqueue(VerdictRevision.ToReport(stock.Ticker, book.Verdict(stock), time.CairoToday()));
             tally.Updated.Add(stock.Ticker);

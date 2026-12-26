@@ -2,7 +2,15 @@ import type { PaginatedOrList } from '@meezan/core/api/PaginatedOrList';
 import type { PaginationDto } from '@meezan/core/api/PaginationDto';
 import { unwrapPagination } from '@meezan/core/api/unwrapPagination';
 import { apiClient } from '@/lib/apiClient';
-import type { JobDto, StorageHealthDto, SyncResultDto, SyncRunDto } from './adminTypes';
+import type {
+  FinancialStatementDto,
+  JobDto,
+  StatementQuarter,
+  StatementType,
+  StorageHealthDto,
+  SyncResultDto,
+  SyncRunDto,
+} from './adminTypes';
 
 export interface SyncRunsFilterParams {
   source?: string;
@@ -12,6 +20,14 @@ export interface SyncRunsFilterParams {
   search?: string;
   page?: number;
   pageSize?: number;
+}
+
+export interface UploadStatementInput {
+  ticker: string;
+  year: number;
+  quarter: StatementQuarter;
+  statementType: StatementType;
+  file: File;
 }
 
 export const adminSyncApi = {
@@ -60,6 +76,45 @@ export const adminSyncApi = {
         auth: true,
       }
     );
+  },
+
+  async fillFundGaps(): Promise<SyncResultDto> {
+    return apiClient.request<SyncResultDto>('/api/v1/admin/funds/gaps', {
+      method: 'POST',
+      auth: true,
+    });
+  },
+
+  async getStatements(ticker?: string): Promise<FinancialStatementDto[]> {
+    const query = new URLSearchParams();
+    if (ticker?.trim()) query.set('ticker', ticker.trim().toUpperCase());
+    const qs = query.toString();
+    return apiClient.request<FinancialStatementDto[]>(
+      `/api/v1/admin/statements${qs ? `?${qs}` : ''}`,
+      { auth: true, skipCache: true }
+    );
+  },
+
+  async uploadStatement(input: UploadStatementInput): Promise<FinancialStatementDto> {
+    const form = new FormData();
+    form.append('ticker', input.ticker.trim().toUpperCase());
+    form.append('year', String(input.year));
+    form.append('quarter', input.quarter);
+    form.append('statementType', input.statementType);
+    form.append('file', input.file);
+
+    return apiClient.request<FinancialStatementDto>('/api/v1/admin/statements', {
+      method: 'POST',
+      auth: true,
+      body: form,
+    });
+  },
+
+  async deleteStatement(id: string): Promise<void> {
+    await apiClient.request<unknown>(`/api/v1/admin/statements/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      auth: true,
+    });
   },
 
   async getSyncRuns(params: SyncRunsFilterParams): Promise<PaginationDto<SyncRunDto>> {

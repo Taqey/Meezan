@@ -33,6 +33,8 @@ public sealed class ShariahBook
 
     public Stock? Find(string ticker) => _stocks.GetValueOrDefault(ticker.Trim());
 
+    public ShariahVerdict? ExistingVerdict(Stock stock) => _verdicts.GetValueOrDefault(stock.Id);
+
     public ShariahVerdict Verdict(Stock stock)
     {
         if (_verdicts.TryGetValue(stock.Id, out var verdict)) return verdict;

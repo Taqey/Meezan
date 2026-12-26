@@ -8,8 +8,14 @@ namespace Meezan.UnitTests.Application;
 public sealed class JobCatalogTests
 {
     [Fact]
-    public void Funds_have_two_jobs_every_night() =>
-        Assert.Equal([("fund-prices", "0 1 * * *"), ("new-funds", "30 1 * * *")], JobCatalog.All.Where(x => x.Name.Contains("fund")).Select(x => (x.Name, x.DefaultSchedule)));
+    public void Funds_have_three_jobs_every_night() =>
+        Assert.Equal(
+            [("fund-prices", "0 1 * * *"), ("fund-gaps", "15 1 * * *"), ("new-funds", "30 1 * * *")],
+            JobCatalog.All.Where(x => x.Name.Contains("fund")).Select(x => (x.Name, x.DefaultSchedule)));
+
+    [Fact]
+    public void Accounts_job_is_disabled_by_default() =>
+        Assert.False(JobCatalog.Find(SyncNames.Accounts)!.DefaultEnabled);
 
     [Theory]
     [InlineData("2026-12-25T07:59:50", "2026-12-24T20:00:10", false)]

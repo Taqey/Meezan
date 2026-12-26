@@ -1,4 +1,5 @@
 using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
+using Meezan.Application.Features.DataSources.Commands.FillFundGaps;
 using Meezan.Application.Features.DataSources.Commands.FillIndexHistory;
 using Meezan.Application.Features.DataSources.Commands.FillStockHistory;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
@@ -11,8 +12,8 @@ using Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
 namespace Meezan.Application.Features.DataSources.Common.Helpers;
 
 /// <summary>
-/// Every job there is. A job without a row in JobSettings is off. Times are Cairo time.
-/// Funds have two jobs, both at night: their prices, and a look for funds that are not ours, which only reports.
+/// Every job there is. A job without a row in JobSettings uses its DefaultEnabled (off by default). Times are Cairo time.
+/// Funds have three jobs, all at night: latest prices, filling historical NAV gaps, and checking for new funds.
 /// </summary>
 public static class JobCatalog
 {
@@ -29,9 +30,10 @@ public static class JobCatalog
         new(SyncNames.StockHistory, "0 9 * * 6", () => new FillStockHistoryCommand(), SixHours),
         new(SyncNames.Indices, "10 16 * * 0-4", () => new RefreshIndicesCommand(), SixHours),
         new(SyncNames.Gold, "0 10,13,16,19,22 * * *", () => new RefreshGoldCommand(), ThreeHours),
-        new(SyncNames.Accounts, "0 9 1 1,4,7,10 *", () => new RefreshStockFundamentalsCommand(), SixHours),
+        new(SyncNames.Accounts, "0 9 1 1,4,7,10 *", () => new RefreshStockFundamentalsCommand(), SixHours, DefaultEnabled: false),
         new(SyncNames.Shariah, "0 6 1 1,4,7,10 *", () => new RefreshShariahCommand(), SixHours),
         new(SyncNames.FundPrices, "0 1 * * *", () => new RefreshFundPricesCommand(), RestOfTheDay),
+        new(SyncNames.FundGaps, "15 1 * * *", () => new FillFundGapsCommand(), RestOfTheDay),
         new(SyncNames.NewFunds, "30 1 * * *", () => new CheckNewFundsCommand(), RestOfTheDay)
     ];
 

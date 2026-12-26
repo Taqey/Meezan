@@ -91,9 +91,18 @@ export function ShariahDrawer({
                 هذه المؤسسة لديها هيئة رقابة شرعية مستقلة خاصة بها، لذا تُصنّف متوافقة دون الحاجة
                 لفحص نسب الميزانية التقليدية.
               </p>
-            ) : report?.decidedBy && report.decidedBy.length > 0 ? (
+            ) : report?.activityOk === false ? (
               <p className="mt-2 text-[14px]">
-                بناءً على: <span className="font-semibold">{report.decidedBy.join(' · ')}</span>
+                النشاط الأساسي للشركة غير متوافق مع الضوابط الشرعية.
+              </p>
+            ) : report?.standards && report.standards.length > 0 ? (
+              <p className="mt-2 text-[14px]">
+                ناجح في{' '}
+                <span className="font-semibold">
+                  <Num>{report.standards.filter((s) => s.result === 'pass').length}</Num> من{' '}
+                  <Num>{report.standards.length}</Num>
+                </span>{' '}
+                معايير مالية.
               </p>
             ) : null}
           </div>
@@ -101,36 +110,64 @@ export function ShariahDrawer({
           {!hasBoard && loading && (
             <div className="flex items-center justify-center gap-3 py-8">
               <Spinner size={24} />
-              <span className="text-[15px] text-[#06150F]/70">جاري تحميل تفاصيل المصادر...</span>
+              <span className="text-[15px] text-[#06150F]/70">جاري تحميل النسب المالية...</span>
             </div>
           )}
 
           {!hasBoard && !loading && report && !report.hasBoard && (
             <>
-              {(report.prohibitedIncome !== undefined || report.interestDebt !== undefined) && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-[20px] bg-[#EFF5F1] p-4">
-                    <span className="block text-[13px] text-[#06150F]/65">
-                      نسبة الإيرادات غير المتوافقة
-                    </span>
-                    <Num className="mt-1 block font-heading text-[22px] font-semibold text-[#06150F]">
-                      {report.prohibitedIncome !== undefined
-                        ? `${formatPrice(report.prohibitedIncome, 2)}%`
-                        : '—'}
-                    </Num>
-                  </div>
-                  <div className="rounded-[20px] bg-[#EFF5F1] p-4">
-                    <span className="block text-[13px] text-[#06150F]/65">
-                      نسبة الديون الربوية
-                    </span>
-                    <Num className="mt-1 block font-heading text-[22px] font-semibold text-[#06150F]">
-                      {report.interestDebt !== undefined
-                        ? `${formatPrice(report.interestDebt, 2)}%`
-                        : '—'}
-                    </Num>
-                  </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-[20px] bg-[#EFF5F1] p-4">
+                  <span className="block text-[13px] text-[#06150F]/65">
+                    النشاط الأساسي للشركة
+                  </span>
+                  <span
+                    className={`mt-1 block font-heading text-[18px] font-semibold ${
+                      report.activityOk === true
+                        ? 'text-[#0A6B4C]'
+                        : report.activityOk === false
+                          ? 'text-[#B42318]'
+                          : 'text-[#06150F]/60'
+                    }`}
+                  >
+                    {report.activityOk === true
+                      ? 'متوافق'
+                      : report.activityOk === false
+                        ? 'غير متوافق'
+                        : 'غير محدد'}
+                  </span>
                 </div>
-              )}
+                <div className="rounded-[20px] bg-[#EFF5F1] p-4">
+                  <span className="block text-[13px] text-[#06150F]/65">
+                    التطهير للسهم (AAOIFI)
+                  </span>
+                  <Num className="mt-1 block font-heading text-[20px] font-semibold text-[#06150F]">
+                    {report.purificationPerShare !== undefined
+                      ? formatPrice(report.purificationPerShare, 4)
+                      : '—'}
+                  </Num>
+                </div>
+                <div className="rounded-[20px] bg-[#EFF5F1] p-4">
+                  <span className="block text-[13px] text-[#06150F]/65">
+                    نسبة الإيرادات غير المتوافقة
+                  </span>
+                  <Num className="mt-1 block font-heading text-[22px] font-semibold text-[#06150F]">
+                    {report.prohibitedIncome !== undefined
+                      ? `${formatPrice(report.prohibitedIncome, 2)}%`
+                      : '—'}
+                  </Num>
+                </div>
+                <div className="rounded-[20px] bg-[#EFF5F1] p-4">
+                  <span className="block text-[13px] text-[#06150F]/65">
+                    نسبة الديون الربوية
+                  </span>
+                  <Num className="mt-1 block font-heading text-[22px] font-semibold text-[#06150F]">
+                    {report.interestDebt !== undefined
+                      ? `${formatPrice(report.interestDebt, 2)}%`
+                      : '—'}
+                  </Num>
+                </div>
+              </div>
 
               {report.standards.length > 0 && (
                 <div>
@@ -148,7 +185,7 @@ export function ShariahDrawer({
                             {STANDARD_NAME[std.key.toLowerCase()] ?? std.key}
                           </p>
                           {(std.maxIncome !== undefined || std.maxDebt !== undefined) && (
-                            <p className="text-[12px] text-[#06150F]/55">
+                            <p className="text-[12px] text-[#06150F]/65">
                               الحد الأقصى: إيراد <Num>{std.maxIncome ?? '—'}%</Num> · ديون{' '}
                               <Num>{std.maxDebt ?? '—'}%</Num>
                             </p>
@@ -159,7 +196,7 @@ export function ShariahDrawer({
                             std.result === 'pass'
                               ? 'bg-[#E6F7F0] text-[#0A6B4C]'
                               : std.result === 'fail'
-                                ? 'bg-[#FFEBE8] text-[#D93829]'
+                                ? 'bg-[#FFEBE8] text-[#B42318]'
                                 : 'bg-[#EFF5F1] text-[#06150F]/60'
                           }`}
                         >
@@ -172,38 +209,6 @@ export function ShariahDrawer({
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
-
-              {report.opinions.length > 0 && (
-                <div>
-                  <h3 className="mb-3 font-heading text-[16px] font-semibold text-[#06150F]">
-                    آراء المصادر الموثوقة
-                  </h3>
-                  <ul className="space-y-2.5">
-                    {report.opinions.map((op, idx) => (
-                      <li
-                        key={`${op.source}-${idx}`}
-                        className="rounded-[18px] border border-[#C4D3CB]/70 bg-[#EFF5F1]/50 px-4 py-3"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#06150F]">{op.source}</span>
-                          <span className="text-[13px] font-semibold text-[#0A6B4C]">
-                            {op.state === 'compliant'
-                              ? 'متوافق'
-                              : op.state === 'nonCompliant'
-                                ? 'غير متوافق'
-                                : op.state === 'mixed'
-                                  ? 'مختلط'
-                                  : 'غير محدد'}
-                          </span>
-                        </div>
-                        {op.note && (
-                          <p className="mt-1 text-[13px] text-[#06150F]/70">{op.note}</p>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               )}
             </>

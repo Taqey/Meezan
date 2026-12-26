@@ -1,5 +1,6 @@
 using MediatR;
 using Meezan.Application.Common.Models;
+using Meezan.Application.Features.DataSources.Commands.FillFundGaps;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Application.Features.DataSources.Commands.RefreshStockQuotes;
 using Meezan.Application.Features.DataSources.Commands.RunJob;
@@ -71,6 +72,15 @@ public sealed class AdminSyncController(IMediator mediator, ILogger<AdminSyncCon
     [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> RefreshFund(string code, CancellationToken cancellationToken) =>
         this.Reply(await mediator.Send(new RefreshFundPricesCommand([code.Trim().ToUpperInvariant()]), cancellationToken), logger);
+
+    /// <summary>Checks funds for missing historical NAV date gaps and backfills them.</summary>
+    [HttpPost("funds/gaps")]
+    [Authorize(Roles = AdminRole.MarketWrite)]
+    [ProducesResponseType<ApiHttpResponse<SyncResultDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiErrorResponse>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiHttpResponse<SyncResultDto>>> FillFundGaps(CancellationToken cancellationToken) =>
+        this.Reply(await mediator.Send(new FillFundGapsCommand(), cancellationToken), logger);
 
     /// <summary>Whether SQL Server, MongoDB and Redis answer.</summary>
     [HttpGet("health")]

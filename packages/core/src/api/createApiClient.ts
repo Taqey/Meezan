@@ -55,8 +55,9 @@ export function createApiClient(baseUrl: string, storage: TokenStorage): ApiClie
     const { auth = false, skipCache: _skipCache, headers, ...rest } = options;
     const session = auth ? storage.getSession() : null;
 
+    const isFormData = typeof FormData !== 'undefined' && rest.body instanceof FormData;
     const buildHeaders = (token?: string): HeadersInit => ({
-      'Content-Type': 'application/json',
+      ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(headers || {}),
     });

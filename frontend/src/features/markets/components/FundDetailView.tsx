@@ -73,7 +73,7 @@ export function FundDetailView({ code }: FundDetailViewProps) {
                     />
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h1 className="font-heading text-[24px] font-semibold leading-snug text-[#06150F] sm:text-[32px]">
+                        <h1 className="font-heading text-[26px] font-semibold leading-snug text-[#06150F] sm:text-[32px]">
                           {fund.name}
                         </h1>
                         <span className="rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-[#06281E]">
@@ -113,7 +113,7 @@ export function FundDetailView({ code }: FundDetailViewProps) {
                               ytdTone === 'positive'
                                 ? 'text-[#0A6B4C]'
                                 : ytdTone === 'negative'
-                                  ? 'text-[#D93829]'
+                                  ? 'text-[#B42318]'
                                   : 'text-[#06150F]'
                             }
                           >
@@ -166,8 +166,8 @@ export function FundDetailView({ code }: FundDetailViewProps) {
                         <div className="mt-4 space-y-4">
                           {about.limits.map((lim, i) => (
                             <div key={`${lim.name}-${i}`} className="space-y-1.5">
-                              <div className="flex items-center justify-between text-[15px]">
-                                <span className="font-semibold text-[#06150F]">
+                              <div className="flex items-center justify-between gap-3 text-[15px]">
+                                <span className="min-w-0 font-semibold text-[#06150F]">
                                   {lim.name}
                                   {lim.isDefensive && (
                                     <span className="ms-2 rounded-full bg-[#EFF5F1] px-2.5 py-0.5 text-[12px] text-[#0A6B4C]">
@@ -175,7 +175,7 @@ export function FundDetailView({ code }: FundDetailViewProps) {
                                     </span>
                                   )}
                                 </span>
-                                <Num className="text-[14px] font-semibold text-[#06281E]">
+                                <Num className="shrink-0 text-[14px] font-semibold text-[#06281E]">
                                   {lim.min}% — {lim.max}%
                                 </Num>
                               </div>
@@ -249,14 +249,14 @@ export function FundDetailView({ code }: FundDetailViewProps) {
                               >
                                 <div className="min-w-0">
                                   <p className="truncate font-semibold text-[#06150F]">{sim.name}</p>
-                                  <p className="text-[12px] text-[#06150F]/55">
+                                  <p className="text-[12px] text-[#06150F]/65">
                                     <Num>{sim.code}</Num>
                                   </p>
                                 </div>
                                 {sim.returnYtd !== undefined && (
                                   <Num
                                     className={`shrink-0 text-[14px] font-semibold ${
-                                      sim.returnYtd >= 0 ? 'text-[#0A6B4C]' : 'text-[#D93829]'
+                                      sim.returnYtd >= 0 ? 'text-[#0A6B4C]' : 'text-[#B42318]'
                                     }`}
                                   >
                                     {formatSignedPct(sim.returnYtd)}

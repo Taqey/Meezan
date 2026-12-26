@@ -175,20 +175,43 @@ public sealed class RefreshTests(ApiHost host) : SyncTest(host)
         Assert.Equal(stamped, (await after.Alerts.AsNoTracking().SingleAsync(x => x.StockId == stock.Id)).LastTriggeredAt);
     }
 
-    [Theory]
-    [InlineData("doubtful")]
-    [InlineData("مشكوك فيه")]
-    [InlineData("pending")]
-    public async Task A_doubtful_opinion_votes_for_neither_side(string status)
+    [Fact]
+    public async Task Feed_stores_ratios_only_and_skips_board_and_non_compliant_activity_stocks()
     {
-        var stock = await AddStockAsync();
-        Sources.Answer(Feed, $$"""[{"symbol":"{{stock.Ticker}}","core_activity_compliant":true,"thndr":{"status":"{{status}}"} }]""");
+        var (fresh, boardStock, haramStock) = (await AddStockAsync(), await AddStockAsync(), await AddStockAsync());
+        await using (var context = TestDatabases.NewContext())
+        {
+            context.Add(new ShariahVerdict { StockId = boardStock.Id, State = ShariahState.Compliant, HasBoard = true, DecidedBy = ["board"], DecidedAt = Yesterday });
+            context.Add(new ShariahVerdict { StockId = haramStock.Id, State = ShariahState.NonCompliant, ActivityOk = false, DecidedAt = Yesterday });
+            await context.SaveChangesAsync();
+        }
 
-        await SendAsync(new RefreshShariahCommand());
+        Sources.Answer(Feed, $$$"""
+            [
+              {"symbol":"{{{fresh.Ticker}}}","core_activity_compliant":true,"sp_haram_earning_percentage":2.5,"loans_percentage":20,"haram_earnings_percentage":2.0,"aaoifi_haram_earning_per_share":0.05,"thndr":{"status":"compliant","pdf_url":"https://example.com/osool.pdf"},"musaffa":{"status":"non_compliant"}},
+              {"symbol":"{{{boardStock.Ticker}}}","core_activity_compliant":false,"sp_haram_earning_percentage":90,"loans_percentage":90},
+              {"symbol":"{{{haramStock.Ticker}}}","core_activity_compliant":true,"sp_haram_earning_percentage":1,"loans_percentage":5}
+            ]
+            """);
+
+        var result = await SendAsync(new RefreshShariahCommand());
+
+        Assert.Equal((1, 2), (result.Data!.Updated, result.Data.Skipped));
+        var savedFresh = (await ReadStockAsync(fresh.Ticker)).Shariah!;
+        Assert.Equal((ShariahState.Compliant, true, 2.5m, 20m, 0.05m), (savedFresh.State, savedFresh.ActivityOk, savedFresh.ProhibitedIncomePct, savedFresh.InterestDebtPct, savedFresh.AaoifiIncomePerShare));
+
+        var savedBoard = (await ReadStockAsync(boardStock.Ticker)).Shariah!;
+        Assert.True(savedBoard.HasBoard);
+        Assert.Equal(ShariahState.Compliant, savedBoard.State);
+        Assert.Null(savedBoard.ProhibitedIncomePct);
+
+        var savedHaram = (await ReadStockAsync(haramStock.Ticker)).Shariah!;
+        Assert.Equal(false, savedHaram.ActivityOk);
+        Assert.Equal(ShariahState.NonCompliant, savedHaram.State);
+        Assert.Null(savedHaram.ProhibitedIncomePct);
 
         await using var after = TestDatabases.NewContext();
-        Assert.Equal(OpinionState.Unknown, (await after.ShariahOpinions.SingleAsync(x => x.StockId == stock.Id && x.Source == ShariahSources.Thndr)).State);
-        Assert.Equal(ShariahState.Unknown, (await ReadStockAsync(stock.Ticker)).Shariah!.State);
+        Assert.Empty(await after.ShariahOpinions.Where(x => x.StockId == fresh.Id).ToListAsync());
     }
 
     private static async Task<System.Text.Json.JsonElement> RunWithAsync(ApiCaller admin, string ticker)

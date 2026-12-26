@@ -24,7 +24,7 @@ internal sealed class SystemAdminReadService(ISqlConnectionFactory connections, 
         var saved = (await ReadSql.ListAsync<JobDto>(connection, JobsSql, null, cancellationToken)).ToDictionary(x => x.Name);
         return [.. JobCatalog.All.Select(job =>
         {
-            var setting = saved.GetValueOrDefault(job.Name) ?? new JobDto(job.Name, false, job.DefaultSchedule, false, null, null);
+            var setting = saved.GetValueOrDefault(job.Name) ?? new JobDto(job.Name, job.DefaultEnabled, job.DefaultSchedule, false, null, null);
             return setting with { IsRunning = runner.IsRunning(job.Name), LastRunAt = WireText.Utc(setting.LastRunAt) };
         })];
     }

@@ -220,7 +220,7 @@ export function FundsTabPanel({ state }: FundsTabPanelProps) {
                 tone === 'positive'
                   ? 'text-[#0A6B4C]'
                   : tone === 'negative'
-                    ? 'text-[#D93829]'
+                    ? 'text-[#B42318]'
                     : 'text-[#06150F]';
               return (
                 <li key={fund.code}>
@@ -237,17 +237,17 @@ export function FundsTabPanel({ state }: FundsTabPanelProps) {
                         size="md"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="font-heading text-[15px] font-semibold leading-snug text-[#06150F] sm:text-[16px]">
+                        <p className="break-words font-heading text-[15px] font-semibold leading-snug text-[#06150F] sm:text-[16px]">
                           {fund.name}
                         </p>
-                        <p className="mt-0.5 text-[13px] font-medium text-[#06150F]/55">
+                        <p className="mt-0.5 text-[13px] font-medium text-[#06150F]/65">
                           <Num>{fund.code}</Num>
                         </p>
                       </div>
                     </div>
 
                     <div className="shrink-0 text-end">
-                      <span className="block text-[12px] text-[#06150F]/55">
+                      <span className="block text-[12px] text-[#06150F]/65">
                         {sort === 'fee' ? 'مصاريف الإدارة' : 'عائد السنة'}
                       </span>
                       <Num className={`block font-heading text-[16px] font-semibold ${metricColor}`}>

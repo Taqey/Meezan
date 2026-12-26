@@ -24,6 +24,7 @@ public sealed class MeezanMongoContext
     public IMongoCollection<SyncRunDocument> SyncRuns => Database.GetCollection<SyncRunDocument>("sync_runs");
     public IMongoCollection<RawImportDocument> RawImports => Database.GetCollection<RawImportDocument>("raw_imports");
     public IMongoCollection<AuditLogDocument> AuditLogs => Database.GetCollection<AuditLogDocument>("audit_logs");
+    public IMongoCollection<FinancialStatementDocument> FinancialStatements => Database.GetCollection<FinancialStatementDocument>("financial_statements");
 
     /// <summary>Safe to run on every start. Fund details, funds of the source and lessons are found by _id, which is always unique.</summary>
     public async Task EnsureIndexesAsync(CancellationToken cancellationToken = default)
@@ -45,5 +46,7 @@ public sealed class MeezanMongoContext
             new CreateIndexOptions { ExpireAfter = TimeSpan.FromDays(30) }), cancellationToken: cancellationToken);
         await AuditLogs.Indexes.CreateOneAsync(new CreateIndexModel<AuditLogDocument>(
             Builders<AuditLogDocument>.IndexKeys.Ascending(x => x.Entity).Ascending(x => x.EntityId).Descending(x => x.ChangedAt)), cancellationToken: cancellationToken);
+        await FinancialStatements.Indexes.CreateOneAsync(new CreateIndexModel<FinancialStatementDocument>(
+            Builders<FinancialStatementDocument>.IndexKeys.Ascending(x => x.Ticker).Descending(x => x.Year).Ascending(x => x.Quarter).Ascending(x => x.StatementType)), cancellationToken: cancellationToken);
     }
 }

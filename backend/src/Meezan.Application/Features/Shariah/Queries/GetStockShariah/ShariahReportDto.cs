@@ -10,4 +10,5 @@ public sealed record ShariahReportDto(
     IReadOnlyList<ShariahOpinionDto> Opinions,
     bool? ActivityOk = null,
     decimal? ProhibitedIncome = null,
-    decimal? InterestDebt = null);
+    decimal? InterestDebt = null,
+    decimal? PurificationPerShare = null);

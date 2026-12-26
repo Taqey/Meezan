@@ -201,7 +201,7 @@ export function LessonReaderView({ slug }: LessonReaderViewProps) {
                   <span
                     className={`inline-block rounded-full px-3.5 py-1 text-[13px] font-semibold ${
                       currentPart.isTrap
-                        ? 'bg-[#FFEBE8] text-[#D93829]'
+                        ? 'bg-[#FFEBE8] text-[#B42318]'
                         : 'bg-[#EFF5F1] text-[#0A6B4C]'
                     }`}
                   >
@@ -246,10 +246,13 @@ export function LessonReaderView({ slug }: LessonReaderViewProps) {
                         key={idx}
                         className="flex items-start gap-3 rounded-[18px] bg-[#EFF5F1] px-4 py-3.5 text-[16px] text-[#06150F]"
                       >
-                        <Num className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#06281E] text-[13px] font-semibold text-white">
-                          {idx + 1}
-                        </Num>
-                        <span>{point}</span>
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#06281E] text-[13px] font-semibold leading-none text-white"
+                        >
+                          <Num>{idx + 1}</Num>
+                        </span>
+                        <span className="leading-relaxed">{point}</span>
                       </li>
                     ))}
                   </ul>

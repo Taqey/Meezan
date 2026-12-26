@@ -4,6 +4,7 @@ using Meezan.Application.Common.Interfaces.ReadServices;
 using Meezan.Application.Common.Models;
 using Meezan.Application.Features.DataSources.Commands.AddFunds;
 using Meezan.Application.Features.DataSources.Commands.CheckNewFunds;
+using Meezan.Application.Features.DataSources.Commands.FillFundGaps;
 using Meezan.Application.Features.DataSources.Commands.RefreshFundPrices;
 using Meezan.Domain.Entities.Funds;
 using Meezan.Domain.Enums.Funds;
@@ -162,6 +163,20 @@ public sealed class FundRefreshTests(ApiHost host) : SyncTest(host)
         Assert.Contains(refused.Data.Notes, note => note.StartsWith($"{code}: probably the same as {ours}", StringComparison.Ordinal));
 
         Assert.Equal(1, (await SendAsync(new AddFundsCommand([code], EvenIfSame: true))).Data!.Updated);
+    }
+
+    [Fact]
+    public async Task Fund_gaps_backfills_missing_nav_points()
+    {
+        var code = await AddFundAsync(f => f.Performance = Numbers(100));
+        await PageAsync(code, "102.25", "2026-12-22");
+
+        var result = await SendAsync(new FillFundGapsCommand([code]));
+
+        Assert.True(result.IsSuccess, result.Message);
+        Assert.Equal(1, result.Data!.Updated);
+        await HistoryUntilAsync(code, points => points.Any(p => p.Day == new DateOnly(2026, 12, 20) && p.Price == 100m)
+            && points.Any(p => p.Day == new DateOnly(2026, 12, 22) && p.Price == 102.25m));
     }
 
     private async Task FoundUntilAsync(string code, Func<SourceFundDocument, bool> isReady)

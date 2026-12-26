@@ -50,7 +50,7 @@ internal sealed class StockReadService(ISqlConnectionFactory connections, Meezan
         """;
 
     private const string VerdictSql = """
-        SELECT s.Ticker, h.State, h.DecidedBy, h.ActivityOk, h.HasBoard, h.ProhibitedIncomePct, h.InterestDebtPct
+        SELECT s.Ticker, h.State, h.DecidedBy, h.ActivityOk, h.HasBoard, h.ProhibitedIncomePct, h.InterestDebtPct, h.AaoifiIncomePerShare
         FROM market.Stocks s LEFT JOIN market.ShariahVerdicts h ON h.StockId = s.Id WHERE s.Ticker = @Ticker AND s.IsActive = 1;
 
         SELECT o.Source, o.State, CASE WHEN @Lang = 'en' THEN NULL ELSE o.Note END AS Note

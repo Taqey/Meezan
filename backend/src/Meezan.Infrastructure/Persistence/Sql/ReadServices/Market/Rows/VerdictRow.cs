@@ -11,4 +11,5 @@ internal sealed class VerdictRow
     public bool? HasBoard { get; init; }
     public decimal? ProhibitedIncomePct { get; init; }
     public decimal? InterestDebtPct { get; init; }
+    public decimal? AaoifiIncomePerShare { get; init; }
 }

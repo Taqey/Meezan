@@ -5,9 +5,13 @@ import {
   CheckCircle2,
   Clock,
   FileSearch,
+  FileSpreadsheet,
+  PauseCircle,
   Play,
   RefreshCw,
   Search,
+  Trash2,
+  Upload,
   XCircle,
 } from 'lucide-react';
 import { formatApiError } from '@meezan/core/api/formatApiError';
@@ -18,7 +22,10 @@ import { adminSyncApi } from '../api/adminSyncApi';
 import type {
   AdminAuditDto,
   AdminPermission,
+  FinancialStatementDto,
   JobDto,
+  StatementQuarter,
+  StatementType,
   SyncRunDto,
 } from '../api/adminTypes';
 
@@ -27,19 +34,46 @@ export interface AdminScrapingLogsViewProps {
   hasPermission: (perm: AdminPermission) => boolean;
 }
 
-type LogsTab = 'jobs' | 'sync-runs' | 'audit';
+type LogsTab = 'jobs' | 'statements' | 'sync-runs' | 'audit';
 
 const JOB_LABELS: Record<string, string> = {
   quotes: 'أسعار الأسهم (يومي)',
   indices: 'قيم المؤشرات',
   gold: 'أسعار الذهب 21',
-  'fund-prices': 'أسعار الصناديق',
-  'new-funds': 'اكتشاف صناديق جديدة',
+  'fund-prices': 'سحب أسعار الصناديق (الحالية)',
+  'fund-gaps': 'تكملة الأسعار الناقصة للصناديق',
+  'new-funds': 'بحث عن صناديق جديدة',
   'stock-history': 'تاريخ أسعار الأسهم',
   'index-history': 'تاريخ المؤشرات',
   accounts: 'القوائم المالية والأساسيات',
-  shariah: 'تقارير وأحكام الشريعة',
+  shariah: 'نسب ونشاط الشريعة',
 };
+
+const PAUSED_JOB_NOTES: Record<string, string> = {
+  accounts: 'متوقف مؤقتاً — بانتظار نموذج استخراج القوائم المالية بالذكاء الاصطناعي',
+};
+
+const FUND_SYNC_ACTIONS: ReadonlyArray<{
+  jobName: 'fund-prices' | 'fund-gaps' | 'new-funds';
+  label: string;
+  description: string;
+}> = [
+  {
+    jobName: 'fund-prices',
+    label: 'سحب أسعار الصناديق (الحالية)',
+    description: 'تحديث أحدث سعر وثيقة (NAV) لكل الصناديق النشطة',
+  },
+  {
+    jobName: 'fund-gaps',
+    label: 'تكملة الأسعار الناقصة للصناديق',
+    description: 'فحص التواريخ الناقصة في السجل التاريخي للصناديق وتكملتها',
+  },
+  {
+    jobName: 'new-funds',
+    label: 'بحث عن صناديق جديدة',
+    description: 'فحص قائمة الصناديق لاكتشاف أي صناديق جديدة غير مضافة',
+  },
+];
 
 const AUDIT_ENTITIES = [
   '',
@@ -47,6 +81,7 @@ const AUDIT_ENTITIES = [
   'Fund',
   'Index',
   'ShariahVerdict',
+  'FinancialStatement',
   'Assumption',
   'GoldPrice',
   'Job',
@@ -55,6 +90,12 @@ const AUDIT_ENTITIES = [
   'SupportMessage',
   'Lesson',
 ];
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 function formatDate(iso: string | null): string {
   if (!iso) return '—';
@@ -106,6 +147,18 @@ export function AdminScrapingLogsView({
   const [auditFrom, setAuditFrom] = useState('');
   const [auditTo, setAuditTo] = useState('');
 
+  // Financial statements AI upload scaffold state
+  const [statements, setStatements] = useState<FinancialStatementDto[]>([]);
+  const [statementsLoading, setStatementsLoading] = useState(false);
+  const [stmtFilterTicker, setStmtFilterTicker] = useState('');
+  const [stmtTicker, setStmtTicker] = useState('');
+  const [stmtYear, setStmtYear] = useState(String(new Date().getFullYear()));
+  const [stmtQuarter, setStmtQuarter] = useState<StatementQuarter>('Q4');
+  const [stmtType, setStmtType] = useState<StatementType>('Consolidated');
+  const [stmtFile, setStmtFile] = useState<File | null>(null);
+  const [stmtUploading, setStmtUploading] = useState(false);
+  const [stmtDeletingId, setStmtDeletingId] = useState<string | null>(null);
+
   const loadJobs = useCallback(async () => {
     setJobsLoading(true);
     setError(null);
@@ -113,11 +166,11 @@ export function AdminScrapingLogsView({
       setJobs(
         Object.keys(JOB_LABELS).map((name, idx) => ({
           name,
-          isEnabled: idx < 3,
+          isEnabled: name !== 'accounts' && idx < 3,
           schedule: idx === 0 ? '0 16 * * 0-4' : '0 1 * * *',
           isRunning: false,
-          lastRunAt: idx < 3 ? new Date().toISOString() : null,
-          lastRunSucceeded: idx < 3 ? true : null,
+          lastRunAt: name !== 'accounts' && idx < 3 ? new Date().toISOString() : null,
+          lastRunSucceeded: name !== 'accounts' && idx < 3 ? true : null,
         }))
       );
       setJobsLoading(false);
@@ -231,11 +284,45 @@ export function AdminScrapingLogsView({
     }
   }, [auditAction, auditEntity, auditFrom, auditTo, isDemoPreview]);
 
+  const loadStatements = useCallback(async () => {
+    setStatementsLoading(true);
+    setError(null);
+    if (isDemoPreview) {
+      setStatements([
+        {
+          id: 'demo-stmt-1',
+          ticker: 'COMI',
+          year: 2025,
+          quarter: 'Q4',
+          statementType: 'Consolidated',
+          fileName: 'COMI-FY2025-Consolidated.pdf',
+          contentType: 'application/pdf',
+          fileSizeBytes: 1_450_000,
+          status: 'PendingExtraction',
+          uploadedAt: new Date().toISOString(),
+          uploadedBy: 'super-admin',
+        },
+      ]);
+      setStatementsLoading(false);
+      return;
+    }
+
+    try {
+      const list = await adminSyncApi.getStatements(stmtFilterTicker);
+      setStatements(list);
+    } catch (err) {
+      setError(formatApiError(err, 'تعذّر تحميل القوائم المالية المرفوعة.', true));
+    } finally {
+      setStatementsLoading(false);
+    }
+  }, [isDemoPreview, stmtFilterTicker]);
+
   useEffect(() => {
     if (tab === 'jobs') void loadJobs();
+    if (tab === 'statements') void loadStatements();
     if (tab === 'sync-runs') void loadRuns();
     if (tab === 'audit') void loadAudit();
-  }, [loadAudit, loadJobs, loadRuns, tab]);
+  }, [loadAudit, loadJobs, loadRuns, loadStatements, tab]);
 
   async function handleToggleJob(job: JobDto) {
     if (!canRunJobs || isDemoPreview) return;
@@ -253,20 +340,70 @@ export function AdminScrapingLogsView({
     }
   }
 
-  async function handleRunJob(job: JobDto) {
+  async function handleRunJobByName(name: string) {
     if (!canRunJobs || isDemoPreview) return;
-    setBusyJob(job.name);
+    setBusyJob(name);
     setError(null);
     setNotice(null);
     try {
-      await adminSyncApi.runJob(job.name);
-      setNotice(`بدأ تشغيل السحب الفوري لـ (${job.name}) في الخلفية.`);
+      await adminSyncApi.runJob(name);
+      setNotice(`بدأ تشغيل السحب الفوري لـ (${JOB_LABELS[name] ?? name}) في الخلفية.`);
       await loadJobs();
     } catch (err) {
       setError(formatApiError(err, 'تعذّر تشغيل الوظيفة الآن.', true));
     } finally {
       setBusyJob(null);
     }
+  }
+
+  async function handleUploadStatement(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const ticker = stmtTicker.trim().toUpperCase();
+    const yearNum = Number.parseInt(stmtYear, 10);
+    if (!ticker || Number.isNaN(yearNum) || !stmtFile || !canWriteMarket || isDemoPreview) return;
+
+    setStmtUploading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const saved = await adminSyncApi.uploadStatement({
+        ticker,
+        year: yearNum,
+        quarter: stmtQuarter,
+        statementType: stmtType,
+        file: stmtFile,
+      });
+      setNotice(
+        `تم رفع القائمة المالية لـ ${saved.ticker} (${saved.year} ${saved.quarter} - ${saved.statementType === 'Consolidated' ? 'مجمع' : 'مستقل'}) بنجاح.`
+      );
+      setStmtTicker('');
+      setStmtFile(null);
+      await loadStatements();
+    } catch (err) {
+      setError(formatApiError(err, 'تعذّر رفع ملف القائمة المالية.', true));
+    } finally {
+      setStmtUploading(false);
+    }
+  }
+
+  async function handleDeleteStatement(id: string) {
+    if (!canWriteMarket || isDemoPreview) return;
+    setStmtDeletingId(id);
+    setError(null);
+    setNotice(null);
+    try {
+      await adminSyncApi.deleteStatement(id);
+      setNotice('تم حذف ملف القائمة المالية بنجاح.');
+      await loadStatements();
+    } catch (err) {
+      setError(formatApiError(err, 'تعذّر حذف القائمة المالية.', true));
+    } finally {
+      setStmtDeletingId(null);
+    }
+  }
+
+  async function handleRunJob(job: JobDto) {
+    await handleRunJobByName(job.name);
   }
 
   async function handleManualStockRefresh(e: React.FormEvent<HTMLFormElement>) {
@@ -322,14 +459,15 @@ export function AdminScrapingLogsView({
             مركز السحب والسجلات الموحدة
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
-            إدارة الوظائف التسع المجدولة بتوقيت القاهرة، وسجل عمليات السحب، وسجل التعديلات
+            إدارة الوظائف المجدولة بتوقيت القاهرة، ورفع القوائم المالية، وسجل عمليات السحب والتعديلات
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-slate-200/70 p-1">
+        <div className="inline-flex flex-wrap rounded-xl bg-slate-200/70 p-1">
           {(
             [
-              { id: 'jobs', label: 'الوظائف (9)' },
+              { id: 'jobs', label: `الوظائف (${Object.keys(JOB_LABELS).length})` },
+              { id: 'statements', label: 'القوائم المالية (AI)' },
               { id: 'sync-runs', label: 'سجل السحب' },
               { id: 'audit', label: 'سجل التعديلات' },
             ] as const
@@ -370,6 +508,48 @@ export function AdminScrapingLogsView({
 
       {tab === 'jobs' ? (
         <div className="space-y-5">
+          {canRunJobs ? (
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+              <div>
+                <h2 className="text-sm font-bold text-[#06150F]">
+                  عمليات سحب الصناديق (3 أوامر منفصلة)
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  تشغيل كل مهمة للصناديق بشكل مستقل حسب الحاجة
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {FUND_SYNC_ACTIONS.map((action) => {
+                  const jobState = jobs.find((j) => j.name === action.jobName);
+                  const isRunning = jobState?.isRunning ?? false;
+                  return (
+                    <div
+                      key={action.jobName}
+                      className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex flex-col justify-between gap-3"
+                    >
+                      <div>
+                        <div className="text-sm font-bold text-[#06150F]">{action.label}</div>
+                        <p className="text-xs text-slate-600 mt-1">{action.description}</p>
+                        <div className="text-[11px] font-mono text-slate-400 mt-1" dir="ltr">
+                          {action.jobName}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={busyJob === action.jobName || isRunning || isDemoPreview}
+                        onClick={() => void handleRunJobByName(action.jobName)}
+                        className="min-h-[40px] w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-lg bg-[#10B981] hover:bg-[#059669] disabled:opacity-50 text-[#06150F] text-xs font-bold cursor-pointer transition-colors"
+                      >
+                        <Play className="h-3.5 w-3.5" />
+                        {isRunning ? 'شغّال الآن...' : action.label}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
           {canWriteMarket ? (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <form
@@ -469,12 +649,25 @@ export function AdminScrapingLogsView({
                     {jobs.map((job) => (
                       <tr key={job.name} className="hover:bg-slate-50/70">
                         <td className="px-4 py-3.5">
-                          <div className="font-bold text-[#06150F]">
-                            {JOB_LABELS[job.name] ?? job.name}
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-[#06150F]">
+                              {JOB_LABELS[job.name] ?? job.name}
+                            </span>
+                            {PAUSED_JOB_NOTES[job.name] ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                                <PauseCircle className="h-3 w-3" />
+                                متوقف بانتظار نموذج AI
+                              </span>
+                            ) : null}
                           </div>
                           <div className="text-xs font-mono text-slate-500" dir="ltr">
                             {job.name}
                           </div>
+                          {PAUSED_JOB_NOTES[job.name] ? (
+                            <div className="text-[11px] text-amber-700 mt-0.5">
+                              {PAUSED_JOB_NOTES[job.name]}
+                            </div>
+                          ) : null}
                         </td>
                         <td className="px-4 py-3.5">
                           <span
@@ -534,6 +727,238 @@ export function AdminScrapingLogsView({
                                 اسحب دلوقتي
                               </button>
                             </div>
+                          </td>
+                        ) : null}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
+
+      {tab === 'statements' ? (
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-900">
+            <div className="font-bold">السحب التلقائي للقوائم المالية (accounts) متوقف افتراضياً</div>
+            <p className="text-xs mt-1 text-amber-800">
+              ارفع هنا ملفات القوائم المالية (PDF أو Excel) مصنّفة برمز السهم والسنة والربع ونوع
+              القائمة (مجمّع / مستقل) لتجهيزها لنموذج الاستخراج بالذكاء الاصطناعي.
+            </p>
+          </div>
+
+          {canWriteMarket ? (
+            <form
+              onSubmit={handleUploadStatement}
+              className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4"
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-[#06150F]">
+                <FileSpreadsheet className="h-4 w-4 text-[#059669]" />
+                رفع قائمة مالية جديدة (PDF / Excel)
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div>
+                  <label
+                    htmlFor="stmt-ticker"
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    رمز السهم (Ticker)
+                  </label>
+                  <input
+                    id="stmt-ticker"
+                    type="text"
+                    dir="ltr"
+                    required
+                    value={stmtTicker}
+                    onChange={(e) => setStmtTicker(e.target.value)}
+                    placeholder="COMI"
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="stmt-year"
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    السنة
+                  </label>
+                  <input
+                    id="stmt-year"
+                    type="number"
+                    dir="ltr"
+                    min={2000}
+                    max={2100}
+                    required
+                    value={stmtYear}
+                    onChange={(e) => setStmtYear(e.target.value)}
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="stmt-quarter"
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    الربع
+                  </label>
+                  <select
+                    id="stmt-quarter"
+                    value={stmtQuarter}
+                    onChange={(e) => setStmtQuarter(e.target.value as StatementQuarter)}
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 text-sm bg-white"
+                  >
+                    <option value="Q1">Q1 (الربع الأول)</option>
+                    <option value="Q2">Q2 (الربع الثاني)</option>
+                    <option value="Q3">Q3 (الربع الثالث)</option>
+                    <option value="Q4">Q4 (الربع الرابع / السنوي)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="stmt-type"
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    نوع القائمة
+                  </label>
+                  <select
+                    id="stmt-type"
+                    value={stmtType}
+                    onChange={(e) => setStmtType(e.target.value as StatementType)}
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 text-sm bg-white"
+                  >
+                    <option value="Consolidated">مجمّع (Consolidated)</option>
+                    <option value="Standalone">مستقل (Standalone)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="stmt-file"
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    الملف (PDF / XLSX / XLS / CSV)
+                  </label>
+                  <input
+                    id="stmt-file"
+                    type="file"
+                    accept=".pdf,.xlsx,.xls,.csv"
+                    onChange={(e) => setStmtFile(e.target.files?.[0] ?? null)}
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={stmtUploading || !stmtTicker.trim() || !stmtFile || isDemoPreview}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-xl bg-[#10B981] hover:bg-[#059669] disabled:opacity-50 text-[#06150F] text-sm font-bold cursor-pointer disabled:cursor-not-allowed transition-colors"
+                >
+                  <Upload className="h-4 w-4" />
+                  {stmtUploading ? 'جاري الرفع...' : 'رفع وتسجيل القائمة'}
+                </button>
+              </div>
+            </form>
+          ) : null}
+
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200">
+              <h2 className="text-sm font-bold text-[#06150F]">
+                القوائم المالية المسجّلة (<Num>{statements.length}</Num>)
+              </h2>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  dir="ltr"
+                  aria-label="تصفية برمز السهم"
+                  value={stmtFilterTicker}
+                  onChange={(e) => setStmtFilterTicker(e.target.value)}
+                  placeholder="تصفية: COMI"
+                  className="min-h-[36px] w-32 rounded-lg border border-slate-300 px-2.5 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={() => void loadStatements()}
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#06281E] text-white text-xs font-bold cursor-pointer"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${statementsLoading ? 'animate-spin' : ''}`} />
+                  تحديث
+                </button>
+              </div>
+            </div>
+
+            {statementsLoading ? (
+              <div className="flex justify-center py-12">
+                <Spinner size={28} />
+              </div>
+            ) : statements.length === 0 ? (
+              <div className="py-12 text-center text-sm text-slate-500">
+                لا توجد قوائم مالية مرفوعة بعد.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-right">
+                  <thead className="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">السهم</th>
+                      <th className="px-4 py-3 font-semibold">الفترة</th>
+                      <th className="px-4 py-3 font-semibold">النوع</th>
+                      <th className="px-4 py-3 font-semibold">الملف</th>
+                      <th className="px-4 py-3 font-semibold">الحالة</th>
+                      <th className="px-4 py-3 font-semibold">تاريخ الرفع</th>
+                      {canWriteMarket ? <th className="px-4 py-3 font-semibold">إجراء</th> : null}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {statements.map((stmt) => (
+                      <tr key={stmt.id} className="hover:bg-slate-50/70">
+                        <td className="px-4 py-3 font-mono font-bold text-[#06150F]" dir="ltr">
+                          {stmt.ticker}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-slate-700" dir="ltr">
+                          {stmt.year} {stmt.quarter}
+                        </td>
+                        <td className="px-4 py-3 text-xs">
+                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-700">
+                            {stmt.statementType === 'Consolidated' ? 'مجمّع' : 'مستقل'}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-xs">
+                          <div className="font-mono text-slate-800" dir="ltr">
+                            {stmt.fileName}
+                          </div>
+                          <div className="text-[11px] text-slate-500" dir="ltr">
+                            {formatBytes(stmt.fileSizeBytes)}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                            {stmt.status === 'PendingExtraction'
+                              ? 'بانتظار الاستخراج (AI)'
+                              : stmt.status}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-xs text-slate-600">
+                          {formatDate(stmt.uploadedAt)}
+                        </td>
+                        {canWriteMarket ? (
+                          <td className="px-4 py-3">
+                            <button
+                              type="button"
+                              disabled={stmtDeletingId === stmt.id || isDemoPreview}
+                              onClick={() => void handleDeleteStatement(stmt.id)}
+                              aria-label={`حذف ${stmt.fileName}`}
+                              className="min-h-[34px] inline-flex items-center gap-1 px-2.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 disabled:opacity-50 text-red-700 text-xs font-bold cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                              حذف
+                            </button>
                           </td>
                         ) : null}
                       </tr>

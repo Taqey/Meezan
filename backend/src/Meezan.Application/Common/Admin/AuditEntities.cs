@@ -20,4 +20,5 @@ public static class AuditEntities
     public const string Sync = "Sync";
     public const string User = "User";
     public const string SupportMessage = "SupportMessage";
+    public const string FinancialStatement = "FinancialStatement";
 }

@@ -31,7 +31,7 @@ const SHARIAH_BADGE = {
   },
   nonCompliant: {
     label: 'غير متوافق شرعياً',
-    className: 'bg-[#FFEBE8] text-[#D93829] border-[#FF5B47]/40',
+    className: 'bg-[#FFEBE8] text-[#B42318] border-[#FF5B47]/40',
   },
   unknown: {
     label: 'مفيش حكم كفاية',
@@ -149,7 +149,7 @@ export function StockDetailView({ ticker }: StockDetailViewProps) {
                           tone === 'positive'
                             ? 'text-[#0A6B4C]'
                             : tone === 'negative'
-                              ? 'text-[#D93829]'
+                              ? 'text-[#B42318]'
                               : 'text-[#06150F]/65'
                         }`}
                       >
@@ -199,7 +199,7 @@ export function StockDetailView({ ticker }: StockDetailViewProps) {
                               className={`rounded-full px-3 py-1 text-[13px] font-semibold ${
                                 undervalued
                                   ? 'bg-[#E6F7F0] text-[#0A6B4C]'
-                                  : 'bg-[#FFEBE8] text-[#D93829]'
+                                  : 'bg-[#FFEBE8] text-[#B42318]'
                               }`}
                             >
                               <Num>{formatSignedPct(fv.gapPct, 1)}</Num>
@@ -275,8 +275,8 @@ export function StockDetailView({ ticker }: StockDetailViewProps) {
                       { label: 'دعم ثاني S2', val: stock.levels.s2, tone: 'text-[#0A6B4C]' },
                       { label: 'دعم أول S1', val: stock.levels.s1, tone: 'text-[#0A6B4C]' },
                       { label: 'نقطة الارتكاز', val: stock.levels.pivot, tone: 'text-[#06150F]' },
-                      { label: 'مقاومة أولى R1', val: stock.levels.r1, tone: 'text-[#D93829]' },
-                      { label: 'مقاومة ثانية R2', val: stock.levels.r2, tone: 'text-[#D93829]' },
+                      { label: 'مقاومة أولى R1', val: stock.levels.r1, tone: 'text-[#B42318]' },
+                      { label: 'مقاومة ثانية R2', val: stock.levels.r2, tone: 'text-[#B42318]' },
                     ].map((lvl) => (
                       <div
                         key={lvl.label}
@@ -297,7 +297,7 @@ export function StockDetailView({ ticker }: StockDetailViewProps) {
                   <h2 className="font-heading text-[22px] font-semibold text-[#06150F]">
                     توزيعات الأرباح النقدية
                   </h2>
-                  <div className="overflow-hidden rounded-[24px] border border-[#C4D3CB]/80 bg-white">
+                  <div className="overflow-x-auto rounded-[24px] border border-[#C4D3CB]/80 bg-white">
                     <table className="w-full text-start text-[15px]">
                       <thead>
                         <tr className="border-b border-[#C4D3CB]/60 bg-[#EFF5F1]/70 text-[13px] text-[#06150F]/70">
