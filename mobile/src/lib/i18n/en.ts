@@ -1662,6 +1662,7 @@ export const en: Record<keyof typeof import('./ar').ar, string> = {
   'why.received': "Received this month",
   'why.rule': "Savings at least 20%, extras 30% at most. Essentials take what they need, up to 80%.",
   'why.show': "Show amounts",
+  'update.checking': "Checking for updates...",
   'update.downloading': "Downloading a new update...",
   'update.restarting': "Update ready, restarting...",
   'entry.addAnother': "Add another",

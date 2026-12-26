@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import { Spinner } from '@/components/ui/Spinner';
 import { Txt } from '@/components/ui/Txt';
+import { useUpdatePhase } from '@/lib/updates/updatePhaseStore';
 import { useLocale } from '@/providers/useLocale';
 import { useTheme } from '@/providers/useTheme';
 
@@ -14,6 +16,7 @@ export function SplashScreen({ onDone }: { onDone(): void }) {
   const { c } = useTheme();
   const { t } = useLocale();
   const still = useReducedMotion();
+  const updatePhase = useUpdatePhase((s) => s.phase);
   const fall = useSharedValue(still ? 1 : 0);
   const name = useSharedValue(still ? 1 : 0);
   useEffect(() => {
@@ -32,6 +35,12 @@ export function SplashScreen({ onDone }: { onDone(): void }) {
         {BARS.map((d, i) => <Animated.View key={d} style={[{ position: 'absolute', width: WIDTH, height }, i ? right : left]}><Svg width={WIDTH} height={height} viewBox="0 0 175 127"><Path d={d} fill={c.onAccent} /></Svg></Animated.View>)}
       </View>
       <Animated.View style={word}><Txt size={44} weight="display" color="onAccent" align="center">{t('app.name')}</Txt></Animated.View>
+      {updatePhase === 'checking' ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 }}>
+          <Spinner color="onAccent" size={18} />
+          <Txt size={14.5} color="onAccent">{t('update.checking')}</Txt>
+        </View>
+      ) : null}
     </View>
   );
 }
