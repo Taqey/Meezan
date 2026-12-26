@@ -84,7 +84,7 @@ export function UpdateOverlay() {
   if (phase === 'idle' || phase === 'checking') return null;
 
   return (
-    <View testID="update-overlay" accessibilityLiveRegion="polite" style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim, alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 999 }]}>
+    <View testID="update-overlay" accessibilityLiveRegion="polite" style={[StyleSheet.absoluteFill, { backgroundColor: c.bg, alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 999 }]}>
       <View style={{ width: '100%', maxWidth: 340, backgroundColor: c.surface, borderRadius: 24, padding: 24, alignItems: 'center', gap: 14 }}>
         <Spinner color="accent" size={34} />
         <Txt size={17} weight="semibold" align="center">{t(phase === 'restarting' ? 'update.restarting' : 'update.downloading')}</Txt>
