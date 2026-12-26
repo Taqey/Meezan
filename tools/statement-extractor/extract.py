@@ -248,6 +248,13 @@ def route_pdf_pages(
         # Always include cover page (page 1)
         add_page(1, "cover")
 
+        # Hybrid PDF guard: EGX filings often scan the signed Balance Sheet & Income Statement
+        # on pages 2-12 as images while the notes on pages 13+ have a text layer.
+        for idx in range(1, min(12, total_pages)):
+            page_txt = doc[idx].get_text("text").strip()
+            if len(page_txt) < SCANNED_CHAR_THRESHOLD and len(doc[idx].get_images()) > 0:
+                add_page(idx + 1, "hybrid_scanned_front_page")
+
         # 1. Pick top-scoring primary statement pages first
         primary_quotas = (
             ("balance_sheet", 2),
